@@ -39,3 +39,15 @@ Für U=Σ μ²(n)W(n/X)/n sei g(u)=W(u)/u auf der positiven Halbachse, sonst nul
 ## Beweisumfang
 
 Exclusion.lean: Möbiusprodukte, Primvorzeichen, allgemeines endliches Teleskop und einseitiges geometrisches Budget. exact.py: rationale Gleichheit sämtlicher Produktkoeffizienten in sechs Boxen, einschließlich leerer Seiten, Diagonalen und nichtganzer Grenzen. Die analytischen Sätze und die Bindung der abstrakten Operatoren an Q sind Papierbeweise, keine vollständige Lean-Formalisierung. RH bleibt offen.
+
+## Formalisierte Stütze (SquarefreeSupport.lean, 04.12.2026)
+
+Die algebraischen Schritte des Abschnitts "Technischer Abschluss zur Stütze" sind jetzt in Lean bewiesen (Nanoda-Replay, nur propext, Classical.choice, Quot.sound):
+
+- `moebiusSq_sum`: μ(n)² = ∑_{d ∣ n, d² ∣ n} μ(d) für alle n. Quadratfreies n: nur d = 1. Sonst wähle ein Prim p mit p² ∣ n; auf den quadratfreien d mit d² ∣ n ist d ↦ p·d eine Paarung zwischen "p ∤ d" und "p ∣ d", und μ(p·d) = −μ(d); nichtquadratfreie Summanden sind null. Kein Zerlegungs- oder Multiplikativitätsargument nötig.
+- `reindex`: exakte Umordnung mit Cutoff N: ∑_{1≤n≤N} μ(n)² g(n) = ∑_{1≤d≤N} μ(d) · ∑_{1≤m≤N, d²m≤N} g(d²m). Alle Rundungsgrenzen sind im Cutoff; Fubini über die endlichen Paare (d, m) mit d²m = n.
+- `weightFactor`: für g(n) = w(n)/n tritt der Faktor 1/d² aus der inneren Summe heraus (d ≥ 1, auch m = 0).
+- `abel`: diskrete partielle Summation ∑_{k≤D} a_k f_k = M(D+1)·f_D − ∑_{k<D} M(k+1)·(f_{k+1} − f_k) mit M(k) = ∑_{i<k} a_i, in jedem kommutativen Ring.
+- `transferTrivial`: |f(k)| ≤ F und |f(k+1) − f(k)| ≤ L/Y (L ≥ 0, Y > 0) liefern |∑_{k≤D} μ(k) f(k)| ≤ F·(D+1) + L·D(D+1)/(2Y) — nur mit der trivialen Schranke |M(k)| ≤ k. Das ist der "untere Bereich" der Stützenabschätzung; der Logarithmusgewinn im oberen Bereich braucht die klassische Mertens-Schranke M(t) ≪_A t/log^A t und bleibt Papierbeweis (Literaturinput).
+
+Nicht in Lean: die Poisson-Darstellung von f(v) = K(v²)/v², die flatte Fortsetzung am Ursprung und die Identifikation der Cutoff-Summen mit den kompakten Trägern. support_check.py prüft die Identitäten numerisch (μ²-Identität für n ≤ 20000 exakt; Cutoff-Umordnung und Abel auf 1e-14) und liefert eine Doppelkontrolle für U(X) = ∑ μ(n)² W(n/X)/n mit W = u²φ″, φ symbolisch differenziert: ein STEP-Fenster φ = a/(a+b) ohne Nullmoment erzeugt den Hauptterm (6/π²)·∫W(u)du/u = −6/π² (gemessen −0,5146, −0,6118, −0,6085, −0,6079 für X = 10³…6·10⁵; Differenz zu −6/π²: 9,3e−2, 3,8e−3, 5,4e−4, 4,0e−5); ein BUMP-Fenster φ = a·b mit Nullmoment zeigt keinen Hauptterm (U = −2,6e−3, −3,9e−4, +7,7e−5, −3,9e−5; √X·|U|·log X ≤ 0,6 an diesen vier Punkten). Das ist eine Plausibilitätskontrolle, kein Beweis der Abschätzung für jedes A.
