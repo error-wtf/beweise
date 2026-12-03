@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 VERIFY_MANIFEST=run_path(str(ROOT/'tools/check_release.py'))['verify_manifest']
 VERIFY_EVIDENCE=run_path(str(ROOT/'tools/verify_archive.py'))['verify_evidence']
 VERIFY_SSZ=run_path(str(ROOT/'tools/verify_ssz.py'))['verify_scope']
+READ_SSZ_AXIOMS=run_path(str(ROOT/'tools/verify_ssz_related.py'))['axiom_readback']
 
 
 class ManifestControls(unittest.TestCase):
@@ -125,6 +126,27 @@ class SSZScopeControls(unittest.TestCase):
         self.inventory.write_text(json.dumps(self.data))
         with self.assertRaisesRegex(ValueError,'SSZ source mismatch'):
             VERIFY_SSZ()
+
+
+class SSZAxiomReadbackControls(unittest.TestCase):
+    def setUp(self):
+        self.raw=(ROOT/'evidence/ssz-verwandt/RindlerFrequencyCounterexample.log').read_text()
+
+    def test_multiline_real_log_is_complete(self):
+        a=READ_SSZ_AXIOMS(self.raw)
+        self.assertEqual(len(a),2)
+        self.assertEqual(a['RindlerFrequencyCounterexample.minkowski_pullback_coefficients'],
+                         ['propext','Classical.choice','Quot.sound'])
+
+    def test_nonstandard_axiom_in_wrapped_block_is_rejected(self):
+        contaminated=self.raw.replace('Classical.choice,\n','archiveContamination,\n',1)
+        self.assertNotEqual(contaminated,self.raw)
+        with self.assertRaisesRegex(ValueError,'disallowed axiom output'):
+            READ_SSZ_AXIOMS(contaminated)
+
+    def test_duplicate_axiom_block_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'duplicated axiom output'):
+            READ_SSZ_AXIOMS(self.raw+self.raw)
 
 
 if __name__=='__main__':

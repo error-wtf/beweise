@@ -12,6 +12,7 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 |---|---|
 | Ein bestimmter eigener Satz oder Modulstand | [Modul- und Beweisregister](docs/MODULE.md) mit Signaturen, konkreten Quellzeilen, Beweishinweisen, Datei-Hashes und Datierung. |
 | Segmented Spacetime (SSZ) | [Leseführung und Beweisgrenzen](docs/SSZ.md), [Dateiindex und Fassungen](docs/SSZ-REGISTER.md): von D/N, Traversal und Transport bis zu Operatoren, P0 und Portal V2. |
+| SSZ-verwandte Beweise | [Bezüge, Vergleichsmodelle und Hilfssätze](docs/SSZ-VERWANDT.md) mit [Fassungsregister](docs/SSZ-VERWANDT-REGISTER.md); eigene Schublade für Prüfmethodik und Gegenproben. |
 | Vollständiges Mathverify-Projekt | [Projektstand, ZIP und Reproduktion](docs/MATHVERIFY.md): alle 36 aktuellen Lean-Dateien in Originalstruktur, getrennte Archivfassung und Einzelnachweise aus Lean. |
 | Was die eigenen Resultate zusammen bedeuten | [Mathematische Leseführung und Grenzen](docs/METHODIK.md), [RH-Forschungsstand und offene Ziele](quellen/riemann-forschung/CURRENT_STATE.md). |
 | Levent Alpöge / externe RH und GRH | [Original, Überarbeitungen und fünf Einzelsätze](docs/ALPOEGE.md). Die beiden Apache-2.0-Kurzfassungen sind unverändert enthalten: [lesbar](third-party/alpoge-sernau-20261125/grh/GUIDE.md), [kompakt](third-party/alpoge-sernau-20261125/grh-compact/GUIDE.md). |
@@ -26,6 +27,7 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 - `eigen/riemann/replay/src/`: eigener, klar abgegrenzter Quellsatz von Theta-/Xi-/Mellin- und Volterra-Resultaten bis zu endlichen arithmetischen Bausteinen. Der Replay startet mit neuem lokalen Build-Verzeichnis; verwendete Bibliotheks-Caches sind gesondert ausgewiesen.
 - `eigen/riemann/lean-bridge/` und `eigen/riemann/math-verify/`: Fassungen aus der ursprünglichen Suite und dem Arbeitsbestand. Gleichlautende Namen sind kein Identitäts- oder Gültigkeitsbeweis.
 - `eigen/ssz/`: isolierte Physik- und Algebra-Fassungen einschließlich archivierter älterer und neuerer Lean-Arbeitsstände und markierter Kontrollen. Nicht in die RH-Beweiskette integriert; [Fundstellen und Abdeckungsgrenzen](docs/SSZ-REGISTER.md).
+- `eigen/ssz-verwandt/`: fachlich angebundene Lean-Hilfssätze, Vergleichsmodelle und Prüfmethoden außerhalb der SSZ-Kernablage. Vorhandene bytegleiche Fassungen sind im Register verlinkt, nicht doppelt kopiert.
 - `eigen/methodik/`: kleine mathematische Hilfsmodule und API-/Negativproben. Ein absichtlich unvollständiges Prüfziel zählt nicht als Beweis.
 - `projekte/mathverify/`: vollständiger Schnappschuss in der ursprünglichen Projektstruktur, mit zwei Einstiegsmodulen, Lake-Pins und separat erhaltenem historischem ZIP.
 - `third-party/alpoge-sernau-20261125/`: der gepinnte vollständige Tree der kürzeren Formalisierung mit Original-Lizenz/Notice/Attribution und vielen externen Literaturpfaden. Das unlizenzierte Erstarchiv ist [mit vollständigem Mitgliederindex und Abruf](docs/ALPOEGE.md) referenziert, nicht neu verteilt.

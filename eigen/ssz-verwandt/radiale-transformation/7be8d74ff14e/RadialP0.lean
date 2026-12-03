@@ -1,0 +1,113 @@
+/-
+RadialP0.lean — P0 Radial-Schrödinger: exakte Operatoridentität (Einheitlichkeit).
+
+Inhalt (alle Aussagen VOLLSTÄNDIG allgemein, keine Testfunktionen):
+
+  * `map_exp_volume_eq` — der Pushforward des Lebesgue-Maßes unter `Real.exp`
+    ist auf `Ioi 0` das Lebesgue-Maß mit Dichte `r ↦ 1/r` (Jacobifaktor der
+    Substitution r = eˣ). Das ist der exakte Maß-Kern der RSG-Transformation.
+  * `lintegral_exp_pullback` — normerhaltende Pullback-Identität:
+      ∫⁻ x : ℝ, (eˣ) · g (eˣ) = ∫⁻ r ∈ Ioi 0, g r        (g : ℝ → ℝ≥0∞ messbar)
+    d.h. W(x) = w(eˣ) ist unitär L²((0,∞), dr) → L²(ℝ, eˣ dx).
+  * `liouville_isometry` — der Liouville-Faktor e^(x/2):
+      ∫⁻ x : ℝ, (e^(x/2) · u (eˣ))² = ∫⁻ r ∈ Ioi 0, (u r)²
+    d.h. u(x) = e^(x/2)·w(eˣ) ist unitär L²((0,∞), dr) → L²(ℝ, dx) —
+    die flache Operatordarstellung der reduzierten Radialgleichung.
+
+Das reproduziert die normtheoretische Kernidentität der symbolischen Suite
+(radial_derivation.py, D2/D4/D5) in voller Allgemeinheit.
+-/
+
+import Mathlib.MeasureTheory.Function.JacobianOneDim
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+open MeasureTheory Measure Set Real
+
+noncomputable section
+namespace RadialP0
+
+/-- Der Pushforward des Lebesgue-Maßes unter `Real.exp` trägt auf `Ioi 0`
+die Dichte `r ↦ 1/r`:  exp*_λ = (1/r) · λ|_(0,∞). -/
+theorem map_exp_volume_eq :
+    (volume : Measure ℝ).map Real.exp
+      = (volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r⁻¹) := by
+  refine Measure.ext fun s hs => ?_
+  rw [Measure.map_apply Real.measurable_exp hs]
+  have hs' : MeasurableSet (s ∩ Set.Ioi (0:ℝ)) := hs.inter measurableSet_Ioi
+  -- Preimage: exp ⁻¹' s = log '' (s ∩ Ioi 0)
+  have hpre : Real.exp ⁻¹' s = Real.log '' (s ∩ Set.Ioi (0:ℝ)) := by
+    apply Set.ext; intro x
+    constructor
+    · intro hx
+      exact ⟨Real.exp x, ⟨hx, Real.exp_pos x⟩, Real.log_exp (Real.exp_pos x)⟩
+    · rintro ⟨y, ⟨hys, hy0⟩, hxy⟩
+      rw [show Real.exp x = y from by rw [← hxy, Real.exp_log hy0]]
+      exact hys
+  -- Jacobifaktor: log ist auf Ioi 0 wachsend mit log' = 1/r
+  have hderiv : ∀ r ∈ s ∩ Set.Ioi (0:ℝ),
+      HasDerivWithinAt Real.log r⁻¹ (s ∩ Set.Ioi (0:ℝ)) r := fun r hr =>
+    Real.hasDerivAt_log (ne_of_gt hr.2) |>.hasDerivWithinAt
+  have hmono : MonotoneOn Real.log (s ∩ Set.Ioi (0:ℝ)) := fun a ha b hb hab =>
+    Real.log_le_log ha.2 hab
+  rw [hpre, ← lintegral_image_eq_lintegral_deriv_mul_of_monotoneOn hs' hderiv hmono
+        (fun _ => (1 : ℝ≥0∞)), setLIntegral_one, lintegral_one]
+  rw [MeasureTheory.withDensity_apply hs]
+  rw [Measure.restrict_restrict hs']
+
+/-- Normerhaltende Pullback-Identität:  W(x) = w(eˣ) ist unitär
+L²((0,∞), dr) → L²(ℝ, eˣ dx). -/
+theorem lintegral_exp_pullback (g : ℝ → ℝ≥0∞) (hg : Measurable g) :
+    (∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) * g (Real.exp x))
+      = ∫⁻ r in Set.Ioi (0:ℝ), g r := by
+  set F : ℝ → ℝ≥0∞ := fun y => ENNReal.ofReal y * g y with hFdef
+  have hof : Measurable fun y : ℝ => ENNReal.ofReal y := ENNReal.continuous_ofReal.measurable
+  have hFm : Measurable F := hof.mul hg
+  -- Schritt 1: als lintegral über den Pushforward
+  have h1 : (∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) * g (Real.exp x))
+      = ∫⁻ z in volume.map Real.exp, F z := by
+    rw [lintegral_map hFm Real.measurable_exp]
+  -- Schritt 2: Support des Pushforwards liegt in Ioi 0
+  have hsupp : (volume.map Real.exp) (Set.Ioi (0:ℝ))ᶜ = 0 := by
+    rw [Measure.map_apply Real.measurable_exp measurableSet_Ioi.compl,
+      show Real.exp ⁻¹' (Set.Ioi (0:ℝ))ᶜ = (∅ : Set ℝ) from by
+        ext x; simp [Set.mem_compl_iff, not_not_intro (Real.exp_pos x)],
+      Measure.empty]
+  have h2 : ∫⁻ z in volume.map Real.exp, F z
+      = ∫⁻ z in (volume.map Real.exp).restrict (Set.Ioi (0:ℝ)), F z := by
+    rw [Measure.add_restrict (volume.map Real.exp) (Set.Ioi (0:ℝ)),
+      lintegral_add_measure, Measure.restrict_zero_set hsupp,
+      lintegral_zero_measure, add_zero]
+  -- Schritt 3: Dichte einsetzen
+  rw [h1, h2, map_exp_volume_eq]
+  -- Schritt 4: lintegral unter withDensity wird Produkt
+  rw [lintegral_withDensity_eq_lintegral_mul volume (f := fun r => ENNReal.ofReal r⁻¹)
+    (by exact ENNReal.continuous_ofReal.measurable.comp measurable_inv) hFm]
+  -- Schritt 5: punktweise Vereinfachung auf Ioi 0
+  rw [setLIntegral_congr_fun measurableSet_Ioi (fun r hr => by
+    show ENNReal.ofReal r⁻¹ * (ENNReal.ofReal r * g r) = g r
+    rw [ENNReal.mul_assoc, ENNReal.ofReal_mul (by exact neg_nonpos.mpr (by linarith [hr])),
+      Real.inv_mul_cancel₀ hr.ne', ENNReal.ofReal_one, one_mul])]
+
+/-- Die Liouville-Isometrie:  u(x) = e^(x/2) · u₀(eˣ) ist unitär
+L²((0,∞), dr) → L²(ℝ, dx). -/
+theorem liouville_isometry (u : ℝ → ℝ) (hu : Measurable u) :
+    (∫⁻ x : ℝ, ENNReal.ofReal ((Real.exp (x/2) * u (Real.exp x))^2))
+      = ∫⁻ r in Set.Ioi (0:ℝ), ENNReal.ofReal ((u r)^2) := by
+  have hpoint : ∀ x : ℝ,
+      ENNReal.ofReal ((Real.exp (x/2) * u (Real.exp x))^2)
+        = ENNReal.ofReal (Real.exp x) * ENNReal.ofReal ((u (Real.exp x))^2) := by
+    intro x
+    rw [← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+    rw [mul_sq]
+    have hxx : Real.exp (x/2) * Real.exp (x/2) = Real.exp x := by
+      rw [← Real.exp_add]; congr 1; ring
+    rw [hxx]
+  have key := lintegral_exp_pullback (fun r => ENNReal.ofReal ((u r)^2))
+    (ENNReal.continuous_ofReal.measurable.comp (hu.pow 2))
+  calc (∫⁻ x : ℝ, ENNReal.ofReal ((Real.exp (x/2) * u (Real.exp x))^2))
+      = ∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) * (fun r => ENNReal.ofReal ((u r)^2)) (Real.exp x) :=
+        lintegral_congr (fun x => hpoint x)
+    _ = ∫⁻ r in Set.Ioi (0:ℝ), ENNReal.ofReal ((u r)^2) := key
+
+end RadialP0

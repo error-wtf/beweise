@@ -1,0 +1,71 @@
+# RadialP0.lean
+
+- Quelle: [eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean](../../eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean)
+- Herkunft im Arbeitsbestand: `physics/math-revision.TiPD2jlh/lean/replay.9t0Ykk8r/RadialP0.lean`; Zuordnung: SSZ-Bezug: radiale-transformation.
+- SHA-256: `79f4766876d12de914c734dda9c4cd2cd544028e1e4a9f58676ffbbe5ef819a5`; Arbeitsstand (mtime, UTC): `2026-11-24T14:17:51.933201+00:00`.
+- Git-Metadaten für die exakten Bytes: kein identischer Git-Blob mit Datierung in der geprüften Pfadhistorie belegt.
+- Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
+- Importzeilen: `Mathlib.MeasureTheory.Function.JacobianOneDim`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`
+- Namespace-Zeilen: `RadialP0`
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).
+
+## Fachliche Einordnung
+
+Historische Varianten der radialen Normintegral-Identität. Rechenstand und Variablendefinitionen gelten jeweils für genau diese Datei; der aktuelle Replay der Differentialidentität bestätigt keine alte Fassung automatisch.
+
+## Einzelaussagen
+
+### `measurable_rho` · lemma
+
+[Original, Zeile 32](../../eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean#L32). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+private lemma measurable_rho : Measurable fun r : ℝ => ENNReal.ofReal r⁻¹
+```
+
+Im Beweisskript sichtbar: `by_cases` (führt eine Fallunterscheidung durch); `simp` (normalisiert mit Simp-Regeln und den angegebenen Zusätzen); `rw` (schreibt mit angegebenen Gleichheiten um); `exact` (übergibt einen expliziten Beweisterm).
+
+### `map_exp_volume_eq` · theorem
+
+[Original, Zeile 54](../../eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean#L54). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem map_exp_volume_eq :
+    (volume : Measure ℝ).map Real.exp
+      = (volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r⁻¹)
+```
+
+Im Beweisskript sichtbar: `rw` (schreibt mit angegebenen Gleichheiten um); `apply` (reduziert das Ziel auf die Prämissen eines Beweisterms); `intro` (führt Voraussetzungen oder gebundene Variablen ein); `constructor` (zerlegt das Ziel über seine Konstruktoren); `exact` (übergibt einen expliziten Beweisterm).
+
+### `lintegral_exp_pullback` · theorem
+
+[Original, Zeile 83](../../eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean#L83). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem lintegral_exp_pullback (g : ℝ → ℝ≥0∞) (hg : Measurable g) :
+    (∫⁻ x : ℝ, ENNReal.ofReal (Real.exp x) * g (Real.exp x))
+      = ∫⁻ r in Set.Ioi (0:ℝ), g r
+```
+
+Im Beweisskript sichtbar: `rw` (schreibt mit angegebenen Gleichheiten um); `ext` (reduziert Gleichheit auf komponentenweise Gleichheit); `simp` (normalisiert mit Simp-Regeln und den angegebenen Zusätzen).
+
+### `liouville_isometry` · theorem
+
+[Original, Zeile 119](../../eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean#L119). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem liouville_isometry (u : ℝ → ℝ) (hu : Measurable u) :
+    (∫⁻ x : ℝ, ENNReal.ofReal ((Real.exp (x/2) * u (Real.exp x))^2))
+      = ∫⁻ r in Set.Ioi (0:ℝ), ENNReal.ofReal ((u r)^2)
+```
+
+Im Beweisskript sichtbar: `convert` (stellt Beweisterm und Ziel gegenüber und erzeugt verbleibende Gleichheitsziele); `exact` (übergibt einen expliziten Beweisterm); `intro` (führt Voraussetzungen oder gebundene Variablen ein); `rw` (schreibt mit angegebenen Gleichheiten um); `ring` (normalisiert Polynomidentitäten); `calc` (verkettet Gleichheiten oder Ungleichungen).
+
+## Methodengrenze
+
+Quelltextindex, kein Lean-Parser: Bindungen aus dem Modulkontext, Makros, generierte und mehrzeilig ungewöhnlich formatierte Deklarationen können vom Index abweichen. Die Originaldatei bleibt maßgeblich; die Taktikliste ist kein formaler Abhängigkeitsbeweis.

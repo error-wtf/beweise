@@ -6,7 +6,7 @@
 
 Erfasst: 101 Verzeichnisse, 90 äußere Container, 51 byteverschiedene geprüfte verschachtelte Container (1178 Fundstellen).
 
-Ungeöffnet: 1 großer äußerer TAR-Container, 317 verschachtelte Fundstellen in TAR-Eltern und 1 verschachtelter Container über der Größen-/Formatgrenze; 6 weitere Archivmitglieder auf tieferer Ebene in den eindeutigen verschachtelten Containern. Mehrfachfunde sind möglich. Deshalb keine Vollständigkeitszusage über alle Archive, fremde Rechner oder alle Git-Historien.
+Im ersten Lauf ungeöffnet: 1 großer äußerer TAR-Container, 317 verschachtelte Fundstellen in TAR-Eltern und 1 verschachtelter Container über der Größen-/Formatgrenze; 6 weitere Archivmitglieder auf tieferer Ebene in den eindeutigen verschachtelten Containern. Die [separate TAR-Nachprüfung](SSZ-VERWANDT-REGISTER.md) erfasst inzwischen den großen Container und eine zusätzliche passende Archivebene in den TAR-Eltern. Keine Vollständigkeitszusage über alle Archive, fremde Rechner oder alle Git-Historien.
 
 Im Vorauswahlkorpus nicht übernommen: 61 Hashes. Gründe (können sich überschneiden): `OUT_OF_SCOPE_MIXED` 38, `OUT_OF_SCOPE_RH` 15, `SEPARATE_RH` 4, `THIRD_PARTY_UNCLEARED` 4. Bibliotheks-/Build-Verzeichnisse wurden nicht als eigene Beweisquellen eingelesen.
 

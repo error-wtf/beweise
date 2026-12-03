@@ -1,5 +1,11 @@
 # Änderungen am Archiv
 
+## 03.12.2026 – SSZ-verwandte Beweise und Archivnachtrag
+
+- SSZ-verwandte Mathematik, fachliche Gegenproben sowie Prüf- und Abschlusslogik nach dokumentiertem Bezug erschlossen. Dieselben Bytes werden verknüpft; historische Varianten bleiben getrennt.
+- Vier Quellreplays und 15 transitive Axiomabfragen belegt. Der erste Rindler-Readback hatte einen Parserfehler bei einem mehrzeiligen Axiomblock; korrigiert an den unveränderten Logs, ohne Quell- oder Buildänderung.
+- Zuvor ausgesparten großen SSZ-TAR und eine zusätzliche Ebene in den TAR-Eltern geprüft. Keine neue Lean-Bytefassung innerhalb dieser TAR-Nachprüfung.
+
 ## 03.12.2026 – SSZ-Quellen und Beweise
 
 - SSZ-Systematik mit Leseführung, Einzelnachweisen und Hashregister für aktuelle und historische Lean-Fassungen ergänzt. Keine Vermengung mit RH und keine Änderung der SSZ-Originaldateien.

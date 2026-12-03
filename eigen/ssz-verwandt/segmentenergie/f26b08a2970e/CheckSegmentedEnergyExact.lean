@@ -1,0 +1,5 @@
+import SegmentedEnergyExact
+
+#print axioms SegmentedEnergyExact.sum_range_geom
+#print axioms SegmentedEnergyExact.geometric_midpoint_sum
+#print axioms SegmentedEnergyExact.telescoping_potential

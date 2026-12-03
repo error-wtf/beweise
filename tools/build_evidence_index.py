@@ -77,6 +77,14 @@ def evidence_rows():
                    checked_source=rel(project/f'{module}.lean'),sha256=row['source_sha256'],
                    status='SSZ_BUILD_WITH_QUERIES' if row['axioms'] else 'SSZ_BUILD_ONLY',named_axiom_queries=row['axioms'],
                    theorem_inventory=None,receipt=rel(folder/'receipt.json'),log=rel(folder/'logs'/f'{module}.log'),auditor=None)
+    related=run_path(str(ROOT/'tools/verify_ssz_related.py'))
+    folder=related['EVIDENCE']
+    for row in related['verify_replay']():
+        module=row['module']
+        yield dict(run=folder.name,title='SSZ-verwandter Quellreplay',module=module,
+                   checked_source=row['archive_path'],sha256=row['source_sha256'],
+                   status='SSZ_BUILD_WITH_QUERIES',named_axiom_queries=row['axioms'],
+                   theorem_inventory=None,receipt=rel(folder/'receipt.json'),log=rel(folder/f'{module}.log'),auditor=None)
 
 
 def doc_link(path, text):

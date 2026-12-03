@@ -39,9 +39,10 @@ def proof_status_rows(records):
         num=f'; {metric} Theorem-Einträge' if metric is not None else (f'; {len(r["named_axiom_queries"])} Axiomabfragen' if r['named_axiom_queries'] else '')
         detail=' · '.join(f'[{title}](../../{quote(r[key])})' for key,title in [('receipt','Quittung'),('log','Rohlog'),('auditor','Theorem-Typen')] if r[key])
         result.append(f'| {r["title"]} | `{r["status"]}`{num} | [`{r["module"]}`](../../{quote(r["checked_source"])}) | {detail} |')
-    primary=next((r for r in records if r['run'] in {'replay-rh','ssz-portal-v2'}),None)
+    primary=next((r for r in records if r['run'] in {'replay-rh','ssz-portal-v2','ssz-verwandt'}),None)
     if primary and primary['named_axiom_queries']:
-        scope='im vollständigen RH-Replay' if primary['run']=='replay-rh' else 'im SSZ-Portal-V2-Replay'
+        scope={'replay-rh':'im vollständigen RH-Replay','ssz-portal-v2':'im SSZ-Portal-V2-Replay',
+               'ssz-verwandt':'im Replay der SSZ-verwandten Quellen'}[primary['run']]
         result+=['', f'Benannte transitive Axiome {scope} (kein Ersatz für die Signaturprüfung):', '']
         for name,axioms in sorted(primary['named_axiom_queries'].items()):
             result.append(f'- `{name}`: '+(', '.join(f'`{a}`' for a in axioms) if axioms else 'keine')+'.')
@@ -156,6 +157,8 @@ def main():
         if r['source_url']: pagebody.append(f'- [Quellblob am identischen Git-Commit]({r["source_url"]})')
         pagebody.extend(proof_status_rows(exact['evidence']))
         note=manual.get(r['path'],manual.get(name))
+        if not note and r['path'].startswith('eigen/ssz-verwandt/'):
+            note='Funktion im Archiv: [Bezug und Aussagegrenzen](../SSZ-VERWANDT.md). Byteverschiedene Arbeitsstände bleiben getrennt. Nur die Quellen mit ausgewiesenem Replay wurden hier neu geprüft.'
         if not note:
             note=('Die Originalsignaturen und Beweisskripte dieser SSZ-Fassung stehen unten; siehe die [SSZ-Leseführung nach Forschungsstrang](../SSZ.md). '
                   'Ein Vergleich mit einem byteverschiedenen Stand darf gemeinsame Satznamen nicht als Gleichheitsbeleg benutzen.' if r['path'].startswith('eigen/ssz/ergaenzungen/') else

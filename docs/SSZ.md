@@ -5,6 +5,7 @@
 ## Einstieg nach Fragestellung
 
 - **Ein bestimmter Satz:** Der [SSZ-Dateiindex](SSZ-REGISTER.md) verlinkt auf die Einzelmodule. Dort stehen Signaturen, Quellzeilen, Beweisverfahren, Herkunft und verfügbare Prüfbelege. Der Index zählt Dateien und Fassungen, nicht unabhängige mathematische Sätze.
+- **Ein Hilfssatz, Gegenbeispiel oder Vergleichsmodell:** Die [SSZ-verwandte Sammlung](SSZ-VERWANDT.md) deckt bewusst auch angrenzende Arbeitsstände ab, wenn der konkrete SSZ-Bezug aus Bericht oder Import nachweisbar ist.
 - **Ein konkreter Versionsstand:** Das [SSZ-Quellenregister](../register/ssz-provenienz.json) führt bytegleiche Fundstellen zusammen und unterscheidet Arbeitsbaum, Container und frühere Inhaltsbank. mtime, TAR- und ZIP-Zeiten belegen keinen Schöpfungstag; bei ZIP ist die Zeitzone nicht aus dem Eintrag ableitbar.
 - **Ein tatsächlicher Lauf:** [Prüfstatus](PRUEFSTATUS.md), [Mathverify](MATHVERIFY.md) und die [Portal-V2-Quittung](../evidence/ssz-portal-v2/receipt.json) zeigen den konkreten Build-Kontext. Andere Fassungen erhalten nicht durch Namensgleichheit denselben Status.
 - **Autorenschaft und Rechte:** Die Sammlung dokumentiert die eigenen SSZ-Arbeitsstände von Carmen Casu und Lino Casu. Historische Namensformen und Rollen bleiben erhalten. Was sich nicht einem einzelnen Menschen zuordnen lässt, bleibt Projektzuordnung. Die [Lizenzübersicht](LIZENZEN.md) gilt für die hier übernommenen eigenen Texte; Bibliotheken oder Forschung Dritter werden nicht als Eigenwerk übernommen.
