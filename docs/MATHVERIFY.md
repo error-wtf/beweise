@@ -1,6 +1,8 @@
-# Mathverify – vollständiger Projektstand
+# Mathverify – vollständige Quellenkopie, laufende Forschung
 
 [Alle Module mit Einzelnachweisen](../projekte/mathverify/MODULE.md) · [Provenienz je Datei](../projekte/mathverify/PROVENIENZ.json)
+
+**Under construction.** Vollständig ist die Kopie des erfassten Projektstands, nicht die Beweisarbeit. Offene Beweisversuche und fehlgeschlagene Läufe bleiben als solche erkennbar. Beweise oder Widerlegungen werden erst nach Prüfung ergänzt; frühere Fassungen bleiben erhalten.
 
 ## Was vollständig enthalten ist
 

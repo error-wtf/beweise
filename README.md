@@ -1,6 +1,10 @@
 # beweise – Lean-Archiv von Carmen Casu und Lino Casu
 
-Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabhängige Fremdarbeiten an einem Ort zusammen. Sie ist **kein eigener Beweis der Riemannschen Vermutung**. Unsere RH-/Volterra-Arbeit und SSZ bleiben getrennte Forschungsstränge; Alpöges publizierter RH-/GRH-Beweis ist keine eigene Arbeit.
+> **Under construction – Forschungsarchiv im Aufbau.**
+>
+> Unsere Forschung ist nicht abgeschlossen. Hier stehen geprüfte Teilergebnisse neben offenen Fragen, vorläufigen Beweisversuchen und bekannten Fehlschlägen. Weitere Beweise, Gegenbeispiele und Widerlegungen werden mit Belegen ergänzt, sobald sie vorliegen und geprüft sind. Bis dahin bleiben offene Aussagen als offen gekennzeichnet.
+
+Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabhängige Fremdarbeiten an einem Ort zusammen. Sie ist **kein eigener Beweis der Riemannschen Vermutung**. Unsere RH-/Volterra-Arbeit und SSZ bleiben getrennte Forschungsstränge. Der Arbeitsstand dieses Archivs ändert nichts am getrennt dokumentierten Status von Alpöges publiziertem RH-/GRH-Beweis.
 
 ## Einstieg
 

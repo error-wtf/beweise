@@ -2,6 +2,8 @@
 
 Stand der Sammlung: 03.12.2026. Abgrenzung: private GitHub-Sammlung, keine Änderung der Originalrepositorien, keine Neuinterpretation eingefrorener SSZ-Forschung.
 
+**Under construction.** Die Abnahmekriterien unten beschreiben das Archiv und die bisherigen Prüfungen, keinen Abschluss der Forschung. Eine vollständige Quellenkopie kann offene, bedingte oder fehlerhafte Beweisversuche enthalten. Für offene Aussagen folgen Beweise oder Widerlegungen als nachvollziehbare Nachträge, wenn die Belege dafür vorliegen. Ein nicht bestandener Lean-Lauf allein ist keine Widerlegung; eine bedingte Reduktion allein kein Beweis der Zielaussage.
+
 | Ziel | Prüfbarkeit |
 |---|---|
 | Lokale Fundstellen ohne Zusammenwerfen verschiedener Fassungen | `register/historische-fundstellen.tsv`: Fundstelle plus SHA-256, separat vom Quelltext; Summenabgleich gegen `register/abdeckung.json`. |
