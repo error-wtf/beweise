@@ -1,0 +1,6 @@
+import SSZProfileComparison
+#print axioms SSZProfileComparison.direct_deriv
+#print axioms SSZProfileComparison.inverse_decreasing
+#print axioms SSZProfileComparison.direct_increasing
+#print axioms SSZProfileComparison.same_iff_unit
+#print axioms SSZProfileComparison.wrong_gradient_positive

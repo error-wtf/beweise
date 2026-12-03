@@ -17,6 +17,7 @@ python3 -IB tools/build_evidence_index.py
 python3 -IB tools/build_catalogue.py
 python3 -IB tools/build_mathverify_catalogue.py
 python3 -IB tools/build_rh_roadmap.py
+python3 -IB tools/build_ssz_index.py
 ```
 
 Diese Befehle ändern ausschließlich die von den Generatoren verantworteten Indexdateien und Seiten. Individuelle fachliche Einordnungen zu eigenen Modulen stehen in `docs/module-einordnung.tsv`, nicht in den generierten Markdown-Dateien. Die Ablage `quellen/` enthält bewusst unveränderte Dokumente, die auf ihren Ursprungskontext verweisen können. Der [RH-Forschungsindex](RH-FORSCHUNGSINDEX.md) löst eindeutige Querverweise für dieses Archiv auf, ohne vertrauliche oder nicht freigegebene Arbeitsunterlagen zu kopieren.

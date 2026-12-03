@@ -1,0 +1,9 @@
+import SSZProfileDisambiguation
+
+#print axioms SSZProfileDisambiguation.inverse_deriv
+#print axioms SSZProfileDisambiguation.direct_deriv
+#print axioms SSZProfileDisambiguation.inverse_decreasing
+#print axioms SSZProfileDisambiguation.direct_increasing
+#print axioms SSZProfileDisambiguation.same_iff_unit
+#print axioms SSZProfileDisambiguation.wrong_gradient_positive
+#print axioms SSZProfileDisambiguation.physical_inverse_gradient

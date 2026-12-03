@@ -1,0 +1,2 @@
+import E067MasonAlgebra
+#print axioms E067MasonAlgebra.direct_solve_iff

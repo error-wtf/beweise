@@ -6612,6 +6612,5176 @@
     ]
   },
   {
+    "source": "eigen/ssz/ergaenzungen/abschluss/309415bfd2d1/ClosureEvaluatorSoundness.lean",
+    "sha256": "309415bfd2d1aa28a5b5d3e7973cf51029a3011e4307ae0f5083dffce0dc4c7f",
+    "page": "docs/module/ssz__ergaenzungen__abschluss__309415bfd2d1__ClosureEvaluatorSoundness.md",
+    "imports_lexical": [],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "missing_result_blocks",
+        "line": 79,
+        "signature": "theorem missing_result_blocks {declared : String → Bool}\n    {deps : String → List String} {results : String → Option GRes}\n    {tree : Nat} {g : String}\n    (h : results g = none) :\n    gateVerdict declared deps results tree g = true",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "unknown_blocks",
+        "line": 88,
+        "signature": "theorem unknown_blocks {declared : String → Bool}\n    {deps : String → List String} {results : String → Option GRes}\n    {tree : Nat} {g : String} {ts : Option Nat}\n    (h : results g = some ⟨GStatus.unknown, ts⟩) :\n    gateVerdict declared deps results tree g = true",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "stale_evidence_blocks",
+        "line": 97,
+        "signature": "theorem stale_evidence_blocks {declared : String → Bool}\n    {deps : String → List String} {results : String → Option GRes}\n    {g : String}\n    (h : results g = some ⟨GStatus.pass, some 5⟩) :\n    gateVerdict declared deps results 7 g = true",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "dep_fail_blocks",
+        "line": 106,
+        "signature": "theorem dep_fail_blocks {declared : String → Bool}\n    {deps : String → List String} {results : String → Option GRes}\n    {tree : Nat} {g d : String}\n    (hrg : results g = some ⟨GStatus.pass, some tree⟩)\n    (hdeps : deps g = [d])\n    (hdecl : declared d = true)\n    (hrd : results d = some ⟨GStatus.fail, none⟩) :\n    gateVerdict declared deps results tree g = true",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "undeclared_dep_blocks",
+        "line": 119,
+        "signature": "theorem undeclared_dep_blocks {declared : String → Bool}\n    {deps : String → List String} {results : String → Option GRes}\n    {g d : String}\n    (hrg : results g = some ⟨GStatus.pass, some 5⟩)\n    (hdeps : deps g = [d])\n    (hdecl : declared d = false)\n    (hrd : results d = none) :\n    gateVerdict declared deps results 5 g = true",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "missing_result_breaks_closure",
+        "line": 131,
+        "signature": "theorem missing_result_breaks_closure {declared : String → Bool}\n    {deps : String → List String} {results : String → Option GRes}\n    {tree : Nat} {g : String} {ids : List String}\n    (hres : results g = none) (hg : g ∈ ids)\n    (h : closurePass declared ids deps results tree = true) :\n    False",
+        "tactics": [
+          "simpa",
+          "exact",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "closure_pass_implies_genuine",
+        "line": 152,
+        "signature": "theorem closure_pass_implies_genuine {declared : String → Bool}\n    {deps : String → List String} {results : String → Option GRes}\n    {tree : Nat} {g : String} {ids : List String}\n    (h : closurePass declared ids deps results tree = true)\n    (hg : g ∈ ids) :\n    ∃ t, results g = some (GRes.mk GStatus.pass (some t)) ∧ t = tree",
+        "tactics": [
+          "simpa",
+          "exact",
+          "simp",
+          "rfl",
+          "intro",
+          "subst"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/abschluss/497d7a3da03d/ClosureEvidence.lean",
+    "sha256": "497d7a3da03d9e78711730fe24c91693c2d02bff7ab0b983f6dc588b9baf8dd0",
+    "page": "docs/module/ssz__ergaenzungen__abschluss__497d7a3da03d__ClosureEvidence.md",
+    "imports_lexical": [
+      "Init"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "ready_iff",
+        "line": 13,
+        "signature": "theorem ready_iff (summary : Bool) (tests deps : List α)\n    (result : α → Option Bool) (prior : α → Bool) :\n    nodeReady summary tests deps result prior = true ↔\n      summary = true ∧ tests ≠ [] ∧ (∀ key ∈ tests, result key = some true) ∧\n      (∀ key ∈ deps, prior key = true)",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reject_missing_test",
+        "line": 20,
+        "signature": "theorem reject_missing_test (summary : Bool) (tests deps : List α)\n    (result : α → Option Bool) (prior : α → Bool) {key : α}\n    (registered : key ∈ tests) (missing : result key = none) :\n    nodeReady summary tests deps result prior = false",
+        "tactics": [
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reject_failed_dependency",
+        "line": 30,
+        "signature": "theorem reject_failed_dependency (summary : Bool) (tests deps : List α)\n    (result : α → Option Bool) (prior : α → Bool) {key : α}\n    (required : key ∈ deps) (failed : prior key = false) :\n    nodeReady summary tests deps result prior = false",
+        "tactics": [
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:40>",
+        "line": 40,
+        "signature": "example : nodeReady true [0] [1] (fun _ : Nat => some true) (fun _ => true) = true",
+        "tactics": [
+          "rfl"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:41>",
+        "line": 41,
+        "signature": "example : nodeReady true ([] : List Nat) [] (fun _ => some true) (fun _ => true) = false",
+        "tactics": [
+          "rfl"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/abschluss/84764591a798/RecursiveOperatorClosure.lean",
+    "sha256": "84764591a798790271a013eb8e791b5729f8121915f3cd74b48727da99de9cb3",
+    "page": "docs/module/ssz__ergaenzungen__abschluss__84764591a798__RecursiveOperatorClosure.md",
+    "imports_lexical": [
+      "Mathlib.Topology.MetricSpace.Contracting",
+      "Mathlib.Topology.UniformSpace.Real"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "solver_existence_unique",
+        "line": 56,
+        "signature": "theorem solver_existence_unique [Nonempty α] [CompleteSpace α]\n    (hf : ContractingWith K f) : ∃! x : α, IsFixedPt f x",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "solver_tendsto",
+        "line": 63,
+        "signature": "theorem solver_tendsto [Nonempty α] [CompleteSpace α]\n    (hf : ContractingWith K f) (x : α) :\n    Tendsto (fun n : ℕ => f^[n] x) atTop (nhds (ContractingWith.fixedPoint f hf))",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "truncation_bound",
+        "line": 73,
+        "signature": "theorem truncation_bound [Nonempty α] [CompleteSpace α]\n    (hf : ContractingWith K f) (x : α) (n : ℕ) :\n    dist (f^[n] x) (ContractingWith.fixedPoint f hf) ≤\n      (dist x (f x) : ℝ) * (K : ℝ) ^ n / (1 - K)",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "truncation_step_contracts",
+        "line": 82,
+        "signature": "theorem truncation_step_contracts [Nonempty α] [CompleteSpace α]\n    (hf : ContractingWith K f) (x : α) (n : ℕ) :\n    dist (f^[n + 1] x) (ContractingWith.fixedPoint f hf) ≤\n      K * dist (f^[n] x) (ContractingWith.fixedPoint f hf)",
+        "tactics": [
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "residual_bound",
+        "line": 98,
+        "signature": "theorem residual_bound (hf : ContractingWith K f) (x : α) (n : ℕ) :\n    dist (f^[n] x) (f^[n + 1] x) ≤ (dist x (f x) : ℝ) * (K : ℝ) ^ n",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "counterexample_without_strictness",
+        "line": 109,
+        "signature": "theorem counterexample_without_strictness :\n    LipschitzWith (1 : ℝ≥0) (fun x : ℝ => x + 1) ∧\n      ¬ ∃ x : ℝ, IsFixedPt (fun x : ℝ => x + 1) x",
+        "tactics": [
+          "rw",
+          "simp",
+          "ring",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "contractingWith_affine",
+        "line": 125,
+        "signature": "theorem contractingWith_affine (a b : ℝ) (h : |a| < 1) :\n    ContractingWith ⟨|a|, abs_nonneg a⟩ (fun x : ℝ => a * x + b)",
+        "tactics": [
+          "rw",
+          "ring",
+          "rfl",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "affine_isFixedPt",
+        "line": 136,
+        "signature": "theorem affine_isFixedPt (a b : ℝ) (h : |a| < 1) :\n    IsFixedPt (fun x : ℝ => a * x + b) (b / (1 - a))",
+        "tactics": [
+          "simp",
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "affine_fixedPoint_eq",
+        "line": 144,
+        "signature": "theorem affine_fixedPoint_eq (a b : ℝ) (h : |a| < 1) :\n    ContractingWith.fixedPoint (fun x : ℝ => a * x + b) (contractingWith_affine a b h)\n      = b / (1 - a)",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "affine_closure_tendsto",
+        "line": 151,
+        "signature": "theorem affine_closure_tendsto (a b x₀ : ℝ) (h : |a| < 1) :\n    Tendsto (fun n : ℕ => (fun x : ℝ => a * x + b)^[n] x₀) atTop (nhds (b / (1 - a)))",
+        "tactics": [
+          "rwa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "normalized_closure_tendsto",
+        "line": 163,
+        "signature": "theorem normalized_closure_tendsto (sigma beta : ℝ) (habs : |sigma| = 1)\n    (hbeta : 0 ≤ beta) (hlt : beta < 1) :\n    Tendsto (fun n : ℕ => (fun x : ℝ => sigma * beta * x + 1)^[n] 0)\n      atTop (nhds (1 / (1 - sigma * beta)))",
+        "tactics": [
+          "rw",
+          "linarith",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "normalized_closure_fixedPoint",
+        "line": 173,
+        "signature": "theorem normalized_closure_fixedPoint (sigma beta : ℝ) (habs : |sigma| = 1)\n    (hbeta : 0 ≤ beta) (hlt : beta < 1) :\n    ContractingWith.fixedPoint (fun x : ℝ => sigma * beta * x + 1)\n      (contractingWith_affine (sigma * beta) 1 (by\n        rw [abs_mul, habs, abs_of_nonneg hbeta]\n        linarith)) = 1 / (1 - sigma * beta)",
+        "tactics": [
+          "rw",
+          "linarith",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/abschluss/8702c2c14213/ClosureEvidence.lean",
+    "sha256": "8702c2c142137ee08be8828d79955676bdb8dac0f6c9cfd644fa635c90ef41b9",
+    "page": "docs/module/ssz__ergaenzungen__abschluss__8702c2c14213__ClosureEvidence.md",
+    "imports_lexical": [
+      "Init"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "ready_iff",
+        "line": 13,
+        "signature": "theorem ready_iff (summary : Bool) (tests deps : List α)\n    (result : α → Option Bool) (prior : α → Bool) :\n    nodeReady summary tests deps result prior = true ↔\n      summary = true ∧ tests ≠ [] ∧ (∀ key ∈ tests, result key = some true) ∧\n      (∀ key ∈ deps, prior key = true)",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reject_missing_test",
+        "line": 20,
+        "signature": "theorem reject_missing_test (summary : Bool) (tests deps : List α)\n    (result : α → Option Bool) (prior : α → Bool) {key : α}\n    (registered : key ∈ tests) (missing : result key = none) :\n    nodeReady summary tests deps result prior = false",
+        "tactics": [
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reject_failed_dependency",
+        "line": 30,
+        "signature": "theorem reject_failed_dependency (summary : Bool) (tests deps : List α)\n    (result : α → Option Bool) (prior : α → Bool) {key : α}\n    (required : key ∈ deps) (failed : prior key = false) :\n    nodeReady summary tests deps result prior = false",
+        "tactics": [
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:40>",
+        "line": 40,
+        "signature": "example : nodeReady true [0] [1] (fun _ : Nat => some true) (fun _ => true) = true",
+        "tactics": [
+          "rfl"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:41>",
+        "line": 41,
+        "signature": "example : nodeReady true ([] : List Nat) [] (fun _ => some true) (fun _ => true) = false",
+        "tactics": [
+          "rfl"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "member_ready_iff",
+        "line": 52,
+        "signature": "theorem member_ready_iff (expected : String) (receipt : Option String) (priorReady : Bool) :\n    memberReady expected receipt priorReady = true ↔ receipt = some expected ∧ priorReady = true",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/arbeitsfassungen/14b7f8e14ab0/CheckScope.lean",
+    "sha256": "14b7f8e14ab09fe1cb52cb7aac727fda405ec2561330d9d8996e2f3f15940541",
+    "page": "docs/module/ssz__ergaenzungen__arbeitsfassungen__14b7f8e14ab0__CheckScope.md",
+    "imports_lexical": [
+      "SSZCounterexamples",
+      "TraversalRecurrenceScope"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:6>",
+        "line": 6,
+        "signature": "example : (∀ w kr : ℝ, anisotropic w kr 0 0 = metric w kr 0 0) ∧\n    metric 1 0 1 0 = 0 ∧ anisotropic 1 0 1 0 ≠ 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:9>",
+        "line": 9,
+        "signature": "example : (∀ x y t : ℝ, coupledForm (x+t) (y-t) = coupledForm x y) ∧\n    coupledForm 0 1 ≠ coupledForm 0 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:12>",
+        "line": 12,
+        "signature": "example : (∀ x y : ℝ, sqNorm (step (1/2) (x,y)) = sqNorm (x,y)) → False",
+        "tactics": [
+          "intro",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:17>",
+        "line": 17,
+        "signature": "example (n : ℕ) : (step 1)^[n] ((1,0) : ℝ × ℝ) = ((n : ℝ)+1, (n : ℝ))",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/arbeitsfassungen/3321134e4598/SSZCounterexamples.lean",
+    "sha256": "3321134e4598de89b3557e14b3f9692850ff6415184a0e022f802df13d8a17ae",
+    "page": "docs/module/ssz__ergaenzungen__arbeitsfassungen__3321134e4598__SSZCounterexamples.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "radial_not_full_cone",
+        "line": 9,
+        "signature": "theorem radial_not_full_cone : (∀ w kr : ℝ, anisotropic w kr 0 0 = metric w kr 0 0) ∧\n    metric 1 0 1 0 = 0 ∧ anisotropic 1 0 1 0 ≠ 0",
+        "tactics": [
+          "constructor",
+          "intro",
+          "simp",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "diagonal_is_not_dof_count",
+        "line": 19,
+        "signature": "theorem diagonal_is_not_dof_count : (∀ x y t : ℝ, coupledForm (x+t) (y-t) = coupledForm x y) ∧\n    coupledForm 0 1 ≠ coupledForm 0 0",
+        "tactics": [
+          "constructor",
+          "intro",
+          "ring",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "positive_diagonal_indefinite",
+        "line": 29,
+        "signature": "theorem positive_diagonal_indefinite : 0 < kinetic 1 0 ∧ 0 < kinetic 0 1 ∧ kinetic 1 (-1) < 0",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "real_root_defective",
+        "line": 33,
+        "signature": "theorem real_root_defective :\n    (∀ l : ℝ, (1-l)^2 = 0 ↔ l = 1) ∧\n    (∀ l x y : ℝ, (x,y) ≠ (0,0) → x+y = l*x → y = l*y → l = 1 ∧ y = 0)",
+        "tactics": [
+          "constructor",
+          "intro",
+          "linarith",
+          "norm_num",
+          "by_cases",
+          "simp",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/arbeitsfassungen/7f25b30974f7/Positive.lean",
+    "sha256": "7f25b30974f7fd1dd3be10e66f0abf9981a2e094402944708a4052ea1e81ea3b",
+    "page": "docs/module/ssz__ergaenzungen__arbeitsfassungen__7f25b30974f7__Positive.md",
+    "imports_lexical": [
+      "E067_LEAN_B_Reduction"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:3>",
+        "line": 3,
+        "signature": "example : P22 1 2 3 4 = 0",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:4>",
+        "line": 4,
+        "signature": "example : (1 : Matrix (Fin 3) (Fin 3) ℝ)⁻¹ * ((5:ℝ) • 1) = (5:ℝ) • 1",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/arbeitsfassungen/cd37e8883df5/RayleighCoverBounds.lean",
+    "sha256": "cd37e8883df5d09a9ac5daea73ae479716efdb3c0d6443db6f6a0f3271db05c9",
+    "page": "docs/module/ssz__ergaenzungen__arbeitsfassungen__cd37e8883df5__RayleighCoverBounds.md",
+    "imports_lexical": [
+      "ContinuousSpectralCertificate"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "lower_of_cover",
+        "line": 12,
+        "signature": "theorem lower_of_cover (A : E →L[ℝ] E) {G : Finset E} {b L h : ℝ}\n    (hne : ∃ w : E, ‖w‖ = 1) (hL : 0 ≤ L)\n    (hunit : ∀ g ∈ G, ‖g‖ = 1)\n    (hcover : ∀ w : E, ‖w‖ = 1 → ∃ g ∈ G, dist w g ≤ h)\n    (hLip : ∀ w g : E, ‖w‖ = 1 → ‖g‖ = 1 →\n      |⟪w, A w⟫_ℝ - ⟪g, A g⟫_ℝ| ≤ L * dist w g)\n    (lower : ∀ g ∈ G, b ≤ ⟪g, A g⟫_ℝ) :\n    b - L * h ≤ rayleighMin A",
+        "tactics": [
+          "rfl",
+          "rw",
+          "linarith"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/arbeitsfassungen/e73b79cbf7a7/Negative.lean",
+    "sha256": "e73b79cbf7a755a651cb53f9a334a0524ebd6cc2858a73a12e36faef8a5090e9",
+    "page": "docs/module/ssz__ergaenzungen__arbeitsfassungen__e73b79cbf7a7__Negative.md",
+    "imports_lexical": [
+      "E067_LEAN_B_Reduction"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:3>",
+        "line": 3,
+        "signature": "example : P22 0 2 3 4 = 0",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/0ede83fedc94/probe1.lean",
+    "sha256": "0ede83fedc9499f0821a5dd1bc167b590e890447d7678c4339046021ed2bc72b",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__0ede83fedc94__probe1.md",
+    "imports_lexical": [
+      "rank2_main"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/107cd7d527d4/dn_closure.lean",
+    "sha256": "107cd7d527d4803c466532010e9bebd7effeb8c4f491b2278e2a2a2f5da0aff8",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__107cd7d527d4__dn_closure.md",
+    "imports_lexical": [
+      "rank2_main",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "lemma",
+        "name": "exp_arg_pos_lt_two",
+        "line": 40,
+        "signature": "lemma exp_arg_pos_lt_two (u r : ℝ) (hr : r ≠ 0) (hpos : 0 < u / r) :\n    0 < 2 - Real.exp (-u / r)",
+        "tactics": [
+          "ring",
+          "rw",
+          "linarith",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "bigD_deriv_u",
+        "line": 51,
+        "signature": "theorem bigD_deriv_u (u r : ℝ) (hr : r ≠ 0) (hpos : 0 < u / r) :\n    HasDerivAt (fun t => bigD t r) (cD u r) u",
+        "tactics": [
+          "field_simp",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "bigN_deriv_w",
+        "line": 70,
+        "signature": "theorem bigN_deriv_w (w r : ℝ) :\n    HasDerivAt (fun t => bigN t r) (cN w r) w",
+        "tactics": [
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_D",
+        "line": 82,
+        "signature": "theorem fderiv_D (rs φ r : ℝ) (hr : r ≠ 0) (hpos : 0 < φ * rs / r) :\n    HasFDerivAt (fun p : ℝ × ℝ => bigD (p.2 * p.1) r)\n      ((cD (φ * rs) r) • (prodCovector rs φ)) (rs, φ)",
+        "tactics": [
+          "ext",
+          "simp",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_N",
+        "line": 98,
+        "signature": "theorem fderiv_N (rs φ r : ℝ) (hrs : rs ≠ 0) :\n    HasFDerivAt (fun p : ℝ × ℝ => bigN (p.2 / p.1) r)\n      ((cN (φ / rs) r) • (wCovector rs φ)) (rs, φ)",
+        "tactics": [
+          "ext",
+          "simp",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_DN",
+        "line": 114,
+        "signature": "theorem fderiv_DN (rs φ r : ℝ) (hrs : rs ≠ 0) (hr : r ≠ 0) (hpos : 0 < φ * rs / r) :\n    HasFDerivAt (fun p : ℝ × ℝ => (bigD (p.2 * p.1) r, bigN (p.2 / p.1) r))\n      (((cD (φ * rs) r) • (prodCovector rs φ)).prod\n       ((cN (φ / rs) r) • (wCovector rs φ)))\n      (rs, φ)",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "cD_mul_cN",
+        "line": 130,
+        "signature": "lemma cD_mul_cN (u w r : ℝ) (hr : r ≠ 0) (hne : 2 - Real.exp (-u / r) ≠ 0) :\n    cD u r * cN w r\n      = -(Real.exp (-u / r - w * r) / (2 - Real.exp (-u / r)) ^ 2)",
+        "tactics": [
+          "ring",
+          "rw",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "detDN_value",
+        "line": 144,
+        "signature": "theorem detDN_value (rs φ r : ℝ) (hrs : rs ≠ 0) (hφ : φ ≠ 0) (hr : r ≠ 0)\n    (hpos : 0 < φ * rs / r) :\n    detDN rs φ r ≠ 0 ∧\n    detDN rs φ r\n      = (2 * φ / rs) * (cD (φ * rs) r * cN (φ / rs) r)",
+        "tactics": [
+          "constructor",
+          "exact",
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/36fe31df1caf/probe4.lean",
+    "sha256": "36fe31df1caf88fdab74db49cdc9dad6035f72d98228aee6bd58fe9fb565d44f",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__36fe31df1caf__probe4.md",
+    "imports_lexical": [
+      "rank2_main",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:10>",
+        "line": 10,
+        "signature": "example (x : ℝ) (hx : x ≠ 0) : HasDerivAt (fun y => y⁻¹) (-(x^2)⁻¹) x",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/4729d786aead/nogo_stack.lean",
+    "sha256": "4729d786aead08dee6d2bc0bab0fe36649c73e6ce3feeeeffdee86cfa978174f",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__4729d786aead__nogo_stack.md",
+    "imports_lexical": [
+      "dn_closure",
+      "rank2_main"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "fderiv_uChannel",
+        "line": 31,
+        "signature": "theorem fderiv_uChannel (rs φ : ℝ) :\n    HasFDerivAt (fun p : ℝ × ℝ => p.2 * p.1) (prodCovector rs φ) (rs, φ)",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_gofu",
+        "line": 36,
+        "signature": "theorem fderiv_gofu (g : ℝ → ℝ) (dg : ℝ) (rs φ : ℝ)\n    (hg : HasDerivAt g dg (φ * rs)) :\n    HasFDerivAt (fun p : ℝ × ℝ => g (p.2 * p.1))\n      (dg • prodCovector rs φ) (rs, φ)",
+        "tactics": [
+          "ext",
+          "simp",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "donly_undistinguishable",
+        "line": 55,
+        "signature": "theorem donly_undistinguishable (fs : ℕ → (ℝ → ℝ)) (rs rs' φ : ℝ)\n    (hrs : rs ≠ 0) (hrs' : rs' ≠ 0)\n    (hu : φ * rs = φ * rs') :\n    ∀ n : ℕ,\n      (List.range n).map (fun i => fs i (φ * rs))\n        = (List.range n).map (fun i => fs i (φ * rs'))",
+        "tactics": [
+          "intro",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "donly_row_shape",
+        "line": 69,
+        "signature": "theorem donly_row_shape (g : ℝ → ℝ) (dgu : ℝ) (rs φ : ℝ)\n    (hg : HasDerivAt g dgu (φ * rs)) :\n    HasFDerivAt (fun p : ℝ × ℝ => g (p.2 * p.1)) (dgu • prodCovector rs φ) (rs, φ)",
+        "tactics": [
+          "ext",
+          "simp",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "nogo_twoChannel_proportional",
+        "line": 86,
+        "signature": "theorem nogo_twoChannel_proportional (g1 g2 : ℝ → ℝ) (rs φ : ℝ)\n    (hg1 : HasDerivAt g1 d1 (φ * rs)) (hg2 : HasDerivAt g2 d2 (φ * rs))\n    (hd1 : d1 ≠ 0) (hd2 : d2 ≠ 0) :\n    ∃ lam : ℝ, ∀ v : ℝ × ℝ,\n      (d2 • prodCovector rs φ) v = lam • ((d1 • prodCovector rs φ) v)",
+        "tactics": [
+          "simp",
+          "field_simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/4a5502516f3a/rank2_axiom_check.lean",
+    "sha256": "4a5502516f3ad15c3088071670c5897aa7139a970d43d7958dfd8fd6d6c7a246",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__4a5502516f3a__rank2_axiom_check.md",
+    "imports_lexical": [
+      "rank2_main"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean",
+    "sha256": "66f63284d434a64fa6d7b6b22f84d5d9f6ddad8eb6d9015373d407910401a28b",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__66f63284d434__chain_v2.md",
+    "imports_lexical": [
+      "rank2_main",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "bigD_deriv_u",
+        "line": 26,
+        "signature": "theorem bigD_deriv_u (u r : ℝ) (hr : r ≠ 0) (hpos : 0 < u / r) :\n    HasDerivAt (fun t => bigD t r)\n      (-Real.exp (-u / r) / (r * (2 - Real.exp (-u / r)) ^ 2)) u",
+        "tactics": [
+          "ring",
+          "rw",
+          "linarith",
+          "simp",
+          "field_simp",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "bigN_deriv_w",
+        "line": 56,
+        "signature": "theorem bigN_deriv_w (w r : ℝ) :\n    HasDerivAt (fun t => bigN t r) (r * Real.exp (-w * r)) w",
+        "tactics": [
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "cD_ne_zero",
+        "line": 76,
+        "signature": "theorem cD_ne_zero (u r : ℝ) (hr : r ≠ 0) (hpos : 0 < u / r) : cD u r ≠ 0",
+        "tactics": [
+          "ring",
+          "rw",
+          "linarith",
+          "simp",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "cN_ne_zero",
+        "line": 93,
+        "signature": "theorem cN_ne_zero (w r : ℝ) (hr : r ≠ 0) : cN w r ≠ 0",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_D",
+        "line": 100,
+        "signature": "theorem fderiv_D (rs φ r : ℝ) (hr : r ≠ 0) (hpos : 0 < φ * rs / r) :\n    HasFDerivAt (fun p : ℝ × ℝ => bigD (p.2 * p.1) r)\n      ((cD (φ * rs) r) • (prodCovector rs φ)) (rs, φ)",
+        "tactics": [
+          "ext",
+          "simp",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_N",
+        "line": 117,
+        "signature": "theorem fderiv_N (rs φ r : ℝ) (hrs : rs ≠ 0) :\n    HasFDerivAt (fun p : ℝ × ℝ => bigN (p.2 / p.1) r)\n      ((cN (φ / rs) r) • (wCovector rs φ)) (rs, φ)",
+        "tactics": [
+          "ext",
+          "simp",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_DN",
+        "line": 133,
+        "signature": "theorem fderiv_DN (rs φ r : ℝ) (hrs : rs ≠ 0) (hr : r ≠ 0) (hpos : 0 < φ * rs / r) :\n    HasFDerivAt (fun p : ℝ × ℝ => (bigD (p.2 * p.1) r, bigN (p.2 / p.1) r))\n      (((cD (φ * rs) r) • (prodCovector rs φ)).prod\n       ((cN (φ / rs) r) • (wCovector rs φ)))\n      (rs, φ)",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rank2_DN_main",
+        "line": 144,
+        "signature": "theorem rank2_DN_main (rs φ r : ℝ) (hrs : rs ≠ 0) (hφ : φ ≠ 0) (hr : r ≠ 0)\n    (hpos : 0 < φ * rs / r) :\n    Function.Injective\n      (fderiv ℝ (fun p : ℝ × ℝ => (bigD (p.2 * p.1) r, bigN (p.2 / p.1) r)) (rs, φ))",
+        "tactics": [
+          "rw",
+          "intro",
+          "simpa",
+          "simp",
+          "rcases",
+          "exact",
+          "ring"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/8c2593b92711/chain_v1.lean",
+    "sha256": "8c2593b927111c21b59cf8e0104aec768116086e483bd0437dd5ba6f88ca0e69",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__8c2593b92711__chain_v1.md",
+    "imports_lexical": [
+      "rank2_main",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "bigD_deriv_u",
+        "line": 28,
+        "signature": "theorem bigD_deriv_u (u r : ℝ) (hr : r ≠ 0) (hpos : 0 < u / r) :\n    HasDerivAt (fun t => bigD t r)\n      (-Real.exp (-u / r) / (r * (2 - Real.exp (-u / r)) ^ 2)) u",
+        "tactics": [
+          "ring",
+          "rw",
+          "linarith",
+          "simp",
+          "exact",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "bigN_deriv_w",
+        "line": 64,
+        "signature": "theorem bigN_deriv_w (w r : ℝ) :\n    HasDerivAt (fun t => bigN t r) (r * Real.exp (-w * r)) w",
+        "tactics": [
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/9557e559fc7d/rank2_main.lean",
+    "sha256": "9557e559fc7d1e88ce2fedb14d6eb1e60d8668c4a91ff131949f64b85f9cec68",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__9557e559fc7d__rank2_main.md",
+    "imports_lexical": [
+      "Mathlib.Analysis.Calculus.FDeriv.Mul",
+      "Mathlib.Analysis.Calculus.FDeriv.Prod"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "kernels_apply",
+        "line": 13,
+        "signature": "theorem kernels_apply (r φ : ℝ) (hr : r ≠ 0) (hφ : φ ≠ 0) (a b : ℝ)\n    (h₁ : φ * a + r * b = 0)\n    (h₂ : -(φ / (r * r) * a) + r⁻¹ * b = 0) :\n    a = 0 ∧ b = 0",
+        "tactics": [
+          "linarith",
+          "rw",
+          "field_simp",
+          "ring",
+          "rcases",
+          "exact",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_prod",
+        "line": 38,
+        "signature": "theorem fderiv_prod (r φ : ℝ) :\n    HasFDerivAt (fun p : ℝ × ℝ => p.2 * p.1) (prodCovector r φ) (r, φ)",
+        "tactics": [
+          "convert",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fderiv_div_direct",
+        "line": 49,
+        "signature": "theorem fderiv_div_direct (r φ : ℝ) (hr : r ≠ 0) :\n    HasFDerivAt (fun p : ℝ × ℝ => p.2 * (p.1)⁻¹) (wCovector r φ) (r, φ)",
+        "tactics": [
+          "exact",
+          "simp",
+          "ring",
+          "rw",
+          "rfl",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rank2_main",
+        "line": 81,
+        "signature": "theorem rank2_main (r φ : ℝ) (hr : r ≠ 0) (hφ : φ ≠ 0) :\n    Function.Injective\n      (fderiv ℝ (fun p : ℝ × ℝ => (p.2 * p.1, p.2 * (p.1)⁻¹)) (r, φ))",
+        "tactics": [
+          "rw",
+          "intro",
+          "simpa",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/9c213d6e59e6/nogo_axiom_check.lean",
+    "sha256": "9c213d6e59e62fffc12154b71461f8e318649e9a9759c5681e6b20d4c192f492",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__9c213d6e59e6__nogo_axiom_check.md",
+    "imports_lexical": [
+      "nogo_rank1"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/b310b8524994/axiom_check.lean",
+    "sha256": "b310b8524994fdb2d5759fa0e3d1eeb200b1f061363254476bd8541aef8da7ed",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__b310b8524994__axiom_check.md",
+    "imports_lexical": [
+      "chain_v2"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/b3c61017e818/probe3.lean",
+    "sha256": "b3c61017e8188fc69e3068970857cd5754a43a90a6a0205d2e8617eb8001f726",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__b3c61017e818__probe3.md",
+    "imports_lexical": [
+      "rank2_main",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/d60f17da3248/nogo_rank1.lean",
+    "sha256": "d60f17da3248f917da2ae02187865b399b3bcef021de9ea061cf08f7e213cac2",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__d60f17da3248__nogo_rank1.md",
+    "imports_lexical": [
+      "Mathlib.Analysis.Calculus.FDeriv.Basic",
+      "Mathlib.Analysis.Calculus.FDeriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.CompMul",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "lemma",
+        "name": "hasFDerivAt_prod",
+        "line": 37,
+        "signature": "lemma hasFDerivAt_prod (r φ : ℝ) :\n    HasFDerivAt (fun p : ℝ × ℝ => p.1 * p.2) (prodCovector r φ) (r, φ)",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "nogo_rank1",
+        "line": 49,
+        "signature": "theorem nogo_rank1 {r φ : ℝ} (g : ι → ℝ → ℝ)\n    (hg : ∀ i, DifferentiableAt ℝ (g i) (r * φ)) (i : ι) :\n    HasFDerivAt (fun p : ℝ × ℝ => g i (p.1 * p.2))\n      (deriv (g i) (r * φ) • prodCovector r φ) (r, φ)",
+        "tactics": [
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "column_proportional",
+        "line": 69,
+        "signature": "theorem column_proportional {r φ : ℝ} (g : ℝ → ℝ)\n    (hg : DifferentiableAt ℝ g (r * φ)) :\n    r * deriv (fun r' => g (r' * φ)) r\n      = φ * deriv (fun φ' => g (r * φ')) φ",
+        "tactics": [
+          "simpa",
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "d_only_degenerate",
+        "line": 89,
+        "signature": "theorem d_only_degenerate (r φ : ℝ) (hne : 2 - Real.exp (-(r * φ)) ≠ 0) :\n    HasFDerivAt\n      (fun p : ℝ × ℝ => 1 / (2 - Real.exp (-(p.1 * p.2))))\n      ((deriv (fun u => 1 / (2 - Real.exp (-u))) (r * φ)) • prodCovector r φ)\n      (r, φ)",
+        "tactics": [
+          "apply",
+          "exact",
+          "intro",
+          "linarith",
+          "ring",
+          "rw"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/e793a7e9b0bc/probe2.lean",
+    "sha256": "e793a7e9b0bcca904080c71d3aaf67735dae698acd78a2dc2976a0b4f6f16fe4",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__e793a7e9b0bc__probe2.md",
+    "imports_lexical": [
+      "rank2_main",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/e9cadbc84612/axiom_check.lean",
+    "sha256": "e9cadbc84612638defaaf6e7b68cb789e3208e06c04d5d0928c5f0c17c461b93",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__e9cadbc84612__axiom_check.md",
+    "imports_lexical": [
+      "dn_closure"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/identifizierbarkeit/f420d90eb8da/axiom_check_nogo.lean",
+    "sha256": "f420d90eb8daa9386c3723011415436ebe96ca23a73b2585ecbd062252e1a9f2",
+    "page": "docs/module/ssz__ergaenzungen__identifizierbarkeit__f420d90eb8da__axiom_check_nogo.md",
+    "imports_lexical": [
+      "nogo_stack"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/1a53d26ec2df/SSZMultiFieldSpectral.lean",
+    "sha256": "1a53d26ec2df3cc194a439181fd1deb5647098f59b33d23297359b3b7e08a45e",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__1a53d26ec2df__SSZMultiFieldSpectral.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "generalized_rayleigh_quotient",
+        "line": 8,
+        "signature": "theorem generalized_rayleigh_quotient {ι : Type*} [Fintype ι] (T S : Matrix ι ι ℝ)\n    (x : ι → ℝ) (hS : 0 < x ⬝ᵥ (S *ᵥ x)) (hST : x ⬝ᵥ (S *ᵥ x) ≤ x ⬝ᵥ (T *ᵥ x)) :\n    0 < (x ⬝ᵥ (S *ᵥ x)) / (x ⬝ᵥ (T *ᵥ x)) ∧\n    (x ⬝ᵥ (S *ᵥ x)) / (x ⬝ᵥ (T *ᵥ x)) ≤ 1",
+        "tactics": [
+          "exact",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "generalized_mode_bounds",
+        "line": 16,
+        "signature": "theorem generalized_mode_bounds {ι : Type*} [Fintype ι] (T S : Matrix ι ι ℝ) (x : ι → ℝ)\n    (t : ℝ) (hS : 0 < x ⬝ᵥ (S *ᵥ x)) (hST : x ⬝ᵥ (S *ᵥ x) ≤ x ⬝ᵥ (T *ᵥ x))\n    (hx : S *ᵥ x = t • (T *ᵥ x)) :\n    t = (x ⬝ᵥ (S *ᵥ x)) / (x ⬝ᵥ (T *ᵥ x)) ∧ 0 < t ∧ t ≤ 1",
+        "tactics": [
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/22a564747c0e/CheckDynamicSchur.lean",
+    "sha256": "22a564747c0e0fb40d00d756465d4a336abb05deac4ca950655a187e2320d996",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__22a564747c0e__CheckDynamicSchur.md",
+    "imports_lexical": [
+      "DynamicSchurEquivalence"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:6>",
+        "line": 6,
+        "signature": "example (t : ℝ) : (pencil t).det = (t-1)*(t-3)",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:7>",
+        "line": 7,
+        "signature": "example : separateRoot = 3/2 ∧ (pencil separateRoot).det ≠ 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:8>",
+        "line": 8,
+        "signature": "example : pivot 2 = 0 ∧ (pencil 2).det ≠ 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:9>",
+        "line": 9,
+        "signature": "example : (hiddenPencil 2).det = 0 ∧ hiddenPencil 2 *ᵥ (![0,1] : Fin 2 → ℝ) = 0",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/2832fca2757d/CheckMultiField.lean",
+    "sha256": "2832fca2757df1c5925f4a7883439e7a6aafd3b35a1c1ee15b873e002c3aedb9",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__2832fca2757d__CheckMultiField.md",
+    "imports_lexical": [
+      "SSZMultiFieldSpectral"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:6>",
+        "line": 6,
+        "signature": "example {ι : Type*} [Fintype ι] (T S : Matrix ι ι ℝ) (x : ι → ℝ) (t : ℝ)\n    (hS : 0 < x ⬝ᵥ (S *ᵥ x)) (hST : x ⬝ᵥ (S *ᵥ x) ≤ x ⬝ᵥ (T *ᵥ x))\n    (hx : S *ᵥ x = t • (T *ᵥ x)) :\n    t = (x ⬝ᵥ (S *ᵥ x)) / (x ⬝ᵥ (T *ᵥ x)) ∧ 0 < t ∧ t ≤ 1",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/4c43ac909cc1/SSZKineticPos.lean",
+    "sha256": "4c43ac909cc1ce716f64896cbe4cc85dc020dc4b95fc5c5365b7cfb50b78a878",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__4c43ac909cc1__SSZKineticPos.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "quadForm_2x2_pos",
+        "line": 20,
+        "signature": "theorem quadForm_2x2_pos (a b c u v : ℝ) (ha : 0 < a) (hdet : b * b < a * c)\n    (huv : u ≠ 0 ∨ v ≠ 0) :\n    0 < a * u * u + 2 * b * u * v + c * v * v",
+        "tactics": [
+          "linarith",
+          "field_simp",
+          "ring",
+          "rcases",
+          "subst",
+          "rw",
+          "exact",
+          "rwa",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "det_of_row_dominance",
+        "line": 55,
+        "signature": "theorem det_of_row_dominance (a b c : ℝ) (_ha : 0 < a) (_hc : 0 < c)\n    (hdom : |b| < a ∧ |b| < c) :\n    b * b < a * c",
+        "tactics": [
+          "rw",
+          "linarith"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/5be7d44901c9/E067B2A3Radial.lean",
+    "sha256": "5be7d44901c9600fb618d82db33d3a0d10c0b88c0556219e9fd56775b1a1e5f7",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__5be7d44901c9__E067B2A3Radial.md",
+    "imports_lexical": [
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Abs",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Tactic.Ring"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "a3_eq_closed",
+        "line": 18,
+        "signature": "theorem a3_eq_closed (f h p φ : ℝ → ℝ) : a3 f h p φ =\n    (fun r => q f h r * (p r * r ^ 2 / 4 - r * F φ r / 2))",
+        "tactics": [
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "hasDerivAt_F",
+        "line": 24,
+        "signature": "theorem hasDerivAt_F {φ : ℝ → ℝ} {r dφ : ℝ} (hφ : HasDerivAt φ dφ r) :\n    HasDerivAt (F φ) (-dφ) r",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "hasDerivAt_q",
+        "line": 28,
+        "signature": "theorem hasDerivAt_q {f h : ℝ → ℝ} {r df dh : ℝ}\n    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r) (hfh : 0 < f r * h r) :\n    HasDerivAt (q f h) ((df * h r + f r * dh) / (2 * q f h r)) r",
+        "tactics": [
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "hasDerivAt_a3_expanded",
+        "line": 35,
+        "signature": "theorem hasDerivAt_a3_expanded {f h p φ : ℝ → ℝ} {r df dh dp dφ : ℝ}\n    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)\n    (hp : HasDerivAt p dp r) (hφ : HasDerivAt φ dφ r) (hfh : 0 < f r * h r) :\n    HasDerivAt (a3 f h p φ)\n      (((df * h r + f r * dh) / (2 * q f h r)) *\n        (p r * r ^ 2 / 4 - r * F φ r / 2) +\n      q f h r * (dp * r ^ 2 / 4 + p r * r / 2 - F φ r / 2 + r * dφ / 2)) r",
+        "tactics": [
+          "rw",
+          "convert",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "hasDerivAt_a3_profile",
+        "line": 50,
+        "signature": "theorem hasDerivAt_a3_profile {f h φ : ℝ → ℝ} {r df dh dφ d₂φ : ℝ}\n    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)\n    (hφ : HasDerivAt φ dφ r) (hφ₂ : HasDerivAt (deriv φ) d₂φ r) (hfh : 0 < f r * h r) :\n    HasDerivAt (a3 f h (deriv φ) φ)\n      (((df * h r + f r * dh) / (2 * q f h r)) *\n        (dφ * r ^ 2 / 4 - r * F φ r / 2) +\n      q f h r * (d₂φ * r ^ 2 / 4 + dφ * r / 2 - F φ r / 2 + r * dφ / 2)) r",
+        "tactics": [
+          "simpa"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/5e6fd39e4928/E067_LEAN_B_Reduction.lean",
+    "sha256": "5e6fd39e492882018c67da0939080843e2dca2c2bb1e728aaeebb77b7a35da0e",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__5e6fd39e4928__E067_LEAN_B_Reduction.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "P22_vanishes",
+        "line": 52,
+        "signature": "theorem P22_vanishes (a3 a4 f ell : ℝ)\n    (ha3 : a3 ≠ 0) (hf : f ≠ 0) (hEll : ell ≠ 0) (ha4 : a4 ≠ 0) :\n    P22 a3 a4 f ell = 0",
+        "tactics": [
+          "field_simp",
+          "ring",
+          "norm_num",
+          "exact",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "luminal_instance",
+        "line": 71,
+        "signature": "theorem luminal_instance (K : Matrix (Fin 3) (Fin 3) ℝ) (fh : ℝ)\n    (hK : Matrix.det K ≠ 0) :\n    K⁻¹ * (fh • K) = fh • (1 : Matrix (Fin 3) (Fin 3) ℝ)",
+        "tactics": [
+          "calc",
+          "rw"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/678228cc3898/ConstraintConditioning.lean",
+    "sha256": "678228cc3898fa4b3e4e950f3cfb0957c9aa5cd9f6b759af333f0b42bd010d22",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__678228cc3898__ConstraintConditioning.md",
+    "imports_lexical": [
+      "Mathlib.Analysis.SpecificLimits.Normed",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "inverse_perturbation",
+        "line": 10,
+        "signature": "theorem inverse_perturbation {R : Type*} [NormedRing R] [CompleteSpace R]\n    (u : Rˣ) (e : R) (h : ‖(↑u⁻¹ : R) * e‖ < 1) :\n    ∃ v : Rˣ, (↑v : R) = ↑u + e ∧\n      ‖(↑v⁻¹ : R) - (↑u⁻¹ : R)‖ ≤\n        ‖(↑u⁻¹ : R) * e‖ * ‖(↑u⁻¹ : R)‖ / (1 - ‖(↑u⁻¹ : R) * e‖)",
+        "tactics": [
+          "simpa",
+          "rw",
+          "calc",
+          "apply",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "inverse_perturbation_product",
+        "line": 47,
+        "signature": "theorem inverse_perturbation_product {R : Type*} [NormedRing R] [CompleteSpace R]\n    (u : Rˣ) (e : R) (h : ‖(↑u⁻¹ : R)‖ * ‖e‖ < 1) :\n    ∃ v : Rˣ, (↑v : R) = ↑u + e ∧\n      ‖(↑v⁻¹ : R) - (↑u⁻¹ : R)‖ ≤\n        ‖(↑u⁻¹ : R)‖ ^ 2 * ‖e‖ / (1 - ‖(↑u⁻¹ : R)‖ * ‖e‖)",
+        "tactics": [
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/6c1521b49d59/SSZNonlinearDecoupling.lean",
+    "sha256": "6c1521b49d591258ce7704dda46ae4a8d96c37262303035d6d72af425eb8bd2e",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__6c1521b49d59__SSZNonlinearDecoupling.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "hasDerivAt_coupling",
+        "line": 8,
+        "signature": "theorem hasDerivAt_coupling (b x : ℝ) : HasDerivAt (coupling b) (2*b*x*coupling b x) x",
+        "tactics": [
+          "convert",
+          "ring_nf"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "first_zero",
+        "line": 13,
+        "signature": "theorem first_zero (b : ℝ) : deriv (coupling b) 0 = 0",
+        "tactics": [
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "second_at_zero",
+        "line": 17,
+        "signature": "theorem second_at_zero (b : ℝ) : deriv (deriv (coupling b)) 0 = 2*b",
+        "tactics": [
+          "rw",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "extrema_by_sign",
+        "line": 26,
+        "signature": "theorem extrema_by_sign (b x : ℝ) (hx : x ≠ 0) :\n    (0 < b → coupling b 0 < coupling b x) ∧\n    (b < 0 → coupling b x < coupling b 0)",
+        "tactics": [
+          "simp",
+          "decide",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "zero_neighborhood_iff",
+        "line": 35,
+        "signature": "theorem zero_neighborhood_iff (b ε : ℝ) (hε : 0 < ε) :\n    (∀ x : ℝ, |x| < ε → coupling b x = coupling b 0) ↔ b = 0",
+        "tactics": [
+          "constructor",
+          "intro",
+          "linarith",
+          "rw",
+          "simpa",
+          "exact",
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "first_order_not_exact",
+        "line": 47,
+        "signature": "theorem first_order_not_exact : deriv (coupling 1) 0 = 0 ∧ coupling 1 1 ≠ coupling 1 0",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/73b41eb2453a/E067NeutralMaxwell.lean",
+    "sha256": "73b41eb2453aa8654622b315f9832a9afbba6fcd39746fd92813718f622d3615",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__73b41eb2453a__E067NeutralMaxwell.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "neutral_pivot",
+        "line": 14,
+        "signature": "theorem neutral_pivot (f h φ : ℝ) (hf : 0 < f) (hh : 0 < h) (hφ : φ < 2) :\n    4*b1 f h φ*v10 f h = -h*(2-φ)/2 ∧ 4*b1 f h φ*v10 f h < 0",
+        "tactics": [
+          "field_simp",
+          "exact",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "auxiliary_reconstruct",
+        "line": 24,
+        "signature": "theorem auxiliary_reconstruct (L w x y : ℝ) (h : L*w ≠ 0) :\n    2*L*w*x + 2*y = 0 ↔ x = -y/(L*w)",
+        "tactics": [
+          "constructor",
+          "intro",
+          "apply",
+          "nlinarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "auxiliary_value",
+        "line": 34,
+        "signature": "theorem auxiliary_value (L w y : ℝ) (_h : L*w ≠ 0) :\n    L*w*(-y/(L*w))^2 + 2*y*(-y/(L*w)) = -y^2/(L*w)",
+        "tactics": [
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "neutral_characteristic_coeffs",
+        "line": 38,
+        "signature": "theorem neutral_characteristic_coeffs (r f h L : ℝ)\n    (hr : 0 < r) (hf : 0 < f) (hh : 0 < h) (hL : 0 < L) :\n    0 < K r f h L ∧ 0 < G r f h L ∧ G r f h L = (f*h)*K r f h L",
+        "tactics": [
+          "positivity",
+          "exact",
+          "norm_num",
+          "rw",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "signs_witness",
+        "line": 57,
+        "signature": "theorem signs_witness : ∃ r f h L φ : ℝ, 0 < r ∧ 0 < f ∧ 0 < h ∧ 0 < L ∧ φ < 2",
+        "tactics": [
+          "exact",
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/92e21a8ac474/E067A2KonformBedingt.lean",
+    "sha256": "92e21a8ac474aadf912c3e659b65a85cfc60ea66a4420fcc04b8e61cbc7b4dac",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__92e21a8ac474__E067A2KonformBedingt.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "kinetikkoeffizient_bedingt",
+        "line": 55,
+        "signature": "theorem kinetikkoeffizient_bedingt (F : ℝ) (hF : F ≠ 0) :\n    -3 / (4 * F ^ 2) - 1 / (2 * F) = -(1 / 2) * ZFactor F",
+        "tactics": [
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "Z_mutante_differenz",
+        "line": 63,
+        "signature": "theorem Z_mutante_differenz (F : ℝ) (hF : F ≠ 0) :\n    (1 / F + 3 / F ^ 2) - (1 / F + 3 / (2 * F ^ 2)) = 3 / (2 * F ^ 2)",
+        "tactics": [
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "Z_mutante_nicht_gleich",
+        "line": 68,
+        "signature": "theorem Z_mutante_nicht_gleich (F : ℝ) (hF : F ≠ 0) :\n    (1 / F + 3 / F ^ 2) ≠ (1 / F + 3 / (2 * F ^ 2))",
+        "tactics": [
+          "intro",
+          "rw",
+          "simp",
+          "norm_num",
+          "exact",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "ZFactor_pos_of_pos",
+        "line": 80,
+        "signature": "theorem ZFactor_pos_of_pos (F : ℝ) (hF : 0 < F) : 0 < ZFactor F",
+        "tactics": [
+          "norm_num",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "alte_formel_falsch_konstantF",
+        "line": 95,
+        "signature": "theorem alte_formel_falsch_konstantF (R Rt F : ℝ) (hF : 0 < F) (hF1 : F ≠ 1)\n    (hR : R ≠ 0) (hAlt : R = Rt / F) (hWahr : Rt = R / F) : False",
+        "tactics": [
+          "rw",
+          "field_simp",
+          "rcases",
+          "exact",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:105>",
+        "line": 105,
+        "signature": "example : ZFactor (3 / 2 : ℝ) = 13 / 6",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:108>",
+        "line": 108,
+        "signature": "example : (1 / (3 / 2 : ℝ) + 3 / (3 / 2 : ℝ) ^ 2) = 10 / 3",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:109>",
+        "line": 109,
+        "signature": "example : (10 / 3 : ℝ) ≠ 13 / 6",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/979416dd77cf/ContinuousSpectralCertificate.lean",
+    "sha256": "979416dd77cf1c4282e9e8f204bee74dacb8a1802e7731d2b92d0a5dc4d71d67",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__979416dd77cf__ContinuousSpectralCertificate.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "lemma",
+        "name": "bddBelow_coe",
+        "line": 40,
+        "signature": "lemma bddBelow_coe (Q : Finset ℝ) : BddBelow (↑Q : Set ℝ)",
+        "tactics": [
+          "rcases",
+          "simp",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "quadForm_smul",
+        "line": 67,
+        "signature": "lemma quadForm_smul (A : E →L[ℝ] E) (t : ℝ) (u : E) :\n    ⟪t • u, A (t • u)⟫_ℝ = t * t * ⟪u, A u⟫_ℝ",
+        "tactics": [
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "norm_ne_zero_of_ne_zero",
+        "line": 73,
+        "signature": "lemma norm_ne_zero_of_ne_zero {u : E} (hu : u ≠ 0) : ‖u‖ ≠ 0",
+        "tactics": [
+          "intro",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "norm_smul_inv_self",
+        "line": 79,
+        "signature": "lemma norm_smul_inv_self {u : E} (hu : u ≠ 0) : ‖(‖u‖⁻¹ : ℝ) • u‖ = 1",
+        "tactics": [
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "rayleighMin_bddBelow",
+        "line": 86,
+        "signature": "lemma rayleighMin_bddBelow (A : E →L[ℝ] E) :\n    BddBelow ((fun u => ⟪u, A u⟫_ℝ) '' {u : E | ‖u‖ = 1})",
+        "tactics": [
+          "rfl",
+          "rw",
+          "rcases",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "rayleighMin_le",
+        "line": 100,
+        "signature": "lemma rayleighMin_le (A : E →L[ℝ] E) {u : E} (hu : ‖u‖ = 1) :\n    rayleighMin A ≤ ⟪u, A u⟫_ℝ",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "rayleighMin_le_quotient",
+        "line": 105,
+        "signature": "lemma rayleighMin_le_quotient (A : E →L[ℝ] E) {u : E} (hu : u ≠ 0) :\n    rayleighMin A ≤ ⟪u, A u⟫_ℝ / ‖u‖ ^ 2",
+        "tactics": [
+          "field_simp",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "le_rayleighMin_of_forall",
+        "line": 115,
+        "signature": "lemma le_rayleighMin_of_forall (A : E →L[ℝ] E) {c : ℝ}\n    (hglob : ∀ u : E, c * ‖u‖ ^ 2 ≤ ⟪u, A u⟫_ℝ) (hne : ∃ w : E, ‖w‖ = 1) :\n    c ≤ rayleighMin A",
+        "tactics": [
+          "rfl",
+          "rw",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rayleighMin_ge_iff",
+        "line": 129,
+        "signature": "theorem rayleighMin_ge_iff (A : E →L[ℝ] E) (c : ℝ) (hne : ∃ w : E, ‖w‖ = 1) :\n    c ≤ rayleighMin A ↔ ∀ u : E, c * ‖u‖ ^ 2 ≤ ⟪u, A u⟫_ℝ",
+        "tactics": [
+          "constructor",
+          "intro",
+          "rcases",
+          "subst",
+          "simp",
+          "rwa",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rayleighMin_le_of_eigenvalue",
+        "line": 147,
+        "signature": "theorem rayleighMin_le_of_eigenvalue (A : E →L[ℝ] E) (μ : ℝ)\n    (h : ∃ v : E, v ≠ 0 ∧ A v = μ • v) : rayleighMin A ≤ μ",
+        "tactics": [
+          "rw",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rayleighMin_eq_of_rayleighAssumption",
+        "line": 172,
+        "signature": "theorem rayleighMin_eq_of_rayleighAssumption (A : E →L[ℝ] E) {μ : ℝ}\n    (h : RayleighAssumption A μ) (hne : ∃ w : E, ‖w‖ = 1) :\n    rayleighMin A = μ",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "gridCert_le",
+        "line": 181,
+        "signature": "lemma gridCert_le (A : E →L[ℝ] E) {G : Finset E} {u : E} (hu : u ∈ G) :\n    gridCert A G ≤ ⟪u, A u⟫_ℝ",
+        "tactics": [
+          "rfl",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rayleighMin_le_gridCert",
+        "line": 190,
+        "signature": "theorem rayleighMin_le_gridCert (A : E →L[ℝ] E) {G : Finset E} (hG : G.Nonempty)\n    (hunit : ∀ u ∈ G, ‖u‖ = 1) : rayleighMin A ≤ gridCert A G",
+        "tactics": [
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "lipGate",
+        "line": 208,
+        "signature": "theorem lipGate (A : E →L[ℝ] E) {G : Finset E} {L h : ℝ} (hL : 0 ≤ L)\n    (hunit : ∀ u ∈ G, ‖u‖ = 1)\n    (hcover : ∀ w : E, ‖w‖ = 1 → ∃ g ∈ G, dist w g ≤ h)\n    (hLip : ∀ w₁ w₂ : E, ‖w₁‖ = 1 → ‖w₂‖ = 1 →\n        |⟪w₁, A w₁⟫_ℝ - ⟪w₂, A w₂⟫_ℝ| ≤ L * dist w₁ w₂)\n    (hatt : ∃ v : E, ‖v‖ = 1 ∧ rayleighMin A = ⟪v, A v⟫_ℝ) :\n    rayleighMin A ≥ gridCert A G - L * h",
+        "tactics": [
+          "calc",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "A2_apply",
+        "line": 236,
+        "signature": "lemma A2_apply (u : EuclideanSpace ℝ (Fin 2)) :\n    A2 u = (u 1) • EuclideanSpace.single 1 (1:ℝ)",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "quadForm_A2",
+        "line": 241,
+        "signature": "lemma quadForm_A2 (u : EuclideanSpace ℝ (Fin 2)) : ⟪u, A2 u⟫_ℝ = (u 1) ^ 2",
+        "tactics": [
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "single11_apply",
+        "line": 245,
+        "signature": "lemma single11_apply : (EuclideanSpace.single 1 (1:ℝ) : EuclideanSpace ℝ (Fin 2)) 1 = 1",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "norm_single_one",
+        "line": 249,
+        "signature": "lemma norm_single_one (i : Fin 2) :\n    ‖(EuclideanSpace.single i (1:ℝ) : EuclideanSpace ℝ (Fin 2))‖ = 1",
+        "tactics": [
+          "rw",
+          "simp",
+          "exact",
+          "rcases",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "single_one_ne_zero",
+        "line": 263,
+        "signature": "lemma single_one_ne_zero (i : Fin 2) :\n    EuclideanSpace.single i (1:ℝ) ≠ (0 : EuclideanSpace ℝ (Fin 2))",
+        "tactics": [
+          "intro",
+          "rw",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "A2_apply_e0",
+        "line": 271,
+        "signature": "lemma A2_apply_e0 :\n    A2 (EuclideanSpace.single 0 (1:ℝ)) = (0:ℝ) • EuclideanSpace.single 0 (1:ℝ)",
+        "tactics": [
+          "rw",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "A2_rayleighAssumption",
+        "line": 278,
+        "signature": "lemma A2_rayleighAssumption : RayleighAssumption A2 0",
+        "tactics": [
+          "rw",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "lemma",
+        "name": "rayleighMin_A2_eq_zero",
+        "line": 286,
+        "signature": "lemma rayleighMin_A2_eq_zero : rayleighMin A2 = 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "gridCert_A2_pos",
+        "line": 292,
+        "signature": "theorem gridCert_A2_pos {G : Finset (EuclideanSpace ℝ (Fin 2))} (hG : G.Nonempty)\n    (hmiss : ∀ u ∈ G, u 1 ≠ 0) : 0 < gridCert A2 G",
+        "tactics": [
+          "rw",
+          "exact",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "negativeProbe",
+        "line": 319,
+        "signature": "theorem negativeProbe {G : Finset (EuclideanSpace ℝ (Fin 2))} (hG : G.Nonempty)\n    (hmiss : ∀ u ∈ G, u 1 ≠ 0) :\n    0 < gridCert A2 G ∧ ¬ (rayleighMin A2 ≥ gridCert A2 G)",
+        "tactics": [
+          "intro",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "negativeProbeExplicit",
+        "line": 331,
+        "signature": "theorem negativeProbeExplicit :\n    0 < gridCert A2 {EuclideanSpace.single 1 (1:ℝ)} ∧\n    rayleighMin A2 = 0 ∧\n    ¬ (rayleighMin A2 ≥ gridCert A2 {EuclideanSpace.single 1 (1:ℝ)})",
+        "tactics": [
+          "rw",
+          "simp",
+          "norm_num",
+          "intro"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "weylInsufficient",
+        "line": 350,
+        "signature": "theorem weylInsufficient :\n    ∃ v : EuclideanSpace ℝ (Fin 2), v ≠ 0 ∧ A2 v = (1:ℝ) • v ∧ rayleighMin A2 < 1",
+        "tactics": [
+          "rw",
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/c1ad6a4538ae/E067_LEAN_B_Reduction.lean",
+    "sha256": "c1ad6a4538ae603d4cc74f1316ab3319c18433d098522ec719808ed418003022",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__c1ad6a4538ae__E067_LEAN_B_Reduction.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "P22_vanishes",
+        "line": 52,
+        "signature": "theorem P22_vanishes (a3 a4 f ell : ℝ)\n    (ha3 : a3 ≠ 0) (hf : f ≠ 0) (hEll : ell ≠ 0) (ha4 : a4 ≠ 0) :\n    P22 a3 a4 f ell = 0",
+        "tactics": [
+          "field_simp",
+          "ring",
+          "norm_num",
+          "exact",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "luminal_instance",
+        "line": 71,
+        "signature": "theorem luminal_instance (K : Matrix (Fin 3) (Fin 3) ℝ) (fh : ℝ)\n    (hK : Matrix.det K ≠ 0) :\n    K⁻¹ * (fh • K) = fh • (1 : Matrix (Fin 3) (Fin 3) ℝ)",
+        "tactics": [
+          "calc",
+          "rw"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/cde3c921f615/E067_LEAN_A_Cone.lean",
+    "sha256": "cde3c921f615d14ca14a9b201367f3e68f5a8a4a7ebbdef8970fe1636a29ad57",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__cde3c921f615__E067_LEAN_A_Cone.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "det_smul_three",
+        "line": 18,
+        "signature": "theorem det_smul_three (K : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ) :\n    Matrix.det (c • K) = c ^ 3 * Matrix.det K",
+        "tactics": [
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "symbol_under_identity",
+        "line": 25,
+        "signature": "theorem symbol_under_identity (K G : Matrix (Fin 3) (Fin 3) ℝ) (fh ν : ℝ)\n    (hG : G = fh • K) :\n    Matrix.det (ν^2 • K - G) = (ν^2 - fh) ^ 3 * Matrix.det K",
+        "tactics": [
+          "subst",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "no_other_roots",
+        "line": 33,
+        "signature": "theorem no_other_roots (K G : Matrix (Fin 3) (Fin 3) ℝ) (fh ν : ℝ)\n    (hK : Matrix.det K ≠ 0) (hG : G = fh • K) (hν : ν^2 ≠ fh) :\n    Matrix.det (ν^2 • K - G) ≠ 0",
+        "tactics": [
+          "subst",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "Z_positivity",
+        "line": 44,
+        "signature": "theorem Z_positivity (φ : ℝ) (hφ : 2 - φ > 0) :\n    0 < 1 / (2 - φ) + 3 / (2 * (2 - φ) ^ 2)",
+        "tactics": [
+          "linarith",
+          "norm_num",
+          "rw"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/d529c8b15fdd/MoreResults.lean",
+    "sha256": "d529c8b15fddc012d9ce02eb66d9702ea420011cabeda7bec7f6be8aa40fc8f0",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__d529c8b15fdd__MoreResults.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "radial_cover",
+        "line": 6,
+        "signature": "theorem radial_cover {I G : Set ℝ} (K : ℝ → E →L[ℝ] E) (b L h : ℝ)\n    (hL : 0 ≤ L) (cover : ∀ r ∈ I, ∃ s ∈ G, |r-s| ≤ h)\n    (lip : ∀ r ∈ I, ∀ s ∈ G, ‖K r - K s‖ ≤ L*|r-s|)\n    (samples : ∀ s ∈ G, ∀ v : E, ‖v‖ = 1 → b ≤ ⟪v,K s v⟫_ℝ) :\n    ∀ r ∈ I, ∀ v : E, ‖v‖ = 1 → b-L*h ≤ ⟪v,K r v⟫_ℝ",
+        "tactics": [
+          "intro",
+          "rw",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "stencil_fourth_selects",
+        "line": 19,
+        "signature": "theorem stencil_fourth_selects (cx cy cd c0 : ℝ) (norm : 2*cx+4*cd=2)\n (square : cx=cy) (fourth : 2*cx+4*cd=3*(4*cd)) (mass : c0+2*cx+2*cy+4*cd=0) :\n cd=1/6 ∧ cx=2/3 ∧ cy=2/3 ∧ c0= -10/3",
+        "tactics": [
+          "constructor",
+          "linarith"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/de4908455f14/DynamicSchurEquivalence.lean",
+    "sha256": "de4908455f14261c0c07d9bf694216215377bbc71cce458d1eff56e2e5a00070",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__de4908455f14__DynamicSchurEquivalence.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "matrix_pencil_schur",
+        "line": 15,
+        "signature": "theorem matrix_pencil_schur (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜)\n    (D : Matrix n n 𝕜) (h : D.det ≠ 0) :\n    (fromBlocks A B C D).det = D.det * (reduced A B C D).det",
+        "tactics": [
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "spectral_equivalence_at_regular_pivot",
+        "line": 21,
+        "signature": "theorem spectral_equivalence_at_regular_pivot (A : Matrix m m 𝕜) (B : Matrix m n 𝕜)\n    (C : Matrix n m 𝕜) (D : Matrix n n 𝕜) (h : D.det ≠ 0) :\n    (fromBlocks A B C D).det = 0 ↔ (reduced A B C D).det = 0",
+        "tactics": [
+          "rw",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reconstruct_iff",
+        "line": 28,
+        "signature": "theorem reconstruct_iff (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜)\n    (D : Matrix n n 𝕜) (hD : D.det ≠ 0) (x : m → 𝕜) (y : n → 𝕜) :\n    (A *ᵥ x + B *ᵥ y = 0 ∧ C *ᵥ x + D *ᵥ y = 0) ↔\n    (reduced A B C D *ᵥ x = 0 ∧ y = -(D⁻¹ *ᵥ (C *ᵥ x)))",
+        "tactics": [
+          "constructor",
+          "intro",
+          "simp",
+          "calc",
+          "rw",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "pencil_det",
+        "line": 63,
+        "signature": "theorem pencil_det (t : ℝ) : (pencil t).det = (t-1)*(t-3)",
+        "tactics": [
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "static_schur_not_spectral_equiv",
+        "line": 67,
+        "signature": "theorem static_schur_not_spectral_equiv : separateRoot = 3/2 ∧ (pencil separateRoot).det ≠ 0",
+        "tactics": [
+          "norm_num",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "scalar_rational_at_regular_pivot",
+        "line": 73,
+        "signature": "theorem scalar_rational_at_regular_pivot (t : ℝ) (h : t ≠ 2) :\n    scalarSchur (pencil t) = t - 2 - 1/(t-2) ∧\n    (t-2)*scalarSchur (pencil t) = (pencil t).det",
+        "tactics": [
+          "simp",
+          "rw",
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "singular_not_root",
+        "line": 83,
+        "signature": "theorem singular_not_root : pivot 2 = 0 ∧ (pencil 2).det ≠ 0",
+        "tactics": [
+          "rw",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "singular_hidden_mode",
+        "line": 87,
+        "signature": "theorem singular_hidden_mode : (hiddenPencil 2).det = 0 ∧\n    hiddenPencil 2 *ᵥ (![0,1] : Fin 2 → ℝ) = 0",
+        "tactics": [
+          "constructor",
+          "norm_num",
+          "ext"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/ebb7304335a0/CheckNonlinear.lean",
+    "sha256": "ebb7304335a007dd904fc6686d7ff1137211ce42a6d4a8a6085dbdfeec7f83e4",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__ebb7304335a0__CheckNonlinear.md",
+    "imports_lexical": [
+      "SSZNonlinearDecoupling"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:5>",
+        "line": 5,
+        "signature": "example (b : ℝ) : deriv (coupling b) 0 = 0 ∧ deriv (deriv (coupling b)) 0 = 2*b",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:7>",
+        "line": 7,
+        "signature": "example : deriv (coupling 1) 0 = 0 ∧ coupling 1 1 ≠ coupling 1 0",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/eecd7b34b3b4/CheckRadial.lean",
+    "sha256": "eecd7b34b3b4ae2975a197b3aafa0802c54414ab553b031d36a422b43a9e04c8",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__eecd7b34b3b4__CheckRadial.md",
+    "imports_lexical": [
+      "E067B2A3Radial"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:5>",
+        "line": 5,
+        "signature": "example {f h p φ : ℝ → ℝ} {r df dh dp dφ : ℝ}\n    (hf : HasDerivAt f df r) (hh : HasDerivAt h dh r)\n    (hp : HasDerivAt p dp r) (hφ : HasDerivAt φ dφ r) (hfh : 0 < f r * h r) :\n    HasDerivAt (a3 f h p φ)\n      (((df * h r + f r * dh) / (2 * Real.sqrt (f r * h r))) *\n        (p r * r ^ 2 / 4 - r * (2 - φ r) / 2) +\n      Real.sqrt (f r * h r) * (dp * r ^ 2 / 4 + p r * r / 2 - (2 - φ r) / 2 + r * dφ / 2)) r",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:15>",
+        "line": 15,
+        "signature": "example : (fun x : ℝ => x) 1 = (fun _ : ℝ => (1 : ℝ)) 1 ∧\n    deriv (fun x : ℝ => x) 1 ≠ deriv (fun _ : ℝ => (1 : ℝ)) 1",
+        "tactics": [
+          "rfl",
+          "rw",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:22>",
+        "line": 22,
+        "signature": "example : ¬ DifferentiableAt ℝ (q (fun x => x ^ 2) (fun _ => 1)) 0",
+        "tactics": [
+          "simp",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/operatoren/fcaea9c8aa32/E067_LEAN_B_Consumer.lean",
+    "sha256": "fcaea9c8aa321c56edab8602ea944f50464f120304d06052532780a404a47637",
+    "page": "docs/module/ssz__ergaenzungen__operatoren__fcaea9c8aa32__E067_LEAN_B_Consumer.md",
+    "imports_lexical": [
+      "E067_LEAN_B_Reduction"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "consumer_P22",
+        "line": 20,
+        "signature": "theorem consumer_P22 : P22 1 2 1 1 = 0",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "consumer_luminal",
+        "line": 25,
+        "signature": "theorem consumer_luminal :\n    (Matrix.diagonal ![1, 2, 3] : Matrix (Fin 3) (Fin 3) ℝ)⁻¹\n      * ((4:ℝ) • (Matrix.diagonal ![1, 2, 3]))\n      = (4:ℝ) • (1 : Matrix (Fin 3) (Fin 3) ℝ)",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-historisch/10cca1b0b9dc/Check.lean",
+    "sha256": "10cca1b0b9dcfdc45d692214a9d2c8d362c2b2c267af38718aef89fe38cf347a",
+    "page": "docs/module/ssz__ergaenzungen__portal-historisch__10cca1b0b9dc__Check.md",
+    "imports_lexical": [
+      "SSZCanonicalModel",
+      "HermiteBridgeExact",
+      "RegularArealCenterNoGo"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-historisch/b78ee50a52cd/Check.lean",
+    "sha256": "b78ee50a52cdf63b8e77466238e489fe75e66f6852e3bb3e3f86a8ab76b2633e",
+    "page": "docs/module/ssz__ergaenzungen__portal-historisch__b78ee50a52cd__Check.md",
+    "imports_lexical": [
+      "SSZCanonicalRegularity",
+      "ResearchClaimRegistry"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-historisch/c0d633934b01/RegularArealCenterNoGo.lean",
+    "sha256": "c0d633934b010060a8dbcc20d0c41b140d8956505625235e4a2a328837f8ad60",
+    "page": "docs/module/ssz__ergaenzungen__portal-historisch__c0d633934b01__RegularArealCenterNoGo.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "angular_lower",
+        "line": 7,
+        "signature": "theorem angular_lower (r a da dda : ℝ) :\n    4*((1-a)/r^2)^2 ≤ kretschmann r a da dda",
+        "tactics": [
+          "nlinarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "quadratic_rate",
+        "line": 12,
+        "signature": "theorem quadratic_rate {r a da dda C : ℝ} (hr : 0 < r) (hc : 0 ≤ C)\n    (hk : kretschmann r a da dda ≤ 4*C^2) : |a-1| ≤ C*r^2",
+        "tactics": [
+          "linarith",
+          "rw",
+          "nlinarith",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "canonical_gap_lower",
+        "line": 23,
+        "signature": "theorem canonical_gap_lower {r a da dda : ℝ} (hr : 0 < r) (ha : a ≤ 1/2) :\n    1/r^4 ≤ kretschmann r a da dda",
+        "tactics": [
+          "linarith",
+          "positivity",
+          "field_simp",
+          "ring",
+          "rw",
+          "exact",
+          "nlinarith"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-historisch/d5227e195889/Check.lean",
+    "sha256": "d5227e1958899d5be7e377dd18b48a8fb04ebaefdfb4dbed7137b6aec3b7b408",
+    "page": "docs/module/ssz__ergaenzungen__portal-historisch__d5227e195889__Check.md",
+    "imports_lexical": [
+      "SSZCanonicalModel",
+      "HermiteBridgeExact",
+      "RegularArealCenterNoGo"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/CanonicalJets.lean",
+    "sha256": "0dfba5a172a511bfbdff346252c207681ad60f036a6782951100418c6ea80fc4",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__CanonicalJets.md",
+    "imports_lexical": [
+      "SSZCanonicalModel"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "strong_d",
+        "line": 13,
+        "signature": "theorem strong_d (x : ℝ) (hx : x ≠ 0) : HasDerivAt strong (sp x) x",
+        "tactics": [
+          "convert",
+          "rfl",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "strong_dd",
+        "line": 21,
+        "signature": "theorem strong_dd (x : ℝ) (hx : x ≠ 0) : HasDerivAt sp (ss x) x",
+        "tactics": [
+          "convert",
+          "rfl",
+          "simp",
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "weak_d",
+        "line": 30,
+        "signature": "theorem weak_d (x : ℝ) (hx : x ≠ 0) : HasDerivAt weak (wp x) x",
+        "tactics": [
+          "norm_num",
+          "convert",
+          "rfl",
+          "simp",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "weak_dd",
+        "line": 37,
+        "signature": "theorem weak_dd (x : ℝ) (hx : x ≠ 0) : HasDerivAt wp (ws x) x",
+        "tactics": [
+          "norm_num",
+          "convert",
+          "rfl",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "hermite_d",
+        "line": 45,
+        "signature": "theorem hermite_d (h : ℝ) (l r : Jet) (t : ℝ) : HasDerivAt (value h l r) (slope h l r t) t",
+        "tactics": [
+          "rcases",
+          "simp",
+          "convert",
+          "norm_num",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "hermite_dd",
+        "line": 58,
+        "signature": "theorem hermite_dd (h : ℝ) (l r : Jet) (t : ℝ) : HasDerivAt (slope h l r) (curvature h l r t) t",
+        "tactics": [
+          "rcases",
+          "simp",
+          "convert",
+          "norm_num",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "bridge_d",
+        "line": 70,
+        "signature": "theorem bridge_d (x : ℝ) : HasDerivAt bridge (bp x) x",
+        "tactics": [
+          "convert",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "bridge_dd",
+        "line": 78,
+        "signature": "theorem bridge_dd (x : ℝ) : HasDerivAt bp (bs x) x",
+        "tactics": [
+          "convert",
+          "rfl",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "seams",
+        "line": 86,
+        "signature": "theorem seams : strong x0 = bridge x0 ∧ sp x0 = bp x0 ∧ ss x0 = bs x0 ∧\n    bridge x1 = weak x1 ∧ bp x1 = wp x1 ∧ bs x1 = ws x1",
+        "tactics": [
+          "rcases",
+          "simp",
+          "norm_num",
+          "simpa",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/CanonicalRegistryBinding.lean",
+    "sha256": "061d928f1ca6ea06e7308f2ffcef254f8c1265c631b786bbc1238807ddf158e6",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__CanonicalRegistryBinding.md",
+    "imports_lexical": [
+      "SSZCanonicalRegularity",
+      "ResearchClaimRegistry"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "canonical_exterior_eq_rational",
+        "line": 15,
+        "signature": "theorem canonical_exterior_eq_rational {x : ℝ} (hx : x1 < x) : xi x = rationalGlobal x",
+        "tactics": [
+          "linarith",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "explicit_exterior_transport",
+        "line": 19,
+        "signature": "theorem explicit_exterior_transport : ScopeTransport rationalPositive canonicalExteriorPositive",
+        "tactics": [
+          "constructor",
+          "intro",
+          "norm_num",
+          "exact",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "canonical_exterior_positive",
+        "line": 29,
+        "signature": "theorem canonical_exterior_positive : Verified canonicalExteriorPositive",
+        "tactics": [
+          "apply",
+          "intro",
+          "exact",
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/Check.lean",
+    "sha256": "62b0820a18e69091fe5a2fbbcfe2008fdb3b61d16d19bd1b156b0dc7a9f818c7",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__Check.md",
+    "imports_lexical": [
+      "CanonicalRegistryBinding"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean",
+    "sha256": "ae1bdb83d7255e32fa197fbd6fe2f893d9af15f83e965f46cc528bf5ba07ceb9",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__CheckAllSeamScales.md",
+    "imports_lexical": [
+      "CanonicalJets"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "hscale",
+        "line": 5,
+        "signature": "private theorem hscale {a : ℝ} (h : a ≠ 0) : width*a ≠ a ∧ width^2*a ≠ a",
+        "tactics": [
+          "norm_num",
+          "exact",
+          "intro",
+          "apply",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rejects_unscaled_strong",
+        "line": 10,
+        "signature": "theorem rejects_unscaled_strong :\n    deriv (value width leftJet rightJet) 0 ≠ leftJet.slope ∧\n      deriv (deriv (value width leftJet rightJet)) 0 ≠ leftJet.curvature",
+        "tactics": [
+          "positivity",
+          "norm_num",
+          "nlinarith",
+          "linarith",
+          "exact",
+          "field_simp",
+          "rw",
+          "rcases"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "rejects_unscaled_weak",
+        "line": 35,
+        "signature": "theorem rejects_unscaled_weak :\n    deriv (value width leftJet rightJet) 1 ≠ rightJet.slope ∧\n      deriv (deriv (value width leftJet rightJet)) 1 ≠ rightJet.curvature",
+        "tactics": [
+          "rw",
+          "rcases",
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/CheckScopeAndSeams.lean",
+    "sha256": "d6430cda2a0fb4d4362d1f7ad16ae2c969ac31c4fbb14b22c642e2aa76fe15fb",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__CheckScopeAndSeams.md",
+    "imports_lexical": [
+      "SSZCanonicalRegularity",
+      "ResearchClaimRegistry"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:8>",
+        "line": 8,
+        "signature": "example : ContDiffOn ℝ 2 xi (Ioi 0)",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "missing_width_detected",
+        "line": 11,
+        "signature": "theorem missing_width_detected : deriv (value width leftJet rightJet) 1 ≠ rightJet.slope",
+        "tactics": [
+          "rw",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "positive_exterior_restriction",
+        "line": 18,
+        "signature": "theorem positive_exterior_restriction : Verified (demoClaim .canonicalP0 (Ioi (11/5)))",
+        "tactics": [
+          "apply",
+          "constructor",
+          "intro",
+          "exact",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "exterior_cannot_cover_all_radii",
+        "line": 27,
+        "signature": "theorem exterior_cannot_cover_all_radii :\n    ¬ ScopeTransport (demoClaim .canonicalP0 (Ioi (11/5))) (demoClaim .canonicalP0 (Ioi 0))",
+        "tactics": [
+          "intro",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "nonempty_cycle_cannot_be_registered",
+        "line": 35,
+        "signature": "theorem nonempty_cycle_cannot_be_registered :\n    ¬ ∃ r : Registry Unit, r.direct () ()",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/HermiteBridgeExact.lean",
+    "sha256": "e1fa6f625e62191eae90ae9e54238d685c748678f34f767674fbeb577104708c",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__HermiteBridgeExact.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "dValue",
+        "line": 26,
+        "signature": "private theorem dValue (h : ℝ) (l r : Jet) (t : ℝ) :\n    HasDerivAt (value h l r) (slope h l r t) t",
+        "tactics": [
+          "rcases",
+          "simp",
+          "convert",
+          "norm_num",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "endpoint_jets",
+        "line": 40,
+        "signature": "theorem endpoint_jets (h : ℝ) (l r : Jet) :\n    deriv (value h l r) 0 = h*l.slope ∧ deriv (value h l r) 1 = h*r.slope",
+        "tactics": [
+          "rw",
+          "constructor",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "algebraic_endpoint_jets",
+        "line": 46,
+        "signature": "theorem algebraic_endpoint_jets (h : ℝ) (l r : Jet) :\n    value h l r 0 = l.value ∧ slope h l r 0 = h*l.slope ∧\n    curvature h l r 0 = h^2*l.curvature ∧ value h l r 1 = r.value ∧\n    slope h l r 1 = h*r.slope ∧ curvature h l r 1 = h^2*r.curvature",
+        "tactics": [
+          "constructor",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "quintic_unique",
+        "line": 56,
+        "signature": "theorem quintic_unique {a b c d e f : ℝ} (h0 : a = 0) (h1 : b = 0) (h2 : 2*c = 0)\n    (h3 : a+b+c+d+e+f = 0) (h4 : b+2*c+3*d+4*e+5*f = 0)\n    (h5 : 2*c+6*d+12*e+20*f = 0) :\n    a=0 ∧ b=0 ∧ c=0 ∧ d=0 ∧ e=0 ∧ f=0",
+        "tactics": [
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "weighted_blend_different",
+        "line": 64,
+        "signature": "theorem weighted_blend_different :\n    (1-w (1/2))*0 + w (1/2)*(1/2) ≠\n      value 1 ⟨0,0,0⟩ ⟨1,1,0⟩ (1/2)",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/RegularityGlue.lean",
+    "sha256": "0ea6fc1a5d16656cae1d5ee2aaef92adf11c5b89dd95af4533a2e6a1cdec22b1",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__RegularityGlue.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "paste_deriv",
+        "line": 8,
+        "signature": "theorem paste_deriv {a x : ℝ} {f g : ℝ → ℝ} {fp gp : ℝ}\n    (hv : f a = g a) (hf : x ≤ a → HasDerivAt f fp x)\n    (hg : a ≤ x → HasDerivAt g gp x) (hp : x = a → fp = gp) :\n    HasDerivAt (paste a f g) (if x < a then fp else gp) x",
+        "tactics": [
+          "rcases",
+          "rfl",
+          "filter_upwards",
+          "simp",
+          "simpa",
+          "rw",
+          "ext",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "c2_from_derivatives",
+        "line": 39,
+        "signature": "theorem c2_from_derivatives {s : Set ℝ} (ho : IsOpen s) {f p q : ℝ → ℝ}\n    (hf : ∀ x ∈ s, HasDerivAt f (p x) x) (hp : ∀ x ∈ s, HasDerivAt p (q x) x)\n    (hq : ContinuousOn q s) : ContDiffOn ℝ 2 f s",
+        "tactics": [
+          "rw",
+          "rfl",
+          "simp",
+          "exact",
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/ResearchClaimRegistry.lean",
+    "sha256": "b8066dc1f6b094ee74fff7d404075339d794500996b172ed43a8a5c220bd4202",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__ResearchClaimRegistry.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "transport_verified",
+        "line": 23,
+        "signature": "theorem transport_verified {s t : Claim} (h : ScopeTransport s t) (hs : Verified s) : Verified t",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "dependency_graph_acyclic",
+        "line": 34,
+        "signature": "theorem dependency_graph_acyclic {ι : Type} (r : Registry ι) (a : ι) :\n    ¬ Relation.TransGen r.direct a a",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "no_implicit_model_transfer",
+        "line": 43,
+        "signature": "theorem no_implicit_model_transfer {ι : Type} (r : Registry ι) {a b : ι}\n    (hne : (r.claim a).lock ≠ (r.claim b).lock) : ¬ Relation.TransGen r.direct a b",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalModel.lean",
+    "sha256": "117ae9cd8523689747d029fa7b9d3ef0930b8f21ba2eb748eba1725a6a9d703b",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__SSZCanonicalModel.md",
+    "imports_lexical": [
+      "HermiteBridgeExact"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "branch_exhaustive",
+        "line": 23,
+        "signature": "theorem branch_exhaustive (x : ℝ) : x < x0 ∨ (x0 ≤ x ∧ x ≤ x1) ∨ x1 < x",
+        "tactics": [
+          "by_cases",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "strong_positive",
+        "line": 30,
+        "signature": "theorem strong_positive {x : ℝ} (hx : 0 < x) : 0 < strong x",
+        "tactics": [
+          "positivity",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "strong_factor_ge_one",
+        "line": 36,
+        "signature": "theorem strong_factor_ge_one (y : ℝ) : 1 ≤ 2-(1+y)*Real.exp (-y)",
+        "tactics": [
+          "rw",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "strong_impact_derivative",
+        "line": 41,
+        "signature": "theorem strong_impact_derivative {x : ℝ} (hx : 0 < x) :\n    HasDerivAt strongImpact (2-(1+phi/x)*Real.exp (-phi/x)) x",
+        "tactics": [
+          "convert",
+          "simp",
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "only_bridge",
+        "line": 52,
+        "signature": "theorem only_bridge {x : ℝ} (hx : 0 < x) (hstat : deriv impact x = 0) : x0 ≤ x ∧ x ≤ x1",
+        "tactics": [
+          "rcases",
+          "filter_upwards",
+          "simp",
+          "ring",
+          "rw",
+          "norm_num",
+          "exact",
+          "linarith",
+          "field_simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalRegularity.lean",
+    "sha256": "57c81533b69afb813a5e50db1f55fb1798d601c530949793fb9d866fb771de4d",
+    "page": "docs/module/ssz__ergaenzungen__portal-v2__SSZCanonicalRegularity.md",
+    "imports_lexical": [
+      "RegularityGlue",
+      "CanonicalJets"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "h01",
+        "line": 10,
+        "signature": "private theorem h01 : x0 < x1",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "stitch_eq_canonical",
+        "line": 13,
+        "signature": "theorem stitch_eq_canonical : stitch strong bridge weak = xi",
+        "tactics": [
+          "by_cases",
+          "simp",
+          "subst"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "stitch_d",
+        "line": 25,
+        "signature": "private theorem stitch_d {f g h fp gp hp : ℝ → ℝ}\n    (hfg : f x0 = g x0) (hgh : g x1 = h x1)\n    (hfp : fp x0 = gp x0) (hgp : gp x1 = hp x1)\n    (df : ∀ x > 0, HasDerivAt f (fp x) x)\n    (dg : ∀ x > 0, HasDerivAt g (gp x) x)\n    (dh : ∀ x > 0, HasDerivAt h (hp x) x) (x : ℝ) (hx : 0 < x) :\n    HasDerivAt (stitch f g h) (stitch fp gp hp x) x",
+        "tactics": [
+          "simpa",
+          "exact",
+          "subst"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "paste_c",
+        "line": 38,
+        "signature": "private theorem paste_c {a : ℝ} {f g : ℝ → ℝ} {s : Set ℝ}\n    (he : f a = g a) (hf : ContinuousOn f s) (hg : ContinuousOn g s) :\n    ContinuousOn (paste a f g) s",
+        "tactics": [
+          "apply",
+          "intro",
+          "rw",
+          "simpa",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "canonical_derivatives",
+        "line": 49,
+        "signature": "theorem canonical_derivatives (x : ℝ) (hx : 0 < x) :\n    HasDerivAt xi (stitch sp bp wp x) x ∧\n    HasDerivAt (stitch sp bp wp) (stitch ss bs ws x) x",
+        "tactics": [
+          "rcases",
+          "constructor",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "canonical_xi_C2",
+        "line": 60,
+        "signature": "theorem canonical_xi_C2 : ContDiffOn ℝ 2 xi (Ioi 0)",
+        "tactics": [
+          "apply",
+          "rcases",
+          "intro",
+          "fun_prop",
+          "positivity",
+          "norm_num",
+          "simpa",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/0bb1bc2b03c2/SSZP0CircularOrbits.lean",
+    "sha256": "0bb1bc2b03c22873b242414135007892e10eaab3b0594e3a96bd4831b619d62d",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__0bb1bc2b03c2__SSZP0CircularOrbits.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "hden",
+        "line": 10,
+        "signature": "private theorem hden {l r : ℝ} (hl : 0 < l) (hr : 0 < r) : (r+l)^2 ≠ 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "potential_derivative",
+        "line": 13,
+        "signature": "theorem potential_derivative (l L r : ℝ) (hs : r+l ≠ 0) :\n    HasDerivAt (potential l L) (2*(r*l-L^2)/(r+l)^3) r",
+        "tactics": [
+          "convert",
+          "rfl",
+          "simp",
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "p0_no_positive_photon_sphere",
+        "line": 22,
+        "signature": "theorem p0_no_positive_photon_sphere (l r : ℝ) (hl : 0 < l) (hr : 0 < r) :\n    r * deriv (lapse l) r ≠ 2 * lapse l r",
+        "tactics": [
+          "simp",
+          "simpa",
+          "decide",
+          "rw",
+          "intro",
+          "field_simp",
+          "nlinarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "p0_null_potential_derivative",
+        "line": 36,
+        "signature": "theorem p0_null_potential_derivative (l L r : ℝ) (hl : 0 < l) (hr : 0 < r) :\n    HasDerivAt (nullPotential l L) (-2*L^2/(r+l)^3) r",
+        "tactics": [
+          "convert",
+          "rfl",
+          "simp",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "circular_orbit_angular_momentum",
+        "line": 44,
+        "signature": "theorem circular_orbit_angular_momentum (l L r : ℝ) (hl : 0 < l) (hr : 0 < r) :\n    deriv (potential l L) r = 0 ↔ L^2 = r*l",
+        "tactics": [
+          "rw",
+          "simp",
+          "decide",
+          "constructor",
+          "intro",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "circular_orbit_energy",
+        "line": 50,
+        "signature": "theorem circular_orbit_energy (l L r : ℝ) (hl : 0 < l) (hr : 0 < r) (h : L^2 = r*l) :\n    potential l L r = r/(r+l)",
+        "tactics": [
+          "rw",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "circular_orbit_stability",
+        "line": 57,
+        "signature": "theorem circular_orbit_stability (l L r x : ℝ) (hl : 0 < l) (hr : 0 < r) (hx : 0 < x)\n    (h : L^2 = r*l) :\n    potential l L x - potential l L r = l*(x-r)^2/((x+l)^2*(r+l))",
+        "tactics": [
+          "rw",
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "coordinate_time_antiderivative",
+        "line": 63,
+        "signature": "theorem coordinate_time_antiderivative (l r : ℝ) (hr : 0 < r) :\n    HasDerivAt (flightPrimitive l) ((1+l/r)^2) r",
+        "tactics": [
+          "convert",
+          "rfl",
+          "simp",
+          "field_simp",
+          "ring"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/103b192f5603/SSZProfileDisambiguation.lean",
+    "sha256": "103b192f56033af4d56ad9c4adb41c1011f978b5bc67da9e81f8c2a6e19ce4e2",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__103b192f5603__SSZProfileDisambiguation.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "inverse_deriv",
+        "line": 8,
+        "signature": "theorem inverse_deriv (a r : ℝ) (hr : r ≠ 0) :\n    HasDerivAt (inverseProfile a) (-(a / r^2) * Real.exp (-(a / r))) r",
+        "tactics": [
+          "simpa",
+          "convert",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "direct_deriv",
+        "line": 18,
+        "signature": "theorem direct_deriv (a r : ℝ) :\n    HasDerivAt (directProfile a) (a * Real.exp (-(a * r))) r",
+        "tactics": [
+          "simpa",
+          "convert",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "inverse_decreasing",
+        "line": 27,
+        "signature": "theorem inverse_decreasing (a : ℝ) (ha : 0 < a) :\n    StrictAntiOn (inverseProfile a) (Set.Ioi 0)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "direct_increasing",
+        "line": 36,
+        "signature": "theorem direct_increasing (a : ℝ) (ha : 0 < a) : StrictMono (directProfile a)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "same_iff_unit",
+        "line": 40,
+        "signature": "theorem same_iff_unit (a x : ℝ) (ha : 0 < a) (hx : 0 < x) :\n    inverseProfile a x = directProfile a x ↔ x = 1",
+        "tactics": [
+          "constructor",
+          "intro",
+          "linarith",
+          "rcases",
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "wrong_gradient_positive",
+        "line": 56,
+        "signature": "theorem wrong_gradient_positive (phi rs r : ℝ) (hp : 0 < phi) (hs : 0 < rs) :\n    0 < (phi / rs) * Real.exp (-(phi*rs/r))",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "physical_inverse_gradient",
+        "line": 60,
+        "signature": "theorem physical_inverse_gradient (phi rs r : ℝ) (hp : 0 < phi) (hs : 0 < rs) (hr : 0 < r) :\n    deriv (inverseProfile (phi*rs)) r < 0",
+        "tactics": [
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/20c69d84bb9d/ProfileOrigin.lean",
+    "sha256": "20c69d84bb9dccbac025abb17f52ea6bcf84ea0a67879a1b96c90e5180dc8e26",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__20c69d84bb9d__ProfileOrigin.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "even_deriv_at_zero",
+        "line": 24,
+        "signature": "theorem even_deriv_at_zero {g : ℝ → ℝ} (heven : ∀ x, g (-x) = g x)\n    (hd : DifferentiableAt ℝ g 0) : deriv g 0 = 0",
+        "tactics": [
+          "rw",
+          "exact",
+          "simpa",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "even_second_deriv",
+        "line": 38,
+        "signature": "theorem even_second_deriv {f : ℝ → ℝ} (heven : ∀ x, f (-x) = f x)\n    (h1 : Differentiable ℝ f) (h2 : Differentiable ℝ (deriv f)) (x : ℝ) :\n    deriv (deriv f) (-x) = deriv (deriv f) x",
+        "tactics": [
+          "intro",
+          "simpa",
+          "rw",
+          "linarith",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "profile_origin_odd_moments",
+        "line": 63,
+        "signature": "theorem profile_origin_odd_moments {Φ : ℝ → ℝ} (heven : ∀ x, Φ (-x) = Φ x)\n    (h1 : Differentiable ℝ Φ) (h2 : Differentiable ℝ (deriv Φ))\n    (h3 : Differentiable ℝ (deriv (deriv Φ))) :\n    deriv Φ 0 = 0 ∧ deriv (deriv (deriv Φ)) 0 = 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "bigT_origin_zero",
+        "line": 79,
+        "signature": "theorem bigT_origin_zero {Φ : ℝ → ℝ} (heven : ∀ x, Φ (-x) = Φ x)\n    (h1 : Differentiable ℝ Φ) (h2 : Differentiable ℝ (deriv Φ))\n    (h3 : Differentiable ℝ (deriv (deriv Φ)))\n    (hP : 0 < deriv (deriv Φ) 0) :\n    deriv Φ 0 = 0 ∧ deriv (deriv (deriv Φ)) 0 = 0 ∧ bigT Φ 0 = 0 ∧ deriv (deriv Φ) 0 ≠ 0",
+        "tactics": [
+          "rw",
+          "ring",
+          "simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/368a32a2c764/SSZProfileDisambiguation.lean",
+    "sha256": "368a32a2c76412ef656a08546eef980631cd4b613740327f1babb267549a9795",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__368a32a2c764__SSZProfileDisambiguation.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "inverse_deriv",
+        "line": 8,
+        "signature": "theorem inverse_deriv (a r : ℝ) (hr : r ≠ 0) :\n    HasDerivAt (inverseProfile a) (-(a / r^2) * Real.exp (-(a / r))) r",
+        "tactics": [
+          "convert",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "direct_deriv",
+        "line": 15,
+        "signature": "theorem direct_deriv (a r : ℝ) :\n    HasDerivAt (directProfile a) (a * Real.exp (-(a * r))) r",
+        "tactics": [
+          "convert",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "inverse_decreasing",
+        "line": 22,
+        "signature": "theorem inverse_decreasing (a : ℝ) (ha : 0 < a) :\n    StrictAntiOn (inverseProfile a) (Set.Ioi 0)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "direct_increasing",
+        "line": 31,
+        "signature": "theorem direct_increasing (a : ℝ) (ha : 0 < a) : StrictMono (directProfile a)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "same_iff_unit",
+        "line": 35,
+        "signature": "theorem same_iff_unit (a x : ℝ) (ha : 0 < a) (hx : 0 < x) :\n    inverseProfile a x = directProfile a x ↔ x = 1",
+        "tactics": [
+          "constructor",
+          "intro",
+          "linarith",
+          "rcases",
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "wrong_gradient_positive",
+        "line": 51,
+        "signature": "theorem wrong_gradient_positive (phi rs r : ℝ) (hp : 0 < phi) (hs : 0 < rs) :\n    0 < (phi / rs) * Real.exp (-(phi*rs/r))",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "physical_inverse_gradient",
+        "line": 55,
+        "signature": "theorem physical_inverse_gradient (phi rs r : ℝ) (hp : 0 < phi) (hs : 0 < rs) (hr : 0 < r) :\n    deriv (inverseProfile (phi*rs)) r < 0",
+        "tactics": [
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/3d2d8122a72d/SSZProfileDisambiguation.lean",
+    "sha256": "3d2d8122a72d564533c82050ce18813eb74f0d6292bd48fd18e285a5a352d098",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__3d2d8122a72d__SSZProfileDisambiguation.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "inverse_deriv",
+        "line": 8,
+        "signature": "theorem inverse_deriv (a r : ℝ) (hr : r ≠ 0) :\n    HasDerivAt (inverseProfile a) (-(a / r^2) * Real.exp (-(a / r))) r",
+        "tactics": [
+          "convert",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "direct_deriv",
+        "line": 13,
+        "signature": "theorem direct_deriv (a r : ℝ) :\n    HasDerivAt (directProfile a) (a * Real.exp (-(a * r))) r",
+        "tactics": [
+          "convert",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "inverse_decreasing",
+        "line": 18,
+        "signature": "theorem inverse_decreasing (a : ℝ) (ha : 0 < a) :\n    StrictAntiOn (inverseProfile a) (Set.Ioi 0)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "direct_increasing",
+        "line": 27,
+        "signature": "theorem direct_increasing (a : ℝ) (ha : 0 < a) : StrictMono (directProfile a)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "same_iff_unit",
+        "line": 31,
+        "signature": "theorem same_iff_unit (a x : ℝ) (ha : 0 < a) (hx : 0 < x) :\n    inverseProfile a x = directProfile a x ↔ x = 1",
+        "tactics": [
+          "constructor",
+          "intro",
+          "linarith",
+          "rcases",
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "wrong_gradient_positive",
+        "line": 47,
+        "signature": "theorem wrong_gradient_positive (phi rs r : ℝ) (hp : 0 < phi) (hs : 0 < rs) :\n    0 < (phi / rs) * Real.exp (-(phi*rs/r))",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "physical_inverse_gradient",
+        "line": 51,
+        "signature": "theorem physical_inverse_gradient (phi rs r : ℝ) (hp : 0 < phi) (hs : 0 < rs) (hr : 0 < r) :\n    deriv (inverseProfile (phi*rs)) r < 0",
+        "tactics": [
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/507c148b5d10/CheckSSZProfileComparison.lean",
+    "sha256": "507c148b5d10bee2498fbc38095ec23a2dca2032bab1a2c8fdf0ef9ec2ceb337",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__507c148b5d10__CheckSSZProfileComparison.md",
+    "imports_lexical": [
+      "SSZProfileComparison"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/7987c3aa08c5/SSZP0ExactIsotropic.lean",
+    "sha256": "7987c3aa08c55ef8dccbb8df5a41e104b32b21750ca26f1dad20413886820763",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__7987c3aa08c5__SSZP0ExactIsotropic.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "isotropic_radius_derivative",
+        "line": 10,
+        "signature": "theorem isotropic_radius_derivative (l r : ℝ) (hr : 0 < r) :\n    HasDerivAt (radius l) (Real.exp (-l/r)*(1+l/r)) r",
+        "tactics": [
+          "convert",
+          "rfl",
+          "simp",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "isotropic_radius_strictMono",
+        "line": 19,
+        "signature": "theorem isotropic_radius_strictMono (l : ℝ) (hl : 0 ≤ l) : StrictMonoOn (radius l) (Ioi 0)",
+        "tactics": [
+          "intro",
+          "exact",
+          "rw",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "isotropic_metric_pullback",
+        "line": 30,
+        "signature": "theorem isotropic_metric_pullback (l r : ℝ) (hr : 0 < r) :\n    Real.exp (2*l/r) * (deriv (radius l) r)^2 = (1+l/r)^2 ∧\n    Real.exp (2*l/r) * (radius l r)^2 = r^2",
+        "tactics": [
+          "rw",
+          "ring",
+          "constructor",
+          "calc"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "asymptotic_normalization",
+        "line": 44,
+        "signature": "theorem asymptotic_normalization (l : ℝ) :\n    Tendsto (fun r : ℝ => radius l r / r) atTop (𝓝 1)",
+        "tactics": [
+          "simpa",
+          "apply",
+          "filter_upwards",
+          "field_simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/7ec425a01508/SSZProfileComparison.lean",
+    "sha256": "7ec425a01508750d91eedfd20aea9e6143f0f80fa3f00a8f8228be0d5d497604",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__7ec425a01508__SSZProfileComparison.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "direct_deriv",
+        "line": 8,
+        "signature": "theorem direct_deriv (a r : ℝ) :\n    HasDerivAt (directProfile a) (a * Real.exp (-(a * r))) r",
+        "tactics": [
+          "simpa",
+          "convert",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "inverse_decreasing",
+        "line": 17,
+        "signature": "theorem inverse_decreasing (a : ℝ) (ha : 0 < a) :\n    StrictAntiOn (inverseProfile a) (Set.Ioi 0)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "direct_increasing",
+        "line": 26,
+        "signature": "theorem direct_increasing (a : ℝ) (ha : 0 < a) : StrictMono (directProfile a)",
+        "tactics": [
+          "intro",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "same_iff_unit",
+        "line": 30,
+        "signature": "theorem same_iff_unit (a x : ℝ) (ha : 0 < a) (hx : 0 < x) :\n    inverseProfile a x = directProfile a x ↔ x = 1",
+        "tactics": [
+          "constructor",
+          "intro",
+          "linarith",
+          "rcases",
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "wrong_gradient_positive",
+        "line": 46,
+        "signature": "theorem wrong_gradient_positive (phi rs r : ℝ) (hp : 0 < phi) (hs : 0 < rs) :\n    0 < (phi / rs) * Real.exp (-(phi*rs/r))",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/7f50b4033502/QNMFluxOrientation.lean",
+    "sha256": "7f50b40335020d8cafafe68a2e5f819ccb623ff61e20c8dbc9f2a33e77594277",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__7f50b4033502__QNMFluxOrientation.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "derivative",
+        "line": 8,
+        "signature": "theorem derivative (k : ℂ) (x : ℝ) : HasDerivAt (wave k) (I*k*wave k x) x",
+        "tactics": [
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "right_robin",
+        "line": 13,
+        "signature": "theorem right_robin (k : ℂ) (x : ℝ) : deriv (wave k) x - I*k*wave k x = 0",
+        "tactics": [
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "left_robin",
+        "line": 16,
+        "signature": "theorem left_robin (k : ℂ) (x : ℝ) : deriv (wave (-k)) x + I*k*wave (-k) x = 0",
+        "tactics": [
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "both_ingoing_rejects_right",
+        "line": 20,
+        "signature": "theorem both_ingoing_rejects_right (k : ℂ) (x : ℝ) (hk : k ≠ 0) :\n    deriv (wave k) x + I*k*wave k x ≠ 0",
+        "tactics": [
+          "rw",
+          "exact",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "time_sign",
+        "line": 25,
+        "signature": "theorem time_sign (k : ℂ) (t : ℝ) : (-I*k*(t:ℂ)).re = k.im*t",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/ba54d22ea38c/CheckQNMFluxOrientation.lean",
+    "sha256": "ba54d22ea38c9d323df9b2aa6ff430ba437a54c0aac6579b2fbf05efbd2f0dcc",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__ba54d22ea38c__CheckQNMFluxOrientation.md",
+    "imports_lexical": [
+      "QNMFluxOrientation"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/ca73181f4439/CheckSSZProfileDisambiguation.lean",
+    "sha256": "ca73181f4439458eed7e621fb29b7bdcc6057ffee2a4c779ec97850c648ad24a",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__ca73181f4439__CheckSSZProfileDisambiguation.md",
+    "imports_lexical": [
+      "SSZProfileDisambiguation"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/cbd6b8712c4e/CheckSSZProfileDisambiguation.lean",
+    "sha256": "cbd6b8712c4e99b180d5f839db076cb40b5f9a1b8023b9a08cbd41475d59317c",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__cbd6b8712c4e__CheckSSZProfileDisambiguation.md",
+    "imports_lexical": [
+      "SSZProfileDisambiguation"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/d0c16cefe4e3/CheckP0.lean",
+    "sha256": "d0c16cefe4e3f1da8481c82e4d662905ec981f36087cb55f9b1ddd3f93137f71",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__d0c16cefe4e3__CheckP0.md",
+    "imports_lexical": [
+      "SSZP0ExactIsotropic",
+      "SSZP0CircularOrbits"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:6>",
+        "line": 6,
+        "signature": "example (l r : ℝ) (hr : 0 < r) :\n    HasDerivAt (radius l) (Real.exp (-l/r) * (1+l/r)) r",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:10>",
+        "line": 10,
+        "signature": "example (l r : ℝ) (hl : 0 < l) (hr : 0 < r) :\n    r * deriv (lapse l) r ≠ 2 * lapse l r",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/d3664f00e4ee/CheckQNMFluxOrientation.lean",
+    "sha256": "d3664f00e4ee28ab11abb5c9c40ade4ebf7f017807123335cf2475bfbb4423be",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__d3664f00e4ee__CheckQNMFluxOrientation.md",
+    "imports_lexical": [
+      "QNMFluxOrientation"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/profile-qnm/dd976e7a27cb/QNMFluxOrientation.lean",
+    "sha256": "dd976e7a27cb0fe60ac4d92790fc59d794fca9d6cf0fa24454c605fc9a968f60",
+    "page": "docs/module/ssz__ergaenzungen__profile-qnm__dd976e7a27cb__QNMFluxOrientation.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "derivative",
+        "line": 8,
+        "signature": "theorem derivative (k : ℂ) (x : ℝ) : HasDerivAt (wave k) (I*k*wave k x) x",
+        "tactics": [
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "right_robin",
+        "line": 14,
+        "signature": "theorem right_robin (k : ℂ) (x : ℝ) : deriv (wave k) x - I*k*wave k x = 0",
+        "tactics": [
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "left_robin",
+        "line": 17,
+        "signature": "theorem left_robin (k : ℂ) (x : ℝ) : deriv (wave (-k)) x + I*k*wave (-k) x = 0",
+        "tactics": [
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "both_ingoing_rejects_right",
+        "line": 21,
+        "signature": "theorem both_ingoing_rejects_right (k : ℂ) (x : ℝ) (hk : k ≠ 0) :\n    deriv (wave k) x + I*k*wave k x ≠ 0",
+        "tactics": [
+          "rw",
+          "exact",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "time_sign",
+        "line": 26,
+        "signature": "theorem time_sign (k : ℂ) (t : ℝ) : (-I*k*(t:ℂ)).re = k.im*t",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/074f75565a3f/E067_LEAN_A_Cone.lean",
+    "sha256": "074f75565a3f0fdcd0ccacb2d70f79cfaaa2a5d13939fe1b47ec0200795eeea9",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__074f75565a3f__E067_LEAN_A_Cone.md",
+    "imports_lexical": [
+      "Mathverify.E067_LEAN_A_Cone",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/09fbfd5b63f9/SszP0Isotropic.lean",
+    "sha256": "09fbfd5b63f90772cee127d8663fe005c9d3a2a1881276a80577e052efb79594",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__09fbfd5b63f9__SszP0Isotropic.md",
+    "imports_lexical": [
+      "Mathverify.SszP0Isotropic",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/0f3a27ce5f38/SszItem9Unterbestimmung.lean",
+    "sha256": "0f3a27ce5f38447b2a339200b5255e7b4532dfeb66964537514c7f82e011f5b8",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__0f3a27ce5f38__SszItem9Unterbestimmung.md",
+    "imports_lexical": [
+      "Mathverify.SszItem9Unterbestimmung",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/0f6764c78318/OperatorEquiv.lean",
+    "sha256": "0f6764c78318f1e66f01540956e89daddc679b15cf6224f988e42b6f596ee226",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__0f6764c78318__OperatorEquiv.md",
+    "imports_lexical": [
+      "Mathverify.OperatorEquiv",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/128518df8d39/SszFinal.lean",
+    "sha256": "128518df8d39d08bb86bf029109433fa667c780bb61f92e575b35fba5d557a52",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__128518df8d39__SszFinal.md",
+    "imports_lexical": [
+      "Mathverify.SszFinal",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/1667deca6f50/probe_api_20261025.lean",
+    "sha256": "1667deca6f50504205d85d0449a299aadbb18f7d1d429b302b16a51ba44ebc0a",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__1667deca6f50__probe_api_20261025.md",
+    "imports_lexical": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/190ef21b069a/ConstraintElim.lean",
+    "sha256": "190ef21b069acc2c622f4b5241909587d7a6f3c42d904f918b965ab8b71cd25e",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__190ef21b069a__ConstraintElim.md",
+    "imports_lexical": [
+      "Mathverify.ConstraintElim",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/276b86ca6f86/SszP0Isotropic.lean",
+    "sha256": "276b86ca6f867cb5b228050f69115876ba9079b48b3aa8a1bb5ae6ffd943ddd1",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__276b86ca6f86__SszP0Isotropic.md",
+    "imports_lexical": [
+      "Mathverify.SszP0Isotropic",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/2a2d577ceab8/SagnacFormal.lean",
+    "sha256": "2a2d577ceab867fac804e570cca18c703077ef2626466d1f34b8e2248579d5ad",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__2a2d577ceab8__SagnacFormal.md",
+    "imports_lexical": [
+      "Mathverify.SagnacFormal",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/2a83f22469cd/E067A2Kinetic.lean",
+    "sha256": "2a83f22469cdcdaa083d4f932e0f9e36938198aa12da96854417dc16ddf9c34c",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__2a83f22469cd__E067A2Kinetic.md",
+    "imports_lexical": [
+      "Mathverify.E067A2Kinetic",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/4225ba7dcb8e/Sylvester3x3.lean",
+    "sha256": "4225ba7dcb8ed2ca328a3b37bd07112f12740b3d6235f4f804ccb59632a74f78",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__4225ba7dcb8e__Sylvester3x3.md",
+    "imports_lexical": [
+      "Mathverify.Sylvester3x3",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/4eb08160462d/SszP0Metrics.lean",
+    "sha256": "4eb08160462dbb93d044ce7e7aec070ef68f596ce64109377134de4d68944cd0",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__4eb08160462d__SszP0Metrics.md",
+    "imports_lexical": [
+      "Mathverify.SszP0Metrics",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/4f71cf045688/NamedAxiomReadback.lean",
+    "sha256": "4f71cf0456889a0cd1f12626ea12c80446807c5e7b5ad8d11bf8031dab8618f1",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__4f71cf045688__NamedAxiomReadback.md",
+    "imports_lexical": [
+      "E067MasonAlgebra"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/4f995d1ad7f5/SszFinal.lean",
+    "sha256": "4f995d1ad7f525f82c63ca44070224f58b37222347ee24d46f59fc43895181f1",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__4f995d1ad7f5__SszFinal.md",
+    "imports_lexical": [
+      "Mathverify.SszFinal",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/571117dfe413/LyapunovEntriesHminus.lean",
+    "sha256": "571117dfe4137a38438c77d98ad3823a20be6782babf2daf1002f67447e6a5e1",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__571117dfe413__LyapunovEntriesHminus.md",
+    "imports_lexical": [
+      "Mathverify.LyapunovEntriesHminus",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/57bab3d373c9/SszP0Metrics.lean",
+    "sha256": "57bab3d373c98a60b38ad5860b6492239f1bda475f2e0a5523e951f5889019ef",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__57bab3d373c9__SszP0Metrics.md",
+    "imports_lexical": [
+      "Mathverify.SszP0Metrics",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/5f0d2b977204/SSZKineticPos.lean",
+    "sha256": "5f0d2b977204733c9459aa746058a7bed59cf1650d4dec99ca1ab802f608be64",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__5f0d2b977204__SSZKineticPos.md",
+    "imports_lexical": [
+      "Mathverify.SSZKineticPos",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/6382bb154b91/SszFinal2.lean",
+    "sha256": "6382bb154b916661400540b810188bf56e67b1f513d547bd4f0dc92c28b89cd0",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__6382bb154b91__SszFinal2.md",
+    "imports_lexical": [
+      "Mathverify.SszFinal2",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/6ea1506103f3/EnergyConservation.lean",
+    "sha256": "6ea1506103f32d6b84daca8a87a214f5d9bf884b82cea4110afbd2b180247099",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__6ea1506103f3__EnergyConservation.md",
+    "imports_lexical": [
+      "Mathverify.EnergyConservation",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/6eb6796203e3/KernelIndependenceFixture.lean",
+    "sha256": "6eb6796203e3d1f3459b1576a36946ac24c2d6695d76d3dfbd5dec76049ac6e4",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__6eb6796203e3__KernelIndependenceFixture.md",
+    "imports_lexical": [],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "publicIdentity",
+        "line": 3,
+        "signature": "theorem publicIdentity (n : Nat) : n + 0 = n",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "axiom",
+        "name": "contamination",
+        "line": 5,
+        "signature": "axiom contamination : False",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "tainted",
+        "line": 7,
+        "signature": "theorem tainted (n : Nat) : n + 0 = n",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/7a2d7b337b18/E067_LEAN_A_Cone.lean",
+    "sha256": "7a2d7b337b187dd466d4366c17b696f8f7dc68a7d15eeb01286f05d2a3fdeba4",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__7a2d7b337b18__E067_LEAN_A_Cone.md",
+    "imports_lexical": [
+      "Mathverify.E067_LEAN_A_Cone",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/7a41979af709/OperatorEquiv.lean",
+    "sha256": "7a41979af7090bf41f66e81ff57cc6be3e6092da285af95767623fc0e3fe5eb2",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__7a41979af709__OperatorEquiv.md",
+    "imports_lexical": [
+      "Mathverify.OperatorEquiv",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/81126719cd10/EnergyConservation.lean",
+    "sha256": "81126719cd103bd8b385cbc8d4723f15571d6c80cc02881a15303e2fcf36ef17",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__81126719cd10__EnergyConservation.md",
+    "imports_lexical": [
+      "Mathverify.EnergyConservation",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/888725dd8d67/SagnacFormal.lean",
+    "sha256": "888725dd8d67f8f001fb6d6830b959b42c9102ce999bf11376755c4980632bcd",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__888725dd8d67__SagnacFormal.md",
+    "imports_lexical": [
+      "Mathverify.SagnacFormal",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/88940bcdfcfe/MasonResolvent.lean",
+    "sha256": "88940bcdfcfe04f0a3d57c77dbe21df1ac4ad206c80e208631ac4e9feb343820",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__88940bcdfcfe__MasonResolvent.md",
+    "imports_lexical": [
+      "Mathverify.MasonResolvent",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/90ce5e5fff51/Sylvester3x3.lean",
+    "sha256": "90ce5e5fff5151dfa9a502917234f367e9fff56b089c07317ba151392510907b",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__90ce5e5fff51__Sylvester3x3.md",
+    "imports_lexical": [
+      "Mathverify.Sylvester3x3",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/bdeab0cbf02a/SszItem9Unterbestimmung.lean",
+    "sha256": "bdeab0cbf02adf58de36d90e61a310763640513b0a3d0ad2e121e9c4ac3544a7",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__bdeab0cbf02a__SszItem9Unterbestimmung.md",
+    "imports_lexical": [
+      "Mathverify.SszItem9Unterbestimmung",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/c5fe03d56711/MasonResolvent.lean",
+    "sha256": "c5fe03d56711da16a5452bba43003d35bd6a5cec116b205b267370fdb355d288",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__c5fe03d56711__MasonResolvent.md",
+    "imports_lexical": [
+      "Mathverify.MasonResolvent",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/d827c8921387/ConstraintElim.lean",
+    "sha256": "d827c89213870d96d056c12c581a658b8ef0ca4a035d4539bcde319dc23f75ba",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__d827c8921387__ConstraintElim.md",
+    "imports_lexical": [
+      "Mathverify.ConstraintElim",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/e39d8bf785ff/LyapunovEntriesHminus.lean",
+    "sha256": "e39d8bf785ff2208a310e53871ceedab9abe8f65b403accd6f6260689e64f2c3",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__e39d8bf785ff__LyapunovEntriesHminus.md",
+    "imports_lexical": [
+      "Mathverify.LyapunovEntriesHminus",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/ea0d669bf91c/SSZKineticPos.lean",
+    "sha256": "ea0d669bf91c2e08c4d225d224d38de18770fc2ef9d1f2aad7d7ae4019523255",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__ea0d669bf91c__SSZKineticPos.md",
+    "imports_lexical": [
+      "Mathverify.SSZKineticPos",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/f8bb1baefd88/E067A2Kinetic.lean",
+    "sha256": "f8bb1baefd886cf4cad455af48fa62291655fbb0ba10956e6bdc068c39262c98",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__f8bb1baefd88__E067A2Kinetic.md",
+    "imports_lexical": [
+      "Mathverify.E067A2Kinetic",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/pruefquellen/fc99370ca07c/SszFinal2.lean",
+    "sha256": "fc99370ca07c16d9dab5ec5b6655c2b97cc6d073fb1bb198e7404f2fd8b31df6",
+    "page": "docs/module/ssz__ergaenzungen__pruefquellen__fc99370ca07c__SszFinal2.md",
+    "imports_lexical": [
+      "Mathverify.SszFinal2",
+      "Lean"
+    ],
+    "declarations_lexical": []
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/transport/0a0572adce7c/ppn_beta_extraction.lean",
+    "sha256": "0a0572adce7cf1c376ad0a009d63a7d6aa17c5af1a8782966fe51ba5d72e3989",
+    "page": "docs/module/ssz__ergaenzungen__transport__0a0572adce7c__ppn_beta_extraction.md",
+    "imports_lexical": [
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "ppn_beta_extraction",
+        "line": 39,
+        "signature": "theorem ppn_beta_extraction (q β : ℝ) :\n    (q = 2 * β) ↔ (β = ppnBeta q)",
+        "tactics": [
+          "constructor",
+          "intro",
+          "rw",
+          "ring",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "ppn_beta_unique",
+        "line": 51,
+        "signature": "theorem ppn_beta_unique (q β₁ β₂ : ℝ) (h₁ : q = 2 * β₁) (h₂ : q = 2 * β₂) :\n    β₁ = β₂",
+        "tactics": [
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "m3_beta",
+        "line": 59,
+        "signature": "theorem m3_beta : ppnBeta 5 = 5 / 2",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "b5_series_from_beta",
+        "line": 63,
+        "signature": "theorem b5_series_from_beta : ppnBeta 6 = 3",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "solar_beta",
+        "line": 67,
+        "signature": "theorem solar_beta : ppnBeta 2 = 1",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/transport/2b102047e8f6/SagnacFormal.lean",
+    "sha256": "2b102047e8f6e181d5f1b89b150db7d3cd39bccfebae7e39235538434f031ac7",
+    "page": "docs/module/ssz__ergaenzungen__transport__2b102047e8f6__SagnacFormal.md",
+    "imports_lexical": [
+      "Mathlib",
+      "Mathverify.Sylvester3x3",
+      "Mathverify.VolterraCore",
+      "Mathverify.E067_LEAN_A_Cone",
+      "Mathverify.SSZKineticPos"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "sagnac_full_holonomy",
+        "line": 29,
+        "signature": "theorem sagnac_full_holonomy\n    {θ : ℝ → ℂ} {α ν : ℂ} {K : Matrix (Fin 3) (Fin 3) ℝ} {fh : ℝ}\n    (hI : Integrable (fun (y : ℝ) => Complex.exp (Complex.I * α * y) * θ y) volume)\n    (hvol : ∀ x : ℝ, volterraUminus θ α x - volterraUplus θ α x = 0)\n    (hsyl : ∀ (a b c d e f x y z : ℝ),\n        0 < a → 0 < a * c - b * b → 0 < det3 a b c d e f →\n        (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) →\n        0 < q3 a b c d e f x y z)\n    (he067 : ∀ (K' G' : Matrix (Fin 3) (Fin 3) ℝ) (fh' ν' : ℝ),\n        G' = fh' • K' →\n        Matrix.det (ν'^2 • K' - G') = (ν'^2 - fh') ^ 3 * Matrix.det K')\n    (hkin : ∀ (a b c d e f u v : ℝ),\n        0 < a → b * b < a * c → 0 < a * c - b * b →\n        0 < a * u * u + 2 * b * u * v + c * v * v) :\n    ∀ x : ℝ, 0 = 0",
+        "tactics": [
+          "intro",
+          "rfl",
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/transport/4f6f28b13a2a/a0_s5_b_nicht_kovariant.lean",
+    "sha256": "4f6f28b13a2aa84fac2817b74d5ba76174e298afa3435361d5ba37a4adc8b8c8",
+    "page": "docs/module/ssz__ergaenzungen__transport__4f6f28b13a2a__a0_s5_b_nicht_kovariant.md",
+    "imports_lexical": [
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Order.Monotone.Basic"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "one_div_sub_pos",
+        "line": 10,
+        "signature": "theorem one_div_sub_pos (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a < b) :\n    0 < 1 / a - 1 / b",
+        "tactics": [
+          "field_simp",
+          "linarith",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "qF_mono_on_pos",
+        "line": 19,
+        "signature": "theorem qF_mono_on_pos {a b : ℝ} (ha : 0 < a) (hab : a < b) :\n    Real.exp (-(1/a)) < Real.exp (-(1/b))",
+        "tactics": [
+          "linarith",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "hF_anti_on_pos",
+        "line": 26,
+        "signature": "theorem hF_anti_on_pos {a b : ℝ} (ha : 0 < a) (hab : a < b) :\n    2 - Real.exp (-(1/b)) < 2 - Real.exp (-(1/a))",
+        "tactics": [
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "ratio_gt_one",
+        "line": 31,
+        "signature": "theorem ratio_gt_one (x x2 : ℝ) (hx : 0 < x) (hxx2 : x < x2)\n    (hq1 : Real.exp (-(1/x)) < 1) (hq2 : Real.exp (-(1/x2)) < 1) :\n    (2 - Real.exp (-(1/x))) / (2 - Real.exp (-(1/x2))) > 1",
+        "tactics": [
+          "linarith",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "anti_mono_contradiction",
+        "line": 68,
+        "signature": "theorem anti_mono_contradiction (x0 x2 : ℝ) (hx0 : 0 < x0) (hxx2 : x0 < x2)\n    (heq : (2 - Real.exp (-(1/x0))) = (2 - Real.exp (-(1/x2)))) : False",
+        "tactics": [
+          "linarith",
+          "rw",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "pow_pos_of_one_lt",
+        "line": 102,
+        "signature": "theorem pow_pos_of_one_lt {L : ℝ} (hL : 1 < L) (n : ℕ) : 0 < L ^ n",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "iteration_lemma",
+        "line": 105,
+        "signature": "theorem iteration_lemma (h : ℝ → ℝ) (c L x : ℝ)\n    (hstep : ∀ t : ℝ, 0 < t → h t = c * h (L * t))\n    (hc : 0 < c) (hL : 0 < L) (hx : 0 < x) :\n    ∀ n : ℕ, h x = c ^ n * h (L ^ n * x)",
+        "tactics": [
+          "intro",
+          "simp",
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "const_c_gt_one_false",
+        "line": 125,
+        "signature": "theorem const_c_gt_one_false (h : ℝ → ℝ) (c L x : ℝ)\n    (hc : 1 < c) (hL : 1 < L) (hx : 0 < x)\n    (hstep : ∀ t : ℝ, 0 < t → h t = c * h (L * t))\n    (hlower : ∀ t : ℝ, 0 < t → 1 ≤ h t)\n    (hbound : h x < 2) : False",
+        "tactics": [
+          "rw",
+          "positivity",
+          "linarith"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/transport/8ef5005a0f04/kink_nullmode.lean",
+    "sha256": "8ef5005a0f044e2bcae3e277721569aaaaa1f2fd103dac944598680f9f7caee7",
+    "page": "docs/module/ssz__ergaenzungen__transport__8ef5005a0f04__kink_nullmode.md",
+    "imports_lexical": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "kink_energy_translation_invariant",
+        "line": 45,
+        "signature": "theorem kink_energy_translation_invariant\n    (g : ℝ → ℝ) (u : ℝ → ℝ) (a b d : ℝ) :\n    (∫ x in a..b, g (u (x - d))) = (∫ y in a - d..b - d, g (u y))",
+        "tactics": [
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "kink_energy_full_line_invariant",
+        "line": 58,
+        "signature": "theorem kink_energy_full_line_invariant\n    (g : ℝ → ℝ) (u : ℝ → ℝ) (d : ℝ) : True",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/transport/b82cbbe03478/t14_underdetermination.lean",
+    "sha256": "b82cbbe0347831cc357117f12c54062e728454f7d29752b1285ee8fdb2208195",
+    "page": "docs/module/ssz__ergaenzungen__transport__b82cbbe03478__t14_underdetermination.md",
+    "imports_lexical": [
+      "Mathlib.Analysis.Calculus.FDeriv.Basic"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "t14_underdetermination",
+        "line": 32,
+        "signature": "theorem t14_underdetermination (P : ℝ) (hP : P ≠ 0) :\n    ∃ p₁ p₂ : ℝ × ℝ,\n      p₁ ≠ p₂ ∧ radial p₁ = radial p₂ ∧ radial p₁ = P",
+        "tactics": [
+          "intro",
+          "exact",
+          "norm_num",
+          "rw",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "t14_theta_freedom",
+        "line": 50,
+        "signature": "theorem t14_theta_freedom (a b b' : ℝ) (hb : b ≠ 0) (hb' : b' ≠ 0) :\n    radial (a, b) = radial (a * b / b', b') ∧ (a, b) ≠ (a * b / b', b') ∨\n      b = b'",
+        "tactics": [
+          "by_cases",
+          "exact",
+          "constructor",
+          "field_simp",
+          "intro"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/0db6382a76b1/DiscreteLaplacianExact.lean",
+    "sha256": "0db6382a76b12723f3201c2ce3f659da3e5679bd8e32abf8e4edecd7e0930949",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__0db6382a76b1__DiscreteLaplacianExact.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "next_val_lt",
+        "line": 66,
+        "signature": "theorem next_val_lt (i : Fin n) (h : i.val + 1 < n) : (next hn i).val = i.val + 1",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "next_val_wrap",
+        "line": 69,
+        "signature": "theorem next_val_wrap (i : Fin n) (h : i.val + 1 = n) : (next hn i).val = 0",
+        "tactics": [
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "prev_val_lt",
+        "line": 73,
+        "signature": "theorem prev_val_lt (i : Fin n) (h : 0 < i.val) : (prev hn i).val = i.val - 1",
+        "tactics": [
+          "omega",
+          "ring",
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "prev_val_wrap",
+        "line": 79,
+        "signature": "theorem prev_val_wrap (i : Fin n) (h : i.val = 0) : (prev hn i).val = n - 1",
+        "tactics": [
+          "rw",
+          "exact",
+          "omega"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "next_prev",
+        "line": 84,
+        "signature": "theorem next_prev (i : Fin n) : next hn (prev hn i) = i",
+        "tactics": [
+          "apply",
+          "rcases",
+          "rw",
+          "omega"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "prev_next",
+        "line": 96,
+        "signature": "theorem prev_next (i : Fin n) : prev hn (next hn i) = i",
+        "tactics": [
+          "apply",
+          "rcases",
+          "rw",
+          "omega",
+          "ring",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "sum_next",
+        "line": 118,
+        "signature": "theorem sum_next (u : Fin n → ℝ) : ∑ i, u (next hn i) = ∑ i, u i",
+        "tactics": [
+          "rfl"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "sum_prev",
+        "line": 121,
+        "signature": "theorem sum_prev (u : Fin n → ℝ) : ∑ i, u (prev hn i) = ∑ i, u i",
+        "tactics": [
+          "intro",
+          "rw",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "secondDiff_eq_delta",
+        "line": 139,
+        "signature": "theorem secondDiff_eq_delta (u : Fin n → ℝ) (i : Fin n) :\n    secondDiff hn u i = cyclicDelta hn u i - cyclicDelta hn u (prev hn i)",
+        "tactics": [
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "secondDiff_const",
+        "line": 145,
+        "signature": "theorem secondDiff_const (c : ℝ) (i : Fin n) : secondDiff hn (fun _ => c) i = 0",
+        "tactics": [
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "sum_secondDiff",
+        "line": 150,
+        "signature": "theorem sum_secondDiff (u : Fin n → ℝ) : ∑ i, secondDiff hn u i = 0",
+        "tactics": [
+          "rw",
+          "rfl",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "delta_all_eq",
+        "line": 162,
+        "signature": "theorem delta_all_eq (d : Fin n → ℝ) (h : ∀ i, d i = d (prev hn i)) :\n    ∀ i j : Fin n, d i = d j",
+        "tactics": [
+          "intro",
+          "omega",
+          "rw",
+          "rfl",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "secondDiff_zero_const",
+        "line": 186,
+        "signature": "theorem secondDiff_zero_const (u : Fin n → ℝ) (h : ∀ i, secondDiff hn u i = 0) :\n    ∀ i j : Fin n, u i = u j",
+        "tactics": [
+          "intro",
+          "rw",
+          "linarith",
+          "rfl",
+          "omega",
+          "norm_num",
+          "ring",
+          "apply",
+          "exact",
+          "rcases"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "cyclic_poisson_source_neutral",
+        "line": 267,
+        "signature": "theorem cyclic_poisson_source_neutral {c κ : ℝ} {u q : Fin n → ℝ} (hκ : κ ≠ 0)\n    (h : ∀ i, c * c * secondDiff hn u i + κ * q i = 0) :\n    ∑ i, q i = 0",
+        "tactics": [
+          "rw",
+          "simpa",
+          "rcases",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "symbol_nonneg",
+        "line": 284,
+        "signature": "theorem symbol_nonneg (k : ℝ) : 0 ≤ 2 - 2 * Real.cos k",
+        "tactics": [
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "symbol_eq_zero_iff",
+        "line": 289,
+        "signature": "theorem symbol_eq_zero_iff (k : ℝ) :\n    (2 - 2 * Real.cos k = 0 ↔ ∃ m : ℤ, (m : ℝ) * (2 * Real.pi) = k)",
+        "tactics": [
+          "constructor",
+          "intro",
+          "linarith",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "wrong_symbol_strictly_positive",
+        "line": 302,
+        "signature": "theorem wrong_symbol_strictly_positive (k : ℝ) : 2 ≤ 4 - 2 * Real.cos k",
+        "tactics": [
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "wrong_symbol_ne_zero",
+        "line": 306,
+        "signature": "theorem wrong_symbol_ne_zero (k : ℝ) : 4 - 2 * Real.cos k ≠ 0",
+        "tactics": [
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "constant_mode_contrast_baseline",
+        "line": 312,
+        "signature": "theorem constant_mode_contrast_baseline :\n    (2 - 2 * Real.cos 0 : ℝ) = 0 ∧ (4 - 2 * Real.cos 0 : ℝ) = 2",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "baseline_scalars_hold",
+        "line": 317,
+        "signature": "theorem baseline_scalars_hold (k : ℝ) (h : 4 - 2 * Real.cos k = 0) :\n    Real.cos k ≥ 2 ∧ Real.cos k ≠ 2",
+        "tactics": [
+          "linarith",
+          "intro"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "msd2_s1a_zero",
+        "line": 332,
+        "signature": "theorem msd2_s1a_zero (c0 cx cy cd : ℝ) :\n    c0 * 0 + cx * 1 + cx * (-1) + cy * 0 + cy * 0\n      + cd * 1 + cd * (-1) + cd * (-1) + cd * 1 = 0",
+        "tactics": [
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "msd2_s1b_zero",
+        "line": 337,
+        "signature": "theorem msd2_s1b_zero (c0 cx cy cd : ℝ) :\n    c0 * 0 + cx * 0 + cx * 0 + cy * 1 + cy * (-1)\n      + cd * 1 + cd * (-1) + cd * 1 + cd * (-1) = 0",
+        "tactics": [
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "msd2_s2ab_zero",
+        "line": 344,
+        "signature": "theorem msd2_s2ab_zero (cd : ℝ) :\n    cd * ((1 : ℝ) * 1) + cd * ((-1 : ℝ) * 1)\n      + cd * ((1 : ℝ) * (-1)) + cd * ((-1 : ℝ) * (-1)) = 0",
+        "tactics": [
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "msd2_f1_family",
+        "line": 352,
+        "signature": "theorem msd2_f1_family (c0 cx cy cd : ℝ)\n    (hS0 : c0 + 2 * cx + 2 * cy + 4 * cd = 0)\n    (hIso : 2 * cx + 4 * cd = 2 * cy + 4 * cd) :\n    cy = cx ∧ c0 = -4 * cd - 4 * cy ∧ c0 + 2 * cx + 2 * cy + 4 * cd = 0",
+        "tactics": [
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "msd2_family_const_mode",
+        "line": 360,
+        "signature": "theorem msd2_family_const_mode (c0 cx cy cd c : ℝ) (h : cy = cx)\n    (h0 : c0 = -4 * cd - 4 * cy) :\n    c0 * c + 2 * (cx * c) + 2 * (cy * c) + 4 * (cd * c) = 0",
+        "tactics": [
+          "subst",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "stencil_const_mode_value",
+        "line": 367,
+        "signature": "theorem stencil_const_mode_value {κ : Type*} [Fintype κ] (offs : κ → Fin n)\n    (w : κ → ℝ) (c : ℝ) :\n    (∑ j, w j * (fun _ => c) (offs j)) = c * ∑ j, w j",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "stencil_annihilates_const_iff",
+        "line": 375,
+        "signature": "theorem stencil_annihilates_const_iff {κ : Type*} [Fintype κ] (hn0 : 0 < n)\n    (offs : κ → Fin n) (w : κ → ℝ) :\n    (∑ j, w j = 0) ↔\n      (∀ c : ℝ, ∀ i : Fin n, (∑ j, w j * (fun _ => c) (offs j)) = 0)",
+        "tactics": [
+          "constructor",
+          "intro",
+          "rw",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "dirichlet_const_mode_row",
+        "line": 401,
+        "signature": "theorem dirichlet_const_mode_row (c : ℝ) (i : Fin n)\n    (h : i.val = 0 ∨ i.val + 1 = n) : dirichletRow (fun _ => c) i = c",
+        "tactics": [
+          "rw"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "dirichlet_kernel_no_constants",
+        "line": 408,
+        "signature": "theorem dirichlet_kernel_no_constants (hn0 : 0 < n) (c : ℝ)\n    (h : ∀ i : Fin n, dirichletRow (fun _ => c) i = 0) : c = 0",
+        "tactics": [
+          "rw",
+          "rfl",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "walk_gap_at_zero",
+        "line": 422,
+        "signature": "theorem walk_gap_at_zero (theta eps : ℝ) (hθ : theta ≠ 0) (hε : eps ≠ 0) :\n    theta / eps ≠ 0",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "laplace_symbol_at_zero",
+        "line": 427,
+        "signature": "theorem laplace_symbol_at_zero : (2 - 2 * Real.cos 0 : ℝ) = 0",
+        "tactics": [
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/44e590c36567/SSZSegmentationMeasure.lean",
+    "sha256": "44e590c365673992af89028f033c8b44846efcbd1dc8862abdc9fb2d61015ef9",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__44e590c36567__SSZSegmentationMeasure.md",
+    "imports_lexical": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Topology.UniformSpace.HeineCantor",
+      "Mathlib.Tactic"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "cell",
+        "line": 16,
+        "signature": "private theorem cell (n i : ℕ) (hn : 0 < n) (hi : i < n) :\n    0 ≤ edge n i ∧ edge n i ≤ node n i ∧ node n i ≤ edge n (i+1) ∧\n    edge n (i+1) ≤ 1 ∧ edge n (i+1) - edge n i = 1 / (n : ℝ)",
+        "tactics": [
+          "exact_mod_cast",
+          "simp",
+          "positivity",
+          "exact",
+          "linarith",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "midpoint_error_of_oscillation",
+        "line": 29,
+        "signature": "theorem midpoint_error_of_oscillation (f : ℝ → ℝ) (n : ℕ) (hn : 0 < n)\n    (hf : ContinuousOn f (Icc 0 1)) (C : ℝ)\n    (osc : ∀ i < n, ∀ t ∈ Icc (edge n i) (edge n (i+1)),\n      |f (node n i) - f t| ≤ C) :\n    |midpoint f n - ∫ t in (0:ℝ)..1, f t| ≤ C",
+        "tactics": [
+          "exact_mod_cast",
+          "exact",
+          "simp",
+          "rw",
+          "calc",
+          "simpa",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "midpoint_tendsto",
+        "line": 66,
+        "signature": "theorem midpoint_tendsto (f : ℝ → ℝ) (hf : ContinuousOn f (Icc 0 1)) :\n    Tendsto (midpoint f) atTop (𝓝 (∫ t in (0:ℝ)..1, f t))",
+        "tactics": [
+          "rw",
+          "intro",
+          "positivity",
+          "exact_mod_cast",
+          "rwa",
+          "linarith",
+          "constructor",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "lin_maps",
+        "line": 95,
+        "signature": "private theorem lin_maps {a b : ℝ} (hab : a ≤ b) : MapsTo (lin a b) (Icc 0 1) (Icc a b)",
+        "tactics": [
+          "intro",
+          "constructor",
+          "linarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "geo_maps",
+        "line": 101,
+        "signature": "private theorem geo_maps {a b : ℝ} (ha : 0 < a) (hab : a < b) :\n    MapsTo (geo a b) (Icc 0 1) (Icc a b)",
+        "tactics": [
+          "intro",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "linear_limit",
+        "line": 113,
+        "signature": "theorem linear_limit {a b m : ℝ} (hab : a < b) (e : ℝ → ℝ)\n    (he : ContinuousOn e (Icc a b)) :\n    Tendsto (fun n => m * midpoint (e ∘ lin a b) n) atTop\n      (𝓝 (m / (b-a) * ∫ r in a..b, e r))",
+        "tactics": [
+          "fun_prop",
+          "ring",
+          "simp",
+          "rw",
+          "simpa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "geometric_limit",
+        "line": 129,
+        "signature": "theorem geometric_limit {a b m : ℝ} (ha : 0 < a) (hab : a < b) (e : ℝ → ℝ)\n    (he : ContinuousOn e (Icc a b)) :\n    Tendsto (fun n => m * midpoint (e ∘ geo a b) n) atTop\n      (𝓝 (m / Real.log (b/a) * ∫ r in a..b, e r / r))",
+        "tactics": [
+          "fun_prop",
+          "simpa",
+          "exact",
+          "rw",
+          "simp",
+          "ring",
+          "field_simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "mass_preserved",
+        "line": 169,
+        "signature": "theorem mass_preserved (m : ℝ) (n : ℕ) (hn : 0 < n) :\n    m * midpoint (fun _ => 1) n = m",
+        "tactics": [
+          "exact_mod_cast",
+          "simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/532480f6788c/DynamicTraversal.lean",
+    "sha256": "532480f6788cf8b378aaef885421a3458b02db340c19c0df8a5dd97e3332687c",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__532480f6788c__DynamicTraversal.md",
+    "imports_lexical": [
+      "Std"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "cardinality_along_valid_history",
+        "line": 12,
+        "signature": "theorem cardinality_along_valid_history {Graph : Type}\n    (size : Graph → Nat) (step : State Graph → State Graph → Prop)\n    (growth : ∀ s t, step s t → size t.graph = size s.graph + 1)\n    (history : Nat → State Graph) (n : Nat)\n    (valid : ∀ i, i < n → step (history i) (history (i + 1))) :\n    size (history n).graph = size (history 0).graph + n",
+        "tactics": [
+          "simp",
+          "intro",
+          "exact",
+          "omega"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "persistent_no_structure_cycle",
+        "line": 29,
+        "signature": "theorem persistent_no_structure_cycle {Graph : Type}\n    (size : Graph → Nat) (step : State Graph → State Graph → Prop)\n    (growth : ∀ s t, step s t → size t.graph = size s.graph + 1)\n    (Equivalent : Graph → Graph → Prop)\n    (preserves : ∀ g h, Equivalent g h → size g = size h)\n    (history : Nat → State Graph) (n : Nat) (positive : 0 < n)\n    (valid : ∀ i, i < n → step (history i) (history (i + 1))) :\n    ¬ Equivalent (history n).graph (history 0).graph",
+        "tactics": [
+          "intro",
+          "omega"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reversible_full_state_involution",
+        "line": 53,
+        "signature": "theorem reversible_full_state_involution (s : TwoSite) :\n    reversibleUpdate (reversibleUpdate s) = s",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reversible_has_no_fixed_state",
+        "line": 58,
+        "signature": "theorem reversible_has_no_fixed_state (s : TwoSite) : reversibleUpdate s ≠ s",
+        "tactics": [
+          "intro",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "phase_residue_future_congruence",
+        "line": 64,
+        "signature": "theorem phase_residue_future_congruence (p q sigma : Int) (same : p % 4 = q % 4) :\n    (p + sigma) % 4 = (q + sigma) % 4",
+        "tactics": [
+          "omega"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/643f7519fabc/TraversalKernelV1.lean",
+    "sha256": "643f7519fabcfead197f6e30aa7387fd9195267528c50a056c2d21e1a7de3e71",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__643f7519fabc__TraversalKernelV1.md",
+    "imports_lexical": [],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "mono_iterate",
+        "line": 25,
+        "signature": "theorem mono_iterate {S : Type} (card : S → Nat) (step : S → S)\n    (h_mono : ∀ s, card (step s) ≥ card s) :\n    ∀ (t : Nat) (s : S), card (iterateStep step t s) ≥ card s",
+        "tactics": [
+          "intro",
+          "exact",
+          "omega"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "closure_forbidden",
+        "line": 39,
+        "signature": "theorem closure_forbidden\n    {S : Type} (Iso : S → S → Prop) (card : S → Nat)\n    (h_iso : ∀ a b : S, Iso a b → card a = card b)\n    (step : S → S)\n    (h_mono : ∀ s, card (step s) ≥ card s)\n    (s0 : S) (N : Nat)\n    (h_grew : card (iterateStep step N s0) > card s0) :\n    ¬ Iso (iterateStep step N s0) s0",
+        "tactics": [
+          "intro",
+          "omega"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reversible_return",
+        "line": 56,
+        "signature": "theorem reversible_return : removeEdge (addEdge 1) = 1",
+        "tactics": [
+          "rfl"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "reversible_cycle_exists",
+        "line": 58,
+        "signature": "theorem reversible_cycle_exists :\n    ∃ a b : Nat, a ≠ b ∧ removeEdge (addEdge a) = a ∧ addEdge a ≠ a",
+        "tactics": [
+          "rfl",
+          "omega"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/7d3a3c79199b/CheckReferenceWalk.lean",
+    "sha256": "7d3a3c79199b94defa0dcb759223012e7f0f2966575c821e6647641b269fa125",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__7d3a3c79199b__CheckReferenceWalk.md",
+    "imports_lexical": [
+      "ReferenceQuantumWalk"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "example",
+        "name": "<anonym:6>",
+        "line": 6,
+        "signature": "example (θ : ℝ) : (coin θ)ᴴ * coin θ = 1 ∧ coin θ * (coin θ)ᴴ = 1",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:9>",
+        "line": 9,
+        "signature": "example {X : Type} [Fintype X] (left right : X ≃ X) (θ : X → ℝ) (ψ : State X) :\n    probability (update left right θ ψ) = probability ψ",
+        "tactics": [],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/985f2cfd8f34/negative_control_v1.lean",
+    "sha256": "985f2cfd8f340cba0252b34ba2ee775a2659c6a88083442964b732541e09a565",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__985f2cfd8f34__negative_control_v1.md",
+    "imports_lexical": [],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "false_growth_closure",
+        "line": 12,
+        "signature": "theorem false_growth_closure\n    {S : Type} (card : S → Nat)\n    (step : S → S)\n    (s0 : S)\n    (h_grew : card (iterateStep step 2 s0) > card s0) :\n    card (iterateStep step 2 s0) = card s0",
+        "tactics": [
+          "omega"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/a06ffca716ac/TraversalRecurrenceScope.lean",
+    "sha256": "a06ffca716ace5a9c2bbeb34a9442ee254b3a5e259f4c15205d0e5582aee7d48",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__a06ffca716ac__TraversalRecurrenceScope.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "step_is_euclidean_iff",
+        "line": 11,
+        "signature": "theorem step_is_euclidean_iff (a : ℝ) :\n    (∀ x y : ℝ, sqNorm (step a (x,y)) = sqNorm (x,y)) ↔ a = 0",
+        "tactics": [
+          "constructor",
+          "intro",
+          "norm_num",
+          "nlinarith",
+          "exact",
+          "rfl",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "conserved_form",
+        "line": 22,
+        "signature": "theorem conserved_form (a x y : ℝ) : form a (step a (x,y)) = form a (x,y)",
+        "tactics": [
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "form_pos",
+        "line": 26,
+        "signature": "theorem form_pos {a x y : ℝ} (ha : |a| < 1) (hxy : (x,y) ≠ (0,0)) :\n    0 < form a (x,y)",
+        "tactics": [
+          "nlinarith",
+          "linarith",
+          "simp",
+          "ring",
+          "rw",
+          "by_cases",
+          "simpa",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "endpoint_growth",
+        "line": 39,
+        "signature": "theorem endpoint_growth (n : ℕ) :\n    (step 1)^[n] ((1,0) : ℝ × ℝ) = ((n : ℝ)+1, (n : ℝ))",
+        "tactics": [
+          "norm_num",
+          "rw",
+          "simp",
+          "ring"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/d78129b673a9/SegmentationControls.lean",
+    "sha256": "d78129b673a9bc10193cbda628cd49b90128795fe29e1e06435a859db4dfcec8",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__d78129b673a9__SegmentationControls.md",
+    "imports_lexical": [
+      "SSZSegmentationMeasure",
+      "Mathlib.Analysis.Convex.SpecificFunctions.Basic"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "geo_lt_lin",
+        "line": 10,
+        "signature": "theorem geo_lt_lin {a b t : ℝ} (ha : 0 < a) (hab : a < b) (ht : 0 < t) (ht' : t < 1) :\n    geo a b t < lin a b t",
+        "tactics": [
+          "simp",
+          "ring",
+          "rwa"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "first_moment_strict",
+        "line": 21,
+        "signature": "theorem first_moment_strict {a b : ℝ} (ha : 0 < a) (hab : a < b) :\n    (∫ t in (0:ℝ)..1, geo a b t) < ∫ t in (0:ℝ)..1, lin a b t",
+        "tactics": [
+          "fun_prop",
+          "intro",
+          "rcases",
+          "exact",
+          "subst",
+          "ring",
+          "simp",
+          "norm_num"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "fixed_integrand_partition",
+        "line": 38,
+        "signature": "theorem fixed_integrand_partition {F : ℝ → ℝ} (hF : Continuous F) (grid : ℕ → ℝ) (n : ℕ) :\n    (∑ i ∈ Finset.range n, ∫ r in grid i..grid (i+1), F r) = ∫ r in grid 0..grid n, F r",
+        "tactics": [],
+        "has_hole": false
+      },
+      {
+        "kind": "example",
+        "name": "<anonym:43>",
+        "line": 43,
+        "signature": "example : (7:ℝ) * midpoint (fun _ => 1) 1 = 7 ∧\n    geo 3 12 (node 1 0) < lin 3 12 (node 1 0)",
+        "tactics": [
+          "decide",
+          "apply",
+          "norm_num"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
+    "source": "eigen/ssz/ergaenzungen/traversal-segmente/df9043f7f249/ReferenceQuantumWalk.lean",
+    "sha256": "df9043f7f249dc6ef42caffa436cb990be73a8be86a0821c3ae3d0ee60149284",
+    "page": "docs/module/ssz__ergaenzungen__traversal-segmente__df9043f7f249__ReferenceQuantumWalk.md",
+    "imports_lexical": [
+      "Mathlib"
+    ],
+    "declarations_lexical": [
+      {
+        "kind": "theorem",
+        "name": "coin_two_sided",
+        "line": 13,
+        "signature": "theorem coin_two_sided (θ : ℝ) : (coin θ)ᴴ * coin θ = 1 ∧ coin θ * (coin θ)ᴴ = 1",
+        "tactics": [
+          "constructor",
+          "ext",
+          "apply",
+          "simp",
+          "nlinarith"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "density_coin",
+        "line": 34,
+        "signature": "theorem density_coin (θ : ℝ) (v : Fin 2 → ℂ) : density ((coin θ).mulVec v) = density v",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "probability_update",
+        "line": 41,
+        "signature": "theorem probability_update {X : Type*} [Fintype X] (l r : X ≃ X) (θ : X → ℝ) (ψ : State X) :\n    probability (update l r θ ψ) = probability ψ",
+        "tactics": [
+          "calc",
+          "simp",
+          "rw",
+          "rfl"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "update_reversible",
+        "line": 54,
+        "signature": "theorem update_reversible {X : Type*} (l r : X ≃ X) (θ : X → ℝ) :\n    Function.LeftInverse (undo l r θ) (update l r θ) ∧\n    Function.RightInverse (undo l r θ) (update l r θ)",
+        "tactics": [
+          "constructor",
+          "intro",
+          "simp"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "ntimes_probability",
+        "line": 71,
+        "signature": "theorem ntimes_probability {X : Type*} [Fintype X] (l r : X ≃ X)\n    (θ : ℕ → X → ℝ) (ψ : State X) (n : ℕ) :\n    probability (Nat.rec ψ (fun j v => update l r (θ j) v) n) = probability ψ",
+        "tactics": [
+          "rfl",
+          "exact"
+        ],
+        "has_hole": false
+      },
+      {
+        "kind": "theorem",
+        "name": "locality_on_integers",
+        "line": 79,
+        "signature": "theorem locality_on_integers (θ : ℤ → ℝ) (ψ : State ℤ) (x : ℤ)\n    (hl : ψ (x-1) = 0) (hr : ψ (x+1) = 0) :\n    update (fun z => z-1) (fun z => z+1) θ ψ x = 0",
+        "tactics": [
+          "simp"
+        ],
+        "has_hole": false
+      }
+    ]
+  },
+  {
     "source": "eigen/ssz/nachtraege/NACHTRAG_MASON_E067_20261124/formal/CheckE067MasonAlgebra.lean",
     "sha256": "f2205587fb14c80ef09d791f8ce7b1b91d970fe307fbc618fd0482a90024ab90",
     "page": "docs/module/ssz__nachtraege__NACHTRAG_MASON_E067_20261124__formal__CheckE067MasonAlgebra.md",

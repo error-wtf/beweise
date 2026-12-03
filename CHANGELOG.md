@@ -1,5 +1,10 @@
 # Änderungen am Archiv
 
+## 03.12.2026 – SSZ-Quellen und Beweise
+
+- SSZ-Systematik mit Leseführung, Einzelnachweisen und Hashregister für aktuelle und historische Lean-Fassungen ergänzt. Keine Vermengung mit RH und keine Änderung der SSZ-Originaldateien.
+- Historische D/N-/Rang-Ausgaben und den neuen, separat quittierten Portal-V2-Lauf hinzugefügt. Nicht erneut gerechnete Fassungen, offene Aussagen und Kontrollen sind getrennt ausgewiesen.
+
 ## 03.12.2026 – Dokumentation, Belegzuordnung und Archivcheck
 
 - Prüfstatus je Dateifassung mit direkten Links zu Quittungen, Rohlogs und vorhandenen Theorem-Typen. Derselbe Dateiname genügt nicht zur Zuordnung; übereinstimmende Bytes übertragen nicht automatisch den Build-Kontext.

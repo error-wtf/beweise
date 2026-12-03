@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 VERIFY_MANIFEST=run_path(str(ROOT/'tools/check_release.py'))['verify_manifest']
 VERIFY_EVIDENCE=run_path(str(ROOT/'tools/verify_archive.py'))['verify_evidence']
+VERIFY_SSZ=run_path(str(ROOT/'tools/verify_ssz.py'))['verify_scope']
 
 
 class ManifestControls(unittest.TestCase):
@@ -87,6 +88,43 @@ class RealReceiptControls(unittest.TestCase):
         self.mutate(lambda d:d['package_revisions'].update(mathlib='0'*40))
         with self.assertRaisesRegex(ValueError,'RH replay package revisions mismatch: replay-rh'):
             VERIFY_EVIDENCE()
+
+
+class SSZScopeControls(unittest.TestCase):
+    def setUp(self):
+        work=tempfile.TemporaryDirectory(prefix='archive-gate-ssz-')
+        self.addCleanup(work.cleanup)
+        self.root=Path(work.name)
+        self.inventory=self.root/'register/ssz-provenienz.json'
+        data=json.loads((ROOT/'register/ssz-provenienz.json').read_text())
+        for item in data['rows']:
+            for name in item['archive_paths']:
+                target=self.root/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(ROOT/name,target)
+        self.inventory.parent.mkdir(); self.inventory.write_text(json.dumps(data))
+        switch=patch.dict(VERIFY_SSZ.__globals__,{'ROOT':self.root,'PROJECT':self.root/'eigen/ssz/ergaenzungen/portal-v2'})
+        switch.start(); self.addCleanup(switch.stop)
+        self.data=data
+
+    def test_scoped_ssz_inventory_passes(self):
+        measured,_=VERIFY_SSZ()
+        self.assertGreater(measured['SOURCE_IMPORTED'],0)
+        self.assertEqual(sum(measured.values()),len(self.data['rows']))
+
+    def test_unregistered_proof_is_rejected(self):
+        name=next(row['archive_paths'][0] for row in self.data['rows'] if row['status']=='SOURCE_IMPORTED')
+        source=self.root/name
+        shutil.copyfile(source,source.with_name('Unregistered.lean'))
+        with self.assertRaisesRegex(ValueError,'SSZ imported path set mismatch'):
+            VERIFY_SSZ()
+
+    def test_relabeling_nonmatching_bytes_is_rejected(self):
+        row=next(row for row in self.data['rows'] if row['status']=='SOURCE_IMPORTED')
+        row['sha256']='0'*64
+        self.inventory.write_text(json.dumps(self.data))
+        with self.assertRaisesRegex(ValueError,'SSZ source mismatch'):
+            VERIFY_SSZ()
 
 
 if __name__=='__main__':

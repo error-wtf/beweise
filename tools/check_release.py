@@ -103,6 +103,7 @@ def main():
     historical=verify_historical_controls(ROOT)
     checks=(('build_evidence_index.py','--check'),('build_catalogue.py','--check'),('build_mathverify_catalogue.py','--check'),
             ('build_rh_roadmap.py','--check'),('verify_mathverify.py','--require-replay'),
+            ('verify_ssz.py',),('build_ssz_index.py','--check'),
             ('verify_archive.py',*(['--local-history'] if args.local_history else [])))
     for script,*options in checks:
         sp.run([sys.executable,'-IB',str(ROOT/'tools'/script),*options],cwd=ROOT,check=True)

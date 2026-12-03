@@ -1,0 +1,10 @@
+import SSZCanonicalModel
+import HermiteBridgeExact
+import RegularArealCenterNoGo
+#print axioms SSZCanonicalModel.only_bridge
+#print axioms HermiteBridgeExact.endpoint_jets
+#print axioms RegularArealCenterNoGo.quadratic_rate
+
+#print axioms HermiteBridgeExact.algebraic_endpoint_jets
+#print axioms HermiteBridgeExact.quintic_unique
+#print axioms HermiteBridgeExact.weighted_blend_different

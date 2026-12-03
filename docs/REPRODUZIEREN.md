@@ -33,6 +33,18 @@ Der Replay baut jede vorgesehene Datei separat mit `-DwarningAsError=true`, verl
 
 Andere Fassungen, der SSZ-Arbeitsbestand und bewusst unvollständige Proben sind durch diese Läufe nicht automatisch mitgeprüft.
 
+## SSZ-Portal V2
+
+Der [SSZ-Nachweis](../evidence/ssz-portal-v2/receipt.json) ist ein eigener, netzloser Lauf. Er benutzt Lean 4.35.0-rc4 und die im Mathverify-Manifest gepinnten Bibliotheks-Oleans. Eigene Module werden frisch gebaut; ein fremder Katalog, Portaltext oder zuvor erzeugtes lokales `.olean` ist kein Eingabebeweis. Der erste Anlauf scheiterte am Mount-Pfad der Sandbox; der [Fehllauf](../evidence/ssz-portal-v2/attempt-01-bwrap.log) bleibt erhalten.
+
+```sh
+python3 -IB tools/replay_ssz_portal.py \
+  --packages /pfad/zur/.lake/packages \
+  --lean /pfad/zum/toolchain/bin/lean --out .audit/ssz-portal-v2
+```
+
+`--through HermiteBridgeExact` prüft nur das erste Modul. Ein solcher Teillauf ist kein Ersatz für die volle Quittung. Das Werkzeug vergleicht Quellhash und transitive Axiome der aufgezeichneten Deklarationen. Der Archivcheck verlangt den vollständigen Modulsatz und die beiden Nahtkontrollen. Die [Oktober-Protokolle](SSZ.md) werden dadurch nicht unter neuer Toolchain wiederholt.
+
 ## Numerische Gegenprobe und Beweisgrenze
 
 Der [Green-Zeuge](GREEN-GEGENBEISPIEL.md) hat ein getrenntes Originalpaket und eine reproduzierte Quittung. Die numerische Wiederholung ist nicht Teil des statischen Archivchecks und kein zusätzlicher Lean-Lauf. Die [Leseführung](LESEWEGE.md) trennt diese Arten von Evidenz vom bedingten RH-Consumer und von Modellidentitäten.

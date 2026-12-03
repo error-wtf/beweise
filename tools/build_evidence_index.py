@@ -24,6 +24,8 @@ LABELS={
     'ELABORATION_FAILED':'Mathverify: Fehler im Lean-Lauf',
     'DEPENDENCY_FAILED':'Mathverify: durch lokalen Import blockiert',
     'NEGATIVE_CONTROL_OK':'Mathverify: erwartete Negativkontrolle',
+    'SSZ_BUILD_WITH_QUERIES':'SSZ-Build + benannte Axiomabfragen',
+    'SSZ_BUILD_ONLY':'SSZ-Build ohne protokollierte Axiomabfrage',
 }
 
 
@@ -68,6 +70,13 @@ def evidence_rows():
                    theorem_inventory=n if audited else None, receipt=rel(receipt),
                    log=rel(MV_EVIDENCE/'logs'/f'{module}.build.log') if 'build_log_sha256' in row else None,
                    auditor=rel(MV_EVIDENCE/'declarations'/f'{module}.json') if audited else None)
+    ssz=run_path(str(ROOT/'tools/verify_ssz.py'))
+    folder=ssz['PORTAL']; project=ssz['PROJECT']
+    for module,row in sorted(ssz['verify_portal']().items()):
+        yield dict(run=folder.name,title='SSZ-Portal-V2-Replay',module=module,
+                   checked_source=rel(project/f'{module}.lean'),sha256=row['source_sha256'],
+                   status='SSZ_BUILD_WITH_QUERIES' if row['axioms'] else 'SSZ_BUILD_ONLY',named_axiom_queries=row['axioms'],
+                   theorem_inventory=None,receipt=rel(folder/'receipt.json'),log=rel(folder/'logs'/f'{module}.log'),auditor=None)
 
 
 def doc_link(path, text):
@@ -77,7 +86,7 @@ def doc_link(path, text):
 def render(all_rows, docs_of):
     text=['# Prüfstatus je Lean-Datei','',
           'Dieser Index ordnet vorhandene Laufbelege nach Dateiname und SHA-256 zu. Eine bytegleiche Datei kann in mehreren Verzeichnissen liegen; der Build-Kontext bleibt der in der Quittung genannte. Ein anderer Importgraph ist nicht automatisch mitgeprüft.','',
-          'RH-Abfragen betreffen die aufgeführten Deklarationen. „RH-Build ohne protokollierte Axiomabfrage“ ist kein Axiom-Audit. Mathverify hat einen separaten Theorem-Modulaudit; Fehlschläge und die absichtliche Negativkontrolle bleiben sichtbar. Kein Eintrag bedeutet: **kein passender Lauf im erfassten Belegsatz**, nicht „widerlegt“.','',
+          'RH- und SSZ-Abfragen betreffen die aufgeführten Deklarationen. Ein Build ohne protokollierte Axiomabfrage ist kein Axiom-Audit. Mathverify hat einen separaten Theorem-Modulaudit; Fehlschläge und die absichtliche Negativkontrolle bleiben sichtbar. Kein Eintrag bedeutet: **kein passender Lauf im erfassten Belegsatz**, nicht „widerlegt“. Historische [D/N-Protokolle](SSZ.md) sind getrennt dokumentiert.','',
           '| Einordnung anhand vorhandener Belege | Dateipfade |','|---|---:|']
     counts=Counter('Mindestens ein passender Lauf' if x['evidence'] else 'Kein passender Lauf im erfassten Satz' for x in all_rows)
     text.extend(f'| {key} | {value} |' for key,value in sorted(counts.items()))

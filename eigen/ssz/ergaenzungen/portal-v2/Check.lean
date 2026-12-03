@@ -1,0 +1,6 @@
+import CanonicalRegistryBinding
+#print axioms SSZCanonicalRegularity.canonical_xi_C2
+#print axioms SSZCanonicalRegularity.canonical_derivatives
+#print axioms CanonicalRegistryBinding.canonical_exterior_positive
+#print axioms ResearchClaimRegistry.dependency_graph_acyclic
+#print axioms ResearchClaimRegistry.no_implicit_model_transfer

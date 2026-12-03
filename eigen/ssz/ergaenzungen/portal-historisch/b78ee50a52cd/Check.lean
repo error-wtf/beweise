@@ -1,0 +1,4 @@
+import SSZCanonicalRegularity
+import ResearchClaimRegistry
+#print axioms SSZCanonicalRegularity.canonical_xi_C2
+#print axioms ResearchClaimRegistry.dependency_graph_acyclic

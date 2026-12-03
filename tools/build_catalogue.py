@@ -39,9 +39,10 @@ def proof_status_rows(records):
         num=f'; {metric} Theorem-Einträge' if metric is not None else (f'; {len(r["named_axiom_queries"])} Axiomabfragen' if r['named_axiom_queries'] else '')
         detail=' · '.join(f'[{title}](../../{quote(r[key])})' for key,title in [('receipt','Quittung'),('log','Rohlog'),('auditor','Theorem-Typen')] if r[key])
         result.append(f'| {r["title"]} | `{r["status"]}`{num} | [`{r["module"]}`](../../{quote(r["checked_source"])}) | {detail} |')
-    primary=next((r for r in records if r['run']=='replay-rh'),None)
+    primary=next((r for r in records if r['run'] in {'replay-rh','ssz-portal-v2'}),None)
     if primary and primary['named_axiom_queries']:
-        result+=['', 'Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):', '']
+        scope='im vollständigen RH-Replay' if primary['run']=='replay-rh' else 'im SSZ-Portal-V2-Replay'
+        result+=['', f'Benannte transitive Axiome {scope} (kein Ersatz für die Signaturprüfung):', '']
         for name,axioms in sorted(primary['named_axiom_queries'].items()):
             result.append(f'- `{name}`: '+(', '.join(f'`{a}`' for a in axioms) if axioms else 'keine')+'.')
     return result
@@ -154,7 +155,12 @@ def main():
                     '- Namespace-Zeilen: '+(', '.join(f'`{i}`' for i in namespaces) if namespaces else 'keine expliziten Treffer.')]
         if r['source_url']: pagebody.append(f'- [Quellblob am identischen Git-Commit]({r["source_url"]})')
         pagebody.extend(proof_status_rows(exact['evidence']))
-        pagebody += ['', '## Fachliche Einordnung', '', manual.get(name, 'Für diesen Stand ist noch keine eigene fachliche Zusammenfassung hinterlegt. Die Einzelstellen unten belegen Quelltext und konkrete Voraussetzungen, keine zusätzliche Beweisprüfung.'), '', '## Einzelaussagen', '']
+        note=manual.get(r['path'],manual.get(name))
+        if not note:
+            note=('Die Originalsignaturen und Beweisskripte dieser SSZ-Fassung stehen unten; siehe die [SSZ-Leseführung nach Forschungsstrang](../SSZ.md). '
+                  'Ein Vergleich mit einem byteverschiedenen Stand darf gemeinsame Satznamen nicht als Gleichheitsbeleg benutzen.' if r['path'].startswith('eigen/ssz/ergaenzungen/') else
+                  'Für diesen Stand ist noch keine eigene fachliche Zusammenfassung hinterlegt. Die Einzelstellen unten belegen Quelltext und konkrete Voraussetzungen, keine zusätzliche Beweisprüfung.')
+        pagebody += ['', '## Fachliche Einordnung', '', note, '', '## Einzelaussagen', '']
         if not decls:
             pagebody.append('Kein eindeutiger Treffer für `theorem`, `lemma`, `example` oder `axiom`. Das Modul kann Definitionen, Reexporte, Prüfkommandos oder generierte Deklarationen enthalten.')
         for d in decls:
