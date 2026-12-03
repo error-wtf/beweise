@@ -15,6 +15,8 @@ Wir veröffentlichen unsere eigenen Lean-Formalisierungen, Gegenbeispiele und Ar
 
 [Zu allen sechs Beiträgen mit Satz, Beleg und Grenze →](docs/BEITRAEGE.md)
 
+Forschungsnachtrag: [RH – positive Primzahlinversion und kritischer Verlust](forschung/riemann/prim-inversion/ENDPUNKT.md) · [SSZ – Traversal-Uhr und Äquivalenztest](forschung/ssz/traversal-uhr/README.md) · [mitbewegte Quelle](forschung/ssz/traversal-uhr/BEWEGTE_QUELLE.md) · [Prüfstand und Grenzen](forschung/PRUEFSTAND.md).
+
 > **Under construction.** Die eigene SSZ-Forschung ist nicht abgeschlossen. Das Repository enthält **keinen eigenen Vollbeweis von RH**. SSZ und RH/Volterra sind getrennte Forschungsstränge. Weitere Beweise, Gegenbeispiele und Korrekturen kommen mit prüfbaren Nachweisen hinzu; offene Aussagen bleiben offen.
 
 ## Quellen, Nachweise und Reproduktion
