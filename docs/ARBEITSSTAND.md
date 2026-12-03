@@ -12,8 +12,9 @@ Stand der Sammlung: 03.12.2026. Abgrenzung: private GitHub-Sammlung, keine Ände
 
 ## Gemessene Abdeckung und offene Übergänge
 
-- 138 eigene Lean-Dateien im Repo, 109 byteverschiedene Fassungen. Die fachliche Einordnung und der syntaktische Index erfassen 631 Deklarationen einschließlich Beispielen, Postulaten und Kontrollen. Keine Gleichsetzung mit 631 kernelgeprüften Beweisen.
-- 7.921 historische Fundstellen ergeben 2.754 Inhalte. Davon sind 1.707 anhand gleicher Bytes in diesem Repo (109 eigene, 1.598 Kurzfassung einschließlich Dateien außerhalb `src/`). Weitere 5 sind im verlinkten Originalarchiv identifiziert. 1.042 Inhalte bleiben nur lokal: 595 als ausgelagerte Bibliothekskopien anhand des Pfads und 447 wegen nicht geklärter Zuordnung oder Rechte.
+- 138 eigene Lean-Dateien in der thematischen Ablage `eigen/`, 109 byteverschiedene Fassungen. Die fachliche Einordnung und der syntaktische Index erfassen dort 631 Deklarationen einschließlich Beispielen, Postulaten und Kontrollen. Keine Gleichsetzung mit 631 kernelgeprüften Beweisen.
+- Der separate [vollständige Mathverify-Spiegel](MATHVERIFY.md) ergänzt zwei Projekteinstiegsdateien und eine abweichende historische ZIP-Fassung. Die anderen dort enthaltenen 34 Lean-Dateien des aktuellen Projektbaums sind bereits bytegleich in `eigen/` vertreten und keine neuen Beweise.
+- 7.921 historische Fundstellen ergeben 2.754 Inhalte. Davon sind 1.710 anhand gleicher Bytes in diesem Repo (112 eigene, 1.598 Kurzfassung einschließlich Dateien außerhalb `src/`). Weitere 5 sind im verlinkten Originalarchiv identifiziert. 1.039 Inhalte bleiben nur lokal: 595 als ausgelagerte Bibliothekskopien anhand des Pfads und 444 wegen nicht geklärter Zuordnung oder Rechte.
 - Der lokale Inhaltsspeicher ist ein bytegebundener Arbeitsstand mit allen 2.754 aufgeführten Hashes; nicht Bestandteil der Git-Historie. Einzelne Fußnoten und externe Literatur der ausgewählten Quelltexte bleiben im Original erhalten. Keine Aussage über ungeöffnete verschachtelte Archive, andere Datenträger oder eine abgeschlossene manuelle Lektüre unklassifizierter Sätze.
 - Das Erstarchiv von Alpöge enthält 175.187 Lean-Dateien. Der separate indexierte Fremdstand hat keine Zählbeziehung zu den eigenen 138 Dateien. Zwei Apache-Kurzfassungen mit 803 + 794 `src/`-Modulen sind die konkret kopierten anwenderseitigen Quellen.
 

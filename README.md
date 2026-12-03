@@ -7,6 +7,7 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 | Interesse | Einstieg |
 |---|---|
 | Ein bestimmter eigener Satz oder Modulstand | [Modul- und Beweisregister](docs/MODULE.md) mit Signaturen, konkreten Quellzeilen, Beweishinweisen, Datei-Hashes und Datierung. |
+| Vollständiges Mathverify-Projekt | [Projektstand, ZIP und Reproduktion](docs/MATHVERIFY.md): alle 36 aktuellen Lean-Dateien in Originalstruktur, getrennte Archivfassung und Einzelnachweise aus Lean. |
 | Was die eigenen Resultate zusammen bedeuten | [Mathematische Leseführung und Grenzen](docs/METHODIK.md), [RH-Forschungsstand und offene Ziele](quellen/riemann-forschung/CURRENT_STATE.md). |
 | Levent Alpöge / externe RH und GRH | [Original, Überarbeitungen und fünf Einzelsätze](docs/ALPOEGE.md). Die beiden Apache-2.0-Kurzfassungen sind unverändert enthalten: [lesbar](third-party/alpoge-sernau-20261125/grh/GUIDE.md), [kompakt](third-party/alpoge-sernau-20261125/grh-compact/GUIDE.md). |
 | Autoren, Datierung und Rechte | [AUTHORS](AUTHORS.md), [Quellen](docs/QUELLEN.md), [Lizenz nach Bereich](docs/LIZENZEN.md). |
@@ -19,6 +20,7 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 - `eigen/riemann/lean-bridge/` und `eigen/riemann/math-verify/`: Fassungen aus der ursprünglichen Suite und dem Arbeitsbestand. Gleichlautende Namen sind kein Identitäts- oder Gültigkeitsbeweis.
 - `eigen/ssz/`: isolierte Physik- und Algebra-Fassungen einschließlich Nachträgen und ausdrücklich markierter Kontrollen. Nicht in die RH-Beweiskette integriert.
 - `eigen/methodik/`: kleine mathematische Hilfsmodule und API-/Negativproben. Ein absichtlich unvollständiges Prüfziel zählt nicht als Beweis.
+- `projekte/mathverify/`: vollständiger Schnappschuss in der ursprünglichen Projektstruktur, mit zwei Einstiegsmodulen, Lake-Pins und separat erhaltenem historischem ZIP.
 - `third-party/alpoge-sernau-20261125/`: der gepinnte vollständige Tree der kürzeren Formalisierung mit Original-Lizenz/Notice/Attribution und vielen externen Literaturpfaden. Das unlizenzierte Erstarchiv ist [mit vollständigem Mitgliederindex und Abruf](docs/ALPOEGE.md) referenziert, nicht neu verteilt.
 - `quellen/`: ausgewählte Originallektüre zu den eigenen Projekten. Pfade in historischen Dokumenten können sich auf ihren Ursprungskontext beziehen, nicht auf dieses Repo.
 - `register/`: Hash-gebundene Datei- und Fundstellendaten; maschinenlesbarer Quelltextindex `deklarationen-quelltext.json`. Datei- und Satzanzahlen sind verschiedene Einheiten. Lokal-only-Dateien sind nicht Bestandteil eines GitHub-Klons.
@@ -28,6 +30,8 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 ```sh
 python3 tools/build_catalogue.py --check
 python3 tools/verify_archive.py
+python3 tools/build_mathverify_catalogue.py --check
+python3 tools/verify_mathverify.py --require-replay
 sha256sum --strict --quiet -c SHA256SUMS
 ```
 

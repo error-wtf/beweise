@@ -1,0 +1,114 @@
+[
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "Sylvester3x3.det3.eq_1",
+    "type": "∀ (a b c d e f : ℝ), Sylvester3x3.det3 a b c d e f = a * (c * f - e * e) - b * (b * f - e * d) + d * (b * e - c * d)"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "Sylvester3x3.det3_block",
+    "type": "∀ (a b c f : ℝ), Sylvester3x3.det3 a b c 0 0 f = (a * c - b * b) * f"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "Sylvester3x3.q3._proof_1",
+    "type": "(1 + 1).AtLeastTwo"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "Sylvester3x3.q3.eq_1",
+    "type": "∀ (a b c d e f x y z : ℝ),\n  Sylvester3x3.q3 a b c d e f x y z = a * x * x + 2 * b * x * y + c * y * y + 2 * d * x * z + 2 * e * y * z + f * z * z"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "Sylvester3x3.q3_decomp",
+    "type": "∀ (a b c d e f x y z : ℝ),\n  a ≠ 0 →\n    a * c - b * b ≠ 0 →\n      Sylvester3x3.q3 a b c d e f x y z =\n        a * (x + (b * y + d * z) / a) ^ 2 + (a * c - b * b) / a * (y + (a * e - b * d) / (a * c - b * b) * z) ^ 2 +\n          Sylvester3x3.det3 a b c d e f / (a * c - b * b) * z ^ 2"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "Sylvester3x3.q3_decomp._simp_1_3",
+    "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "Sylvester3x3.q3_decomp._simp_1_4",
+    "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "Sylvester3x3.q3_decomp._simp_1_5",
+    "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "Sylvester3x3.q3_decomp._simp_1_6",
+    "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "Sylvester3x3.q3_decomp._simp_1_7",
+    "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "Sylvester3x3.q3_decomp._simp_1_8",
+    "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "Sylvester3x3.q3_decomp._simp_1_9",
+    "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "Sylvester3x3.sylvester_3x3",
+    "type": "∀ (a b c d e f x y z : ℝ),\n  0 < a →\n    0 < a * c - b * b →\n      0 < Sylvester3x3.det3 a b c d e f → x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 → 0 < Sylvester3x3.q3 a b c d e f x y z"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "Sylvester3x3.sylvester_3x3_block",
+    "type": "∀ (a b c f x y z : ℝ), 0 < a → 0 < a * c - b * b → 0 < f → x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 → 0 < Sylvester3x3.q3 a b c 0 0 f x y z"
+  }
+]

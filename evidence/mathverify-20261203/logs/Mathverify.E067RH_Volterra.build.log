@@ -1,0 +1,47 @@
+Mathverify/E067RH_Volterra.lean:24:26: warning: Variable name `θ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _θ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mathverify/E067RH_Volterra.lean:28:25: warning: Variable name `θ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _θ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mathverify/E067RH_Volterra.lean:50:62: error: Type mismatch
+  HasDerivAt.mul hexp ?m.203
+has type
+  HasDerivAt ((fun y => cexp (-(↑α * y) * I)) * ?m.200)
+    (cexp (-(↑α * ↑x) * I) * -(↑α * I) * ?m.200 ↑x + cexp (-(↑α * ↑x) * I) * ?m.202) ↑x
+but is expected to have type
+  HasDerivAt (fun y => cexp (-(↑α * ↑y) * I) * Iminus y)
+    (cexp (-(↑α * ↑x) * I) * -(↑α * I) * Iminus x + cexp (-(↑α * ↑x) * I) * (θ x * cexp (↑α * ↑x * I))) x
+Mathverify/E067RH_Volterra.lean:50:71: error: Application type mismatch: The argument
+  hI
+has type
+  HasDerivAt Iminus (θ x * cexp (↑α * ↑x * I)) x
+but is expected to have type
+  HasDerivAt ?m.200 ?m.202 ↑x
+in the application
+  HasDerivAt.mul hexp hI
+Mathverify/E067RH_Volterra.lean:72:65: error: Type mismatch
+  HasDerivAt.neg (HasDerivAt.mul hexp ?m.207)
+has type
+  HasDerivAt (-((fun y => cexp (-(↑α * y) * I)) * ?m.204))
+    (-(cexp (-(↑α * ↑x) * I) * -(↑α * I) * ?m.204 ↑x + cexp (-(↑α * ↑x) * I) * ?m.206)) ↑x
+but is expected to have type
+  HasDerivAt (fun y => cexp (-(↑α * ↑y) * I) * Iplus y)
+    (-(cexp (-(↑α * ↑x) * I) * -(↑α * I) * Iplus x + cexp (-(↑α * ↑x) * I) * (θ x * cexp (↑α * ↑x * I)))) x
+Mathverify/E067RH_Volterra.lean:72:75: error: Application type mismatch: The argument
+  hI
+has type
+  HasDerivAt Iplus (-(θ x * cexp (↑α * ↑x * I))) x
+but is expected to have type
+  HasDerivAt ?m.204 ?m.206 ↑x
+in the application
+  HasDerivAt.mul hexp hI
+'VolterraBlock.volterra_ode_minus' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'VolterraBlock.volterra_ode_plus' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'VolterraBlock.subtraction_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

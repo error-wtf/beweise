@@ -134,7 +134,9 @@ def main():
     need(external_counts==[803,794],f'external src inventory mismatch: {external_counts}')
     history, occurrences=verify_historical(args.local_history)
     older,ax_count,replays=verify_evidence()
-    links=verify_links([ROOT/'README.md',ROOT/'AUTHORS.md',*((ROOT/'docs').glob('*.md')),*((ROOT/'docs/module').glob('*.md'))])
+    links=verify_links([ROOT/'README.md', ROOT/'AUTHORS.md', *((ROOT/'docs').glob('*.md')),
+                        *((ROOT/'docs/module').glob('*.md')), *((ROOT/'docs/mathverify-nachweise').glob('*.md')),
+                        *((ROOT/'projekte/mathverify').glob('MODULE.md'))])
     print(f'ARCHIVE_OK own={len(sources)} lexical_declarations={count} external_editions={external_counts} original_modules=175187 historic_distinct={history} historic_occurrences={occurrences} documentation_links={links} historical_replay={older}/{ax_count} fresh_replays={replays} local={args.local_history}')
 
 

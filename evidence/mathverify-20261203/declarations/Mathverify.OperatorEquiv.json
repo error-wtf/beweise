@@ -1,0 +1,177 @@
+[
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.ker_iff_2x2",
+    "type": "∀ (a b c x y : ℝ),\n  0 < c → 0 ≤ a - b * b / c → (OperatorEquiv.q2 a b c x y = 0 ↔ OperatorEquiv.schur a b c * x = 0 ∧ y + b * x / c = 0)"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.ker_iff_block",
+    "type": "∀ (a b c f x y z : ℝ),\n  0 < c →\n    0 < f →\n      0 ≤ a - b * b / c →\n        (Sylvester3x3.q3 a b c 0 0 f x y z = 0 ↔ OperatorEquiv.schur a b c * x = 0 ∧ y + b * x / c = 0 ∧ z = 0)"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.projection_still_fails",
+    "type": "∀ (a b c d e f : ℝ), 0 < c → ¬∀ (x y z : ℝ), Sylvester3x3.q3 a b c d e f x y z = Sylvester3x3.q3 a b c d e f x 0 z"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.psd_iff_reduced",
+    "type": "∀ (a b c f : ℝ), 0 < c → ((∀ (x y z : ℝ), 0 ≤ Sylvester3x3.q3 a b c 0 0 f x y z) ↔ 0 ≤ a - b * b / c ∧ 0 ≤ f)"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.psd_iff_schur_nonneg",
+    "type": "∀ (a b c : ℝ), 0 < c → ((∀ (x y : ℝ), 0 ≤ OperatorEquiv.q2 a b c x y) ↔ 0 ≤ OperatorEquiv.schur a b c)"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "OperatorEquiv.q2._proof_1",
+    "type": "(1 + 1).AtLeastTwo"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.q2.eq_1",
+    "type": "∀ (a b c x y : ℝ), OperatorEquiv.q2 a b c x y = a * x * x + 2 * b * x * y + c * y * y"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.q2_min",
+    "type": "∀ (a b c x y : ℝ), 0 < c → OperatorEquiv.schur a b c * x ^ 2 ≤ OperatorEquiv.q2 a b c x y"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.q2_min_eq_iff",
+    "type": "∀ (a b c x y : ℝ), c ≠ 0 → (OperatorEquiv.q2 a b c x y = OperatorEquiv.schur a b c * x ^ 2 ↔ y + b * x / c = 0)"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.q2_schur_decomp",
+    "type": "∀ (a b c x y : ℝ), c ≠ 0 → OperatorEquiv.q2 a b c x y = OperatorEquiv.schur a b c * x ^ 2 + c * (y + b * x / c) ^ 2"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.q3_block_split",
+    "type": "∀ (a b c f x y z : ℝ), Sylvester3x3.q3 a b c 0 0 f x y z = OperatorEquiv.q2 a b c x y + f * z ^ 2"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.q3_schur_decomp",
+    "type": "∀ (a b c f x y z : ℝ),\n  c ≠ 0 → Sylvester3x3.q3 a b c 0 0 f x y z = OperatorEquiv.schur a b c * x ^ 2 + c * (y + b * x / c) ^ 2 + f * z ^ 2"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.schur.eq_1",
+    "type": "∀ (a b c : ℝ), OperatorEquiv.schur a b c = a - b * b / c"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection",
+    "type": "∀ (a b c x : ℝ), 0 < c → b * x ≠ 0 → OperatorEquiv.q2 a b c x (-b * x / c) ≠ OperatorEquiv.q2 a b c x 0"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection._simp_1_2",
+    "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection._simp_1_3",
+    "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection._simp_1_4",
+    "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection._simp_1_5",
+    "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection._simp_1_6",
+    "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection._simp_1_7",
+    "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "name": "OperatorEquiv.schur_shift_differs_from_projection._simp_1_8",
+    "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+  }
+]
