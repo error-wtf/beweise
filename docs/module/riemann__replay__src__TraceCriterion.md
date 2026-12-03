@@ -7,7 +7,19 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `RHXiSeam`
 - Namespace-Zeilen: `VolterraComparison`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 1 Axiomabfragen | [`TraceCriterion`](../../eigen/riemann/replay/src/TraceCriterion.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/TraceCriterion.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 1 Axiomabfragen | [`TraceCriterion`](../../eigen/riemann/replay/src/TraceCriterion.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/TraceCriterion.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `VolterraComparison.rh_iff_upper_jump_ne_zero`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

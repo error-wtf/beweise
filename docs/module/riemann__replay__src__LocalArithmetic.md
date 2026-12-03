@@ -7,7 +7,23 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `FactorialKernel`, `Mathlib.MeasureTheory.Integral.Bochner.Basic`, `Mathlib.MeasureTheory.Function.L2Space`, `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus`, `Mathlib.NumberTheory.ArithmeticFunction.Moebius`
 - Namespace-Zeilen: `RHResearch.LocalArithmetic`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 5 Axiomabfragen | [`LocalArithmetic`](../../eigen/riemann/replay/src/LocalArithmetic.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/LocalArithmetic.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 5 Axiomabfragen | [`LocalArithmetic`](../../eigen/riemann/replay/src/LocalArithmetic.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/LocalArithmetic.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.LocalArithmetic.cell_slopes`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LocalArithmetic.collapsed_finite_convolution`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LocalArithmetic.elementary_convolution`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LocalArithmetic.energy_pairing`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LocalArithmetic.h_cell_jump`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

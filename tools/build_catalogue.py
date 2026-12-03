@@ -24,6 +24,29 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def page_name(source):
+    return '__'.join(Path(source).parts[1:]).removesuffix('.lean')+'.md'
+
+
+def proof_status_rows(records):
+    result=['', '## Prüfstatus dieser Fassung', '',
+            'Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.', '']
+    if not records:
+        return result+['Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).']
+    result+=['| Lauf | Status | Geprüfte Quellstelle | Beleg |', '|---|---|---|---|']
+    for r in records:
+        metric=r['theorem_inventory']
+        num=f'; {metric} Theorem-Einträge' if metric is not None else (f'; {len(r["named_axiom_queries"])} Axiomabfragen' if r['named_axiom_queries'] else '')
+        detail=' · '.join(f'[{title}](../../{quote(r[key])})' for key,title in [('receipt','Quittung'),('log','Rohlog'),('auditor','Theorem-Typen')] if r[key])
+        result.append(f'| {r["title"]} | `{r["status"]}`{num} | [`{r["module"]}`](../../{quote(r["checked_source"])}) | {detail} |')
+    primary=next((r for r in records if r['run']=='replay-rh'),None)
+    if primary and primary['named_axiom_queries']:
+        result+=['', 'Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):', '']
+        for name,axioms in sorted(primary['named_axiom_queries'].items()):
+            result.append(f'- `{name}`: '+(', '.join(f'`{a}`' for a in axioms) if axioms else 'keine')+'.')
+    return result
+
+
 def mask(text):
     """Keep offsets and line breaks while hiding strings and nested comments."""
     out = list(text)
@@ -102,6 +125,7 @@ def main():
     parser.add_argument('--check', action='store_true', help='fail if generated output would change')
     args = parser.parse_args()
     own = json.loads(REGISTER.read_text())
+    evidence = {r['path']:r for r in json.loads((REGISTER.parent/'datei-pruefstatus.json').read_text())['files']}
     manual = dict(line.split('\t',1) for line in DETAIL.read_text().splitlines() if line)
     mapping = []
     outputs = {}
@@ -111,7 +135,10 @@ def main():
         if digest(data) != r['sha256']:
             raise ValueError(f'file digest mismatch: {p.relative_to(ROOT)}')
         name = p.stem
-        page = '__'.join(Path(r['path']).parts[1:]).removesuffix('.lean')+'.md'
+        page = page_name(r['path'])
+        exact = evidence[r['path']]
+        if exact['sha256'] != r['sha256']:
+            raise ValueError(f'evidence-index digest mismatch: {r["path"]}')
         text = data.decode()
         decls, imports, namespaces = statements(text)
         if len(set(d['line'] for d in decls)) != len(decls):
@@ -126,10 +153,7 @@ def main():
                     '- Importzeilen: '+(', '.join(f'`{i}`' for i in imports) if imports else 'keine expliziten Treffer; Lean kann implizit `Init` laden.') ,
                     '- Namespace-Zeilen: '+(', '.join(f'`{i}`' for i in namespaces) if namespaces else 'keine expliziten Treffer.')]
         if r['source_url']: pagebody.append(f'- [Quellblob am identischen Git-Commit]({r["source_url"]})')
-        if '/replay/src/' in r['path']:
-            pagebody.append('- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.')
-        else:
-            pagebody.append('- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.')
+        pagebody.extend(proof_status_rows(exact['evidence']))
         pagebody += ['', '## Fachliche Einordnung', '', manual.get(name, 'Für diesen Stand ist noch keine eigene fachliche Zusammenfassung hinterlegt. Die Einzelstellen unten belegen Quelltext und konkrete Voraussetzungen, keine zusätzliche Beweisprüfung.'), '', '## Einzelaussagen', '']
         if not decls:
             pagebody.append('Kein eindeutiger Treffer für `theorem`, `lemma`, `example` oder `axiom`. Das Modul kann Definitionen, Reexporte, Prüfkommandos oder generierte Deklarationen enthalten.')

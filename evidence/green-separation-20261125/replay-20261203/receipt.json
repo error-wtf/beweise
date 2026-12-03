@@ -1,0 +1,25 @@
+{
+  "python_flint": "0.9.0",
+  "precision_bits": 192,
+  "network": "bwrap --unshare-net; no network during replay",
+  "source_mount": "read-only",
+  "source_manifest_sha256": "54ae2462ae0d34af8b3606d4dcc4b57e451a47ce8fea2e7c6583cf901256215c",
+  "source_pin": "c2d47d2ae0c7cf6e472f665df60fa9417904c260",
+  "runs": {
+    "gegenprobe": {
+      "command_inside_sandbox": "/venv/bin/python -B gegenprobe.py",
+      "exit_code": 0,
+      "script_sha256": "ef5aed54416b1923a1ced376174c492496485dd3ebc8b6aee0e1d40d6765a5c7",
+      "stdout_sha256": "518ec494d36c299a967e4cdcc57e1805024adf4271102242c82d281c1c00526f",
+      "byte_equal_to_historical_log": true
+    },
+    "segment": {
+      "command_inside_sandbox": "/venv/bin/python -B segment.py",
+      "exit_code": 0,
+      "script_sha256": "7afab99a5aefe9ca59e994e2bec91b870c0b14991cc676c6c775df4d5d9df3c2",
+      "stdout_sha256": "6f344a4e9853af5f0a1587b3aa83e63151529c37024c7e1f529e3c821de43d26",
+      "byte_equal_to_historical_log": true
+    }
+  },
+  "scope": "Same implementations and FLINT arithmetic as the historical witness. Reproduction, not an independent kernel or an RH contradiction."
+}

@@ -7,7 +7,21 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib`
 - Namespace-Zeilen: keine expliziten Treffer.
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`VolterraCore`](../../eigen/riemann/replay/src/VolterraCore.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/VolterraCore.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`VolterraCore`](../../eigen/riemann/replay/src/VolterraCore.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/VolterraCore.log) |
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 4 Theorem-Einträge | [`Mathverify.VolterraCore`](../../projekte/mathverify/Mathverify/VolterraCore.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.VolterraCore.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.VolterraCore.json) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `volterra_difference_identity`: `Classical.choice`, `Quot.sound`, `propext`.
+- `volterra_states_equal_at_zero`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

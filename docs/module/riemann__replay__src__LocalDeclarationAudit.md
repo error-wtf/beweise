@@ -7,7 +7,15 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Lean`, `ConditionalConsumer`, `MellinRamp`, `MellinPrime`, `JumpMoment`, `JumpDecay`, `Envelope`
 - Namespace-Zeilen: keine expliziten Treffer.
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_ONLY` | [`LocalDeclarationAudit`](../../eigen/riemann/replay/src/LocalDeclarationAudit.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/LocalDeclarationAudit.log) |
+| RH-Replay 02.12. | `RH_BUILD_ONLY` | [`LocalDeclarationAudit`](../../eigen/riemann/replay/src/LocalDeclarationAudit.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/LocalDeclarationAudit.log) |
 
 ## Fachliche Einordnung
 

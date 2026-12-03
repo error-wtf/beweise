@@ -7,7 +7,20 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib.Algebra.BigOperators.Ring.Finset`, `Mathlib.Algebra.BigOperators.Group.Finset.Sigma`, `Mathlib.Order.Interval.Finset.Nat`
 - Namespace-Zeilen: `RHResearch.LocalArithmetic`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`LocalHyperbola`](../../eigen/riemann/replay/src/LocalHyperbola.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/LocalHyperbola.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`LocalHyperbola`](../../eigen/riemann/replay/src/LocalHyperbola.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/LocalHyperbola.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.LocalArithmetic.high_floor_hyperbola`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LocalArithmetic.quotient_cell`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

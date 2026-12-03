@@ -39,7 +39,10 @@ def verify_replay(records, hist, root):
     expected={n for n,r in records.items() if r['kind']=='lean'}|{'archiv/abweichend/'+n for n in hist['variant_files']}
     seen=set(); verdicts=Counter(); n_theorems=0
     need(receipt.get('library_rebuilt') is False, 'unexpected replay scope')
-    need(receipt['lake_manifest_sha256']==sha((PROJECT/'lake-manifest.json').read_bytes()),'replay manifests differ')
+    manifest=PROJECT/'lake-manifest.json'
+    need(receipt['lake_manifest_sha256']==sha(manifest.read_bytes()),'replay manifests differ')
+    pins={p['name']:p['rev'] for p in json.loads(manifest.read_text())['packages']}
+    need(receipt['package_revisions']==pins,'Mathverify replay package revisions mismatch')
     for mod,r in receipt['stages'].items():
         rel=r['source']; need(rel in expected and rel not in seen,f'unexpected/duplicate module: {mod}'); seen.add(rel)
         need(sha((PROJECT/rel).read_bytes())==r['source_sha256'],f'replay source digest mismatch: {mod}')

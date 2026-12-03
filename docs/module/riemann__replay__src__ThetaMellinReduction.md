@@ -7,7 +7,15 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `RiemannReduction`, `ThetaMellinXi`, `Mathlib.Tactic.NormNum`
 - Namespace-Zeilen: `ThetaMellinReduction`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_ONLY` | [`ThetaMellinReduction`](../../eigen/riemann/replay/src/ThetaMellinReduction.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaMellinReduction.log) |
+| RH-Replay 02.12. | `RH_BUILD_ONLY` | [`ThetaMellinReduction`](../../eigen/riemann/replay/src/ThetaMellinReduction.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaMellinReduction.log) |
 
 ## Fachliche Einordnung
 

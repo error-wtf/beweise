@@ -7,7 +7,23 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib.Analysis.SpecialFunctions.Log.Sum`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.Calculus.Deriv.MeanValue`, `Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt`, `Mathlib.Algebra.Order.Floor.Semiring`
 - Namespace-Zeilen: `RHResearch.FactorialKernel`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 5 Axiomabfragen | [`FactorialKernel`](../../eigen/riemann/replay/src/FactorialKernel.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/FactorialKernel.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 5 Axiomabfragen | [`FactorialKernel`](../../eigen/riemann/replay/src/FactorialKernel.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/FactorialKernel.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.FactorialKernel.baseline`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.cell_eq_sum`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.cell_jump`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.kernel_bounds`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.log_factorial_eq_vonMangoldt`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

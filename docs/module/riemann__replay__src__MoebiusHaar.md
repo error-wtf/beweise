@@ -7,7 +7,25 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib.NumberTheory.ArithmeticFunction.Moebius`, `Mathlib.Analysis.Real.Sqrt`, `Mathlib.Algebra.BigOperators.Intervals`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.Ring`
 - Namespace-Zeilen: `RHResearch.MoebiusHaar`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 7 Axiomabfragen | [`MoebiusHaar`](../../eigen/riemann/replay/src/MoebiusHaar.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/MoebiusHaar.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 7 Axiomabfragen | [`MoebiusHaar`](../../eigen/riemann/replay/src/MoebiusHaar.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/MoebiusHaar.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.MoebiusHaar.adjacent_means`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.MoebiusHaar.finite_telescope`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.MoebiusHaar.large_prime_sign`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.MoebiusHaar.moebius_tent`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.MoebiusHaar.parseval`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.MoebiusHaar.tent_identity`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.MoebiusHaar.unique_large_prime`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

@@ -7,7 +7,20 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib.Analysis.PSeries`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Analysis.MellinTransform`, `Mathlib.Analysis.SpecialFunctions.Gamma.Basic`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Ring`, `ThetaModeMellin`
 - Namespace-Zeilen: `ThetaSeriesMellin`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`ThetaSeriesMellin`](../../eigen/riemann/replay/src/ThetaSeriesMellin.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaSeriesMellin.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`ThetaSeriesMellin`](../../eigen/riemann/replay/src/ThetaSeriesMellin.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaSeriesMellin.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `ThetaSeriesMellin.hasMellin_thetaModeMellinValue`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaSeriesMellin.thetaModeMellinValue_series_summable`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

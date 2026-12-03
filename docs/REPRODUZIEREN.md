@@ -5,12 +5,10 @@
 Aus dem Repo-Wurzelverzeichnis mit Python ≥3.11:
 
 ```sh
-python3 -IB tools/build_catalogue.py --check
-python3 -IB tools/verify_archive.py
-sha256sum --strict --quiet -c SHA256SUMS
+python3 -IB tools/check_release.py
 ```
 
-Die erste Prüfung regeneriert die erwarteten Seiten im Speicher und vergleicht die Dateien. Die zweite prüft Quellhashes, Registerabdeckung, das Originalarchiv-Mitgliederverzeichnis und relevante Querverweise. Die Manifestprüfung schützt publizierte Bytes, nicht Beweisaussagen. Mit `--local-history` wird zusätzlich der nicht getrackte lokale Altbestand in `.audit/altbestand/` geprüft; diese Option ist nicht für einen frischen GitHub-Klon gedacht.
+Die Prüfung verlangt vollständige Manifestabdeckung und identische Dateibytes, vergleicht generierte Übersichten mit ihren Eingaben und prüft die gespeicherten Laufbelege. Der Befehl startet weder Lean noch FLINT und greift nicht aufs Netzwerk zu. Mit `--local-history` wird zusätzlich der nicht getrackte Inhaltsspeicher in `.audit/altbestand/` geprüft; diese Option ist nicht für einen frischen GitHub-Klon gedacht. Die [Pflegeanleitung](PFLEGE.md) beschreibt die Gegenproben und die Regeneration.
 
 ## Eigener RH-Quellsatz
 
@@ -19,7 +17,7 @@ Lean `v4.35.0-rc4`; Mathlib `2da3ab0a20dc0c66f56a557e37df39f7d36cb953` sowie tra
 Um einen verfügbaren Cache zu benutzen:
 
 ```sh
-python3 -IB tools/replay_rh.py --packages /pfad/zur/.lake/packages --out replay-nachweis
+python3 -IB tools/replay_rh.py --packages /pfad/zur/.lake/packages --out .audit/replay-nachweis
 ```
 
 Die Checkouts müssen auf genau den manifestierten Git-Revisionen stehen und die `.olean`-Caches bereits enthalten. Neues Setup: unter `eigen/riemann/replay` das gepinnte `elan`-Toolchain installieren (genaue Version aus `lean-toolchain`) und `lake exe cache get` versuchen. Bringt ein eigenes `lake update` andere Commit-IDs hinein, bricht der Prüfpfad ab. Ein vorhandener Biblio-Cache ist kein Nachweis eines Bibliotheks-Builds aus dem Quelltext. Für die verwendete Lean-Binärdatei lässt sich `--lean /pfad/zu/lean` explizit setzen. Das Ziel von `--out` darf noch nicht existieren.
@@ -34,6 +32,12 @@ Der Replay baut jede vorgesehene Datei separat mit `-DwarningAsError=true`, verl
 - [Modellkritik](../evidence/model-review/receipt.json): `NOT_REVIEWED`. Das isolierte lokale CPU-Modell antwortete vor dem Prefill-Timeout nicht; kein separater Modellbefund und kein Cloud-Versand. Die tatsächlichen Lean-Prüfungen und der Quellvergleich sind davon unabhängig.
 
 Andere Fassungen, der SSZ-Arbeitsbestand und bewusst unvollständige Proben sind durch diese Läufe nicht automatisch mitgeprüft.
+
+## Numerische Gegenprobe und Beweisgrenze
+
+Der [Green-Zeuge](GREEN-GEGENBEISPIEL.md) hat ein getrenntes Originalpaket und eine reproduzierte Quittung. Die numerische Wiederholung ist nicht Teil des statischen Archivchecks und kein zusätzlicher Lean-Lauf. Die [Leseführung](LESEWEGE.md) trennt diese Arten von Evidenz vom bedingten RH-Consumer und von Modellidentitäten.
+
+Die [historischen Kontrollen](RH-KONTROLLEN.md) wurden als Originalausgaben übernommen, nicht neu ausgeführt. Eine separate lokale Modellkritik der neuen Leseführung kam wegen eines CPU-Decodier-Timeouts ebenfalls nicht zustande (`NOT_REVIEWED`); dafür wurde nichts an einen Cloud-Dienst übertragen.
 
 ## Alpöge / Sernau
 

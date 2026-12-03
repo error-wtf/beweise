@@ -7,7 +7,28 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `LaguerrePringsheimBridge`, `Mathlib.Analysis.Analytic.OfScalars`
 - Namespace-Zeilen: `RHResearch.FrequencySelective`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 10 Axiomabfragen | [`FrequencySelective`](../../eigen/riemann/replay/src/FrequencySelective.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/FrequencySelective.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 10 Axiomabfragen | [`FrequencySelective`](../../eigen/riemann/replay/src/FrequencySelective.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/FrequencySelective.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.FrequencySelective.aligned_mode_norm`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.aligned_w`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.laguerreDifference`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.mellinPoleInterpolation`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.mode_detuning`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.mode_normSq`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.mode_trichotomy`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.rhOfShiftedDiskExtension`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.rhOfShiftedTaylorRadius`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FrequencySelective.shiftedH_eq_logDeriv`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

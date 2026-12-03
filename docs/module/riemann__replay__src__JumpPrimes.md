@@ -7,7 +7,20 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `JumpTransport`, `Mathlib.NumberTheory.LSeries.Dirichlet`
 - Namespace-Zeilen: `JumpPrimes`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`JumpPrimes`](../../eigen/riemann/replay/src/JumpPrimes.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/JumpPrimes.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`JumpPrimes`](../../eigen/riemann/replay/src/JumpPrimes.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/JumpPrimes.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `JumpPrimes.normalization`: `Classical.choice`, `Quot.sound`, `propext`.
+- `JumpPrimes.prime_identity`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

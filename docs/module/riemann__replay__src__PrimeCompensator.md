@@ -7,7 +7,24 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib.NumberTheory.ArithmeticFunction.Moebius`, `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic`, `Mathlib.Analysis.Real.Sqrt`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.FieldSimp`
 - Namespace-Zeilen: `RHResearch.PrimeCompensator`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`PrimeCompensator`](../../eigen/riemann/replay/src/PrimeCompensator.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/PrimeCompensator.log) |
+| RH-Einzellauf 03.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`PrimeCompensator`](../../eigen/riemann/replay/src/PrimeCompensator.lean) | [Quittung](../../evidence/replay-prime/receipt.json) · [Rohlog](../../evidence/replay-prime/PrimeCompensator.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.PrimeCompensator.causal_shift_sq`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.PrimeCompensator.centered_finite_convolution`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.PrimeCompensator.contrast_normalization`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.PrimeCompensator.finite_absorption`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.PrimeCompensator.finite_operator_bound`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.PrimeCompensator.moebius_asymmetric_bridge`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

@@ -7,7 +7,22 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib.Analysis.PSeriesComplex`, `Mathlib.NumberTheory.LSeries.RiemannZeta`, `Mathlib.NumberTheory.LSeries.HurwitzZetaValues`, `Mathlib.Analysis.SpecialFunctions.Complex.Log`, `Mathlib.Analysis.SpecialFunctions.Pow.Complex`, `Mathlib.Analysis.MellinTransform`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Ring`, `ThetaSeriesMellin`
 - Namespace-Zeilen: `ThetaZetaMellin`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`ThetaZetaMellin`](../../eigen/riemann/replay/src/ThetaZetaMellin.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaZetaMellin.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`ThetaZetaMellin`](../../eigen/riemann/replay/src/ThetaZetaMellin.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaZetaMellin.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `ThetaZetaMellin.cpow_ofReal_mul`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaZetaMellin.cpow_ofReal_sq`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaZetaMellin.thetaModeMellinValue_series_tsum_at_two`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaZetaMellin.thetaModeMellinValue_series_tsum_eq_zeta`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

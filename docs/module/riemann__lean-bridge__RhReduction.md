@@ -8,7 +8,14 @@
 - Importzeilen: `Mathlib`
 - Namespace-Zeilen: keine expliziten Treffer.
 - [Quellblob am identischen Git-Commit](https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/blob/7855e2da9832ad62e7fc97b19a76ba3bc0cd8faa/docs/LEAN_BRIDGE/RhReduction.lean)
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 6 Theorem-Einträge | [`Mathverify.RhReduction`](../../projekte/mathverify/Mathverify/RhReduction.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.RhReduction.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.RhReduction.json) |
 
 ## Fachliche Einordnung
 

@@ -32,13 +32,20 @@ def load(name):
 
 def verify_links(pages):
     count = 0
+    graph_doc=ROOT/'docs/RH-FORSCHUNGSINDEX.md'
+    graph_anchors={h.lower() for h in re.findall(r'^### ([A-Z0-9-]+)$', graph_doc.read_text(), re.M)}
     for doc in pages:
         for hit in re.finditer(r'\[[^\]\n]+\]\(([^\s)]+)\)', doc.read_text()):
             target = unquote(hit[1]); loc, _, frag = target.partition('#')
             if not loc or '://' in loc or loc.startswith('mailto:'):
+                if not loc and frag and doc.name=='RH-FORSCHUNGSINDEX.md':
+                    need(frag in graph_anchors, f'unknown research-node anchor: {frag}')
+                    count+=1
                 continue
             to = (doc.parent/loc).resolve()
             need(to.is_relative_to(ROOT) and to.exists(), f'broken link {target} in {doc.relative_to(ROOT)}')
+            if to==graph_doc and frag:
+                need(frag in graph_anchors, f'unknown research-node anchor: {frag}')
             if frag.startswith('L') and frag[1:].isdigit():
                 need(0 < int(frag[1:]) <= len(to.read_bytes().splitlines()), f'bad source line link {target}')
             count += 1
@@ -90,8 +97,11 @@ def verify_evidence():
     old_doc=json.loads((old_dir/'receipt.json').read_text())
     need(old_doc['library_rebuilt'] is False, 'unexpected historical build mode')
     old=old_doc['build_receipts']
-    need(sha(ROOT/'eigen/riemann/replay/lake-manifest.json')==old_doc['lake_manifest_sha256'], 'historical package manifest mismatch')
+    need(len(old)==53 and 'AxiomControl' in old, 'incomplete archived RH evidence set (52 sources and one control)')
     src=ROOT/'eigen/riemann/replay/src'
+    expected_sources={p.stem for p in src.glob('*.lean')}
+    pins={p['name']:p['rev'] for p in json.loads((src.parent/'lake-manifest.json').read_text())['packages']}
+    need(sha(src.parent/'lake-manifest.json')==old_doc['lake_manifest_sha256'], 'historical package manifest mismatch')
     count=0
     for name,row in old.items():
         need(sha(old_dir/f'{name}.log')==row['log_sha256'], f'historical log mismatch {name}')
@@ -102,9 +112,16 @@ def verify_evidence():
             need(not set().union(*row['axioms'].values())-ALLOW, f'historical forbidden axiom {name}')
             count+=len(row['axioms'])
     fresh={}
-    for folder in sorted((ROOT/'evidence').glob('replay-*')):
+    scopes={'replay-rh': expected_sources, 'replay-prime': {'PrimeCompensator'}}
+    need(bool(expected_sources) and scopes['replay-prime'] <= expected_sources, 'RH source closure missing')
+    need({p.name for p in (ROOT/'evidence').glob('replay-*') if p.is_dir()}==set(scopes), 'unexpected or missing RH replay directory')
+    for run,names in sorted(scopes.items()):
+        folder=ROOT/'evidence'/run
         doc=json.loads((folder/'receipt.json').read_text()); seen=doc['stages']
-        need(doc['negative_control_pass'] and doc['library_rebuilt'] is False, f'bad replay proof mode {folder.name}')
+        need(set(seen)==names|{'ArchiveAxiomControl'}, f'incomplete or foreign RH replay module set: {run}')
+        need(doc.get('requested_targets', sorted(names))==sorted(names), f'RH replay target metadata mismatch: {run}')
+        need(doc['negative_control_pass'] is True and doc['library_rebuilt'] is False, f'bad replay proof mode {run}')
+        need(doc['package_revisions']==pins, f'RH replay package revisions mismatch: {run}')
         for name,row in seen.items():
             need(row['exit_code']==0 and sha(folder/f'{name}.log')==row['log_sha256'], f'proof-run log mismatch {name}')
             if name=='ArchiveAxiomControl':

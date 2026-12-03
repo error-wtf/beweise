@@ -14,8 +14,10 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 | Vollständiges Mathverify-Projekt | [Projektstand, ZIP und Reproduktion](docs/MATHVERIFY.md): alle 36 aktuellen Lean-Dateien in Originalstruktur, getrennte Archivfassung und Einzelnachweise aus Lean. |
 | Was die eigenen Resultate zusammen bedeuten | [Mathematische Leseführung und Grenzen](docs/METHODIK.md), [RH-Forschungsstand und offene Ziele](quellen/riemann-forschung/CURRENT_STATE.md). |
 | Levent Alpöge / externe RH und GRH | [Original, Überarbeitungen und fünf Einzelsätze](docs/ALPOEGE.md). Die beiden Apache-2.0-Kurzfassungen sind unverändert enthalten: [lesbar](third-party/alpoge-sernau-20261125/grh/GUIDE.md), [kompakt](third-party/alpoge-sernau-20261125/grh-compact/GUIDE.md). |
-| Autoren, Datierung und Rechte | [AUTHORS](AUTHORS.md), [Quellen](docs/QUELLEN.md), [Lizenz nach Bereich](docs/LIZENZEN.md). |
-| Was wurde geprüft? | [Reproduktion](docs/REPRODUZIEREN.md) mit Kommandos, Evidenzgrenzen und negativen Kontrollen. |
+| Autoren, Datierung und Rechte | [AUTHORS](AUTHORS.md), [Zitiervorschlag](CITATION.cff), [Quellen](docs/QUELLEN.md), [Lizenz nach Bereich](docs/LIZENZEN.md). |
+| Was wurde geprüft? | [Prüfstatus jeder Dateifassung](docs/PRUEFSTATUS.md), [Reproduktion](docs/REPRODUZIEREN.md) und [Gegenproben](docs/GREEN-GEGENBEISPIEL.md). |
+| Welche Beweisschritte hängen zusammen oder fehlen? | [Leseführung](docs/LESEWEGE.md) und [RH-Forschungsindex](docs/RH-FORSCHUNGSINDEX.md). |
+| Wie werden Beweise oder Widerlegungen ergänzt? | [Pflegeanleitung](docs/PFLEGE.md): Herkunft, Satz, Prüfbelege und Abnahme. |
 | Was ist nur historisch verzeichnet? | [Abdeckung](register/abdeckung.json), [Fundstellenliste](register/historische-fundstellen.tsv), [Archivgrenzen](docs/ARBEITSSTAND.md). |
 
 ## Orientierung im Repository
@@ -32,13 +34,9 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 ## Schnell prüfen
 
 ```sh
-python3 tools/build_catalogue.py --check
-python3 tools/verify_archive.py
-python3 tools/build_mathverify_catalogue.py --check
-python3 tools/verify_mathverify.py --require-replay
-sha256sum --strict --quiet -c SHA256SUMS
+python3 -IB tools/check_release.py
 ```
 
-Für Lean: [Projekt-Pins, Replay und Interpretation der Quittungen](docs/REPRODUZIEREN.md). Keine Zugangsdaten nötig, um verzeichnete öffentliche Originalquellen zu lesen. Für Zugriff auf dieses private GitHub-Repo die eigene übliche GitHub-Anmeldung verwenden; es wird kein Token mitgeliefert.
+Für Lean: [Projekt-Pins, Replay und Interpretation der Quittungen](docs/REPRODUZIEREN.md). Keine Zugangsdaten nötig, um verzeichnete öffentliche Originalquellen zu lesen. Archivänderungen stehen im [CHANGELOG](CHANGELOG.md). Für Zugriff auf dieses private GitHub-Repo die eigene übliche GitHub-Anmeldung verwenden; es wird kein Token mitgeliefert.
 
 Eigene Rechte und neue Dokumentation: [ACSL 1.4](LICENSE), Copyright © 2026 Carmen Casu und Lino Casu. Fremde Anteile behalten ihre Originalbedingungen. Aus Gründen der Rechteklarheit und Nachvollziehbarkeit werden nicht sicher zugeordnete historische Quellen nicht pauschal als eigenes Werk neu lizenziert.

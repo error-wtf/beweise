@@ -7,7 +7,24 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib`
 - Namespace-Zeilen: `GreenOrientation`
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`GreenOrientation`](../../eigen/riemann/replay/src/GreenOrientation.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/GreenOrientation.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`GreenOrientation`](../../eigen/riemann/replay/src/GreenOrientation.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/GreenOrientation.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `GreenOrientation.matched_outward_limits`: `Classical.choice`, `Quot.sound`, `propext`.
+- `GreenOrientation.outward_limit`: `Classical.choice`, `Quot.sound`, `propext`.
+- `GreenOrientation.physical_left_integral`: `Classical.choice`, `Quot.sound`, `propext`.
+- `GreenOrientation.positive_sum_counterexample`: `Classical.choice`, `Quot.sound`, `propext`.
+- `GreenOrientation.reflected_derivative`: `Classical.choice`, `Quot.sound`, `propext`.
+- `GreenOrientation.reflected_finite`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

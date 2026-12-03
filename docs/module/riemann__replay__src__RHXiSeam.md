@@ -7,7 +7,20 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `RiemannXiKernel`, `RHHalfLineGluing`, `RHContradictionCore`
 - Namespace-Zeilen: `RHXiSeam`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`RHXiSeam`](../../eigen/riemann/replay/src/RHXiSeam.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/RHXiSeam.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`RHXiSeam`](../../eigen/riemann/replay/src/RHXiSeam.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/RHXiSeam.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHXiSeam.origin_jump`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHXiSeam.xi_matching_implies_production_equality`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

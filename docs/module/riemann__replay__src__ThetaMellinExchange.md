@@ -7,7 +7,22 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `ThetaZetaMellin`, `Mathlib.MeasureTheory.Integral.DominatedConvergence`, `Mathlib.MeasureTheory.Integral.IntegralEqImproper`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.Ring`
 - Namespace-Zeilen: `ThetaMellinExchange`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`ThetaMellinExchange`](../../eigen/riemann/replay/src/ThetaMellinExchange.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaMellinExchange.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`ThetaMellinExchange`](../../eigen/riemann/replay/src/ThetaMellinExchange.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaMellinExchange.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `ThetaMellinExchange.thetaMode_absoluteMoment_scale`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaMellinExchange.thetaMode_absoluteMoments_summable`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaMellinExchange.thetaSeries_hasMellin`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaMellinExchange.thetaSeries_hasMellin_two`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

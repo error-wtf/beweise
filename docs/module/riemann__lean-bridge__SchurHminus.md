@@ -8,7 +8,14 @@
 - Importzeilen: `Mathlib`
 - Namespace-Zeilen: keine expliziten Treffer.
 - [Quellblob am identischen Git-Commit](https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/blob/74e534c1e961f52ccd20b04bb618979972289c45/docs/LEAN_BRIDGE/SchurHminus.lean)
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 8 Theorem-Einträge | [`Mathverify.SchurHminus`](../../projekte/mathverify/Mathverify/SchurHminus.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.SchurHminus.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.SchurHminus.json) |
 
 ## Fachliche Einordnung
 

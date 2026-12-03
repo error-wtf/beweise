@@ -7,7 +7,23 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `ThetaMellinExchange`, `Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable`, `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Positivity`
 - Namespace-Zeilen: `ThetaJacobiInversion`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 5 Axiomabfragen | [`ThetaJacobiInversion`](../../eigen/riemann/replay/src/ThetaJacobiInversion.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaJacobiInversion.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 5 Axiomabfragen | [`ThetaJacobiInversion`](../../eigen/riemann/replay/src/ThetaJacobiInversion.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaJacobiInversion.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `ThetaJacobiInversion.jacobiTheta_axis_eq_gaussian`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaJacobiInversion.jacobiTheta_axis_inv`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaJacobiInversion.logThetaDifferential_even`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaJacobiInversion.weightedLogTheta_even`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaJacobiInversion.weightedLogTheta_second_even`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

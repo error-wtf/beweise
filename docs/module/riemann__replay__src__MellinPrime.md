@@ -7,7 +7,22 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `MellinRamp`, `JumpLog`, `Mathlib.MeasureTheory.Integral.DominatedConvergence`
 - Namespace-Zeilen: `RHResearch`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`MellinPrime`](../../eigen/riemann/replay/src/MellinPrime.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/MellinPrime.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`MellinPrime`](../../eigen/riemann/replay/src/MellinPrime.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/MellinPrime.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.primeMellin`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.primeMellin_eq_jumpLog`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.weightedRamp_integral`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.weightedRamp_summable`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

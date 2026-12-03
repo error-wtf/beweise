@@ -1,0 +1,2258 @@
+{
+  "schema_version": 1,
+  "target": "RH",
+  "nodes": [
+    {
+      "id": "RH",
+      "statement": "Mathlib RiemannHypothesis without external RH apex",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [
+        [
+          "B-TRACE",
+          "TRACE-IFF"
+        ],
+        [
+          "RIGHT-NZ",
+          "RIGHT-TO-RH"
+        ],
+        [
+          "LAGUERRE-COEFFICIENTS",
+          "LAGUERRE-PRINGSHEIM",
+          "LAGUERRE-ONE-SIDED",
+          "LAGUERRE-RADIUS-CONSUMER"
+        ],
+        [
+          "LAGUERRE-COEFFICIENTS",
+          "LAGUERRE-PRINGSHEIM",
+          "LAGUERRE-SUBEXP",
+          "LAGUERRE-RADIUS-CONSUMER"
+        ],
+        [
+          "LAGUERRE-COEFFICIENTS",
+          "LAGUERRE-TOEPLITZ-CONSUMER",
+          "LAGUERRE-TOEPLITZ-PSD",
+          "LAGUERRE-RADIUS-CONSUMER"
+        ],
+        [
+          "FREQ-PRIME-COEFFICIENTS",
+          "FREQ-PRINGSHEIM",
+          "FREQ-RADIUS-CONSUMER",
+          "FREQ-PRODUCER"
+        ],
+        [
+          "FACTORIAL-LAPLACE",
+          "FACTORIAL-LAGUERRE",
+          "FACTORIAL-FORMAL-INVERSE",
+          "FACTORIAL-INVERSE-CONSUMER",
+          "FACTORIAL-PRODUCER"
+        ],
+        [
+          "DYADIC-ENERGY-CONSUMER",
+          "DYADIC-ENERGY-BUDGET"
+        ]
+      ],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "TRACE-IFF",
+      "statement": "RiemannHypothesis iff no D zero in 0 < Im α < 1/2",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "/home/error/beweise/track_D_work/runs/C/TraceCriterion.lean",
+          "archive_path": "eigen/riemann/replay/src/TraceCriterion.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [
+        [
+          "XI-SEAM"
+        ]
+      ],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "VolterraComparison.rh_iff_upper_jump_ne_zero": "evidence/replay-rh/TraceCriterion.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "XI-SEAM",
+      "statement": "D(α) is xiFourier α and equals ξ(1/2+iα)/2 with the actual kernel normalization",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "/home/error/beweise/track_D_work/runs/C/RHXiSeam.lean",
+          "archive_path": "eigen/riemann/replay/src/RHXiSeam.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHXiSeam.origin_jump": "evidence/replay-rh/RHXiSeam.log",
+        "RiemannXiKernel.xi_fourier_kernel": "evidence/replay-rh/RiemannXiKernel.log",
+        "JumpTransfer.J_eq": "evidence/replay-rh/JumpTransport.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "B-TRACE",
+      "statement": "D(α) ≠ 0 on the upper α half-strip",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "No proved phase or relative bound on the unbounded strip; no absolute floor."
+      }
+    },
+    {
+      "id": "RIGHT-TO-RH",
+      "statement": "Right-half exclusion for the whole critical half-strip implies RH through exact seam and reflection",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/ConditionalConsumer.lean",
+          "archive_path": "eigen/riemann/replay/src/ConditionalConsumer.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.rhOfRightLocalFloor": "evidence/replay-rh/ConditionalConsumer.log",
+        "RHResearch.rightLocalFloorOfRH": "evidence/replay-rh/ConditionalConsumer.log"
+      },
+      "qualification": {
+        "scope_note": "Right nonvanishing gives the local floor by continuity; the consumer uses reflection. No claim that this is a standalone unconditional RH theorem."
+      }
+    },
+    {
+      "id": "RIGHT-NZ",
+      "statement": "J(s) ≠ 0 for 1/2 < Re(s) < 1",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [
+        [
+          "POLE-EXCLUSION",
+          "H-LOCAL-FLOOR"
+        ],
+        [
+          "INTERVAL-CRITERION",
+          "C-BOUND"
+        ],
+        [
+          "GAMMA-WINDOW",
+          "GAMMA-BOUND",
+          "MELLIN-IDENTITY"
+        ]
+      ],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH"
+      }
+    },
+    {
+      "id": "JUMP-LOG",
+      "statement": "J'/J equals the archimedean terms minus the von-Mangoldt Dirichlet series, with J ≠ 0 and summability for Re(s)>1",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "/home/error/beweise/Master-V1.L18crv8C/JumpLog.lean",
+          "archive_path": "eigen/riemann/replay/src/JumpLog.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "JumpLog.expanded": "evidence/replay-rh/JumpLog.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "MELLIN-RAMP",
+      "statement": "Single ramp Mellin integral equals n^(-s)/(s(s−1)) for n≥1, Re(s)>1",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/MellinRamp.lean",
+          "archive_path": "eigen/riemann/replay/src/MellinRamp.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.mellinRamp": "evidence/replay-rh/MellinRamp.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "MELLIN-PRIME",
+      "statement": "Mellin transform of smoothed prime sum on Re(s)>1, with absolute sum/integral exchange and explicit nonzero J denominator",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/MellinPrime.lean",
+          "archive_path": "eigen/riemann/replay/src/MellinPrime.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [
+        [
+          "JUMP-LOG",
+          "MELLIN-RAMP"
+        ]
+      ],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.primeMellin_eq_jumpLog": "evidence/replay-rh/MellinPrime.log",
+        "RHResearch.weightedRamp_summable": "evidence/replay-rh/MellinPrime.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "MELLIN-FULL-EULER",
+      "statement": "Absolutely convergent Mellin transform of full corrected P on Re(s)>1, both elementary correction integrals, JumpLog substitution and nonzero J",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/MellinFull.lean",
+          "archive_path": "eigen/riemann/replay/src/MellinFull.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [
+        [
+          "MELLIN-PRIME"
+        ]
+      ],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.mellinLinear": "evidence/replay-rh/MellinFull.log",
+        "RHResearch.mellinLogLinear": "evidence/replay-rh/MellinFull.log",
+        "RHResearch.correctedMellin": "evidence/replay-rh/MellinFull.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "MELLIN-IDENTITY",
+      "statement": "Absolutely convergent Mellin transform of full P(x) on Re(s)>1 plus meromorphic pole transfer",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MELLIN_BRIDGE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MELLIN_BRIDGE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MELLIN-FULL-EULER"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "meromorphic pole transfer"
+        ]
+      }
+    },
+    {
+      "id": "POLE-EXCLUSION",
+      "statement": "A positive-residue logarithmic pole inside a half-plane is incompatible with a locally bounded-below real part off the zeros",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LogPole.lean",
+          "archive_path": "eigen/riemann/replay/src/LogPole.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.nonzeroOfLocalLogDerivFloor": "evidence/replay-rh/LogPole.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "H-LOCAL-FLOOR",
+      "statement": "At each center s in the right critical half-strip, Re(J'/J) has some finite lower bound in a neighborhood, with zeros omitted",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.rightLocalFloor_iff_RH": "evidence/replay-rh/ConditionalConsumer.log"
+      },
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "No independent bound near possible poles. In the zero-free case continuity gives it, so it is not itself a new arithmetical input."
+      }
+    },
+    {
+      "id": "LAGARIAS-SIGN",
+      "statement": "Re(J'/J) ≥ 0 away from zeros on the right half of the critical strip",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "Lagarias, Acta Arith. 89 (1999), (1.4)–(1.5)",
+          "archive_path": null,
+          "external_url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8932.pdf"
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "Implies H-LOCAL-FLOOR with bound zero; the reverse direction to the sign uses the classical product, not the local pole lemma."
+      }
+    },
+    {
+      "id": "INTERVAL-CRITERION",
+      "statement": "Appropriate one-sided P(x) bounds throughout arbitrarily high complete power windows imply right-half exclusion",
+      "status_in_frozen_graph": "LITERATURE_CHECKED",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MELLIN_BRIDGE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MELLIN_BRIDGE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [
+        [
+          "MELLIN-IDENTITY",
+          "FORMAL-INTERVAL-CONSUMER"
+        ]
+      ],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "FORMAL-INTERVAL-CONSUMER",
+      "statement": "Formalize the complete-window exclusion with the actual Mellin pole identity (or reconstruct a sufficient consumer independently)",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "GAMMA-WINDOW",
+      "statement": "Weighted positive-part bound on fixed-ratio log windows excludes meromorphic poles to the right of θ, with hypotheses on real poles and global growth",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "MATHEMATICAL_METHODS/GAMMA_WINDOW.md",
+          "archive_path": "quellen/riemann-forschung/MATHEMATICAL_METHODS/GAMMA_WINDOW.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "GAMMA-BOUND",
+      "statement": "For each 1/2<θ<1 establish the weighted positive-part bound for g(u)=P(exp u) along arbitrarily late log windows with the exact gamma weight, σ and constants from GAMMA-WINDOW",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "equivalence_note": "Forward by GAMMA-WINDOW and symmetry; reverse since RH gives the stronger pointwise bound, compare C-BOUND.",
+        "obstruction": "Weighted averaging does not produce arithmetic cancellation. Need direct producer for positive part, rather than signed average."
+      }
+    },
+    {
+      "id": "C-BOUND",
+      "statement": "For every 0<ε<1/2 find C_ε and unbounded Y such that P(x)≤C_ε x^(1/2+ε) for all x in [Y,Y^(3/2)], independently of external RH",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "equivalence_note": "Forward: II.1 and symmetry. Reverse: explicit formula I.4 and absolute convergence of the zero sum on RH.",
+        "obstruction": "Main arithmetic input; (M) of V2 derived only conditionally in explanatory text. Minimizing x/m+m is not a bound."
+      }
+    },
+    {
+      "id": "ALP-05",
+      "statement": "External reconstruction: source nonzero pairings/minors and denominator losses at the needed scales",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "EXTERNAL_RECONSTRUCTIONS/ALP05.md",
+          "archive_path": "quellen/riemann-forschung/EXTERNAL_RECONSTRUCTIONS/ALP05.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Number-field and local lattice interfaces traced, but no concrete H12-admissible instance with the same basis for rank and local loss; not sufficient for C-BOUND by itself."
+      }
+    },
+    {
+      "id": "ALP-DETERMINANT-IDEAL",
+      "statement": "In fixed number-field lattices the maximal determinantal ideal records local saturation lengths, with fractional scaling d^(−r); no global optimal coordinate minor need exist",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "EXTERNAL_RECONSTRUCTIONS/ALP05.md",
+          "archive_path": "quellen/riemann-forschung/EXTERNAL_RECONSTRUCTIONS/ALP05.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Generic algebra; not an identification with the source etaJ or uniform loss over H12."
+      }
+    },
+    {
+      "id": "ALP-FRAME-RANK",
+      "statement": "PSD frame trace and Hilbert-Schmidt defect bound give a conditional rank bound and existence of a nonzero minor independently of valuations",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "EXTERNAL_RECONSTRUCTIONS/ALP05.md",
+          "archive_path": "quellen/riemann-forschung/EXTERNAL_RECONSTRUCTIONS/ALP05.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Actual frame estimates and comparison in the chosen lattice are required."
+      }
+    },
+    {
+      "id": "MOMENT-ALL",
+      "statement": "All-order moments and a Xi-specific structural condition capable of excluding zeros",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "/home/error/beweise/track_D_work/runs/C/JumpMoment.lean",
+          "archive_path": "eigen/riemann/replay/src/JumpMoment.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "counterexamples": [
+          "GAUSS",
+          "XI-SHIFT"
+        ]
+      }
+    },
+    {
+      "id": "SPECTRAL",
+      "statement": "Unconditional positive operator structure with exact identification of all ξ zeros",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {},
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "counterexamples": [
+          "XI-SHIFT"
+        ]
+      }
+    },
+    {
+      "id": "NO-FLOOR",
+      "statement": "For each fixed b the unnormalized D(u+ib) tends to zero; no positive eventual absolute floor",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "/home/error/beweise/Master-V1.L18crv8C/JumpDecay.lean",
+          "archive_path": "eigen/riemann/replay/src/JumpDecay.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "JumpDecay.noFloor": "evidence/replay-rh/JumpDecay.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "GREEN-SCALAR",
+      "statement": "Historical scalar Green separation on the whole target domain",
+      "status_in_frozen_graph": "REFUTED_REPLAYED",
+      "sources": {
+        "source": {
+          "original": "/home/error/beweise/RH_Green_Routenentscheid_v3.bWQqVRk2/BEFUND.md",
+          "archive_path": "evidence/green-separation-20261125/BEFUND.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "INDEPENDENT_AUDITS/green-arb-rerun.log",
+          "archive_path": "evidence/green-separation-20261125/green-arb-rerun-20261202.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "GAUSS",
+      "statement": "Positive even entire rapidly decaying strictly log-concave Gaussian mixture with off-real Fourier–Laplace zero inside the upper half-strip",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "COUNTEREXAMPLE_REGISTRY/SHIFTED_KERNELS.md",
+          "archive_path": "quellen/riemann-forschung/COUNTEREXAMPLE_REGISTRY/SHIFTED_KERNELS.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "INDEPENDENT_AUDITS/controls.log",
+          "archive_path": "evidence/rh-historische-kontrollen/INDEPENDENT_AUDITS/controls.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "XI-SHIFT",
+      "statement": "Positive shifts retain symmetry, fast decay, order 1, nonvanishing and positive log derivative in the Euler domain but add zeros in the critical strip",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "COUNTEREXAMPLE_REGISTRY/SHIFTED_KERNELS.md",
+          "archive_path": "quellen/riemann-forschung/COUNTEREXAMPLE_REGISTRY/SHIFTED_KERNELS.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "INDEPENDENT_AUDITS/controls.log",
+          "archive_path": "evidence/rh-historische-kontrollen/INDEPENDENT_AUDITS/controls.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "LAGUERRE-MOBIUS",
+      "statement": "Inverse Cayley maps, critical disk and Euler subdisk (center 1/3 and radius 2/3)",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LaguerrePringsheimBridge.lean",
+          "archive_path": "eigen/riemann/replay/src/LaguerrePringsheimBridge.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.LaguerrePringsheim.toS_inRight_iff": "evidence/replay-rh/LaguerrePringsheimBridge.log",
+        "RHResearch.LaguerrePringsheim.toS_inEuler_iff": "evidence/replay-rh/LaguerrePringsheimBridge.log",
+        "RHResearch.LaguerrePringsheim.toS_toW": "evidence/replay-rh/LaguerrePringsheimBridge.log",
+        "RHResearch.LaguerrePringsheim.toW_toS": "evidence/replay-rh/LaguerrePringsheimBridge.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "LAGUERRE-COEFFICIENTS",
+      "statement": "Exact prime and corrected Mellin Laguerre coefficients on an Euler-domain germ, convolution, removable real pole and M-to-H disk transport",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "LAGUERRE-MOBIUS",
+        "JUMP-LOG",
+        "MELLIN-IDENTITY"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "Cauchy/Fubini coefficient exchange and Mellin-to-H transport"
+        ]
+      }
+    },
+    {
+      "id": "LAGUERRE-RECENTER",
+      "statement": "Uniform nonnegative finite binomial recenter budgets imply summability at the enlarged positive radius; hypotheses are explicit",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LaguerrePringsheimBridge.lean",
+          "archive_path": "eigen/riemann/replay/src/LaguerrePringsheimBridge.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.LaguerrePringsheim.summable_of_recenter_budget": "evidence/replay-rh/LaguerrePringsheimBridge.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "LAGUERRE-PRINGSHEIM",
+      "statement": "A compatible holomorphic continuation along the positive ray to 1 plus either one-sided subexponential coefficient bound forces Taylor radius at least 1",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "analytic recenter bounds, positive-part compensation and radius contradiction"
+        ]
+      }
+    },
+    {
+      "id": "LAGUERRE-RADIUS-CONSUMER",
+      "statement": "An analytic extension of the genuine H-germ to the disk, or Taylor radius at least 1, implies RH through the Volterra/PoleLog seam",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LaguerrePringsheimBridge.lean",
+          "archive_path": "eigen/riemann/replay/src/LaguerrePringsheimBridge.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.LaguerrePringsheim.rhOfDiskExtension": "evidence/replay-rh/LaguerrePringsheimBridge.log",
+        "RHResearch.LaguerrePringsheim.rhOfTaylorRadius": "evidence/replay-rh/LaguerrePringsheimBridge.log"
+      },
+      "qualification": {
+        "scope_note": "No theorem discharging the radius/extension premise."
+      }
+    },
+    {
+      "id": "LAGUERRE-ONE-SIDED",
+      "statement": "Find C,A≥0 such that a_k≥−C(k+1)^A for every k (or the upper analogue), independently of RH",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "Fixed-cutoff prime sums retain the fake Euler pole. Need genuine signed cancellation; case-by-case congruence or rank does not bound it.",
+        "counterexamples": [
+          "GAUSS",
+          "XI-SHIFT"
+        ]
+      }
+    },
+    {
+      "id": "LAGUERRE-SUBEXP",
+      "statement": "Prove one signed part of a_k has limsup kth root at most 1; still no independent producer",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [
+        [
+          "LAGUERRE-BOX-TRANSFER",
+          "LAGUERRE-BOX-BUDGET"
+        ]
+      ],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH"
+      }
+    },
+    {
+      "id": "LAGUERRE-TOEPLITZ-CONSUMER",
+      "statement": "Herglotz and Lagarias give global equivalence; all 0,k principal minors alone imply disk extension",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "LAGUERRE-TOEPLITZ-PSD",
+      "statement": "All genuine T_N are PSD from an independent arithmetic construction, not a numerically certified finite prefix or RH-based Herglotz measure",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH"
+      }
+    },
+    {
+      "id": "LAGUERRE-BOUNDED-HEIGHT",
+      "statement": "Unconditionally |a_k|+|c_k|≤C_*(100/97)^k from the genuine centered-grid finite-height exclusion; strict local separation of GAUSS and both XI-SHIFT variants, not subexponential",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_PRINGSHEIM.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/LAGUERRE_PRINGSHEIM/controls.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/LAGUERRE_PRINGSHEIM/controls.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Not a premise for either global producer."
+      }
+    },
+    {
+      "id": "RH-FREQUENCY-SELECTIVE-SPECTRAL-STABILITY",
+      "statement": "Extend the genuine Mellin–Laguerre track: exact spectral decomposition, frequency-aligned local pole diagnostics and independent arithmetic bound",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "obstruction": "Arithmetic FREQ-PRODUCER is not proved."
+      }
+    },
+    {
+      "id": "FREQ-MELLIN-SPECTRUM",
+      "statement": "Ordinary Laguerre difference, absolute smoothed Mellin spectral decomposition, O(k^-3) elementary remainder, and exclusion of a_k→0 and ℓ²",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MELLIN-IDENTITY",
+        "LAGUERRE-COEFFICIENTS"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "normal-convergence and Mellin-uniqueness steps",
+          "mean-square and remainder bound"
+        ]
+      }
+    },
+    {
+      "id": "FREQ-MELLIN-ALGEBRA",
+      "statement": "Exact individual pole subtraction at 0 and 1 and ordinary Laguerre difference coefficientwise for every order",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/FrequencySelective.lean",
+          "archive_path": "eigen/riemann/replay/src/FrequencySelective.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.FrequencySelective.mellinPoleInterpolation": "evidence/replay-rh/FrequencySelective.log",
+        "RHResearch.FrequencySelective.laguerreDifference": "evidence/replay-rh/FrequencySelective.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "FREQ-MODE-GEOMETRY",
+      "statement": "Exact squared mode norm, strict/equal trichotomy, detuning, aligned coordinate and modulus",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/FrequencySelective.lean",
+          "archive_path": "eigen/riemann/replay/src/FrequencySelective.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.FrequencySelective.mode_normSq": "evidence/replay-rh/FrequencySelective.log",
+        "RHResearch.FrequencySelective.mode_trichotomy": "evidence/replay-rh/FrequencySelective.log",
+        "RHResearch.FrequencySelective.mode_detuning": "evidence/replay-rh/FrequencySelective.log",
+        "RHResearch.FrequencySelective.aligned_w": "evidence/replay-rh/FrequencySelective.log",
+        "RHResearch.FrequencySelective.aligned_mode_norm": "evidence/replay-rh/FrequencySelective.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "FREQ-RADIUS-CONSUMER",
+      "statement": "For each fixed τ, an actual disk extension or radius ≥1 of the genuine shifted Taylor germ implies RH; no cancellation via the shifted product",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/FrequencySelective.lean",
+          "archive_path": "eigen/riemann/replay/src/FrequencySelective.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.FrequencySelective.shiftedH_eq_logDeriv": "evidence/replay-rh/FrequencySelective.log",
+        "RHResearch.FrequencySelective.rhOfShiftedDiskExtension": "evidence/replay-rh/FrequencySelective.log",
+        "RHResearch.FrequencySelective.rhOfShiftedTaylorRadius": "evidence/replay-rh/FrequencySelective.log"
+      },
+      "qualification": {
+        "scope_note": "Radius is an unmet premise."
+      }
+    },
+    {
+      "id": "FREQ-PRIME-COEFFICIENTS",
+      "statement": "The real coefficients of the shifted genuine log derivative satisfy the exact cosine-twisted prime identity at the Euler-domain germ",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "JUMP-LOG",
+        "LAGUERRE-COEFFICIENTS"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "real series coefficients and normal Cauchy/Fubini extraction"
+        ]
+      }
+    },
+    {
+      "id": "FREQ-PRINGSHEIM",
+      "statement": "One-sided subexponential control at a fixed τ supplies a unit disk Taylor extension because the positive ray stays in the Euler domain",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "positive-part compensation and full analytic Pringsheim"
+        ]
+      }
+    },
+    {
+      "id": "FREQ-XI-SHIFT-HIGH",
+      "statement": "Exact X1 family at arbitrary height shows aligned per-mode gain independent of height and preserves known Euler half-plane nonvanishing, not JumpLog.expanded",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/FREQUENCY_SELECTIVE/numerics.json",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/FREQUENCY_SELECTIVE/numerics.json",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "FREQ-PRODUCER-PARTIAL",
+      "statement": "Compensated PNT split gives C(1+|τ|)3^k exp(−b sqrt k); a distinct Laguerre sampling argument proves polynomial infinite-time square mean but no local mean transfer",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Neither estimate satisfies FREQ-PRODUCER; no graph edge discharging it."
+      }
+    },
+    {
+      "id": "FREQ-LOCAL-RECOVERY",
+      "statement": "A fixed local L² window controls a point value with O(k+1) cost and exponentially small additive error; exact compensated signed two-frequency bilinear form",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/FREQUENCY_SELECTIVE/symbolic-attempt01.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/FREQUENCY_SELECTIVE/symbolic-attempt01.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "The needed local mean estimate remains open; the long-time mean is not its premise."
+      }
+    },
+    {
+      "id": "LAGUERRE-BOX-TRANSFER",
+      "statement": "A fixed causal signed box average of x^(−1/2)P(x) in log x has an exact von-Mangoldt formula; a polynomial damped L² budget yields polynomial Laguerre coefficients by a zero-free multiplier",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MELLIN-FULL-EULER",
+        "LAGUERRE-COEFFICIENTS"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "No box budget through the critical damping limit has been proved."
+      }
+    },
+    {
+      "id": "LAGUERRE-BOX-PNT-PARTIAL",
+      "statement": "Exact signed Chebyshev-error weights for the causal box, with an unconditional damped L² bound only for δ≥1 by classical PNT bounds",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Does not discharge LAGUERRE-BOX-BUDGET at δ↓0."
+      }
+    },
+    {
+      "id": "LAGUERRE-BOX-BUDGET",
+      "statement": "Prove a polynomially weighted Laplace L² budget for one fixed causal Laguerre box difference of the genuine von-Mangoldt primitive",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "No producer of the required signed cancellation; a signed Gamma window bound is not this budget."
+      }
+    },
+    {
+      "id": "LAGUERRE-EXTERIOR-MODES",
+      "statement": "Cauchy–Binet gives a Hankel exterior detector whose dominant term is nonzero and grows at R_*^r even when r distinct outer modes tie and individual coefficients cancel",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/ALP_LAGUERRE/structure-controls-final.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "FREQ-MELLIN-SPECTRUM",
+        "FREQ-MODE-GEOMETRY"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Detects hypothesized poles; no new arithmetic bound. The factorization uses transpose, not adjoint.",
+        "counterexamples": [
+          "GAUSS",
+          "XI-SHIFT"
+        ]
+      }
+    },
+    {
+      "id": "HANKEL-CHEBYSHEV-LOCALIZATION",
+      "statement": "The unshifted Mellin entries and their Hankel minors have a signed Chebyshev integral representation; under the outer-mode hypothesis the nonzero leading determinant term survives restriction to 2k log R < u ≤ A k²",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/HANKEL_CHEBYSHEV_LOCALIZATION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/HANKEL_CHEBYSHEV_LOCALIZATION.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/hankel-chebyshev-controls-expanded.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/hankel-chebyshev-controls-expanded.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "LAGUERRE-EXTERIOR-MODES",
+        "LAGUERRE-BOX-PNT-PARTIAL"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Analytic localization, not a closed upper-window estimate or an Alpöge lattice realization. The artificial rank and growth controls are not claims about the true Chebyshev error."
+      }
+    },
+    {
+      "id": "FREQ-PRODUCER",
+      "statement": "Independently prove |d_k(τ)−Q_k(τ)|≤C log(2+|τ|) uniformly over k≥1 and real τ, or prove a sufficient genuine one-sided subexponential bound",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "No individually sufficient cancellation in the signed bilinear terms, no scale-uniform recovery from τ-averages or valid (M) transfer."
+      }
+    },
+    {
+      "id": "RH-FACTORIAL-KERNEL-INVERSE-STABILITY",
+      "statement": "Separate fractional-part and factorial-kernel track for RH; no external Theta-Lift premise",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "obstruction": "FACTORIAL-PRODUCER remains open."
+      }
+    },
+    {
+      "id": "FACTORIAL-ARITHMETIC",
+      "statement": "Finite ramp sum and von-Mangoldt divisor representation, unit jumps and strict positive 1+t/2 majorant of the genuine factorial kernel",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/FactorialKernel.lean",
+          "archive_path": "eigen/riemann/replay/src/FactorialKernel.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.FactorialKernel.cell_eq_sum": "evidence/replay-rh/FactorialKernel.log",
+        "RHResearch.FactorialKernel.log_factorial_eq_vonMangoldt": "evidence/replay-rh/FactorialKernel.log",
+        "RHResearch.FactorialKernel.cell_jump": "evidence/replay-rh/FactorialKernel.log",
+        "RHResearch.FactorialKernel.baseline": "evidence/replay-rh/FactorialKernel.log",
+        "RHResearch.FactorialKernel.kernel_bounds": "evidence/replay-rh/FactorialKernel.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "FACTORIAL-ENERGY-CORE",
+      "statement": "Exact real majorant tail integral, weighted kernel integral bound, and generic real Hilbert basis Parseval",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/FactorialEnergy.lean",
+          "archive_path": "eigen/riemann/replay/src/FactorialEnergy.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.FactorialKernel.majorant_integral": "evidence/replay-rh/FactorialEnergy.log",
+        "RHResearch.FactorialKernel.kernel_weighted_tail": "evidence/replay-rh/FactorialEnergy.log",
+        "RHResearch.FactorialKernel.hilbertBasis_parseval": "evidence/replay-rh/FactorialEnergy.log"
+      },
+      "qualification": {
+        "scope_note": "Does not construct the concrete Laguerre basis."
+      }
+    },
+    {
+      "id": "FACTORIAL-FORMAL-INVERSE",
+      "statement": "Formal power-series reciprocal product and all-order antidiagonal coefficient recursion",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/FactorialEnergy.lean",
+          "archive_path": "eigen/riemann/replay/src/FactorialEnergy.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.FactorialKernel.formal_inverse": "evidence/replay-rh/FactorialEnergy.log",
+        "RHResearch.FactorialKernel.formal_inverse_coeff": "evidence/replay-rh/FactorialEnergy.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "FACTORIAL-LAPLACE",
+      "statement": "Fractional-part and locally finite ramp derivations of the same regularized zeta Laplace transform on Re(s)>0",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "FACTORIAL-ARITHMETIC"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "fractional-part integral and exchange",
+          "Laplace holomorphic continuation"
+        ]
+      }
+    },
+    {
+      "id": "FACTORIAL-LAGUERRE",
+      "statement": "Exact ordinary-Laguerre coefficients, Parseval and unconditional simultaneous cutoff bounds",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "FACTORIAL-LAPLACE",
+        "LAGUERRE-MOBIUS",
+        "FACTORIAL-ENERGY-CORE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "concrete complete orthonormal Laguerre basis",
+          "coefficient identification and cutoff transport"
+        ]
+      }
+    },
+    {
+      "id": "FACTORIAL-RECIPROCAL-ANALYTIC-GATE",
+      "statement": "Regularized zeta normalization with filled pole, exact Xi product, analytic G, and RH iff G has an analytic reciprocal on the open unit disk",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/FactorialReciprocal.lean",
+          "archive_path": "eigen/riemann/replay/src/FactorialReciprocal.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.FactorialKernel.regularized_one": "evidence/replay-rh/FactorialReciprocal.log",
+        "RHResearch.FactorialKernel.regularized_eq": "evidence/replay-rh/FactorialReciprocal.log",
+        "RHResearch.FactorialKernel.regularized_analytic": "evidence/replay-rh/FactorialReciprocal.log",
+        "RHResearch.FactorialKernel.regularized_zero_iff": "evidence/replay-rh/FactorialReciprocal.log",
+        "RHResearch.FactorialKernel.xi_product": "evidence/replay-rh/FactorialReciprocal.log",
+        "RHResearch.FactorialKernel.diskFunction_analytic": "evidence/replay-rh/FactorialReciprocal.log",
+        "RHResearch.FactorialKernel.rh_iff_disk_nonvanishing": "evidence/replay-rh/FactorialReciprocal.log",
+        "RHResearch.FactorialKernel.rh_iff_analytic_disk_reciprocal": "evidence/replay-rh/FactorialReciprocal.log"
+      },
+      "qualification": {
+        "scope_note": "No theorem constructing the reciprocal without a premise and no formal identification with the source integrals."
+      }
+    },
+    {
+      "id": "FACTORIAL-INVERSE-CONSUMER",
+      "statement": "Pole-regular Xi log-derivative bridge and implication from subexponential growth of true reciprocal coefficients to RH; reverse likewise analytic",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "FACTORIAL-LAPLACE",
+        "FACTORIAL-LAGUERRE",
+        "FACTORIAL-RECIPROCAL-ANALYTIC-GATE",
+        "LAGUERRE-RADIUS-CONSUMER",
+        "JUMP-LOG",
+        "MELLIN-PRIME"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "convergent reciprocal coefficient transport and explicit digamma derivative formula"
+        ]
+      }
+    },
+    {
+      "id": "FACTORIAL-WEIGHTED-CERTIFICATE",
+      "statement": "Weighted polynomial inverse and unconditional tail inequality certify genuine G nonvanishing on the closed disk of radius 0.99 via Acb coefficient intervals",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/FACTORIAL_KERNEL/arb-disk-attempt02.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/FACTORIAL_KERNEL/arb-disk-attempt02.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Analytic inequality plus interval arithmetic; no kernel-checked certificate, no all-radii claim."
+      }
+    },
+    {
+      "id": "FACTORIAL-LOCAL-FALSIFIER",
+      "statement": "Small smooth fixed-cell perturbations retain positivity, majorant, jump neighborhoods, exact tail and any fixed Laguerre prefix while injecting an off-line zero",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/FACTORIAL_KERNEL/controls-final.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/FACTORIAL_KERNEL/controls-final.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "The perturbations do not preserve exact cell slopes or the multiplicative identities. Log only demonstrates the non-prefix perturbation numerically, not the general theorem."
+      }
+    },
+    {
+      "id": "FACTORIAL-PRODUCER",
+      "statement": "Independently prove limsup |d_k|^(1/k)≤1 for the genuine factorial coefficient inverse, or dimension-free weighted inverse norm bounds for every fixed 0<r<1",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/FACTORIAL_KERNEL_INVERSE_STABILITY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "Exact signed dilation/cell correlations are not controlled. Stirling, H² norm and fixed-radius certificates cannot provide the uniform-in-order bounds on every radius.",
+        "counterexamples": [
+          "GAUSS",
+          "XI-SHIFT",
+          "FACTORIAL-LOCAL-FALSIFIER"
+        ]
+      }
+    },
+    {
+      "id": "FACTORIAL-MOBIUS-LEAN-CORE",
+      "statement": "Open-cell derivatives of the genuine f and h; difference of adjacent h branches; elementary convolution integral and regrouped divisor-sum collapse",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LocalArithmetic.lean",
+          "archive_path": "eigen/riemann/replay/src/LocalArithmetic.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.LocalArithmetic.cell_slopes": "evidence/replay-rh/LocalArithmetic.log",
+        "RHResearch.LocalArithmetic.h_cell_jump": "evidence/replay-rh/LocalArithmetic.log",
+        "RHResearch.LocalArithmetic.elementary_convolution": "evidence/replay-rh/LocalArithmetic.log",
+        "RHResearch.LocalArithmetic.collapsed_finite_convolution": "evidence/replay-rh/LocalArithmetic.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "FACTORIAL-MOBIUS-SHIFTED-INTEGRALS",
+      "statement": "Exact shifted pair integral, zero contribution at the product cutoff, and evaluation of the divisor-indexed sum of shifted integrals",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LocalVolterra.lean",
+          "archive_path": "eigen/riemann/replay/src/LocalVolterra.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "FACTORIAL-MOBIUS-LEAN-CORE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.LocalVolterra.shifted_pair": "evidence/replay-rh/LocalVolterra.log",
+        "RHResearch.LocalVolterra.shifted_pair_boundary": "evidence/replay-rh/LocalVolterra.log",
+        "RHResearch.LocalVolterra.grouped_shifted_integrals": "evidence/replay-rh/LocalVolterra.log"
+      },
+      "qualification": {
+        "scope_note": "Does not identify the original causal convolution with the finite divisor-indexed sum."
+      }
+    },
+    {
+      "id": "FACTORIAL-MOBIUS-CAUSAL-VOLTERRA",
+      "statement": "For all real t >= 0 the original causal factorial–Möbius convolution equals t, by integrable shifted supports, finite expansion and exact product regrouping",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/CausalVolterra.lean",
+          "archive_path": "eigen/riemann/replay/src/CausalVolterra.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "FACTORIAL-MOBIUS-SHIFTED-INTEGRALS"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.CausalVolterra.pair_integrable": "evidence/replay-rh/CausalVolterra.log",
+        "RHResearch.CausalVolterra.causal_pair": "evidence/replay-rh/CausalVolterra.log",
+        "RHResearch.CausalVolterra.kernel_expansion": "evidence/replay-rh/CausalVolterra.log",
+        "RHResearch.CausalVolterra.h_expansion": "evidence/replay-rh/CausalVolterra.log",
+        "RHResearch.CausalVolterra.factorial_moebius_convolution": "evidence/replay-rh/CausalVolterra.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "FACTORIAL-MOBIUS-DUALITY",
+      "statement": "Concrete Volterra f*h=t and the inverse Laguerre germ with multiplier (3+w)^2/4",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "FACTORIAL-MOBIUS-CAUSAL-VOLTERRA",
+        "FACTORIAL-LAPLACE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "Laguerre coefficient identification"
+        ]
+      }
+    },
+    {
+      "id": "DYADIC-ENERGY-PAIRING",
+      "statement": "L² Cauchy–Schwarz for the product integral",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LocalArithmetic.lean",
+          "archive_path": "eigen/riemann/replay/src/LocalArithmetic.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.LocalArithmetic.energy_pairing": "evidence/replay-rh/LocalArithmetic.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "DYADIC-ENERGY-CONSUMER",
+      "statement": "Subpower dyadic Möbius energy implies weighted L² integrability, analytic Laplace inverse on Re s>1/2, and RH",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "DYADIC-ENERGY-PAIRING",
+        "FACTORIAL-MOBIUS-DUALITY"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "formal_missing": [
+          "weighted dyadic summation",
+          "change of variables and Laplace holomorphy"
+        ]
+      }
+    },
+    {
+      "id": "DYADIC-ENERGY-BUDGET",
+      "statement": "Prove E_j ≤ Cε 2^(εj) at every dyadic scale for each ε>0 without RH assumptions",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [
+        [
+          "MOEBIUS-HIGHER-POWER-DELAYED",
+          "PRIME-COMPENSATOR-BUDGET"
+        ],
+        [
+          "MOEBIUS-HAAR-CONSUMER",
+          "MOEBIUS-HAAR-COARSE-BUDGET",
+          "MOEBIUS-HAAR-BRIDGE-BUDGET"
+        ]
+      ],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "Combined signed terms are open in the prime-compensator route and in both the Haar coarse levels and the adjacent-shell bridge."
+      }
+    },
+    {
+      "id": "LOCAL-ARITHMETIC-LARGE-SIEVE",
+      "statement": "Centered denominator block has weighted energy O(N/X+N^3/X^2); generic bounded coefficients force the N^3 term for N^2/X large",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/local-arithmetic-exact-controls-verified.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/local-arithmetic-exact-controls-verified.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Not the full dyadic energy; no global periodic-to-local bound assumed; full proof is not formalized."
+      }
+    },
+    {
+      "id": "LOCAL-HIGH-QUOTIENT-HYPERBOLA",
+      "statement": "Exact strict quotient-cell endpoints and finite signed high-floor reindexing at integer x",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/LocalHyperbola.lean",
+          "archive_path": "eigen/riemann/replay/src/LocalHyperbola.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.LocalArithmetic.quotient_cell": "evidence/replay-rh/LocalHyperbola.log",
+        "RHResearch.LocalArithmetic.high_floor_hyperbola": "evidence/replay-rh/LocalHyperbola.log"
+      },
+      "qualification": {
+        "scope_note": "Identity only, no bound on signed cancellation."
+      }
+    },
+    {
+      "id": "HANKEL-SMALL-DENOMINATOR-EXCISION",
+      "statement": "A genuine signed Chebyshev decomposition gives O((k+1)^4) per window entry for the centered small-denominator oscillations and their O(1/y) remainders",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "HANKEL-CHEBYSHEV-LOCALIZATION",
+        "LOCAL-ARITHMETIC-LARGE-SIEVE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Under the existing hypothetical outer-mode premise only, subtracting this contribution preserves its leading determinant term."
+      }
+    },
+    {
+      "id": "HANKEL-CHEBYSHEV-HIGH-REMAINDER",
+      "statement": "Independently bound the signed Chebyshev window after small-denominator excision, including the coupled nonoscillating terms",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "obstruction": "No usable bound on the actual signed high and main-term entries or minors. No transfer to ALP-05, FREQ-PRODUCER or LAGUERRE-BOX-BUDGET."
+      }
+    },
+    {
+      "id": "FREQUENCY-FINITE-BLOCK-CORE",
+      "statement": "Finite nonnegative envelope of squared block values and real prefix-block Cauchy-Schwarz",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/ArithmeticFrequencyCore.lean",
+          "archive_path": "eigen/riemann/replay/src/ArithmeticFrequencyCore.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.ArithmeticFrequency.levelEnvelope": "evidence/replay-rh/ArithmeticFrequencyCore.log",
+        "RHResearch.ArithmeticFrequency.prefixBlockBound": "evidence/replay-rh/ArithmeticFrequencyCore.log"
+      },
+      "qualification": {
+        "scope_note": "Neither complex Fourier series nor moving-cutoff integral is itself kernel-checked."
+      }
+    },
+    {
+      "id": "ARITHMETIC-FREQUENCY-GROUPING",
+      "statement": "Exact reduced rational coefficients including squarefree, coprime Möbius factorization",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "LOCAL-ARITHMETIC-LARGE-SIEVE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "HIGH-FREQUENCY-BUDGET",
+      "statement": "High coefficient mass O(B^-1 log^3(2N)) and the corresponding fixed-prefix Gaussian local sieve for all denominators",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "ARITHMETIC-FREQUENCY-GROUPING",
+        "LOCAL-ARITHMETIC-LARGE-SIEVE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "MOVING-CUTOFF-MAXIMAL",
+      "statement": "Dyadic level unsigned envelopes give weighted O(B^-1 log^5(2X)) for the maximum over every prefix up to floor(2X)",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/p0-frequency-controls.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/p0-frequency-controls.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "HIGH-FREQUENCY-BUDGET",
+        "FREQUENCY-FINITE-BLOCK-CORE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "LOW-FREQUENCY-PRODUCER",
+      "statement": "Prove the genuine combined low-frequency and Möbius-mean dyadic energy budget",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "obstruction": "Bounded signed weights with exactly zero cumulative mean still produce order-X low-frequency energy; genuine arithmetic cancellation has not been proved."
+      }
+    },
+    {
+      "id": "HANKEL-FREQUENCY-TRANSFER",
+      "statement": "Inverse-log cutoff removes the true centered all-denominator high-frequency contribution from integrated Laguerre window entries at O((k+1)^10) cost",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOVING-CUTOFF-MAXIMAL",
+        "HANKEL-CHEBYSHEV-LOCALIZATION"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Preserves a hypothetical dominant mode; doesn't bound the low, smooth, or factorial remainder. The square-root-log cutoff alone does not give a subexponential-in-k excision by this bound."
+      }
+    },
+    {
+      "id": "MOEBIUS-BLOCK-ALGEBRA",
+      "statement": "Exact real finite-block mean projection and ordered-pair identity with both orientations",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/MoebiusBlockEnergy.lean",
+          "archive_path": "eigen/riemann/replay/src/MoebiusBlockEnergy.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.MoebiusBlockEnergy.centered": "evidence/replay-rh/MoebiusBlockEnergy.log",
+        "RHResearch.MoebiusBlockEnergy.orderedPairs": "evidence/replay-rh/MoebiusBlockEnergy.log"
+      },
+      "qualification": {
+        "scope_note": "Does not formalize divisor arithmetic, the smoothing bridge or the asymptotic squarefree estimate."
+      }
+    },
+    {
+      "id": "MOEBIUS-BLOCK-PROJECTION",
+      "statement": "For blocks of length at most floor(sqrt X), replacing the normalized tent-low Möbius quantity by the exact block levels costs bounded L2 norm; the discarded prefix variance is <1/12",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_BLOCK_ENERGY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_BLOCK_ENERGY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-BLOCK-ALGEBRA"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Not the old sharp Fourier projection or the signed Hankel remainder; does not bound the coarse levels."
+      }
+    },
+    {
+      "id": "MOEBIUS-SQUAREFREE-FLUCTUATION",
+      "statement": "Weighted discrete increment bound and true squarefree support imply limsup discarded energy at block length floor(sqrt X) ≤1/(12 zeta(2))",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_SQUAREFREE_FLUCTUATION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_SQUAREFREE_FLUCTUATION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-BLOCK-ALGEBRA"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Fix prime set before taking the scale limit; no sign-cancellation estimate or upper bound for block levels."
+      }
+    },
+    {
+      "id": "MOEBIUS-FINITE-PRIME-DEPLETION",
+      "statement": "Deleting any fixed finite list of primes preserves the dyadic Möbius energy criterion via an invertible dilation product; its generic inverse constant is sharp and not uniform in the list",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_PRIME_DEPLETION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_PRIME_DEPLETION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Sharpness for arbitrary functions in the dyadic norm, not for the actual Möbius vector."
+      }
+    },
+    {
+      "id": "MOEBIUS-COARSE-LEVEL-BUDGET",
+      "statement": "Bound the genuine weighted Möbius block-center squares at every dyadic scale by a subpower of the scale",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_BLOCK_ENERGY.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_BLOCK_ENERGY.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-BLOCK-PROJECTION",
+        "DYADIC-ENERGY-CONSUMER"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "equivalent_to": "RH",
+        "obstruction": "Bounded within-block fluctuation supplies no absolute coarse-level control. A new signed arithmetic cancellation mechanism is necessary."
+      }
+    },
+    {
+      "id": "MOEBIUS-LOG-RENEWAL-CORE",
+      "statement": "The actual pointwise logarithmic Möbius weight is minus the von Mangoldt–Möbius Dirichlet convolution; affine pole-distance inequality for the doubled argument",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/PrimePowerRenewal.lean",
+          "archive_path": "eigen/riemann/replay/src/PrimePowerRenewal.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.PrimePowerRenewal.log_moebius_eq_neg_mangoldt_mul": "evidence/replay-rh/PrimePowerRenewal.log",
+        "RHResearch.PrimePowerRenewal.doubling_pole_distance": "evidence/replay-rh/PrimePowerRenewal.log"
+      },
+      "qualification": {
+        "scope_note": "Not the integrated renewal, the norm inequality, or analytic continuation."
+      }
+    },
+    {
+      "id": "MOEBIUS-HIGHER-POWER-DELAYED",
+      "statement": "In the exact logarithmic renewal for S the k≥2 prime-power term has delayed L² operator bound 1/2+O(1/log X) at exponent zero and O_t(1/log X) at exponent t>0",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/prime-producer-controls.OBZPoSlQ/renewal.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/prime-producer-controls.OBZPoSlQ/renewal.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-LOG-RENEWAL-CORE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Only the sector k≥2 and implication from a genuinely bounded signed compensator; no bound for that compensator."
+      }
+    },
+    {
+      "id": "PRIME-COMPENSATOR-BLOCK-EXCISION",
+      "statement": "Replacing weighted Möbius values by their static block means at local length max(1,floor(m/ceil(sqrt X))) changes the signed normalized prime compensator by O(1) in shell L², including the last partial block",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "external_url": null
+        },
+        "evidence": {
+          "original": "CHECKPOINTS/prime-adaptive-block.xFp7lJUN/renewal-adaptive.log",
+          "archive_path": "evidence/rh-historische-kontrollen/CHECKPOINTS/prime-adaptive-block.xFp7lJUN/renewal-adaptive.log",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-LOG-RENEWAL-CORE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Not a magnitude bound for the kept block means; not the sharp Fourier projection."
+      }
+    },
+    {
+      "id": "PRIME-COMPENSATOR-BUDGET",
+      "statement": "Prove subpower dyadic L² norm for the full signed normalized prime discrepancy R/log in PP-01 without presupposing estimates for S",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "PRIME-COMPENSATOR-BLOCK-EXCISION"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "obstruction": "For the fixed sqrt-X hyperbola split the continuous cross term has both signs on certified finite dyadic shells; no uniform joint signed bound for the kept block means."
+      }
+    },
+    {
+      "id": "LAGUERRE-HIGHER-POWER-EXCISION",
+      "statement": "Higher prime powers contribute O(log(2+|τ|)) to the shifted coefficients, O(1+window length) to Chebyshev entry perturbations, and O(√x) to the centered ramp",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-LOG-RENEWAL-CORE",
+        "FREQ-MELLIN-SPECTRUM",
+        "HANKEL-CHEBYSHEV-LOCALIZATION"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Shared excision only for FREQ-PRODUCER, HANKEL-CHEBYSHEV-HIGH-REMAINDER, LAGUERRE-BOX-BUDGET and C-BOUND; no identification of any remaining prime contribution across these tracks."
+      }
+    },
+    {
+      "id": "MOEBIUS-HAAR-FINITE",
+      "statement": "Normalized Haar tent identity with true Möbius weights, complete finite dyadic Parseval, exact adjacent unequal-shell bridge and finite telescoping, sign and uniqueness of the large-prime factor grouping",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/MoebiusHaar.lean",
+          "archive_path": "eigen/riemann/replay/src/MoebiusHaar.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.MoebiusHaar.tent_identity": "evidence/replay-rh/MoebiusHaar.log",
+        "RHResearch.MoebiusHaar.moebius_tent": "evidence/replay-rh/MoebiusHaar.log",
+        "RHResearch.MoebiusHaar.parseval": "evidence/replay-rh/MoebiusHaar.log",
+        "RHResearch.MoebiusHaar.adjacent_means": "evidence/replay-rh/MoebiusHaar.log",
+        "RHResearch.MoebiusHaar.finite_telescope": "evidence/replay-rh/MoebiusHaar.log",
+        "RHResearch.MoebiusHaar.large_prime_sign": "evidence/replay-rh/MoebiusHaar.log",
+        "RHResearch.MoebiusHaar.unique_large_prime": "evidence/replay-rh/MoebiusHaar.log"
+      },
+      "qualification": {}
+    },
+    {
+      "id": "MOEBIUS-HAAR-DIAGONAL",
+      "statement": "All Haar details on a dyadic shell have a combined increment-square diagonal of less than 1/4; the inner signed off-diagonal terms are not removed by Haar orthogonality",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-HAAR-FINITE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "MOEBIUS-HAAR-LARGE-PRIME-SECTOR",
+      "statement": "For fixed power cutoff X^α (0<α<1/2), the signed small-cofactor sector on coarse windows has positive log^-2 main term, canceled at main order by its complement on windows h comparable to X",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-HAAR-FINITE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "Unconditional using classical prime and Möbius error bounds; not a square-root error for the jointly compensated remainder."
+      }
+    },
+    {
+      "id": "MOEBIUS-HAAR-CONSUMER",
+      "statement": "Uniform subpower individual level budgets on coarse scales plus two bridge tent bounds imply the shell budget via Parseval, fine squarefree excision and geometric telescoping at infinity",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-HAAR-FINITE",
+        "MOEBIUS-SQUAREFREE-FLUCTUATION"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "MOEBIUS-HAAR-COARSE-BUDGET",
+      "statement": "Provide a uniform-in-level subpower upper bound on the signed coarse Haar quadratic sums of genuine Möbius tents",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-HAAR-DIAGONAL",
+        "MOEBIUS-HAAR-LARGE-PRIME-SECTOR"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "obstruction": "Signed cross-products of actual paired increments remain uncontrolled. Splitting the coarse sectors without shared compensation loses a large deterministic cancellation."
+      }
+    },
+    {
+      "id": "MOEBIUS-HAAR-BRIDGE-BUDGET",
+      "statement": "Prove a subpower bound for the normalized asymmetric Möbius tent, equivalently the exact signed combination of D(X,X) and D(2X,X); separate subpower bounds for each also suffice",
+      "status_in_frozen_graph": "OPEN",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-HAAR-FINITE",
+        "MOEBIUS-HAAR-LARGE-PRIME-SECTOR",
+        "PRIME-COMPENSATOR-FINITE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "obstruction": "The shifted overlapping bridge supports are not orthogonal. Landau convergence does not give the quantitative rate."
+      }
+    },
+    {
+      "id": "PRIME-COMPENSATOR-FINITE",
+      "statement": "Finite centered prime-Möbius regrouping, asymmetric bridge for actual Möbius weights, unit contrast normalization, causal shift contraction and finite norm absorption",
+      "status_in_frozen_graph": "KERNEL_CHECKED",
+      "sources": {
+        "source": {
+          "original": "LEAN/PrimeCompensator.lean",
+          "archive_path": "eigen/riemann/replay/src/PrimeCompensator.lean",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {
+        "RHResearch.PrimeCompensator.centered_finite_convolution": "evidence/replay-rh/PrimeCompensator.log",
+        "RHResearch.PrimeCompensator.moebius_asymmetric_bridge": "evidence/replay-rh/PrimeCompensator.log",
+        "RHResearch.PrimeCompensator.contrast_normalization": "evidence/replay-rh/PrimeCompensator.log",
+        "RHResearch.PrimeCompensator.causal_shift_sq": "evidence/replay-rh/PrimeCompensator.log",
+        "RHResearch.PrimeCompensator.finite_operator_bound": "evidence/replay-rh/PrimeCompensator.log",
+        "RHResearch.PrimeCompensator.finite_absorption": "evidence/replay-rh/PrimeCompensator.log"
+      },
+      "qualification": {
+        "scope_note": "The actual infinite prime-weight norm and its analytic consumer are separate."
+      }
+    },
+    {
+      "id": "PRIME-POWER-CRITICAL-SCHUR",
+      "statement": "At ε=0, K₀/t on causal tail [L,T] has norm at most 1/2+O(1/L) in L²(dt/t), uniformly in T; leading constant is optimal and unweighted critical strict contraction is not valid in general",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/PRIME_COMPENSATOR_ABSORPTION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/PRIME_COMPENSATOR_ABSORPTION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-HIGHER-POWER-DELAYED",
+        "PRIME-COMPENSATOR-FINITE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {}
+    },
+    {
+      "id": "PRIME-COMPENSATOR-SQUARE-JUMP",
+      "statement": "All higher prime powers cumulate exactly the one-prime-square Möbius jump defect; its normalized shell jump energy has an unconditional constant limit with explicit O(log³(2X)/√X) error",
+      "status_in_frozen_graph": "ANALYTIC_DERIVATION",
+      "sources": {
+        "source": {
+          "original": "ARITHMETIC/PRIME_COMPENSATOR_ABSORPTION.md",
+          "archive_path": "quellen/riemann-forschung/ARITHMETIC/PRIME_COMPENSATOR_ABSORPTION.md",
+          "external_url": null
+        }
+      },
+      "direct_inputs": [
+        "MOEBIUS-LOG-RENEWAL-CORE"
+      ],
+      "alternatives": [],
+      "formal_alternatives": [],
+      "named_receipts": {},
+      "qualification": {
+        "scope_note": "This controls the jump energy, not the signed low-frequency or prefix energy."
+      }
+    }
+  ]
+}

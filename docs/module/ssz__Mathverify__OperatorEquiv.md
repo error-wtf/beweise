@@ -7,7 +7,14 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathverify.Sylvester3x3`, `Mathverify.ConstraintElim`
 - Namespace-Zeilen: `OperatorEquiv`
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 21 Theorem-Einträge | [`Mathverify.OperatorEquiv`](../../projekte/mathverify/Mathverify/OperatorEquiv.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.OperatorEquiv.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.OperatorEquiv.json) |
 
 ## Fachliche Einordnung
 

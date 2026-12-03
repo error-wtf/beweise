@@ -10,6 +10,7 @@ Stand der Sammlung: 03.12.2026. Abgrenzung: private GitHub-Sammlung, keine Ände
 | Herkunft, Prüfstatus und Originaldateien | `register/eigene-lean-dateien.json` + Einzelnachweise unter `docs/module/`; nachvollziehbare Trennung von Urheberschaft, Git-Label, mtime und Veröffentlichungsdatum. |
 | Alpöge vollständig referenziert, zulässige Texte enthalten | Erstarchiv mit Digest und Register; GNU-TAR-Mitglieder nicht als Quelltext gespiegelt; zulässige Kurzfassungen bytegenau gegen den Upstream-Commit. |
 | Wissenschaftliche Grenzen statt „grün“ als Sammelaussage | RH-Replay prüft eingefrorene eigene Quellen gegen gepinnte Bibliotheks-Caches; keine Ableitung einer RH-Lösung, kein SSZ-Physikbeweis. Externe Nachweise separat. |
+| Forschungsübersicht und Rohbelege | Der [RH-Forschungsindex](RH-FORSCHUNGSINDEX.md) löst die Verweise des eingefrorenen Graphen auf. [Prüfstatus](PRUEFSTATUS.md) und [historische Kontrollen](RH-KONTROLLEN.md) unterscheiden belegte Typen, alte Ausgaben und neue Replays. |
 | Geheimnisse und Privatheit | Privatheit per GitHub API gelesen; keine `.env` im Tree; Gitleaks vor Push; Remote-Ref muss lokalem Commit entsprechen. |
 
 ## Gemessene Abdeckung und offene Übergänge

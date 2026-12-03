@@ -7,7 +7,24 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib`, `ThetaMellinXi`, `ThetaMellinRealAxis`, `RiemannChallengeAdapter`, `VolterraCore`
 - Namespace-Zeilen: `RiemannXiKernel`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`RiemannXiKernel`](../../eigen/riemann/replay/src/RiemannXiKernel.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/RiemannXiKernel.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`RiemannXiKernel`](../../eigen/riemann/replay/src/RiemannXiKernel.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/RiemannXiKernel.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RiemannXiKernel.matched_xi_states`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RiemannXiKernel.rh_from_trace_separation`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RiemannXiKernel.xi_fourier_kernel`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RiemannXiKernel.xi_fourier_zero_iff_zeta`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RiemannXiKernel.xi_kernel_even`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RiemannXiKernel.xi_kernel_positive`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

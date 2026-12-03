@@ -7,7 +7,22 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `RHXiSeam`
 - Namespace-Zeilen: `JumpTransfer`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`JumpTransport`](../../eigen/riemann/replay/src/JumpTransport.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/JumpTransport.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`JumpTransport`](../../eigen/riemann/replay/src/JumpTransport.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/JumpTransport.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `JumpTransfer.D_reflect`: `Classical.choice`, `Quot.sound`, `propext`.
+- `JumpTransfer.J_entire`: `Classical.choice`, `Quot.sound`, `propext`.
+- `JumpTransfer.J_eq`: `Classical.choice`, `Quot.sound`, `propext`.
+- `JumpTransfer.from_one_side`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

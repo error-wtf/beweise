@@ -1,0 +1,33 @@
+# Wie die Beweise zusammenhängen
+
+Dies ist eine Leseführung durch geprüfte Teilschritte, Gegenbeispiele und offene Voraussetzungen. Sie ist keine neue Herleitung. Der [Forschungsindex](RH-FORSCHUNGSINDEX.md) übernimmt die Ziele und Statusangaben aus dem eingefrorenen RH-Graphen. Der [Prüfstatus](PRUEFSTATUS.md) beantwortet eine andere Frage: Welcher tatsächliche Lauf prüfte welchen Quelltext in welchem Kontext?
+
+## 1. RH/Volterra: von der Nullstelle zum Sprung
+
+- **Objekt:** In der [Xi-Seam](../eigen/riemann/replay/src/RHXiSeam.lean) wird die Differenz der beiden Zustände am Ursprung mit dem Fouriertransform des konkreten Xi-Kerns verbunden. Die [Kerneldefinition und Nullstellenbrücke](../eigen/riemann/replay/src/RiemannXiKernel.lean) bestimmen, welche Funktion und welche Normierung gemeint sind. Eine von null verschiedene konstante Skalierung lässt Nullstellen gleich, macht aber verschiedene Funktionswerte nicht identisch.
+- **Gebiet und Zeichen:** [TraceCriterion](../eigen/riemann/replay/src/TraceCriterion.lean#L8) formuliert RH äquivalent zur Nichtverschwindung des komplexen Sprungs für `0 < Im(α) < 1/2`. Bei `s = 1/2 + iα` ist `Re(s) = 1/2 − Im(α)`. Wer aus einer rechten Halbstreifenabschätzung schließt, muss die in [ConditionalConsumer](../eigen/riemann/replay/src/ConditionalConsumer.lean#L26) verwendete Reflexion benutzen, statt die Vorzeichen der beiden Gebiete zu identifizieren. Die horizontale Richtung des α-Streifens ist nicht beschränkt.
+- **Was geprüft wurde:** [Axiome der Äquivalenz](../evidence/replay-rh/TraceCriterion.log) und [Axiome der lokalen Untergrenze-Äquivalenz](../evidence/replay-rh/ConditionalConsumer.log). Der [Polbaustein](../eigen/riemann/replay/src/LogPole.lean#L29) schließt eine endliche Untergrenze links neben einer Nullstelle aus: Beim nichttrivialen holomorphen Produkt `(z−ρ)^m g(z)` ist dort der Polterm `m/(z−ρ)` negativ und unbeschränkt, der Beitrag von `g′/g` bleibt lokal beschränkt.
+- **Was offen ist:** Die [lokale Untergrenze](RH-FORSCHUNGSINDEX.md#h-local-floor) für das konkrete `J` ist eine Prämisse, kein Ergebnis des Consumers. Unter RH liefert Stetigkeit die Untergrenze; das ist die Rückrichtung. Die Äquivalenz schließt deshalb die offene Prämisse nicht. Ein punktweiser Test an endlich vielen Stellen genügt ebenfalls nicht.
+
+## 2. Der falsche historische Schluss aus der Green-Differenz
+
+Zwei Befunde müssen auseinandergehalten werden:
+
+1. Ein [allgemeines Lean-Gegenbeispiel](../eigen/riemann/replay/src/GreenOrientation.lean#L46) verwendet `M(t) = −exp(−t)` und positive Dichte `exp(−t)`. Gleiche Ursprungsspuren und verschwindende äußere Spuren lassen gleiche positive Auswärtsproduktionen zu; deren Summe muss nicht null sein. Auf der in physikalischer Koordinate nach innen orientierten linken Strecke wechselt das Vorzeichen. Das widerlegt den Schluss aus Orientierung und positivem Summenwert allein.
+2. Beim [konkreten Xi-Kern](GREEN-GEGENBEISPIEL.md) hat die reelle skalare Energiedifferenz auf einem zertifizierten Segment einen Vorzeichenwechsel, während der komplexe Ursprungssprung auf dem ganzen Segment von null getrennt ist. Der Zwischenwertsatz liefert also gleiche Energien ohne Zustandsmatching. Das widerlegt die unbedingte skalare Trennung, nicht RH. Dasselbe Symbol `D` bezeichnet in manchen Rohberichten die skalare Differenz, im RH-/Volterra-Code aber den komplexen Sprung: Hier sind sie nicht dasselbe Objekt.
+
+## 3. Arithmetik: bewiesene Identität, offener Produzent
+
+[MellinFull](../eigen/riemann/replay/src/MellinFull.lean#L80) setzt die geglättete von-Mangoldt-Rampe, den linearen Logarithmus-Term und die Euler-Konstanten-Korrektur zusammen. Für `Re(s) > 1` liefert der formal geprüfte Satz das absolut konvergente Integral der korrigierten Funktion, einschließlich der Terme `−1/(s−1)^2` und `+(1+γ)/(s−1)`. Die Absolutkontrolle für den Austausch von Summe und Integral gehört zum Beweis, nicht nur zur Motivation. [Rohbeleg](../evidence/replay-rh/MellinFull.log).
+
+Daraus folgt keine meromorphe Polübertragung und kein Budget im bewegten arithmetischen Fenster. Im [Graphen](RH-FORSCHUNGSINDEX.md#mellin-identity) sind diese Aufgaben bewusst getrennt. Auch der [Laguerre-Radius-Consumer](../eigen/riemann/replay/src/LaguerrePringsheimBridge.lean) legt nur fest, wie eine nachgewiesene analytische Erweiterung oder ein passender Radius verwendet werden kann. Die nötige [einseitige Abschätzung](RH-FORSCHUNGSINDEX.md#laguerre-one-sided) ist für die echten Koeffizienten offen; ein endlicher Toeplitz-Präfix oder ein Wachstumsfaktor größer als eins ersetzt sie nicht. Für die neueren Wege bleiben [Primzahlkompensator](RH-FORSCHUNGSINDEX.md#prime-compensator-budget) und die beiden [Haar-Budgets](RH-FORSCHUNGSINDEX.md#moebius-haar-coarse-budget) offen. Endliches Parseval und die arithmetische Vorzeichen-Auslöschung sind verschiedene Behauptungen.
+
+## 4. SSZ und Mathverify: Formalisierung ist nicht Modellentscheidung
+
+In [OperatorEquiv](../eigen/ssz/Mathverify/OperatorEquiv.lean#L54) ist das Schur-Komplement eine exakte algebraische Reduktion: Für `c ≠ 0` wird die quadratische Form als Summe des reduzierten Terms und eines verschobenen Quadrats geschrieben. Für die Aussage über positive Semidefinitheit wird zusätzlich `c > 0` verlangt. Einfach die eliminierte Koordinate auf null zu setzen ist eine andere Operation. Der Modulaudit belegt die formalen Aussagen in ihrem Build-Kontext; er prüft nicht die Herstellung einer physikalischen Matrix aus einer unreduzierten Wirkung oder die Anwendbarkeit auf reale Daten.
+
+[SszFinal](../eigen/ssz/Mathverify/SszFinal.lean#L56) zeigt im gewählten Protokoll die algebraische Kürzung einer Rate gegen eine Laufzeit unter Nichtnullannahmen. Das ist keine Aussage über jedes Radarprotokoll. Die [Mathverify-Übersicht](MATHVERIFY.md) zeigt außerdem, warum `SszItem9Unterbestimmung.lean` nicht still als ein einziger grüner Satzkomplex erscheinen darf: Die ältere Fassung wurde separat geprüft, während die aktuelle zusätzliche ODE-Fassung im Lean-Lauf Fehler liefert. Daraus allein folgt weder ihre mathematische Widerlegung noch ihre Bestätigung.
+
+## 5. Externe RH-/GRH-Arbeit
+
+Die [Alpöge-/Sernau-Dokumentation](ALPOEGE.md) unterscheidet Original, lizenzierte Überarbeitung und externe Comparator-/Kernelprüfungen. Wir haben die Quellenidentität der aufgenommenen Ausgabe geprüft, aber nicht behauptet, die gesamte externe Bibliothek selbst neu bewiesen zu haben. Die interne RH-Route verwendet den externen Apex nicht als Prämisse. „Innerhalb dieses eigenen Projekts offen“ ist kein Urteil gegen den externen Beweis und keine Vermengung mit SSZ.

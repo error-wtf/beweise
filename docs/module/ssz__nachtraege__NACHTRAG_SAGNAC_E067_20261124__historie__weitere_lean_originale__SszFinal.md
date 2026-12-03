@@ -7,7 +7,14 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib`
 - Namespace-Zeilen: `SszFinal`
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 30 Theorem-Einträge | [`Mathverify.SszFinal`](../../projekte/mathverify/Mathverify/SszFinal.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.SszFinal.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.SszFinal.json) |
 
 ## Fachliche Einordnung
 

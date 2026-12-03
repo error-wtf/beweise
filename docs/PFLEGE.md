@@ -1,0 +1,29 @@
+# Weitere Beweise und Widerlegungen einpflegen
+
+Das Archiv ist im Aufbau. Fortschritt wird als zusätzlicher überprüfter Beleg dokumentiert, nicht durch Umbenennung eines offenen Knotens. Ein Nachtrag kann ein Beweis, ein Gegenbeispiel, eine eingeschränkte Version, ein Fehllauf oder eine präzisierte offene Verpflichtung sein. Die alten Fassungen und ihre damaligen Prüfaussagen bleiben nachvollziehbar.
+
+## Einen Nachtrag vorbereiten
+
+1. **Aussage zuerst.** Exakten Lean-Satz oder analytischen Claim, Definitionen, Gebiet, explizite Annahmen und das zu beweisende Ziel festlegen. Bei Physik mathematische Modellidentität, Bindung an die konkrete Wirkung und Bezug zu Messungen getrennt beschreiben. RH- und SSZ-Arbeit nicht vermengen.
+2. **Herkunft sichern.** Quelle, Dateiname, SHA-256, maßgeblichen Commit oder Archivstand, Autorenrollen und Lizenz angeben. Ein Dateidatum oder Git-Label ist kein Beleg persönlicher Urheberschaft. Fremdmaterial erhält seinen Originalhinweis; ohne nachgewiesene Weiterverbreitungsrechte nur Fundstelle oder Digest führen.
+3. **Belege beilegen.** Für eine Lean-Aussage den exakten elaborierten Typ und die transitive Axiombasis festhalten. Quellhash, Toolchain, Bibliothekspins, Rohlog und Laufkontext zusammen speichern. Ein **Modulbuild** und ein **Audit der Theoreme** sind unterschiedliche Ergebnisse. Keine vorhandene Axiomabfrage auf einen nur namensgleichen Satz übertragen.
+4. **Eine Widerlegung genau fassen.** Welche behauptete Implikation oder Ungleichung scheitert, welches Gegenbeispiel erfüllt ihre Voraussetzungen und auf welchem Gebiet? Bei Intervallbelegen die ganze für den Schluss verwendete Domäne, strikte Schranken und Restabschätzungen angeben. Ein fehlerhaftes Lean-Skript ist kein Gegenbeispiel. Ein bewusst falscher Test mit `sorry` bleibt eine Kontrolle.
+5. **Status nur bei erfüllter Bedingung ändern.** Ein bedingter Consumer beweist den eigenen Satztyp, schließt aber nicht den offenen Produzenten. Kein Nachtrag nennt eine mathematische Endaussage abgeschlossen, weil alle Archivchecks grün sind. Bei Änderungen des RH-Ziels ist der [Forschungsgraph](../quellen/riemann-forschung/PROOF_GRAPH.json) als historischer Quellstand zu behandeln; ein neuer Expertenstand braucht einen eigenen Nachtrag statt stiller Umschreibung.
+
+## Abgeleitete Doku neu erzeugen
+
+```sh
+python3 -IB tools/build_evidence_index.py
+python3 -IB tools/build_catalogue.py
+python3 -IB tools/build_mathverify_catalogue.py
+python3 -IB tools/build_rh_roadmap.py
+```
+
+Diese Befehle ändern ausschließlich die von den Generatoren verantworteten Indexdateien und Seiten. Individuelle fachliche Einordnungen zu eigenen Modulen stehen in `docs/module-einordnung.tsv`, nicht in den generierten Markdown-Dateien. Die Ablage `quellen/` enthält bewusst unveränderte Dokumente, die auf ihren Ursprungskontext verweisen können. Der [RH-Forschungsindex](RH-FORSCHUNGSINDEX.md) löst eindeutige Querverweise für dieses Archiv auf, ohne vertrauliche oder nicht freigegebene Arbeitsunterlagen zu kopieren.
+
+## Vor dem Push prüfen
+
+- Laufumfang und Prüfnachweis vergleichen; ein vollständiger RH-Replay muss alle vorgesehenen Quellen und die Negativkontrolle enthalten. Ein Einzellauf bleibt ein Einzellauf. Lange Lean-Läufe sind separat im [Reproduktionsleitfaden](REPRODUZIEREN.md) beschrieben.
+- Manifest zuletzt aus dem beabsichtigten Dateisatz erzeugen (nicht aus einem halbfertigen Arbeitsbaum), danach mit dem tatsächlichen Satz und den Dateibytes vergleichen. `python3 -IB tools/check_release.py` führt alle statischen Prüfungen aus, ohne Netzwerk und ohne neuen Lean-Build. Ausgaben neuer Läufe außerhalb der geprüften Arbeitskopie oder im ignorierten `.audit/`-Verzeichnis ablegen.
+- `python3 -IB -m unittest discover -s tests -v` prüft die Ablehnung fehlerhafter Dateisätze und Quittungen. Misslingt die Gegenprobe, ist das Prüfsystem noch nicht abgenommen.
+- Keine Tokens, Caches oder nicht freigegebenen lokalen Dateien mitarchivieren. Privatheit, exakten Commit und Dateibaum nach jedem Push zurücklesen. Eine Signatur für ein numerisches oder formales Resultat ist davon unabhängig.

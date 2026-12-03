@@ -8,7 +8,14 @@
 - Importzeilen: `Mathlib`
 - Namespace-Zeilen: keine expliziten Treffer.
 - [Quellblob am identischen Git-Commit](https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/blob/a65dbd5e7dbe9d71fa746242c737553bdf483952/docs/LEAN_BRIDGE/LyapunovEntriesHminus.lean)
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 2 Theorem-Einträge | [`Mathverify.LyapunovEntriesHminus`](../../projekte/mathverify/Mathverify/LyapunovEntriesHminus.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.LyapunovEntriesHminus.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.LyapunovEntriesHminus.json) |
 
 ## Fachliche Einordnung
 

@@ -7,7 +7,14 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `Mathlib`, `Mathverify.SSZKineticPos`
 - Namespace-Zeilen: `Sylvester3x3`
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 14 Theorem-Einträge | [`Mathverify.Sylvester3x3`](../../projekte/mathverify/Mathverify/Sylvester3x3.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.Sylvester3x3.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.Sylvester3x3.json) |
 
 ## Fachliche Einordnung
 

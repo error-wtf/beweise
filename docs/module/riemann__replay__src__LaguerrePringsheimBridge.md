@@ -7,7 +7,28 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `ConditionalConsumer`, `Mathlib.Analysis.Complex.Convex`
 - Namespace-Zeilen: `RHResearch.LaguerrePringsheim`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 10 Axiomabfragen | [`LaguerrePringsheimBridge`](../../eigen/riemann/replay/src/LaguerrePringsheimBridge.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/LaguerrePringsheimBridge.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 10 Axiomabfragen | [`LaguerrePringsheimBridge`](../../eigen/riemann/replay/src/LaguerrePringsheimBridge.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/LaguerrePringsheimBridge.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.LaguerrePringsheim.rhOfDiskExtension`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.rhOfTaylorRadius`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.summable_of_recenter_budget`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.toS_inEuler_iff`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.toS_inRight_iff`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.toS_re`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.toS_toW`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.toS_zero`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.toW_inDisk`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.LaguerrePringsheim.toW_toS`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

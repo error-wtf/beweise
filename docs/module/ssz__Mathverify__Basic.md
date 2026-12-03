@@ -7,7 +7,14 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: keine expliziten Treffer; Lean kann implizit `Init` laden.
 - Namespace-Zeilen: keine expliziten Treffer.
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 0 Theorem-Einträge | [`Mathverify.Basic`](../../projekte/mathverify/Mathverify/Basic.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.Basic.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.Basic.json) |
 
 ## Fachliche Einordnung
 

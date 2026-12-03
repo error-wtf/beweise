@@ -7,7 +7,24 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `ThetaMellinExchange`, `Mathlib.Analysis.Complex.CauchyIntegral`, `Mathlib.Analysis.Analytic.Uniqueness`, `Mathlib.Analysis.SpecialFunctions.Gamma.Deligne`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Ring`
 - Namespace-Zeilen: `ThetaXiContinuation`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`ThetaXiContinuation`](../../eigen/riemann/replay/src/ThetaXiContinuation.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaXiContinuation.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`ThetaXiContinuation`](../../eigen/riemann/replay/src/ThetaXiContinuation.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaXiContinuation.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `ThetaXiContinuation.existsUnique_entire_mellin_extension`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaXiContinuation.mellinExtension_entire`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaXiContinuation.mellinExtension_one_sub`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaXiContinuation.mellinExtension_two`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaXiContinuation.mellinExtension_zero_iff_zeta`: `Classical.choice`, `Quot.sound`, `propext`.
+- `ThetaXiContinuation.thetaSeries_hasMellin_extension`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

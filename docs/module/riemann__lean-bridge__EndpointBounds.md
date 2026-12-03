@@ -8,7 +8,14 @@
 - Importzeilen: `Mathlib`
 - Namespace-Zeilen: keine expliziten Treffer.
 - [Quellblob am identischen Git-Commit](https://github.com/error-wtf/Riemann-Zeta-Zero-Finding-Suite/blob/c8c7c5e9fb830fac3ffa0906fd836ed66e61609d/docs/LEAN_BRIDGE/EndpointBounds.lean)
-- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 2 Theorem-Einträge | [`Mathverify.EndpointBounds`](../../projekte/mathverify/Mathverify/EndpointBounds.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.EndpointBounds.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.EndpointBounds.json) |
 
 ## Fachliche Einordnung
 

@@ -7,7 +7,26 @@
 - Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
 - Importzeilen: `LaguerrePringsheimBridge`, `RiemannReduction`
 - Namespace-Zeilen: `RHResearch.FactorialKernel`
-- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Prüfstatus dieser Fassung
+
+Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
+
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 8 Axiomabfragen | [`FactorialReciprocal`](../../eigen/riemann/replay/src/FactorialReciprocal.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/FactorialReciprocal.log) |
+| RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 8 Axiomabfragen | [`FactorialReciprocal`](../../eigen/riemann/replay/src/FactorialReciprocal.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/FactorialReciprocal.log) |
+
+Benannte transitive Axiome im vollständigen RH-Replay (kein Ersatz für die Signaturprüfung):
+
+- `RHResearch.FactorialKernel.diskFunction_analytic`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.regularized_analytic`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.regularized_eq`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.regularized_one`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.regularized_zero_iff`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.rh_iff_analytic_disk_reciprocal`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.rh_iff_disk_nonvanishing`: `Classical.choice`, `Quot.sound`, `propext`.
+- `RHResearch.FactorialKernel.xi_product`: `Classical.choice`, `Quot.sound`, `propext`.
 
 ## Fachliche Einordnung
 

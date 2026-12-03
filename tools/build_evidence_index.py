@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Join stored module receipts to matching source versions and render archive navigation."""
+import argparse
+from collections import Counter, defaultdict
+import hashlib
+import json
+from pathlib import Path
+from runpy import run_path
+from urllib.parse import quote
+
+ROOT=Path(__file__).resolve().parents[1]
+REG=ROOT/'register'
+RH=ROOT/'eigen/riemann/replay/src'
+MV=ROOT/'projekte/mathverify'
+MV_EVIDENCE=ROOT/'evidence/mathverify-20261203'
+OUT=REG/'datei-pruefstatus.json'
+RH_RUNS=(('replay-rh','stages','RH-Replay 03.12.'),
+         ('replay-prime','stages','RH-Einzellauf 03.12.'),
+         ('rh-20261202','build_receipts','RH-Replay 02.12.'))
+LABELS={
+    'RH_BUILD_WITH_QUERIES':'RH-Build + benannte Axiomabfragen',
+    'RH_BUILD_ONLY':'RH-Build ohne protokollierte Axiomabfrage',
+    'BUILT_AND_AUDITED':'Mathverify: Modul-Audit',
+    'ELABORATION_FAILED':'Mathverify: Fehler im Lean-Lauf',
+    'DEPENDENCY_FAILED':'Mathverify: durch lokalen Import blockiert',
+    'NEGATIVE_CONTROL_OK':'Mathverify: erwartete Negativkontrolle',
+}
+
+
+def need(ok,reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def rel(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def evidence_rows():
+    # Validate raw receipts first; a graph or tag is not a substitute for one.
+    run_path(str(ROOT/'tools/verify_archive.py'))['verify_evidence']()
+    v=run_path(str(ROOT/'tools/verify_mathverify.py'))
+    p=load(MV/'PROVENIENZ.json')
+    v['verify_replay'](p['files'],p['zip'],MV_EVIDENCE)
+    for box,records,title in RH_RUNS:
+        folder=ROOT/'evidence'/box
+        receipt=folder/'receipt.json'
+        data=load(receipt)
+        for module,row in sorted(data[records].items()):
+            if module in {'ArchiveAxiomControl','AxiomControl'}:
+                continue
+            yield dict(run=box,title=title,module=module,checked_source=rel(RH/f'{module}.lean'),sha256=row['source_sha256'],
+                       status='RH_BUILD_WITH_QUERIES' if row['axioms'] else 'RH_BUILD_ONLY', named_axiom_queries=row['axioms'],
+                       theorem_inventory=None, receipt=rel(receipt), log=rel(folder/f'{module}.log'), auditor=None)
+    receipt=MV_EVIDENCE/'receipt.json'
+    for module,row in sorted(load(receipt)['stages'].items()):
+        n=row.get('theorems'); audited='declarations_sha256' in row
+        yield dict(run=MV_EVIDENCE.name,title='Mathverify-Replay 03.12.',module=module,checked_source=rel(MV/row['source']),
+                   sha256=row['source_sha256'], status=row['verdict'], named_axiom_queries=None,
+                   theorem_inventory=n if audited else None, receipt=rel(receipt),
+                   log=rel(MV_EVIDENCE/'logs'/f'{module}.build.log') if 'build_log_sha256' in row else None,
+                   auditor=rel(MV_EVIDENCE/'declarations'/f'{module}.json') if audited else None)
+
+
+def doc_link(path, text):
+    return f'[{text}](../{quote(path)})'
+
+
+def render(all_rows, docs_of):
+    text=['# Prüfstatus je Lean-Datei','',
+          'Dieser Index ordnet vorhandene Laufbelege nach Dateiname und SHA-256 zu. Eine bytegleiche Datei kann in mehreren Verzeichnissen liegen; der Build-Kontext bleibt der in der Quittung genannte. Ein anderer Importgraph ist nicht automatisch mitgeprüft.','',
+          'RH-Abfragen betreffen die aufgeführten Deklarationen. „RH-Build ohne protokollierte Axiomabfrage“ ist kein Axiom-Audit. Mathverify hat einen separaten Theorem-Modulaudit; Fehlschläge und die absichtliche Negativkontrolle bleiben sichtbar. Kein Eintrag bedeutet: **kein passender Lauf im erfassten Belegsatz**, nicht „widerlegt“.','',
+          '| Einordnung anhand vorhandener Belege | Dateipfade |','|---|---:|']
+    counts=Counter('Mindestens ein passender Lauf' if x['evidence'] else 'Kein passender Lauf im erfassten Satz' for x in all_rows)
+    text.extend(f'| {key} | {value} |' for key,value in sorted(counts.items()))
+    text.extend(['','Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spiegel und die separat lesbare ZIP-Variante. Sie zählt **Pfade**, nicht unabhängige Theoreme.','',
+                 '| Quelle | Details | Konkrete Belege |','|---|---|---|'])
+    for item in all_rows:
+        p=item['path']; detail=doc_link(docs_of[p], 'Modulseite') if p in docs_of else '—'
+        reports=[]
+        for e in item['evidence']:
+            if e['run']=='rh-20261202' and any(x['run']=='replay-rh' for x in item['evidence']):
+                continue  # Historical duplicates remain in JSON and the detailed module page.
+            label=LABELS[e['status']]; dest=e['log'] or e['receipt']; reports.append(f'{doc_link(dest,e["title"])}: {label}')
+        text.append(f'| {doc_link(p, p)} | {detail} | {"; ".join(reports) if reports else "Kein passender Prüfbeleg"} |')
+    text.extend(['','[Maschinenlesbarer Index](../register/datei-pruefstatus.json) · [Prüf- und Reproduktionsanleitung](REPRODUZIEREN.md) · [Was Build und Axiome nicht beweisen](METHODIK.md)',''])
+    return '\n'.join(text)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--check', action='store_true',help='fail on differences, do not write')
+    args=p.parse_args()
+    indexed=load(REG/'eigene-lean-dateien.json')
+    mv=load(MV/'PROVENIENZ.json')
+    files={x['path']:x['sha256'] for x in indexed}
+    files.update({rel(MV/n):r['sha256'] for n,r in mv['files'].items() if r['kind']=='lean'})
+    files.update({rel(MV/'archiv/abweichend'/n):mv['zip']['members'][n]['sha256'] for n in mv['zip']['variant_files']})
+    runs=defaultdict(list)
+    for row in evidence_rows():
+        source=ROOT/str(row['checked_source']); key=(source.name,row['sha256'])
+        need(files.get(rel(source))==row['sha256'] and sha(source)==row['sha256'], f'evidence source outside indexed archive: {source}')
+        need(row['status'] in LABELS, f'unknown evidence status: {row["status"]}')
+        runs[key].append(row)
+    all_rows=[]
+    for path,h in sorted(files.items()):
+        source=ROOT/path
+        need(sha(source)==h,f'catalogue source drift: {path}')
+        all_rows.append(dict(path=path,sha256=h,evidence=runs[(source.name,h)]))
+    page_name=run_path(str(ROOT/'tools/build_catalogue.py'))['page_name']
+    docs_of={d['path']:'docs/module/'+page_name(d['path']) for d in indexed}
+    for entries in runs.values():
+        for row in entries:
+            if row['run']==MV_EVIDENCE.name:
+                docs_of[row['checked_source']]=f'docs/mathverify-nachweise/{row["module"]}.md'
+    outputs={OUT:json.dumps({'schema_version':1,'files':all_rows},ensure_ascii=False,indent=2)+'\n',ROOT/'docs/PRUEFSTATUS.md':render(all_rows,docs_of)}
+    for file,value in outputs.items():
+        if args.check:
+            need(file.is_file() and file.read_bytes()==value.encode(),f'stale evidence index: {rel(file)}')
+        else:
+            file.write_text(value,encoding='utf-8')
+    linked=sum(bool(r['evidence']) for r in all_rows)
+    print('EVIDENCE_INDEX_OK',len(all_rows),'paths',linked,'with matching evidence',sum(len(r['evidence']) for r in all_rows),'receipt links')
+
+
+if __name__=='__main__':
+    main()
