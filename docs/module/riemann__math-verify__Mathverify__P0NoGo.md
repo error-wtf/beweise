@@ -1,0 +1,33 @@
+# P0NoGo.lean
+
+- Quelle: [eigen/riemann/math-verify/Mathverify/P0NoGo.lean](../../eigen/riemann/math-verify/Mathverify/P0NoGo.lean)
+- Herkunft im Arbeitsbestand: `math-verify/Mathverify/P0NoGo.lean`; Zuordnung: math-verify: Arbeitsbestand.
+- SHA-256: `fa2b1cfd94d1070f5b1ab4f19c324e5dee64d35516367ef07eeae066ffc61751`; Arbeitsstand (mtime, UTC): `2026-11-23T13:47:24+00:00`.
+- Git-Metadaten für die exakten Bytes: kein identischer Git-Blob mit Datierung in der geprüften Pfadhistorie belegt.
+- Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
+- Importzeilen: `Mathlib`
+- Namespace-Zeilen: keine expliziten Treffer.
+- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Fachliche Einordnung
+
+Ein Gegenfall bzw. Ausschlusslemma unter expliziten Maß- und Nichtnullbedingungen. Der mathematische Gegenfall widerlegt die formulierte Aussage unter diesen Annahmen, nicht pauschal jede verwandte physikalische Theorie.
+
+## Einzelaussagen
+
+### `no_go_core` · theorem
+
+[Original, Zeile 24](../../eigen/riemann/math-verify/Mathverify/P0NoGo.lean#L24). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem no_go_core {q f : ℝ → ℝ} (hq : Continuous q) (hqn : ∀ x, 0 ≤ q x)
+    (hf : Continuous f) (hfne : ∀ᵐ x : ℝ, f x ≠ 0)
+    (hI : Integrable (fun x => q x * (f x) ^ 2) volume)
+    (hzero : ∫ x : ℝ, q x * (f x) ^ 2 = 0) : q = 0
+```
+
+Im Beweisskript sichtbar: `filter_upwards` (kombiniert eventuale Aussagen im selben Filter); `exact` (übergibt einen expliziten Beweisterm); `rw` (schreibt mit angegebenen Gleichheiten um); `simp` (normalisiert mit Simp-Regeln und den angegebenen Zusätzen); `linarith` (verknüpft lineare Gleichungen/Ungleichungen).
+
+## Methodengrenze
+
+Quelltextindex, kein Lean-Parser: Bindungen aus dem Modulkontext, Makros, generierte und mehrzeilig ungewöhnlich formatierte Deklarationen können vom Index abweichen. Die Originaldatei bleibt maßgeblich; die Taktikliste ist kein formaler Abhängigkeitsbeweis.

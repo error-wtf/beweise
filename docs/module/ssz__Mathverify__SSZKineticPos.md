@@ -1,0 +1,44 @@
+# SSZKineticPos.lean
+
+- Quelle: [eigen/ssz/Mathverify/SSZKineticPos.lean](../../eigen/ssz/Mathverify/SSZKineticPos.lean)
+- Herkunft im Arbeitsbestand: `math-verify/Mathverify/SSZKineticPos.lean`; Zuordnung: math-verify: Arbeitsbestand.
+- SHA-256: `c36c6eca0ccb30a952df682c338017a4bb4d29dc9c6fdd004bc028994e1ee95f`; Arbeitsstand (mtime, UTC): `2026-10-11T08:49:12+00:00`.
+- Git-Metadaten für die exakten Bytes: `3a4547750e1ff35553f09b3eac7a877ac92680fc`; `error-wtf` am `2026-10-11T12:18:25+02:00`.
+- Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
+- Importzeilen: `Mathlib`
+- Namespace-Zeilen: `SSZKineticPos`
+- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Fachliche Einordnung
+
+Kontrolliert Positivität einer kleinen quadratischen Form über Diagonalen oder Determinante. Die Geltung für eine konkrete Wirkung setzt die Bindung der Matrixeinträge an diese Wirkung voraus.
+
+## Einzelaussagen
+
+### `quadForm_2x2_pos` · theorem
+
+[Original, Zeile 20](../../eigen/ssz/Mathverify/SSZKineticPos.lean#L20). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem quadForm_2x2_pos (a b c u v : ℝ) (ha : 0 < a) (hdet : b * b < a * c)
+    (huv : u ≠ 0 ∨ v ≠ 0) :
+    0 < a * u * u + 2 * b * u * v + c * v * v
+```
+
+Im Beweisskript sichtbar: `linarith` (verknüpft lineare Gleichungen/Ungleichungen); `field_simp` (beseitigt Nenner unter den erforderlichen Nichtnullbedingungen); `ring` (normalisiert Polynomidentitäten); `rcases` (zerlegt eine Fall-, Existenz- oder Produktstruktur); `subst` (eliminiert eine Variable über eine Gleichheit); `rw` (schreibt mit angegebenen Gleichheiten um); `exact` (übergibt einen expliziten Beweisterm); `rwa` (schreibt um und benutzt eine passende Annahme); `simpa` (vereinfacht Ziel und Zeugen bzw. Annahmen vor dem Abgleich).
+
+### `det_of_row_dominance` · theorem
+
+[Original, Zeile 55](../../eigen/ssz/Mathverify/SSZKineticPos.lean#L55). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem det_of_row_dominance (a b c : ℝ) (_ha : 0 < a) (_hc : 0 < c)
+    (hdom : |b| < a ∧ |b| < c) :
+    b * b < a * c
+```
+
+Im Beweisskript sichtbar: `rw` (schreibt mit angegebenen Gleichheiten um); `linarith` (verknüpft lineare Gleichungen/Ungleichungen).
+
+## Methodengrenze
+
+Quelltextindex, kein Lean-Parser: Bindungen aus dem Modulkontext, Makros, generierte und mehrzeilig ungewöhnlich formatierte Deklarationen können vom Index abweichen. Die Originaldatei bleibt maßgeblich; die Taktikliste ist kein formaler Abhängigkeitsbeweis.

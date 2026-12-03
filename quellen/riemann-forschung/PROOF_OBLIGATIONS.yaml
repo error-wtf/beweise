@@ -1,0 +1,125 @@
+target: Mathlib.RiemannHypothesis
+proof_status: OPEN
+policy:
+  axioms: [propext, Classical.choice, Quot.sound]
+  forbidden: [sorryAx, circular_target, external_rh_apex, untrusted_native_shortcut]
+  historical_green_scalar: refuted_on_actual_kernel
+  constant_unscaled_jump_floor: refuted
+  cross_project_transfer_from_ssz: false
+obligations:
+  ALP-05:
+    priority: P0
+    status: OPEN
+    next: actual nonzero period minor at one source-bound scale and its exact denominator budget
+    evidence: EXTERNAL_RECONSTRUCTIONS/ALP05.md
+  C-BOUND:
+    priority: P0
+    status: OPEN
+    goal: one-sided uniform upper bound for P on arbitrarily late complete power windows
+    forbidden_substitute: minimization_of_x_over_m_plus_m_without_proved_arithmetic_bound
+  GAMMA-BOUND:
+    priority: P0
+    status: OPEN
+    goal: control the specified moving gamma-weighted positive part of P on unbounded windows
+    evidence: MATHEMATICAL_METHODS/GAMMA_WINDOW.md
+  MELLIN-IDENTITY:
+    priority: P0
+    status: ANALYTIC_DERIVATION
+    lean_closed: complete corrected Euler-domain integral, both elementary corrections, absolute exchange and JumpLog
+    lean_open: meromorphic pole transfer and window consumer
+  H-LOCAL-FLOOR:
+    priority: P0
+    status: OPEN_EQUIVALENT_RH
+    evidence: LEAN/ConditionalConsumer.lean
+  LAGUERRE-ONE-SIDED:
+    priority: P0
+    status: OPEN_EQUIVALENT_RH
+    goal: prove one fixed polynomial bound on one sign of every genuine a_k without RH
+    alternate: LAGUERRE-SUBEXP
+    next: cancellation in the regularized prime coefficient or the explicit signed Abel primitive
+    forbidden_substitute: fixed_cutoff_toeplitz_prefix_or_geometric_bound_with_base_above_one
+    evidence: ARITHMETIC/LAGUERRE_PRINGSHEIM.md
+  LAGUERRE-FORMAL-ANALYSIS:
+    priority: P1
+    status: OPEN
+    lean_closed: Cayley map, Taylor-radius consumer, finite recenter summability
+    lean_open: analytic Pringsheim recentering, compensated radius, coefficient Fubini, Mellin-to-H germ
+    evidence: LEAN/LaguerrePringsheimBridge.lean
+  LAGUERRE-BOX-BUDGET:
+    priority: P0
+    status: OPEN_EQUIVALENT_RH
+    goal: prove a polynomially damped L2 budget for one fixed genuine causal box difference, without pointwise error assumptions
+    forbidden_substitute: signed_Gamma_window_or_generic_lattice_rank_without_weighted_cancellation
+    evidence: ARITHMETIC/LAGUERRE_SIGNED_AVERAGES_AND_EXTERIOR.md
+  LAGUERRE-TOEPLITZ-PSD:
+    priority: P1
+    status: OPEN_EQUIVALENT_RH
+    next: independent arithmetic signed budget for all orders or a source-bound Gram construction
+    evidence: ARITHMETIC/LAGUERRE_PRINGSHEIM.md
+  FREQ-PRODUCER:
+    priority: P0
+    status: OPEN_EQUIVALENT_RH
+    goal: uniform compensated cosine-twisted Laguerre prime coefficient bound, or one-sided subexponential control at a fixed frequency
+    proved_partial: compensated PNT split and polynomial infinite-time mean square, not a local bound
+    next: local bilinear cancellation for the compensated measure; exact pointwise recovery loses only a factor O(k+1)
+    forbidden_substitute: cutoff_of_unknown_zeros_or_infinite_time_mean_as_pointwise_estimate
+    evidence: ARITHMETIC/FREQUENCY_SELECTIVE_SPECTRAL_STABILITY.md
+  FREQ-FORMAL-ANALYSIS:
+    priority: P1
+    status: OPEN
+    lean_closed: individual pole subtraction, Laguerre difference coefficientwise, mode geometry, shifted product identity, conditional disk and radius consumers
+    lean_open: full Pringsheim and real arithmetic-series coefficient exchange, spectral remainder and producer bounds
+    evidence: LEAN/FrequencySelective.lean
+  DYADIC-ENERGY-BUDGET:
+    priority: P0
+    status: OPEN_EQUIVALENT_RH
+    goal: subpower energy growth at every dyadic scale for the genuine weighted Möbius sum
+    proved_partial: centered small-denominator budget, exact high quotient decomposition, and delayed contraction for prime powers k >= 2
+    alternate_open_input: PRIME-COMPENSATOR-BUDGET
+    alternate_haar_inputs: [MOEBIUS-HAAR-COARSE-BUDGET, MOEBIUS-HAAR-BRIDGE-BUDGET]
+    forbidden_substitute: full_period_mean_as_local_mean_or_an_RH_strength_Mertens_bound
+    evidence: ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md
+  PRIME-COMPENSATOR-BUDGET:
+    priority: P0
+    status: OPEN
+    goal: subpower shell L2 norm of the complete R/log, not of its fine-scale residual alone
+    proved_partial: O(1) L2 cost of replacing signed Mobius weights by adaptive block means
+    forbidden_substitute: universally_nonpositive_hyperbola_cross_term_or_preassumed_bound_for_S
+    evidence: ARITHMETIC/PRIME_POWER_PRODUCER_EXCISION.md
+  MOEBIUS-HAAR-COARSE-BUDGET:
+    priority: P0
+    status: OPEN
+    goal: subpower upper bound uniform over coarse levels for the actual signed weighted off-diagonal terms
+    proved_partial: exact Haar Parseval, squarefree fine-scale transfer, all-level diagonal bound, and opposite leading terms in a growing prime-factor split
+    forbidden_substitute: discard_cross_terms_or_bound_large_signed_sectors_separately
+    evidence: ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md
+  MOEBIUS-HAAR-BRIDGE-BUDGET:
+    priority: P0
+    status: OPEN
+    goal: subpower bound for the exact combination of the two overlapping balanced Haar coefficients
+    forbidden_substitute: one_balanced_coefficient_between_two_unequal_shells
+    evidence: ARITHMETIC/MOEBIUS_HAAR_MULTISCALE.md
+  HANKEL-CHEBYSHEV-HIGH-REMAINDER:
+    priority: P0
+    status: OPEN
+    goal: upper bound on the actual signed moving window after small-denominator excision
+    proved_partial: polynomial cost for excising the signed centered small-denominator contribution
+    evidence: ARITHMETIC/LOCAL_ARITHMETIC_LARGE_SIEVE.md
+  LOW-FREQUENCY-PRODUCER:
+    priority: P0
+    status: OPEN
+    goal: bound the actual low-frequency Mobius signal together with its signed mean, not arbitrary zero-mean weights
+    evidence: ARITHMETIC/ARITHMETIC_FREQUENCY_LOCALIZATION.md
+  MOMENT-ALL:
+    priority: P1
+    status: ANALYTIC_HIERARCHY_ONLY
+    next: formal induction and, separately, a Xi-specific consequence not shared by G1 or X1
+    evidence: MOMENTS/ALL_ORDER_AND_NORMALIZATION.md
+  SPECTRAL:
+    priority: P1
+    status: OPEN
+    next: independently derive positivity and identify all zeros, respecting both countermodels
+  FINAL:
+    priority: GATED
+    status: NOT_STARTED
+    acceptance: independent unconditional target; clean pinned build; full transitive audit; external reproduction

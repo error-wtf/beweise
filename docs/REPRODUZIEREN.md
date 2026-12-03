@@ -1,0 +1,42 @@
+# Reproduktion und Nachweise
+
+## Archiv- und Dokumentationsprüfungen
+
+Aus dem Repo-Wurzelverzeichnis mit Python ≥3.11:
+
+```sh
+python3 -IB tools/build_catalogue.py --check
+python3 -IB tools/verify_archive.py
+sha256sum --strict --quiet -c SHA256SUMS
+```
+
+Die erste Prüfung regeneriert die erwarteten Seiten im Speicher und vergleicht die Dateien. Die zweite prüft Quellhashes, Registerabdeckung, das Originalarchiv-Mitgliederverzeichnis und relevante Querverweise. Die Manifestprüfung schützt publizierte Bytes, nicht Beweisaussagen. Mit `--local-history` wird zusätzlich der nicht getrackte lokale Altbestand in `.audit/altbestand/` geprüft; diese Option ist nicht für einen frischen GitHub-Klon gedacht.
+
+## Eigener RH-Quellsatz
+
+Lean `v4.35.0-rc4`; Mathlib `2da3ab0a20dc0c66f56a557e37df39f7d36cb953` sowie transitive Pins in [lake-manifest.json](../eigen/riemann/replay/lake-manifest.json). Der Repo-Quellsatz baut auf einem frischen, temporären Verzeichnis auf; `LEAN_PATH` enthält nur dieses und die gepinnten Bibliotheks-Caches. Er setzt nicht voraus, dass irgendein eigenes `.olean` vorhanden ist.
+
+Um einen verfügbaren Cache zu benutzen:
+
+```sh
+python3 -IB tools/replay_rh.py --packages /pfad/zur/.lake/packages --out replay-nachweis
+```
+
+Die Checkouts müssen auf genau den manifestierten Git-Revisionen stehen und die `.olean`-Caches bereits enthalten. Neues Setup: unter `eigen/riemann/replay` das gepinnte `elan`-Toolchain installieren (genaue Version aus `lean-toolchain`) und `lake exe cache get` versuchen. Bringt ein eigenes `lake update` andere Commit-IDs hinein, bricht der Prüfpfad ab. Ein vorhandener Biblio-Cache ist kein Nachweis eines Bibliotheks-Builds aus dem Quelltext. Für die verwendete Lean-Binärdatei lässt sich `--lean /pfad/zu/lean` explizit setzen. Das Ziel von `--out` darf noch nicht existieren.
+
+Der Replay baut jede vorgesehene Datei separat mit `-DwarningAsError=true`, verlangt `.olean`-Erzeugung und liest die expliziten Axiomabfragen aus. Er akzeptiert nur `propext`, `Classical.choice` und `Quot.sound` und prüft eigens, ob ein über einen Zwischensatz eingeschleustes Axiom enthalten ist. Prüfkommandos ohne ausgegebene Axiome sind separat zu zählen. Die Prüfläufe erfassen nicht automatisch jedes durch Lean generierte Lemma und sind kein unabhängiger Kernel. Die Aussage und ihre mathematische Rolle bleiben separat zu beurteilen.
+
+### Ausgeführte Läufe (03.12.2026)
+
+- [Frischer vollständiger RH-Replay](../evidence/replay-rh/receipt.json): **53 Module**, **151 ausgewertete Axiomabfragen**; Status `negative_control_pass: true`. Die [Negativkontrolle](../evidence/replay-rh/ArchiveAxiomControl.log) meldet `archiveContamination` am Endsatz, obwohl dessen Beweis nur den Zwischensatz verwendet. Die Zahl der Axiomabfragen ist keine allgemeine Anzahl unabhängiger mathematischer Sätze.
+- [Separater PrimeCompensator-Lauf](../evidence/replay-prime/receipt.json): `--only PrimeCompensator`, 1 Modul und 6 Axiomabfragen; zu diesem Ziel gehören keine lokalen Importe. `--only MODULE` ist wiederholbar; lokale Importe werden automatisch einbezogen.
+- [Historischer RH-Replay vom 02.12.2026](../evidence/rh-20261202/receipt.json): 52 quellenidentische Module und 145 Axiomabfragen; der Rohbeleg wurde nur dort zugeordnet, wo Name, Quell- und Loghash übereinstimmen. [Strukturierte Deklarationssicht](../evidence/rh-20261202/declarations.json) für eine ältere Auswahl zusätzlich erhalten.
+- [Modellkritik](../evidence/model-review/receipt.json): `NOT_REVIEWED`. Das isolierte lokale CPU-Modell antwortete vor dem Prefill-Timeout nicht; kein separater Modellbefund und kein Cloud-Versand. Die tatsächlichen Lean-Prüfungen und der Quellvergleich sind davon unabhängig.
+
+Andere Fassungen, der SSZ-Arbeitsbestand und bewusst unvollständige Proben sind durch diese Läufe nicht automatisch mitgeprüft.
+
+## Alpöge / Sernau
+
+[Bezugsweg, Index und fünf Einzelsätze](ALPOEGE.md). Für den lizenzierten Quellstand gelten die Befehle in den unveränderten upstream READMEs. Das externe Projekt benutzt Lean `v4.35.0` und seinen eigenen Mathlib-Pin. Externe Comparator- und Kernel-Logs werden als fremde Ergebnisse zitiert und sind nicht als hiesiger Wiederholungslauf deklariert.
+
+Alpöges Originaldateien werden nicht vom Archivprüfer ausgeführt. Eine eigene Prüfung nicht vertrauenswürdiger Lean-Quellen gehört in eine isolierte Umgebung mit gepinnten Bibliotheken, ohne Zugangsdaten und ohne Netz für den Build.

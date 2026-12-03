@@ -1,0 +1,21 @@
+# Basic.lean
+
+- Quelle: [eigen/ssz/Mathverify/Basic.lean](../../eigen/ssz/Mathverify/Basic.lean)
+- Herkunft im Arbeitsbestand: `math-verify/Mathverify/Basic.lean`; Zuordnung: math-verify: Arbeitsbestand.
+- SHA-256: `a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4`; Arbeitsstand (mtime, UTC): `2026-10-11T01:32:46+00:00`.
+- Git-Metadaten für die exakten Bytes: `3a4547750e1ff35553f09b3eac7a877ac92680fc`; `error-wtf` am `2026-10-11T12:18:25+02:00`.
+- Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
+- Importzeilen: keine expliziten Treffer; Lean kann implizit `Init` laden.
+- Namespace-Zeilen: keine expliziten Treffer.
+- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Fachliche Einordnung
+
+Hilfsmodul. Die eingebundenen Fassungen unterscheiden sich: Der Mathverify-Startwert ist eine Demonstrationsdefinition; Neumann/Basic formuliert dagegen die Normkontraktion, unter der sich die geometrische Reihe summieren lässt, und beweist die Inversion von beiden Seiten. Die Ungleichung ‖a‖ < 1 ist nicht für beliebige SSZ-Operatoren gegeben.
+
+## Einzelaussagen
+
+Kein eindeutiger Treffer für `theorem`, `lemma`, `example` oder `axiom`. Das Modul kann Definitionen, Reexporte, Prüfkommandos oder generierte Deklarationen enthalten.
+## Methodengrenze
+
+Quelltextindex, kein Lean-Parser: Bindungen aus dem Modulkontext, Makros, generierte und mehrzeilig ungewöhnlich formatierte Deklarationen können vom Index abweichen. Die Originaldatei bleibt maßgeblich; die Taktikliste ist kein formaler Abhängigkeitsbeweis.

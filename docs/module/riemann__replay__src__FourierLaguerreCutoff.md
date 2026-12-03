@@ -1,0 +1,47 @@
+# FourierLaguerreCutoff.lean
+
+- Quelle: [eigen/riemann/replay/src/FourierLaguerreCutoff.lean](../../eigen/riemann/replay/src/FourierLaguerreCutoff.lean)
+- Herkunft im Arbeitsbestand: `beweise/RH_RESEARCH/LEAN/FourierLaguerreCutoff.lean`; Zuordnung: RH: frischer Reproduktionssatz.
+- SHA-256: `5fe516f8d3447fdbc4562bc5f7bba690d5d7ffe397c7c596494ce9c94fe9a641`; Arbeitsstand (mtime, UTC): `2026-12-02T11:33:23+00:00`.
+- Git-Metadaten für die exakten Bytes: kein identischer Git-Blob mit Datierung in der geprüften Pfadhistorie belegt.
+- Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
+- Importzeilen: `FourierLaguerreEnergy`
+- Namespace-Zeilen: `RHResearch.FourierLaguerreEnergy`
+- Kompilierungs- und Axiomstatus: [Replay](../REPRODUZIEREN.md); nur die exakte Quittung ist Evidenz.
+
+## Fachliche Einordnung
+
+Der Sonderfall eines Cutoffs bei null wird separat in den Koeffizienten abgebildet. Der Nachweis vergleicht exakte Definitionen und ist keine approximative Fensterabschätzung.
+
+## Einzelaussagen
+
+### `cutoffAtZero` · theorem
+
+[Original, Zeile 9](../../eigen/riemann/replay/src/FourierLaguerreCutoff.lean#L9). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem cutoffAtZero (f : ℝ → ℂ) (hf : Integrable f) (h2 : MemLp f 2)
+    {T tail : ℝ} (hT : 0 ≤ T)
+    (htail : (∫ t in (Icc 0 T)ᶜ, ‖f t‖) ≤ tail) :
+    ‖radian f 0‖ ≤ Real.sqrt T *
+      Real.sqrt ((∫ τ, ‖radian f τ‖ ^ 2) / (2 * Real.pi)) + tail
+```
+
+Im Beweisskript sichtbar: `simp` (normalisiert mit Simp-Regeln und den angegebenen Zusätzen); `simpa` (vereinfacht Ziel und Zeugen bzw. Annahmen vor dem Abgleich); `positivity` (bestimmt Positivität oder Nichtnegativität aus passenden Teilinformationen); `rw` (schreibt mit angegebenen Gleichheiten um); `calc` (verkettet Gleichheiten oder Ungleichungen); `apply` (reduziert das Ziel auf die Prämissen eines Beweisterms).
+
+### `coeffCutoff12` · theorem
+
+[Original, Zeile 41](../../eigen/riemann/replay/src/FourierLaguerreCutoff.lean#L41). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem coeffCutoff12 (k : ℕ) (h1 : Integrable (signal k)) (h2 : MemLp (signal k) 2)
+    {tail : ℝ} (htail : (∫ t in (Icc 0 (12 * (k : ℝ)))ᶜ, ‖signal k t‖) ≤ tail) :
+    ‖coeff k 0‖ ≤ Real.sqrt (12 * (k : ℝ)) *
+      Real.sqrt ((∫ τ, ‖coeff k τ‖ ^ 2) / (2 * Real.pi)) + tail
+```
+
+Im Beweisskript sichtbar: `positivity` (bestimmt Positivität oder Nichtnegativität aus passenden Teilinformationen).
+
+## Methodengrenze
+
+Quelltextindex, kein Lean-Parser: Bindungen aus dem Modulkontext, Makros, generierte und mehrzeilig ungewöhnlich formatierte Deklarationen können vom Index abweichen. Die Originaldatei bleibt maßgeblich; die Taktikliste ist kein formaler Abhängigkeitsbeweis.

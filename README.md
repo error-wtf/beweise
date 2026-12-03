@@ -1,0 +1,36 @@
+# beweise – Lean-Archiv von Carmen Casu und Lino Casu
+
+Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabhängige Fremdarbeiten an einem Ort zusammen. Sie ist **kein eigener Beweis der Riemannschen Vermutung**. Unsere RH-/Volterra-Arbeit und SSZ bleiben getrennte Forschungsstränge; Alpöges publizierter RH-/GRH-Beweis ist keine eigene Arbeit.
+
+## Einstieg
+
+| Interesse | Einstieg |
+|---|---|
+| Ein bestimmter eigener Satz oder Modulstand | [Modul- und Beweisregister](docs/MODULE.md) mit Signaturen, konkreten Quellzeilen, Beweishinweisen, Datei-Hashes und Datierung. |
+| Was die eigenen Resultate zusammen bedeuten | [Mathematische Leseführung und Grenzen](docs/METHODIK.md), [RH-Forschungsstand und offene Ziele](quellen/riemann-forschung/CURRENT_STATE.md). |
+| Levent Alpöge / externe RH und GRH | [Original, Überarbeitungen und fünf Einzelsätze](docs/ALPOEGE.md). Die beiden Apache-2.0-Kurzfassungen sind unverändert enthalten: [lesbar](third-party/alpoge-sernau-20261125/grh/GUIDE.md), [kompakt](third-party/alpoge-sernau-20261125/grh-compact/GUIDE.md). |
+| Autoren, Datierung und Rechte | [AUTHORS](AUTHORS.md), [Quellen](docs/QUELLEN.md), [Lizenz nach Bereich](docs/LIZENZEN.md). |
+| Was wurde geprüft? | [Reproduktion](docs/REPRODUZIEREN.md) mit Kommandos, Evidenzgrenzen und negativen Kontrollen. |
+| Was ist nur historisch verzeichnet? | [Abdeckung](register/abdeckung.json), [Fundstellenliste](register/historische-fundstellen.tsv), [Archivgrenzen](docs/ARBEITSSTAND.md). |
+
+## Orientierung im Repository
+
+- `eigen/riemann/replay/src/`: eigener, klar abgegrenzter Quellsatz von Theta-/Xi-/Mellin- und Volterra-Resultaten bis zu endlichen arithmetischen Bausteinen. Der Replay startet mit neuem lokalen Build-Verzeichnis; verwendete Bibliotheks-Caches sind gesondert ausgewiesen.
+- `eigen/riemann/lean-bridge/` und `eigen/riemann/math-verify/`: Fassungen aus der ursprünglichen Suite und dem Arbeitsbestand. Gleichlautende Namen sind kein Identitäts- oder Gültigkeitsbeweis.
+- `eigen/ssz/`: isolierte Physik- und Algebra-Fassungen einschließlich Nachträgen und ausdrücklich markierter Kontrollen. Nicht in die RH-Beweiskette integriert.
+- `eigen/methodik/`: kleine mathematische Hilfsmodule und API-/Negativproben. Ein absichtlich unvollständiges Prüfziel zählt nicht als Beweis.
+- `third-party/alpoge-sernau-20261125/`: der gepinnte vollständige Tree der kürzeren Formalisierung mit Original-Lizenz/Notice/Attribution und vielen externen Literaturpfaden. Das unlizenzierte Erstarchiv ist [mit vollständigem Mitgliederindex und Abruf](docs/ALPOEGE.md) referenziert, nicht neu verteilt.
+- `quellen/`: ausgewählte Originallektüre zu den eigenen Projekten. Pfade in historischen Dokumenten können sich auf ihren Ursprungskontext beziehen, nicht auf dieses Repo.
+- `register/`: Hash-gebundene Datei- und Fundstellendaten; maschinenlesbarer Quelltextindex `deklarationen-quelltext.json`. Datei- und Satzanzahlen sind verschiedene Einheiten. Lokal-only-Dateien sind nicht Bestandteil eines GitHub-Klons.
+
+## Schnell prüfen
+
+```sh
+python3 tools/build_catalogue.py --check
+python3 tools/verify_archive.py
+sha256sum --strict --quiet -c SHA256SUMS
+```
+
+Für Lean: [Projekt-Pins, Replay und Interpretation der Quittungen](docs/REPRODUZIEREN.md). Keine Zugangsdaten nötig, um verzeichnete öffentliche Originalquellen zu lesen. Für Zugriff auf dieses private GitHub-Repo die eigene übliche GitHub-Anmeldung verwenden; es wird kein Token mitgeliefert.
+
+Eigene Rechte und neue Dokumentation: [ACSL 1.4](LICENSE), Copyright © 2026 Carmen Casu und Lino Casu. Fremde Anteile behalten ihre Originalbedingungen. Aus Gründen der Rechteklarheit und Nachvollziehbarkeit werden nicht sicher zugeordnete historische Quellen nicht pauschal als eigenes Werk neu lizenziert.

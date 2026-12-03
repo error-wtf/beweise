@@ -1,0 +1,85 @@
+# SpectralDiagnostics.lean
+
+- Quelle: [eigen/ssz/Mathverify/SpectralDiagnostics.lean](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean)
+- Herkunft im Arbeitsbestand: `math-verify/Mathverify/SpectralDiagnostics.lean`; Zuordnung: math-verify: Arbeitsbestand.
+- SHA-256: `26c0385e7d18a2c9f7a468baac4faf2a37f6a43a4b63be36a2d8da0f39239ac5`; Arbeitsstand (mtime, UTC): `2026-10-11T04:15:41+00:00`.
+- Git-Metadaten für die exakten Bytes: `3a4547750e1ff35553f09b3eac7a877ac92680fc`; `error-wtf` am `2026-10-11T12:18:25+02:00`.
+- Autoren und Lizenz: [Rollen und Grenzen](../../AUTHORS.md), [Lizenz nach Bereich](../LIZENZEN.md); keine Einzelurheberschaft aus Dateidatum abgeleitet.
+- Importzeilen: `Mathlib`
+- Namespace-Zeilen: keine expliziten Treffer.
+- Historischer oder separater Arbeitsstand; ein namensgleicher Replay aus einem anderen Verzeichnis bestätigt diese Fassung nicht.
+
+## Fachliche Einordnung
+
+Betrifft endliche Modengewichte, inverse Partizipation und deren Extremfälle. Die algebraische Konzentration misst nicht automatisch eine experimentell gekoppelte Mode.
+
+## Einzelaussagen
+
+### `two_mode_convexity` · theorem
+
+[Original, Zeile 21](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean#L21). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem two_mode_convexity (a b : ℝ) : 2 * (a * a + b * b) ≥ (a + b) ^ 2
+```
+
+Im Beweisskript sichtbar: `nlinarith` (verknüpft auch nichtlineare algebraische Fakten).
+
+### `ipr_lower_bound` · theorem
+
+[Original, Zeile 26](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean#L26). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem ipr_lower_bound (a b r : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hr : 0 ≤ r) :
+    a * a + b * b + r * r ≥ (a + b) ^ 2 / 2
+```
+
+Im Beweisskript sichtbar: `nlinarith` (verknüpft auch nichtlineare algebraische Fakten).
+
+### `neff_two_mode_bound` · theorem
+
+[Original, Zeile 33](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean#L33). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem neff_two_mode_bound (a b r : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (_hr : 0 ≤ r)
+    (hpos : 0 < a * a + b * b + r * r) (hs : (19:ℝ) / 20 ≤ a + b) :
+    1 / (a * a + b * b + r * r) ≤ 800 / 361
+```
+
+Im Beweisskript sichtbar: `nlinarith` (verknüpft auch nichtlineare algebraische Fakten); `linarith` (verknüpft lineare Gleichungen/Ungleichungen); `norm_num` (wertet exakte Zahlenarithmetik und Vergleiche aus); `exact` (übergibt einen expliziten Beweisterm).
+
+### `neff_point_mass` · theorem
+
+[Original, Zeile 47](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean#L47). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem neff_point_mass : (1:ℝ) / ((1:ℝ) * 1 + 0 * 0 + 0 * 0) = 1
+```
+
+Im Beweisskript sichtbar: `norm_num` (wertet exakte Zahlenarithmetik und Vergleiche aus).
+
+### `neff_uniform_three` · theorem
+
+[Original, Zeile 51](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean#L51). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem neff_uniform_three :
+    (1:ℝ) / ((1/3:ℝ)^2 + (1/3:ℝ)^2 + (1/3:ℝ)^2) = 3
+```
+
+Im Beweisskript sichtbar: `norm_num` (wertet exakte Zahlenarithmetik und Vergleiche aus).
+
+### `ipr_bound_sharp_at_balance` · theorem
+
+[Original, Zeile 56](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean#L56). Dateiweite `variable`- und Namespace-Bindungen gelten zusätzlich.
+
+```lean
+theorem ipr_bound_sharp_at_balance (a : ℝ) (_ha : 0 ≤ a) :
+    (2 * a) ^ 2 / 2 = a * a + a * a
+```
+
+Im Beweisskript sichtbar: `ring` (normalisiert Polynomidentitäten).
+
+## Methodengrenze
+
+Quelltextindex, kein Lean-Parser: Bindungen aus dem Modulkontext, Makros, generierte und mehrzeilig ungewöhnlich formatierte Deklarationen können vom Index abweichen. Die Originaldatei bleibt maßgeblich; die Taktikliste ist kein formaler Abhängigkeitsbeweis.
