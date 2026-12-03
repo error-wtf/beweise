@@ -1,12 +1,23 @@
-# beweise – Lean-Archiv von Carmen Casu und Lino Casu
+# beweise – Forschung von Carmen Casu und Lino Casu
 
-> **Under construction – Forschungsarchiv im Aufbau.**
->
-> Unsere Forschung ist nicht abgeschlossen. Hier stehen geprüfte Teilergebnisse neben offenen Fragen, vorläufigen Beweisversuchen und bekannten Fehlschlägen. Weitere Beweise, Gegenbeispiele und Widerlegungen werden mit Belegen ergänzt, sobald sie vorliegen und geprüft sind. Bis dahin bleiben offene Aussagen als offen gekennzeichnet.
+Wir veröffentlichen unsere eigenen Lean-Formalisierungen, Gegenbeispiele und Arbeitsstände zu **Segmented Spacetime (SSZ)** und zu einem **Volterra-Ansatz zur Riemannschen Vermutung (RH)**. Ihr könnt die Aussagen im Quelltext lesen und direkt zu den Prüfprotokollen springen. Es geht darum, was wir tatsächlich begründet haben – nicht nur darum, wann welche Datei existierte.
 
-Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabhängige Fremdarbeiten an einem Ort zusammen. Sie ist **kein eigener Beweis der Riemannschen Vermutung**. Unsere RH-/Volterra-Arbeit und SSZ bleiben getrennte Forschungsstränge. Der Arbeitsstand dieses Archivs ändert nichts am getrennt dokumentierten Status von Alpöges publiziertem RH-/GRH-Beweis.
+## Was wir selbst beigetragen haben
 
-## Einstieg
+| Eigener Beitrag | Was nachprüfbar ist |
+|---|---|
+| [SSZ: glatte Profilübergänge](docs/BEITRAEGE.md#1-zwei-glatte-übergänge-im-kanonischen-profil) | Lean zeigt C²-Regularität des konkret definierten Profils für x > 0, einschließlich beider Nähte. Gegenproben erkennen ausgelassene Breitenfaktoren. |
+| [SSZ: Zwangsreduktion und Projektion](docs/BEITRAEGE.md#2-zwangsreduktion-ist-nicht-einfach-projektion) | Exakte Schur-Zerlegung unter benannten Voraussetzungen und Gegenprobe gegen das bloße Nullsetzen der eliminierten Koordinate. |
+| [SSZ-verwandt: Frequenzvergleiche](docs/BEITRAEGE.md#3-was-ein-frequenzvergleich-nicht-über-krümmung-verrät) | Lean formalisiert das Teleskopieren einer geschlossenen Frequenzkette und den Rindler-Vergleich. Eine Frequenzverschiebung für sich ist kein Krümmungsnachweis. |
+| [RH/Volterra: Sprungbedingung](docs/BEITRAEGE.md#4-eine-präzise-volterra-reduktion-statt-eines-vollbeweises) | Lean bindet RH an eine präzise Nichtverschwindungsbedingung. Die dafür benötigte Untergrenze bleibt im eigenen Ansatz offen. |
+| [RH: Mellin-Identität](docs/BEITRAEGE.md#5-eine-exakte-mellin-identität-im-euler-bereich) | Die formale Rechnung verknüpft die von-Mangoldt-Rampe, logarithmische Ableitung und Korrekturterme auf Re(s) > 1. |
+| [RH: Gegenbeispiel zur skalaren Green-Trennung](docs/BEITRAEGE.md#6-warum-die-skalare-green-trennung-nicht-ausreicht) | Reproduzierte Intervalle zeigen, warum gleiche skalare Produktion kein Zustandsmatching erzwingt. Das widerlegt diesen Beweisschritt, nicht RH. |
+
+[Zu allen sechs Beiträgen mit Satz, Beleg und Grenze →](docs/BEITRAEGE.md)
+
+> **Under construction.** Die eigene SSZ-Forschung ist nicht abgeschlossen. Das Repository enthält **keinen eigenen Vollbeweis von RH**. SSZ und RH/Volterra sind getrennte Forschungsstränge. Weitere Beweise, Gegenbeispiele und Korrekturen kommen mit prüfbaren Nachweisen hinzu; offene Aussagen bleiben offen.
+
+## Quellen, Nachweise und Reproduktion
 
 | Interesse | Einstieg |
 |---|---|
@@ -15,7 +26,6 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 | SSZ-verwandte Beweise | [Bezüge, Vergleichsmodelle und Hilfssätze](docs/SSZ-VERWANDT.md) mit [Fassungsregister](docs/SSZ-VERWANDT-REGISTER.md); eigene Schublade für Prüfmethodik und Gegenproben. |
 | Vollständiges Mathverify-Projekt | [Projektstand, ZIP und Reproduktion](docs/MATHVERIFY.md): alle 36 aktuellen Lean-Dateien in Originalstruktur, getrennte Archivfassung und Einzelnachweise aus Lean. |
 | Was die eigenen Resultate zusammen bedeuten | [Mathematische Leseführung und Grenzen](docs/METHODIK.md), [RH-Forschungsstand und offene Ziele](quellen/riemann-forschung/CURRENT_STATE.md). |
-| Levent Alpöge / externe RH und GRH | [Original, Überarbeitungen und fünf Einzelsätze](docs/ALPOEGE.md). Die beiden Apache-2.0-Kurzfassungen sind unverändert enthalten: [lesbar](third-party/alpoge-sernau-20261125/grh/GUIDE.md), [kompakt](third-party/alpoge-sernau-20261125/grh-compact/GUIDE.md). |
 | Autoren, Datierung und Rechte | [AUTHORS](AUTHORS.md), [Zitiervorschlag](CITATION.cff), [Quellen](docs/QUELLEN.md), [Lizenz nach Bereich](docs/LIZENZEN.md). |
 | Was wurde geprüft? | [Prüfstatus jeder Dateifassung](docs/PRUEFSTATUS.md), [Reproduktion](docs/REPRODUZIEREN.md) und [Gegenproben](docs/GREEN-GEGENBEISPIEL.md). |
 | Welche Beweisschritte hängen zusammen oder fehlen? | [Leseführung](docs/LESEWEGE.md) und [RH-Forschungsindex](docs/RH-FORSCHUNGSINDEX.md). |
@@ -40,6 +50,12 @@ Diese Sammlung führt unsere formalen Forschungsstände, ihre Herkunft und unabh
 python3 -IB tools/check_release.py
 ```
 
-Für Lean: [Projekt-Pins, Replay und Interpretation der Quittungen](docs/REPRODUZIEREN.md). Keine Zugangsdaten nötig, um verzeichnete öffentliche Originalquellen zu lesen. Archivänderungen stehen im [CHANGELOG](CHANGELOG.md). Für Zugriff auf dieses private GitHub-Repo die eigene übliche GitHub-Anmeldung verwenden; es wird kein Token mitgeliefert.
+Für einen neuen Lean-Lauf: [Projekt-Pins, Replay und Interpretation der Quittungen](docs/REPRODUZIEREN.md). Der Schnellcheck prüft die archivierten Belege, baut Lean aber nicht neu. Änderungen stehen im [CHANGELOG](CHANGELOG.md). Zum Lesen und Klonen des öffentlichen Repos sind keine GitHub-Zugangsdaten erforderlich.
+
+## Externe Referenz: Alpöge / Sernau
+
+Der publizierte RH-/GRH-Beweis von Levent Alpöge ist **nicht unsere Arbeit**. Die [separate Dokumentation](docs/ALPOEGE.md) weist die Originalquelle, Verifikation und Bearbeitungsrollen aus. Enthalten sind die beiden lizenzierten Überarbeitungen von Luke Sernau und Kollegium ([lesbar](third-party/alpoge-sernau-20261125/grh/GUIDE.md), [kompakt](third-party/alpoge-sernau-20261125/grh-compact/GUIDE.md)); die unlizenzierte Erstfassung ist indexiert und verlinkt, nicht mitkopiert.
+
+**English:** This repository presents Carmen Casu and Lino Casu’s own Lean formalizations, counterexamples and ongoing SSZ and RH/Volterra research. Start with [Our contributions](docs/BEITRAEGE.md) for precise statements, source code and replay logs. Our work is not a proof of RH. [Alpöge/Sernau](docs/ALPOEGE.md) is a separately credited external reference.
 
 Eigene Rechte und neue Dokumentation: [ACSL 1.4](LICENSE), Copyright © 2026 Carmen Casu und Lino Casu. Fremde Anteile behalten ihre Originalbedingungen. Aus Gründen der Rechteklarheit und Nachvollziehbarkeit werden nicht sicher zugeordnete historische Quellen nicht pauschal als eigenes Werk neu lizenziert.

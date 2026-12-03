@@ -14,6 +14,7 @@ Das Archiv ist im Aufbau. Fortschritt wird als zusätzlicher überprüfter Beleg
 
 ```sh
 python3 -IB tools/build_evidence_index.py
+python3 -IB tools/build_contributions.py
 python3 -IB tools/build_catalogue.py
 python3 -IB tools/build_mathverify_catalogue.py
 python3 -IB tools/build_rh_roadmap.py
@@ -28,4 +29,5 @@ Diese Befehle ändern ausschließlich die von den Generatoren verantworteten Ind
 - Laufumfang und Prüfnachweis vergleichen; ein vollständiger RH-Replay muss alle vorgesehenen Quellen und die Negativkontrolle enthalten. Ein Einzellauf bleibt ein Einzellauf. Lange Lean-Läufe sind separat im [Reproduktionsleitfaden](REPRODUZIEREN.md) beschrieben.
 - Manifest zuletzt aus dem beabsichtigten Dateisatz erzeugen (nicht aus einem halbfertigen Arbeitsbaum), danach mit dem tatsächlichen Satz und den Dateibytes vergleichen. `python3 -IB tools/check_release.py` führt alle statischen Prüfungen aus, ohne Netzwerk und ohne neuen Lean-Build. Ausgaben neuer Läufe außerhalb der geprüften Arbeitskopie oder im ignorierten `.audit/`-Verzeichnis ablegen.
 - `python3 -IB -m unittest discover -s tests -v` prüft die Ablehnung fehlerhafter Dateisätze und Quittungen. Misslingt die Gegenprobe, ist das Prüfsystem noch nicht abgenommen.
-- Keine Tokens, Caches oder nicht freigegebenen lokalen Dateien mitarchivieren. Privatheit, exakten Commit und Dateibaum nach jedem Push zurücklesen. Eine Signatur für ein numerisches oder formales Resultat ist davon unabhängig.
+- Die Auswahl auf der [Beitragsseite](BEITRAEGE.md) wird in `register/eigene-beitraege.json` gepflegt. Pro Beispiel Aussage, Grenze und exakten Satz oder Intervallbeleg nennen. `build_contributions.py --check` prüft Zuordnung und Beleg, nicht die Qualität der fachlichen Zusammenfassung.
+- Keine Tokens, Caches oder nicht freigegebenen lokalen Dateien mitarchivieren. Bei einer öffentlichen Veröffentlichung auch frühere erreichbare Commits und serverseitige Inhalte prüfen. Sichtbarkeit, exakten Commit und Dateibaum nach dem Push zurücklesen. Eine Signatur für ein numerisches oder formales Resultat ist davon unabhängig.

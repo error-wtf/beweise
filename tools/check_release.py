@@ -101,7 +101,8 @@ def main():
     n=verify_manifest(ROOT)
     green=verify_green(ROOT)
     historical=verify_historical_controls(ROOT)
-    checks=(('build_evidence_index.py','--check'),('build_catalogue.py','--check'),('build_mathverify_catalogue.py','--check'),
+    checks=(('build_evidence_index.py','--check'),('build_contributions.py','--check'),
+            ('build_catalogue.py','--check'),('build_mathverify_catalogue.py','--check'),
             ('build_rh_roadmap.py','--check'),('verify_mathverify.py','--require-replay'),
             ('verify_ssz.py',),('build_ssz_index.py','--check'),
             ('verify_ssz_related.py',),('build_ssz_related_index.py','--check'),

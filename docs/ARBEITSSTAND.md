@@ -1,6 +1,6 @@
 # Aufbau und Abnahmekriterien
 
-Stand der Sammlung: 03.12.2026. Abgrenzung: private GitHub-Sammlung, keine Änderung der Originalrepositorien, keine Neuinterpretation eingefrorener SSZ-Forschung.
+Stand der Sammlung: 03.12.2026. Diese öffentliche GitHub-Sammlung zeigt [unsere eigenen Beiträge mit direkten Belegen](BEITRAEGE.md). Sie ändert keine Originalrepositorien und deutet eingefrorene SSZ-Forschung nicht um.
 
 **Under construction.** Die Abnahmekriterien unten beschreiben das Archiv und die bisherigen Prüfungen, keinen Abschluss der Forschung. Eine vollständige Quellenkopie kann offene, bedingte oder fehlerhafte Beweisversuche enthalten. Für offene Aussagen folgen Beweise oder Widerlegungen als nachvollziehbare Nachträge, wenn die Belege dafür vorliegen. Ein nicht bestandener Lean-Lauf allein ist keine Widerlegung; eine bedingte Reduktion allein kein Beweis der Zielaussage.
 

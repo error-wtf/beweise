@@ -1,5 +1,10 @@
 # Änderungen am Archiv
 
+## Öffentliche Forschungsübersicht
+
+- README stellt sechs eigene Beiträge von Carmen Casu und Lino Casu vor. Die neue Beitragsseite verbindet eigene Aussagen mit Satzsignaturen, Axiomen, Replays oder den Intervallprotokollen und zeigt ihre Grenzen. Fremde Arbeit bleibt getrennt.
+- Der Archivcheck verlangt die Übereinstimmung der Beitragsseite mit den ausgewählten Quellen und Belegen. Dazu gehören die Bindung an die exakte Quellfassung und der Nachweis der angegebenen Axiomabfrage.
+
 ## 03.12.2026 – SSZ-verwandte Beweise und Archivnachtrag
 
 - SSZ-verwandte Mathematik, fachliche Gegenproben sowie Prüf- und Abschlusslogik nach dokumentiertem Bezug erschlossen. Dieselben Bytes werden verknüpft; historische Varianten bleiben getrennt.
