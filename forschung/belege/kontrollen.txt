@@ -384,3 +384,14 @@ Referenzen (gelesen): Arrighi/Nesme/Forets arXiv:1307.3524 (homogener Dirac-QW, 
 vierkomponentig) — nur Kontext, keine Behauptung aus zweiter Hand. Super-Mode-Harness (bingsi2 --kind physics): Exit 124 (Deadline), kein Ergebnis, nicht wiederholt.
 Review (scientific-double-check review.py, Rolle B, 3 Claims): NOT_REVIEWED — gpt-6.2-sol/glm-5.4 privacy_local_only, qwen3.8:27b/gemma4:12b review_lane_busy.
    Kein Modellurteil; alle Aussagen ruhen auf Lean-Kernel, exakten Kontrollen und den gelesenen Quellen. Empirische Pruefung: keine.
+
+== 04.12.2026 (vierter Durchgang) MuMuCoefficients.lean -- Koeffizientenstruktur von mu*mu im Kernel (RH-Producer-Naehe)
+Lean (Einzelbuild mm-6.log): 7 Deklarationen, alle nur [propext, Classical.choice, Quot.sound], NANODA PASS (Export 56821676 Bytes):
+   mumu_ne_zero_split, not_prime_cube_dvd_mul, mumu_eq_zero_of_prime_cube_dvd, divisorsAntidiagonal_eq_sum_divisors, mumu_squarefree, mumu_square, mumu_coefficient.
+   Build-Iterationen mm-1..mm-6: nur Compile-/Taktikfehler (mem_divisors hat die Form n|m /\ m != 0; hprod-Orientierung; Nat.mul_eq_one existiert nicht -> dvd_one;
+   Faktorisierung a*u = a*u*u*w => a*u*(u*w) — eigener Algebrafehler, vom Kernel-Normalform-Ziel sichtbar gemacht).
+mumu_check.py (Trial-Division, exakt, exit 0): n <= 5000: (mu*mu)(n) != 0 <=> n = d^2 m mit d, m quadratfrei und teilerfremd; Wert mu(m)*tau(m);
+   p^3 | n => (mu*mu)(n) = 0 fuer alle Primzahlen p < 100 und alle Vielfachen <= 5000. Gegenproben: n=4 -> +1, n=8 -> 0, n=12 -> -2, n=36 -> +1, n=72 -> 0. MUMU_COEFFICIENTS PASS.
+   Zwei Fehler im Zerlegungs-Detektor des Checkers selbst (Exponent-3-Rest nicht als Koprimality geprueft; mu(d) nicht geprueft — 1296 = 6^4) wurden von den Asserts gefangen und behoben.
+Aussage: Koeffizienten der vollen Faltung, die der Doppelpol-Struktur 1/zeta^2 zugrunde liegt; KEINE Summenschranke, kein RH-Fortschritt.
+Replay (vierter Durchgang): 19 Module / 82 Deklarationen, 19x NANODA PASS, exit 0; Receipt = forschung/belege/nanoda.json, alle Quellhashes = Platte.
