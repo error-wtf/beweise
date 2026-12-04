@@ -242,3 +242,10 @@ replay-7: 15 x NANODA PASS
    interaction energy -g int Xi |Psi|^2 >= -(g kappa/kappa') int |Psi|^2 = -(g kappa/kappa') I  =>  E >= (m^2 - g kappa/kappa') I:
    bounded below iff g kappa <= m^2 kappa'  — same condition as Model A, but now with universal coupling (Xi responds to the energy, not to the charge density).
    open: the implicit equation Xi = Phi(-T^mu_mu(Xi)) (T^mu_mu contains 4 g Xi |Psi|^2), existence/uniqueness of the solution; second variation.
+
+== 04.12.2026 KG-EMT Teil 11: Modell B implizite Antwort (kg_emt_check.py; Diskriminante symbolisch, Gitter numerisch)
+== 11. Model B implicit response: Xi = Phi(A - 4 g Xi f^2), Phi(u) = kappa u/(1+kappa' u), A = 2(|grad f|^2 - omega^2 f^2) + 4 m^2 f^2
+   quadratic in Xi: -A*Xi*kappap + A*kappa + 4*Xi**2*f2*g*kappap - 4*Xi*f2*g*kappa - Xi
+   discriminant = A**2*kappap**2 - 8*A*f2*g*kappa*kappap + 2*A*kappap + 16*f2**2*g**2*kappa**2 + 8*f2*g*kappa + 1  = A**2*kappap**2 - 8*A*f2*g*kappa*kappap + 2*A*kappap + 16*f2**2*g**2*kappa**2 + 8*f2*g*kappa + 1  > 0 for g kappa f^2 > 0 [HERGELEITET]
+   two real roots; physical = smaller one (Xi -> 0 as A, f^2 -> 0); larger root ~ (1+kappa'A+4g kappa f^2)/(4 g kappa' f^2) is spurious
+   grid A in [0,20], f^2 in [0.01,20], g=0.9, kappa=kappa'=1: physical root Xi in [+0.0000, +0.9523] (bound kappa/kappa' = 1.0); min u = +0.0000 (pole at -1/kappa' = -1)

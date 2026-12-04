@@ -122,3 +122,23 @@ print('   interaction energy -g int Xi |Psi|^2 >= -(g kappa/kappa\') int |Psi|^2
 print('   bounded below iff g kappa <= m^2 kappa\'  — same condition as Model A, but now with universal coupling (Xi responds to the energy, not to the charge density).')
 print('   open: the implicit equation Xi = Phi(-T^mu_mu(Xi)) (T^mu_mu contains 4 g Xi |Psi|^2), existence/uniqueness of the solution; second variation.')
 
+print('== 11. Model B implicit response: Xi = Phi(A - 4 g Xi f^2), Phi(u) = kappa u/(1+kappa\' u), A = 2(|grad f|^2 - omega^2 f^2) + 4 m^2 f^2')
+A_, Xv, fv = sp.symbols('A Xi f2', real=True)
+poly = sp.expand(4 * g * kapP * fv * Xv ** 2 - Xv * (1 + kapP * A_ + 4 * g * kap * fv) + kap * A_)   # = 0 after clearing denominators
+disc = sp.factor(sp.discriminant(poly, Xv))
+print('   quadratic in Xi:', poly)
+print('   discriminant =', disc, ' =', sp.expand((1 + kapP * A_ - 4 * g * kap * fv) ** 2 + 16 * g * kap * fv), ' > 0 for g kappa f^2 > 0 [HERGELEITET]')
+roots = sp.solve(poly, Xv)
+print('   two real roots; physical = smaller one (Xi -> 0 as A, f^2 -> 0); larger root ~ (1+kappa\'A+4g kappa f^2)/(4 g kappa\' f^2) is spurious')
+# numeric exploration: is the physical root in [0, kappa/kappa'] and does u stay above the pole -1/kappa'?
+import numpy as np
+kapv, kapPv, gv = 1.0, 1.0, 0.9
+worst_lo, worst_hi, worst_u = 1e9, -1e9, 1e9
+for Av in np.linspace(0, 20, 81):
+    for f2v in np.linspace(0.01, 20, 81):
+        a = 4 * gv * kapPv * f2v; b = -(1 + kapPv * Av + 4 * gv * kapv * f2v); c = kapv * Av
+        r = sorted(np.roots([a, b, c]))
+        X = float(r[0]); u = Av - 4 * gv * X * f2v
+        worst_lo = min(worst_lo, X); worst_hi = max(worst_hi, X); worst_u = min(worst_u, u)
+print(f'   grid A in [0,20], f^2 in [0.01,20], g=0.9, kappa=kappa\'=1: physical root Xi in [{worst_lo:+.4f}, {worst_hi:+.4f}] (bound kappa/kappa\' = {kapv / kapPv}); min u = {worst_u:+.4f} (pole at -1/kappa\' = -1)')
+

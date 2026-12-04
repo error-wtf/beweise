@@ -76,6 +76,14 @@ Der Coinwinkel θ ist ein Skalar des Walks; soll er lokal an einen Zustand des W
 
 Modell B: Ξ = Φ(−T^μ_μ), Φ(u) = κu/(1+κ′u). Pointwise Ξ ≤ κ/κ′ → D ≥ 1/(1+κ/κ′) > 0 für jede Konfiguration (horizontfrei, unabhängig von der impliziten Gleichung); Wechselwirkungsenergie ≥ −(gκ/κ′)I → E ≥ (m² − gκ/κ′)I: **beschränkt gdw. gκ ≤ m²κ′** — dieselbe Bedingung wie Modell A, aber mit universeller Kopplung (Ξ antwortet auf die Energie, Laue ∫(−T^μ_μ) = E, nicht auf die Ladungsdichte). Damit sind §5 (Universelle Kopplung) und §7 (Beschränktheit/Horizontfreiheit) in EINEM Ansatz vereinigt; die Sättigung muss in der Antwort auf die SPUR sitzen, nicht in der auf |Ψ|². Offen: die implizite Gleichung Ξ = Φ(−T^μ_μ(Ξ)) (T^μ_μ enthält 4gΞ|Ψ|²) — Existenz/Eindeutigkeit; zweite Variation; Herkunft von Φ aus dem Walk (Belegung = Unitarität liefert die Sättigungsform als Hypothese).
 
+## 11. Modell B ist pointwise eindeutig lösbar — die Rückwirkung ist selbstbegrenzend [HERGELEITET + KONTROLLIERT]
+
+Die implizite Gleichung Ξ = Φ(A − 4gΞf²) mit Φ(u) = κu/(1+κ′u) und A = 2(|∇f|² − ω²f²) + 4m²f² (das ist −T^μ_μ ohne den Wechselwirkungsterm) wird nach Multiplikation mit dem Nenner eine Quadratikel in Ξ:
+
+    4gκ′f²·Ξ² − (1 + κ′A + 4gκf²)·Ξ + κA = 0,   Diskriminate = (1 + κ′A − 4gκf²)² + 16gκf² > 0.
+
+Zwei reelle Wurzeln; die physikalische ist die kleinere (Ξ → 0 für A, f² → 0); die größere ~ (1+κ′A+4gκf²)/(4gκ′f²) ist artifact (Ξ → ∞ für f² → 0). Gitter A ∈ [0,20], f² ∈ [0,01,20], g = 0,9, κ = κ′ = 1: physikalische Wurzel Ξ ∈ [0, 0,952] < κ/κ′ = 1 und u = A − 4gΞf² ≥ 0 — der Pol von Φ bei u = −1/κ′ wird nie erreicht. Die Rückwirkung −4gΞf² verkleinert die Spur und damit Ξ selbst: **Modell B ist wohlgestellt (existence/uniqueness pointwise), horizontfrei (§10) und die Sättigungsschranke Ξ ≤ κ/κ′ überlebt die Rückwirkung.** Offen: zweite Variation, Existenz eines Minimizers, Herkunft von Φ aus dem Walk.
+
 ## 4. Nicht geleistet
 
 Existenzsatz für den stationären Zweig, zweite Variation (dynamische Stabilität), Herleitung der Quellgleichung und des Stabilisators aus der Segmentdynamik, universelle metrische Kopplung (SSZ-04), Geometrie (SSZ-05). Korpus-Recherche (physics MCP): Klein-Gordon nur als Lehrbuchmaterial (Likharev; MIT 8.701), keine Hartree-/Choquard-relativistischen SSZ-Quellen; Lorentz-invariante Wirkung nur in Wills GR-Referenz.
