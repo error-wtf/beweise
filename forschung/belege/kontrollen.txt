@@ -40,3 +40,54 @@ AMPLIFIER symmetric two-site c=(1,1) d=(1,-1): max deviation 0.0e+00 PASS
 AMPLIFIER asymmetric c=(1,0.5) d=(1,2): max deviation 1.8e-15 PASS
 AMPLIFIER random 5-site nonnegative: max deviation 7.1e-15 PASS
 NEGATIVE_CONTROL negative weights c=(-0.5,-0.5): min(|xi|-1) = -0.990 (bound must FAIL here) OK
+
+== 04.12.2026 ResidualFactor (residual_factor.py; Koeffizienten exakt, Eulerprodukte/ Momente numerisch)
+LOCAL facts PASS: r>=0, r(0,0)=1, r(1,1)=0, degree>=3, c(i,j)=sum_k r(i-k,j-k) for i,j<14
+R_p truncated (total degree<=5): [(0, 0, 1), (1, 2, 1), (1, 3, 1), (1, 4, 1), (2, 1, 1), (2, 2, 1), (2, 3, 2), (3, 1, 1), (3, 2, 2), (4, 1, 1)]
+GLOBAL convolution S=(2, 3): pairs=63 mismatches=0 residual nonzero=15 PASS
+GLOBAL convolution S=(2, 3, 5, 7): pairs=38 mismatches=0 residual nonzero=4 PASS
+RESIDUAL bound R_p<=1+15p^-3/2 PASS for 5<=p<=1e6; max (R_p-1)/p^-3/2 = 14.708 at p=5
+SUM p^-3/2 (p<1e6) = 0.303431  -> Pi R_p <= exp(15*0.3034) = 94.8  [crude];  actual Pi R_p (p<1e6) = 5.137207
+D(100) direct=2.4856  split=2.4856  R(H)=1.3473  diag-lower~2.0779  log H=4.6052
+D(300) direct=3.3126  split=3.3126  R(H)=1.6842  diag-lower~2.4083  log H=5.7038
+D(1000) direct=4.2775  split=4.2775  R(H)=2.0133  diag-lower~2.7740  log H=6.9078
+D(1500) direct=4.5657  split=4.5657  R(H)=2.0818  diag-lower~2.8992  log H=7.3132
+moment S=(2, 3) sigma=0.5: local convergence at p=5: True; sum_{p<=1e4}(R_p-1)=2.1737  sum_{p<=1e6}=2.1771  growth x1.002  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3) sigma=0.55: local convergence at p=5: True; sum_{p<=1e4}(R_p-1)=7.2631  sum_{p<=1e6}=7.2801  growth x1.002  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3) sigma=0.6: local convergence at p=5: False; sum_{p<=1e4}(R_p-1)=inf  sum_{p<=1e6}=inf  growth xnan  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3, 5, 7) sigma=0.6: local convergence at p=11: True; sum_{p<=1e4}(R_p-1)=1.9154  sum_{p<=1e6}=2.0035  growth x1.046  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3, 5, 7) sigma=0.65: local convergence at p=11: True; sum_{p<=1e4}(R_p-1)=4.4020  sum_{p<=1e6}=4.8767  growth x1.108  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3, 5, 7) sigma=0.7: local convergence at p=11: True; sum_{p<=1e4}(R_p-1)=16.3543  sum_{p<=1e6}=19.0354  growth x1.164  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+POWER estimate (box u,v<=400): tail(uv>50)=0.032970  R_sigma*L^-sigma=0.250963 PASS
+
+== 04.12.2026 Laue-Konsistenz (laue_check.py; symbolisch, sympy)
+== A. scalar field: integrated stress and boost inertia (symbolic)
+int x^2 dOmega = 4*pi/3  int y^2 dOmega = 4*pi/3  int xy dOmega = 0 (4pi/3, 4pi/3, 0)
+int T_Xi^ij d^3x = ( -G*K/6 ) delta_ij = -U_Xi/3 delta_ij ? True
+Delta M_Xi = (U + pV)/c^2 = 4*T/(3*c**2)   (= 4T/(3c^2): True )
+E_rest/c^2 - M_trans = -7*T/(3*c**2)  (required rest correction; = -7T/(3c^2): True )
+required int T_rest^ij = +U_Xi/3 delta_ij = + 2*T/3 * delta_ij  (Laue: int T_Xi + int T_rest = 0)
+T'^0x (exact in beta for boost along x, T0i=0): -beta*(T00 + Txx)/(beta**2 - 1)  ~ beta(T00+p) +O(beta^3): beta*(T00 + p) + O(beta**2)
+== B. relativistic comparison model: complex Klein-Gordon + massless scalar, signature (-,+,+,+)
+Derrick: B = 4*T   (B = 4T)
+multiply identity: kappa^2 I = 3*T   (= 3T)
+E = -I*kappa2/3 + I*m**2 + I*omega**2   (= (2omega^2+m^2)I*2/3: False ;  with kappa^2=m^2-omega^2: True )
+E/N = (m**2 + 2*omega**2)/(3*omega)   (= (2omega^2+m^2)/(3omega): True )
+E/mN - 1 = (m - 2*omega)*(m - omega)/(3*omega)  < 0  iff  m/2 < omega < m  (factorised)
+   omega/m=0.5: E/(mN)=1.0000  unbound
+   omega/m=0.6: E/(mN)=0.9556  bound
+   omega/m=0.8: E/(mN)=0.9500  bound
+   omega/m=0.9: E/(mN)=0.9704  bound
+   omega/m=1.0: E/(mN)=1.0000  unbound
+   omega/m=1.1: E/(mN)=1.0364  unbound
+convention trap: with signature (+,-,-,-) the same L gives box Psi = -(m^2 - g Xi) Psi; the stationary
+   sector then reads -Delta f + kappa^2 f = -g^2 (G*f^2) f (repulsive, no solution for kappa^2>0).
+== C. numerical solve of the stationary Choquard equation: NOT COMPLETED in this cycle
+   (gradient flow collapses to the trivial state, fixed-point iteration diverges; the identities above
+    are symbolic; the Pekar minimiser itself is the known Lieb 1977 reference, not re-derived here.)
+== D. finite traversal no-go: m_g/m_i = (a^2/(c^2 tau^2)) theta cot theta
+d/dtheta (theta cot theta) = (-2*theta + sin(2*theta))/(1 - cos(2*theta)) ; sign on (0,pi/2): max over grid = -0.03334444841402183 (negative); theta cot theta -> 1 as theta -> 0
+   theta=0.1: theta cot theta = 0.9967  (<1)
+   theta=0.5: theta cot theta = 0.9152  (<1)
+   theta=1.0: theta cot theta = 0.6421  (<1)
+   theta=1.5: theta cot theta = 0.1064  (<1)
