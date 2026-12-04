@@ -249,3 +249,39 @@ replay-7: 15 x NANODA PASS
    discriminant = A**2*kappap**2 - 8*A*f2*g*kappa*kappap + 2*A*kappap + 16*f2**2*g**2*kappa**2 + 8*f2*g*kappa + 1  = A**2*kappap**2 - 8*A*f2*g*kappa*kappap + 2*A*kappap + 16*f2**2*g**2*kappa**2 + 8*f2*g*kappa + 1  > 0 for g kappa f^2 > 0 [HERGELEITET]
    two real roots; physical = smaller one (Xi -> 0 as A, f^2 -> 0); larger root ~ (1+kappa'A+4g kappa f^2)/(4 g kappa' f^2) is spurious
    grid A in [0,20], f^2 in [0.01,20], g=0.9, kappa=kappa'=1: physical root Xi in [+0.0000, +0.9523] (bound kappa/kappa' = 1.0); min u = +0.0000 (pole at -1/kappa' = -1)
+
+== 04.12.2026 FirstOrderCone Korrektur (zweiter Durchgang): Gesetz D (Diffusion = N9) und Gesetz A (Antidiffusion) getrennt (fc-8.log; NANODA PASS, 9 Deklarationen, kein sorryAx; replay-7: 16 x NANODA PASS, 59 Deklarationen)
+Law D: Xi(x,t+1) - Xi(x,t) = +sum_j c_j (Xi(x+delta_j,t) - Xi(x,t)), c_j >= 0, sum c_j <= 1: xi_D = 1 + sum c_j (e^{i k delta_j} - 1), |xi_D| <= 1; sum c_j < 1 and |xi_D| = 1  =>  sum c_j (1 - cos k delta_j) = 0 and sum c_j sin k delta_j = 0
+Law A: Xi(x,t+1) - Xi(x,t) = -sum_j c_j (Xi(x+delta_j,t) - Xi(x,t)), c_j >= 0: xi_A = 1 - sum c_j (e^{i k delta_j} - 1) = A - iB, A = 1 + sum c_j (1 - cos k delta_j) >= 1, |xi_A| >= 1; |xi_A| = 1 <=> A = 1 and B = 0
+'diffusionAmplifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'diffusion_sqNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'diffusion_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'diffusion_contractive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'diffusion_modulusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'antiDiffusionAmplifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'antiDiffusion_sqNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'antiDiffusion_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'antiDiffusion_modulusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+cone_check.py (cone_check_corr.out; exit 0):
+AMPLIFIER D symmetric two-site c=(0.5,0.5) d=(1,-1) sum=1: max deviation 0.0e+00 PASS
+AMPLIFIER D asymmetric c=(0.6,0.3) d=(1,2) sum=0.9: max deviation 1.1e-16 PASS
+AMPLIFIER D random 5-site nonnegative sum=0.95: max deviation 1.1e-16 PASS
+D boundary sum=1, k=pi: xi = -1.0000, |xi| = 1.000000, sum c(1-cos) = 2.0000  (modulus one WITHOUT A'=1: strict hypothesis necessary) OK
+AMPLIFIER A symmetric two-site c=(1,1) d=(1,-1): max deviation 0.0e+00 PASS
+AMPLIFIER A asymmetric c=(1,0.5) d=(1,2): max deviation 1.8e-15 PASS
+AMPLIFIER A random 5-site nonnegative: max deviation 7.1e-15 PASS
+NEGATIVE_CONTROL law D with sum c = 2 (c=(1,1)): max(|xi|-1) = +2.000 (bound |xi|<=1 must FAIL here) OK
+NEGATIVE_CONTROL law A negative weights c=(-0.5,-0.5): min(|xi|-1) = -0.990 (bound must FAIL here) OK
+Correction note: the earlier module (commits 3675474..94b7eb3) stated law D in its header but proved the amplifier of law A (xi = 1 - sum c_j (e^{i k delta_j} - 1), A >= 1). N9 source (d4_kandidaten_machine.py lines 24-26): omega = +i*a1*(2-2 cos k dx)/dt with ansatz exp(i(omega t - kx)), i.e. d_t Xi = +alpha Laplace Xi = law D. Finding: ChatGPT review 04.12.2026 (P0), adjudicated by direct substitution into each law. For symmetric weights c=(1/2,1/2), delta=(1,-1): xi_D = cos k (damped), xi_A = 2 - cos k (growing).
+Independent model review (review.py role B, packet review-packet-2.json): NOT_REVIEWED -- main/fallback-0 privacy_local_only (no cloud), fallback-1 qwen3.8:27b and fallback-2 gemma4:12b gpu_blocked (ValueError in worker). Claims A/B rest on the Lean kernel check above, claim C on the numerical runs below.
+
+== 04.12.2026 RH: korrigierte Doppelpol-Residuen (mellin_bilinear.py; Faktor 2 vor zeta''(rho)/zeta'(rho)^3 entfernt; Nachprüfung RH_GRENZEN.md; Gegenkontrolle Res 1/(t+t^2)^2 = -2)
+29 zeros (gamma <= 100), dps 30 (mellin_bilinear_corr.out; exit 0):
+   X=10^4: sqrt(X)F(X) measured = -0.0464   full residues = -0.0464   log X term alone = -0.0413   ratio measured/full = +1.000
+   X=10^5: sqrt(X)F(X) measured = -0.0008   full residues = -0.0008   log X term alone = -0.0023   ratio measured/full = +0.993
+   X=10^6: sqrt(X)F(X) measured = +0.0550   full residues = +0.0550   log X term alone = +0.0499   ratio measured/full = +1.000
+79 zeros (gamma <= 200) (mellin_bilinear_corr79.out; exit 0):
+   X=10^4: measured -0.0464   full residues -0.0464   ratio +1.000
+   X=10^5: measured -0.0008   full residues -0.0008   ratio +1.000
+   X=10^6: measured +0.0550   full residues +0.0550   ratio +1.000
+(earlier formula with factor 2: ratios 0.934 / 28.9 / 0.945 -- superseded; the "6 %" reading is withdrawn)

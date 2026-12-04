@@ -89,7 +89,7 @@ Der unverwogene Anteil (a = 1) des signierten Producers ist über die Mellin-Dar
 
 ## ParityIndicator.lean (04.12.2026, 3 Deklarationen, kernel-geprüft)
 
-`neg_one_pow_parity` ((−1)^n nach Parität aus pow_mul/pow_two/pow_succ), `parity_indicator` (auf quadratfreien a, b ist (1+μ(a)μ(b))/2 exakt der Indikator „Ω(a)+Ω(b) gerade"), `even_class_decomp` (endliche Summe über die gerade Klasse = Mittel aus vorzeichenloser und signierter Summe, a, b ≤ N). Nur Standard-Axiome; Replay 15 Module. Der 10⁹-Lauf von rh_consistency.py war in 25 min nicht fertig (reiner Python-Sieb); Stand bleibt 10⁸.
+`neg_one_pow_parity` ((−1)^n nach Parität aus pow_mul/pow_two/pow_succ), `parity_indicator` (auf quadratfreien a, b ist (1+μ(a)μ(b))/2 exakt der Indikator „Ω(a)+Ω(b) gerade"), `even_class_decomp` (endliche Summe über die gerade Klasse = Mittel aus vorzeichenloser und signierter Summe, a, b ≤ N). Nur Standard-Axiome; Replay 16 Module. Der 10⁹-Lauf von rh_consistency.py war in 25 min nicht fertig (reiner Python-Sieb); Stand bleibt 10⁸.
 
 ## Multilinear.lean (04.12.2026, 2 Deklarationen, kernel-geprüft)
 

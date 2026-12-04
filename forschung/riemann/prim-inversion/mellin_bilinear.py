@@ -1,9 +1,9 @@
 """Signed BILINEAR Moebius sum with smooth weight, full box: F(X) = sum_{a,b} mu(a)mu(b)/(ab) K(ab/X)
    = sum_n (mu*mu)(n)/n K(n/X),  (mu*mu) Dirichlet convolution (Dirichlet series 1/zeta(s)^2).
 Mellin: F(X) = (1/2 pi i) int Khat(s) X^s / zeta(1+s)^2 ds  ->  double poles at s = rho-1:
-   Res = [Khat'(s) + Khat(s) log X] X^s / zeta'(rho)^2  -  2 Khat(s) X^s zeta''(rho)/zeta'(rho)^3   at s = rho-1.
-Under RH: sqrt(X) F(X) ~= 2 Re sum_{0<gamma<=T} Res(rho) * sqrt(X)  — the log X term comes from the DOUBLE pole,
-so the full bilinear signed sum is of size X^-1/2 * log X * (bounded oscillation): the "critical" order with C = 1.
+   At a SIMPLE zero rho: Res = [Khat'(s) + Khat(s) log X] X^s / zeta'(rho)^2 - Khat(s) X^s zeta''(rho)/zeta'(rho)^3 at s = rho-1.
+The log term belongs to one local residue. This finite, normalized critical-line sum has no certified tail bound;
+neither simplicity of all zeros nor any uniform asymptotic estimate follows from this calculation.
 CPU only (GPU twin blocked by nvcc/glibc); convolution cost O(X log X)."""
 import math, sys
 import numpy as np
@@ -47,7 +47,7 @@ if __name__ == '__main__':
             z1 = mp.diff(mp.zeta, rho); z2 = mp.diff(mp.zeta, rho, n=2)
             g = zs * mp.exp(1j * mp.im(rho) * mp.log(X)); gp = (zsp + zs * mp.log(X)) * mp.exp(1j * mp.im(rho) * mp.log(X))
             lead += zs * mp.log(X) * mp.exp(1j * mp.im(rho) * mp.log(X)) / z1 ** 2          # log X term alone (double pole)
-            acc += gp / z1 ** 2 - 2 * g * z2 / z1 ** 3                           # full residue
+            acc += gp / z1 ** 2 - g * z2 / z1 ** 3  # (zeta(rho+t)/t)' at t=0 is z2/2
         pred = 2 * mp.re(acc); pred_lead = 2 * mp.re(lead)
         pred = 2 * mp.re(acc)
         print(f'   X=10^{gx}: sqrt(X)F(X) measured = {math.sqrt(X) * F:+.4f}   full residues = {float(pred):+.4f}   log X term alone = {float(pred_lead):+.4f}   ratio measured/full = {math.sqrt(X) * F / float(pred) if abs(float(pred)) > 1e-9 else float("nan"):+.3f}   (log X = {math.log(X):.2f})')
