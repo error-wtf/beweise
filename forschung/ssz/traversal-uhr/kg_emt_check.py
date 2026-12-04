@@ -41,6 +41,18 @@ print('   -> E_min(I) = m^2 I - c I^3 with c =', sp.simplify(-sp.expand(Emin).co
 print('   mediator mass does not help: with Yukawa kernel B <= C_mu I^2 the same family gives E ~ m^2 I - c I^2 -> -infinity.')
 print('   a repulsive self-interaction + u |Psi|^4 (u>0) adds u I^2 q_F/L^3 which dominates for L -> 0: candidate stabiliser,')
 print('   but it is NOT part of the proposed action and must come from the segment dynamics (open).')
+print('== 4b. does a repulsive +u|Psi|^4 term cure the collapse?  same family, + u I^2 q_F/L^3')
+u_, qF, lam_ = sp.symbols('u q_F ell', positive=True)
+f_L = I_ * tF / L ** 2 - I_ ** 2 * bF / (8 * sp.pi * L) + u_ * I_ ** 2 * qF / L ** 3
+# large-I scaling L = I^(1/3) ell: dominant balance of -I^2/L against u I^2/L^3
+fs = sp.simplify(f_L.subs(L, I_ ** sp.Rational(1, 3) * lam_))
+b = bF / (8 * sp.pi)
+ell_star = sp.sqrt(3 * u_ * qF / b)
+fmin = sp.simplify(fs.subs(lam_, ell_star))
+print('   f(I,L) =', f_L, ' with L = I^(1/3) ell:', sp.expand(fs))
+print('   optimum ell* = sqrt(3 u q_F/b) =', ell_star, ' -> f_min =', sp.simplify(fmin), ' with coefficient of I^(5/3):', sp.simplify(fmin / I_ ** sp.Rational(5, 3)), ' (negative) => E_min(I) ~ m^2 I - c I^(5/3) -> -infinity')
+print('   => |Psi|^4 stabilises small I (L -> 0 is forbidden) but NOT the large-I (omega -> 0) direction; bounded below only on the')
+print('      bound-state sector omega in [m/2, m] where I = N/(2 omega) <= N/m, i.e. I is bounded (there E >= m^2 I + f_min(I) is finite).')
 print('== 5. walk -> Klein-Gordon dictionary (TraversalClock): omega^2 = theta(Xi)^2/eps^2 + c_low^2 k^2, m_eff(Xi) = theta(Xi)/eps')
 th, th0, dth, eps, dXi = sp.symbols('theta theta0 dtheta eps dXi', positive=True)
 print('   m_eff^2(Xi) = theta(Xi)^2/eps^2 = theta0^2/eps^2 + 2 theta0 dtheta/eps^2 + ...  <=>  m^2 - g Xi  with  g = -(2 theta0/eps^2) (dtheta/dXi)')

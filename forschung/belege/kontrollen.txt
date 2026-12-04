@@ -122,3 +122,24 @@ fixed-charge family: E(I,L) = -I**2*b_F/(8*pi*L) + I*m**2 + I*t_F/L**2  minimise
 == 5. walk -> Klein-Gordon dictionary (TraversalClock): omega^2 = theta(Xi)^2/eps^2 + c_low^2 k^2, m_eff(Xi) = theta(Xi)/eps
    m_eff^2(Xi) = theta(Xi)^2/eps^2 = theta0^2/eps^2 + 2 theta0 dtheta/eps^2 + ...  <=>  m^2 - g Xi  with  g = -(2 theta0/eps^2) (dtheta/dXi)
    => the Xi-dependent coin angle IS the mass coupling of the Klein-Gordon field; the no-go m_g/m_i = theta cot theta <= 1 concerns the pure rest-energy coupling.
+
+== 04.12.2026 RH-Grenzen / Gegenbeispielversuch (rh_consistency.py; Sieb gegen OEIS A084237 validiert)
+M(10^4) = -23   M(x)/sqrt(x) = -0.2300
+M(10^5) = -48   M(x)/sqrt(x) = -0.1518
+M(10^6) = 212   M(x)/sqrt(x) = +0.2120
+M(10^7) = 1037   M(x)/sqrt(x) = +0.3279
+M(10^8) = 1928   M(x)/sqrt(x) = +0.1928
+== S(X) = sum_b mu(b)/b K(b/X), b in [X,2X]: sqrt(X)*S(X) bounded under RH
+X=10^4: sqrt(X)*S(X) = -0.1663   (trivial bound sqrt(X)*log2 = 69.3)
+X=10^5: sqrt(X)*S(X) = +0.0487   (trivial bound sqrt(X)*log2 = 219.2)
+X=10^6: sqrt(X)*S(X) = +0.1304   (trivial bound sqrt(X)*log2 = 693.1)
+X=10^7: sqrt(X)*S(X) = +0.1256   (trivial bound sqrt(X)*log2 = 2191.9)
+X=10^8: sqrt(X)*S(X) = +0.0053   (trivial bound sqrt(X)*log2 = 6931.5)
+
+== 04.12.2026 KG-EMT Ergaenzung 4b (kg_emt_check.py; symbolisch)
+== 4b. does a repulsive +u|Psi|^4 term cure the collapse?  same family, + u I^2 q_F/L^3
+   f(I,L) = -I**2*b_F/(8*pi*L) + I**2*q_F*u/L**3 + I*t_F/L**2  with L = I^(1/3) ell: -I**(5/3)*b_F/(8*pi*ell) + I**(1/3)*t_F/ell**2 + I*q_F*u/ell**3
+   optimum ell* = sqrt(3 u q_F/b) = 2*sqrt(6)*sqrt(pi)*sqrt(q_F)*sqrt(u)/sqrt(b_F)  -> f_min = (12*pi**(3/2)*I**(1/3)*b_F*sqrt(q_F)*t_F*sqrt(u) - sqrt(6)*pi*b_F**(3/2)*q_F*u*(3*I**(5/3) - I))/(288*pi**(5/2)*q_F**(3/2)*u**(3/2))  with coefficient of I^(5/3): (12*pi**(3/2)*I**(1/3)*b_F*sqrt(q_F)*t_F*sqrt(u) - sqrt(6)*pi*b_F**(3/2)*q_F*u*(3*I**(5/3) - I))/(288*pi**(5/2)*I**(5/3)*q_F**(3/2)*u**(3/2))  (negative) => E_min(I) ~ m^2 I - c I^(5/3) -> -infinity
+   => |Psi|^4 stabilises small I (L -> 0 is forbidden) but NOT the large-I (omega -> 0) direction; bounded below only on the
+      bound-state sector omega in [m/2, m] where I = N/(2 omega) <= N/m, i.e. I is bounded (there E >= m^2 I + f_min(I) is finite).
+== 5. walk -> Klein-Gordon dictionary (TraversalClock): omega^2 = theta(Xi)^2/eps^2 + c_low^2 k^2, m_eff(Xi) = theta(Xi)/eps

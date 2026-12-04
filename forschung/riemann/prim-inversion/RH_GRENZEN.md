@@ -1,0 +1,33 @@
+# RH-Grenzen: Was der signierte Producer unconditional hergibt und wo RH exactly beginnt
+
+Stand 04.12.2026. Papierargumente (Label [HERGELEITET, Papier]) mit numerischem Gegenstück (rh_consistency.py, Label [KONTROLLIERT]); nichts davon ist in Lean formalisiert.
+
+## 1. Der unverwogene Anteil ist äquivalent zu RH [HERGELEITET, Papier]
+
+Im signierten Producer T_W(X) = −Σ_{a,b} μ(a)μ(b)/(ab)·K(ab/X) betrachte man den Anteil a = 1:
+S(X) = Σ_b μ(b)/b·K(b/X). Mellin-Transformation (Σ μ(n)/n^s = 1/ζ(s), K glatt mit kompakt getragenem Mellin-Integral in einem Streifen):
+
+    S(X) = (1/2πi) ∫ (1/ζ(s+1))·X^s·K̂(1−s) ds   →   Verschiebung über die Nullstellen ρ von ζ:  S(X) = Σ_ρ c_ρ X^{ρ−1} + Rest,
+
+mit c_ρ = K̂(1−(ρ−1))/ζ′(ρ)-Termen. Gilt |S(X)| ≪ X^{−1/2}·log^C X für JEDE solche Glöcke K, so folgt Re ρ ≤ 1/2 für jede Nullstelle mit K̂(−ρ) ≠ 0 (sonst würde der Term X^{ρ−1} die Schranke für X → ∞ verletzen), also RH. Umgekehrt gibt RH (Re ρ = 1/2) die Schranke X^{−1/2} mal einer über die Nullstellen summierten Konstanten. Deshalb ist die für den Transfer benötigte Größenordnung X^{−1/2}log^C X im unverwogenen Anteil GENAU RH — nicht mehr und nicht weniger. Ein „vollständiger Beweis" des signierten Producers wäre ein RH-Beweis.
+
+## 2. Was unconditional beweisbar ist [HERGELEITET, Papier]
+
+Klassische Mertens-Schranke M(x) = Σ_{n≤x} μ(n) ≪ x·exp(−c√log x) (Korobov–Vinogradov-Region) und partielle Summation liefern für den inneren b-Summen jede Glöcke: Σ_{b∈[X/a,2X/a]} μ(b)/b·K(ab/X) ≪ exp(−c′√log X)·polylog, und damit für die ausgeglichene Box (a, b ≤ 2√(2X)):
+
+    T_W(X) ≪ log X · exp(−c″√log X)   [unconditional].
+
+Das ist schwächer als X^{−1/2}log^C = exp(−½log X + C log log X); die Lücke zwischen exp(−c√log X) und exp(−½log X) ist genau die Lücke zwischen der klassischen Mertens-Schranke und M(x) ≪ x^{1/2+ε} (RH-äquivalent). Die Paritätsauslöschung ist also keine unabhängige technische Hürde, sie misst dieselbe Nullstellenstruktur.
+
+## 3. Numerischer Gegenbeispielversuch [KONTROLLIERT]
+
+S(X) für die Glöcke K(u) = exp(−((u−1,5)/0,18)²) auf [1,2], Sieb bis 2·10⁸ (Sieb validiert: M(10⁴) = −23, M(10⁵) = −48, M(10⁶) = 212, M(10⁷) = 1037, M(10⁸) = 1928 — Übereinstimmung mit OEIS A084237; ein erster Sieblauf hatte einen Indexfehler und war durch die falschen M-Werte sofort entlarvt):
+
+    √X·S(X) = −0,166, +0,049, +0,130, +0,126, +0,005   für X = 10⁴ … 10⁸   (triviale Schranke √X·log 2 ≈ 69 … 6931).
+
+Kein Anzeichen von Wachstum — konsistent mit RH bis 10⁸, aber kein Beweis (eine Nullstelle mit Re ρ > 1/2 müsste sich erst bei viel größeren X als X^{θ−1/2}-Wachstum zeigen; |M(x)|/√x bleibt hier unter 0,33).
+
+## 4. Konsequenz für den Arbeitsauftrag
+
+- „RH vollständig beweisen" ist über diese Route nicht erreichbar, ohne RH selbst zu beweisen (Abschnitt 1). Der erzielte Stand: exakte Positive-Transport-Identitäten kernel-geprüft; Diagonale/Rest, Vaughan-Identität, Paritätszerlegung exakt; Größenordnung X^{−1/2} numerisch lokalisiert und als scharf erwiesen; unconditional nur exp(−c√log X).
+- Was konkret offen bleibt und nicht RH-äquivalent ist: die Transferkette vom Producer zu einem RH-äquivalenten Endpunkt (Rechtecke, Rundung, kleine Y) — Papierstand in ENDPUNKT.md — und die Frage, ob die ausgeglichene Box (Typ II) eine schwächere als RH-äquivalente Aussage erlaubt (in der Literatur nicht bekannt; hier nicht untersucht).
