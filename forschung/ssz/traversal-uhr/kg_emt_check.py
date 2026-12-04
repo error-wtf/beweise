@@ -99,3 +99,9 @@ Ew = (2 * om ** 2 + m ** 2) * N_ / (3 * om)
 print('   branch slope at fixed N: dE/domega =', sp.simplify(sp.diff(Ew, om)), '  -> sign change at omega = m/sqrt(2): negative below, positive above (slope criteria such as Vakhitov-Kolokolov are literature, NOT checked here)')
 print('   open: shape perturbations, second variation of the full functional, dynamic (time-dependent) stability.')
 
+print('== 9. Model A dilation virial identity (symbolic): 2T = 3 int [V(u) - u V\'(u)], u = f^2')
+u_ = sp.symbols('u', positive=True)
+V_ = -g * kap * u_ ** 2 / (1 + kapP * u_)
+print('   V(u) - u V\'(u) =', sp.simplify(V_ - u_ * sp.diff(V_, u_)), '  (= g kappa u^2/(1+kappa\' u)^2 > 0)  [HERGELEITET]')
+print('   numeric check in modelA_variational.py: holds to 1e-8 at the interior minima (N >= 1000, g kappa/(m^2 kappa\') >= 0.9)')
+

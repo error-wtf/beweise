@@ -59,6 +59,17 @@ Modellstatus: Hypothese mit exakt durchgerechneten Konsequenzen; die Antwortfunk
 
 Ladungserhaltende Familie f_L = L^{−3/2}f(·/L) (I fest): E(L) = (ω²+m²)I + T/L² − B/(2L) (Vermittlerenergie B/2 plus Kopplung −B, Skalierungsgrad 1 der Choquard-Wechselwirkung). dE/dL|₁ = B/2 − 2T = 0 ist exakt die Virialidentität B = 4T; d²E/dL²|₁ = 6T − B = 2T > 0: die stationäre Choquard-Lösung ist ein lokales Minimum entlang des Dilatationsmodus. Zweigsteigung bei festem N: dE/dω = N(2ω²−m²)/(3ω²) — Vorzeichenwechsel bei ω = m/√2 (unterhalb negativ, oberhalb positiv); Slope-Kriterien (Vakhitov–Kolokolov) sind Literatur und hier nicht geprüft. Offen: Formstörungen, zweite Variation des vollen Funktionals, zeitabhängige Stabilität.
 
+## 9. Modell A hat gebundene Zustände — Variationsfamilie und Virialidentität [HERGELEITET + KONTROLLIERT, modelA_variational.py]
+
+Dilatations-Virialidentität für ein Potential V(u) (u = f²) aus der Stationarität entlang f_L = L^{−3/2}f(·/L): **2T = 3∫[V(u) − uV′(u)]**; für Modell A ist V − uV′ = gκu²/(1+κ′u)² > 0. Gauß-Familie f² = A e^{−r²/L²}, A = I/(π^{3/2}L³), I = N/(2ω), ω = 0,8m, m = κ = κ′ = 1, Goldener Schnitt über L:
+
+    N = 1, 100: kein inneres Minimum (E → freier Wert 1,0253·N; Wechselwirkung zu schwach)
+    N = 1000, g = 0,9/0,99/0,999: L_min = 2,46/2,38/2,37; E_min/N = 0,830/0,795/0,791 < m = 1 (Bindung 17–21 %)
+    N = 10000, g = 0,5/0,9/0,99/0,999: L_min = 3,87/3,26/3,17/3,16; E_min/N = 0,846/0,645/0,598/0,593 (Bindung 15–41 %)
+    Virialidentität an allen inneren Minima erfüllt auf |Δ|/2T ≤ 9·10⁻⁸.
+
+Damit hat Modell A (Ξ = κu/(1+κ′u), beschränkt für gκ ≤ m²κ′) in der Variationsfamilie gebundene, gegen den Dilatationsmodus stabile Zustände oberhalb einer kritischen Ladung (hier zwischen 100 und 1000 Segmenten bei diesen Einheiten) — konsistent mit der Struktur selbstanziehender Systeme (kritische Ladung, §2 Zusatz). Kein Existenzsatz (nur Variationsfamilie, fester ω, Gauß-Ansatz); keine volle zweite Variation.
+
 ## 4. Nicht geleistet
 
 Existenzsatz für den stationären Zweig, zweite Variation (dynamische Stabilität), Herleitung der Quellgleichung und des Stabilisators aus der Segmentdynamik, universelle metrische Kopplung (SSZ-04), Geometrie (SSZ-05). Korpus-Recherche (physics MCP): Klein-Gordon nur als Lehrbuchmaterial (Likharev; MIT 8.701), keine Hartree-/Choquard-relativistischen SSZ-Quellen; Lorentz-invariante Wirkung nur in Wills GR-Referenz.
