@@ -41,6 +41,20 @@ Unter einer konstanten Verschiebung δΞ des Vermittlers:
 
 84+ Treffer unter ~/physics. Befund: (i) `SSZ_ACTION_ANALYSIS_V1/ACTION_REPORT.md` (13.10., Auftrag Carmen): „Der gesamte Korpus enthält KEINE Variationsableitung von Ξ: kein Lagrangian für Ξ, keine Euler-Lagrange-Gleichung" — Wirkungslücke = offenes Theorieproblem Nr. 1. (ii) `SSZ_SPECTRAL_SELECTION_20261016/HISTORICAL_LAGRANGE_FOLLOWUP.md` (16.10.): historische §16.1-Wirkung (Einstein-Hilbert + statischer Skalar, Ξ metrisch gekoppelt) → unabhängige EL-Rechnung: reeller statischer Skalar im Materievakuum bei A > 0 erzwingt Ψ′ = 0; der Dreiklang Wirkung + reziproke Metrik + nichtkonstanter statischer Skalar ist ausgeschlossen. (iii) P5-Freeze: Horndeski/SVT-Wirkung mit reduziertem Lagrange-Funktional und statischer EL-Variation (`COVARIANT_FOLLOWUP.md`, `derive_svt_reduced_action.py`) — kovariant, aber Ξ dort kein Klein-Gordon-Quellfeld. (iv) KEIN Treffer zu Klein-Gordon-Choquard/Hartree-Quellwirkung vor dem 04.12. — das Modell in LAUE_KONSISTENZ.md/KG_EMT.md ist der erste Ansatz einer Quellenwirkung für Ξ im Korpus. Konsequenz: Herkunft der Quellgleichung, Stabilisator und Spur-Kopplung sind im Korpus nicht vorgeprägt und müssen aus der Segmentdynamik kommen.
 
+## 7. Modell A: algebraisches Ξ aus der Segmentbelegung [HERGELEITET aus Modellannahmen; Zahlen sympy]
+
+Wenn Ξ kein unabhängiges Feld ist, sondern die lokale Belegung der Segmente (der Walk trägt pro Segment höchstens die Wahrscheinlichkeit 1 — Unitarität), dann ist die einfachste Antwortfunktion mit Sättigung
+
+    Ξ = κ|Ψ|²/(1+κ′|Ψ|²)  ≤  κ/κ′   (Linear response κ|Ψ|² für kleine Amplituden, Sättigung κ/κ′).
+
+Folgen (alle exakt):
+- D = 1/(1+Ξ) ≥ 1/(1+κ/κ′) > 0 für JEDDE Amplitude — keine Horizonte, keine Zentrumsingularität der Quelle.
+- Wechselwirkungsenergie V = −gΞ|Ψ|² = −gκ|Ψ|⁴/(1+κ′|Ψ|²) mit −V ≤ (gκ/κ′)|Ψ|² ⇒ E ≥ (ω²+m²)I + T − (gκ/κ′)I ≥ (m² − gκ/κ′)I. **Beschränkt nach unten (E ≥ 0) genau dann, wenn gκ ≤ m²κ′.** Der Kollaps aus §2 ist allein durch die Sättigung abgeschaltet (κ′ → 0 gibt ihn als λ³ zurück).
+- Die skalierende Familie bestätigt das: der Integrand strebt gegen −(gκ/κ′)F² statt −∞.
+- Kopplung: Ξ antwortet auf |Ψ|², nicht auf die Energiedichte; E/I = 2(2ω²+m²)/3 variiert mit ω, ∫Ξ ~ κI aber nicht → SSZ-03-No-Go bleibt in Modell A bestehen. Universelle Kopplung verlangt Ξ ~ Spur/Energiedichte (§5) MIT der Sättigung aus diesem Abschnitt. Beide Zutaten — Belegung (Unitarität) und Aktivität (Energie) — müssen aus dem Walk kommen; das ist die präzise Form der offenen Herleitung.
+
+Modellstatus: Hypothese mit exakt durchgerechneten Konsequenzen; die Antwortfunktion ist nicht aus der Segmentdynamik hergeleitet, sondern als plausibelste Sättigungsform gesetzt [OFFEN].
+
 ## 4. Nicht geleistet
 
 Existenzsatz für den stationären Zweig, zweite Variation (dynamische Stabilität), Herleitung der Quellgleichung und des Stabilisators aus der Segmentdynamik, universelle metrische Kopplung (SSZ-04), Geometrie (SSZ-05). Korpus-Recherche (physics MCP): Klein-Gordon nur als Lehrbuchmaterial (Likharev; MIT 8.701), keine Hartree-/Choquard-relativistischen SSZ-Quellen; Lorentz-invariante Wirkung nur in Wills GR-Referenz.

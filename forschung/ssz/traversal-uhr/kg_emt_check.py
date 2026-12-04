@@ -70,3 +70,21 @@ dm, dp, dX_, Ps, Xi_ = sp.symbols('dPsi dPsib dXi Psi Xi')
 Ttrace = sp.simplify(2 * dm * dp + 2 * dX_ ** 2 + 4 * (-dm * dp - m ** 2 * Ps ** 2 + g * Xi_ * Ps ** 2 - sp.Rational(1, 2) * dX_ ** 2))
 print('   trace of the KG-Choquard EMT: T^mu_mu =', Ttrace, '  (= -2 dPsi*.dPsi - 4 m^2 |Psi|^2 + 4 g Xi |Psi|^2); its integral is -E.')
 
+print('== 7. Model A: algebraic Xi = segment occupancy (no independent mediator)')
+kap, kapP = sp.symbols('kappa kappap', positive=True)
+u = sp.symbols('u', positive=True)            # u = |Psi|^2
+XiA = kap * u / (1 + kapP * u)
+V = -g * XiA * u                               # interaction energy density  (- L_int)
+print('   Xi(|Psi|^2) = kappa u/(1+kappap u) <= kappa/kappap  ->  D = 1/(1+Xi) >= 1/(1+kappa/kappap) > 0 : no horizon for any amplitude [HERGELEITET]')
+print('   V(u) = -g kappa u^2/(1+kappap u);  bound  -V(u) <= (g kappa/kappap) u  <=>  u^2/(1+kappap u) <= u/kappap  :', sp.simplify(u / kapP - u ** 2 / (1 + kapP * u)) , ' >= 0')
+print('   => E >= (omega^2 + m^2) I + T - (g kappa/kappap) I >= (m^2 - g kappa/kappap) I  : bounded below (E >= 0) iff g kappa <= m^2 kappap')
+# exact scaling of the saturated interaction under the charge-preserving family f_L = sqrt(I/V) F(x/L), L = lambda^-1: |Psi_L|^2 = lambda^3 F^2
+lam_ = sp.symbols('lambda', positive=True)
+F2 = sp.symbols('F2', positive=True)
+intV = sp.simplify(-g * kap * lam_ ** 3 * F2 ** 2 / (1 + kapP * lam_ ** 3 * F2) )    # integrand after the change of variables (dx = lambda^-3 dX)
+print('   saturated interaction along the scaling family: integrand ->', sp.simplify(sp.limit(intV, lam_, sp.oo)), ' as lambda -> infinity  (= -(g kappa/kappap) F^2 : bounded)')
+print('   quartic limit kappap -> 0:', sp.simplify(sp.limit(intV, kapP, 0)), ' ~ lambda^3 : the unbounded collapse of section 2 is switched off by the saturation term alone')
+print('   coupling: Xi responds to u = |Psi|^2, so the metric source is NOT the energy density; m_g/m_i varies with omega (SSZ-03 No-Go persists in Model A)')
+print('      E/I = 2(2 omega^2 + m^2)/3 versus int Xi ~ kappa I for weak fields  ->  universal coupling needs Xi ~ energy density, i.e. the trace coupling of section 5,')
+print('      with the saturation of this section as the boundedness mechanism. Both ingredients must come from the walk: occupancy (unitarity) and activity (energy).')
+
