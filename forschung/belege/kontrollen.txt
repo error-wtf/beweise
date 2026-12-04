@@ -143,3 +143,14 @@ X=10^8: sqrt(X)*S(X) = +0.0053   (trivial bound sqrt(X)*log2 = 6931.5)
    => |Psi|^4 stabilises small I (L -> 0 is forbidden) but NOT the large-I (omega -> 0) direction; bounded below only on the
       bound-state sector omega in [m/2, m] where I = N/(2 omega) <= N/m, i.e. I is bounded (there E >= m^2 I + f_min(I) is finite).
 == 5. walk -> Klein-Gordon dictionary (TraversalClock): omega^2 = theta(Xi)^2/eps^2 + c_low^2 k^2, m_eff(Xi) = theta(Xi)/eps
+
+== 04.12.2026 KG-EMT Teil 6: universelle Kopplung / Spur (kg_emt_check.py; symbolisch)
+== 6. universal coupling: mediator coupled to |Psi|^2 versus coupled to the trace of the total EMT
+   coupling g*Xi*|Psi|^2 under a uniform shift dXi: dE = -g dXi * I  -> relative to E: 3/(2*(2*omega/m**2 + 1))
+      omega/m = 3/5: E/(m^2 I) = 1.1467  (|Psi|^2-coupling misses E by -14.7 %)
+      omega/m = 4/5: E/(m^2 I) = 1.5200  (|Psi|^2-coupling misses E by -52.0 %)
+      omega/m = 9/10: E/(m^2 I) = 1.7467  (|Psi|^2-coupling misses E by -74.7 %)
+      omega/m = 1: E/(m^2 I) = 2.0000  (|Psi|^2-coupling misses E by -100.0 %)
+   coupling (g/2)*Xi*T^mu_mu instead: dE = -(g/2) dXi * int T^mu_mu = +(g/2) dXi * E  (int T^mu_mu = -E + int sum_i T_ii = -E by Laue)
+      -> every energy scales by the same factor (1 + (g/2) dXi): universality is EXACTLY the trace coupling (covariant choice).
+   trace of the KG-Choquard EMT: T^mu_mu = 4*Psi**2*Xi*g - 4*Psi**2*m**2 - 2*dPsi*dPsib   (= -2 dPsi*.dPsi - 4 m^2 |Psi|^2 + 4 g Xi |Psi|^2); its integral is -E.
