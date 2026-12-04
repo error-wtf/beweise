@@ -48,6 +48,25 @@ theorem even_class_decomp (N : ℕ) (w : ℕ → ℕ → ℚ) :
       fun hc => hab ⟨hc.1, hc.2.1⟩
     rw [if_neg hab', if_neg hab]
 
+/-- Alle Faktorisierungen eines quadratfreien n tragen dasselbe Vorzeichen: μ(d)μ(n/d) = μ(n) für jedes d ∣ n.
+Folge (Papier, box_vs_full.py): die volle Faltungssumme Σ_n (μ∗μ)(n)/n·K(n/X) und die balancierte Box
+Σ_{a,b≤H} μ(a)μ(b)/(ab)·K(ab/X) sind Summen über DIESELBEN Vorzeichen (−1)^Ω(n) mit verschiedenen
+Betragsgewichten (2^Ω(n) gegen die Anzahl balancierter Teiler von n) — die Box entfernt das Problem nicht. -/
+theorem moebius_split_sign {n : ℕ} (hn : Squarefree n) {d : ℕ} (hd : d ∣ n) :
+    moebius d * moebius (n / d) = moebius n := by
+  have hmul : d * (n / d) = n := Nat.mul_div_cancel' hd
+  have hc : d.Coprime (n / d) := (Nat.squarefree_mul_iff.mp (by rw [hmul]; exact hn)).1
+  calc moebius d * moebius (n / d) = moebius (d * (n / d)) :=
+          (isMultiplicative_moebius.map_mul_of_coprime hc).symm
+    _ = moebius n := by rw [hmul]
+
+/-- Vorzeichenform: μ(d)μ(n/d) = (−1)^Ω(n) für quadratfreies n und d ∣ n. -/
+theorem moebius_split_sign_pow {n : ℕ} (hn : Squarefree n) {d : ℕ} (hd : d ∣ n) :
+    moebius d * moebius (n / d) = (-1) ^ cardFactors n := by
+  rw [moebius_split_sign hn hd, moebius_apply_of_squarefree hn]
+
 #print axioms neg_one_pow_parity
 #print axioms parity_indicator
 #print axioms even_class_decomp
+#print axioms moebius_split_sign
+#print axioms moebius_split_sign_pow

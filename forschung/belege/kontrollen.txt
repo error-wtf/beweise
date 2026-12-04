@@ -307,3 +307,34 @@ second_order_check.py (second_order_check.out; exit 0):
 (5) continuum (paper): (omega*tau)^2/(lam*kh)^2 = 0.99240 / 0.99970 / 0.99999700 / 0.99999997 for kh = 0.5 / 0.1 / 0.01 / 0.001
 First-attempt note: the first numerical predictor of (3b) used |a + sqrt(a^2-1)| as the dominant root for a < 0 and compared with u^40 instead of u^41 -> FAIL (predicted 3.8803e-16 vs measured 3.1289e+15); corrected to max(|r1|,|r2|) and u^(n+1); physics unchanged.
 Lean iterations so-1..so-5: all compile-level (Real.sin_sq_add_cos_sq_eq_one absent in this pin -> via Real.cos_two_mul + Real.cos_add; Complex.exp_mul_I yields Complex.cos form -> push_cast + ring; Complex.conj absent -> Complex.cos_neg/sin_neg + ofReal_cos/ofReal_sin; rw [sq] hit a^2 under the sqrt -> factorisation via linear_combination with Complex.I_mul_I; left/right swapped; mul_le_one₀ deprecated -> mul_le_mul_of_nonneg_left.trans). No mathematical content changed after so-2.
+
+== 04.12.2026 Box gegen volle Summe, gleicher Glockenkern (box_vs_full.py; exit 0, 223 s; Sieb bis 4e7 gegen OEIS A084237 validiert); ParityIndicator +2 Deklarationen (pi-11.log; NANODA PASS; replay-9: 17 x NANODA PASS, 68 Deklarationen)
+'moebius_split_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'moebius_split_sign_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+   identity: for squarefree n and d | n, mu(d) mu(n/d) = mu(n) = (-1)^Omega(n) — every factorisation of a squarefree n carries the same sign
+(i) documented region (b <= B0 = 2 sqrt(2e7) = 8946, fixed sieve bound of bilinear_mu.py) vs TRUE balanced box; same bell kernel; sqrt(X)*T
+   X=1e+05: rect(a<=894,b<=8946) +0.1209   box(a,b<=894) +0.1067   full +0.4369
+   X=1e+06: rect(a<=2828,b<=8946) +0.4103   box(a,b<=2828) +0.0993   full +2.7686
+   X=1e+07: rect(a<=8944,b<=8946) +0.2811   box(a,b<=8944) +0.2820   full +2.9494
+   -> the documented "+0.12, +0.41, +0.28" are rectangle values for X <= 1e6 (b up to 10x the box bound at 1e5); true box +0.107 / +0.099 / +0.282
+(ii) log-uniform grid X in [1e6, 2e7], 400 points
+   RMS sqrt(X)*T_box  = 0.3293   lower half 0.3367  upper half 0.3216  var ratio upper/lower 0.913
+   RMS sqrt(X)*T_rect = 0.4071   lower half 0.4811  upper half 0.3163  var ratio upper/lower 0.432   (rect becomes a sub-box above 1e7)
+   RMS sqrt(X)*F      = 3.2495   lower half 3.1567  upper half 3.3396  var ratio upper/lower 1.119
+   RMS ratio full/box = 9.869   corr(F, box) = +0.982   corr(F, rect) = +0.959
+   prediction box (random-sign model): (6/pi^2) sqrt(log 8 * I2) = 0.2791   [I2 = int_1^2 K^2 u^-2 du = 0.10137]
+   prediction full (Mellin, 29 zeros gamma<=100): RMS of the log X term = sqrt(2 sum|c_gamma|^2) log X = 0.1570 * log X -> 2.404 at 4.5e6, 2.639 at 2e7
+   mechanism: F = sum_n s_n 2^Omega(n)/n K(n/X), T_box = sum_n s_n b_n/n K(n/X), s_n = (-1)^Omega(n) 1_{squarefree}, b_n = #{d|n : d<=H, n/d<=H};
+   <2^Omega> = (6/pi^2) log n + O(1) (~10 at X~4e6) vs <b_n> = 1 + log 2 ~ 1.69 (sum_{n<=x} b_n = x(1+log(H^2/x)) + O(sqrt x), H^2 = 8X; box keeps ~11% of factorisations)
+   -> same sign sum, different magnitude weight: box = same RH object, 6-10x smaller; variance growth box 0.91 (no log), full 1.12 (noisy)
+   limits: 400 points over 1.3 decades, ~20% variance-estimator uncertainty; "no log" excludes (log X)^C with C >= 1, not C = 1/2 (expected 1.08). No fitting.
+   exact representation (paper): T_H(X) = (1/2 pi i) int Khat(s) X^s D_H(s)^2 ds, D_H(s) = sum_{n<=H} mu(n) n^(-1-s) entire -> line free; RH => D_H(-1/2+it) << H^eps => T_H << X^(-1/2+2eps) C(K); converse open.
+
+== 04.12.2026 Regression: alle Kontrollskripte beider Linien neu ausgefuehrt (Scratch-Protokolle, exit codes in den .out-Dateien)
+   RH: exact.py PASS; gcd_split_check.py 6 PASS; residual_factor.py 5 PASS; support_check.py 6 PASS; small_core.py PASS (braucht das Skriptverzeichnis im sys.path — ohne -I bzw. mit PYTHONPATH aufrufen);
+       rh_consistency.py reproduziert -0.1663 / +0.0487 / +0.1304 / +0.1256 / +0.0053; mellin_zeros.py X=1e8 ratio +1.000; bilinear_mu.py Standardlauf exit 0.
+   SSZ: verify.py / neutral.py / moving.py PASS; cone_check.py 6 PASS + 2 Negativkontrollen OK; second_order_check.py 6 PASS; laue_check.py / kg_emt_check.py exit 0;
+       ball.c benoetigt FLINT (gcc ball.c -o ball -lflint -lm), Ausgabe identisch zum Protokoll vom 03.12. (0.0071506064… / 0.00011146919… / 1.7416427e-6, PASS certified intervals).
+   DEFECT FOUND + FIXED: modelA_variational.py was committed with a SyntaxError (f-string label "V-uV'" at line 51) — the committed file could not run.
+       Fixed label only ("3 int [V-u*dV]"); the computation (rhs = 3 int [V - u V']) is the derived identity (dE/dL = 0 => 2T_L = 3 int [V - u V']).
+       Re-run exit 0: interior minima reproduce kontrollen lines above EXACTLY (E_min/N +0.83029/+0.79482/+0.79121/+0.84642/+0.64471/+0.59761/+0.59287; L_min 2.46/2.38/2.37/3.87/3.26/3.17/3.16; virial |diff|/2T <= 8.9e-08).

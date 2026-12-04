@@ -48,4 +48,4 @@ if __name__ == '__main__':
             V = -g * kap * f2 ** 2 / (1 + kapP * f2)
             rhs = 3 * 4 * math.pi * np.trapezoid((V - Vp * f2) * r ** 2, r)      # 3 int [V(u) - u V'(u)]
             print(f'   N={N:7.0f} g={g:5.3f}: L_min={Lmin:6.2f}  E_min/N={Emin / N:+.5f}  m={m2:.3f}  bound={Emin < m2 * N}  '
-                  f'T/N={T / N:.5f} intV/N={intV / N:+.5f}  virial 2T={2 * T:+.4f} vs 3 int [V-uV']={rhs:+.4f}  |diff|/2T={abs(2 * T - rhs) / (2 * T):.1e}')
+                  f'T/N={T / N:.5f} intV/N={intV / N:+.5f}  virial 2T={2 * T:+.4f} vs 3 int [V-u*dV]={rhs:+.4f}  |diff|/2T={abs(2 * T - rhs) / (2 * T):.1e}')

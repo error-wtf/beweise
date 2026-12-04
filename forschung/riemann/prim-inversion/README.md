@@ -81,15 +81,36 @@ Exakte Zerlegung auf dem quadratfreien Träger: Σ_gerade = (Σ_alle + T)/2, Σ_
 
 Numerik (CPU, bilinear_mu.py; ausgeglichene Box a, b ≤ 2√(2X)): die beiden Paritätsklassen sind einzeln O(1) (in √X-Einheiten 667/667 bei 10⁸, 2109/2109 bei 10⁹), ihre signierte Differenz √X·T schwankt über vier Größenordnungen ohne Wachstum: +0,12, +0,41, +0,28, +0,006, −0,41; der nichtdiagonale Rest √X·(T − D): +0,066, +0,356, +0,228, −0,048, −0,468. Das entspricht dem Zufallszeichen-Modell (√(Anzahl)·1/X ≈ 1,2·X^{−1/2}). Folge: T_W ist von exakt der Größenordnung X^{−1/2} — die für RH benötigte Schranke X^{−1/2}log^C ist bis auf Logarithmen scharf; eine stärkere Abnahme kann es nicht geben. Was fehlt, ist der Beweis, dass die Paritätsklassen bis auf O(X^{−1/2}log^C) denselben asymptotischen Wert haben; klassische bilineare Möbius-Abschätzungen (Literaturinput, hier nicht verifiziert) liefern nur log^{−A}-Ersparnisse gegenüber O(1). Kein Fortschritt an der Schranke beansprucht; neu sind die exakte Zerlegung, der explizite Diagonalterm und die numerische Lokalisierung der wahren Größenordnung.
 
+[Nachprüfung 04.12.2026 (box_vs_full.py): Die fünf Werte +0,12, +0,41, +0,28, +0,006, −0,41 stammen aus zwei verschiedenen Summationsgebieten. Der Standardsieb von bilinear_mu.py läuft mit fester Grenze B₀ = 2√(2·10⁷) ≈ 8946 für alle X; für X = 10⁵ und 10⁶ ist das Gebiet deshalb ein Rechteck {a ≤ 2√(2X), b ≤ 8946} (bei 10⁵ reicht b bis zum Zehnfachen der Box-Grenze 894), erst ab 10⁷ (und im 10⁸/10⁹-Lauf) die echte balancierte Box. Mit demselben Glockenkern gemessen: Rechteck +0,1209 / +0,4103 / +0,2811 (reproduziert), echte Box +0,1067 / +0,0993 / +0,2820. „Ohne Wachstum" war eine Inferenz aus fünf Punkten einer fluktuierenden Größe über knapp zwei Größenordnungen (0,006 … 0,41, nicht vier); die Messung im nächsten Abschnitt ersetzt sie.]
+
+## Box gegen volle Summe: gleicher Kern, kohärente Fluktuationen (box_vs_full.py, ParityIndicator.lean, 04.12.2026)
+
+Mit EINEM Kern (Glocke K auf [1,2]) und demselben Sieb (gegen OEIS A084237 validiert) über ein logarithmisch äquidistantes Gitter von 400 X ∈ [10⁶, 2·10⁷] [KONTROLLIERT]:
+
+    RMS √X·T_box (a,b ≤ 2√(2X))  = 0,329   (untere/obere Hälfte 0,337 / 0,322, Varianzverhältnis 0,91)
+    RMS √X·T_rect (b ≤ 8946)     = 0,407   (0,481 / 0,316, Verhältnis 0,43 — das Rechteck wird oberhalb 10⁷ zur Teil-Box)
+    RMS √X·F (volle Faltung)     = 3,249   (3,157 / 3,340, Verhältnis 1,12)
+    RMS full/box = 9,87;   corr(F, box) = +0,982;   corr(F, rect) = +0,959
+    Vorhersagen: Box (Zufallszeichen-Modell) (6/π²)·√(log 8 · I₂) = 0,279 [I₂ = ∫₁²K²u⁻²du = 0,1014];
+                 voll (Mellin, 29 Nullstellen γ ≤ 100): RMS des log-X-Terms = 0,157·log X = 2,40 bei 4,5·10⁶, 2,64 bei 2·10⁷.
+
+Beobachtung: Die Box hat ≈ 1 % der Varianz der vollen Summe, aber ihre Fluktuation als Funktion von X ist zu 98 % mit ihr korreliert. Das ist kein Zufalls-Teilsummen-Verhalten (das gäbe corr ≈ 0,1).
+
+Mechanismus [HERGELEITET, exakte Identität, kernel-geprüft]: Für quadratfreies n tragen alle Faktorisierungen n = ab dasselbe Vorzeichen, μ(a)μ(b) = μ(n) = (−1)^Ω(n) (`moebius_split_sign`, `moebius_split_sign_pow` in ParityIndicator.lean). Nichtquadratfreies n trägt in beiden Summen null. Also gilt mit s_n = (−1)^Ω(n)·1_{n quadratfrei}: F = Σ_n s_n·2^Ω(n)/n·K(n/X) und T_box = Σ_n s_n·b_n(n)/n·K(n/X) mit b_n = #{d ∣ n : d ≤ H, n/d ≤ H} ∈ [0, 2^Ω(n)], der Zahl balancierter Teiler. Beide Summen laufen über dieselben „zufälligen" Vorzeichen s_n und unterscheiden sich nur im Betragsgewicht: ⟨2^Ω(n)⟩ = (6/π²)log n + O(1) (≈ 10 für X ~ 4·10⁶) gegen ⟨b_n⟩ = 1 + log 2 ≈ 1,69 (Teilerabzählung Σ_{n≤x} b_n = x(1 + log(H²/x)) + O(√x) mit H² = 8X; die Box behält ≈ 11 % der Faktorisierungen). Das erklärt das Verhältnis der Mittel ≈ 6 und das der zweiten Momente ≈ 10 (gemessen 9,87 in RMS), die Korrelation nahe 1 und das log X der vollen Summe als Mittel von 2^Ω(n) — nicht als eigenständiger Pol-Effekt. Konsequenz: Die balancierte Box ist dasselbe RH-Objekt wie die volle Summe, nur um einen Faktor ≈ 6–10 im Betrag kleiner; die Beschränkung auf balancierte Faktorisierungen vereinfacht das Vorzeichenproblem nicht. Das verschärft RH_GRENZEN §2 („Paritätsauslöschung misst dieselbe Nullstellenstruktur").
+
+Exakte Darstellung [HERGELEITET, Papier]: Für jede Boxgrenze H und K ∈ C_c^∞((1,2)) ist T_H(X) = Σ_{a,b≤H} μ(a)μ(b)/(ab)K(ab/X) = (1/2πi)∫ K̂(s)X^s·D_H(s)² ds mit D_H(s) = Σ_{n≤H} μ(n)n^{−1−s} (endliche Summen, Vertauschung trivial bei Re s > 0; D_H ist ganz und K̂ fällt schnell, also ist die Integrationslinie frei wählbar). Bei Re s = −½: √X·T_H = (1/2π)∫K̂(−½+it)X^{it}D_H(−½−it)²dt. RH ⇒ D_H(−½+it) ≪_ε H^ε (partielle Summation aus M(y) ≪ y^{1/2+ε}) ⇒ T_H(X) ≪_ε X^{−1/2+2ε}·C(K) für H ≍ √X. Die Umkehrung ist offen: die Box-Schranke ist eine gewichtete L¹-Bedingung an das getwistete Mertens-Dirichlet-Polynom auf der kritischen Linie, und aus T_H ≪ X^{−1/2+ε} folgt RH nicht ohne zusätzliche Argumente (die Oszillation X^{it} kann den Beitrag einer Nullstelle außerhalb der kritischen Geraden im Integral auslöschen). Kein Beweisfortschritt an der Schranke beansprucht.
+
+Grenzen: 400 Punkte über 1,3 Dekaden; die Varianzschätzer tragen ~20 % Unsicherheit (Oszillationsperiode der ersten Nullstelle 0,44 in log X ≈ 3 Zyklen pro Dekade); „kein log" für die Box schließt (log X)^C mit C ≥ 1 aus, nicht C = ½ (erwartet 1,08). Die Vorhersagen 0,279 (Box) und 2,4–2,6 (voll) sind Modelle bzw. Teilterme, keine Schranken. Fitting: keines — jede Zahl ist eine Summe oder ein Integral.
+
 GPU-Zwilling (bilinear_mu.cu, hierarchische Summation) liegt bei; Kompilierung auf ERROR derzeit blockiert (nvcc 12.9 gegen glibc ≥ 2,41: cospi/sinpi/rsqrt-Deklarationskonflikt, gcc-16 von nvcc nicht unterstützt) — die großen Läufe liefen CPU (15 s für X = 10⁹).
 
 ## RH-Grenzen (RH_GRENZEN.md, rh_consistency.py, 04.12.2026)
 
 Der unverwogene Anteil (a = 1) des signierten Producers ist über die Mellin-Darstellung äquivalent zu RH; unconditional liefert die klassische Mertens-Schranke nur T_W ≪ log X·exp(−c√log X). Numerischer Gegenbeispielversuch: Sieb validiert gegen OEIS A084237 (M(10⁴) = −23 … M(10⁸) = 1928), √X·S(X) = −0,166 … +0,005 für X = 10⁴…10⁸ — kein Wachstum, kein Gegenbeispiel, kein Beweis. Ein Gesamtbeweis des Producers wäre ein RH-Beweis; nicht beansprucht.
 
-## ParityIndicator.lean (04.12.2026, 3 Deklarationen, kernel-geprüft)
+## ParityIndicator.lean (04.12.2026, 5 Deklarationen, kernel-geprüft)
 
-`neg_one_pow_parity` ((−1)^n nach Parität aus pow_mul/pow_two/pow_succ), `parity_indicator` (auf quadratfreien a, b ist (1+μ(a)μ(b))/2 exakt der Indikator „Ω(a)+Ω(b) gerade"), `even_class_decomp` (endliche Summe über die gerade Klasse = Mittel aus vorzeichenloser und signierter Summe, a, b ≤ N). Nur Standard-Axiome; Replay 16 Module. Der 10⁹-Lauf von rh_consistency.py war in 25 min nicht fertig (reiner Python-Sieb); Stand bleibt 10⁸.
+`neg_one_pow_parity` ((−1)^n nach Parität aus pow_mul/pow_two/pow_succ), `parity_indicator` (auf quadratfreien a, b ist (1+μ(a)μ(b))/2 exakt der Indikator „Ω(a)+Ω(b) gerade"), `even_class_decomp` (endliche Summe über die gerade Klasse = Mittel aus vorzeichenloser und signierter Summe, a, b ≤ N). Dazu seit dem 04.12.2026 (zweiter Durchgang): `moebius_split_sign` (μ(d)μ(n/d) = μ(n) für quadratfreies n, d ∣ n — Coprime d (n/d) aus `Nat.squarefree_mul_iff`, Multiplikativität von μ) und `moebius_split_sign_pow` (= (−1)^Ω(n)); sie tragen den Mechanismus des Abschnitts „Box gegen volle Summe". Nur Standard-Axiome; Replay 17 Module. Der 10⁹-Lauf von rh_consistency.py war in 25 min nicht fertig (reiner Python-Sieb); Stand bleibt 10⁸.
 
 ## Multilinear.lean (04.12.2026, 2 Deklarationen, kernel-geprüft)
 
