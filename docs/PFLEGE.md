@@ -20,14 +20,17 @@ python3 -IB tools/build_mathverify_catalogue.py
 python3 -IB tools/build_rh_roadmap.py
 python3 -IB tools/build_ssz_index.py
 python3 -IB tools/build_ssz_related_index.py
+python3 -IB tools/build_research_register.py
 ```
+
+Das Forschungsregister `forschung/REGISTER.md` wird aus der Nanoda-Quittung und der Replay-Modulliste erzeugt; sein `--check` vergleicht zusätzlich die Quellhashes und die Zählung im Prüfstand.
 
 Diese Befehle ändern ausschließlich die von den Generatoren verantworteten Indexdateien und Seiten. Individuelle fachliche Einordnungen zu eigenen Modulen stehen in `docs/module-einordnung.tsv`, nicht in den generierten Markdown-Dateien. Die Ablage `quellen/` enthält bewusst unveränderte Dokumente, die auf ihren Ursprungskontext verweisen können. Der [RH-Forschungsindex](RH-FORSCHUNGSINDEX.md) löst eindeutige Querverweise für dieses Archiv auf, ohne vertrauliche oder nicht freigegebene Arbeitsunterlagen zu kopieren.
 
 ## Vor dem Push prüfen
 
 - Laufumfang und Prüfnachweis vergleichen; ein vollständiger RH-Replay muss alle vorgesehenen Quellen und die Negativkontrolle enthalten. Ein Einzellauf bleibt ein Einzellauf. Lange Lean-Läufe sind separat im [Reproduktionsleitfaden](REPRODUZIEREN.md) beschrieben.
-- Manifest zuletzt aus dem beabsichtigten Dateisatz erzeugen (nicht aus einem halbfertigen Arbeitsbaum), danach mit dem tatsächlichen Satz und den Dateibytes vergleichen. `python3 -IB tools/check_release.py` führt alle statischen Prüfungen aus, ohne Netzwerk und ohne neuen Lean-Build. Ausgaben neuer Läufe außerhalb der geprüften Arbeitskopie oder im ignorierten `.audit/`-Verzeichnis ablegen.
+- Manifest zuletzt aus dem beabsichtigten Dateisatz erzeugen (nicht aus einem halbfertigen Arbeitsbaum), danach mit dem tatsächlichen Satz und den Dateibytes vergleichen. `python3 -IB tools/check_release.py` führt alle statischen Prüfungen aus, ohne Netzwerk und ohne neuen Lean-Build. Ausgaben neuer Läufe außerhalb der geprüften Arbeitskopie oder im ignorierten `.audit/`-Verzeichnis ablegen. Schreibender Manifestgenerator: `python3 -IB tools/build_manifest.py` (dieselben Ausschlüsse wie der Prüfer, Read-back über `verify_manifest`).
 - `python3 -IB -m unittest discover -s tests -v` prüft die Ablehnung fehlerhafter Dateisätze und Quittungen. Misslingt die Gegenprobe, ist das Prüfsystem noch nicht abgenommen.
 - Die Auswahl auf der [Beitragsseite](BEITRAEGE.md) wird in `register/eigene-beitraege.json` gepflegt. Pro Beispiel Aussage, Grenze und exakten Satz oder Intervallbeleg nennen. `build_contributions.py --check` prüft Zuordnung und Beleg, nicht die Qualität der fachlichen Zusammenfassung.
 - Keine Tokens, Caches oder nicht freigegebenen lokalen Dateien mitarchivieren. Bei einer öffentlichen Veröffentlichung auch frühere erreichbare Commits und serverseitige Inhalte prüfen. Sichtbarkeit, exakten Commit und Dateibaum nach dem Push zurücklesen. Eine Signatur für ein numerisches oder formales Resultat ist davon unabhängig.

@@ -1,5 +1,12 @@
 # Änderungen am Archiv
 
+## 04.12.2026 – Forschungszweig Primzahlinversion und Traversal (research/prime-inversion-traversal)
+
+- Neunzehn Forschungsmodule mit 82 kernel-geprüften Deklarationen (Nanoda-Replay, nur propext, Classical.choice, Quot.sound): exakte Transport-, Rechteck- und Stützenidentitäten, ggT-Zerlegung samt endlicher Summenbijektion, Koeffizientenstruktur von μ∗μ, Paritäts- und Vaughan-Identität, Diagonal/Rest-Faktorisierung, Fourier-Walk, Traversal-Uhr, Erst- und Zweite-Ordnungs-Kegelgesetze. Prüfstand, Kontrollprotokoll und die Nanoda-Quittung liegen unter `forschung/`. Die vollständige Faltungs- und Producerfrage (RH) und die Herkunft der Ξ-Wirkung (SSZ) bleiben offen; kein Vollbeweis beansprucht.
+- Quellenkontrolle gegen die archivierten Definitionen mit dokumentierten Korrekturen: Region der früheren Boxwerte, kubikfreier Träger von μ∗μ (n = 4 trägt +1), Mellin-Konvention und Koeffizient K̂(ρ−1)/ζ′(ρ)², Schrittreihenfolge des Referenz-Walks (S∘C) mit korrigiertem Vorzeichen der Korrektur zweiter Ordnung, Energie-Impuls-Tensor-T₀₀ mit ω²f². Historische Läufe bleiben in `forschung/belege/kontrollen.txt` und sind als überholt markiert.
+- Maschinell erzeugtes Modulregister `forschung/REGISTER.md` aus Quittung und Replay-Liste (`tools/build_research_register.py --check` im Release-Tor) mit Gegenprobentests (`tests/test_research_register.py`): geänderte Quellbytes, Replay-/Quittungs-Drift, veraltete Zählung im Prüfstand und veraltete Registerseite werden abgewiesen.
+- Manifestgenerator `tools/build_manifest.py` mit den Ausschlussregeln des Prüfers und Read-back; README verlinkt das Register.
+
 ## Öffentliche Forschungsübersicht
 
 - README stellt sechs eigene Beiträge von Carmen Casu und Lino Casu vor. Die neue Beitragsseite verbindet eigene Aussagen mit Satzsignaturen, Axiomen, Replays oder den Intervallprotokollen und zeigt ihre Grenzen. Fremde Arbeit bleibt getrennt.

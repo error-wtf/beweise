@@ -51,6 +51,10 @@ Der [Green-Zeuge](GREEN-GEGENBEISPIEL.md) hat ein getrenntes Originalpaket und e
 
 Die [historischen Kontrollen](RH-KONTROLLEN.md) wurden als Originalausgaben übernommen, nicht neu ausgeführt. Eine separate lokale Modellkritik der neuen Leseführung kam wegen eines CPU-Decodier-Timeouts ebenfalls nicht zustande (`NOT_REVIEWED`); dafür wurde nichts an einen Cloud-Dienst übertragen.
 
+## Forschungszweig `forschung/` (Primzahlinversion, Traversal)
+
+Die neunzehn Module des Forschungszweigs werden mit `python3 forschung/replay.py --bin TOOLCHAIN/bin --packages MATHLIB_PROJEKT/.lake/packages --out NEUES_VERZEICHNIS` einzeln gegen die gepinnten Mathlib-Oleans kompiliert, per `leanexport` exportiert und mit Nanoda geprüft; die Quittung `forschung/belege/nanoda.json` ist die Quelle des Registers [forschung/REGISTER.md](../forschung/REGISTER.md). `python3 -IB tools/build_research_register.py --check` (Teil des Release-Tors) vergleicht Quittung, Modullisten, Quellhashes und die Zählung im [Prüfstand](../forschung/PRUEFSTAND.md); es baut kein Lean. Die endlichen und symbolischen Kontrollskripte beider Linien stehen neben den Modulen, ihre Ausgaben im [Kontrollprotokoll](../forschung/belege/kontrollen.txt). Stand, Grenzen und dokumentierte Korrekturen: [Prüfstand](../forschung/PRUEFSTAND.md).
+
 ## Alpöge / Sernau
 
 [Bezugsweg, Index und fünf Einzelsätze](ALPOEGE.md). Für den lizenzierten Quellstand gelten die Befehle in den unveränderten upstream READMEs. Das externe Projekt benutzt Lean `v4.35.0` und seinen eigenen Mathlib-Pin. Externe Comparator- und Kernel-Logs werden als fremde Ergebnisse zitiert und sind nicht als hiesiger Wiederholungslauf deklariert.

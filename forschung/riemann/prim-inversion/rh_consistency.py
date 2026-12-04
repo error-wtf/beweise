@@ -1,6 +1,7 @@
 """RH-consistency test of the unbalanced part of the signed producer.
 S(X) = sum_{b in [X,2X]} mu(b)/b * K(b/X), K(u) = exp(-((u-1.5)/0.18)^2) (smooth bump on [1,2]).
-Mellin: S(X) = (1/2 pi i) int Khat(1-s) X^{s-1} / zeta(s) ds  (shifted contour; paper note RH_GRENZEN.md).
+Mellin (RH_GRENZEN.md §1): int S(X) X^{-s-1} dX = Khat(s)/zeta(1+s) with Khat(s) = int_1^2 K(u) u^{s-1} du;
+inversion S(X) = (1/2 pi i) int Khat(s) X^s / zeta(1+s) ds (line shifted across the zeros).
 Under RH every pole has Re s = 1/2, so sqrt(X) S(X) is a bounded oscillating quantity; a zero with
 Re rho = theta > 1/2 would force |S(X)| ~ X^{theta-1} along some subsequence. Numerics = counterexample
 search only (no proof). Mertens values M(10^k) are cross-checked against the literature (validation of the sieve)."""
