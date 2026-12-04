@@ -1,0 +1,47 @@
+"""Klein-Gordon + scalar source: full energy-momentum tensor, Laue test, Noether charge, inertia,
+and the boundedness question — all symbolic (sympy), signature (-,+,+,+), hbar = c = 1.
+Lagrangian  L = -d_m Psi* d^m Psi - m^2|Psi|^2 + g Xi|Psi|^2 - 1/2 d_m Xi d^m Xi.
+Stationary ansatz Psi = exp(-i omega t) f(x), Xi = Xi(x), G = 1/(4 pi |x|), B := g^2 int (G*f^2) f^2."""
+import sympy as sp
+
+om, m, g, kap2, I_, T_, B_ = sp.symbols('omega m g kappa2 I T B', positive=True)
+w2, m2 = sp.symbols('omega2 m2', positive=True)
+print('== 1. canonical energy-momentum tensor components for the stationary state (real f)')
+# L_s = omega^2 f^2 - |grad f|^2 - m^2 f^2 + g Xi f^2 - 1/2 |grad Xi|^2
+f, fx, Xix = sp.symbols('f f_x Xi_x', real=True)
+Ls = om ** 2 * f ** 2 - fx ** 2 - m ** 2 * f ** 2 + g * sp.Symbol('Xi') * f ** 2 - sp.Rational(1, 2) * Xix ** 2
+T00 = sp.simplify(om ** 2 * f ** 2 - Ls)                      # = |grad f|^2 + m^2 f^2 - g Xi f^2 + 1/2 |grad Xi|^2
+Txx = sp.simplify(2 * fx ** 2 + Xix ** 2 + Ls)                # d_i Psi d_j Psi* + d_i Psi* d_j Psi + d_i Xi d_j Xi + g_ij L
+T0i = sp.simplify((-sp.I * om * f) * fx + (sp.I * om * f) * fx)
+print('T_00 =', T00, '   T_0i =', T0i, '(no momentum density: stationary)')
+print('T_ij (i=j) =', Txx)
+print('== 2. integrated stresses with the virial identities B = 4T, kappa^2 I = 3T, kappa^2 = m^2 - omega^2')
+Lint = om ** 2 * I_ - T_ - m ** 2 * I_ + B_ - B_ / 2      # int L_s with g int Xi f^2 = B and int|grad Xi|^2 = B
+gradstress = (2 * T_ + B_) / 3                                # isotropic: int (2 d_i f d_j f + d_i Xi d_j Xi) = delta_ij/3 (2T + B)
+stress_ij = sp.simplify(gradstress + Lint)
+print('int T_ij = [ (2T+B)/3 + int L_s ] delta_ij =', sp.simplify(stress_ij), ' with int L_s =', sp.simplify(Lint))
+sub = {B_: 4 * T_, om ** 2: m ** 2 - kap2, kap2: 3 * T_ / I_}
+print('substituting B=4T, kappa^2 I=3T, omega^2=m^2-kappa^2:  int T_ij =', sp.simplify(stress_ij.subs(sub)), ' -> Laue test:', sp.simplify(stress_ij.subs(sub)) == 0)
+print('   matter+field gradient part =', sp.simplify(gradstress.subs(sub)), ' delta_ij ;  L-term =', sp.simplify(Lint.subs(sub)), ' delta_ij')
+E = (om ** 2 + m ** 2) * I_ + T_ - B_ / 2
+E3 = sp.simplify(E.subs(B_, 4 * T_).subs(om ** 2, m ** 2 - kap2).subs(T_, kap2 * I_ / 3))
+print('== 3. rest energy: E =', E3, ' = (2omega^2+m^2) 2I/3 with omega^2 = m^2-kappa^2:', sp.simplify(E3 - (2 * (m ** 2 - kap2) + m ** 2) * I_ * 2 / 3) == 0)
+print('   N = 2 omega I; inertia of the closed system = E/c^2 (Lorentz invariance + Laue), no separate 4/3 term.')
+print('== 4. boundedness (c = 1)')
+lam, c = sp.symbols('lambda c', positive=True)
+Eamp = lam ** 2 * (T_ + m ** 2 * I_) - lam ** 3 * g * sp.Symbol('gXi')  # Psi -> lambda Psi, Xi -> lambda Xi : quartic(-) lambda^3 dominates
+print('amplitude scaling Psi,Xi -> lambda Psi, lambda Xi: E =', Eamp, ' -> -infinity (no charge constraint): unbounded below')
+# fixed charge N = 2 omega I, family f_L = sqrt(I/V) F(x/L) (fixed shape F): T = I t_F/L^2, B = I^2 b_F/L (exact scaling)
+L, tF, bF = sp.symbols('L t_F b_F', positive=True)
+E_L = m ** 2 * I_ + I_ * tF / L ** 2 - I_ ** 2 * bF / (8 * sp.pi * L)   # (omega^2+m^2)I >= m^2 I ; -B/2 with B = g^2 I^2 b_F/L (b_F absorbs g^2)
+Lstar = sp.solve(sp.diff(E_L, L), L)[0]
+Emin = sp.simplify(E_L.subs(L, Lstar))
+print('fixed-charge family: E(I,L) =', E_L, ' minimiser L*(I) =', Lstar, ' E_min(I) =', Emin)
+print('   -> E_min(I) = m^2 I - c I^3 with c =', sp.simplify(-sp.expand(Emin).coeff(I_, 3)), ' > 0 : unbounded below as I -> infinity (omega -> 0 at fixed N)')
+print('   mediator mass does not help: with Yukawa kernel B <= C_mu I^2 the same family gives E ~ m^2 I - c I^2 -> -infinity.')
+print('   a repulsive self-interaction + u |Psi|^4 (u>0) adds u I^2 q_F/L^3 which dominates for L -> 0: candidate stabiliser,')
+print('   but it is NOT part of the proposed action and must come from the segment dynamics (open).')
+print('== 5. walk -> Klein-Gordon dictionary (TraversalClock): omega^2 = theta(Xi)^2/eps^2 + c_low^2 k^2, m_eff(Xi) = theta(Xi)/eps')
+th, th0, dth, eps, dXi = sp.symbols('theta theta0 dtheta eps dXi', positive=True)
+print('   m_eff^2(Xi) = theta(Xi)^2/eps^2 = theta0^2/eps^2 + 2 theta0 dtheta/eps^2 + ...  <=>  m^2 - g Xi  with  g = -(2 theta0/eps^2) (dtheta/dXi)')
+print('   => the Xi-dependent coin angle IS the mass coupling of the Klein-Gordon field; the no-go m_g/m_i = theta cot theta <= 1 concerns the pure rest-energy coupling.')

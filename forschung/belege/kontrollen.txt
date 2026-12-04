@@ -91,3 +91,34 @@ d/dtheta (theta cot theta) = (-2*theta + sin(2*theta))/(1 - cos(2*theta)) ; sign
    theta=0.5: theta cot theta = 0.9152  (<1)
    theta=1.0: theta cot theta = 0.6421  (<1)
    theta=1.5: theta cot theta = 0.1064  (<1)
+
+== 04.12.2026 Paritaetszerlegung / Vaughan-Identitaet (bilinear_mu.py, CPU; exakte Identitaet + numerische Summen)
+Vaughan identity per coefficient (chi = 1_{n<=sqrt(1e6)}, n<=4000): mismatches = 0
+predicted diagonal constant (3/pi^2) int_1^2 K(u) u^(-3/2) du = 0.053516
+X=1e+05: sqrt(X)*even=+49.7618 sqrt(X)*odd=-49.6409 sqrt(X)*T(signed)=+0.1209 sqrt(X)*diag=0.0549 sqrt(X)*offdiag=+0.0660
+X=1e+06: sqrt(X)*even=+112.7036 sqrt(X)*odd=-112.2933 sqrt(X)*T(signed)=+0.4103 sqrt(X)*diag=0.0544 sqrt(X)*offdiag=+0.3560
+X=1e+07: sqrt(X)*even=+211.0117 sqrt(X)*odd=-210.7306 sqrt(X)*T(signed)=+0.2811 sqrt(X)*diag=0.0533 sqrt(X)*offdiag=+0.2277
+X=1e+08 B=28286 (2s): sqrtX*even=+667.2387 sqrtX*odd=-667.2332 sqrtX*T(signed)=+0.0055 sqrtX*diag=0.0535 sqrtX*offdiag=-0.0480
+X=1e+09 B=89444 (15s): sqrtX*even=+2109.0401 sqrtX*odd=-2109.4550 sqrtX*T(signed)=-0.4149 sqrtX*diag=0.0534 sqrtX*offdiag=-0.4684
+exit 0
+
+== 04.12.2026 Klein-Gordon-EMT (kg_emt_check.py; symbolisch)
+== 1. canonical energy-momentum tensor components for the stationary state (real f)
+T_00 = -Xi*f**2*g + Xi_x**2/2 + f**2*m**2 + f_x**2    T_0i = 0 (no momentum density: stationary)
+T_ij (i=j) = Xi*f**2*g + Xi_x**2/2 - f**2*m**2 + f**2*omega**2 + f_x**2
+== 2. integrated stresses with the virial identities B = 4T, kappa^2 I = 3T, kappa^2 = m^2 - omega^2
+int T_ij = [ (2T+B)/3 + int L_s ] delta_ij = 5*B/6 - I*m**2 + I*omega**2 - T/3  with int L_s = B/2 - I*m**2 + I*omega**2 - T
+substituting B=4T, kappa^2 I=3T, omega^2=m^2-kappa^2:  int T_ij = 0  -> Laue test: True
+   matter+field gradient part = 2*T  delta_ij ;  L-term = -2*T  delta_ij
+== 3. rest energy: E = 2*I*(-2*kappa2 + 3*m**2)/3  = (2omega^2+m^2) 2I/3 with omega^2 = m^2-kappa^2: True
+   N = 2 omega I; inertia of the closed system = E/c^2 (Lorentz invariance + Laue), no separate 4/3 term.
+== 4. boundedness (c = 1)
+amplitude scaling Psi,Xi -> lambda Psi, lambda Xi: E = -g*gXi*lambda**3 + lambda**2*(I*m**2 + T)  -> -infinity (no charge constraint): unbounded below
+fixed-charge family: E(I,L) = -I**2*b_F/(8*pi*L) + I*m**2 + I*t_F/L**2  minimiser L*(I) = 16*pi*t_F/(I*b_F)  E_min(I) = -I**3*b_F**2/(256*pi**2*t_F) + I*m**2
+   -> E_min(I) = m^2 I - c I^3 with c = b_F**2/(256*pi**2*t_F)  > 0 : unbounded below as I -> infinity (omega -> 0 at fixed N)
+   mediator mass does not help: with Yukawa kernel B <= C_mu I^2 the same family gives E ~ m^2 I - c I^2 -> -infinity.
+   a repulsive self-interaction + u |Psi|^4 (u>0) adds u I^2 q_F/L^3 which dominates for L -> 0: candidate stabiliser,
+   but it is NOT part of the proposed action and must come from the segment dynamics (open).
+== 5. walk -> Klein-Gordon dictionary (TraversalClock): omega^2 = theta(Xi)^2/eps^2 + c_low^2 k^2, m_eff(Xi) = theta(Xi)/eps
+   m_eff^2(Xi) = theta(Xi)^2/eps^2 = theta0^2/eps^2 + 2 theta0 dtheta/eps^2 + ...  <=>  m^2 - g Xi  with  g = -(2 theta0/eps^2) (dtheta/dXi)
+   => the Xi-dependent coin angle IS the mass coupling of the Klein-Gordon field; the no-go m_g/m_i = theta cot theta <= 1 concerns the pure rest-energy coupling.

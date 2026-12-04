@@ -51,3 +51,7 @@ cone_check.py: |ξ|² = A² + B² auf 1e−14 für drei Gewichtsgesetze und 47 W
 ## Laue-Konsistenz und relativistisches Vergleichsmodell (LAUE_KONSISTENZ.md, 04.12.2026)
 
 ∫T_Ξ^ij = −(U_Ξ/3)δᵢⱼ (radial, exakt) und die Boost-Trägheit (U+pV)/c² liefern unabhängig 4T/(3c²); die Differenz zu E_rest/c² beträgt −7T/(3c²) und fehlt als Gegenspannung des Rests. Das komplexe Klein-Gordon-Modell mit skalarem Quellenfeld hat den stationären Choquard-Sektor mit κ²I = 3T, N = 2ωI, E/N = (2ω²+m²)/(3ω) und E < mN für m/2 < ω < m (sympy); es ist Referenzmodell, nicht aus der Segmentdynamik hergeleitet. m_g/m_i = (a²/(c²τ²))θcotθ < 1 unter a/τ ≤ c: Segmentkalibrierung allein beseitigt die Differenz nicht.
+
+## Klein-Gordon-Quellenmodell: Energie-Impuls-Tensor und Beschränktheit (KG_EMT.md, 04.12.2026)
+
+Vollständiger T_{μν} des stationären Zustands, Laue-Test ∫T_ij = 0 bestanden (Gradiententeil 2T·δ gegen ℒ-Term −2T·δ), Trägheit M = E/c², N = 2ωI. Energie bei fester Ladung NICHT nach unten beschränkt (E_min(I) = m²I − cI³ entlang expliziter Skalierungsfamilie) — Stabilisator muss aus der Segmentdynamik kommen. Wörterbuch Walk → Klein-Gordon: der Ξ-abhängige Coinwinkel ist die Massenkopplung.
