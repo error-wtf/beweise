@@ -339,7 +339,7 @@ Lean iterations so-1..so-5: all compile-level (Real.sin_sq_add_cos_sq_eq_one abs
        Fixed label only ("3 int [V-u*dV]"); the computation (rhs = 3 int [V - u V']) is the derived identity (dE/dL = 0 => 2T_L = 3 int [V - u V']).
        Re-run exit 0: interior minima reproduce kontrollen lines above EXACTLY (E_min/N +0.83029/+0.79482/+0.79121/+0.84642/+0.64471/+0.59761/+0.59287; L_min 2.46/2.38/2.37/3.87/3.26/3.17/3.16; virial |diff|/2T <= 8.9e-08).
 
-== 04.12.2026 Walk -> Feldtheorie zweiter Ordnung, ortsabhaengiger Coinwinkel (walk_continuum.py; exit 0; sympy exakt + Gitterkonvergenz); kein Lean-Code geaendert, Replay 17/68 unveraendert
+== Historischer Lauf (durch die Nachprüfung unten überholt): Walk -> Feldtheorie zweiter Ordnung (walk_continuum.py; exit 0); der getestete Schritt war C o transport, nicht der Lean-Referenzschritt transport o C
 reference update = transport o onSite, coin(t) = cos t I - i sin t sigma_x, lattice a = c tau, theta(x) = tau alpha(x); psi_new = psi + tau A psi + tau^2 B psi + O(tau^3);
 matched against exp(-i H_eff tau/hbar), H_eff = H0 + tau H1 + O(tau^2):
 check  A chi + (i/hbar) H0 chi = [0, 0]
@@ -353,3 +353,34 @@ numerical control: alpha(x) = 0.8 + 0.5 tanh(x/1.7), c = hbar = 1, Gaussian test
    ratios per halving: H0-only 3.96/3.99/3.99, +H0^2 3.93/3.96/3.98 (O(tau^2)); +H1 7.94/7.98/7.99 (O(tau^3))  -> ORDER_CHECK PASS
 reading: H0^2 carries the spin-dependent first-derivative coupling hbar^2 c alpha' sigma_y (relative size lambda_C |dm/dx| / m); the source model's
    KG equation (box Psi = (m^2 - g Xi) Psi) has no such term -> it is the walk's continuum limit for slowly varying Xi (L_m >> lambda_C), not the full one.
+
+== 04.12.2026 NACHPRUEFUNG (Quellenkontrolle gegen die archivierten Definitionen; ersetzt die ueberholten Deutungen oben)
+RH (1) Replay 18 Module / 75 Deklarationen (forschung/replay.py, --out im Scratch, exit 0; receipt = forschung/belege/nanoda.json):
+   'GcdRearrange.gcd_rearrange' / '_full' / '_weighted' + 4 Mengenlemmata: nur [propext, Classical.choice, Quot.sound].
+   Lektion: leanexport braucht VOLLQUALIFIZIERTE Namen in den #print-axioms-Zeilen (Kurznamen im namespace -> "Constant ... not found", Nanoda exit 1 trotz gruenem Lean-Build).
+RH (2) gcd_rearrange_check.py (unabhaengige Trial-Division, exakt): Primzahlpotenz-/Boxkontrollen (4, 8, 12, 36, 6) PASS; N=0/1/50/200: Paare = Tripel = 961 bzw. 14884,
+   saemtliche Koeffizienten (2500 bzw. 40000) gleich der Original-Doppelsumme, gewichtet (ganzzahlig und rational) gleich; Summen -8 / -1311 / -3613. GCD_REARRANGE PASS.
+   Befund: mu*mu ist auf KUBIKFREIEN n getuetzt (n = d^2 m, d|m teilerfremd, quadratfrei); n = 4 traegt +1 (2*2), n = 8 traegt 0. Die fruehere Gleichung
+   "F = sum s_n 2^Omega(n)/n K" mit s_n nur auf quadratfreien n (dort = mu(n)) war falsch; richtig: Koeffizient mu(m) 2^omega(m) mit n = d^2 m.
+RH (3) box_vs_full.py korrigiert (ceil/floor-Grenzen, K(n/X) statt K(n/int(X)), Koeffizient Khat(rho-1)/zeta'(rho)^2 statt /zeta', kein Zufallszeichen-Modell mehr):
+   exit 0 (211 s). RMS sqrt(X) T_box 0.3293 / T_rect 0.4071 / F 3.2495 (identisch zum alten Lauf -- die Gittergroben konnten bei diesem Kern nicht zuschlagen),
+   RMS full/box 9.869, corr(F, box) +0.982, corr(F, rect) +0.959; isolierter log-X-Koeffizient (29 Nullstellen gamma<=100, Langintervall-RMS) = 0.192684
+   (alter Wert 0.1570 * log X war mit der falschen Potenz gerechnet und als Fensterrichtwert fehldeutet).
+   Die Messung ist eine endliche Gitterbeobachtung; "kein log" und der Faktor 6-10 sind keine Schranken (zurueckgezogen).
+RH (4) RH_GRENZEN §1: Mellin-Konvention korrigiert (int S X^{-s-1} = Khat(s)/zeta(1+s); Inversion Khat(s) X^s, nicht Khat(1-s)); Aequivalenz zur Familie der eps-Schranken
+   (Littlewood, Soundararajan arXiv:0705.0723 Einleitung), keine Aussage fuer ein festes Fenster oder feste Logarithmen.
+SSZ (1) walk_continuum.py neu gegen den ARCHIVIERTEN Schritt (ReferenceQuantumWalk.update = transport (onSite psi) = S o C; der alte Test hatte C o transport):
+   symbolisch (beide Reihenfolgen aus dem Originalschritt, Koeffizienten am Zeitschritt): S_C_TAYLOR_ORIGINAL / C_S_TAYLOR_ORIGINAL PASS,
+   H0^2 = hbar^2(alpha^2 - c^2 d^2 + c alpha' sigma_y) PASS. H1(S o C) = -i hbar c sigma_y (alpha d/dx + alpha'/2); fuer C o S das Gegenteil.
+   Das alte Pluszeichen (Ratios 7,94/7,98/7,99 oben) gehoerte zum vertauschten Schritt -- ueberholt.
+   Gitterkontrolle: Ein-Schritt-Rest mit richtigem H1 8.343e-3 / 1.009e-3 / 1.238e-4 / 1.532e-5 (tau = 0.2 ... 0.025; Ratios 8.270/8.149/8.078 = kubisch),
+   mit altem Vorzeichen 6.971e-2 / 1.722e-2 / 4.277e-3 / 1.066e-3 (Ratios 4.048/4.026/4.013 = quadratisch). REFERENCE_CUBIC / REVERSED_SIGN_QUADRATIC PASS.
+SSZ (2) zusaetzlich gesetzte minimale 1+1-Dirac-Vergleichswirkung L = K - alpha(Xi) bar psi psi (Signatur (+,-), Gamma^0 = sigma_x, Gamma^1 = sigma_x sigma_z, c = hbar = 1):
+   DIRAC_ACTION_VARIATION PASS (Variation nach bar psi = Dirac-Gleichung), DIRAC_SCALAR_SOURCE PASS (dL/dXi = -alpha'(Xi) bar psi psi),
+   DIRAC_TRACE_ON_SHELL PASS (T^mu_mu = K - 2L = alpha bar psi psi auf Loesungen). Papier, nicht Lean; keine gekruemmte Wirkung geprueft.
+   Die Nichtidentifizierbarkeit (zwei Vergleichswirkungen mit gleichem Materieterm und verschiedener Xi-Dynamik geben bei vorgegebenem Xi dieselbe Spinorgleichung)
+   ist ein Argument, keine Pruefung. kg_emt_check.py: T_00 jetzt mit omega^2 f^2 (assert), Universality-Formulierung auf "hinreichend in diesem Test" zurueckgenommen.
+Referenzen (gelesen): Arrighi/Nesme/Forets arXiv:1307.3524 (homogener Dirac-QW, Konvergenz O(eps^2)); Soundararajan arXiv:0705.0723; Physics-MCP: Likharev QM §9.6 (Dirac-Hamilton,
+vierkomponentig) — nur Kontext, keine Behauptung aus zweiter Hand. Super-Mode-Harness (bingsi2 --kind physics): Exit 124 (Deadline), kein Ergebnis, nicht wiederholt.
+Review (scientific-double-check review.py, Rolle B, 3 Claims): NOT_REVIEWED — gpt-6.2-sol/glm-5.4 privacy_local_only, qwen3.8:27b/gemma4:12b review_lane_busy.
+   Kein Modellurteil; alle Aussagen ruhen auf Lean-Kernel, exakten Kontrollen und den gelesenen Quellen. Empirische Pruefung: keine.

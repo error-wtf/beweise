@@ -9,15 +9,15 @@ Einseitiges Hindernis für die **volle**, nicht auf ausgeglichene Rechtecke besc
 ## 1. Der unverwogene Anteil ist äquivalent zu RH [HERGELEITET, Papier]
 
 Im signierten Producer T_W(X) = −Σ_{a,b} μ(a)μ(b)/(ab)·K(ab/X) betrachte man den Anteil a = 1:
-S(X) = Σ_b μ(b)/b·K(b/X). Mellin-Transformation (Σ μ(n)/n^s = 1/ζ(s), K glatt mit kompakt getragenem Mellin-Integral in einem Streifen):
+S(X) = Σ_b μ(b)/b·K(b/X). Für K∈C_c^∞((1,2)) setze K̂(s)=∫₁² K(u)u^(s−1)du. Für Re s>0 erhält man durch absolute Summation und u=n/X:
 
-    S(X) = (1/2πi) ∫ (1/ζ(s+1))·X^s·K̂(1−s) ds   →   Verschiebung über die Nullstellen ρ von ζ:  S(X) = Σ_ρ c_ρ X^{ρ−1} + Rest,
+    ∫₀∞ S(X) X^(−s−1)dX = K̂(s)/ζ(1+s).
 
-mit c_ρ = K̂(1−(ρ−1))/ζ′(ρ)-Termen. Gilt |S(X)| ≪ X^{−1/2}·log^C X für JEDE solche Glöcke K, so folgt Re ρ ≤ 1/2 für jede Nullstelle mit K̂(−ρ) ≠ 0 (sonst würde der Term X^{ρ−1} die Schranke für X → ∞ verletzen), also RH. Umgekehrt gibt RH (Re ρ = 1/2) die Schranke X^{−1/2} mal einer über die Nullstellen summierten Konstanten. Deshalb ist die für den Transfer benötigte Größenordnung X^{−1/2}log^C X im unverwogenen Anteil GENAU RH — nicht mehr und nicht weniger. Ein „vollständiger Beweis" des signierten Producers wäre ein RH-Beweis.
+Die Inversionsformel verwendet entsprechend K̂(s)X^s, nicht K̂(1−s)X^s. Die Familie der Schranken |S(X)|≪_{K,ε}X^(−1/2+ε) für jedes solche K und jedes ε>0 ist äquivalent zu RH. Hinrichtung: Die Abschätzung macht die linke Seite holomorph für Re s>−1/2. Gäbe es eine Nullstelle ρ rechts der kritischen Geraden, wähle ε kleiner als Re ρ−1/2 und einen nichtnegativen, nichttrivialen Bump in einem so kurzen Intervall, dass der phasengedrehte Integrand für K̂(ρ−1) positiven Realteil hat. Dann ist rechts bei ρ−1 ein nichthebbarer Pol; Widerspruch, ohne eine globale Residuenentwicklung. Rückrichtung: Die klassische RH-Folgerung M(x)=O_ε(x^(1/2+ε)) (Littlewood; siehe Soundararajan, [Einleitung, Gl. (1)](https://arxiv.org/pdf/0705.0723v1)) und partielle Summation des glatten Gewichts ergeben genau die ε-Schranke. Eine Schranke mit festem Logarithmusverlust oder eine Aussage für jedes einzelne vorgegebene Fenster verlangt zusätzliche Argumente. Aus der Schranke einer Summe über viele Zeilen folgt keine Schranke ihrer Zeile a=1.
 
 ## 2. Was unconditional beweisbar ist [HERGELEITET, Papier]
 
-Klassische Mertens-Schranke M(x) = Σ_{n≤x} μ(n) ≪ x·exp(−c√log x) (Korobov–Vinogradov-Region) und partielle Summation liefern für den inneren b-Summen jede Glöcke: Σ_{b∈[X/a,2X/a]} μ(b)/b·K(ab/X) ≪ exp(−c′√log X)·polylog, und damit für die ausgeglichene Box (a, b ≤ 2√(2X)):
+Klassische Mertens-Schranke M(x) = Σ_{n≤x} μ(n) ≪ x·exp(−c√log x) (eine klassische unbedingte Schranke; die stärkere Vinogradov–Korobov-Schranke wird hier nicht benötigt) und partielle Summation liefern für den inneren b-Summen jede Glöcke: Σ_{b∈[X/a,2X/a]} μ(b)/b·K(ab/X) ≪ exp(−c′√log X)·polylog, und damit für die ausgeglichene Box (a, b ≤ 2√(2X)):
 
     T_W(X) ≪ log X · exp(−c″√log X)   [unconditional].
 
@@ -55,10 +55,10 @@ Absolute Übereinstimmung ≈ 3·10⁻³ bei typischen Werten 0,05 (≈ 6 %; Res
 ## 3d. Multilineare Möbius-Arithmetik und »Singleton-Primfaktoren« [HERGELEITET; Multilinear.lean kernel-geprüft]
 
 - `multilinear_parity`: für eine Liste quadratfreier Zahlen ist Π μ(aᵢ) = (−1)^{Σ Ω(aᵢ)} (Induktion, nur Standard-Axiome); k = 2 ist die in VaughanIdentity/ParityIndicator verwendete Buchhaltung. Jede k-lineare Form hat damit dieselbe ℤ/2-Paritätsstruktur (Σ Ω mod 2) — Multilinearität liefert KEINE neue Paritätsinformation.
-- Mellin-Seite: die k-lineare glatte Form Σ μ(a₁)…μ(a_k)/(a₁…a_k)·K(a₁…a_k/X) hat die Dirichlet-Reihe 1/ζ(1+s)^k, also k-fache Pole bei s = ρ−1 mit Residuen der Form K̂(s₀)·X^{s₀}·(log X)^{k−1}/ζ′(ρ)^k + …: Ordnung X^{−1/2}·log^{k−1}X (k = 2: §3c). Höhere Multilinearität verschlechtert die Ordnung um Logarithmenfaktoren — kein Weg zu einer stärkeren Schranke als der bilinearen.
+- Mellin-Seite: Die Transformierte der vollen k-linearen Form ist K̂(s)/ζ(1+s)^k. An einer Nullstelle ρ der Vielfachheit m und bei K̂(ρ−1)≠0 beträgt die Polordnung km. Bei m=1 ist der höchste Logarithmusterm im lokalen Residuum K̂(ρ−1)X^(ρ−1)(log X)^(k−1)/[(k−1)!ζ′(ρ)^k]. Ein lokales Residuum ist keine globale asymptotische Formel und liefert keine obere Schranke für abgeschnittene Produkte.
 - »Singleton-Primfaktoren«: in dieser Sitzung nur als Listenpunkt vorhanden, nirgends definiert (session_search). Natürliche Lesart — Primfaktoren, die in einem Paar (a, b) genau eine Komponente teilen — ist Gegenstand der gcd-Zerlegung (GcdSplit.lean: moebius_gcd_split, gcd_split_structure, gcd_split_squarefree, gcd_split_reconstruct; 361/361, 403/403, 1369/1369 exakt) und damit bereits kernel-geprüft abgedeckt [INTERPRETATION, keine neue Aussage].
 
 ## 4. Konsequenz für den Arbeitsauftrag
 
-- „RH vollständig beweisen" ist über diese Route nicht erreichbar, ohne RH selbst zu beweisen (Abschnitt 1). Der erzielte Stand: exakte Positive-Transport-Identitäten kernel-geprüft; Diagonale/Rest, Vaughan-Identität, Paritätszerlegung exakt; Größenordnung X^{−1/2} numerisch lokalisiert und als scharf erwiesen; unconditional nur exp(−c√log X).
-- Was konkret offen bleibt und nicht RH-äquivalent ist: die Transferkette vom Producer zu einem RH-äquivalenten Endpunkt (Rechtecke, Rundung, kleine Y) — Papierstand in ENDPUNKT.md — und die Frage, ob die ausgeglichene Box (Typ II) eine schwächere als RH-äquivalente Aussage erlaubt. Literaturbefund (web_search 04.12., eine Quellgruppe — nicht zweifach gesichert): Typ-II-Potenz-Ersparnisse in Heath-Brown-Identitäten betreffen Formen mit Λ-artigen Faktoren und sparen höchstens die Wurzel der kürzeren Seite (x·x^{−ϑ/2}); für reine μ(a)μ(b)-Formen mit a, b ~ √X ist keine Potenz-Ersparnis bekannt — sie würde eine Potenz-Ersparnis für M(x) nach sich ziehen (Mertens, offen). Die einzige gesicherte unconditional Schranke bleibt Abschnitt 2.
+- Die endlichen Umordnungen und Paritätsidentitäten sind bewiesen. Eine Schärfeaussage für die Box folgt nicht aus den Stichproben; das Polargument oben gilt nur für die volle Faltung mit nichtverschwindendem Fenster. Die unbedingte Potenzabschätzung des signierten Producers bleibt offen.
+- Offen bleiben der Transfer des signierten Producers in die benötigten Rechtecke (siehe [ENDPUNKT.md](ENDPUNKT.md)) und die Umkehrung der RH-Folgerung für die Box. Die endliche ggT-Zerlegung liefert keine Kontrolle der gemeinsamen Auslöschung aller Sektoren.

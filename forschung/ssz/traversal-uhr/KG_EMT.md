@@ -6,7 +6,7 @@ Stand 04.12.2026 (kg_emt_check.py, sympy; Signatur (−,+,+,+), ℏ = c = 1). Fo
 
 Aus ℒ = −∂_μΨ*∂^μΨ − m²|Ψ|² + gΞ|Ψ|² − ½∂_μΞ∂^μΞ folgt T_{μν} = ∂_μΨ∂_νΨ* + ∂_μΨ*∂_νΨ + ∂_μΞ∂_νΞ + g_{μν}ℒ. Für Ψ = e^{−iωt}f(x), Ξ(x), ℒ_s = ω²f² − |∇f|² − m²f² + gΞf² − ½|∇Ξ|²:
 
-    T_{00} = |∇f|² + m²f² − gΞf² + ½|∇Ξ|²            (Energiedichte)
+    T_{00} = ω²f² + |∇f|² + m²f² − gΞf² + ½|∇Ξ|²    (Energiedichte)
     T_{0i} = 0                                           (stationär: keine Impulsdichte)
     T_{ij} = 2∂_if∂_jf + ∂_iΞ∂_jΞ + δ_{ij}ℒ_s.
 
@@ -26,17 +26,21 @@ Die vorgeschlagene Wirkung ist auch bei fester Ladung nicht nach unten beschrän
 
 Zusatz (4b): Ein abstoßendes +u|Ψ|⁴ verbietet nur das Schrumpfen (L → 0), nicht den großen-I-Kollaps: mit L = I^{1/3}ℓ ist f(I,L) = −I^{5/3}b/(8πℓ) + I^{1/3}t_F/ℓ² + Iuq_F/ℓ³, Minimum bei ℓ* = √(3uq_F/b), f_min ∝ −I^{5/3} [HERGELEITET]. Nach unten beschränkt ist die Energie nur auf dem Gebundensektor ω ∈ [m/2, m] (dort I = N/(2ω) ≤ N/m endlich); der Kollaps läuft über ω → 0, wo E/mN ohnehin gegen +∞ ginge, aber die Wechselwirkung −cI^{5/3} schneller. Das ist die Struktur selbstanziehender Systeme mit 1/r-Wechselwirkung (gravitationsartig): Stabilität nur unterhalb einer kritischen Ladung bzw. auf dem Gebundensektor, nie global bei fester Ladung.
 
-## 3. Wörterbuch Walk → Klein-Gordon [HERGELEITET aus TraversalClock]
+## 3. Wörterbuch Walk → Dirac / Klein-Gordon [Referenzmodell]
 
-Die Traversal-Dispersion ω² = θ(Ξ)²/ε² + c_low²k² ist eine Klein-Gordon-Dispersion mit ortsabhängiger Masse m_eff(Ξ) = θ(Ξ)/ε. Entwicklung θ(Ξ) = θ₀ + θ′·Ξ: m_eff² = θ₀²/ε² + 2θ₀θ′Ξ/ε² + … entspricht m² − gΞ mit g = −(2θ₀/ε²)·θ′. Der Ξ-abhängige Coinwinkel IST die Massenkopplung des Klein-Gordon-Felds; damit ist die Feldgleichung □Ψ = (m² − gΞ)Ψ der Kontinuumsgrenzwert des Walks. Nicht hergeleitet: die Quellgleichung □Ξ = −g|Ψ|² (Kopplung linear in Ξ mit der Walmdichte als Quelle) und die Stabilisierung; das No-Go m_g/m_i = θcotθ ≤ 1 betrifft die reine Ruheenergiekopplung, nicht diese Massenkopplung.
+Bei räumlich konstantem Coinwinkel und im Grenzregime θ=τα hat die freie Dispersion den Massenterm α². Die Linearisierung von α(Ξ)² ergibt m²−gΞ in Einheiten c=ℏ=1, wenn m=α(0) und g=−2mα′(0). Das ist eine Identifikation in der Dispersion, keine Herleitung einer Skalarwirkung. Für einen statischen, räumlich variablen Winkel lautet die quadrierte Spinorgleichung dagegen (∂ₜ²−c²∂ₓ²+α²+c(∂ₓα)σ_y)ψ=0. Die skalare Gleichung ohne den Matrixterm ist höchstens eine lokale Gradientenapproximation fern von α=0; keine globale Konvergenzbehauptung. Der Referenzwalk sowie die Korrektur der Schrittreihenfolge sind im [README](README.md) dokumentiert.
 
-Zweiter Durchgang 04.12.2026 (walk_continuum.py, README-Abschnitt „Walk → Feldtheorie zweiter Ordnung“): Das Wörterbuch ist auf Dispersionsebene (konstantes θ) richtig. Für ortsabhängiges θ(x) = τα(x) trägt der Walk auf Gleichungsebene eine spinabhängige Ableitungskopplung: H₀² = ℏ²(α² − c²∂ₓ²) + ℏ²c α′ σ_y, relativ zur Massenenergie λ_C·|∂ₓm|/m. □Ψ = (m² − gΞ)Ψ ist daher der Kontinuumsgrenzwert des Walks für langsam variierendes Ξ (L_m ≫ λ_C), nicht der volle Grenzwert bei Ξ-Gradienten; der Zusatzterm fehlt im Quellenmodell, und sein Beitrag zur Spur T^μ_μ (§5) ist nicht hergeleitet. Symbolisch exakt (drei Identitäten [0,0]) und am Gitter bestätigt (Fehler O(τ²) → O(τ³) mit H₁, Ratios 7,94/7,98/7,99).
+### 3a. Was die minimale Dirac-Vergleichswirkung tatsächlich liefert
+
+Benutze hier separat die Konvention (+,−), c=ℏ=1, Γ⁰=σ_x, Γ¹=σ_xσ_z, ψ̄=ψ†Γ⁰, und setze K=(i/2)ψ̄Γ^μ↔∂_μψ. Die **zusätzlich gesetzte** minimale Materiewirkung ℒ_D=K−α(Ξ)ψ̄ψ liefert bei Variation von ψ̄ die Dirac-Gleichung und bei Variation von Ξ den Materiebeitrag −α′(Ξ)ψ̄ψ. Beide Spinorgleichungen ergeben K=αψ̄ψ auf Lösungen. Der konventionelle Hilbert-Tensor mit dieser Signatur hat T^μ_μ=K−2ℒ_D=αψ̄ψ auf Lösungen in 1+1 Dimensionen: Unter δg_{μν}=2σg_{μν} variiert der symmetrische Kinetikterm mit Gewicht −1, das Volumen mit Gewicht +2; die Ableitungen von σ aus der Spinverbindung fallen in der symmetrischen Kinetik weg. Also δS_D=∫√|g|σ(K−2αψ̄ψ)=−∫√|g|σT^μ_μ. Das Skript prüft die Feldvariation und die algebraische On-shell-Spuridentität; es behauptet keine formale Prüfung der gekrümmten Wirkung.
+
+Der Massengradient entsteht beim Quadrieren aus der Produktregel. In dieser minimalen Wirkung ist er kein zusätzlicher unabhängiger Quellterm. Wenn α≠0, lässt sich der Materiebeitrag als −(α′/α)T^μ_μ schreiben; das ist weder die Spur des Gesamtsystems noch ein Selektionsprinzip für Ξ. Der Walk mit externem α liefert keine Ξ-Wirkung, keine Metrik und keine Ersetzung des 3+1-Klein-Gordon-Vergleichsmodells dieser Datei. Die Gleichung für Ξ und die Stabilisierung bleiben offen. Konkret: Zwei Vergleichswirkungen mit identischer Materiewirkung und Ξ-Kinetik, aber unterschiedlichen Potentialen V₁(Ξ), V₂(Ξ), erzeugen bei fest vorgegebenem Ξ dieselbe Spinorgleichung. Bei mitvariiertem Ξ unterscheiden sich ihre Euler–Lagrange-Gleichungen um −(V₂′−V₁′). Die vorgegebene Walk-Dynamik kann also zwischen diesen Wirkungen nicht entscheiden.
 
 ## 5. Universelle gravitative Kopplung — Bedingung [HERGELEITET, Papier; Zahlen sympy]
 
 Unter einer konstanten Verschiebung δΞ des Vermittlers:
 - Kopplung gΞ|Ψ|² (die vorgeschlagene Wirkung): δE = −g·δΞ·I = −g·δΞ·(m²I)/m² — proportional zur „Segmentzahl" I, nicht zur Energie. Verhältnis E/(m²I) = 2(2ω²+m²)/(3m²): 1,147 bei ω = 0,6m; 1,520 bei 0,8m; 1,747 bei 0,9m; 2,000 bei ω = m — die |Ψ|²-Kopplung verfehlt die Energie um 15 % bis 100 %. Das ist das SSZ-03-No-Go in Feldsprache.
-- Kopplung (g/2)·Ξ·T^μ_μ[materie] (kovariant, Spur des Gesamt-EMT): δE = −(g/2)·δΞ·∫T^μ_μ = +(g/2)·δΞ·E, denn ∫T^μ_μ = −E + ∫ΣᵢT_{ii} = −E per Laue. Alle Energien skalieren mit demselben Faktor (1 + (g/2)δΞ) — Universelle Kopplung ist GENAU die Spur-Kopplung.
+- Kopplung (g/2)·Ξ·T^μ_μ[materie] (kovariant, Spur des Gesamt-EMT): δE = −(g/2)·δΞ·∫T^μ_μ = +(g/2)·δΞ·E, denn ∫T^μ_μ = −E + ∫ΣᵢT_{ii} = −E per Laue. Für diese gewählte lineare Kopplung skalieren die integrierten Energien im Laue-Regime mit demselben Faktor (1 + (g/2)δΞ). Das zeigt hinreichende Universalität in diesem Test, nicht die Eindeutigkeit der lokalen Kopplung.
 - Spur des KG-Choquard-EMT: T^μ_μ = −2∂_μΨ*∂^μΨ − 4m²|Ψ|² + 4gΞ|Ψ|² [sympy]; ihr Integral ist −E. Die Quelle des Vermittlers muss also die volle Spur sein (□Ξ = (g/2)T^μ_μ, nicht −g|Ψ|²); das ist die Struktur skalar-tensorartiger Kopplung und die Bedingung, unter der Bindungsenergie, Trägheit und Kopplung konsistent sind. Herkunft aus der Segmentdynamik: offen (Hypothese: der Coinwinkel misst lokale Aktivität = Energiedichte, nicht Segmentzahl).
 
 ## 6. Korpusdurchsuchung nach Wirkungsmodellen [KONTROLLIERT: grep 04.12.2026]

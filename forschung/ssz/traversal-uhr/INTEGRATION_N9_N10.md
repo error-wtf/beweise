@@ -17,6 +17,6 @@ Stand 04.12.2026. Verbindet die Theorieentwicklung (SSZ_THEORIEENTWICKLUNG_20261
 
 ## 3. Was NICHT hergeleitet ist [OFFEN]
 
-- Der Übergang Walk → Feldtheorie: die ψ-Gleichung folgt aus der Dispersionsrelation (θ(Ξ) = Massenkopplung, KG_EMT §3); die Rückwirkung — warum Ξ der Spur von T folgt und woher die Sättigung/der Stabilisator kommt — ist Hypothese („Aktivität = Energiedichte", „Belegung = Unitarität"). N10s Quellregel ist damit lokalisiert (Spur), aber nicht aus der Segmentdynamik abgeleitet. Präzisierung 04.12. (zweiter Durchgang, walk_continuum.py): auf Gleichungsebene kommt bei Ξ-Gradienten eine spinabhängige Ableitungskopplung ℏ²c α′σ_y hinzu, die das Quellenmodell nicht enthält — der Übergang ist damit schärfer gefasst (Dispersionsebene ja, Gleichungsebene nur für L_m ≫ λ_C), aber nicht geschlossen.
+- Der Referenzwalk liefert den lokalen 1+1-Dirac-Generator für vorgegebenes Ξ. Beim Quadrieren im statischen Fall bleibt der Massengradient als Matrixterm erhalten; die homogene Dispersion liefert nur einen Vergleich mit dem skalaren KG-Modell. Eine separat gesetzte minimale Dirac-Wirkung liefert die Materieantwort −α′(Ξ)ψ̄ψ, aber weder die eigene Ξ-Dynamik noch deren Spur-Kopplung an das Gesamtsystem, Sättigung oder Stabilisierung (KG_EMT §3a). N10 bleibt offen.
 - Keine Geometrie (SSZ-05): D = 1/(1+Ξ) ist im Quellenmodell nicht an die Metrik gekoppelt; PPN-Werte des P0-Referenzmodells (β = 5/2, γ = 1) sind nicht reproduziert.
 - Kein Existenzsatz, keine volle Stabilität (§8/§9: nur Dilatationsmodus, nur Variationsfamilie).

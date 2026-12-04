@@ -10,7 +10,8 @@ print('== 1. canonical energy-momentum tensor components for the stationary stat
 # L_s = omega^2 f^2 - |grad f|^2 - m^2 f^2 + g Xi f^2 - 1/2 |grad Xi|^2
 f, fx, Xix = sp.symbols('f f_x Xi_x', real=True)
 Ls = om ** 2 * f ** 2 - fx ** 2 - m ** 2 * f ** 2 + g * sp.Symbol('Xi') * f ** 2 - sp.Rational(1, 2) * Xix ** 2
-T00 = sp.simplify(om ** 2 * f ** 2 - Ls)                      # = |grad f|^2 + m^2 f^2 - g Xi f^2 + 1/2 |grad Xi|^2
+T00 = sp.simplify(2 * om ** 2 * f ** 2 - Ls)  # both time-derivative terms in T_00
+assert sp.expand(T00 - (om ** 2 + m ** 2 - g * sp.Symbol('Xi')) * f ** 2 - fx ** 2 - Xix ** 2 / 2) == 0
 Txx = sp.simplify(2 * fx ** 2 + Xix ** 2 + Ls)                # d_i Psi d_j Psi* + d_i Psi* d_j Psi + d_i Xi d_j Xi + g_ij L
 T0i = sp.simplify((-sp.I * om * f) * fx + (sp.I * om * f) * fx)
 print('T_00 =', T00, '   T_0i =', T0i, '(no momentum density: stationary)')
@@ -56,7 +57,7 @@ print('      bound-state sector omega in [m/2, m] where I = N/(2 omega) <= N/m, 
 print('== 5. walk -> Klein-Gordon dictionary (TraversalClock): omega^2 = theta(Xi)^2/eps^2 + c_low^2 k^2, m_eff(Xi) = theta(Xi)/eps')
 th, th0, dth, eps, dXi = sp.symbols('theta theta0 dtheta eps dXi', positive=True)
 print('   m_eff^2(Xi) = theta(Xi)^2/eps^2 = theta0^2/eps^2 + 2 theta0 dtheta/eps^2 + ...  <=>  m^2 - g Xi  with  g = -(2 theta0/eps^2) (dtheta/dXi)')
-print('   => the Xi-dependent coin angle IS the mass coupling of the Klein-Gordon field; the no-go m_g/m_i = theta cot theta <= 1 concerns the pure rest-energy coupling.')
+print('   => the Xi-dependent coin angle matches a mass term at homogeneous dispersion level only; the no-go m_g/m_i = theta cot theta <= 1 concerns the pure rest-energy coupling.')
 
 print('== 6. universal coupling: mediator coupled to |Psi|^2 versus coupled to the trace of the total EMT')
 r = sp.symbols('omega/m', positive=True)
@@ -65,7 +66,7 @@ print('   coupling g*Xi*|Psi|^2 under a uniform shift dXi: dE = -g dXi * I  -> r
 for v in (sp.Rational(3, 5), sp.Rational(4, 5), sp.Rational(9, 10), sp.Integer(1)):
     print(f'      omega/m = {v}: E/(m^2 I) = {float(ratio.subs(om, v * m)):.4f}  (|Psi|^2-coupling misses E by {(1 - float(ratio.subs(om, v * m))) * 100:+.1f} %)')
 print('   coupling (g/2)*Xi*T^mu_mu instead: dE = -(g/2) dXi * int T^mu_mu = +(g/2) dXi * E  (int T^mu_mu = -E + int sum_i T_ii = -E by Laue)')
-print('      -> every energy scales by the same factor (1 + (g/2) dXi): universality is EXACTLY the trace coupling (covariant choice).')
+print('      -> for this choice and under Laue, the integrated energies scale with the same factor (1 + (g/2) dXi); uniqueness is not shown.')
 dm, dp, dX_, Ps, Xi_ = sp.symbols('dPsi dPsib dXi Psi Xi')
 Ttrace = sp.simplify(2 * dm * dp + 2 * dX_ ** 2 + 4 * (-dm * dp - m ** 2 * Ps ** 2 + g * Xi_ * Ps ** 2 - sp.Rational(1, 2) * dX_ ** 2))
 print('   trace of the KG-Choquard EMT: T^mu_mu =', Ttrace, '  (= -2 dPsi*.dPsi - 4 m^2 |Psi|^2 + 4 g Xi |Psi|^2); its integral is -E.')

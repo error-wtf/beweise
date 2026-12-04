@@ -28,17 +28,15 @@ Ein massiver isotroper 3D-Dirac-Grenzwert mit drei linearen Raumgeneratoren und 
 
 ## Walk → Feldtheorie zweiter Ordnung: Ableitungskopplung (walk_continuum.py, 04.12.2026)
 
-Der Referenzschritt (update = transport ∘ onSite, coin θ = cos θ·I − i sin θ σ_x, Gitterweite a = cτ, θ(x) = τα(x)) ist auf glatten Spinoren bis zur zweiten Ordnung entwickelt [HERGELEITET, sympy exakt]: H_eff = H₀ + τH₁ + O(τ²) mit
+Der Originalschritt ist S∘C, nicht C∘S: Komponente 0 nimmt den bereits am Ort x−cτ gedrehten Spinor, Komponente 1 den am Ort x+cτ gedrehten. Für glattes reelles α und θ=τα, mit den Koeffizienten am Zeitschritt festgehalten, gilt lokal auf glatten Testspinoren:
 
-    H₀  = ℏα σ_x − iℏc σ_z ∂ₓ                 (der Dirac-Generator des vorigen Abschnitts)
-    H₁  = iℏcα σ_y ∂ₓ + (iℏc/2) α′ σ_y        (ordnungabhängig: gehört zu transport ∘ onSite)
-    H₀² = ℏ²(α² − c²∂ₓ²) + ℏ²c α′ σ_y         (intrinsisch: Dirac-Operator mit ortsabhängiger Masse)
+    H₀  = ℏα σ_x − iℏc σ_z ∂ₓ
+    H₁  = −iℏc σ_y(α ∂ₓ + α′/2)             (S∘C; für C∘S umgekehrtes Vorzeichen)
+    H₀² = ℏ²(α² − c²∂ₓ² + cα′ σ_y).
 
-Der Zusatzterm in H₀² ist eine spinabhängige Kopplung erster Ordnung an den Gradienten der Masse; relativ zur Massenenergie ℏ²α² ist er cα′/α² = λ_C·|∂ₓm|/m (Compton-Wellenlänge durch Massenvariationsskala). Für konstantes α ist H₀² = ℏ²(α² − c²k²), also die Klein-Gordon-Dispersion (TraversalClock, voriger Abschnitt). Mit α(x) = (c²/ℏ)·m(x) enthalten die Gleichungen (i∂ₜ)²ψ = H₀²ψ den Term ℏ²cσ_yα′ψ; die Klein-Gordon-Gleichung des Quellenmodells (□Ψ = (m² − gΞ)Ψ, KG_EMT §3) enthält ihn nicht. Sie ist der Kontinuumsgrenzwert des Walks für langsam variierendes Ξ (L_m ≫ λ_C) und auf Dispersionsebene, auf Gleichungsebene aber nicht der volle Grenzwert.
+Die Reihenfolge ergibt sich unabhängig aus A=−cσ_z∂ₓ, B=−iασ_x und dem Kommutatorterm τ²[A,B]/2 in log(exp(τA)exp(τB)). Das Vorzeichen in der Vorgängerfassung gehörte zum vertauschten Schritt. Der Massengradient in H₀² hängt dagegen nicht von der Reihenfolge ab. Für konstantes α und ebenen Modus exp(ikx) ist H₀²=ℏ²(α²+c²k²)I. Für statisches nichtkonstantes α gilt (iℏ∂ₜ)²ψ=H₀²ψ; bei zeitabhängigem α kommt iℏ(∂ₜH₀)ψ hinzu. Der Betrag des räumlichen Zusatzterms relativ zu α² ist c|α′|/α², wo α≠0. Der Klein-Gordon-Massenterm aus der homogenen Dispersion ist kein vollständiger Grenzübergang auf Gleichungsebene.
 
-Kontrollen: (i) drei symbolische Identitäten exakt [0,0]: A = −iH₀/ℏ, H₁-Form, H₀²-Form. (ii) Gitter-Schritt gegen die abgebrochene Exponentialfunktion auf einem Gauß-Spinor, α(x) = 0,8 + 0,5·tanh(x/1,7), c = ℏ = 1, fünf Punkte, τ = 0,2 … 0,025: Fehler nur mit H₀ 6,33e−2 → 1,00e−3, mit H₀²-Term 3,28e−2 → 5,29e−4 (Ratios 3,93/3,96/3,98, O(τ²)), mit H₁ 9,17e−3 → 1,81e−5 (Ratios 7,94/7,98/7,99, O(τ³)) — die Ordnungsverbesserung ist der Test für H₁. Keine Fits.
-
-Grenzen: 1D, zwei interne Komponenten, glattes beschränktes α. Der Befund betrifft die Gleichungsebene, nicht die Dispersionsebene (Ruheenergie, Uhrenableitung, das No-Go m_g/m_i = θcotθ bleiben); der Beitrag des Zusatzterms zur Spur T^μ_μ (KG_EMT §5) ist nicht hergeleitet. Formalisiert ist nur der konstante Fall (TraversalClock); diese Entwicklung ist Papier + sympy.
+`walk_continuum.py`: Beide Reihenfolgen symbolisch aus dem Originalschritt geprüft. Bei Halbierung von τ schrumpft der Ein-Schritt-Rest mit richtigem H₁ um Faktoren 8,270/8,149/8,078, mit falschem Vorzeichen nur um 4,048/4,026/4,013. Das ist ein lokaler Konsistenztest, kein allgemeiner Konvergenzsatz. Als externe Referenz für den homogenen Fall: Arrighi, Nesme und Forets, [arXiv:1307.3524](https://arxiv.org/abs/1307.3524). Die Spur und die Ξ-Variation der zusätzlich gesetzten 1+1-Dirac-Wirkung werden in [KG_EMT §3a](KG_EMT.md#3a-was-die-minimale-dirac-vergleichswirkung-tatsächlich-liefert) getrennt behandelt. Keine Herleitung der SSZ-Rückwirkung oder der Geometrie.
 
 ## Gebundene Quelle und drei Massentests
 

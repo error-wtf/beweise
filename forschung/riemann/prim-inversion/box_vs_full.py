@@ -7,11 +7,10 @@ Sums (sign convention of bilinear_mu.py / mellin_bilinear.py: T = + sum mu(a)mu(
                                                                      actually sums for X <= 1e7: sieve bound B0)
 Questions: (i) reproduce the documented +0.12/+0.41/+0.28 for X=1e5..1e7 and compare with the TRUE box;
 (ii) with the same kernel, RMS over a log-uniform X-grid of sqrt(X)F versus sqrt(X)T_box.
-Predictions (no fitting; each is a sum or an integral):
-  random-sign model, box:  RMS(sqrt(X) T_box) = (6/pi^2) sqrt(log 8 * I2),  I2 = int_1^2 K(u)^2 u^{-2} du
-                            (each pair (a,b) is one term; number of factorisations per n in the box is ~ log 8)
-  Mellin, full:            log X term of sqrt(X)F = 2 Re sum_gamma c_gamma X^{i gamma}, c = Khat(rho-1)/zeta'(rho),
-                            RMS over X = sqrt(2 sum |c_gamma|^2) * log X   (double pole; C = 1)
+The RMS values and correlations are finite-grid observations, not bounds.
+For the truncated log-X term of the full Mellin expansion (simple zeros only),
+report the coefficient RMS of the isolated trigonometric sum averaged over an
+infinite interval of log X, not its RMS on the sampled window.
 Standard library + numpy + mpmath. CPU (GPU twin blocked, see README)."""
 import math, sys, time
 import numpy as np
@@ -66,7 +65,8 @@ if __name__ == '__main__':
     for j, X in enumerate(grid):
         H = int(2 * math.sqrt(2 * X))
         vb.append(math.sqrt(X) * pair_sum(X, mu, H, H))
-        n = np.arange(int(X), int(2 * X) + 1); vf.append(math.sqrt(X) * float(np.sum(mm[n].astype(np.float64) / n * K_smooth(n / int(X)))))
+        n = np.arange(math.ceil(X), math.floor(2 * X) + 1)
+        vf.append(math.sqrt(X) * float(np.sum(mm[n].astype(np.float64) / n * K_smooth(n / X))))
         vr.append(math.sqrt(X) * pair_sum(X, mu, H, B0))
         if j % 100 == 99: print(f'   {j + 1}/{J} done ({time.time() - t0:.0f} s)', flush=True)
     vb, vf, vr = np.array(vb), np.array(vf), np.array(vr)
@@ -76,10 +76,7 @@ if __name__ == '__main__':
     print(f'   RMS sqrt(X)*T_rect = {rms(vr):.4f}   lower half {rms(vr[:half]):.4f}  upper half {rms(vr[half:]):.4f}  var ratio upper/lower {rms(vr[half:]) ** 2 / rms(vr[:half]) ** 2:.3f}')
     print(f'   RMS sqrt(X)*F      = {rms(vf):.4f}   lower half {rms(vf[:half]):.4f}  upper half {rms(vf[half:]):.4f}  var ratio upper/lower {rms(vf[half:]) ** 2 / rms(vf[:half]) ** 2:.3f}')
     print(f'   RMS ratio full/box = {rms(vf) / rms(vb):.3f}   corr(F, box) = {float(np.corrcoef(vf, vb)[0, 1]):+.3f}   corr(F, rect) = {float(np.corrcoef(vf, vr)[0, 1]):+.3f}')
-    I2 = float(np.trapezoid(K_smooth(np.linspace(1, 2, 200001)) ** 2 * np.linspace(1, 2, 200001) ** -2, np.linspace(1, 2, 200001)))
-    pred_box = (6 / math.pi ** 2) * math.sqrt(math.log(8) * I2)
-    print(f'   prediction box (random-sign model): (6/pi^2) sqrt(log 8 * I2) = {pred_box:.4f}   [I2 = {I2:.5f}]')
-    mp.mp.dps = 20
+    mp.mp.dps = 30
     def Khat(gam):
         f = lambda u: mp.exp(-((u - mp.mpf('1.5')) / mp.mpf('0.18')) ** 2) * u ** (-mp.mpf('1.5') + 1j * gam)
         return mp.quad(f, [1, mp.mpf('1.5'), 2])
@@ -87,9 +84,12 @@ if __name__ == '__main__':
     while True:
         rho = mp.zetazero(n)
         if mp.im(rho) > 100: break
-        c = Khat(mp.im(rho)) / mp.diff(mp.zeta, rho); s2 += abs(c) ** 2; n += 1
+        derivative = mp.diff(mp.zeta, rho)
+        coeff = Khat(mp.im(rho)) / derivative ** 2
+        s2 += abs(coeff) ** 2
+        n += 1
     coef = float(mp.sqrt(2 * s2))
-    print(f'   prediction full (Mellin, {n - 1} zeros gamma<=100): RMS of the log X term = sqrt(2 sum|c_gamma|^2) log X = {coef:.4f} * log X  -> at X=4.5e6: {coef * math.log(4.5e6):.3f}, at X=2e7: {coef * math.log(2e7):.3f}')
+    print(f'   isolated log-X coefficient (Mellin, {n - 1} zeros gamma<=100): long-window RMS = {coef:.6f}')
     import os
     if os.environ.get('BOX_VS_FULL_OUT'):
         np.save(os.environ['BOX_VS_FULL_OUT'], np.vstack([grid, vb, vr, vf]))
