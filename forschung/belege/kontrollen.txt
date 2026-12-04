@@ -285,3 +285,25 @@ Independent model review (review.py role B, packet review-packet-2.json): NOT_RE
    X=10^5: measured -0.0008   full residues -0.0008   ratio +1.000
    X=10^6: measured +0.0550   full residues +0.0550   ratio +1.000
 (earlier formula with factor 2: ratios 0.934 / 28.9 / 0.945 -- superseded; the "6 %" reading is withdrawn)
+
+== 04.12.2026 SecondOrderCone: hyperbolischer Referenzoperator zweiter Ordnung (so-5.log; NANODA PASS, 7 Deklarationen, kein sorryAx; replay-8: 17 x NANODA PASS, 66 Deklarationen)
+Law W: Xi_j^{n+1} - 2 Xi_j^n + Xi_j^{n-1} = lam^2 (Xi_{j+1}^n - 2 Xi_j^n + Xi_{j-1}^n), lam = c tau / h; ansatz z^n e^{ikjh}: z^2 - 2z + 1 = lam^2 z (e^{ikh} - 2 + e^{-ikh}) = -4 lam^2 sin^2(kh/2) z  <=>  z^2 - 2 a z + 1 = 0, a = 1 - 2 lam^2 sin^2(kh/2)
+|a| <= 1 => every root has modulus 1 (real frequency); |a| > 1 => no root has modulus 1 (instability); |a| <= 1 <=> lam^2 sin^2(kh/2) <= 1; lam^2 <= 1 sufficient for all k and necessary (mode kh = pi)
+'cos_half_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'secondOrderCharPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'unitCircleRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'noUnitRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cfl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cfl_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cfl_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+second_order_check.py (second_order_check.out; exit 0):
+(1) CHARPOLY identity (200 random lam, kh, z): max |LHS - RHS| = 2.5e-15 PASS
+(2) |a|<=1: max ||z|-1| = 1.1e-16 PASS    |  |a|>1: min over a of max(||z1|-1|,||z2|-1|) = 0.105  (must be > 0) PASS
+(3a) lam=0.8: discrete energy E_10=0.2177 E_100=0.2177 E_300=0.2138  ratio E_300/E_10=0.982 STABLE (expected STABLE)
+(3a) lam=1.1: ratio E_300/E_10=2.06e174 (UNSTABLE; negative control that must break) UNSTABLE (expected UNSTABLE)
+(3b) lam=0.8, kh=pi: a=-0.280 |r1|=1.00000 |r2|=1.00000  |u^41| measured = 8.0211e-01  exact (|r1^41+r2^41|/2) = 8.0211e-01  rel dev 3.5e-15 PASS (stable, |z|=1)
+(3b) lam=1.1, kh=pi: a=-1.420 |r1|=0.41183 |r2|=2.42817  |u^41| measured = 3.1289e+15  exact (|r1^41+r2^41|/2) = 3.1289e+15  rel dev 3.7e-15 PASS (UNSTABLE, dominant |z| = 2.42817)
+(4) cfl_iff |a|<=1 <=> lam^2 sin^2 <= 1: mismatches = 0 PASS (2000 random pairs); cfl_sufficient PASS; cfl_necessary PASS
+(5) continuum (paper): (omega*tau)^2/(lam*kh)^2 = 0.99240 / 0.99970 / 0.99999700 / 0.99999997 for kh = 0.5 / 0.1 / 0.01 / 0.001
+First-attempt note: the first numerical predictor of (3b) used |a + sqrt(a^2-1)| as the dominant root for a < 0 and compared with u^40 instead of u^41 -> FAIL (predicted 3.8803e-16 vs measured 3.1289e+15); corrected to max(|r1|,|r2|) and u^(n+1); physics unchanged.
+Lean iterations so-1..so-5: all compile-level (Real.sin_sq_add_cos_sq_eq_one absent in this pin -> via Real.cos_two_mul + Real.cos_add; Complex.exp_mul_I yields Complex.cos form -> push_cast + ring; Complex.conj absent -> Complex.cos_neg/sin_neg + ofReal_cos/ofReal_sin; rw [sq] hit a^2 under the sqrt -> factorisation via linear_combination with Complex.I_mul_I; left/right swapped; mul_le_one₀ deprecated -> mul_le_mul_of_nonneg_left.trans). No mathematical content changed after so-2.

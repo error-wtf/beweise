@@ -13,7 +13,7 @@ def main():
  here=Path(__file__).resolve().parent; rh=here/'riemann/prim-inversion'; ss=here/'ssz/traversal-uhr'
  sources=list((here.parent/'eigen/ssz/ergaenzungen/traversal-segmente/df9043f7f249').glob('ReferenceQuantumWalk.lean'))
  if len(sources)!=1: raise ValueError('reference coin missing')
- sources += [rh/(s+'.lean') for s in ('Exclusion','PrimeCoefficient','Rectangle','Transport','EulerTransfer','SquarefreeSupport','GcdSplit','ResidualFactor','VaughanIdentity','ParityIndicator','Multilinear')]+[ss/(s+'.lean') for s in ('TraversalClock','FourierCoin','BandLimit','MovingSource','FirstOrderCone')]
+ sources += [rh/(s+'.lean') for s in ('Exclusion','PrimeCoefficient','Rectangle','Transport','EulerTransfer','SquarefreeSupport','GcdSplit','ResidualFactor','VaughanIdentity','ParityIndicator','Multilinear')]+[ss/(s+'.lean') for s in ('TraversalClock','FourierCoin','BandLimit','MovingSource','FirstOrderCone','SecondOrderCone')]
  env=dict(os.environ,PATH=str(tools)+os.pathsep+os.environ['PATH'],LEAN_PATH=os.pathsep.join(map(str,[dest,*deps])))
  def run(args,**kw): return subprocess.run(args,cwd=dest,env=env,check=True,**kw)
  rows=[]
