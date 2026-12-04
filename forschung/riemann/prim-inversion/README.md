@@ -51,3 +51,16 @@ Die algebraischen Schritte des Abschnitts "Technischer Abschluss zur Stütze" si
 - `transferTrivial`: |f(k)| ≤ F und |f(k+1) − f(k)| ≤ L/Y (L ≥ 0, Y > 0) liefern |∑_{k≤D} μ(k) f(k)| ≤ F·(D+1) + L·D(D+1)/(2Y) — nur mit der trivialen Schranke |M(k)| ≤ k. Das ist der "untere Bereich" der Stützenabschätzung; der Logarithmusgewinn im oberen Bereich braucht die klassische Mertens-Schranke M(t) ≪_A t/log^A t und bleibt Papierbeweis (Literaturinput).
 
 Nicht in Lean: die Poisson-Darstellung von f(v) = K(v²)/v², die flatte Fortsetzung am Ursprung und die Identifikation der Cutoff-Summen mit den kompakten Trägern. support_check.py prüft die Identitäten numerisch (μ²-Identität für n ≤ 20000 exakt; Cutoff-Umordnung und Abel auf 1e-14) und liefert eine Doppelkontrolle für U(X) = ∑ μ(n)² W(n/X)/n mit W = u²φ″, φ symbolisch differenziert: ein STEP-Fenster φ = a/(a+b) ohne Nullmoment erzeugt den Hauptterm (6/π²)·∫W(u)du/u = −6/π² (gemessen −0,5146, −0,6118, −0,6085, −0,6079 für X = 10³…6·10⁵; Differenz zu −6/π²: 9,3e−2, 3,8e−3, 5,4e−4, 4,0e−5); ein BUMP-Fenster φ = a·b mit Nullmoment zeigt keinen Hauptterm (U = −2,6e−3, −3,9e−4, +7,7e−5, −3,9e−5; √X·|U|·log X ≤ 0,6 an diesen vier Punkten). Das ist eine Plausibilitätskontrolle, kein Beweis der Abschätzung für jedes A.
+
+## ggT-Zerlegung formalisiert (GcdSplit.lean, 04.12.2026)
+
+Die Identität des Auftrags (a = dr, b = ds, d = ggT(a, b)) ist jetzt in Lean bewiesen (Nanoda-Replay, nur Standard-Axiome):
+
+- `moebius_gcd_split`: für quadratfreie a, b gilt μ(a)μ(b) = μ(d)²μ(r)μ(s) mit d = ggT(a, b), r = a/d, s = b/d — Multiplikativität von μ unter teilerfremden Faktoren, kein Zerlegungsargument.
+- `gcd_split_structure`: quadratfreie Paare liefern (r,s) = 1, (d,r) = 1, (d,s) = 1.
+- `gcd_split_squarefree`: unter Teilerfremdheit ist d·r genau dann quadratfrei, wenn d und r quadratfrei sind (Indexmengen-Brücke).
+- `gcd_split_reconstruct`: aus ggT(r,s) = 1 folgt ggT(dr, ds) = d.
+
+Indexmengen: quadratfreie Paare (a,b) ↔ Tripel (d,r,s) mit d, r, s quadratfrei, (r,s) = 1, (rs,d) = 1. Tripel ohne diese Bedingung tragen μ(d)²μ(r)μ(s) = 0, weil dr oder ds einen Quadratteiler hat. Für die Identität T_W = −Σ_d μ(d)²/d² · Q_d ist (rs,d) = 1 nicht automatisch aus (r,s) = 1 (Gegenbeispiel a = 4, b = 6: d = 2, r = 2, s = 3, μ(4)μ(6) = 0, aber μ(d)²μ(r)μ(s) = 1); es folgt daraus, dass nur nichtverschwindende Beiträge betrachtet werden. Q_d muss die Bedingung (rs,d) = 1 deshalb selbst tragen, wie im Auftrag angelegt.
+
+gcd_split_check.py (exakt, rationale Arithmetik): Identität für alle quadratfreien Paare a, b ≤ 400 ohne Abweichung; Indexbijektion 361 = 361, 403 = 403, 1369 = 1369; gewichtete Identität Σ_{a≤A,b≤B} μ(a)μ(b)/(ab)·h(ab) = Σ_{Tripel} μ(d)²μ(r)μ(s)/(d²rs)·h(d²rs) für A = B = 48 mit h(n) = 1/n² und h(n) = (−1)^Ω(n)/n rational exakt gleich. Nicht in Lean: die Summen-Umordnung selbst (Finset-Bijektion) und alle analytischen Schritte.
