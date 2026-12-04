@@ -91,3 +91,7 @@ Der unverwogene Anteil (a = 1) des signierten Producers ist über die Mellin-Dar
 
 `neg_one_pow_parity` ((−1)^n nach Parität aus pow_mul/pow_two/pow_succ), `parity_indicator` (auf quadratfreien a, b ist (1+μ(a)μ(b))/2 exakt der Indikator „Ω(a)+Ω(b) gerade"), `even_class_decomp` (endliche Summe über die gerade Klasse = Mittel aus vorzeichenloser und signierter Summe, a, b ≤ N). Nur Standard-Axiome; Replay 15 Module. Der 10⁹-Lauf von rh_consistency.py war in 25 min nicht fertig (reiner Python-Sieb); Stand bleibt 10⁸.
 
+## Multilinear.lean (04.12.2026, 2 Deklarationen, kernel-geprüft)
+
+`multilinear_parity` (Π μ(aᵢ) = (−1)^{ΣΩ(aᵢ)} über Listen quadratfreier Zahlen), `multilinear_parity_two`. Multilineare Formen: Dirichlet-Reihe 1/ζ^k, k-fache Pole, Ordnung X^{−1/2}log^{k−1}X — keine Verbesserung gegenüber bilinear (RH_GRENZEN.md §3d). »Singleton-Primfaktoren« (in der Sitzung undefiniert) als gcd-Zerlegung gelesen: durch GcdSplit.lean abgedeckt.
+

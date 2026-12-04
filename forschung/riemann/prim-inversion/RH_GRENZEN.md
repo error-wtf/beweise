@@ -46,6 +46,12 @@ F(X) = Σ_{a,b} μ(a)μ(b)/(ab)·K(ab/X) = Σ_n (μ∗μ)(n)/n·K(n/X) (Dirichle
 
 Absolute Übereinstimmung ≈ 3·10⁻³ bei typischen Werten 0,05 (≈ 6 %; Rest = Nullstellen oberhalb 200, Konturrest). Die ausgeglichene Box (a, b ≤ 2√(2X), §3 der README) zeigt dagegen √X·T_W = O(1) ohne sichtbares log — das log X der vollen Summe sitzt offenbar in den unverwogenen Randbereichen (dort: einfache Pole). Kein Beweis, keine Schrankenverbesserung; wohl aber die quantitative Bestätigung, dass die bilineare signierte Summe ein Objekt der Ordnung X^{−1/2}log X ist — die für RH benötigte Größenordnung ist die natürliche.
 
+## 3d. Multilineare Möbius-Arithmetik und »Singleton-Primfaktoren« [HERGELEITET; Multilinear.lean kernel-geprüft]
+
+- `multilinear_parity`: für eine Liste quadratfreier Zahlen ist Π μ(aᵢ) = (−1)^{Σ Ω(aᵢ)} (Induktion, nur Standard-Axiome); k = 2 ist die in VaughanIdentity/ParityIndicator verwendete Buchhaltung. Jede k-lineare Form hat damit dieselbe ℤ/2-Paritätsstruktur (Σ Ω mod 2) — Multilinearität liefert KEINE neue Paritätsinformation.
+- Mellin-Seite: die k-lineare glatte Form Σ μ(a₁)…μ(a_k)/(a₁…a_k)·K(a₁…a_k/X) hat die Dirichlet-Reihe 1/ζ(1+s)^k, also k-fache Pole bei s = ρ−1 mit Residuen der Form K̂(s₀)·X^{s₀}·(log X)^{k−1}/ζ′(ρ)^k + …: Ordnung X^{−1/2}·log^{k−1}X (k = 2: §3c). Höhere Multilinearität verschlechtert die Ordnung um Logarithmenfaktoren — kein Weg zu einer stärkeren Schranke als der bilinearen.
+- »Singleton-Primfaktoren«: in dieser Sitzung nur als Listenpunkt vorhanden, nirgends definiert (session_search). Natürliche Lesart — Primfaktoren, die in einem Paar (a, b) genau eine Komponente teilen — ist Gegenstand der gcd-Zerlegung (GcdSplit.lean: moebius_gcd_split, gcd_split_structure, gcd_split_squarefree, gcd_split_reconstruct; 361/361, 403/403, 1369/1369 exakt) und damit bereits kernel-geprüft abgedeckt [INTERPRETATION, keine neue Aussage].
+
 ## 4. Konsequenz für den Arbeitsauftrag
 
 - „RH vollständig beweisen" ist über diese Route nicht erreichbar, ohne RH selbst zu beweisen (Abschnitt 1). Der erzielte Stand: exakte Positive-Transport-Identitäten kernel-geprüft; Diagonale/Rest, Vaughan-Identität, Paritätszerlegung exakt; Größenordnung X^{−1/2} numerisch lokalisiert und als scharf erwiesen; unconditional nur exp(−c√log X).
