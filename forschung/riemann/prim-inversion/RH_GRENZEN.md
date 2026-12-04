@@ -36,6 +36,16 @@ Mit dem C^∞-Bump K(u) = exp(−1/((u−1)(2−u))) auf [1,2] (Maximum 0,018 �
 
 Die Oszillation von √X·S(X) wird also quantitativ von den Nullstellen AUF der kritischen Geraden erzeugt — das bestätigt die Mellin-Darstellung aus §1 als Werkzeug (die Terme X^{ρ−1} sind die komplette Signatur; der Konturrest und γ > 100 tragen < 10⁻⁴ bei). Das ist KEIN RH-Beweis und keine neue RH-Information (die ersten Nullstellen sind bekannterweise auf der Linie); es ist die validierte Grundlage für die Frage „welche Information kontrolliert die Paritätsdifferenz": genau diese Nullstellen-Summe.
 
+## 3c. Signierte bilineare Mellin-Abschätzung — die volle bilineare Summe [KONTROLLIERT, mellin_bilinear.py]
+
+F(X) = Σ_{a,b} μ(a)μ(b)/(ab)·K(ab/X) = Σ_n (μ∗μ)(n)/n·K(n/X) (Dirichlet-Reihe 1/ζ(s)²; (μ∗μ) per Faltung O(X log X), gegen die direkte Doppelsumme geprüft: identisch). Mellin: F(X) = (1/2πi)∫ K̂(s)X^s/ζ(1+s)² ds — **Doppelpole** bei s = ρ−1 mit Residuum [K̂′(s₀)+K̂(s₀)log X]X^{s₀}/ζ′(ρ)² − 2K̂(s₀)X^{s₀}ζ″(ρ)/ζ′(ρ)³; der Faktor log X kommt vom Doppelpol. Unter RH also √X·F(X) ≈ 2Re Σ_γ Res·√X — Größe X^{−1/2}·log X·(beschränkte Nullstellensumme): die kritische Ordnung mit C = 1 ist für die volle Summe die WAHRE Ordnung.
+
+    √X·F(X):  gemessen −0,0464 / −0,0008 / +0,0550   (X = 10⁴, 10⁵, 10⁶; Faltung, CPU)
+    Vollstände Residuen (79 Nullstellen, γ ≤ 200): −0,0497 / −0,00003 / +0,0582   → Verhältnis 0,93 / (Nulldurchgang) / 0,95
+    log-X-Term allein: −0,0413 / −0,0023 / +0,0499   (85–90 % des Signals)
+
+Absolute Übereinstimmung ≈ 3·10⁻³ bei typischen Werten 0,05 (≈ 6 %; Rest = Nullstellen oberhalb 200, Konturrest). Die ausgeglichene Box (a, b ≤ 2√(2X), §3 der README) zeigt dagegen √X·T_W = O(1) ohne sichtbares log — das log X der vollen Summe sitzt offenbar in den unverwogenen Randbereichen (dort: einfache Pole). Kein Beweis, keine Schrankenverbesserung; wohl aber die quantitative Bestätigung, dass die bilineare signierte Summe ein Objekt der Ordnung X^{−1/2}log X ist — die für RH benötigte Größenordnung ist die natürliche.
+
 ## 4. Konsequenz für den Arbeitsauftrag
 
 - „RH vollständig beweisen" ist über diese Route nicht erreichbar, ohne RH selbst zu beweisen (Abschnitt 1). Der erzielte Stand: exakte Positive-Transport-Identitäten kernel-geprüft; Diagonale/Rest, Vaughan-Identität, Paritätszerlegung exakt; Größenordnung X^{−1/2} numerisch lokalisiert und als scharf erwiesen; unconditional nur exp(−c√log X).
