@@ -87,3 +87,7 @@ GPU-Zwilling (bilinear_mu.cu, hierarchische Summation) liegt bei; Kompilierung a
 
 Der unverwogene Anteil (a = 1) des signierten Producers ist über die Mellin-Darstellung äquivalent zu RH; unconditional liefert die klassische Mertens-Schranke nur T_W ≪ log X·exp(−c√log X). Numerischer Gegenbeispielversuch: Sieb validiert gegen OEIS A084237 (M(10⁴) = −23 … M(10⁸) = 1928), √X·S(X) = −0,166 … +0,005 für X = 10⁴…10⁸ — kein Wachstum, kein Gegenbeispiel, kein Beweis. Ein Gesamtbeweis des Producers wäre ein RH-Beweis; nicht beansprucht.
 
+## ParityIndicator.lean (04.12.2026, 3 Deklarationen, kernel-geprüft)
+
+`neg_one_pow_parity` ((−1)^n nach Parität aus pow_mul/pow_two/pow_succ), `parity_indicator` (auf quadratfreien a, b ist (1+μ(a)μ(b))/2 exakt der Indikator „Ω(a)+Ω(b) gerade"), `even_class_decomp` (endliche Summe über die gerade Klasse = Mittel aus vorzeichenloser und signierter Summe, a, b ≤ N). Nur Standard-Axiome; Replay 15 Module. Der 10⁹-Lauf von rh_consistency.py war in 25 min nicht fertig (reiner Python-Sieb); Stand bleibt 10⁸.
+
