@@ -70,6 +70,12 @@ Dilatations-Virialidentität für ein Potential V(u) (u = f²) aus der Stationar
 
 Damit hat Modell A (Ξ = κu/(1+κ′u), beschränkt für gκ ≤ m²κ′) in der Variationsfamilie gebundene, gegen den Dilatationsmodus stabile Zustände oberhalb einer kritischen Ladung (hier zwischen 100 und 1000 Segmenten bei diesen Einheiten) — konsistent mit der Struktur selbstanziehender Systeme (kritische Ladung, §2 Zusatz). Kein Existenzsatz (nur Variationsfamilie, fester ω, Gauß-Ansatz); keine volle zweite Variation.
 
+## 10. Modell B — Symmetrieargument erzwingt die Spur-Kopplung; Sättigung macht sie horizontfrei [HERGELEITET, sympy]
+
+Der Coinwinkel θ ist ein Skalar des Walks; soll er lokal an einen Zustand des Walks koppeln, kommen nur Lorentz-Skalare als Dichten in Frage. Boost-Rechnung (2×2, Signatur (−,+,+,+)): T′⁰⁰ = γ²(T⁰⁰ − βT⁰ˣ − βTˣ⁰ + β²Tˣˣ) hängt von β ab — **T₀₀ ist kein Skalar** und würde die Lorentz-Invarianz des Kontinuumslimits brechen; die Spur −T′⁰⁰ + T′ˣˣ = −T⁰⁰ + Tˣˣ ist invariant (γ²(1−β²) = 1). Die einzigen lokalen Skalare des Walks sind |Ψ|² (Belegung → Modell A) und T^μ_μ (Spur → universell). **Universelle Kopplung erzwingt also die Spur-Kopplung** — nicht als Wahl, sondern als einzige skalarische Alternative zur Belegung.
+
+Modell B: Ξ = Φ(−T^μ_μ), Φ(u) = κu/(1+κ′u). Pointwise Ξ ≤ κ/κ′ → D ≥ 1/(1+κ/κ′) > 0 für jede Konfiguration (horizontfrei, unabhängig von der impliziten Gleichung); Wechselwirkungsenergie ≥ −(gκ/κ′)I → E ≥ (m² − gκ/κ′)I: **beschränkt gdw. gκ ≤ m²κ′** — dieselbe Bedingung wie Modell A, aber mit universeller Kopplung (Ξ antwortet auf die Energie, Laue ∫(−T^μ_μ) = E, nicht auf die Ladungsdichte). Damit sind §5 (Universelle Kopplung) und §7 (Beschränktheit/Horizontfreiheit) in EINEM Ansatz vereinigt; die Sättigung muss in der Antwort auf die SPUR sitzen, nicht in der auf |Ψ|². Offen: die implizite Gleichung Ξ = Φ(−T^μ_μ(Ξ)) (T^μ_μ enthält 4gΞ|Ψ|²) — Existenz/Eindeutigkeit; zweite Variation; Herkunft von Φ aus dem Walk (Belegung = Unitarität liefert die Sättigungsform als Hypothese).
+
 ## 4. Nicht geleistet
 
 Existenzsatz für den stationären Zweig, zweite Variation (dynamische Stabilität), Herleitung der Quellgleichung und des Stabilisators aus der Segmentdynamik, universelle metrische Kopplung (SSZ-04), Geometrie (SSZ-05). Korpus-Recherche (physics MCP): Klein-Gordon nur als Lehrbuchmaterial (Likharev; MIT 8.701), keine Hartree-/Choquard-relativistischen SSZ-Quellen; Lorentz-invariante Wirkung nur in Wills GR-Referenz.
