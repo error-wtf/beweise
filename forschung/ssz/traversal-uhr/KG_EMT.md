@@ -55,6 +55,10 @@ Folgen (alle exakt):
 
 Modellstatus: Hypothese mit exakt durchgerechneten Konsequenzen; die Antwortfunktion ist nicht aus der Segmentdynamik hergeleitet, sondern als plausibelste Sättigungsform gesetzt [OFFEN].
 
+## 8. Energetische Stabilität gegen den Dilatationsmodus [HERGELEITET, sympy]
+
+Ladungserhaltende Familie f_L = L^{−3/2}f(·/L) (I fest): E(L) = (ω²+m²)I + T/L² − B/(2L) (Vermittlerenergie B/2 plus Kopplung −B, Skalierungsgrad 1 der Choquard-Wechselwirkung). dE/dL|₁ = B/2 − 2T = 0 ist exakt die Virialidentität B = 4T; d²E/dL²|₁ = 6T − B = 2T > 0: die stationäre Choquard-Lösung ist ein lokales Minimum entlang des Dilatationsmodus. Zweigsteigung bei festem N: dE/dω = N(2ω²−m²)/(3ω²) — Vorzeichenwechsel bei ω = m/√2 (unterhalb negativ, oberhalb positiv); Slope-Kriterien (Vakhitov–Kolokolov) sind Literatur und hier nicht geprüft. Offen: Formstörungen, zweite Variation des vollen Funktionals, zeitabhängige Stabilität.
+
 ## 4. Nicht geleistet
 
 Existenzsatz für den stationären Zweig, zweite Variation (dynamische Stabilität), Herleitung der Quellgleichung und des Stabilisators aus der Segmentdynamik, universelle metrische Kopplung (SSZ-04), Geometrie (SSZ-05). Korpus-Recherche (physics MCP): Klein-Gordon nur als Lehrbuchmaterial (Likharev; MIT 8.701), keine Hartree-/Choquard-relativistischen SSZ-Quellen; Lorentz-invariante Wirkung nur in Wills GR-Referenz.

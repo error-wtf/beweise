@@ -27,6 +27,15 @@ S(X) für die Glöcke K(u) = exp(−((u−1,5)/0,18)²) auf [1,2], Sieb bis 2·1
 
 Kein Anzeichen von Wachstum — konsistent mit RH bis 10⁸, aber kein Beweis (eine Nullstelle mit Re ρ > 1/2 müsste sich erst bei viel größeren X als X^{θ−1/2}-Wachstum zeigen; |M(x)|/√x bleibt hier unter 0,33).
 
+## 3b. Mellin-Synthese mit den ersten Nullstellen [KONTROLLIERT, mellin_zeros.py]
+
+Mit dem C^∞-Bump K(u) = exp(−1/((u−1)(2−u))) auf [1,2] (Maximum 0,018 — deshalb kleine Werte) und 79 Nullstellen (γ ≤ 200, `mpmath.zetazero`, ζ′(ρ) analytisch) gilt für die gemessene Größe gegen die kritische-Linien-Summe 2·Re Σ K̂(ρ−1)/ζ′(ρ)·X^{iγ}:
+
+    √X·S(X):  −0,0032 / +0,0007 / +0,0031 / +0,0025 / −0,0005   für X = 10⁴ … 10⁸   (gemessen)
+    Nullstellen-Summe: identisch bis auf ≤ 0,1 % (Verhältnis 0,999–1,001), unverändert beim Übergang T = 100 → 200.
+
+Die Oszillation von √X·S(X) wird also quantitativ von den Nullstellen AUF der kritischen Geraden erzeugt — das bestätigt die Mellin-Darstellung aus §1 als Werkzeug (die Terme X^{ρ−1} sind die komplette Signatur; der Konturrest und γ > 100 tragen < 10⁻⁴ bei). Das ist KEIN RH-Beweis und keine neue RH-Information (die ersten Nullstellen sind bekannterweise auf der Linie); es ist die validierte Grundlage für die Frage „welche Information kontrolliert die Paritätsdifferenz": genau diese Nullstellen-Summe.
+
 ## 4. Konsequenz für den Arbeitsauftrag
 
 - „RH vollständig beweisen" ist über diese Route nicht erreichbar, ohne RH selbst zu beweisen (Abschnitt 1). Der erzielte Stand: exakte Positive-Transport-Identitäten kernel-geprüft; Diagonale/Rest, Vaughan-Identität, Paritätszerlegung exakt; Größenordnung X^{−1/2} numerisch lokalisiert und als scharf erwiesen; unconditional nur exp(−c√log X).

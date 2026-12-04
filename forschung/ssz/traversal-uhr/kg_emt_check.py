@@ -88,3 +88,14 @@ print('   coupling: Xi responds to u = |Psi|^2, so the metric source is NOT the 
 print('      E/I = 2(2 omega^2 + m^2)/3 versus int Xi ~ kappa I for weak fields  ->  universal coupling needs Xi ~ energy density, i.e. the trace coupling of section 5,')
 print('      with the saturation of this section as the boundedness mechanism. Both ingredients must come from the walk: occupancy (unitarity) and activity (energy).')
 
+print('== 8. energetic stability against the dilation mode (charge-preserving family f_L = L^-3/2 f(x/L), I fixed)')
+L_ = sp.symbols('L', positive=True)
+E_L = (om ** 2 + m ** 2) * I_ + T_ / L_ ** 2 - B_ / (2 * L_)       # mediator energy B/2 plus coupling -B = -B/2, scales as 1/L
+d1 = sp.simplify(sp.diff(E_L, L_).subs(L_, 1)); d2 = sp.simplify(sp.diff(E_L, L_, 2).subs(L_, 1))
+print('   E(L) =', E_L, ';  dE/dL|_1 =', d1, '  -> 0 exactly by the virial identity B = 4T:', sp.simplify(d1.subs(B_, 4 * T_)))
+print('   d2E/dL2|_1 =', sp.simplify(d2.subs(B_, 4 * T_)), '  > 0 for T > 0: local MINIMUM along the dilation mode [HERGELEITET]')
+N_ = sp.symbols('N', positive=True)
+Ew = (2 * om ** 2 + m ** 2) * N_ / (3 * om)
+print('   branch slope at fixed N: dE/domega =', sp.simplify(sp.diff(Ew, om)), '  -> sign change at omega = m/sqrt(2): negative below, positive above (slope criteria such as Vakhitov-Kolokolov are literature, NOT checked here)')
+print('   open: shape perturbations, second variation of the full functional, dynamic (time-dependent) stability.')
+

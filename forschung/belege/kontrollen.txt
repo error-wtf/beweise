@@ -173,3 +173,26 @@ X=10^8: sqrt(X)*S(X) = +0.0053   (trivial bound sqrt(X)*log2 = 6931.5)
  
 == 04.12.2026 rh_consistency 1e9: exit 124 (Zeitgrenze 25 min, reiner Python-Sieb) — Stand 1e8 gilt weiter
 replay-7: 15 x NANODA PASS
+
+== 04.12.2026 Mellin-Synthese (mellin_zeros.py; 79 Nullstellen, mp.dps 20)
+== Mellin synthesis, bump K on [1,2], zeros with gamma <= 200, X up to 1e+08
+   79 zeros used, gamma_1 = 14.1347, gamma_max = 198.02
+   -- truncation gamma <= 100: 29 zeros
+      X=10^4: measured sqrt(X)S(X) = -0.0032   zeros-on-line sum = -0.0032   ratio = +1.000
+      X=10^5: measured sqrt(X)S(X) = +0.0007   zeros-on-line sum = +0.0007   ratio = +1.001
+      X=10^6: measured sqrt(X)S(X) = +0.0031   zeros-on-line sum = +0.0031   ratio = +1.000
+      X=10^7: measured sqrt(X)S(X) = +0.0025   zeros-on-line sum = +0.0025   ratio = +1.000
+      X=10^8: measured sqrt(X)S(X) = -0.0005   zeros-on-line sum = -0.0005   ratio = +0.999
+   -- truncation gamma <= 200: 79 zeros
+      X=10^4: measured sqrt(X)S(X) = -0.0032   zeros-on-line sum = -0.0032   ratio = +1.000
+      X=10^5: measured sqrt(X)S(X) = +0.0007   zeros-on-line sum = +0.0007   ratio = +1.000
+      X=10^6: measured sqrt(X)S(X) = +0.0031   zeros-on-line sum = +0.0031   ratio = +1.000
+      X=10^7: measured sqrt(X)S(X) = +0.0025   zeros-on-line sum = +0.0025   ratio = +1.000
+      X=10^8: measured sqrt(X)S(X) = -0.0005   zeros-on-line sum = -0.0005   ratio = +1.000
+
+== 04.12.2026 KG-EMT Teil 8: Dilatationsmodus (kg_emt_check.py; symbolisch)
+== 8. energetic stability against the dilation mode (charge-preserving family f_L = L^-3/2 f(x/L), I fixed)
+   E(L) = -B/(2*L) + I*(m**2 + omega**2) + T/L**2 ;  dE/dL|_1 = B/2 - 2*T   -> 0 exactly by the virial identity B = 4T: 0
+   d2E/dL2|_1 = 2*T   > 0 for T > 0: local MINIMUM along the dilation mode [HERGELEITET]
+   branch slope at fixed N: dE/domega = N*(-m**2 + 2*omega**2)/(3*omega**2)   -> sign change at omega = m/sqrt(2): negative below, positive above (slope criteria such as Vakhitov-Kolokolov are literature, NOT checked here)
+   open: shape perturbations, second variation of the full functional, dynamic (time-dependent) stability.
