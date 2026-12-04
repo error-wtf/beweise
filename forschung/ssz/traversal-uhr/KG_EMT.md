@@ -30,6 +30,8 @@ Zusatz (4b): Ein abstoßendes +u|Ψ|⁴ verbietet nur das Schrumpfen (L → 0), 
 
 Die Traversal-Dispersion ω² = θ(Ξ)²/ε² + c_low²k² ist eine Klein-Gordon-Dispersion mit ortsabhängiger Masse m_eff(Ξ) = θ(Ξ)/ε. Entwicklung θ(Ξ) = θ₀ + θ′·Ξ: m_eff² = θ₀²/ε² + 2θ₀θ′Ξ/ε² + … entspricht m² − gΞ mit g = −(2θ₀/ε²)·θ′. Der Ξ-abhängige Coinwinkel IST die Massenkopplung des Klein-Gordon-Felds; damit ist die Feldgleichung □Ψ = (m² − gΞ)Ψ der Kontinuumsgrenzwert des Walks. Nicht hergeleitet: die Quellgleichung □Ξ = −g|Ψ|² (Kopplung linear in Ξ mit der Walmdichte als Quelle) und die Stabilisierung; das No-Go m_g/m_i = θcotθ ≤ 1 betrifft die reine Ruheenergiekopplung, nicht diese Massenkopplung.
 
+Zweiter Durchgang 04.12.2026 (walk_continuum.py, README-Abschnitt „Walk → Feldtheorie zweiter Ordnung“): Das Wörterbuch ist auf Dispersionsebene (konstantes θ) richtig. Für ortsabhängiges θ(x) = τα(x) trägt der Walk auf Gleichungsebene eine spinabhängige Ableitungskopplung: H₀² = ℏ²(α² − c²∂ₓ²) + ℏ²c α′ σ_y, relativ zur Massenenergie λ_C·|∂ₓm|/m. □Ψ = (m² − gΞ)Ψ ist daher der Kontinuumsgrenzwert des Walks für langsam variierendes Ξ (L_m ≫ λ_C), nicht der volle Grenzwert bei Ξ-Gradienten; der Zusatzterm fehlt im Quellenmodell, und sein Beitrag zur Spur T^μ_μ (§5) ist nicht hergeleitet. Symbolisch exakt (drei Identitäten [0,0]) und am Gitter bestätigt (Fehler O(τ²) → O(τ³) mit H₁, Ratios 7,94/7,98/7,99).
+
 ## 5. Universelle gravitative Kopplung — Bedingung [HERGELEITET, Papier; Zahlen sympy]
 
 Unter einer konstanten Verschiebung δΞ des Vermittlers:

@@ -338,3 +338,18 @@ Lean iterations so-1..so-5: all compile-level (Real.sin_sq_add_cos_sq_eq_one abs
    DEFECT FOUND + FIXED: modelA_variational.py was committed with a SyntaxError (f-string label "V-uV'" at line 51) — the committed file could not run.
        Fixed label only ("3 int [V-u*dV]"); the computation (rhs = 3 int [V - u V']) is the derived identity (dE/dL = 0 => 2T_L = 3 int [V - u V']).
        Re-run exit 0: interior minima reproduce kontrollen lines above EXACTLY (E_min/N +0.83029/+0.79482/+0.79121/+0.84642/+0.64471/+0.59761/+0.59287; L_min 2.46/2.38/2.37/3.87/3.26/3.17/3.16; virial |diff|/2T <= 8.9e-08).
+
+== 04.12.2026 Walk -> Feldtheorie zweiter Ordnung, ortsabhaengiger Coinwinkel (walk_continuum.py; exit 0; sympy exakt + Gitterkonvergenz); kein Lean-Code geaendert, Replay 17/68 unveraendert
+reference update = transport o onSite, coin(t) = cos t I - i sin t sigma_x, lattice a = c tau, theta(x) = tau alpha(x); psi_new = psi + tau A psi + tau^2 B psi + O(tau^3);
+matched against exp(-i H_eff tau/hbar), H_eff = H0 + tau H1 + O(tau^2):
+check  A chi + (i/hbar) H0 chi = [0, 0]
+check  H1 = i hbar c alpha sigma_y d/dx + (i hbar c/2) alpha' sigma_y : [0, 0]
+check  H0^2 = hbar^2 (alpha^2 - c^2 d^2/dx^2) + hbar^2 c alpha' sigma_y : [0, 0]
+numerical control: alpha(x) = 0.8 + 0.5 tanh(x/1.7), c = hbar = 1, Gaussian test spinor, 5 points x in {-0.9,-0.2,0,0.35,1.1}
+   tau=0.200:  |U psi - (1 - i tau H0)| 6.326e-02   + tau^2 H0^2/2 3.280e-02   + i tau^2 H1 9.169e-03
+   tau=0.100:  1.597e-02   8.342e-03   1.155e-03
+   tau=0.050:  4.007e-03   2.105e-03   1.447e-04
+   tau=0.025:  1.003e-03   5.286e-04   1.811e-05
+   ratios per halving: H0-only 3.96/3.99/3.99, +H0^2 3.93/3.96/3.98 (O(tau^2)); +H1 7.94/7.98/7.99 (O(tau^3))  -> ORDER_CHECK PASS
+reading: H0^2 carries the spin-dependent first-derivative coupling hbar^2 c alpha' sigma_y (relative size lambda_C |dm/dx| / m); the source model's
+   KG equation (box Psi = (m^2 - g Xi) Psi) has no such term -> it is the walk's continuum limit for slowly varying Xi (L_m >> lambda_C), not the full one.

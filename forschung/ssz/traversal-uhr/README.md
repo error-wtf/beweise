@@ -26,6 +26,20 @@ Die lineare kontinuierliche Dynamik der Kette ist vom Dirac-Typ: bis zur Vorzeic
 
 Ein massiver isotroper 3D-Dirac-Grenzwert mit drei linearen Raumgeneratoren und unabhängigem Massenterm verlangt vier paarweise antikommutierende hermitesche Matrizen mit Quadrat I. In zwei internen Komponenten ist dies unmöglich: drei normierte antikommutierende Raumgeneratoren bilden nach Basiswahl eine Pauli-Basis (traceless und orthogonale Blochvektoren). Eine vierte Matrix M=m₀I+m·σ, die mit allen antikommutiert, hat m₀=m₁=m₂=m₃=0, widerspricht M²=I. Dies schließt nicht jede denkbare 3D-SSZ oder ein Mehrtalmodell aus, nur die direkte einpunktige massive Zweikomponenten-Fortsetzung. Mit einer **zusätzlichen** vierkomponentigen Darstellung α_j,β liefert ein Produkt unitärer gerichteter Shifts und eines Massen-Coins im glatten Grenzfall H=cΣ α_j p_j+βmc²; sein Quadrat ist (c²|p|²+m²c⁴)I. Für statisch variable reelle Geschwindigkeiten v_j(x) ist der symmetrische Hauptteil ½Σ α_j{v_j,p_j}, ergänzt um βm(x)c². Der Divergenzterm ist durch formale Hermitizität in flachem dx bedingt, nicht durch die postulierte SSZ-Geometrie. Andere Maße, Verbindungen und Potentialterme bleiben möglich. Der Referenzwalk liefert weder die vier Komponenten noch deren lokale Kopplung.
 
+## Walk → Feldtheorie zweiter Ordnung: Ableitungskopplung (walk_continuum.py, 04.12.2026)
+
+Der Referenzschritt (update = transport ∘ onSite, coin θ = cos θ·I − i sin θ σ_x, Gitterweite a = cτ, θ(x) = τα(x)) ist auf glatten Spinoren bis zur zweiten Ordnung entwickelt [HERGELEITET, sympy exakt]: H_eff = H₀ + τH₁ + O(τ²) mit
+
+    H₀  = ℏα σ_x − iℏc σ_z ∂ₓ                 (der Dirac-Generator des vorigen Abschnitts)
+    H₁  = iℏcα σ_y ∂ₓ + (iℏc/2) α′ σ_y        (ordnungabhängig: gehört zu transport ∘ onSite)
+    H₀² = ℏ²(α² − c²∂ₓ²) + ℏ²c α′ σ_y         (intrinsisch: Dirac-Operator mit ortsabhängiger Masse)
+
+Der Zusatzterm in H₀² ist eine spinabhängige Kopplung erster Ordnung an den Gradienten der Masse; relativ zur Massenenergie ℏ²α² ist er cα′/α² = λ_C·|∂ₓm|/m (Compton-Wellenlänge durch Massenvariationsskala). Für konstantes α ist H₀² = ℏ²(α² − c²k²), also die Klein-Gordon-Dispersion (TraversalClock, voriger Abschnitt). Mit α(x) = (c²/ℏ)·m(x) enthalten die Gleichungen (i∂ₜ)²ψ = H₀²ψ den Term ℏ²cσ_yα′ψ; die Klein-Gordon-Gleichung des Quellenmodells (□Ψ = (m² − gΞ)Ψ, KG_EMT §3) enthält ihn nicht. Sie ist der Kontinuumsgrenzwert des Walks für langsam variierendes Ξ (L_m ≫ λ_C) und auf Dispersionsebene, auf Gleichungsebene aber nicht der volle Grenzwert.
+
+Kontrollen: (i) drei symbolische Identitäten exakt [0,0]: A = −iH₀/ℏ, H₁-Form, H₀²-Form. (ii) Gitter-Schritt gegen die abgebrochene Exponentialfunktion auf einem Gauß-Spinor, α(x) = 0,8 + 0,5·tanh(x/1,7), c = ℏ = 1, fünf Punkte, τ = 0,2 … 0,025: Fehler nur mit H₀ 6,33e−2 → 1,00e−3, mit H₀²-Term 3,28e−2 → 5,29e−4 (Ratios 3,93/3,96/3,98, O(τ²)), mit H₁ 9,17e−3 → 1,81e−5 (Ratios 7,94/7,98/7,99, O(τ³)) — die Ordnungsverbesserung ist der Test für H₁. Keine Fits.
+
+Grenzen: 1D, zwei interne Komponenten, glattes beschränktes α. Der Befund betrifft die Gleichungsebene, nicht die Dispersionsebene (Ruheenergie, Uhrenableitung, das No-Go m_g/m_i = θcotθ bleiben); der Beitrag des Zusatzterms zur Spur T^μ_μ (KG_EMT §5) ist nicht hergeleitet. Formalisiert ist nur der konstante Fall (TraversalClock); diese Entwicklung ist Papier + sympy.
+
 ## Gebundene Quelle und drei Massentests
 
 Im statisch eliminierten Feldmodell gelten A=ℏ²/(2m_i), K>0, N=∫|ψ|². Die Wirkung vor Elimination hat Dichte iℏ(ψ*ψ̇−ψ̇*ψ)/2 − A|∇ψ|² + gΞ|ψ|² − K|∇Ξ|²/2. Eine dynamische Alternative addiert K Ξ̇²/(2c_Ξ²); **diese ist nicht exakt Galilei-invariant**. Für das instantane Modell gilt −KΔΞ=g|ψ|² und V=−g²/(8πK)∬ρ(x)ρ(y)/|x−y|. Die Verschiebung x↦x−a lässt beide Integrale unverändert. Normtreue Stauchung multipliziert T mit λ² und V mit λ; stationär also 2T+V=0 und E_bind=−T. Die Längeneinheit bei N=1 ist 8πKA/g²; in der Newton-Konvention V=−Gg_N²D[ρ]/2 ist sie ℏ²/(Gm_i g_N²). Bei allgemeinem N kommt 1/N hinzu. Numerische Radien benötigen zusätzlich eine Definition und den dimensionslosen Grundzustand.
