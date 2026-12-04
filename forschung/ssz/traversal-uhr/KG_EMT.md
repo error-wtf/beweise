@@ -76,6 +76,8 @@ Dilatations-Virialidentität für ein Potential V(u) (u = f²) aus der Stationar
 
 Damit hat Modell A (Ξ = κu/(1+κ′u), beschränkt für gκ ≤ m²κ′) in der Variationsfamilie gebundene, gegen den Dilatationsmodus stabile Zustände oberhalb einer kritischen Ladung (hier zwischen 100 und 1000 Segmenten bei diesen Einheiten) — konsistent mit der Struktur selbstanziehender Systeme (kritische Ladung, §2 Zusatz). Kein Existenzsatz (nur Variationsfamilie, fester ω, Gauß-Ansatz); keine volle zweite Variation.
 
+[Nachprüfung 04.12.2026, §12: Die Zahlen dieses Abschnitts gehören zur **direkt eingesetzten** Dichte −gΞ(u)·u, deren EL-Gleichung nicht □Ψ = (m² − gΞ)Ψ ist. Für die Energie, die zur Feldgleichung gehört (V_eff), liegt die kritische Ladung zwischen 1000 und 10000 und die Bindung bei N = 10000 bei 10–32 %.]
+
 ## 10. Modell B — Symmetrieargument erzwingt die Spur-Kopplung; Sättigung macht sie horizontfrei [HERGELEITET, sympy]
 
 Der Coinwinkel θ ist ein Skalar des Walks; soll er lokal an einen Zustand des Walks koppeln, kommen nur Lorentz-Skalare als Dichten in Frage. Boost-Rechnung (2×2, Signatur (−,+,+,+)): T′⁰⁰ = γ²(T⁰⁰ − βT⁰ˣ − βTˣ⁰ + β²Tˣˣ) hängt von β ab — **T₀₀ ist kein Skalar** und würde die Lorentz-Invarianz des Kontinuumslimits brechen; die Spur −T′⁰⁰ + T′ˣˣ = −T⁰⁰ + Tˣˣ ist invariant (γ²(1−β²) = 1). Die einzigen lokalen Skalare des Walks sind |Ψ|² (Belegung → Modell A) und T^μ_μ (Spur → universell). **Universelle Kopplung erzwingt also die Spur-Kopplung** — nicht als Wahl, sondern als einzige skalarische Alternative zur Belegung.
@@ -91,6 +93,28 @@ Die implizite Gleichung Ξ = Φ(A − 4gΞf²) mit Φ(u) = κu/(1+κ′u) und A 
     4gκ′f²·Ξ² − (1 + κ′A + 4gκf²)·Ξ + κA = 0,   Diskriminate = (1 + κ′A − 4gκf²)² + 16gκf² > 0.
 
 Zwei reelle Wurzeln; die physikalische ist die kleinere (Ξ → 0 für A, f² → 0); die größere ~ (1+κ′A+4gκf²)/(4gκ′f²) ist artifact (Ξ → ∞ für f² → 0). Gitter A ∈ [0,20], f² ∈ [0,01,20], g = 0,9, κ = κ′ = 1: physikalische Wurzel Ξ ∈ [0, 0,952] < κ/κ′ = 1 und u = A − 4gΞf² ≥ 0 — der Pol von Φ bei u = −1/κ′ wird nie erreicht. Die Rückwirkung −4gΞf² verkleinert die Spur und damit Ξ selbst: **Modell B ist wohlgestellt (existence/uniqueness pointwise), horizontfrei (§10) und die Sättigungsschranke Ξ ≤ κ/κ′ überlebt die Rückwirkung.** Offen: zweite Variation, Existenz eines Minimizers, Herkunft von Φ aus dem Walk.
+
+
+## 12. Modell A, variationskonsistent: Hilfsfeld-Wirkung und V_eff [HERGELEITET + KONTROLLIERT, modelA_variational_eff.py; korrigiert die Energiezuordnung von §9]
+
+**Befund (Nachprüfung eines externen Reviews vom Stand 67fa322):** §7 und §11 benutzen die Feldgleichung □Ψ = (m² − gΞ)Ψ mit algebraischem Ξ = Ξ(u); §9 und kg_emt_check.py schätzen die Energie mit der direkt eingesetzten Dichte −gΞ(u)·u. Das gehört nicht zusammen: die Euler-Lagrange-Gleichung von E_direct = ∫[… + m²u − gκu²/(1+κ′u)] ist □Ψ = (m² + V_direct′(u))Ψ mit V_direct′ + gΞ = −gκu/(1+κ′u)² ≠ 0 (sympy, exakt).
+
+**Konsistente Konstruktion (Hilfsfeld).** V(u,Ξ) = −gΞu + U(Ξ); Variation nach Ξ: U′(Ξ) = g·u(Ξ) = gΞ/(κ − κ′Ξ) ⟹ U(Ξ) = −(g/κ′)Ξ − (gκ/κ′²)·log(1 − κ′Ξ/κ), U″ = gκ/(κ − κ′Ξ)² > 0 (eindeutiges Minimum der algebraischen Feldvariation für jedes u ≥ 0; die log-Barriere hält Ξ < κ/κ′). Elimination:
+
+    V_eff(u) = −(gκ/κ′²)·[κ′u − log(1+κ′u)],   **V_eff′(u) = −gΞ(u)**  (exakt).
+
+Das ist genau die Feldgleichung: E_eff = ∫[|∂Ψ|² + m²u + V_eff(u)] ist die Energie, deren EL-Gleichung □Ψ = (m² − gΞ)Ψ ist.
+
+Eigenschaften (exakt): V_eff = −(gκ/2)u² + (gκκ′/3)u³ + O(u⁴) — das Direktmodell hat + (gκκ′/2)u³; V_eff′ ≥ −gκ/κ′ mit Defekt gκ/(κ′(1+κ′u)) > 0 ⟹ P(u) = m²u + V_eff(u) ≥ (m² − gκ/κ′)u: **beschränkt gdw. gκ ≤ m²κ′ — dasselbe Kriterium wie in §7, jetzt für die konsistente Energie gezeigt.** Virialdichte V_eff − uV_eff′ = (gκ/κ′²)·[log(1+s) − s/(1+s)] > 0 für s = κ′u > 0.
+
+**Gauß-Familie wie §9** (m = 1, ω = 0,8, κ = κ′ = 1, Goldener Schnitt über L, 40001-Punkte-Trapez); das Direktmodell läuft als Positivkontrolle mit und reproduziert §9 auf fünf Stellen (E_min/N +0,83029/+0,79482/+0,79121 bei N = 1000, g = 0,9/0,99/0,999; +0,84642/+0,64471/+0,59761/+0,59287 bei N = 10000).
+
+    V_eff:  N = 1, 100: kein inneres Minimum (E → freier Wert 1,02526·N).
+            N = 1000: für g = 0,5/0,9/0,99/0,999 kein inneres Minimum (E_min/N = 1,0252·N, Rand L = 60).
+            N = 10000: L_min = 3,57/2,91/2,82/2,81; E_min/N = 0,897/0,723/0,681/0,677 < m = 1 (Bindung 10–32 %);
+                       Virial 2T = 3∫[V − uV′] an allen inneren Minima auf |Δ|/2T ≤ 9·10⁻⁸.
+
+**Folge:** Die Aussage von §9 („kritische Ladung zwischen 100 und 1000 Segmenten", „Bindung 15–41 %") gilt für das Direktmodell, nicht für die Energie der Feldgleichung. Für die variationskonsistente Energie liegt die kritische Ladung in dieser Familie zwischen 1000 und 10000 und die Bindung bei N = 10000 bei 10–32 %; V_eff ist bei mittleren u weniger attraktiv (u = 1: −0,307g statt −0,5g). Die qualitative Aussage — gebundene, gegen den Dilatationsmodus stabile Zustände oberhalb einer kritischen Ladung — bleibt; die Zahlen in §9 sind ab jetzt als Direktmodell-Werte gekennzeichnet. Kein Existenzsatz außerhalb der Familie, keine zweite Variation (§4). Modellstatus unverändert: Antwortfunktion gesetzt, nicht aus der Segmentdynamik hergeleitet [OFFEN].
 
 ## 4. Nicht geleistet
 

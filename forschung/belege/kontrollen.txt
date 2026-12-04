@@ -399,3 +399,16 @@ Replay (vierter Durchgang): 19 Module / 82 Deklarationen, 19x NANODA PASS, exit 
    tests/test_research_register.py (7 Gegenproben: geaenderter Hash, Replay-/Quittungs-Drift, veralteter Zaelmarker, veraltete Seite, fehlende/doppelte Quelle); Unittests 22/22;
    tools/build_manifest.py (Ausschluesse wie check_release.verify_manifest, Read-back): 2742 Eintraege, RELEASE_ARCHIVE_OK mit 12 Subchecks; rh_consistency.py nach Docstring-Korrektur
    (Mellin-Konvention Khat(s) X^s) erneut ausgefuehrt: exit 0, Werte unveraendert.
+
+== 04.12.2026 (fuenfter Durchgang) Adjudizierung eines externen Reviews (Stand 67fa322): zwei echte Befunde, beide umgesetzt
+SSZ Modell A, variationskonsistent (modelA_variational_eff.py, exit 0): exakt (sympy) U'(Xi(u)) = g u, U'' > 0, V_eff = -(g kappa/kappa'^2)[kappa' u - log(1+kappa' u)],
+   V_eff' = -g Xi(u) (die Feldgleichung), V_eff - u V_eff' = (g kappa/kappa'^2)[log(1+s) - s/(1+s)] > 0, V_eff' >= -g kappa/kappa' mit Defekt g kappa/(kappa'(1+kappa' u)).
+   Direktes Potential: V_direct' + g Xi = -g kappa u/(1+kappa' u)^2 != 0 -> §9-Energie gehoert nicht zur Feldgleichung.
+   Positivkontrolle: Direktmodell reproduziert §9 (E_min/N +0,83029/+0,79482/+0,79121; N=10000: +0,84642/+0,64471/+0,59761/+0,59287).
+   V_eff: N=1000 kein inneres Minimum fuer g in {0,5;0,9;0,99;0,999}; N=10000: L_min 3,57/2,91/2,82/2,81, E_min/N 0,89691/0,72284/0,68117/0,67697, Virial |diff|/2T <= 8,8e-08.
+RH Vaughan-Produktkern (vaughan_box_identity.py, exit 0): Part 1 exakt (Fraction): X=5/2,3,7/2,4,6,10 -> F=T_W=-0,586667/-0,844444/-0,148299/-0,227381/+0,121356/+0,027616, B=-T_W (6/6);
+   Gegenproben X=1<=R: B=T_W=+2; allgemeiner Kern X=6: F_K+B_K=+1,846903. PART1_EXACT_IDENTITY PASS.
+   Part 2 (mpmath dps 15, C=2, z=1+0,7i): Quadratur [1/4,400] 0,561907381928+0,335466155936i = geschlossene Form derselben Region (|diff| 1,6e-13);
+   Vollformel (a,b<=1200) gegen [1/4,25]+Schwanz: rel. 2,7e-13. PART2_MOVING_BOX_MELLIN PASS.
+   Fehler in meinem Pruefcode waehrend der Entwicklung: Stuetzbereich X<=2ab statt X<=ab; Quadratur ueber Sprungstellen (W(1)=2) -> Stueckung an allen Sprung-/Knickpunkten.
+Nicht umgesetzt aus diesem Review: Fixed-charge-Existenz (SSZ-02), dynamisches Xi (SSZ-03), Doppelwurzel a=+-1 im SecondOrderCone (SSZ-04), GPU-Reviewer-Reparatur.
