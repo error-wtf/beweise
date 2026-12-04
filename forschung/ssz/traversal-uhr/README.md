@@ -55,3 +55,8 @@ cone_check.py: |ξ|² = A² + B² auf 1e−14 für drei Gewichtsgesetze und 47 W
 ## Klein-Gordon-Quellenmodell: Energie-Impuls-Tensor und Beschränktheit (KG_EMT.md, 04.12.2026)
 
 Vollständiger T_{μν} des stationären Zustands, Laue-Test ∫T_ij = 0 bestanden (Gradiententeil 2T·δ gegen ℒ-Term −2T·δ), Trägheit M = E/c², N = 2ωI. Energie bei fester Ladung NICHT nach unten beschränkt (E_min(I) = m²I − cI³ entlang expliziter Skalierungsfamilie) — Stabilisator muss aus der Segmentdynamik kommen. Wörterbuch Walk → Klein-Gordon: der Ξ-abhängige Coinwinkel ist die Massenkopplung.
+
+## Integration in die Theorieentwicklung (INTEGRATION_N9_N10.md, 04.12.2026)
+
+Das Quellenmodell erfüllt N9 (□Ξ = (g/2)T^μ_μ ist hyperbolisch) und beantwortet N10 kandidatisch (Segmentquelle = Spur des Materie-EMT; die Traversal-1/r ist der statische Sektor dieser Gleichung). Modell A = D4-Konstruktionsraum (3), analysiert. Offen: Walk→Feldtheorie-Rückwirkung, Geometrie, Existenz.
+
