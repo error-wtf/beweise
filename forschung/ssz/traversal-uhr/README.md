@@ -88,7 +88,7 @@ Das Quellenmodell erfüllt N9 (□Ξ = (g/2)T^μ_μ ist hyperbolisch) und beantw
 
 ## Innere Segmentierung, endliche Traversal-Uhr, gemischte Zustände, Trägheit und Symmetrie (08.12.2026)
 
-Sieben neue, in einem zusammenhängenden frischen Durchlauf mit Lean 4.35.0-rc4 (`-DwarningAsError=true`), `leanexport` und Nanoda (nur Standardaxiome) geprüfte Module (62 Deklarationen):
+Ausführliche Satz-für-Satz-Dokumentation mit Zeilenlinks, Formeln und Grenzen: [INNERE_SEGMENTIERUNG.md](INNERE_SEGMENTIERUNG.md). Sieben neue, in einem zusammenhängenden frischen Durchlauf mit Lean 4.35.0-rc4 (`-DwarningAsError=true`), `leanexport` und Nanoda (nur Standardaxiome) geprüfte Module (62 Deklarationen):
 
 - **`SagnacFactorization.lean` (8 Dekl.):** Exakte Rapiditätsfaktorisierung T± = T₀ cosh η exp(±η), √(T₊T₋)/T₀ = γ, (T₊+T₋)/(2T₀) = γ². **Galilei-Gegenkontrolle (`galilean_acoustic_counterexample`):** Dieselben algebraischen Identitäten gelten für beliebige Wellengeschwindigkeiten c_s > 0 (z. B. Schall in ruhendem Medium) bei trivialer Galilei-Uhrenrate D = 1; die Faktorisierung allein erzwingt keine Zeitdilatation. Unter D_innen = 1/cosh η folgen simultan τ₊τ₋ = T₀², τ₊+τ₋ = 2T₀γ (Radarumfang γL) und τ₊−τ₋ = 2T₀γβ.
 - **`TwoComponentTransfer.lean` (7 Dekl.):** `scalar_composition_nogo` zeigt ohne Stetigkeitsannahme, dass jeder positive, gerade, bezüglich additiver Rapidität multiplikative Skalarfaktor identisch 1 ist. `transfer_ode_unique` beweist die globale Eindeutigkeit von (S, J) = (cosh, sinh) für S′ = J, J′ = S mit S(0) = 1, J(0) = 0; `spinor_current_lorentz` verbindet S = ρ₊+ρ₋, J = ρ₊−ρ₋ und n = √(S²−J²) = 2√(ρ₊ρ₋) mit S/n = γ.

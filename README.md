@@ -15,7 +15,7 @@ Wir veröffentlichen unsere eigenen Lean-Formalisierungen, Gegenbeispiele und Ar
 
 [Zu allen sechs Beiträgen mit Satz, Beleg und Grenze →](docs/BEITRAEGE.md)
 
-Forschungsnachtrag: [RH – positive Primzahlinversion und kritischer Verlust](forschung/riemann/prim-inversion/ENDPUNKT.md) · [SSZ – Traversal-Uhr und Äquivalenztest](forschung/ssz/traversal-uhr/README.md) · [mitbewegte Quelle](forschung/ssz/traversal-uhr/BEWEGTE_QUELLE.md) · [Prüfstand und Grenzen](forschung/PRUEFSTAND.md) · [Modulregister des Forschungszweigs](forschung/REGISTER.md).
+Forschungsnachtrag (`forschung/`, 26 Nanoda-geprüfte Lean-Module, 144 Deklarationen): [RH – positive Primzahlinversion und kritischer Verlust](forschung/riemann/prim-inversion/ENDPUNKT.md) · [SSZ – Traversal-Uhr und Äquivalenztest](forschung/ssz/traversal-uhr/README.md) · [SSZ – Innere Segmentierung, Bloch-Trinität, Trägheit und Symmetrie](forschung/ssz/traversal-uhr/INNERE_SEGMENTIERUNG.md) · [mitbewegte Quelle](forschung/ssz/traversal-uhr/BEWEGTE_QUELLE.md) · [Prüfstand und Grenzen](forschung/PRUEFSTAND.md) · [Modulregister des Forschungszweigs](forschung/REGISTER.md).
 
 > **Under construction.** Die eigene SSZ-Forschung ist nicht abgeschlossen. Das Repository enthält **keinen eigenen Vollbeweis von RH**. SSZ und RH/Volterra sind getrennte Forschungsstränge. Weitere Beweise, Gegenbeispiele und Korrekturen kommen mit prüfbaren Nachweisen hinzu; offene Aussagen bleiben offen.
 
@@ -36,6 +36,7 @@ Forschungsnachtrag: [RH – positive Primzahlinversion und kritischer Verlust](f
 
 ## Orientierung im Repository
 
+- `forschung/`: aktiver Forschungszweig mit 26 Nanoda-geprüften Lean-4-Modulen (144 Deklarationen; 13 RH-Module unter `forschung/riemann/prim-inversion/` und 13 SSZ-Module unter `forschung/ssz/traversal-uhr/`), Reproduktionsskript `forschung/replay.py`, Quittung `forschung/belege/nanoda.json`, [Modulregister](forschung/REGISTER.md) und [Prüfstand](forschung/PRUEFSTAND.md).
 - `eigen/riemann/replay/src/`: eigener, klar abgegrenzter Quellsatz von Theta-/Xi-/Mellin- und Volterra-Resultaten bis zu endlichen arithmetischen Bausteinen. Der Replay startet mit neuem lokalen Build-Verzeichnis; verwendete Bibliotheks-Caches sind gesondert ausgewiesen.
 - `eigen/riemann/lean-bridge/` und `eigen/riemann/math-verify/`: Fassungen aus der ursprünglichen Suite und dem Arbeitsbestand. Gleichlautende Namen sind kein Identitäts- oder Gültigkeitsbeweis.
 - `eigen/ssz/`: isolierte Physik- und Algebra-Fassungen einschließlich archivierter älterer und neuerer Lean-Arbeitsstände und markierter Kontrollen. Nicht in die RH-Beweiskette integriert; [Fundstellen und Abdeckungsgrenzen](docs/SSZ-REGISTER.md).
