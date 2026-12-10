@@ -185,9 +185,9 @@ def belege_lean(zitat, index, gruppen, definitionen=None):
     return voll, treffer
 
 
-def pruefe_einheit(einheit, einheiten, index, definitionen=None):
+def pruefe_einheit(einheit, einheiten, index, definitionen=None, pfad=None):
     """Eine Einheitendatei prüfen und mit Belegen anreichern. Liefert die geprüfte Fassung."""
-    d = load(ABD / 'claims' / f'{einheit}.json')
+    d = load(pfad or ABD / 'claims' / f'{einheit}.json')
     fehler = []
 
     def pf(ok, grund):
@@ -516,10 +516,21 @@ def main():
     p.add_argument('--check', action='store_true', help='nichts schreiben; Abweichungen sind Fehler')
     p.add_argument('--vollstaendig', action='store_true', help='mit --check: außerdem muss jede als gefordert verzeichnete '
                     'Einheit eine Auditdatei haben')
-    p.add_argument('einheiten', nargs='*', help='nur diese Einheiten (Voreinstellung: alle mit Einheitendatei)')
+    p.add_argument('einheiten', nargs='*', help='nur diese Einheiten (Voreinstellung: alle mit Einheitendatei); '
+                    'claims/<EINHEIT>.json.wip: eine Datei in Arbeit wird nur geprüft')
     args = p.parse_args()
     einheiten = load(ABD / 'EINHEITEN.json')
     index, quittung = lean_index()
+    # Eine Datei in Arbeit ist noch keine Auditdatei: Sie zählt nicht für die Berichte, sondern wird nur geprüft.
+    if len(args.einheiten) == 1 and args.einheiten[0].endswith('.json.wip'):
+        name = args.einheiten[0][:-len('.json.wip')]
+        arbeit = ABD / 'claims' / args.einheiten[0]
+        need(arbeit.is_file(), f'no work file: {args.einheiten[0]}')
+        d = pruefe_einheit(name, einheiten, index, definitions_index(quittung), arbeit)
+        a = Counter(c['abdeckung'] for c in d['claims'])
+        print(f"COVERAGE_OK {name} (Datei in Arbeit, nichts geschrieben), {len(d['claims'])} claims; FULLY {a['FULLY_FORMALIZED']}, "
+              f"PARTIAL {a['PARTIALLY_FORMALIZED']}, NONE {a['NOT_FORMALIZED']}, N/A {a['NOT_APPLICABLE']}")
+        return 0
     vorh = sorted(f.stem for f in (ABD / 'claims').glob('*.json'))
     gewaehlt = args.einheiten or vorh
     need(set(gewaehlt) <= set(vorh), f'no claims file for: {sorted(set(gewaehlt) - set(vorh))}')

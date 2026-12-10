@@ -22,7 +22,7 @@
    },
    "zitat": "Für feste relative Richtungen wird eine exakte, streng monotone und quantitativ stabile Inversion des Kernwertes auf das Skalarprodukt bewiesen. Die vollständige Parameterkurve bestimmt sogar die Verteilung zufälliger relativer Winkel.",
    "aussage": "Zusammenfassung, Sätze 1-2: Für feste relative Richtungen ist die Inversion des Kernwertes auf das Skalarprodukt exakt, streng monoton und quantitativ stabil; die vollständige Parameterkurve bestimmt sogar das Verteilungsgesetz zufälliger relativer Winkel.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -31,6 +31,17 @@
    "haengt_ab": [
     "D025-C020",
     "D025-C029"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 20; Ketten C013-C016 (Zeilen 29-36), C020 (Zeilen 39-43), C029 (Zeilen 48-52)",
+     "grund": "Die Zusammenfassung leitet nichts selbst her; ihr Inhalt trägt im Manuskript nur über die Ketten zu C020/C021 und C029, die keine ausgeführten Beweise enthalten (Differentiation unter dem Integral nur benannt, Zwischenwertsatz-Schritt unausgesprochen, Momentenrekursion und Weierstraß-Schluss nur benannt). Eine auf nur behaupteten Aussagen ruhende Aussage ist nach Leitfaden CONDITIONAL."
+    }
    ]
   },
   {
@@ -161,7 +172,7 @@
   },
   {
    "id": "D025-C009",
-   "art": "INTERPRETATION",
+   "art": "CLAIM",
    "fundstelle": {
     "zeile_von": 29,
     "zeile_bis": 29,
@@ -169,10 +180,49 @@
    },
    "zitat": "Eine gemeinsame zufällige Orientierung der festen Richtungen bei fester Messachse ist äquivalent zu dieser Winkelmittelung.",
    "aussage": "Deutung der Definition: eine gemeinsame zufällige Orientierung der festen Richtungen bei fester Messachse ist äquivalent zu dieser Winkelmittelung (Modellgleichheit der beiden Mittelungen).",
-   "status_mathematik": "NOT_APPLICABLE",
-   "abdeckung": "NOT_APPLICABLE",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "status_physik": "NOT_APPLICABLE"
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "art",
+     "bisher": "INTERPRETATION",
+     "laut_gegenpruefung_bisher": "INTERPRETATION",
+     "jetzt": "CLAIM",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 29",
+     "grund": "Der Satz behauptet die Äquivalenz zweier Mittelungen (gleicher Wert von K_q bei gemeinsamer zufälliger Orientierung der Richtungen und bei Winkelmittelung über e) und hat damit eigenen mathematischen Gehalt; er ist kein bloßer Deutungssatz. Im Manuskript nur behauptet, der Rotationsinvarianz-Schluss ist nicht ausgeführt. Bei Übernahme ist saetze_gezaehlt auf 38 zu erhöhen und das Pflichtfeld luecke anzulegen."
+    },
+    {
+     "feld": "status_mathematik",
+     "bisher": "NOT_APPLICABLE",
+     "laut_gegenpruefung_bisher": "NOT_APPLICABLE",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 29",
+     "grund": "Der Satz behauptet die Äquivalenz zweier Mittelungen (gleicher Wert von K_q bei gemeinsamer zufälliger Orientierung der Richtungen und bei Winkelmittelung über e) und hat damit eigenen mathematischen Gehalt; er ist kein bloßer Deutungssatz. Im Manuskript nur behauptet, der Rotationsinvarianz-Schluss ist nicht ausgeführt. Bei Übernahme ist saetze_gezaehlt auf 38 zu erhöhen und das Pflichtfeld luecke anzulegen."
+    },
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_APPLICABLE",
+     "laut_gegenpruefung_bisher": "NOT_APPLICABLE",
+     "jetzt": "NOT_FORMALIZED",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 29",
+     "grund": "Der Satz behauptet die Äquivalenz zweier Mittelungen (gleicher Wert von K_q bei gemeinsamer zufälliger Orientierung der Richtungen und bei Winkelmittelung über e) und hat damit eigenen mathematischen Gehalt; er ist kein bloßer Deutungssatz. Im Manuskript nur behauptet, der Rotationsinvarianz-Schluss ist nicht ausgeführt. Bei Übernahme ist saetze_gezaehlt auf 38 zu erhöhen und das Pflichtfeld luecke anzulegen."
+    },
+    {
+     "feld": "luecke",
+     "bisher": null,
+     "laut_gegenpruefung_bisher": "fehlt (Feld nicht vorhanden)",
+     "jetzt": "Beide Mittelungen (Erwartung über gleichverteiltes e bei festen Richtungen bzw. über gemeinsame Haar-Rotation bei fester Messachse) und ihre Gleichheit per Rotationsinvarianz in Lean definieren und beweisen.",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 29",
+     "grund": "Der Satz behauptet die Äquivalenz zweier Mittelungen (gleicher Wert von K_q bei gemeinsamer zufälliger Orientierung der Richtungen und bei Winkelmittelung über e) und hat damit eigenen mathematischen Gehalt; er ist kein bloßer Deutungssatz. Im Manuskript nur behauptet, der Rotationsinvarianz-Schluss ist nicht ausgeführt. Bei Übernahme ist saetze_gezaehlt auf 38 zu erhöhen und das Pflichtfeld luecke anzulegen."
+    }
+   ],
+   "luecke": "Beide Mittelungen (Erwartung über gleichverteiltes e bei festen Richtungen bzw. über gemeinsame Haar-Rotation bei fester Messachse) und ihre Gleichheit per Rotationsinvarianz in Lean definieren und beweisen."
   },
   {
    "id": "D025-C010",
@@ -247,7 +297,7 @@
    },
    "zitat": "Fubini liefert daher \\[ K_q(b)=\\int_0^1\\frac{du}{1-b^2+2b^2(1-q)u(1-u)}. \\]",
    "aussage": "Integraldarstellung: K_q(b) = ∫_0^1 du/(1−b²+2b²(1−q)u(1−u)) für |b|<1 und q∈[−1,1], aus den drei benannten Hilfsidentitäten mittels Fubini.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "PARTIALLY_FORMALIZED",
    "lean": [
     {
@@ -264,7 +314,18 @@
     "D025-C011",
     "D025-C012"
    ],
-   "gleichung": "K_q(b)=∫_0^1 du/(1−b²+2b²(1−q)u(1−u))"
+   "gleichung": "K_q(b)=∫_0^1 du/(1−b²+2b²(1−q)u(1−u))",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 29-30; C010-C012 (Zeile 29) jeweils status OPEN",
+     "grund": "Die Kette läuft über C010, C011 und C012 — die dieselbe Auditdatei durchweg als OPEN (nur behauptet) führt — und Fubini wird nur benannt. Eine Herleitung, die auf einer nur behaupteten Aussage desselben Manuskripts steht, ist nach Leitfaden CONDITIONAL; die Schritt-für-Schritt-Nachrechnung des Auditors hebt den Status nicht. Die Bewertung PROVEN_ANALYTIC ist zudem innerlich inkonsistent mit den OPEN-Einstufungen der drei Bestandteile."
+    }
+   ]
   },
   {
    "id": "D025-C014",
@@ -276,7 +337,7 @@
    },
    "zitat": "Setze $a=b^2(1-q)/2$ und $A=1-b^2+a$. Mit $v=2u-1$ folgt \\[K_q=\\int_0^1\\frac{dv}{A-av^2}=\\frac{\\operatorname{artanh}\\sqrt{a/A}}{\\sqrt{aA}}.\\]",
    "aussage": "Geschlossene Form: Mit a = b²(1−q)/2, A = 1−b²+a und der Substitution v = 2u−1 gilt K_q = ∫_0^1 dv/(A−av²) = artanh(√(a/A))/√(aA).",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -285,7 +346,18 @@
    "haengt_ab": [
     "D025-C013"
    ],
-   "gleichung": "K_q = artanh(√(a/A))/√(aA)"
+   "gleichung": "K_q = artanh(√(a/A))/√(aA)",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 31-32; hängt an C013 (Zeilen 29-30)",
+     "grund": "„Mit v=2u−1 folgt“: weder die Substitutionsrechnung (Grenzwechsel, Symmetrie) noch die Stammfunktion artanh(v√(a/A))/√(aA) wird im Manuskript ausgeführt; zudem ruht die Aussage auf C013, das nur konditional ist."
+    }
+   ]
   },
   {
    "id": "D025-C015",
@@ -297,7 +369,7 @@
    },
    "zitat": "Für $a=0$ gilt $K_q=1/A$. Insbesondere $K_{-1}=I$, $K_1=G=(1-b^2)^{-1}$. Für $q=-1/3$ ist $a=2b^2/3$, $A=1-b^2/3$. Die stetige Fortsetzung bei $b=0$ ist eins.",
    "aussage": "Sonderfälle der geschlossenen Form: für a=0 ist K_q = 1/A; insbesondere K_{-1} = I und K_1 = G := (1−b²)^{-1}; für q = −1/3 ist a = 2b²/3 und A = 1−b²/3; die stetige Fortsetzung bei b=0 ist 1.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -305,6 +377,17 @@
    "luecke": "Die Einsetzungen und den Grenzwert in Lean ausführen.",
    "haengt_ab": [
     "D025-C014"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 33; hängt an C014 (Zeilen 31-32)",
+     "grund": "Einsetzungen in die geschlossene Form wären Buchführung (q=1, q=−1, q=−1/3 vom Gegenprüfer nachgerechnet), aber die Basis C014 ist nur konditional; auch die Angabe zur stetigen Fortsetzung bei b=0 ist ein Ergebnis ohne Rechnung."
+    }
    ]
   },
   {
@@ -317,7 +400,7 @@
    },
    "zitat": "Mit $D=1-b^2+2b^2(1-q)u(1-u)$ gilt $1-b^2\\le D\\le1$. Gleichmäßige Konvergenz auf $|b|\\le r<1$ erlaubt Integration der geometrischen Reihe. Die ersten Koeffizienten sind \\begin{align*}K_q&=1+\\frac{2+q}{3}b^2+\\frac{7+6q+2q^2}{15}b^4+O(b^6),\\\\ C_q&=\\frac q3 b^2+\\frac{-2+18q+6q^2}{45}b^4+O(b^6).\\end{align*}",
    "aussage": "Reihenentwicklung: Mit D = 1−b²+2b²(1−q)u(1−u) gilt 1−b² ≤ D ≤ 1; gleichmäßige Konvergenz auf |b| ≤ r < 1 erlaubt gliedweise Integration der geometrischen Reihe: K_q = 1 + ((2+q)/3)b² + ((7+6q+2q²)/15)b⁴ + O(b⁶); C_q = (q/3)b² + ((−2+18q+6q²)/45)b⁴ + O(b⁶).",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "PARTIALLY_FORMALIZED",
    "lean": [
     {
@@ -347,7 +430,18 @@
    "haengt_ab": [
     "D025-C013"
    ],
-   "gleichung": "C_q = (q/3)b² + ((−2+18q+6q²)/45)b⁴ + O(b⁶)"
+   "gleichung": "C_q = (q/3)b² + ((−2+18q+6q²)/45)b⁴ + O(b⁶)",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 35-36; hängt an C013 (Zeilen 29-30)",
+     "grund": "Schranken angegeben, gleichmäßige Konvergenz und gliedweise Integration nur benannt; die Koeffizienten (2+q)/3, (7+6q+2q²)/15 und die C_q-Koeffizienten werden im Manuskript nirgends berechnet (die nötigen Integrale sind nur über den in Zeile 51 genannten Wert verfügbar, der Zusammenbau fehlt und steht allein in der Nachrechnung des Auditors). Die Kette steht zudem auf der nur konditionalen Integraldarstellung C013."
+    }
+   ]
   },
   {
    "id": "D025-C017",
@@ -359,7 +453,7 @@
    },
    "zitat": "Daraus folgt $q=3\\lim_{b\\to0}C_q/b^2$.",
    "aussage": "Rückgewinnung des Skalarprodukts aus der kleinen-b-Asymptotik: q = 3·lim_{b→0} C_q/b².",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -367,6 +461,17 @@
    "luecke": "Die Folgerung aus der Reihenentwicklung in Lean ausführen.",
    "haengt_ab": [
     "D025-C016"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 37; hängt an C016 (Zeilen 35-36)",
+     "grund": "Der Schritt selbst (Ablesen des Leitkoeffizienten aus C_q = (q/3)b² + O(b⁴)) ist Buchführung, aber C016 ist nur konditional; nach Leitfaden ist die abhängige Aussage CONDITIONAL."
+    }
    ]
   },
   {
@@ -379,7 +484,7 @@
    },
    "zitat": "Für orthogonale feste Richtungen ist $C_0=-2b^4/45+O(b^6)$, also nicht identisch null.",
    "aussage": "Orthogonale feste Richtungen (q = 0): C_0 = −2b⁴/45 + O(b⁶), also nicht identisch null.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "PARTIALLY_FORMALIZED",
    "lean": [
     {
@@ -393,6 +498,17 @@
    "luecke": "Spezialisierung der Reihe auf q=0 und die Schlussfolgerung formalisieren.",
    "haengt_ab": [
     "D025-C016"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 37; hängt an C016 (Zeilen 35-36)",
+     "grund": "Spezialisierung von C016 auf q=0 (b²-Term hebt sich, b⁴-Koeffizient −2/45, vom Gegenprüfer bestätigt) — Buchführung auf einer nur konditionalen Entwicklung."
+    }
    ]
   },
   {
@@ -405,7 +521,7 @@
    },
    "zitat": "Für unabhängig gleichmäßig gezogene Richtungen ist hingegen $\\E X_iX_j=I^2$ exakt, durch bedingte Unabhängigkeit bei festem $e$.",
    "aussage": "Für unabhängig gleichmäßig gezogene Richtungen gilt E X_iX_j = I² exakt, durch bedingte Unabhängigkeit bei festem e.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -413,6 +529,17 @@
    "luecke": "Bedingte Unabhängigkeit und den Schluss in Lean (Maßtheorie) formalisieren.",
    "haengt_ab": [
     "D025-C007"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 37; hängt an C007 (Zeilen 27-28, OPEN)",
+     "grund": "Nur der Mechanismus ist benannt („durch bedingte Unabhängigkeit bei festem e“); der tragende Schritt E[X_i|e] = I (Isotropie) ist nicht ausgeführt, und der benutzte Wert I(b) = E X_i steht auf C007, das die Auditdatei selbst als OPEN führt."
+    }
    ]
   },
   {
@@ -425,7 +552,7 @@
    },
    "zitat": "\\textbf{Satz (endliche Inversion).} Für festes $0<|b|<1$ ist $q\\mapsto K_q(b)$ eine Bijektion von $[-1,1]$ auf $[I,G]$. Tatsächlich gilt durch Differentiation unter dem Integral \\[\\frac{\\partial K_q}{\\partial q}=\\int_0^1\\frac{2b^2u(1-u)}{D^2}\\,du,\\qquad \\frac{b^2}{3}\\le \\partial_q K_q\\le\\frac{b^2}{3(1-b^2)^2}.\\]",
    "aussage": "Satz (endliche Inversion): Für festes 0<|b|<1 ist q ↦ K_q(b) eine Bijektion von [−1,1] auf [I,G]; durch Differentiation unter dem Integral gilt ∂_qK_q = ∫_0^1 2b²u(1−u)/D² du mit den Schranken b²/3 ≤ ∂_qK_q ≤ b²/(3(1−b²)²).",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "PARTIALLY_FORMALIZED",
    "lean": [
     {
@@ -462,7 +589,18 @@
     "q ∈ [−1,1]",
     "K_q nach Abschnitt 1"
    ],
-   "gleichung": "b²/3 ≤ ∂_qK_q ≤ b²/(3(1−b²)²)"
+   "gleichung": "b²/3 ≤ ∂_qK_q ≤ b²/(3(1−b²)²)",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 39-43; hängt an C013-C015 (Zeilen 29-33)",
+     "grund": "Der beleg_mathematik nennt den entscheidenden Zwischenschritt selbst als „im Text unausgesprochen“ (Surjektivität via Zwischenwertsatz samt Stetigkeit) — genau der Leitfaden-Fall „der Lesende müsste den Schritt selbst finden“. Zudem ist die Differentiation unter dem Integral nur benannt, und die Kette ruht auf C013-C015 (konditional)."
+    }
+   ]
   },
   {
    "id": "D025-C021",
@@ -474,7 +612,7 @@
    },
    "zitat": "Die Schranken folgen aus den Grenzen für $D$ und $\\int_0^1u(1-u)du=1/6$. Der Mittelwertsatz liefert für zwei zulässige Kernwerte \\[|q_1-q_2|\\le 3|K_1-K_2|/b^2.\\]",
    "aussage": "Quantitative Stabilität (Mittelwertsatz): |q_1−q_2| ≤ 3|K_1−K_2|/b² für zwei zulässige Kernwerte bei gleichem b.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "PARTIALLY_FORMALIZED",
    "lean": [
     {
@@ -497,6 +635,17 @@
    "voraussetzungen": [
     "0<|b|<1",
     "K_1, K_2 im Wertebereich [I,G]"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 42-43; hängt an C020 (Zeilen 39-43)",
+     "grund": "Die Anwendung des benannten Mittelwertsatzes auf die untere Schranke aus C020 wäre Buchführung, aber C020 ist nur konditional; die Schrankenherkunft (Grenzen für D, ∫u(1−u)du = 1/6) ist angegeben, nicht ausgeführt."
+    }
    ]
   },
   {
@@ -509,7 +658,7 @@
    },
    "zitat": "Das gilt auch für $C$ bei identischem $b$.",
    "aussage": "Dieselbe Schranke gilt für C bei identischem b: |C(q_1)−C(q_2)| ≤ 3|K_1−K_2|/b².",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -517,6 +666,17 @@
    "luecke": "C_q in Lean definieren und die Folgerung ausführen.",
    "haengt_ab": [
     "D025-C021"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 44; hängt an C021 (Zeilen 42-43)",
+     "grund": "Unmittelbare Folge von C021 (I(b)² ist bei festem b konstant, also |C_1−C_2| = |K_1−K_2|); C021 ist nur konditional."
+    }
    ]
   },
   {
@@ -544,12 +704,23 @@
    },
    "zitat": "Winkel sind an den Endpunkten zusätzlich empfindlich; global gilt $|\\theta_1-\\theta_2|\\le \\pi\\sqrt{|q_1-q_2|/2}$ (aus $|\\cos\\theta_1-\\cos\\theta_2|\\ge 1-\\cos|\\theta_1-\\theta_2|$ und der Sinus-Sehnenschranke).",
    "aussage": "Globale Winkelschranke: |θ_1−θ_2| ≤ π√(|q_1−q_2|/2), hergeleitet aus |cosθ_1−cosθ_2| ≥ 1−cos|θ_1−θ_2| und der Sinus-Sehnenschranke.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
    "beleg_mathematik": "Die benannten Zutaten hat der Auditor vervollständigt und nachgerechnet: |cosθ_1−cosθ_2| = 2|sin((θ_1+θ_2)/2)sin((θ_1−θ_2)/2)| ≥ 2sin²(Δ/2) = 1−cosΔ, da (θ_1+θ_2)/2 ∈ [Δ/2, π−Δ/2] und dort der Sinus ≥ sin(Δ/2) ist; aus 2sin²(Δ/2) ≤ |q_1−q_2| und der Sehnenschranke sin x ≥ 2x/π folgt Δ ≤ π√(|q_1−q_2|/2). Trägt.",
-   "luecke": "Die trigonometrischen Ungleichungen und den Schluss in Lean beweisen."
+   "luecke": "Die trigonometrischen Ungleichungen und den Schluss in Lean beweisen.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 44",
+     "grund": "Beide im Klammerzusatz genannten Zutaten (|cosθ₁−cosθ₂| ≥ 1−cos|θ₁−θ₂| sowie die Sinus-Sehnenschranke sin x ≥ 2x/π) sind im Manuskript selbst unbewiesen, und ihre Verkettung zur Winkelschranke ist nicht ausgeführt; die Aussage gilt nur unter diesen genannten, nicht bewiesenen Ungleichungen."
+    }
+   ]
   },
   {
    "id": "D025-C025",
@@ -592,7 +763,7 @@
    },
    "zitat": "Ein einzelner Wert bestimmt im Allgemeinen nicht $\\rho$: ein innerer Kernwert ist eine konvexe Mischung der beiden Randwerte.",
    "aussage": "Nichtidentifizierbarkeit aus einem Einzelwert: Ein einzelner Kernwert bestimmt ρ im Allgemeinen nicht; ein innerer Kernwert ist eine konvexe Mischung der beiden Randwerte.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -600,6 +771,17 @@
    "luecke": "Die zwei Maße und den übereinstimmenden Mischwert formal konstruieren.",
    "haengt_ab": [
     "D025-C020"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 46; hängt an C020 (Zeilen 39-43)",
+     "grund": "Das Argument ruht auf der strengen Zwischenlage von K_{q*} zwischen I und G, also auf C020 (nur konditional); die Konstruktion der zwei verschiedenen Maße mit gleichem Einzelwert ist im Manuskript nicht ausgeführt, sondern steht in der Nachrechnung des Auditors."
+    }
    ]
   },
   {
@@ -627,7 +809,7 @@
    },
    "zitat": "\\textbf{Satz (Verteilungsidentifikation).} Die vollständige Kurve in einer Umgebung von null bestimmt $\\rho$ eindeutig. Setze $z=b^2$ und $h=2u(1-u)$. Dann \\[K_q=\\sum_{k\\ge0}z^k P_k(q),\\qquad P_k(q)=\\int_0^1(1-h+hq)^kdu.\\] $P_k$ ist ein Polynom vom Grad $k$ mit positivem Leitkoeffizienten \\[\\int_0^1 h^kdu=2^k(k!)^2/(2k+1)!.\\] Somit lassen sich aus den Taylor-Koeffizienten rekursiv alle Momente $\\int q^k d\\rho$ gewinnen. Gleichheit aller Momente impliziert Gleichheit der Integrale aller Polynome, durch Weierstraß auch aller stetigen Funktionen und damit Maßgleichheit.",
    "aussage": "Satz (Verteilungsidentifikation): Die vollständige Kurve K̄(b) in einer Umgebung von null bestimmt ρ eindeutig. Argument im Text: K_q = Σ_{k≥0} z^k P_k(q) mit z = b², P_k(q) = ∫_0^1(1−h+hq)^k du, h = 2u(1−u); P_k ist ein Polynom vom Grad k mit positivem Leitkoeffizienten ∫_0^1 h^k du = 2^k(k!)²/(2k+1)!; aus den Taylor-Koeffizienten entstehen rekursiv alle Momente ∫q^k dρ; Gleichheit aller Momente impliziert über Polynome (Weierstraß) und stetige Funktionen die Maßgleichheit.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -640,7 +822,18 @@
     "ρ Wahrscheinlichkeitsmaß auf [−1,1]",
     "Umgebung von b = 0"
    ],
-   "gleichung": "∫_0^1 h^k du = 2^k(k!)²/(2k+1)!"
+   "gleichung": "∫_0^1 h^k du = 2^k(k!)²/(2k+1)!",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 48-52; hängt an C016 (Zeilen 35-36)",
+     "grund": "Die Kette ist benannt, nicht ausgeführt: die Reihe stammt aus C016 (konditional); der Übergang von K̄ zu den Koeffizienten ∫P_k dρ (Vertauschung von Summe und ρ-Integral) ist ungeschrieben; die dreieckige Momentenextraktion steht nur als „rekursiv“; der Weierstraß-Schluss und der letzte Schritt zur Maßgleichheit sind nur benannt; der Leitkoeffizientwert ∫h^k du = 2^k(k!)²/(2k+1)! wird ohne Beta-Rechnung angegeben. Die eigene Nachrechnung des Auditors ändert den Status nicht."
+    }
+   ]
   },
   {
    "id": "D025-C030",
@@ -720,7 +913,7 @@
    },
    "zitat": "Vier Diagonal- und zwölf Nebendiagonalterme ergeben \\[\\Var F_R=\\frac{G+3K_{-1/3}}4-I^2.\\]",
    "aussage": "Varianzformel: Var F_R = (G + 3K_{-1/3})/4 − I², aus vier Diagonal- und zwölf Nebendiagonaltermen (alle Paare des regulären Tetraeders haben q = −1/3).",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -729,6 +922,17 @@
    "haengt_ab": [
     "D025-C012",
     "D025-C015"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 54-55; hängt an C012 (Zeile 29, OPEN)",
+     "grund": "Nur die Termzahl wird benannt („Vier Diagonal- und zwölf Nebendiagonalterme ergeben“); die bilineare Varianzexpansion (1/16)[4(G−I²)+12(K_{−1/3}−I²)] ist nicht ausgeführt, und E X_i² = G beruht auf C012, das die Auditdatei als OPEN führt."
+    }
    ]
   },
   {
@@ -942,7 +1146,7 @@
    },
    "zitat": "Für verrauschte feste-Winkel-Messungen mit Fehler $\\epsilon$ pro Kernwert gilt $|\\delta q_{ij}|\\le3\\epsilon/b^2$ nach Projektion auf den zulässigen Kernbereich.",
    "aussage": "Fehlerfortpflanzung: Bei verrauschten feste-Winkel-Messungen mit Fehler ε pro Kernwert gilt |δq_ij| ≤ 3ε/b² nach Projektion auf den zulässigen Kernbereich.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -954,6 +1158,17 @@
    "voraussetzungen": [
     "0<|b|<1",
     "|δK| ≤ ε je Kernwert"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 62; hängt an C021 (Zeilen 42-43)",
+     "grund": "Direkte Anwendung von C021 (nur konditional); der Projektionsfall für außerhalb [I,G] liegende beobachtete Kernwerte ist im Manuskript nur angedeutet („nach Projektion auf den zulässigen Kernbereich“) und nicht ausgeführt — der Abschluss steht in der Nachrechnung des Auditors."
+    }
    ]
   },
   {
@@ -966,7 +1181,7 @@
    },
    "zitat": "Bei vier Richtungen ergibt die Zeilensummenschranke $\\|\\delta\\mathcal G\\|_2\\le9\\epsilon/b^2$.",
    "aussage": "Matrixfehler: Bei vier Richtungen ergibt die Zeilensummenschranke ‖δG‖₂ ≤ 9ε/b².",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -974,6 +1189,17 @@
    "luecke": "Zeilensummen- und Normabschätzung in Lean (Matrixnormen) beweisen.",
    "haengt_ab": [
     "D025-C044"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 62; hängt an C044 (Zeile 62)",
+     "grund": "Die benannte Zeilensummenschranke ergibt die ∞-Norm (3 Einträge je Zeile mal 3ε/b² = 9ε/b²); der Übergang zur behaupteten 2-Norm (‖A‖₂ = ρ(A) ≤ ‖A‖_∞ für symmetrische Matrizen) steht nicht im Manuskript und stammt aus der Nachrechnung des Auditors; zudem ruht die Aussage auf C044 (konditional)."
+    }
    ]
   },
   {
@@ -1001,7 +1227,7 @@
    },
    "zitat": "Für isotrope Richtungen auf $S^{d-1}$ gilt (für $d=1$ die zwei Punkte) \\[I_d(b)=\\sum_{k\\ge0}b^{2k}\\frac{(2k-1)!!}{d(d+2)\\cdots(d+2k-2)}.\\] Die leeren Produkte sind eins. Für $d\\ge2$ folgt dies aus dem Beta-Integral der Projektion mit Dichte proportional zu $(1-x^2)^{(d-3)/2}$; für $d=1$ direkt.",
    "aussage": "Allgemeine Dimension: Für isotrope Richtungen auf S^{d−1} gilt I_d(b) = Σ_{k≥0} b^{2k}(2k−1)!!/[d(d+2)···(d+2k−2)]; leere Produkte sind eins. Herleitung: für d ≥ 2 aus dem Beta-Integral der Projektion mit Dichte proportional zu (1−x²)^{(d−3)/2}, für d = 1 direkt.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "OPEN",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -1014,7 +1240,18 @@
     "isotrope Verteilung auf S^{d−1}",
     "|b|<1"
    ],
-   "gleichung": "I_d(b)=Σ b^{2k}(2k−1)!!/[d(d+2)···(d+2k−2)]"
+   "gleichung": "I_d(b)=Σ b^{2k}(2k−1)!!/[d(d+2)···(d+2k−2)]",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeilen 64-66",
+     "grund": "Es steht nur die Methode („folgt dies aus dem Beta-Integral der Projektion“); weder die Dichtenormierung, noch das Momentintegral, noch dessen Auswertung zu (2k−1)!!/[d(d+2)···(d+2k−2)], noch die Vertauschung von Reihe und Integral sind im Manuskript ausgeführt. Eine nur benannte Methode ist kein Beweis — dasselbe Muster wie bei C010, dort zutreffend OPEN."
+    }
+   ]
   },
   {
    "id": "D025-C048",
@@ -1026,7 +1263,7 @@
    },
    "zitat": "Insbesondere $I_d=1+b^2/d+O(b^4)$ und $C_q^{(d)}=qb^2/d+O(b^4)$ durch isotrope zweite Momente.",
    "aussage": "Führende Terme: I_d = 1 + b²/d + O(b⁴) und C_q^{(d)} = q·b²/d + O(b⁴), durch isotrope zweite Momente.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "status_physik": "NOT_APPLICABLE",
@@ -1034,6 +1271,17 @@
    "luecke": "Die zweiten Momente und die Ordnung-b²-Rechnung formalisieren.",
    "haengt_ab": [
     "D025-C047"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "Zeile 66; hängt an C047 (Zeilen 64-66, OPEN)",
+     "grund": "Erster Teil ist Ablesen aus der Reihe C047 (dort OPEN); zweiter Teil ruht auf nur benannten isotropen zweiten Momenten (E[(e·n)²] = 1/d), die Rechnung ist nicht ausgeführt; daher CONDITIONAL auf C047."
+    }
    ]
   },
   {
@@ -1317,12 +1565,40 @@
    "abdeckung": "NOT_APPLICABLE",
    "lean": [],
    "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 2, begründender Nebensatz mit Integralwert"
+   },
+   "zitat": "Die Schranken folgen aus den Grenzen für $D$ und $\\int_0^1u(1-u)du=1/6$.",
+   "aussage": "Integralwert ∫_0^1 u(1−u) du = 1/6; er trägt die untere Schranke b²/3 ≤ ∂_qK_q des Satzes D025-C020 und die Stabilitätsschranke D025-C021.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "id": "D025-C066",
+   "aenderungen": [
+    {
+     "feld": "neu angelegt",
+     "bisher": null,
+     "jetzt": "D025-C066",
+     "herkunft": "gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)",
+     "quelle": "{\"zeile_von\": 42, \"zeile_bis\": 42, \"marke\": \"Abschnitt 2, begründender Nebensatz mit Integralwert\"}",
+     "grund": "von der Gegenprüfung als übersehen gemeldet"
+    }
+   ],
+   "beleg_mathematik": "Im Manuskript wird nur der Wert genannt (Zeile 42), keine Rechnung; elementar (∫u du − ∫u² du = 1/2 − 1/3 = 1/6), vom Gegenprüfer nachgerechnet. Der Satz ist innerhalb des Zitats von D025-C021 erfasst, hat aber keinen eigenen Eintrag.",
+   "luecke": "Das bestimmte Integral (Polynomintegration auf [0,1]) in Lean beweisen.",
+   "haengt_ab": []
   }
  ],
  "vollstaendigkeit": {
-  "saetze_gezaehlt": 37,
+  "saetze_gezaehlt": 39,
   "erfassungsregel": "Jede Definition eines später verwendeten Objekts, jede behauptete Formel oder Zahl, jede ausgeführte oder benannte Herleitung, jeder Satz, Gegenmodell-/Ausschlusssatz, jede physikalische Annahme, jeder Deutungs-/Abgrenzungssatz und jede Kontrolle mit mathematischem Gehalt, in der Reihenfolge des Manuskripts.",
-  "begruendung": "Alle 85 Zeilen der TeX-Quelle wurden Zeile für Zeile gelesen. Die Zusammenfassung (Zeile 20) und der Status-Block (Zeile 22) sind als eigene Aussagen erfasst (C001-C005), da sie mathematische Behauptungen enthalten. Die beiden mit „Satz\" überschriebenen Stücke (Zeilen 39-43, 48-52) sind als THEOREM erfasst; alles Übrige mit mathematischem Gehalt als CLAIM, DEFINITION, NUMERICS, COUNTERMODEL, PHYSICAL_ASSUMPTION, QUESTION oder INTERPRETATION. Ausgenommen als reine Verweise ohne eigene Aussage: Titel/Header (Zeilen 1-18, außer Zusammenfassung und Status), Inhaltsverzeichnis (Zeile 24), Abschnittsüberschriften, der Verweis „Der Vierzyklus aus Carmens Core bleibt unangetastet\" (Zeile 70; der Vierzyklus ist in diesem Manuskript nicht definiert) sowie der Abschnitt „Interne Quellen\" (Zeilen 83-84) und das Begleitarchiv-Hinweis in Zeile 82. Es gibt keine weiteren nummerierten Sätze, Beweise, Tabellen oder Anhänge."
+  "begruendung": "Alle 85 Zeilen der TeX-Quelle wurden Zeile für Zeile gelesen. Die Zusammenfassung (Zeile 20) und der Status-Block (Zeile 22) sind als eigene Aussagen erfasst (C001-C005), da sie mathematische Behauptungen enthalten. Die beiden mit „Satz\" überschriebenen Stücke (Zeilen 39-43, 48-52) sind als THEOREM erfasst; alles Übrige mit mathematischem Gehalt als CLAIM, DEFINITION, NUMERICS, COUNTERMODEL, PHYSICAL_ASSUMPTION, QUESTION oder INTERPRETATION. Ausgenommen als reine Verweise ohne eigene Aussage: Titel/Header (Zeilen 1-18, außer Zusammenfassung und Status), Inhaltsverzeichnis (Zeile 24), Abschnittsüberschriften, der Verweis „Der Vierzyklus aus Carmens Core bleibt unangetastet\" (Zeile 70; der Vierzyklus ist in diesem Manuskript nicht definiert) sowie der Abschnitt „Interne Quellen\" (Zeilen 83-84) und das Begleitarchiv-Hinweis in Zeile 82. Es gibt keine weiteren nummerierten Sätze, Beweise, Tabellen oder Anhänge. Nachtrag der Koordination: 1 übersehene Aussage(n) aus der Gegenprüfung (gegenpruefung/D025.json (Gegenprüfer, 2026-12-10T13:45:00Z)) als neue Einträge angehängt."
  },
  "offene_fragen": [
   "Veraltete Aussage über den Stand der Lean-Prüfung: Das Manuskript (Stand 9.12.2026, Zeilen 22 und 78-79) meldet „kein erfolgreicher Kernel- oder Nanoda-Replay\" und „Lake fehlt\". Der strikte Replay replay-20261210 im Repo hat die Gruppe SSZ-V16 dagegen vollständig geprüft (Status STRENG_NANODA, 13 Theoreme, nur Standardaxiome); die Quell-Hashes von Correlation.lean und Audit.lean stimmen mit dem Beleg überein. Die Manuskriptangabe ist relativ zum Repo-Stand veraltet (C005, C063); die Abdeckungsbewertung folgt dem Typprotokoll des Replays.",

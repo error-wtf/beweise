@@ -1,6 +1,6 @@
 # Entscheidungen und Weisungen (Arbeitsjournal)
 
-Stand 2026-12-10T10:34:54Z. Reihenfolge: älteste zuerst. Nutzerangaben wörtlich, eigene Deutungen als solche gekennzeichnet.
+Stand 2026-12-10T13:52:07Z (fortgeführt; Beginn 10:34:54Z). Reihenfolge: älteste zuerst. Nutzerangaben wörtlich, eigene Deutungen als solche gekennzeichnet.
 
 | Datum | Wer | Entscheidung oder Weisung | Quelle |
 |---|---|---|---|
@@ -24,3 +24,9 @@ Weitere eigene Festlegungen von ZCode am 10.12.2026 nach Befunden der ersten Aud
 - **Coverage-Zeile:** Jede Zeile von `MANUSCRIPT_PROOF_COVERAGE.json` trägt die Feldliste aus Abschnitt 10 des Masterprompts, abgeleitet aus der geprüften Aussage, der Einheitentabelle und dem Replay-Beleg (`tools/check_coverage.py`). Dazu `CLAIM_SCHEMA.json` (JSON Schema 2020-12) und `tests/test_claim_schema.py`.
 - **Beweisversuche der Einzeldossiers** liegen als Arbeitsstand unter `forschung/abdeckung/dossiers/beweisversuche/` und sind nicht Teil des Replays. Das Registerwerkzeug verlangt für jede dieser Dateien ihr Compile-Protokoll mit Endecode und führt sie im Register sichtbar als „nicht im Replay“ auf; jede andere Lean-Datei unter `forschung/` ohne Replay-Beleg bleibt ein Fehler. Die Tor-Kontrollen und alle eigenen Dateien mit Sätzen sollen dagegen ordentlich in den Replay (VER-04).
 - **Replay-Erweiterung (VER-04):** 196 indizierte Lean-Pfade haben keinen strengen Beleg, darunter 100 mit eigenen Sätzen (549 Sätze). Sie sollen im nächsten Replay als Modul, Tor oder Ausnahme mit Begründung geführt werden. Der Entwurf entsteht mit einer Entwurfsliste außerhalb des Repos und Probe-Läufen (`--liste`, `--nur`); `module.json` und die Quellen bleiben bis zur Prüfung unverändert.
+
+Weitere eigene Festlegungen von ZCode am 10.12.2026, Nachmittag (änderbar, mit Begründung):
+
+- **Protokolle der Beweisversuche sind an den Quellstand gebunden.** `dossier_bau.sh` schreibt in jedes Protokoll den Hash der übersetzten Datei (`QUELLE`) und die Stände der mitgebauten Mitmodule (`MITMODUL`); `tools/build_research_register.py` weist Protokolle ab, die nicht zu den Dateien passen. Anlass: Ein Protokoll blieb weiterhin grün, wenn die Datei danach geändert wurde; Beweisversuche sind die Stelle, an der „Beweise" behauptet werden.
+- **Dateien in Arbeit heißen `.json.wip`.** Auditoren und Gegenprüfer führen ihre Datei erst unter dem endgültigen Namen, wenn ihre Selbstprüfung besteht; `check_coverage.py <EINHEIT>.json.wip` prüft eine Arbeitsdatei, ohne etwas zu schreiben. Anlass: Eine halb geschriebene Datei blockierte die Berichte aller Einheiten.
+- **Commits während laufender Arbeiter:** staged wird die feste Teilmenge; die erzeugten Dateien entstehen in einem sauberen Checkout dieses Commits, wo alle Gegenproben, Tests und das Manifest laufen müssen, bevor der Zweig vorgespult wird. Was Arbeiter noch schreiben, bleibt unversioniert bis zum nächsten Commit.

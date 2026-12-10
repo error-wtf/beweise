@@ -1,0 +1,13 @@
+(1) CHARPOLY identity (200 random lam, kh, z): max |LHS - RHS| = 2.5e-15 PASS
+(2) |a|<=1: max ||z|-1| = 1.1e-16 PASS    |  |a|>1: min over a of max(||z1|-1|,||z2|-1|) = 0.105  (must be > 0) PASS
+(3a) lam=0.8: discrete energy E_10=0.2177 E_100=0.2177 E_300=0.2138  ratio E_300/E_10=0.982 STABLE (expected STABLE )
+(3a) lam=1.1: discrete energy E_10=0.2311 E_100=11311610499581221128132145210873520659108819333081931976802304.0000 E_300=47506482474570338144011432920118972283340456286784847377395679832869847384615581225745130849232673891139397488978836112279053378373425595792394354641721726332867326940995145471622136774928430803028313715773420863488.0000  ratio E_300/E_10=205570681421084808668999985178224116316309962950965593540324372084151494346314804393505307083405309947211472711686434581760724252079149771715717450310619358093889756528735346766870888360075965123785556176926939283456.000 UNSTABLE (expected UNSTABLE )
+(3b) lam=0.8, kh=pi: a=-0.280 |r1|=1.00000 |r2|=1.00000  |u^41| measured = 8.0211e-01  exact (|r1^41+r2^41|/2) = 8.0211e-01  rel dev 3.5e-15 PASS (stable, |z|=1)
+(3b) lam=1.1, kh=pi: a=-1.420 |r1|=0.41183 |r2|=2.42817  |u^41| measured = 3.1289e+15  exact (|r1^41+r2^41|/2) = 3.1289e+15  rel dev 3.7e-15 PASS (UNSTABLE, dominant |z| = 2.42817)
+(4) cfl_iff |a|<=1 <=> lam^2 sin^2 <= 1: mismatches = 0 PASS
+    cfl_sufficient (lam^2<=1 -> all k): PASS; cfl_necessary (lam=1.1 fails at kh=pi): PASS
+(5) kh=0.5   : (omega*tau)^2 / (lam*kh)^2 = 0.9924016804
+(5) kh=0.1   : (omega*tau)^2 / (lam*kh)^2 = 0.9996998439
+(5) kh=0.01  : (omega*tau)^2 / (lam*kh)^2 = 0.9999970000
+(5) kh=0.001 : (omega*tau)^2 / (lam*kh)^2 = 0.9999999699
+(5) continuum: omega^2 -> lam^2 k^2 h^2 / tau^2 = c^2 k^2  [PAPER, Taylor; numeric plausibility only]

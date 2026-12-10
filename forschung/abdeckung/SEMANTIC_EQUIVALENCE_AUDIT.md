@@ -229,7 +229,7 @@ Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda N
 
 Aussage: Integraldarstellung: K_q(b) = ∫_0^1 du/(1−b²+2b²(1−q)u(1−u)) für |b|<1 und q∈[−1,1], aus den drei benannten Hilfsidentitäten mittels Fubini.
 
-Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda NICHT_GEPRUEFT.
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda NICHT_GEPRUEFT.
 
 - `CarmenCore.V16.denom` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-V16/Correlation`)
   - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 6)`
@@ -239,7 +239,7 @@ Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_O
 
 Aussage: Reihenentwicklung: Mit D = 1−b²+2b²(1−q)u(1−u) gilt 1−b² ≤ D ≤ 1; gleichmäßige Konvergenz auf |b| ≤ r < 1 erlaubt gliedweise Integration der geometrischen Reihe: K_q = 1 + ((2+q)/3)b² + ((7+6q+2q²)/15)b⁴ + O(b⁶); C_q = (q/3)b² + ((−2+18q+6q²)/45)b⁴ + O(b⁶).
 
-Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
 
 - `CarmenCore.V16.denom` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-V16/Correlation`)
   - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 6)`
@@ -258,7 +258,7 @@ Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_O
 
 Aussage: Orthogonale feste Richtungen (q = 0): C_0 = −2b⁴/45 + O(b⁶), also nicht identisch null.
 
-Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
 
 - `CarmenCore.V16.fourth_orthogonal` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-V16/Correlation`)
   - Typ: `(-2 + 18 * 0 + 6 * 0 ^ 2) / 45 = -2 / 45`
@@ -268,7 +268,7 @@ Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_O
 
 Aussage: Satz (endliche Inversion): Für festes 0<|b|<1 ist q ↦ K_q(b) eine Bijektion von [−1,1] auf [I,G]; durch Differentiation unter dem Integral gilt ∂_qK_q = ∫_0^1 2b²u(1−u)/D² du mit den Schranken b²/3 ≤ ∂_qK_q ≤ b²/(3(1−b²)²).
 
-Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
 
 - `CarmenCore.V16.denom_positive` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-V16/Correlation`)
   - Typ: `∀ (b q u : ℝ), b ^ 2 < 1 → q ≤ 1 → 0 ≤ u → u ≤ 1 → 0 < CarmenCore.V16.denom b q u`
@@ -291,7 +291,7 @@ Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_O
 
 Aussage: Quantitative Stabilität (Mittelwertsatz): |q_1−q_2| ≤ 3|K_1−K_2|/b² für zwei zulässige Kernwerte bei gleichem b.
 
-Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
 
 - `CarmenCore.V16.kernel_pair_difference` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-V16/Correlation`)
   - Typ: `∀ (b q r u : ℝ),
@@ -858,6 +858,1389 @@ Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, N
 - `SSZV20.radiation_step` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-V20/CausalPhase`)
   - Typ: `∀ (φ a : ℝ), φ ≠ 0 → a ≠ 0 → 1 / (φ * a) ^ 4 = 1 / φ ^ 4 * (1 / a ^ 4)`
   - Begründung: Der Lean-Satz liefert nur den Einzelschritt (phi*a)^{-4}=phi^{-4}a^{-4}; die vierfache Zusammensetzung zu phi^{-16} und der Phasenzyklus-Rahmen sind nicht formalisiert.
+
+## D076-C004 (D076)
+
+Aussage: Für den Viertelzyklus j_n = n mod 4 und theta_n = n·pi/2 gilt: j_{n+4} = j_n, theta_{n+4} - theta_n = 2·pi, und der kleinste positive Rückkehrindex (kleinstes n > 0 mit j_n = 0) ist 4. Der nachfolgende Satz räumt ein, dass dies lediglich die Periodizität der gewählten Viertelphasen beweist; ein allgemeiner Zyklus der Länge m > 0 erfüllt ebenso (n+m) mod m = n mod m.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.phase_period` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (n : ℕ), CarmenCore.phase (n + 4) = CarmenCore.phase n`
+  - Begründung: phase n = n % 4 gibt j_n exakt wieder; phase (n+4) = phase n ist dieselbe Identität.
+- `CarmenCore.full_angle` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (n : ℕ), CarmenCore.angle (n + 4) - CarmenCore.angle n = 2 * Real.pi`
+  - Begründung: angle n = n*(pi/2) ist die Manuskriptdefinition theta_n; angle (n+4) - angle n = 2*pi ist dieselbe Aussage.
+- `CarmenCore.phase_first_return` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (n : ℕ), 0 < n → CarmenCore.phase n = 0 → 4 ≤ n`
+  - Begründung: 0 < n → phase n = 0 → 4 ≤ n ist äquivalent zu „kleinster positiver Rückkehrindex ist vier“.
+- `CarmenCore.arbitrary_cycle` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (m n : ℕ), (n + m) % m = n % m`
+  - Begründung: (n+m) % m = n % m für alle m, n ist der generalisierende Zusatzsatz des Manuskripts.
+
+## D076-C005 (D076)
+
+Aussage: Ausschlusssatz: (a) Keine Funktion allein des Phasenlabels ist streng monoton als Zeitfunktion; Begründung F(j_0) = F(j_4) bei 0 < 4. (b) Selbst ein nichtperiodischer Ereignisindex bestimmt keine physikalische Dauer: mit positiven a ≠ b führen dieselben vier Übergänge zu den Dauern 4a und 4b; die absolute Zeitskala ist nicht durch den Zyklus bestimmt.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.phase_only_not_strict_clock` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (F : ℕ → ℝ), ¬StrictMono fun n => F (CarmenCore.phase n)`
+  - Begründung: ¬ StrictMono (fun n => F (phase n)) für beliebiges F ist derselbe Ausschluss in gleicher Stärke.
+- `CarmenCore.phase_not_injective` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `¬Function.Injective CarmenCore.phase`
+  - Begründung: Nichtinjektivität von phase ist der Beweiskern (phase 0 = phase 4).
+- `CarmenCore.four_phase_does_not_fix_duration` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (a b : ℝ), 0 < a → 0 < b → a ≠ b → 0 < 4 * a ∧ 0 < 4 * b ∧ 4 * a ≠ 4 * b`
+  - Begründung: beweist 4a ≠ 4b bei a ≠ b und beide positiv; die interpretative Nicht-Bestimmtheit der Dauer ist mehr.
+
+## D076-C006 (D076)
+
+Aussage: Für phi = (1+sqrt(5))/2 > 1 gilt phi^2 = phi + 1.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.golden_sq` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `CarmenCore.golden ^ 2 = CarmenCore.golden + 1`
+  - Begründung: golden = (1 + sqrt 5)/2 wie im Manuskript; golden^2 = golden + 1 ist dieselbe Identität.
+- `CarmenCore.golden_gt_one` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `1 < CarmenCore.golden`
+  - Begründung: 1 < golden entspricht phi > 1.
+
+## D076-C007 (D076)
+
+Aussage: Definition: Für R_0 > 0 ist R_n = R_0·phi^n; daraus ergeben sich die Rekursionsgleichungen R_{n+1} = phi·R_n, R_{n+2} = R_{n+1} + R_n (Fibonacci-Form) und R_{n+4} = phi^4·R_n = (3·phi+2)·R_n.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.growth.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (R : ℝ) (n : ℕ), CarmenCore.growth R n = R * CarmenCore.golden ^ n`
+  - Begründung: growth R n = R * golden^n definiert dasselbe Objekt auf dieselbe Weise.
+- `CarmenCore.growth_step` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (R : ℝ) (n : ℕ), CarmenCore.growth R (n + 1) = CarmenCore.golden * CarmenCore.growth R n`
+  - Begründung: growth R (n+1) = golden * growth R n entspricht R_{n+1} = phi R_n.
+- `CarmenCore.growth_fibonacci` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (R : ℝ) (n : ℕ), CarmenCore.growth R (n + 2) = CarmenCore.growth R (n + 1) + CarmenCore.growth R n`
+  - Begründung: growth R (n+2) = growth R (n+1) + growth R n entspricht der Fibonacci-Form.
+- `CarmenCore.growth_cycle` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (R : ℝ) (n : ℕ), CarmenCore.growth R (n + 4) = CarmenCore.golden ^ 4 * CarmenCore.growth R n`
+  - Begründung: growth R (n+4) = golden^4 * growth R n entspricht R_{n+4} = phi^4 R_n; die Umformung phi^4 = 3 phi + 2 ist eine elementare Rechnung.
+
+## D076-C008 (D076)
+
+Aussage: Umkehrung: Gilt R_n = R_0·g^n mit g > 0 und R_0 ≠ 0 sowie R_2 = R_1 + R_0, dann folgt g^2 − g − 1 = 0; die einzige positive Wurzel ist g = phi. Die Fibonacci-Rekursion (nicht der Vierzyklus) selektiert den goldenen Schnitt.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.fibonacci_ratio_selects_golden` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (g : ℝ), 0 < g → ∀ (R : ℝ), R ≠ 0 → R * g ^ 2 = R * g + R → g = CarmenCore.golden`
+  - Begründung: 0 < g, R ≠ 0, R*g^2 = R*g + R → g = golden ist dieselbe Selektionsaussage.
+- `CarmenCore.golden_unique_positive` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Phase`)
+  - Typ: `∀ (g : ℝ), 0 < g → g ^ 2 = g + 1 → g = CarmenCore.golden`
+  - Begründung: Einzigkeit der positiven Wurzel von g^2 = g + 1 als eigener Satz.
+
+## D076-C009 (D076)
+
+Aussage: Definition der kontinuierlichen Darstellung: R(theta) = R_0·exp((2·theta/pi)·log phi), äquivalent log_phi(R(theta)/R_0) = 2·theta/pi.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.spiral.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (R θ : ℝ), CarmenCore.spiral R θ = R * Real.exp (2 * θ / Real.pi * Real.log CarmenCore.golden)`
+  - Begründung: spiral R theta = R * exp ((2*theta/pi) * log golden) definiert dieselbe Funktion.
+- `CarmenCore.spiral_log_index` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (R θ : ℝ), R ≠ 0 → Real.log (CarmenCore.spiral R θ / R) = 2 * θ / Real.pi * Real.log CarmenCore.golden`
+  - Begründung: log (spiral R theta / R) = (2*theta/pi) * log golden ist die Logarithmusform.
+
+## D076-C010 (D076)
+
+Aussage: Die kontinuierliche Darstellung interpoliert die diskrete Skalierung und erfüllt R(theta + pi/2) = phi·R(theta) sowie R(theta + 2·pi) = phi^4·R(theta).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.spiral_quarter` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (R θ : ℝ), CarmenCore.spiral R (θ + Real.pi / 2) = CarmenCore.golden * CarmenCore.spiral R θ`
+  - Begründung: spiral R (theta + pi/2) = golden * spiral R theta.
+- `CarmenCore.spiral_full_turn` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (R θ : ℝ), CarmenCore.spiral R (θ + 2 * Real.pi) = CarmenCore.golden ^ 4 * CarmenCore.spiral R θ`
+  - Begründung: spiral R (theta + 2*pi) = golden^4 * spiral R theta.
+- `CarmenCore.spiral_discrete` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (R : ℝ) (n : ℕ), CarmenCore.spiral R (CarmenCore.angle n) = CarmenCore.growth R n`
+  - Begründung: spiral R (angle n) = growth R n beweist die Interpolation der diskreten Skalierung.
+
+## D076-C011 (D076)
+
+Aussage: Der mathematische Wert pi ist nicht 2·phi; eine etwaige effektive Umfang-Radius-Relation wäre eine andere geometrische Observable.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.pi_lt_two_golden` – **STRONGER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `Real.pi < 2 * CarmenCore.golden`
+  - Begründung: beweist die stärkere Aussage pi < 2*golden, daraus folgt pi ≠ 2*golden; die exakte Ungleichheit pi ≠ 2 phi selbst ist nicht als Satz vorhanden.
+
+## D076-C013 (D076)
+
+Aussage: Definition der abstrakten Phasenquadraturen-Operatoren: J = [[0,−1],[1,0]] und U = phi·J (Darstellung der zwei gewählten Grundgesetze; die Komponenten (x,y) sind keine vorausgesetzten Raumachsen).
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.quarter.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (x : ℝ × ℝ), CarmenCore.quarter x = (-x.2, x.1)`
+  - Begründung: quarter x = (−x.2, x.1) ist die Operation von J als Abbildung.
+- `CarmenCore.goldQuarter.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (x : ℝ × ℝ), CarmenCore.goldQuarter x = (-CarmenCore.golden * x.2, CarmenCore.golden * x.1)`
+  - Begründung: goldQuarter x = (−golden*x.2, golden*x.1) ist die Operation von U = phi·J als Abbildung.
+
+## D076-C014 (D076)
+
+Aussage: Algebraische Konsequenzen: J^2 = −I, J^4 = I, U^n = phi^n·J^n; insbesondere U^4 = phi^4·I, det U = phi^2, U^T·U = phi^2·I; der Operator ist invertierbar.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.quarter_fourth` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (x : ℝ × ℝ), CarmenCore.quarter (CarmenCore.quarter (CarmenCore.quarter (CarmenCore.quarter x))) = x`
+  - Begründung: Vierfache Anwendung von quarter ergibt die Identität: J^4 = I.
+- `CarmenCore.quarter_squared` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (x : ℝ × ℝ), CarmenCore.quarter (CarmenCore.quarter x) = (-x.1, -x.2)`
+  - Begründung: quarter (quarter x) = (−x.1, −x.2) ist J^2 = −I.
+- `CarmenCore.gold_quarter_fourth` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (x : ℝ × ℝ),
+  CarmenCore.goldQuarter (CarmenCore.goldQuarter (CarmenCore.goldQuarter (CarmenCore.goldQuarter x))) =
+    (CarmenCore.golden ^ 4 * x.1, CarmenCore.golden ^ 4 * x.2)`
+  - Begründung: goldQuarter^4 x = (golden^4*x.1, golden^4*x.2) ist U^4 = phi^4 I.
+- `CarmenCore.gold_quarter_norm` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (x : ℝ × ℝ),
+  (CarmenCore.goldQuarter x).1 ^ 2 + (CarmenCore.goldQuarter x).2 ^ 2 = CarmenCore.golden ^ 2 * (x.1 ^ 2 + x.2 ^ 2)`
+  - Begründung: Normquadrate: ||goldQuarter x||^2 = golden^2 ||x||^2 für alle x ist äquivalent zu U^T U = phi^2 I.
+- `CarmenCore.gold_quarter_det` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `CarmenCore.golden * CarmenCore.golden = CarmenCore.golden ^ 2`
+  - Begründung: det U = golden^2 als unmittelbare Determinantenrechnung.
+
+## D076-C016 (D076)
+
+Aussage: Definition (als zu bestätigende Interpretation): vier positive dimensionslose Latenzen l_j mit N_eff = Summe l_j, S = N_eff/4, Xi = S − 1, D = 4/N_eff.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.latency.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (a b c d : ℝ), CarmenCore.latency a b c d = a + b + c + d`
+  - Begründung: latency a b c d = a+b+c+d definiert die Latenzsumme N_eff auf dieselbe Weise.
+- `CarmenCore.segmentFactor.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (N : ℝ), CarmenCore.segmentFactor N = N / 4`
+  - Begründung: segmentFactor N = N/4 definiert S = N/4.
+- `CarmenCore.xi.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (N : ℝ), CarmenCore.xi N = CarmenCore.segmentFactor N - 1`
+  - Begründung: xi N = segmentFactor N − 1 definiert Xi = S − 1.
+- `CarmenCore.clockRate.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (N : ℝ), CarmenCore.clockRate N = 4 / N`
+  - Begründung: clockRate N = 4/N definiert D = 4/N.
+
+## D076-C017 (D076)
+
+Aussage: Operative Deutung: bei unabhängig kalibriertem t_0 > 0 pro Übergang hat der Referenzzyklus die Dauer 4·t_0 und der latenzgewichtete Zyklus t_0·N_eff; ihr Verhältnis ist D = 4/N_eff.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.operational_rate` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (t0 N : ℝ), t0 ≠ 0 → N ≠ 0 → 4 * t0 / (N * t0) = CarmenCore.clockRate N`
+  - Begründung: (4*t0)/(N*t0) = clockRate N für t0 ≠ 0, N ≠ 0 ist genau das Verhältnis der beiden Zyklusdauern.
+- `CarmenCore.duration_scale_invariant` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (T U k : ℝ), U ≠ 0 → k ≠ 0 → k * T / (k * U) = T / U`
+  - Begründung: Skalierungsinvarianz von k*T/(k*U) ist ein Hilfsschritt dieser Deutung.
+
+## D076-C018 (D076)
+
+Aussage: Die Definition erlaubt reelle (nicht ganzzahlige) effektive Segmentzahlen und erhält die vier Phasenlabels; sie ist nicht aus deren Existenz abgeleitet. Aus einer einzigen Summe (N_eff) lassen sich die vier Latenzen nicht eindeutig rekonstruieren.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.same_latency_different_phases` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `CarmenCore.latency 1 1 1 1 = CarmenCore.latency (1 / 2) (3 / 2) 1 1 ∧ 1 ≠ 1 / 2`
+  - Begründung: beweist ein konkretes Beispiel (latency 1 1 1 1 = latency 1/2 3/2 1 1 ∧ 1 ≠ 1/2) statt der allgemeinen Nicht-Eindeutigkeit.
+- `CarmenCore.noninteger_effective_count` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `CarmenCore.latency 1 1 1 (1 / 2) = 7 / 2`
+  - Begründung: Instanzbeispiel latency 1 1 1 (1/2) = 7/2 für reelle Segmentzahlen.
+
+## D076-C019 (D076)
+
+Aussage: Bedingte Definition mit Referenzfrequenz f_0 > 0: f_struct = f_0·S, f_clock = f_0/S; daraus die Identität f_struct·f_clock = f_0^2.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.structuralFrequency` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 59)`
+  - Begründung: structuralFrequency f0 N = f0*N/4 definiert f_struct = f_0·S auf dieselbe Weise.
+- `CarmenCore.coordinateClockFrequency` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 60)`
+  - Begründung: coordinateClockFrequency f0 N = f0*clockRate N definiert f_clock = f_0/S.
+- `CarmenCore.structural_clock_product` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (f0 N : ℝ), N ≠ 0 → CarmenCore.structuralFrequency f0 N * CarmenCore.coordinateClockFrequency f0 N = f0 ^ 2`
+  - Begründung: struktur-·Uhren-Frequenz = f0^2 für N ≠ 0 ist die mitgelieferte Produktidentität.
+
+## D076-C020 (D076)
+
+Aussage: Würden f_struct = f_0·S und f_clock = f_0/S dieselbe physikalische Frequenz bezeichnen, ergäbe sich S^2 = 1 und wegen S > 0 zwingend N = 4. Die ältere Beziehung f = N/4 und die spätere Uhrenkonvention D = 4/N können nur als verschiedene normierte Größen nebeneinander bestehen.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.same_frequency_forces_reference` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (f0 N : ℝ), 0 < f0 → 0 < N → CarmenCore.structuralFrequency f0 N = CarmenCore.coordinateClockFrequency f0 N → N = 4`
+  - Begründung: structuralFrequency = coordinateClockFrequency → N = 4 ist derselbe Zwang in gleicher Stärke.
+- `CarmenCore.inverse_ratios_conflict` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (N M : ℝ), 0 < N → 0 < M → N / M = M / N → N = M`
+  - Begründung: Hilfsresultat N/M = M/N → N = M für die Reziprozitätsdiskussion.
+
+## D076-C021 (D076)
+
+Aussage: E = hf und E = hf·S sind bei hf ≠ 0 nur dann identisch, wenn S = 1 (entsprechend N = 4).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.energy_convention_conflict` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Clock`)
+  - Typ: `∀ (h f N : ℝ), h ≠ 0 → f ≠ 0 → h * f * (N / 4) = h * f → N = 4`
+  - Begründung: h*f*(N/4) = h*f → N = 4 bei h ≠ 0, f ≠ 0; zusammen mit segmentFactor 4 = 1 genau die Manuskriptaussage (S = 1 ⟺ N = 4).
+
+## D076-C022 (D076)
+
+Aussage: Unter der angenommenen Uhrenrelation dτ = D dt gilt für ein stationäres Signal mit Koordinatenfrequenz f: ν = f/D; zwei stationäre Orte e, o liefern ν_o/ν_e = D_e/D_o = N_o/N_e und f_clock,o/f_clock,e = D_o/D_e = N_e/N_o. Die Quotienten sind reziprok, aber unterschiedliche Messvorgänge.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.clock_frequency_ratio` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (f N M : ℝ),
+  f ≠ 0 → N ≠ 0 → M ≠ 0 → CarmenCore.coordinateClockFrequency f M / CarmenCore.coordinateClockFrequency f N = N / M`
+  - Begründung: coordinateClockFrequency f M / coordinateClockFrequency f N = N/M ist die zweite Quotientenform.
+- `CarmenCore.stationary_signal_ratio` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (f N M : ℝ), f ≠ 0 → N ≠ 0 → M ≠ 0 → CarmenCore.localSignalFrequency f M / CarmenCore.localSignalFrequency f N = M / N`
+  - Begründung: localSignalFrequency f M / localSignalFrequency f N = M/N ist die erste Quotientenform (ν_o/ν_e).
+
+## D076-C024 (D076)
+
+Aussage: Bedingter No-Go-Test: Wenn ein Retuning die Koordinatenfrequenz gerade so ändert, dass f_coord = f_0·D gilt, wird ν = f_0 konstant; ein solches vollständiges Nachstimmen würde jede auf dieser Vergleichsdefinition beruhende Rotverschiebung auslöschen. Es ist ein enger Ausschlusssatz, kein Beweis eines universellen Photonentransportgesetzes aus Phase.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.locked_signal_no_shift` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (f D1 D2 : ℝ), D1 ≠ 0 → D2 ≠ 0 → f * D1 / D1 = f * D2 / D2`
+  - Begründung: (f*D1)/D1 = (f*D2)/D2 für alle D1 ≠ 0, D2 ≠ 0 besagt exakt: bei f_coord = f_0·D ist die gemessene Frequenz ν = f_0 ortsunabhängig.
+
+## D076-C025 (D076)
+
+Aussage: Für drei positive Frequenzwerte a, b, c gilt exakt log(a/b) + log(b/c) + log(c/a) = 0.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.endpoint_log_triangle` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (a b c : ℝ), 0 < a → 0 < b → 0 < c → Real.log (a / b) + Real.log (b / c) + Real.log (c / a) = 0`
+  - Begründung: Real.log (a/b) + Real.log (b/c) + Real.log (c/a) = 0 für a, b, c > 0 ist dieselbe Identität.
+- `CarmenCore.endpoint_triangle` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (a b c : ℝ), a ≠ 0 → b ≠ 0 → c ≠ 0 → a / b * (b / c) * (c / a) = 1`
+  - Begründung: produktformiges Pendant (a/b)(b/c)(c/a) = 1 als Hilfsresultat.
+
+## D076-C027 (D076)
+
+Aussage: Sind d(i,j) gerichtete Vergleichsdaten auf einem vollständigen Graphen und sind alle gerichteten Dreieckssummen null (einschließlich wiederholter Knoten), dann folgt d(i,i) = 0, d(i,j) = −d(j,i), und mit Anker o gilt d(i,j) = p(i) − p(j) mit p(i) = d(i,o).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.closed_edges_exact` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ {ι : Type} (o : ι) (d : ι → ι → ℝ), CarmenCore.triangleClosed d → CarmenCore.exactEdges d`
+  - Begründung: triangleClosed d (∀ i j k, d i j + d j k + d k i = 0) → exactEdges d (∃ p, d i j = p i − p j) ist derselbe Satz; der Beweis liefert die Konstruktion p i = d i o.
+- `CarmenCore.triangleClosed` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 59)`
+  - Begründung: Definition der Dreieckschließung einschließlich wiederholter Knoten (universell über i, j, k).
+
+## D076-C028 (D076)
+
+Aussage: Umgekehrt: Für eine Potentialform d(i,j) = p(i) − p(j) teleskopieren alle Dreieckssummen (sind null).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.exact_edges_closed` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ {ι : Type} (d : ι → ι → ℝ), CarmenCore.exactEdges d → CarmenCore.triangleClosed d`
+  - Begründung: exactEdges d → triangleClosed d ist genau die Teleskopier-Aussage.
+
+## D076-C029 (D076)
+
+Aussage: Die Eichtransformation d(i,j) ↦ d(i,j) + u(i) − u(j) ändert keine Schleifensumme (Dreieckssumme).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.triangle_gauge_invariant` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (ab bc ca pa pb pc : ℝ), ab + pa - pb + (bc + pb - pc) + (ca + pc - pa) = ab + bc + ca`
+  - Begründung: (ab+pa−pb)+(bc+pb−pc)+(ca+pc−pa) = ab+bc+ca ist exakt die Invarianz der Dreieckssumme unter d ↦ d + u(i) − u(j).
+
+## D076-C030 (D076)
+
+Aussage: Ein Nichtnullresiduum zeigt Nichtintegrabilität der spezifizierten Vergleichsdaten; ohne physikalisches Transportgesetz folgt daraus kein bestimmter Riemann-Tensor.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.edge_residual_obstruction` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ {ι : Type} (d : ι → ι → ℝ) (i j k : ι), d i j + d j k + d k i ≠ 0 → ¬CarmenCore.exactEdges d`
+  - Begründung: deckt den ersten Teilsatz: d i j + d j k + d k i ≠ 0 → ¬ exactEdges d.
+
+## D076-C031 (D076)
+
+Aussage: Definition (Produktmodell): D(x,y) = 1/(S_in(x)·S_out(y)) mit innerem Faktor S_in und äußerem Faktor S_out.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.totalRate.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Factorization`)
+  - Typ: `∀ (i o : ℝ), CarmenCore.totalRate i o = 1 / (i * o)`
+  - Begründung: totalRate i o = 1/(i*o) definiert dieselbe Produktform auf dieselbe Weise.
+
+## D076-C032 (D076)
+
+Aussage: Eine einzelne Rate kann die beiden Faktoren nicht trennen: die Transformation (S_in, S_out) ↦ (k·S_in, S_out/k) mit k > 0 lässt D(x,y) = 1/(S_in·S_out) unverändert.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.total_rate_degeneracy` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Factorization`)
+  - Typ: `∀ (i o k : ℝ), i ≠ 0 → o ≠ 0 → k ≠ 0 → CarmenCore.totalRate (k * i) (o / k) = CarmenCore.totalRate i o`
+  - Begründung: totalRate (k*i) (o/k) = totalRate i o für alle k ≠ 0 ist genau die Skalierungsentartung.
+- `CarmenCore.factors_not_identified` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Factorization`)
+  - Typ: `CarmenCore.totalRate 1 2 = CarmenCore.totalRate 2 1 ∧ 1 ≠ 2`
+  - Begründung: Instanzbeispiel totalRate 1 2 = totalRate 2 1.
+
+## D076-C033 (D076)
+
+Aussage: Rechteckkriterium: Für positive D(x,y) ist die Bedingung D(x,y)·D(x_0,y_0) = D(x,y_0)·D(x_0,y) für alle x,y notwendig und hinreichend für Rang-eins-Separabilität D(x,y) = a(x)·b(y). Hinrichtung: Multiplikation der Faktoren. Rückrichtung: Konstruktion a(x) = D(x,y_0), b(y) = D(x_0,y)/D(x_0,y_0); ein normierter Referenzwert beseitigt die verbleibende Skalierungsfreiheit.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.rectangle_factorization` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Factorization`)
+  - Typ: `∀ {ι κ : Type} (i0 : ι) (j0 : κ) (D : ι → κ → ℝ),
+  D i0 j0 ≠ 0 → (∀ (i : ι) (j : κ), D i j * D i0 j0 = D i j0 * D i0 j) → ∃ a b, ∀ (i : ι) (j : κ), D i j = a i * b j`
+  - Begründung: D i j * D i0 j0 = D i j0 * D i0 j (∀ i j) und D i0 j0 ≠ 0 → ∃ a b, D i j = a i * b j; die Lean-Konstruktion nutzt genau die Manuskript-Definitionen von a und b.
+- `CarmenCore.factorization_rectangle` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Factorization`)
+  - Typ: `∀ {ι κ : Type} (D : ι → κ → ℝ),
+  (∃ a b, ∀ (i : ι) (j : κ), D i j = a i * b j) → ∀ (i k : ι) (j l : κ), D i j * D k l = D i l * D k j`
+  - Begründung: Notwendigkeit: Faktorisierung → D i j * D k l = D i l * D k j (Rechteckbedingung).
+- `CarmenCore.factorization_unique_normalized` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Factorization`)
+  - Typ: `∀ {ι κ : Type} (i0 : ι) (a a' : ι → ℝ) (b b' : κ → ℝ) (j0 : κ),
+  a i0 = 1 → a' i0 = 1 → b j0 ≠ 0 → (∀ (i : ι) (j : κ), a i * b j = a' i * b' j) → a = a' ∧ b = b'`
+  - Begründung: Eindeutigkeit der Zerlegung bei normiertem Referenzwert (a i0 = 1, b j0 ≠ 0).
+- `CarmenCore.rank_one_rectangle` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Factorization`)
+  - Typ: `∀ (a b c d : ℝ), a * c * (b * d) = a * d * (b * c)`
+  - Begründung: algebraischer Kern der Hinrichtung in Rang-eins-Form.
+
+## D076-C034 (D076)
+
+Aussage: Definition im idealisierten Führungsmodell (fester Laborumfang L, Referenzgeschwindigkeit c, konstantes beta = v/c mit |beta| < 1): T_0 = L/c, T_+ = T_0/(1−beta), T_− = T_0/(1+beta).
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.plusTime.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T b : ℝ), CarmenCore.plusTime T b = T / (1 - b)`
+  - Begründung: plusTime T b = T/(1−b) definiert T_+ auf dieselbe Weise.
+- `CarmenCore.minusTime.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T b : ℝ), CarmenCore.minusTime T b = T / (1 + b)`
+  - Begründung: minusTime T b = T/(1+b) definiert T_− auf dieselbe Weise.
+
+## D076-C035 (D076)
+
+Aussage: Vier Identitäten der geraden und ungeraden Anteile der Laufzeiten: (T_+ + T_−)/(2T_0) = 1/(1−beta^2); (T_+ − T_−)/(2T_0) = beta/(1−beta^2); (T_+ − T_−)/(T_+ + T_−) = beta; geometrisches Mittel sqrt(T_+·T_−)/T_0 = 1/sqrt(1−beta^2).
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.sagnac_sum` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (T b : ℝ), 1 - b ≠ 0 → 1 + b ≠ 0 → CarmenCore.plusTime T b + CarmenCore.minusTime T b = 2 * T / (1 - b ^ 2)`
+  - Begründung: plusTime + minusTime = 2*T/(1−b^2) ist die Summenidentität.
+- `CarmenCore.sagnac_difference` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (T b : ℝ), 1 - b ≠ 0 → 1 + b ≠ 0 → CarmenCore.plusTime T b - CarmenCore.minusTime T b = 2 * T * b / (1 - b ^ 2)`
+  - Begründung: plusTime − minusTime = 2*T*b/(1−b^2) ist die Differenzidentität.
+- `CarmenCore.sagnac_normalized` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (T b : ℝ),
+  T ≠ 0 →
+    1 - b ≠ 0 →
+      1 + b ≠ 0 →
+        (CarmenCore.plusTime T b - CarmenCore.minusTime T b) / (CarmenCore.plusTime T b + CarmenCore.minusTime T b) = b`
+  - Begründung: (plusTime − minusTime)/(plusTime + minusTime) = b ist die Quotientenidentität.
+- `CarmenCore.clock_pair_product` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ),
+  1 - β ≠ 0 → 1 + β ≠ 0 → CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = D ^ 2 * T ^ 2 / (1 - β ^ 2)`
+  - Begründung: liefert mit D = 1 das Produkt T_+·T_− = T_0^2/(1−b^2), woraus das geometrische Mittel durch Wurzelziehen folgt; die Wurzelidentität selbst ist kein Lean-Satz.
+- `CarmenCore.sagnac_proper_sum` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (T β : ℝ),
+  |β| < 1 → (CarmenCore.plusTime T β + CarmenCore.minusTime T β) * √(1 - β ^ 2) = 2 * T * CarmenCore.lorentz β`
+  - Begründung: verwandte Lorentz-normierte Summenformel.
+
+## D076-C036 (D076)
+
+Aussage: Die geometrische Reihe besitzt den exakten Rest beta^n/(1−beta) nach den ersten n Termen; für |beta| < 1 verschwindet er (im Grenzwert). Die Korrekturterme sind Reihenterme, nicht getrennte physikalische Photonenbewegungen.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.geometric_remainder` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), (1 - b) * ∑ j ∈ Finset.range n, b ^ j = 1 - b ^ n`
+  - Begründung: (1−b)·sum b^j = 1−b^n ist der exakte Rest in umgestellter Form.
+- `CarmenCore.geometric_series_limit_error` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (T b : ℝ) (n : ℕ), 1 - b ≠ 0 → T / (1 - b) - T * ∑ j ∈ Finset.range n, b ^ j = T * b ^ n / (1 - b)`
+  - Begründung: T/(1−b) − T·sum_{j<n} b^j = T*b^n/(1−b) ist die exakte Restformel.
+- `CarmenCore.geometric_remainder_tends_zero` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.SpiralRelativity`)
+  - Typ: `∀ (T β : ℝ), |β| < 1 → Filter.Tendsto (fun n => T / (1 - β) - T * ∑ j ∈ Finset.range n, β ^ j) Filter.atTop (nhds 0)`
+  - Begründung: Konvergenz des Rests gegen null für |beta| < 1.
+
+## D076-C037 (D076)
+
+Aussage: Für L = 2·pi·R und v = omega·R beträgt die Koordinatenzeitdifferenz T_+ − T_− = 4·pi·R^2·omega/(c^2 − omega^2·R^2).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.circle_area_relation` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (R w c : ℝ),
+  c ^ 2 - (w * R) ^ 2 ≠ 0 →
+    2 * (2 * Real.pi * R) * (w * R) / (c ^ 2 - (w * R) ^ 2) = 4 * (Real.pi * R ^ 2) * w / (c ^ 2 - (w * R) ^ 2)`
+  - Begründung: 2*(2*pi*R)*(w*R)/(c^2−(w*R)^2) = 4*(pi*R^2)*w/(c^2−(w*R)^2) ist genau diese Umstellung.
+
+## D076-C038 (D076)
+
+Aussage: Zahlentabelle der Koeffizienten der Reihen von (1−beta^2)^{−1} (alle geraden Koeffizienten 1) und von (1−beta^2)^{−1/2} (Koeffizienten 1, 1/2, 3/8, 5/16, 35/128 für Potenzen beta^0, beta^2, beta^4, beta^6, beta^8).
+
+Status NUMERICAL_ONLY, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.geometric_remainder` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), (1 - b) * ∑ j ∈ Finset.range n, b ^ j = 1 - b ^ n`
+  - Begründung: deckt die erste Tabellenzeile (geometrische Reihe); die binomische Reihe (1−b^2)^{−1/2} ist nicht formalisiert.
+
+## D076-C040 (D076)
+
+Aussage: Inverse Rekonstruktion ohne vorausgesetzte Lorentz-Uhr: Sei D > 0 unbekannt und während beider Läufe konstant, tau_± = D·T_±. Dann gilt beta = (tau_+ − tau_−)/(tau_+ + tau_−) und D = 2·tau_+·tau_−/(T_0·(tau_+ + tau_−)). Beweis: Quotient eliminiert D; tau_+·tau_− = D^2·T_0^2/(1−beta^2); Summe = 2·D·T_0/(1−beta^2); Division ergibt die zweite Formel.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.clock_pair_inverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ),
+  T ≠ 0 →
+    D ≠ 0 →
+      1 - β ≠ 0 →
+        1 + β ≠ 0 →
+          2 * CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D /
+              (T * (CarmenCore.clockPlus T β D + CarmenCore.clockMinus T β D)) =
+            D`
+  - Begründung: 2*clockPlus*clockMinus/(T*(clockPlus+clockMinus)) = D ist genau die zweite Formel (tau_± = clockPlus/minus).
+- `CarmenCore.sagnac_detector_ratio` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (p m D : ℝ), D ≠ 0 → p + m ≠ 0 → (D * p - D * m) / (D * p + D * m) = (p - m) / (p + m)`
+  - Begründung: (D*p−D*m)/(D*p+D*m) = (p−m)/(p+m) ist der D-Eliminationsschritt der beta-Formel.
+- `CarmenCore.clock_pair_product` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ),
+  1 - β ≠ 0 → 1 + β ≠ 0 → CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = D ^ 2 * T ^ 2 / (1 - β ^ 2)`
+  - Begründung: Produktformel clockPlus*clockMinus = D^2*T^2/(1−b^2) ist der Zwischenschritt des Beweises.
+- `CarmenCore.sagnac_normalized` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (T b : ℝ),
+  T ≠ 0 →
+    1 - b ≠ 0 →
+      1 + b ≠ 0 →
+        (CarmenCore.plusTime T b - CarmenCore.minusTime T b) / (CarmenCore.plusTime T b + CarmenCore.minusTime T b) = b`
+  - Begründung: die normierte Differenz ist beta.
+
+## D076-C041 (D076)
+
+Aussage: Für zwei positive Messzeiten und bekanntes T_0 > 0 ist |beta| < 1 automatisch; Einsetzen der rekonstruierten Werte reproduziert beide Zeiten. Ohne unabhängige Referenzzeit sind nur beta und das Produkt D·T_0 bestimmt.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_reconstruct_common_scale` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ),
+  0 < p → 0 < m → 2 * p * m / (p + m) / (1 - (p - m) / (p + m)) = p ∧ 2 * p * m / (p + m) / (1 + (p - m) / (p + m)) = m`
+  - Begründung: beweist die Reproduktion von p und m aus beta = (p−m)/(p+m) und h = 2pm/(p+m); die Nicht-Identifizierbarkeit von D ohne T_0 ist nicht als eigener Satz formalisiert.
+- `CarmenCore.chart_measured_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ), 0 < p → 0 < m → CarmenCore.chartInverse (p / m) = (p - m) / (p + m)`
+  - Begründung: chartInverse (p/m) = (p−m)/(p+m) für positive p, m (beta-Rekonstruktion).
+
+## D076-C042 (D076)
+
+Aussage: Nulltest-Größe P := tau_+·tau_−/T_0^2. Dann gilt P = D^2/(1−beta^2) und P = 1 genau dann, wenn D^2 = 1−beta^2; für D > 0 wählt dies eindeutig die relativistische Uhrenrate D = sqrt(1−beta^2).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.clock_pair_product` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ),
+  1 - β ≠ 0 → 1 + β ≠ 0 → CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = D ^ 2 * T ^ 2 / (1 - β ^ 2)`
+  - Begründung: clockPlus*clockMinus = D^2*T^2/(1−b^2) ist P = D^2/(1−b^2) in umgestellter Form.
+- `CarmenCore.clock_pair_nulltest_iff` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ), T ≠ 0 → |β| < 1 → (CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = T ^ 2 ↔ D ^ 2 = 1 - β ^ 2)`
+  - Begründung: clockPlus*clockMinus = T^2 ↔ D^2 = 1−b^2 ist die Äquivalenz des Nulltests.
+- `CarmenCore.positive_reversible_rate` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ),
+  0 < D → (∀ (x : ℝ × ℝ), CarmenCore.relativeTransfer β D (CarmenCore.relativeTransfer (-β) D x) = x) → D = √(1 - β ^ 2)`
+  - Begründung: D > 0 und Reversibilität zwingt D = sqrt(1−b^2); hier wird die Eindeutigkeit aus dem Nulltest gefolgert, nicht aus der Reversibilität.
+
+## D076-C043 (D076)
+
+Aussage: Gegenmodell: Ein klassisches Signal mit derselben kinematischen Schließbedingung, aber D = 1 und beta = 3/5, besitzt P = 25/16 (nicht 1). Die Laufzeitasymmetrie ist gleich, die Uhrenphysik nicht; eine Verletzung des Nulltests wäre Anlass zur Prüfung der Annahmen, nicht automatisch ein SSZ-Nachweis.
+
+Status NUMERICAL_ONLY, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.nonrelativistic_clock_counterexample` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `CarmenCore.clockPlus 1 (3 / 5) 1 * CarmenCore.clockMinus 1 (3 / 5) 1 ≠ 1`
+  - Begründung: beweist clockPlus 1 (3/5) 1 * clockMinus 1 (3/5) 1 ≠ 1, also P ≠ 1 für das konkrete Gegenmodell, aber nicht den Wert 25/16.
+
+## D076-C044 (D076)
+
+Aussage: Definition: lineare Abbildung zweier Phasenquadraturen mit symmetrischer Matrix und gleichen Diagonalelementen, bei nichtverschwindendem Diagonalkoeffizienten notiert als M_beta(D) = (1/D)·[[1, beta],[beta, 1]] mit D > 0; beta ist zunächst nur ein Verhältnis von Koeffizienten.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.relativeTransfer.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ) (x : ℝ × ℝ), CarmenCore.relativeTransfer β D x = ((x.1 + β * x.2) / D, (β * x.1 + x.2) / D)`
+  - Begründung: relativeTransfer beta D x = ((x.1 + beta*x.2)/D, (beta*x.1 + x.2)/D) ist die Matrixaktion von M_beta(D) auf x.
+
+## D076-C046 (D076)
+
+Aussage: Mit dem zuvor definierten J gilt durch Matrixrechnung: J·M_beta(D)·J^{−1} = M_{−beta}(D) und M_beta(D)·M_{−beta}(D) = ((1−beta^2)/D^2)·I.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.quarter_reverses_transfer` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ) (x : ℝ × ℝ),
+  CarmenCore.quarter (CarmenCore.relativeTransfer β D x) = CarmenCore.relativeTransfer (-β) D (CarmenCore.quarter x)`
+  - Begründung: quarter (relativeTransfer beta D x) = relativeTransfer (−beta) D (quarter x) ist die J-Konjugation in Aktion.
+- `CarmenCore.transfer_reverse_product` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ),
+  D ≠ 0 →
+    ∀ (x : ℝ × ℝ),
+      CarmenCore.relativeTransfer β D (CarmenCore.relativeTransfer (-β) D x) =
+        ((1 - β ^ 2) / D ^ 2 * x.1, (1 - β ^ 2) / D ^ 2 * x.2)`
+  - Begründung: relativeTransfer beta D (relativeTransfer (−beta) D x) = ((1−b^2)/D^2)*x ist die Produktidentität.
+
+## D076-C047 (D076)
+
+Aussage: Bedingter Selektionssatz: Wenn die umgekehrte relative Transformation die ursprüngliche exakt aufhebt (M_beta·M_{−beta} = I für alle x), gilt genau dann D^2 = 1−beta^2; mit D > 0 folgt D = sqrt(1−beta^2) und damit |beta| < 1.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.transfer_reversibility_iff` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ),
+  D ≠ 0 →
+    ((∀ (x : ℝ × ℝ), CarmenCore.relativeTransfer β D (CarmenCore.relativeTransfer (-β) D x) = x) ↔ D ^ 2 = 1 - β ^ 2)`
+  - Begründung: (∀ x, relativeTransfer beta D (relativeTransfer (−beta) D x) = x) ↔ D^2 = 1−beta^2 ist derselbe Selektionssatz in gleicher Stärke.
+- `CarmenCore.positive_reversible_rate` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ),
+  0 < D → (∀ (x : ℝ × ℝ), CarmenCore.relativeTransfer β D (CarmenCore.relativeTransfer (-β) D x) = x) → D = √(1 - β ^ 2)`
+  - Begründung: 0 < D und Reversibilität → D = sqrt(1−b^2) ist die Folgerung.
+
+## D076-C048 (D076)
+
+Aussage: Setzt man N_in = 4/D, erhält man die Kerninvariante N_in^2·(1−beta^2) = 16 (unter D^2 = 1−beta^2).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.reversible_segment_invariant` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ), D ≠ 0 → D ^ 2 = 1 - β ^ 2 → (4 / D) ^ 2 * (1 - β ^ 2) = 16`
+  - Begründung: (4/D)^2*(1−b^2) = 16 unter D^2 = 1−b^2 ist dieselbe Invariante.
+
+## D076-C049 (D076)
+
+Aussage: Die gerichteten Eigenmoden x+y und x−y haben Faktoren (1+beta)/D und (1−beta)/D; ihr Produkt ist genau (1−beta^2)/D^2; die Reversibilitätsforderung ist äquivalent zur Reziprozität dieser Faktoren (Produkt = 1).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.transfer_null_coordinates` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ) (x : ℝ × ℝ),
+  (CarmenCore.relativeTransfer β D x).1 + (CarmenCore.relativeTransfer β D x).2 = (1 + β) / D * (x.1 + x.2) ∧
+    (CarmenCore.relativeTransfer β D x).1 - (CarmenCore.relativeTransfer β D x).2 = (1 - β) / D * (x.1 - x.2)`
+  - Begründung: Lichtkegelzerlegung: Koordinate x.1+x.2 wird mit (1+beta)/D skaliert, x.1−x.2 mit (1−beta)/D.
+- `CarmenCore.directed_product_identity` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ), D ≠ 0 → (1 - β) / D * ((1 + β) / D) = (1 - β ^ 2) / D ^ 2`
+  - Begründung: ((1−b)/D)*((1+b)/D) = (1−b^2)/D^2 ist die Produktidentität.
+- `CarmenCore.directed_reciprocity_iff` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ), D ≠ 0 → ((1 - β) / D * ((1 + β) / D) = 1 ↔ D ^ 2 = 1 - β ^ 2)`
+  - Begründung: Faktorprodukt = 1 ↔ D^2 = 1−b^2 ist die Reziprozitätsäquivalenz.
+
+## D076-C051 (D076)
+
+Aussage: Kompositionsgesetz: Für zwei Parameter a, b und positive Raten D, E mit |a|, |b| < 1 gilt M_a(D)·M_b(E) = M_{(a+b)/(1+ab)}(D·E/(1+ab)).
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.relative_composition` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (a b D E : ℝ),
+  D ≠ 0 →
+    E ≠ 0 →
+      1 + a * b ≠ 0 →
+        ∀ (x : ℝ × ℝ),
+          CarmenCore.relativeTransfer a D (CarmenCore.relativeTransfer b E x) =
+            CarmenCore.relativeTransfer ((a + b) / (1 + a * b)) (D * E / (1 + a * b)) x`
+  - Begründung: relativeTransfer a D (relativeTransfer b E x) = relativeTransfer ((a+b)/(1+ab)) (D*E/(1+ab)) x für D, E ≠ 0, 1+a*b ≠ 0.
+- `CarmenCore.transfer_composition_polynomial` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (a b x y : ℝ),
+  x + b * y + a * (b * x + y) = (1 + a * b) * x + (a + b) * y ∧
+    a * (x + b * y) + (b * x + y) = (a + b) * x + (1 + a * b) * y`
+  - Begründung: die polynomialen Zähleridentitäten sind die Beweisglieder.
+
+## D076-C052 (D076)
+
+Aussage: Die Identität 1 − ((a+b)/(1+ab))^2 = ((1−a^2)(1−b^2))/(1+ab)^2 zeigt, dass die positive reversible Familie abgeschlossen bleibt.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.composition_radicand` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (a b : ℝ), 1 + a * b ≠ 0 → 1 - ((a + b) / (1 + a * b)) ^ 2 = (1 - a ^ 2) * (1 - b ^ 2) / (1 + a * b) ^ 2`
+  - Begründung: 1−((a+b)/(1+a*b))^2 = (1−a^2)*(1−b^2)/(1+a*b)^2 für 1+a*b ≠ 0 ist dieselbe Identität.
+
+## D076-C053 (D076)
+
+Aussage: Mit eta = artanh(beta) gilt die Darstellung M_beta = [[cosh eta, sinh eta],[sinh eta, cosh eta]] und die Additivität der Rapidität eta_12 = eta_1 + eta_2 (bekannte Algebra der kollinearen Lorentz-Boosts, als konditionales Resultat des Transferansatzes verstanden).
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_eta_exp_ratio` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → Real.exp (2 * CarmenCore.chartEta b) = CarmenCore.chartRatio b`
+  - Begründung: exp(2*chartEta b) = chartRatio b beweist die exponentielle Form der Rapiditätskarte; die cosh/sinh-Matrixdarstellung von M_beta selbst ist kein Lean-Satz.
+- `CarmenCore.chart_ratio_composition` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (a b : ℝ),
+  |a| < 1 →
+    |b| < 1 →
+      1 + a * b ≠ 0 →
+        1 - (a + b) / (1 + a * b) ≠ 0 →
+          CarmenCore.chartRatio ((a + b) / (1 + a * b)) = CarmenCore.chartRatio a * CarmenCore.chartRatio b`
+  - Begründung: chartRatio((a+b)/(1+a*b)) = chartRatio a * chartRatio b entspricht eta_12 = eta_1 + eta_2 in der R-Karte.
+- `CarmenCore.chart_eta_derivative` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → HasDerivAt CarmenCore.chartEta (CarmenCore.chartEven b) b`
+  - Begründung: chartEta hat Ableitung chartEven = 1/(1−b^2) = G.
+
+## D076-C054 (D076)
+
+Aussage: Unter der reversiblen Normierung bewahrt M_beta die indefinite Form Q_L(x,y) = x^2 − y^2: M_beta^T·diag(1,−1)·M_beta = diag(1,−1). Der Vierteldrehungsoperator kehrt deren Vorzeichen um: Q_L(Jx) = −Q_L(x).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.transfer_preserves_difference` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (β D : ℝ),
+  D ≠ 0 →
+    D ^ 2 = 1 - β ^ 2 →
+      ∀ (x : ℝ × ℝ), CarmenCore.phaseMetric (CarmenCore.relativeTransfer β D x) = CarmenCore.phaseMetric x`
+  - Begründung: phaseMetric (relativeTransfer beta D x) = phaseMetric x unter D^2 = 1−b^2 ist die Invarianz von Q_L.
+- `CarmenCore.chart_pair_invariant` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b D : ℝ),
+  D ≠ 0 →
+    D ^ 2 = 1 - b ^ 2 →
+      ∀ (u v : ℝ × ℝ),
+        CarmenCore.chartMinkowski (CarmenCore.relativeTransfer b D u) (CarmenCore.relativeTransfer b D v) =
+          CarmenCore.chartMinkowski u v`
+  - Begründung: Bilinearform-Version: chartMinkowski (RT b D u) (RT b D v) = chartMinkowski u v.
+- `CarmenCore.quarter_flips_difference` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (x : ℝ × ℝ), CarmenCore.phaseMetric (CarmenCore.quarter x) = -CarmenCore.phaseMetric x`
+  - Begründung: phaseMetric (quarter x) = −phaseMetric x ist Q_L(Jx) = −Q_L(x).
+
+## D076-C055 (D076)
+
+Aussage: Ausschlusssatz: Sei Q(x,y) = a·x^2 + 2b·xy + d·y^2 eine reelle symmetrische quadratische Form, invariant unter J und einem nichttrivialen M_beta(D) mit beta ≠ 0, D ≠ 0. Dann ist Q = 0 (a = b = d = 0); eine gemeinsame nichttriviale feste symmetrische Bilinearform existiert nicht.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.no_common_nonzero_form` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (a b d β D : ℝ),
+  D ≠ 0 →
+    β ≠ 0 →
+      (∀ (x : ℝ × ℝ), CarmenCore.qform a b d (CarmenCore.quarter x) = CarmenCore.qform a b d x) →
+        (∀ (x : ℝ × ℝ), CarmenCore.qform a b d (CarmenCore.relativeTransfer β D x) = CarmenCore.qform a b d x) →
+          a = 0 ∧ b = 0 ∧ d = 0`
+  - Begründung: D ≠ 0, beta ≠ 0, qform-invariant unter quarter und relativeTransfer → a = b = d = 0 ist derselbe Ausschlusssatz.
+- `CarmenCore.quarter_invariant_form` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (a b d : ℝ), (∀ (x : ℝ × ℝ), CarmenCore.qform a b d (CarmenCore.quarter x) = CarmenCore.qform a b d x) → a = d ∧ b = 0`
+  - Begründung: der erste Beweisschritt (J-Invarianz → a = d, b = 0) als eigener Satz.
+
+## D076-C057 (D076)
+
+Aussage: Definition: vier gleichberechtigte orthogonale Labels e_j in R^4 mit Standardskalarprodukt liefern die zentrierten Vektoren v_j = (2/sqrt(3))·(e_j − (1/4)·1) und den Unterraum V = {x in R^4 : Summe x_j = 0}.
+
+Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.labelVector.eq_1` – **DIFFERENT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (i k : Fin 4), CarmenCore.labelVector i k = if i = k then 3 else -1`
+  - Begründung: Lean realisiert dieselbe Simplex-Geometrie über labelVector (Werte 3, −1) mit gram-Normalisierung /12 statt über die expliziten Vektoren v_j = (2/√3)(e_j − 1/4); die Vektoren selbst und V sind nicht als solche definiert.
+
+## D076-C058 (D076)
+
+Aussage: V wird bijektiv durch (a,b,c,−a−b−c) parametrisiert; seine Dimension ist drei.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.centered_chart` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (a b c : ℝ), ∑ i, CarmenCore.centeredChart a b c i = 0`
+  - Begründung: centeredChart a b c = ![a, b, c, −a−b−c] hat Koordinatensumme null.
+- `CarmenCore.centered_chart_injective` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (a b c A B C : ℝ), CarmenCore.centeredChart a b c = CarmenCore.centeredChart A B C → a = A ∧ b = B ∧ c = C`
+  - Begründung: Injektivität der Parametrisierung.
+- `CarmenCore.centered_chart_surjective` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (x : Fin 4 → ℝ), ∑ i, x i = 0 → CarmenCore.centeredChart (x 0) (x 1) (x 2) = x`
+  - Begründung: Surjektivität: jeder Vektor x mit Summe null ist centeredChart (x 0) (x 1) (x 2).
+
+## D076-C059 (D076)
+
+Aussage: Die Gram-Matrix der zentrierten Vektoren hat Diagonale eins und Offdiagonale −1/3; das ist die Geometrie eines regulären Simplex (Tetraeders). Das Ergebnis setzt die gleichberechtigte euklidische Darstellung voraus und identifiziert V nicht mit messbarem physikalischem Raum.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.label_gram` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (i j : Fin 4), CarmenCore.gram i j = if i = j then 1 else -1 / 3`
+  - Begründung: gram i j = if i = j then 1 else −1/3 ist genau die Gram-Matrix-Aussage.
+- `CarmenCore.label_unit` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (i : Fin 4), CarmenCore.gram i i = 1`
+  - Begründung: gram i i = 1 (Diagonale eins).
+- `CarmenCore.label_offdiag` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (i j : Fin 4), i ≠ j → CarmenCore.gram i j = -1 / 3`
+  - Begründung: gram i j = −1/3 für i ≠ j.
+
+## D076-C060 (D076)
+
+Aussage: Für die allgemeine zyklisch symmetrische Gram-Matrix G(p,q) mit 1+2p+q = 0: Eigenwerte 0, 2+2p, 2+2p, −4p; positiv semidefinit genau für −1 ≤ p ≤ 0; Rang drei für −1 < p < 0; bei p = 0, q = −1 Rang zwei (ebener Vierzyklus); der reguläre Simplex ist nur der Spezialfall p = q = −1/3.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.cyclic_decomposition` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (p q a b c d : ℝ),
+  CarmenCore.cyclicQ p q a b c d =
+    (1 + 2 * p + q) / 4 * (a + b + c + d) ^ 2 + (1 - q) / 2 * ((a - c) ^ 2 + (b - d) ^ 2) +
+      (1 - 2 * p + q) / 4 * (a - b + c - d) ^ 2`
+  - Begründung: die Quadratformzerlegung von cyclicQ entspricht als Inhalt der Eigenwertstruktur (drei Moden mit Koeffizienten (1+2p+q)/4, (1−q)/2, (1−2p+q)/4).
+- `CarmenCore.cyclic_family_nonnegative` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (p a b c d : ℝ), -1 ≤ p → p ≤ 0 → 0 ≤ CarmenCore.cyclicQ p (-1 - 2 * p) a b c d`
+  - Begründung: nur eine Richtung der PSD-Charakterisierung: −1 ≤ p ≤ 0 → 0 ≤ Q; die Umkehrung (PSD → −1 ≤ p ≤ 0) fehlt.
+- `CarmenCore.cyclic_strict_centered` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (p a b c d : ℝ),
+  -1 < p → p < 0 → a + b + c + d = 0 → a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0 ∨ d ≠ 0 → 0 < CarmenCore.cyclicQ p (-1 - 2 * p) a b c d`
+  - Begründung: Positivität auf dem zentrierten Raum für −1 < p < 0 (Rang-drei-Anteil).
+- `CarmenCore.cyclic_planar_countermodel` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (a b c d : ℝ), CarmenCore.cyclicQ 0 (-1) a b c d = (a - c) ^ 2 + (b - d) ^ 2`
+  - Begründung: p = 0, q = −1: Q = (a−c)^2 + (b−d)^2, der ebene Vierzyklus in Quadratform.
+- `CarmenCore.equal_pairs_select_tetrahedron` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (p q : ℝ), 1 + 2 * p + q = 0 → p = q → p = -1 / 3 ∧ q = -1 / 3`
+  - Begründung: p = q mit Zentrierung → p = q = −1/3.
+
+## D076-C061 (D076)
+
+Aussage: Für die Koordinatenaktion (a,b,c,d) ↦ (b,c,d,a) transformieren die Moden (a−c, b−d, a−b+c−d) zu (b−d, −(a−c), −(a−b+c−d)); die Determinante auf V ist −1, nach zwei Schritten +1; der einzelne Zyklus ist in dieser Darstellung keine orientierungserhaltende 3D-Rotation.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.cyclic_relative_mode_action` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (a b c d : ℝ), (b - d, c - a, b - c + d - a) = (b - d, -(a - c), -(a - b + c - d))`
+  - Begründung: (b−d, c−a, b−c+d−a) = (b−d, −(a−c), −(a−b+c−d)) ist genau die Modenaktion.
+- `CarmenCore.cycle_reverses_volume` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (a b c d e f g h i : ℝ),
+  CarmenCore.det3 (-a - d - g) (-b - e - h) (-c - f - i) a b c d e f = -CarmenCore.det3 a b c d e f g h i`
+  - Begründung: det3 der zentrierten Kartenaction = −det3 (Vorzeichenumkehr).
+- `CarmenCore.cycle_chart_det` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `CarmenCore.det3 (-1) (-1) (-1) 1 0 0 0 1 0 = -1`
+  - Begründung: konkreter Wert det3 (−1,−1,−1, 1,0,0, 0,1,0) = −1.
+
+## D076-C062 (D076)
+
+Aussage: Selektionssatz: Unter zusätzlicher Invarianz der quadratischen Form unter der aktiven Permutation B = (0 1 3 2) (Koordinaten zu (c,a,d,b)) liefert der Testvektor (1,1,0,0) 2+2p = 2+2q, also p = q; mit der Zentrierung 1+2p+q = 0 folgt p = q = −1/3 und lambda_1 = lambda_2 = lambda_3 = 4/3.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.second_cycle_selects_equal_pairs` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (p q : ℝ), (∀ (a b c d : ℝ), CarmenCore.cyclicQ p q a b c d = CarmenCore.cyclicQ p q c a d b) → p = q`
+  - Begründung: cyclicQ p q a b c d = cyclicQ p q c a d b (∀ a b c d) → p = q ist derselbe Selektionsschritt (bewiesen mit demselben Testvektor (1,1,0,0)).
+- `CarmenCore.equal_pairs_select_tetrahedron` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhaseGeometry`)
+  - Typ: `∀ (p q : ℝ), 1 + 2 * p + q = 0 → p = q → p = -1 / 3 ∧ q = -1 / 3`
+  - Begründung: 1+2*p+q = 0 ∧ p = q → p = q = −1/3 ist die Zentrierungsfolge.
+- `CarmenCore.two_cycles_select_tetrahedron` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (p q : ℝ),
+  1 + 2 * p + q = 0 →
+    (∀ (a b c d : ℝ), CarmenCore.cyclicQ p q a b c d = CarmenCore.cyclicQ p q c a d b) → p = -1 / 3 ∧ q = -1 / 3`
+  - Begründung: die kombinierte Aussage als eigener Satz.
+- `CarmenCore.two_cycle_equal_modes` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (p q : ℝ),
+  1 + 2 * p + q = 0 →
+    (∀ (a b c d : ℝ), CarmenCore.cyclicQ p q a b c d = CarmenCore.cyclicQ p q c a d b) →
+      1 - q = 4 / 3 ∧ 1 - 2 * p + q = 4 / 3`
+  - Begründung: 1−q = 4/3 ∧ 1−2*p+q = 4/3 sind die drei gleich großen Eigenwerte 4/3 auf V.
+
+## D076-C065 (D076)
+
+Aussage: Die Gruppengeschwindigkeitsrelation v_g = L·f/N impliziert v_g/f = L/N und zusammen mit E = hf die Identität E = h·v_g·N/L; die Längenskala L bleibt zu bestimmen.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.traversal_energy` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (L f N h : ℝ), L ≠ 0 → N ≠ 0 → h * CarmenCore.traversal L f N * N / L = h * f`
+  - Begründung: h*traversal L f N*N/L = h*f ist genau die Identität E = h·v_g·N/L.
+- `CarmenCore.traversal.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (L f N : ℝ), CarmenCore.traversal L f N = L * f / N`
+  - Begründung: traversal L f N = L*f/N definiert die v_g-Relation.
+
+## D076-C066 (D076)
+
+Aussage: Wird N' = N_0·lambda'/lambda aus bereits gemessenen Wellenlängen berechnet und f = c/lambda eingesetzt, ist die Rückgewinnung von f' = c/lambda' keine unabhängige Spektralvorhersage.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.wavelength_substitution` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (N0 old new f : ℝ), N0 ≠ 0 → old ≠ 0 → new ≠ 0 → f * N0 / CarmenCore.countFromWavelength N0 old new = f * old / new`
+  - Begründung: f*N0/countFromWavelength N0 old new = f*old/new ist die Substitutionsidentität.
+- `CarmenCore.wavelength_input_reproduces_c_over_lambda` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (N0 old new c : ℝ), N0 ≠ 0 → old ≠ 0 → new ≠ 0 → c / old * N0 / CarmenCore.countFromWavelength N0 old new = c / new`
+  - Begründung: mit f = c/old reproduziert die Rechnung exakt c/new.
+- `CarmenCore.countFromWavelength` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 33)`
+  - Begründung: countFromWavelength N0 old new = N0*new/old definiert N'.
+
+## D076-C067 (D076)
+
+Aussage: Radiale Phasenlatenz: Für festes k wird k_eff = k·s(r); im koordinatenbezogenen Modell gilt t_12 = c^{−1}·Integral s(r) dr von r_1 bis r_2. Das Integral ist pfadadditiv; eine reine Koordinatenumparametrisierung ist keine neue physikalische Geometrie.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.finite_path_time` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (n : ℕ) (s : ℕ → ℝ) (c : ℝ), ∑ j ∈ Finset.range n, s j / c = (∑ j ∈ Finset.range n, s j) / c`
+  - Begründung: diskrete Pfadadditivität sum (s j / c) = (sum s j)/c; das kontinuierliche Integral ist nicht formalisiert.
+
+## D076-C068 (D076)
+
+Aussage: Im metrischen Vergleichsmodell dσ^2 = −D^2c^2dt^2 + L_r^2dr^2 + … ist der optische Faktor s_opt = L_r/D. Wird s_opt = S und D = 1/S gesetzt, folgt L_r = 1; wird dagegen der physikalische Längenfaktor gleich s_opt gesetzt, folgt bei Nichtentartung D = 1. Diese Definitionen dürfen nicht vermischt werden.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.rsg_inverse_rate_flat_radial_ruler` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (S D Lr : ℝ), S ≠ 0 → D ≠ 0 → D = 1 / S → S = CarmenCore.opticalFactor Lr D → Lr = 1`
+  - Begründung: S ≠ 0, D ≠ 0, D = 1/S, S = opticalFactor Lr D → Lr = 1 ist die erste Variante.
+- `CarmenCore.optical_and_ruler_not_both_same` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (s D : ℝ), s ≠ 0 → D ≠ 0 → CarmenCore.opticalFactor s D = s → D = 1`
+  - Begründung: opticalFactor s D = s bei s ≠ 0, D ≠ 0 → D = 1 ist die zweite Variante.
+- `CarmenCore.optical_to_ruler` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (s Lr D : ℝ), D ≠ 0 → s = CarmenCore.opticalFactor Lr D → Lr = s * D`
+  - Begründung: Umkehrbeziehung Lr = s*D zwischen optischem und Längenfaktor.
+- `CarmenCore.opticalFactor.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Traversal`)
+  - Typ: `∀ (Lr D : ℝ), CarmenCore.opticalFactor Lr D = Lr / D`
+  - Begründung: opticalFactor Lr D = Lr/D definiert s_opt.
+
+## D076-C069 (D076)
+
+Aussage: Ausschluss: Eine skalare Segmentierungsdifferenz kann in einem spiegelsymmetrischen Modell keine eindeutige nichtnullige spiegelungsungerade Bewegungsrichtung liefern; für gerichtete Bewegung muss ein strukturiertes Gesetz hinzukommen.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.odd_scalar_selection_zero` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (F : ℝ → ℝ) (x : ℝ), F x = -F x → F x = 0`
+  - Begründung: der Kern des Spiegelungsarguments: F x = −F x zwingt F x = 0 (ungerade Skala null).
+- `CarmenCore.same_mismatch_opposite_velocity` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (v : ℝ), v ≠ 0 → v ^ 2 = (-v) ^ 2 ∧ v ≠ -v`
+  - Begründung: Instanz: v^2 = (−v)^2 und v ≠ −v illustriert, dass gleiche Beträge keine Richtung fixieren.
+
+## D076-C070 (D076)
+
+Aussage: Ausschluss: Eine gewöhnliche differenzierbare Abbildung zweier unabhängiger Parameter hat lokal höchstens Rang zwei; deshalb belegen die erzeugten zeitlichen Interferenzmuster nicht schon eine lokale dreidimensionale physikalische Geometrie.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.two_coordinate_det_zero` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (a b c d e f x y z u v w : ℝ),
+  CarmenCore.det3 (a * x + b * u) (a * y + b * v) (a * z + b * w) (c * x + d * u) (c * y + d * v) (c * z + d * w)
+      (e * x + f * u) (e * y + f * v) (e * z + f * w) =
+    0`
+  - Begründung: beweist det3 = 0 für eine 3×3-Matrix, deren Zeilen aus nur zwei Parametervektoren linear kombiniert sind; die allgemeine differentielle Rang-Aussage ist nicht formalisiert.
+
+## D076-C071 (D076)
+
+Aussage: Anforderungen an ein Resonanzmodell: eindeutig definierter Erzeugungsoperator, Energienormierung, Erhaltungssätze und Stabilitätskriterien. Die dimensionslose Zahl N ersetzt nicht die Federkonstante in einer elastischen Energie K·N·s^2/2.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.elasticEnergy.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (K N s : ℝ), CarmenCore.elasticEnergy K N s = K * N * s ^ 2 / 2`
+  - Begründung: elasticEnergy K N s = K*N*s^2/2 definiert die elastische Energie.
+- `CarmenCore.elastic_energy_scale` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (K N s a : ℝ), CarmenCore.elasticEnergy (a * K) N s = a * CarmenCore.elasticEnergy K N s`
+  - Begründung: elasticEnergy (a*K) N s = a*elasticEnergy K N s zeigt die freie Skalierung in K.
+- `CarmenCore.elastic_mass_calibration_free` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `CarmenCore.elasticEnergy 1 4 1 ≠ CarmenCore.elasticEnergy 2 4 1`
+  - Begründung: Instanz: elasticEnergy 1 4 1 ≠ elasticEnergy 2 4 1 (N fixiert K nicht).
+
+## D076-C072 (D076)
+
+Aussage: Eine duale Skala c^2/v erfüllt die Produktidentität v·(c^2/v) = c^2 und ist für 0 < v < c größer als c; daraus folgt keine Signalgeschwindigkeit.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.dual_product` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (c v : ℝ), v ≠ 0 → v * CarmenCore.dualScale c v = c ^ 2`
+  - Begründung: v*dualScale c v = c^2 ist die Produktidentität.
+- `CarmenCore.dual_outside_light_scale` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (c v : ℝ), 0 < v → v < c → c < CarmenCore.dualScale c v`
+  - Begründung: 0 < v → v < c → c < dualScale c v ist die Größer-als-c-Aussage.
+- `CarmenCore.dual_involution` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (c v : ℝ), c ≠ 0 → v ≠ 0 → CarmenCore.dualScale c (CarmenCore.dualScale c v) = v`
+  - Begründung: Involutionsstruktur der dualen Skala.
+- `CarmenCore.dual_redshift_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (c v : ℝ), c ≠ 0 → v ≠ 0 → 1 - (c / CarmenCore.dualScale c v) ^ 2 = 1 - (v / c) ^ 2`
+  - Begründung: rotverschiebungsäquivalente Umformung mit der dualen Skala.
+
+## D076-C073 (D076)
+
+Aussage: Ausschluss: Eine positive lokale Uhrenrate allein beweist weder das Fehlen globaler Horizonte noch Geodätenvollständigkeit.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.static_null_relation` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (A L v c : ℝ), L ≠ 0 → L * v = A * c → v = A * c / L`
+  - Begründung: die algebraische statische Nullbedingung L*v = A*c → v = A*c/L mit unabhängigem radialen Länge-Faktor L.
+- `CarmenCore.same_lapse_different_null_speeds` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `1 * 1 / 1 ≠ 1 * 1 / 2`
+  - Begründung: Instanz: gleiche Lapse, verschiedene Nullgeschwindigkeiten (1·1/1 ≠ 1·1/2).
+
+## D076-C076 (D076)
+
+Aussage: Ein gemeinsamer positiver Redshift skaliert alle Frequenzen gleichermaßen; relative Modenverhältnisse und Ordnung bleiben unverändert. Eine echte Spektralselektion braucht darüber hinausgehende Effekte und eine vorher festgelegte Teststatistik; der eingefrorene P5-Operator wird in diesem Core nicht neu konstruiert.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.common_redshift_ratio` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (D a b : ℝ), D ≠ 0 → b ≠ 0 → D * a / (D * b) = a / b`
+  - Begründung: (D*a)/(D*b) = a/b bei D ≠ 0, b ≠ 0 ist der Erhalt der Modenverhältnisse.
+- `CarmenCore.common_redshift_preserves_order` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Frequency`)
+  - Typ: `∀ (D a b : ℝ), 0 < D → (D * a < D * b ↔ a < b)`
+  - Begründung: 0 < D → (D*a < D*b ↔ a < b) ist der Erhalt der Ordnung.
+
+## D076-C082 (D076)
+
+Aussage: V14: Für ideal geführten Umlauf mit T_± = T_0/(1∓beta) gelten G = (T_+ + T_−)/(2T_0) = 1/(1−beta^2) und H = (T_+ − T_−)/(2T_0) = beta/(1−beta^2); die Reihe von G enthält alle geraden, die von H alle ungeraden Potenzen mit Koeffizient eins; Umkehrung: beta = H/G, T_± = T_0(G ± H), G^2 − H^2 = G (die dritte Gleichung ist ein algebraisches Konsistenzkriterium für normierte ideale Laufzeiten, gilt nicht ohne Normierung für beliebige Eigenlaufzeiten).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_reconstruct_beta` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartOdd b / CarmenCore.chartEven b = b`
+  - Begründung: chartOdd b / chartEven b = b ist beta = H/G.
+- `CarmenCore.chart_norm_hyperbola` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b ^ 2 - CarmenCore.chartOdd b ^ 2 = CarmenCore.chartEven b`
+  - Begründung: chartEven^2 − chartOdd^2 = chartEven ist G^2 − H^2 = G.
+- `CarmenCore.chart_directed_plus` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b + CarmenCore.chartOdd b = 1 / (1 - b)`
+  - Begründung: chartEven + chartOdd = 1/(1−b) ist T_+/T_0 = G + H.
+- `CarmenCore.chart_directed_minus` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b - CarmenCore.chartOdd b = 1 / (1 + b)`
+  - Begründung: chartEven − chartOdd = 1/(1+b) ist T_−/T_0 = G − H.
+- `CarmenCore.chartEven.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), CarmenCore.chartEven b = 1 / (1 - b ^ 2)`
+  - Begründung: chartEven b = 1/(1−b^2) definiert G.
+- `CarmenCore.chartOdd.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), CarmenCore.chartOdd b = b / (1 - b ^ 2)`
+  - Begründung: chartOdd b = b/(1−b^2) definiert H.
+
+## D076-C083 (D076)
+
+Aussage: Isotrope Reihe: Für gleichmäßige Richtungsverteilung (x = cos theta mit Verteilung dx/2 auf [−1,1]) gilt I(beta) = (1/2)∫_{−1}^1 dx/(1−beta x) = ∫_0^1 dx/(1−beta^2 x^2) = Summe beta^{2k}/(2k+1) = artanh(beta)/beta mit I(0) = 1; die Paarung x, −x liefert die zweite Darstellung; auf |beta| ≤ r < 1 konvergiert die geometrische Entwicklung gleichmäßig und absolut, daher gliedweise Integration; die Stammfunktion liefert die letzte Gleichheit für beta ≠ 0, der stetige Grenzwert folgt aus dem Integral.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_beta_isotropic` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), b * CarmenCore.chartIsotropic b = CarmenCore.chartEta b`
+  - Begründung: b * chartIsotropic b = chartEta b ist die geschlossene Form eta = beta·I(beta) mit chartIsotropic b = artanh(b)/b.
+- `CarmenCore.chart_isotropic_zero` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `CarmenCore.chartIsotropic 0 = 1`
+  - Begründung: chartIsotropic 0 = 1 ist I(0) = 1.
+- `CarmenCore.chartIsotropic.eq_1` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), CarmenCore.chartIsotropic b = if b = 0 then 1 else CarmenCore.chartEta b / b`
+  - Begründung: Definition chartIsotropic b = if b = 0 then 1 else chartEta b/b; die Integral- und Reihendarstellung sind laut Lean-Kommentar eine separate Formalisierungsoption.
+
+## D076-C084 (D076)
+
+Aussage: Volterra-Identität: Substitution u = beta x ergibt I(beta) = (1/beta)·Integral_0^beta G(u) du (bei beta = 0 durch G(0) fortgesetzt) und G(beta) = d/dbeta[beta·I(beta)]; die zweite Formel folgt aus dem Hauptsatz; somit ist G = I + beta·I'.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_beta_isotropic_derivative` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → HasDerivAt (fun x => x * CarmenCore.chartIsotropic x) (CarmenCore.chartEven b) b`
+  - Begründung: HasDerivAt (fun x => x*chartIsotropic x) (chartEven b) b ist genau G(beta) = d/dbeta[beta·I(beta)] mit chartEven b = 1/(1−b^2).
+
+## D076-C085 (D076)
+
+Aussage: Allgemeiner Brückensatz: Für stetiges F auf (−1,1) definiere VF(b) = ∫_0^1 F(bx) dx; dann ist b·VF(b) = ∫_0^b F(u) du und (b·VF)' = F; umgekehrt gilt V[(bJ)'] = J für stetiges J mit bJ(b) stetig differenzierbar (Integrationskonstante bei null ist null). Auf geraden analytischen Funktionen ist die Koeffizientenabbildung Summe a_k b^{2k} ↔ Summe a_k/(2k+1)·b^{2k} bijektiv; der Konvergenzradius bleibt erhalten, da (2k+1)^{1/(2k)} → 1. Die Inversion ist nicht gleichmäßig stabil gegen beliebige Messfehler (Beispiel J_n(b) = cos(nb)/n mit kleiner Supremumsnorm, aber nichtkleinem (bJ_n)').
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_coeff_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * (a / (2 * ↑k + 1)) = a`
+  - Begründung: (2k+1)*(a/(2k+1)) = a ist die Bijektion der Koeffizienten (Vorwärtsrichtung).
+- `CarmenCore.chart_coeff_roundtrip` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * a / (2 * ↑k + 1) = a`
+  - Begründung: ((2k+1)*a)/(2k+1) = a (Rückrichtung der Koeffizientenbijektion).
+- `CarmenCore.chart_geom_finite_remainder` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), (1 - b ^ 2) * CarmenCore.chartGeom b n = 1 - (b ^ 2) ^ n`
+  - Begründung: endliche geometrische Restformel als Hilfsresultat; das Volterra-Theorem selbst (Integral und Ableitung für stetiges F) ist nicht formalisiert.
+
+## D076-C086 (D076)
+
+Aussage: Endliche Reihen: Für n ≥ 1 sei I_n = Summe_{k<n} b^{2k}/(2k+1) und G_n = Summe_{k<n} b^{2k}; exakt gilt (b·I_n)' = G_n und (1−b^2)·G_n = 1−b^{2n}; aus der positiven Restreihe folgt für |b| < 1: 0 ≤ I − I_n ≤ b^{2n}/((2n+1)(1−b^2)) und G − G_n = b^{2n}/(1−b^2). Die Schranken enthalten keine asymptotische Vernachlässigung.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_geom_finite_remainder` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), (1 - b ^ 2) * CarmenCore.chartGeom b n = 1 - (b ^ 2) ^ n`
+  - Begründung: (1−b^2)*chartGeom b n = 1−(b^2)^n ist die zweite Exaktgleichung.
+- `CarmenCore.chart_series_reverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), CarmenCore.chartSeries (-b) n = CarmenCore.chartSeries b n`
+  - Begründung: chartSeries (−b) n = chartSeries b n (Geradheit der endlichen Reihe I_n).
+- `CarmenCore.chart_series_zero` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (n : ℕ), 0 < n → CarmenCore.chartSeries 0 n = 1`
+  - Begründung: chartSeries 0 n = 1 für n > 0 (Startwert).
+
+## D076-C087 (D076)
+
+Aussage: Cayley-Karte: eta = artanh(beta) = beta·I(beta) und eta' = G; der positive Laufzeitquotient R = T_+/T_− ist eine Cayley-bzw. Möbius-Transformation: R = (1+beta)/(1−beta) = e^{2eta}, beta = (R−1)/(R+1) = tanh eta, eta = (1/2)·log R; die Karte bildet (−1,1) bijektiv auf (0,∞) ab (algebraische Form der Smith-Chart-Abbildung, nicht das vollständige komplexe Hochfrequenz-Smith-Diagramm).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_eta_exp_ratio` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → Real.exp (2 * CarmenCore.chartEta b) = CarmenCore.chartRatio b`
+  - Begründung: exp(2*chartEta b) = chartRatio b ist R = e^{2eta}.
+- `CarmenCore.chart_inverse_ratio` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b`
+  - Begründung: chartInverse (chartRatio b) = b ist beta = (R−1)/(R+1).
+- `CarmenCore.chart_ratio_inverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (r : ℝ), 0 < r → CarmenCore.chartRatio (CarmenCore.chartInverse r) = r`
+  - Begründung: chartRatio (chartInverse r) = r für r > 0.
+- `CarmenCore.chart_inverse_sublight` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (r : ℝ), 0 < r → |CarmenCore.chartInverse r| < 1`
+  - Begründung: |chartInverse r| < 1 für 0 < r: Rückrichtung (0,∞) → (−1,1).
+- `CarmenCore.chart_ratio_positive` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → 0 < CarmenCore.chartRatio b`
+  - Begründung: 0 < chartRatio b für |b| < 1: Bild liegt in (0,∞).
+- `CarmenCore.chartRatio.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), CarmenCore.chartRatio b = (1 + b) / (1 - b)`
+  - Begründung: chartRatio b = (1+b)/(1−b) definiert die Cayley-Karte.
+
+## D076-C088 (D076)
+
+Aussage: Im kollinearen relativistischen Vergleichsmodell entspricht der Kartenwechsel dem Addieren von Rapiditäten: eta_12 = eta_1 + eta_2, R_12 = R_1·R_2, beta_12 = (beta_1 + beta_2)/(1 + beta_1·beta_2); die dritte Identität folgt durch Einsetzen von R_1·R_2 in die Umkehrformel; Umkehr bedeutet R ↦ R^{−1} und eta ↦ −eta. Die physikalische Anwendung setzt die kollineare Lorentz-Kompositionsregel bzw. die Transferhypothesen voraus; die algebraische Karte allein beweist sie nicht für SSZ.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_ratio_composition` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (a b : ℝ),
+  |a| < 1 →
+    |b| < 1 →
+      1 + a * b ≠ 0 →
+        1 - (a + b) / (1 + a * b) ≠ 0 →
+          CarmenCore.chartRatio ((a + b) / (1 + a * b)) = CarmenCore.chartRatio a * CarmenCore.chartRatio b`
+  - Begründung: chartRatio ((a+b)/(1+a*b)) = chartRatio a * chartRatio b ist R_12 = R_1·R_2 mit beta_12 = (a+b)/(1+ab).
+- `CarmenCore.chart_ratio_reverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartRatio (-b) * CarmenCore.chartRatio b = 1`
+  - Begründung: Umkehr: chartRatio(−b)·chartRatio(b) = 1.
+
+## D076-C089 (D076)
+
+Aussage: I ist gerade (I(−beta) = I(beta)) und bestimmt daher nicht das Vorzeichen, aber den Betrag eindeutig: mit z = beta^2 und J(z) = Summe z^k/(2k+1) auf 0 ≤ z < 1 gilt J'(z) ≥ 1/3; die Reihe ist auf kompakten Teilintervallen differenzierbar, J(z) → ∞ bei z ↑ 1 (aus dem Logarithmus in der I-Formel); somit ist J: [0,1) → [1,∞) streng monoton bijektiv; bei I = 1 ist beta = 0, sonst liefert Bisektion in z die eindeutige positive Wurzel; ein separates Vorzeichen sigma oder der gerichtete Anteil H ergibt beta = sigma·sqrt(z).
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_isotropic_reverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), CarmenCore.chartIsotropic (-b) = CarmenCore.chartIsotropic b`
+  - Begründung: chartIsotropic (−b) = chartIsotropic b ist die Geradheit I(−b) = I(b).
+- `CarmenCore.chart_isotropic_noninjective` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `¬Function.Injective CarmenCore.chartIsotropic`
+  - Begründung: chartIsotropic ist nicht injektiv: das Vorzeichen ist nicht bestimmt.
+- `CarmenCore.chart_even_noninjective` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `¬Function.Injective CarmenCore.chartEven`
+  - Begründung: chartEven ist nicht injektiv (dieselbe Aussage für G).
+- `CarmenCore.chart_series_reverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), CarmenCore.chartSeries (-b) n = CarmenCore.chartSeries b n`
+  - Begründung: Geradheit der endlichen Reihenabschnitte.
+
+## D076-C093 (D076)
+
+Aussage: Verlustfreie Rekonstruktion: Für positive Daten p = tau_+, m = tau_− setze h = D·T_0; im idealen Modell p = h/(1−beta), m = h/(1+beta) folgt durch Addition der Kehrwerte und Bildung des Differenzenquotienten beta = (p−m)/(p+m), h = 2pm/(p+m), D = h/T_0; umgekehrt reproduzieren die inversen Formeln exakt p, m; die Karte (p,m) ↔ (beta,h) ist bijektiv zwischen (0,∞)^2 und (−1,1)×(0,∞).
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_measured_inverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ), 0 < p → 0 < m → CarmenCore.chartInverse (p / m) = (p - m) / (p + m)`
+  - Begründung: chartInverse (p/m) = (p−m)/(p+m) für 0 < p, 0 < m ist die beta-Formel.
+- `CarmenCore.chart_reconstruct_common_scale` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ),
+  0 < p → 0 < m → 2 * p * m / (p + m) / (1 - (p - m) / (p + m)) = p ∧ 2 * p * m / (p + m) / (1 + (p - m) / (p + m)) = m`
+  - Begründung: (2pm/(p+m))/(1−(p−m)/(p+m)) = p und …/(1+(p−m)/(p+m)) = m: die Reproduktion beider Zeiten.
+- `CarmenCore.v15_cartesian_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (p m : ℝ), CarmenCore.v15Null (CarmenCore.v15Cartesian p m).1 (CarmenCore.v15Cartesian p m).2 = (p, m)`
+  - Begründung: Lichtkegel-Rundtrip chartPlus/chartMinus: p, m aus (t+x, t−x).
+- `CarmenCore.chart_pair_product` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ), CarmenCore.chartPlus p m ^ 2 - CarmenCore.chartMinus p m ^ 2 = p * m`
+  - Begründung: chartPlus^2 − chartMinus^2 = p·m als Hilfsidentität.
+
+## D076-C094 (D076)
+
+Aussage: Das Produkt pm/T_0^2 = D^2·G ist der bekannte SR-Nulltest (eins, wenn D = 1/sqrt(G)); es gilt nur im angenommenen idealen Ringmodell mit konstanter Uhrenrate; das Messpaar erzeugt nicht schon allein eine Lorentz-Uhrenrate.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.clock_pair_product` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ),
+  1 - β ≠ 0 → 1 + β ≠ 0 → CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = D ^ 2 * T ^ 2 / (1 - β ^ 2)`
+  - Begründung: clockPlus*clockMinus = D^2*T^2/(1−b^2) ist pm/T_0^2 = D^2/(1−b^2) = D^2·G.
+
+## D076-C095 (D076)
+
+Aussage: Ohne unabhängig bestimmtes T_0 ist nur die gemeinsame Skala h = D·T_0, nicht D einzeln identifizierbar; die normierte Darstellung kann mit eta oder R anstelle von beta verlustfrei gespeichert werden, sofern h erhalten bleibt.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_reconstruct_common_scale` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ),
+  0 < p → 0 < m → 2 * p * m / (p + m) / (1 - (p - m) / (p + m)) = p ∧ 2 * p * m / (p + m) / (1 + (p - m) / (p + m)) = m`
+  - Begründung: beweist, dass beta und h gemeinsam p und m reproduzieren; die Nicht-Eindeutigkeit von D bei freiem T_0 ist nicht als eigener Satz vorhanden.
+
+## D076-C102 (D076)
+
+Aussage: In Lichtkegelkoordinaten x^± = x^0 ± x reduziert sich der passive Boost mit r = e^eta auf x^{+'} = r^{−1}·x^+, x^{−'} = r·x^−, und x^{+'}·x^{−'} = x^+·x^− (Intervall erhalten); die inverse Karte ist x^0 = (x^+ + x^−)/2, x = (x^+ − x^−)/2 mit Rücktransformation r^{−1}; die Faktoren multiplizieren sich bei Zusammensetzung kollinearer Boosts; die Cayley-Karte ist auf dem reellen Durchmesser des Smith-Charts exakt.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.v15Scale.eq_1` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (r : ℝ) (z : ℝ × ℝ), CarmenCore.v15Scale r z = (z.1 / r, r * z.2)`
+  - Begründung: v15Scale r z = (z.1/r, r*z.2) definiert genau die Lichtkegel-Transformation (x^+, x^−) ↦ (r^{−1}x^+, r x^−).
+- `CarmenCore.v15_scale_interval` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (r : ℝ), r ≠ 0 → ∀ (z : ℝ × ℝ), (CarmenCore.v15Scale r z).1 * (CarmenCore.v15Scale r z).2 = z.1 * z.2`
+  - Begründung: (v15Scale r z).1 * (v15Scale r z).2 = z.1*z.2 ist die Intervallerhaltung.
+- `CarmenCore.v15_scale_comp` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (r s : ℝ) (z : ℝ × ℝ), CarmenCore.v15Scale r (CarmenCore.v15Scale s z) = CarmenCore.v15Scale (r * s) z`
+  - Begründung: v15Scale r (v15Scale s z) = v15Scale (r*s) z: die Faktoren multiplizieren sich.
+- `CarmenCore.v15_scale_inverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (r : ℝ), r ≠ 0 → ∀ (z : ℝ × ℝ), CarmenCore.v15Scale r⁻¹ (CarmenCore.v15Scale r z) = z`
+  - Begründung: v15Scale r^{−1} (v15Scale r z) = z ist die Rücktransformation.
+- `CarmenCore.v15_null_inverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (t x : ℝ), CarmenCore.v15Cartesian (CarmenCore.v15Null t x).1 (CarmenCore.v15Null t x).2 = (t, x)`
+  - Begründung: v15Null t x = (t+x, t−x) und v15Cartesian rekonstruieren (t, x): die inverse Karte.
+- `CarmenCore.v15_null_interval` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (t x : ℝ), (CarmenCore.v15Null t x).1 * (CarmenCore.v15Null t x).2 = t ^ 2 - x ^ 2`
+  - Begründung: (v15Null t x).1*(v15Null t x).2 = t^2 − x^2: das Minkowski-Intervall in Lichtkegelkoordinaten.
+- `CarmenCore.v15_boost_null` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s t x : ℝ),
+  CarmenCore.v15Null (CarmenCore.v15Boost g s t x).1 (CarmenCore.v15Boost g s t x).2 =
+    ((g - s) * (t + x), (g + s) * (t - x))`
+  - Begründung: der Boost in Lichtkegelform mit Faktoren (g−s), (g+s).
+
+## D076-C103 (D076)
+
+Aussage: Definition: Sei u = (g, z) ein zukünftiger Einheitszeitvektor (g > 0, g^2 − z^2 = 1). Der aktive kanonische Boost aus dem Ruhesystem ist B(u) = [[g, z^T],[z, I_3 + z·z^T/(1+g)]]. Mit z = g·beta gilt g = cosh eta_0, eta_0 = |beta|·I(|beta|); bei beta = 0 ist B = I_4; sonst gibt die Einheitsrichtung beta-hat zusätzlich zur Rapidität den Boost vollständig an.
+
+Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15Boost.eq_1` – **DIFFERENT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s t x : ℝ), CarmenCore.v15Boost g s t x = (g * t - s * x, g * x - s * t)`
+  - Begründung: v15Boost g s (t,x) = (g*t−s*x, g*x−s*t) ist die 2×2-Variante desselben Boosts auf dem Slice (t, x); die dreidimensionale Blockkonstruktion mit I_3 + z z^T/(1+g) ist nicht definiert.
+
+## D076-C104 (D076)
+
+Aussage: Lorentzeigenschaft: Der räumliche Block C = I_3 + z z^T/(1+g) erfüllt C z = g z und C^2 = I_3 + z z^T (da z^2 = g^2−1); damit ergibt die Blockmultiplikation B^T·J_4·B = J_4; auf dem zweidimensionalen Unterraum aus Zeitachse und z wirkt B als [[g, |z|],[|z|, g]], auf dem orthogonalen Komplement als Identität; folglich det B = g^2 − z^2 = 1, B e_0 = u und B^{−1} = J_4 B^T J_4; der Boost ist invertierbar und liegt in SO^+(1,3).
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_boost_interval` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s t x : ℝ),
+  g ^ 2 - s ^ 2 = 1 → (CarmenCore.v15Boost g s t x).1 ^ 2 - (CarmenCore.v15Boost g s t x).2 ^ 2 = t ^ 2 - x ^ 2`
+  - Begründung: g^2 − s^2 = 1 → Intervallerhaltung des 2×2-Boosts: der Zeitslice-Kern des Lorentzbeweises.
+- `CarmenCore.v15_boost_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s t x : ℝ),
+  g ^ 2 - s ^ 2 = 1 →
+    CarmenCore.v15Boost g (-s) (CarmenCore.v15Boost g s t x).1 (CarmenCore.v15Boost g s t x).2 = (t, x)`
+  - Begründung: v15Boost g (−s) ist die Inverse auf dem Slice.
+- `CarmenCore.v15_boost_comp` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s a b t x : ℝ),
+  CarmenCore.v15Boost g s (CarmenCore.v15Boost a b t x).1 (CarmenCore.v15Boost a b t x).2 =
+    CarmenCore.v15Boost (g * a + s * b) (g * b + s * a) t x`
+  - Begründung: Zusammensetzung zweier Slice-Boosts mit addierter Rapiditätsstruktur.
+- `CarmenCore.v15_boost_factors` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s : ℝ), g ^ 2 - s ^ 2 = 1 → (g - s) * (g + s) = 1`
+  - Begründung: (g−s)(g+s) = 1 bei g^2 − s^2 = 1 (Lichtkegelfaktoren).
+
+## D076-C105 (D076)
+
+Aussage: Definition: Für L in SO^+(1,3) und gegebene Ausgangsuhr u ist die kanonische Restrotation W(L,u) = B(Lu)^{−1}·L·B(u) die Wigner-Rotation (für zeitartige Referenzvektoren, ohne Rückgriff auf die masselose Little Group); die algebraische Definition stimmt mit der üblichen Konstruktion über Standardboosts überein.
+
+Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_cocycle` – **PREREQUISITE_ONLY** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {G : Type u_1} [inst : Group G] (L2 L1 B0 B1 B2 : G), B2⁻¹ * L2 * B1 * (B1⁻¹ * L1 * B0) = B2⁻¹ * (L2 * L1) * B0`
+  - Begründung: das abstrakte Gruppenfaktum hinter der Wigner-Konstruktion ist vorhanden; W selbst ist als Konstruktion nicht in Lean definiert.
+
+## D076-C106 (D076)
+
+Aussage: Die Wigner-Rotation fixiert die Zeitachse: W(L,u)·e_0 = e_0. Die Lorentzbedingung erzwingt die Blockform diag(1, Q) mit Q in SO(3): die erste Spalte ist e_0, die Orthogonalität der übrigen Spalten dazu liefert die erste Zeile, der Restblock ist orthogonal mit Determinante eins.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_rotation_norm` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (a b x y : ℝ), a ^ 2 + b ^ 2 = 1 → (a * x - b * y) ^ 2 + (b * x + a * y) ^ 2 = x ^ 2 + y ^ 2`
+  - Begründung: Normerhaltung einer 2D-orthogonalen Restrotation (SO(3)-Eigenschaft im Slice).
+- `CarmenCore.v15_rotation_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (a b x y : ℝ),
+  a ^ 2 + b ^ 2 = 1 → a * (a * x - b * y) + b * (b * x + a * y) = x ∧ -b * (a * x - b * y) + a * (b * x + a * y) = y`
+  - Begründung: Inversität der 2D-Restrotation.
+
+## D076-C107 (D076)
+
+Aussage: Kokyklusgesetz: Für L_1, L_2 gilt W(L_2, L_1·u)·W(L_1, u) = W(L_2·L_1, u) (durch Einfügen von B(L_1u)·B(L_1u)^{−1}); damit können beliebige Folgen nichtkollinearer Transformationen ohne Verlust der Rotationsinformation berechnet werden; es genügt im Allgemeinen nicht, nur die Länge einer Rapidität oder die resultierende Geschwindigkeit zu speichern.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_cocycle` – **STRONGER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {G : Type u_1} [inst : Group G] (L2 L1 B0 B1 B2 : G), B2⁻¹ * L2 * B1 * (B1⁻¹ * L1 * B0) = B2⁻¹ * (L2 * L1) * B0`
+  - Begründung: das abstrakte Gruppenlemma (B2^{−1}*L2*B1)*(B1^{−1}*L1*B0) = B2^{−1}*(L2*L1)*B0 gilt in jeder Gruppe und impliziert das Manuskriptgesetz als Instanz (G = SO^+(1,3), B_i = B(L_i u)); die konkrete Instanziierung ist nicht ausgeführt.
+
+## D076-C108 (D076)
+
+Aussage: Exaktes rationales Beispiel: aktiver x-Boost mit beta_1 = 3/5 hat g_1 = 5/4, z_1 = 3/4; darauf ein y-Boost mit beta_2 = 5/13, g_2 = 13/12, z_2 = 5/12; für L = B_2·B_1 ergibt sich Le_0 = (65/48, 3/4, 25/48, 0)^T und W(L, e_0) mit Restblock [[112/113, −15/113],[15/113, 112/113]]; die Rotation ist nichttrivial; 112^2 + 15^2 = 113^2; alle Einträge wurden rational unabhängig berechnet; die umgekehrte Reihenfolge liefert eine andere Lorentztransformation.
+
+Status NUMERICAL_ONLY, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_wigner_example_unit` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `112 ^ 2 / 113 ^ 2 + 15 ^ 2 / 113 ^ 2 = 1`
+  - Begründung: 112^2/113^2 + 15^2/113^2 = 1 verifiziert die Orthogonalität der Rotationszeile.
+- `CarmenCore.v15_wigner_example_nontrivial` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `15 / 113 ≠ 0`
+  - Begründung: 15/113 ≠ 0 verifiziert die Nichttrivialität der Rotation.
+
+## D076-C109 (D076)
+
+Aussage: Definition des erweiterten Zustands: Für normierten zeitartigen Referenzvektor u ist die Einheitssphäre S_u = {n in R^4 : u·n = 0, n·n = 1} (Minkowski-Produkt); der positiv definite Raum u^perp ist der lokale Ruhespace; ein Zusatzprofil ist ein Borel-Wahrscheinlichkeitsmaß mu auf S_u; der erweiterte Zustand kann (X, u, mu) lauten.
+
+Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda NICHT_GEPRUEFT.
+
+- `CarmenCore.v15Weighted` – **DIFFERENT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 99)`
+  - Begründung: Lean definiert endliche gewichtete Summen v15Weighted w p f = sum i, w i * f (p i) als diskretes Pendant; S_u, Minkowski-Sphärenmaße und Borel-Maße sind nicht definiert.
+
+## D076-C110 (D076)
+
+Aussage: Bildmaßtransport: T_L(X,u,mu) = (LX, Lu, L_*mu) mit (L_*mu)(A) = mu(L^{−1}A). Die Sphäre wird durch L bijektiv auf S_{Lu} abgebildet; für jede messbare integrierbare Testfunktion f gilt das Bildmaß-Integralgesetz; daraus folgt T_{L_2}·T_{L_1} = T_{L_2·L_1} und T_L^{−1} = T_{L^{−1}} (Beweis nur aus Assoziativität und Bijektivität von L). Bei beschrifteten endlichen Profilen werden Labels mitgeführt (n'_j = L n_j, w'_j = w_j); bei unbeschrifteten Maßen sind vor dem Transport verworfene Labels nicht rekonstruierbar.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_weighted_pullback` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {ι : Type u_1} {α : Type u_2} {δ : Type u_3} [inst : Fintype ι] (w : ι → ℝ) (p : ι → α) (T : α → δ) (f : δ → ℝ),
+  CarmenCore.v15Weighted w (T ∘ p) f = CarmenCore.v15Weighted w p (f ∘ T)`
+  - Begründung: endliche gewichtete Version des Bildmaßgesetzes: sum w f∘T = sum w (f∘T) — diskreter Spezialfall der Integralformel.
+- `CarmenCore.v15_weighted_roundtrip` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {ι : Type u_1} {α : Type u_2} {δ : Type u_3} [inst : Fintype ι] (w : ι → ℝ) (p : ι → α) (T : α → δ) (R : δ → α),
+  Function.LeftInverse R T → ∀ (f : α → ℝ), CarmenCore.v15Weighted w (R ∘ T ∘ p) f = CarmenCore.v15Weighted w p f`
+  - Begründung: endliche Version der Umkehrbarkeit T_L^{−1} = T_{L^{−1}}.
+- `CarmenCore.v15_weighted_mass` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {ι : Type u_1} {α : Type u_2} {δ : Type u_3} [inst : Fintype ι] (w : ι → ℝ) (p : ι → α) (T : α → δ),
+  (CarmenCore.v15Weighted w (T ∘ p) fun x => 1) = CarmenCore.v15Weighted w p fun x => 1`
+  - Begründung: Masseerhaltung (Gesamtgewicht) beim Transport.
+- `CarmenCore.v15_label_roundtrip` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {ι : Type u_1} {α : Type u_2} {δ : Type u_3} (p : ι → α) (T : α → δ) (R : δ → α),
+  Function.LeftInverse R T → R ∘ T ∘ p = p`
+  - Begründung: Label-Rundtrip für beschriftete Profile.
+
+## D076-C111 (D076)
+
+Aussage: In kanonischen Restkoordinaten (n = B(u)(0, xi), |xi| = 1) gilt B(Lu)^{−1}·L·n = W(L,u)(0, xi) = (0, Q(L,u)·xi); die Wigner-Rotation wirkt unmittelbar auf das gesamte Segmentprofil im Restzustandsraum; für mehrere Schritte gewährleistet das Kokyklusgesetz die Konsistenz; die erweiterte Transformation besitzt alle geforderten Gruppen- und Umkehreigenschaften unter der gewählten Definition des Zusatzprofils.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_weighted_invariant` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] (w : ι → ℝ) (p : ι → α) (T : α → α) (f : α → ℝ),
+  (∀ (x : α), f (T x) = f x) → CarmenCore.v15Weighted w (T ∘ p) f = CarmenCore.v15Weighted w p f`
+  - Begründung: gewichtete Invarianzsumme bei gleichzeitiger Transformation von Punkten und Testfunktion — verwandtes endliches Fragment.
+
+## D076-C113 (D076)
+
+Aussage: Momententransport: Es gilt exakt M'_k = L^{⊗k}·M_k und in kanonischen Restkomponenten überline M'_k = Q(L,u)^{⊗k}·überline M_k; der Beweis ist das Bildmaßgesetz und die Linearität von L^{⊗k}; die tensorielle Transformation ist durch L^{−1} bzw. Q^T umkehrbar; Komponenten sind im Allgemeinen nicht invariant, sie werden kovariant transportiert; die vollen Kontraktionen mit der Minkowski-Metrik bleiben invariant.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_weighted_pullback` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {ι : Type u_1} {α : Type u_2} {δ : Type u_3} [inst : Fintype ι] (w : ι → ℝ) (p : ι → α) (T : α → δ) (f : δ → ℝ),
+  CarmenCore.v15Weighted w (T ∘ p) f = CarmenCore.v15Weighted w p (f ∘ T)`
+  - Begründung: endliche Version des Bildmaßarguments (Pullback der Testfunktion); die Tensor-Version L^{⊗k} fehlt.
+
+## D076-C114 (D076)
+
+Aussage: Richtungsfunktion: I_mu(t, e) = Integral dmu(n)/(1 − t·e·n) = Summe t^k·M_k[e^{⊗k}] für e in S_u, |t| < 1; die geometrische Reihe konvergiert für |t| < 1 gleichmäßig in n; die Größe ist relational invariant: I_{L_*mu}(t, Le) = I_mu(t, e). t ist ein unabhängig variiertes dimensionsloses Argument, keine zusätzliche physikalische Geschwindigkeit.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_weighted_invariant` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] (w : ι → ℝ) (p : ι → α) (T : α → α) (f : α → ℝ),
+  (∀ (x : α), f (T x) = f x) → CarmenCore.v15Weighted w (T ∘ p) f = CarmenCore.v15Weighted w p f`
+  - Begründung: endliche gewichtete Invarianz unter T mit f(Tx) = f x — diskretes Fragment der relationalen Invarianz.
+
+## D076-C119 (D076)
+
+Aussage: Anisotropieformel: Über zwei unabhängige Stichproben n, m desselben Maßes gilt ||M_k||^2 = Doppelintegral (n·m)^k dmu(n)dmu(m); für ungerades k verschwindet der isotrope Tensor, für gerades k ist <M_k, M_k^{iso}> = ||M_k^{iso}||^2 = 1/(k+1) (gleichmäßig isotrope Projektion uniform auf [−1,1]); daher gilt boxed A_k = Doppelintegral (n·m)^k dmu(n)dmu(m) − (0 für k ungerade; 1/(k+1) für k gerade). Das Resultat gilt für positive normierte Gewichte und ganze Momente, nicht für beliebige vorzeichenbehaftete Verteilungen.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_tetra_third_norm` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `1 / 4 + 3 / 4 * (-1 / 3) ^ 3 = 2 / 9`
+  - Begründung: die arithmetische Identität 1/4 + 3/4·(−1/3)^3 = 2/9 ist ein konkreter Spezialfall der Formel (k = 3, Tetraeder).
+- `CarmenCore.v15_tetra_fourth_norm` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `1 / 4 + 3 / 4 * (-1 / 3) ^ 4 - 1 / 5 = 8 / 135`
+  - Begründung: 1/4 + 3/4·(−1/3)^4 − 1/5 = 8/135 ist der konkrete Spezialfall k = 4 inklusive Abzug 1/(k+1).
+
+## D076-C120 (D076)
+
+Aussage: Tetraeder-Beispiel: Für das gleich gewichtete tetraedrische Profil sind n_i·n_i = 1 und n_i·n_j = −1/3 (i ≠ j); somit gilt A_1 = A_2 = 0, A_3 = 2/9 und A_4 = 8/135.
+
+Status NUMERICAL_ONLY, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_tetra_third_norm` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `1 / 4 + 3 / 4 * (-1 / 3) ^ 3 = 2 / 9`
+  - Begründung: die Rechenidentität 1/4 + 3/4·(−1/3)^3 = 2/9 trägt den Wert ||M_3||^2 = A_3; die strukturelle Formel (ungerade: isotroper Anteil null) ist nicht formalisiert.
+- `CarmenCore.v15_tetra_fourth_norm` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `1 / 4 + 3 / 4 * (-1 / 3) ^ 4 - 1 / 5 = 8 / 135`
+  - Begründung: die Rechenidentität 1/4 + 3/4·(−1/3)^4 − 1/5 = 8/135 ist der finale Wert A_4 = 8/135 als arithmetische Gleichheit.
+
+## D076-C122 (D076)
+
+Aussage: Alternative Darstellung (Aberration bei festgehaltener Uhr): Schreibe einen zukünftigen Nullvektor als K = omega·(1, n) mit omega > 0, |n| = 1; für L sei d_L(n) = [L(1,n)]^0 > 0 und A_L(n) = [L(1,n)]^{Raum}/d_L(n); dann gilt |A_L| = 1 und die Kompositionsidentitäten A_{L_2L_1} = A_{L_2}∘A_{L_1}, d_{L_2L_1}(n) = d_{L_1}(n)·d_{L_2}(A_{L_1}n); sie folgen direkt aus der Homogenität der linearen Transformation.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_aberration_den` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (b x : ℝ), |b| < 1 → |x| ≤ 1 → 0 < 1 - b * x`
+  - Begründung: Positivität des Nenners 1−b*x für |b| < 1, |x| ≤ 1 (wohldefinierter kollinearer Fall).
+- `CarmenCore.v15_aberration_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (b x : ℝ), 1 - b * x ≠ 0 → 1 - b ^ 2 ≠ 0 → CarmenCore.v15Aberration (-b) (CarmenCore.v15Aberration b x) = x`
+  - Begründung: kollineare Umkehrung: v15Aberration (−b) nach v15Aberration b ergibt x (der inverse Boost hat −beta).
+- `CarmenCore.v15_aberration_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (b x : ℝ), 1 - b * x ≠ 0 → 1 - CarmenCore.v15Aberration b x ^ 2 = (1 - b ^ 2) * (1 - x ^ 2) / (1 - b * x) ^ 2`
+  - Begründung: 1 − x'^2 = (1−b^2)(1−x^2)/(1−b*x)^2: der kollineare Kern der Aussage |A_L| = 1.
+
+## D076-C123 (D076)
+
+Aussage: Für den passiven x-Boost gilt d = g(1−beta·n_x), n'_x = (n_x − beta)/(1 − beta·n_x) und n'_perp = n_perp/[g(1−beta·n_x)]; der inverse Boost hat −beta; dies ist die klassische relativistische Aberration; die Möbius-Karte aus V14 tritt damit auch bei der Richtungsabbildung auf.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15Aberration` – **PART** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 68)`
+  - Begründung: Lean definiert die Aberrationsformel n'_x = (x-b)/(1-bx) auf dieselbe Weise; die Definition allein trägt nicht die Gesamtaussage mit d- und n'_perp-Formeln.
+- `CarmenCore.v15_aberration_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (b x : ℝ), 1 - b * x ≠ 0 → 1 - b ^ 2 ≠ 0 → CarmenCore.v15Aberration (-b) (CarmenCore.v15Aberration b x) = x`
+  - Begründung: deckt nur den Teilsatz 'Der inverse Boost hat -beta' (Involutionsformel); die d- und n'_perp-Formeln des Manuskripts fehlen.
+- `CarmenCore.v15_aberration_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (b x : ℝ), 1 - b * x ≠ 0 → 1 - CarmenCore.v15Aberration b x ^ 2 = (1 - b ^ 2) * (1 - x ^ 2) / (1 - b * x) ^ 2`
+  - Begründung: Normbeziehung für die x-Komponente.
+
+## D076-C124 (D076)
+
+Aussage: Für ein Winkelmaß mit Dichte bezüglich des Raumwinkels gilt dOmega' = dOmega/d^2, da partielles n'_x/partielles n_x = (1−beta^2)/(1−beta n_x)^2; folglich transformiert die normierte Zähldichte mit dem Faktor d^2; Energie- oder Intensitätsgewichte benötigen andere, explizit definierte Faktoren.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_aberration_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (b x : ℝ), 1 - b * x ≠ 0 → 1 - CarmenCore.v15Aberration b x ^ 2 = (1 - b ^ 2) * (1 - x ^ 2) / (1 - b * x) ^ 2`
+  - Begründung: die verwandte Identität 1 − x'^2 = (1−b^2)(1−x^2)/(1−b*x)^2 enthält denselben Faktor (1−b^2)/(1−b*x)^2.
+
+## D076-C126 (D076)
+
+Aussage: Eindeutigkeit der Rapidität: Ersetzt man eta durch eine kontinuierliche Funktion h(eta) und fordert dieselbe Kompositionsregel für dieselben kollinearen Geschwindigkeiten, dann folgt die Cauchy-Gleichung h(eta_1 + eta_2) = h(eta_1) + h(eta_2) (Injektivität der Hyperbelparametrisierung); Stetigkeit liefert h(eta) = a·eta; mit der infinitesimalen Kalibrierung h'(0) = 1 folgt a = 1. Eine Ersetzung eta ↦ beta·I_mu(beta, e) liefert daher im Allgemeinen nicht dieselbe Boostgruppe; V15 hält die gewöhnliche Boostgruppe fest und transportiert Delta I als zusätzliche Zustandsinformation.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.velocity_add_regular` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (u v : ℝ), |u| < 1 → |v| < 1 → 0 < 1 + u * v`
+  - Begründung: Positivität des Nenners 1 + u*v der kollinearen Kompositionsregel (Vorarbeit zur Kompositionsstruktur).
+- `CarmenCore.velocity_add_opposite` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.PhysicalLimits`)
+  - Typ: `∀ (u : ℝ), |u| < 1 → (u + -u) / (1 + u * -u) = 0`
+  - Begründung: (u + (−u))/(1 + u*(−u)) = 0: Kompositionsverhalten bei entgegengesetzten Geschwindigkeiten.
 
 ## D077-C001 (D077)
 

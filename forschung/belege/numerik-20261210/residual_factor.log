@@ -1,0 +1,17 @@
+LOCAL facts PASS: r>=0, r(0,0)=1, r(1,1)=0, degree>=3, c(i,j)=sum_k r(i-k,j-k) for i,j<14
+R_p truncated (total degree<=5): [(0, 0, 1), (1, 2, 1), (1, 3, 1), (1, 4, 1), (2, 1, 1), (2, 2, 1), (2, 3, 2), (3, 1, 1), (3, 2, 2), (4, 1, 1)]
+GLOBAL convolution S=(2, 3): pairs=63 mismatches=0 residual nonzero=15 PASS
+GLOBAL convolution S=(2, 3, 5, 7): pairs=38 mismatches=0 residual nonzero=4 PASS
+RESIDUAL bound R_p<=1+15p^-3/2 PASS for 5<=p<=1e6; max (R_p-1)/p^-3/2 = 14.708 at p=5
+SUM p^-3/2 (p<1e6) = 0.303431  -> Pi R_p <= exp(15*0.3034) = 94.8  [crude];  actual Pi R_p (p<1e6) = 5.137207
+D(100) direct=2.4856  split=2.4856  R(H)=1.3473  diag-lower~2.0779  log H=4.6052
+D(300) direct=3.3126  split=3.3126  R(H)=1.6842  diag-lower~2.4083  log H=5.7038
+D(1000) direct=4.2775  split=4.2775  R(H)=2.0133  diag-lower~2.7740  log H=6.9078
+D(1500) direct=4.5657  split=4.5657  R(H)=2.0818  diag-lower~2.8992  log H=7.3132
+moment S=(2, 3) sigma=0.5: local convergence at p=5: True; sum_{p<=1e4}(R_p-1)=2.1737  sum_{p<=1e6}=2.1771  growth x1.002  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3) sigma=0.55: local convergence at p=5: True; sum_{p<=1e4}(R_p-1)=7.2631  sum_{p<=1e6}=7.2801  growth x1.002  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3) sigma=0.6: local convergence at p=5: False; sum_{p<=1e4}(R_p-1)=inf  sum_{p<=1e6}=inf  growth xnan  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3, 5, 7) sigma=0.6: local convergence at p=11: True; sum_{p<=1e4}(R_p-1)=1.9154  sum_{p<=1e6}=2.0035  growth x1.046  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3, 5, 7) sigma=0.65: local convergence at p=11: True; sum_{p<=1e4}(R_p-1)=4.4020  sum_{p<=1e6}=4.8767  growth x1.108  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+moment S=(2, 3, 5, 7) sigma=0.7: local convergence at p=11: True; sum_{p<=1e4}(R_p-1)=16.3543  sum_{p<=1e6}=19.0354  growth x1.164  (needs 2 p1^-s<1 and 3(1-sigma)>1)
+POWER estimate (box u,v<=400): tail(uv>50)=0.032970  R_sigma*L^-sigma=0.250963 PASS

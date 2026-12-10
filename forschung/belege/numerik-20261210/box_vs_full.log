@@ -1,0 +1,17 @@
+sieve to 4e+07 in 34 s; M(10^4)=-23 M(10^5)=-48 M(10^6)=212 M(10^7)=1037 (OEIS A084237: -23, -48, 212, 1037)
+(mu*mu) convolution to 4e+07 in 71 s
+== (i) documented region (b <= B0=2sqrt(2e7)) vs TRUE balanced box; same bell kernel; sqrt(X)*T
+   X=1e+05: rect(a<=894,b<=8946) +0.1209   box(a,b<=894) +0.1067   full +0.4369   (b-range in rect up to 8946, box up to 894)
+   X=1e+06: rect(a<=2828,b<=8946) +0.4103   box(a,b<=2828) +0.0993   full +2.7686   (b-range in rect up to 8946, box up to 2828)
+   X=1e+07: rect(a<=8944,b<=8946) +0.2811   box(a,b<=8944) +0.2820   full +2.9494   (b-range in rect up to 8946, box up to 8944)
+== (ii) log-uniform grid X in [1e6, 2e7], 400 points; sqrt(X)*T per X
+   100/400 done (118 s)
+   200/400 done (140 s)
+   300/400 done (180 s)
+   400/400 done (254 s)
+   RMS sqrt(X)*T_box  = 0.3293   lower half 0.3367  upper half 0.3216  var ratio upper/lower 0.913
+   RMS sqrt(X)*T_rect = 0.4071   lower half 0.4811  upper half 0.3163  var ratio upper/lower 0.432
+   RMS sqrt(X)*F      = 3.2495   lower half 3.1567  upper half 3.3396  var ratio upper/lower 1.119
+   RMS ratio full/box = 9.869   corr(F, box) = +0.982   corr(F, rect) = +0.959
+   isolated log-X coefficient (Mellin, 29 zeros gamma<=100): long-window RMS = 0.192684
+exit 0 (256 s)

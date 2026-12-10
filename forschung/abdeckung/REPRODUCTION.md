@@ -96,6 +96,7 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
   Commit `173745e` (113 Dateien).
 - Kein Replay der 194 übrigen Lean-Pfade ohne strengen Beleg (198 abzüglich der vier absichtlich roten Tore; Entwurf der
   Modullisterweiterung in Arbeit).
-- Kein numerischer Reproduktionslauf aus dieser Seite; der Numerik-Reproduktionsbericht
-  (`NUMERICAL_REPRODUCTION_REPORT.md`) entsteht separat und ist noch nicht fertig.
+- Die numerischen Läufe stehen im eigenen [Numerik-Reproduktionsbericht](NUMERICAL_REPRODUCTION_REPORT.md): 30 von 32 Skripten
+  am 10.12.2026 ausgeführt, Belege unter `forschung/belege/numerik-20261210/`. Der dort vermerkte Abbruch von `replay.py` nach
+  900 Sekunden betraf den Lauf des Numerik-Auditoren unter seiner Zeitgrenze; die vollständigen Läufe stehen in der Tabelle oben.
 - Keine zweite Rechte-Reparatur für `/home/error/physics`; kein Zugriff auf `/mnt/data`.

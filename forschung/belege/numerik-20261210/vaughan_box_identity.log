@@ -1,0 +1,19 @@
+== Part 1: exact identity for K_W(y) = sum_c W(cy)/c, W = (2-y)(y+1) on [1,2] (R = 2), rational arithmetic
+   X=5/2:  T_W=-0.586667  F_KW=-0.586667  B_KW=+0.586667  F=T_W:True  B=-T_W:True
+   X=3:  T_W=-0.844444  F_KW=-0.844444  B_KW=+0.844444  F=T_W:True  B=-T_W:True
+   X=7/2:  T_W=-0.148299  F_KW=-0.148299  B_KW=+0.148299  F=T_W:True  B=-T_W:True
+   X=4:  T_W=-0.227381  F_KW=-0.227381  B_KW=+0.227381  F=T_W:True  B=-T_W:True
+   X=6:  T_W=+0.121356  F_KW=+0.121356  B_KW=-0.121356  F=T_W:True  B=-T_W:True
+   X=10:  T_W=+0.027616  F_KW=+0.027616  B_KW=-0.027616  F=T_W:True  B=-T_W:True
+   counterexample X = 1 <= R (V = sqrt 2 > X): T_W=+2.000000 B_KW=+2.000000  B=-T_W:False   (identity needs X > R)
+   general-kernel control: K(y) = W(y)/y^2 on [1,2] (no zeta(1+z) factor), X = 6, same box a,b <= sqrt(2X):
+      F_K=+1.118508  B_K=+0.728395  F_K+B_K=+1.846903  (nonzero: the identity is special to K_W)
+PART1_EXACT_IDENTITY PASS
+== Part 2: moving box Mellin formula, C = 2, K = W on [1,2], z = 1.0 + 0.7i (Re z > 0)
+   LHS  int_[1/4,400] B_K(X) X^(-z-1) dX (quadrature, pieces between all jump/kink points) = (0.561907381928 + 0.335466155936j)
+   RHS  same region in closed form sum mu(a)mu(b)/(ab) (ab)^-z [A]     = (0.561907381928 + 0.335466155936j)   |LHS-RHS| = 1.61e-13
+   full: LHS([1/4,25] quadrature + closed-form tail, a,b<=1200) = (0.561906673557 + 0.335467092022j)
+         RHS sum_{a,b<=1200} mu mu/(ab)^(1+z) int_0^{4 min(a/b,b/a)} K u^(z-1) du = (0.561906673557 + 0.335467092022j)
+         relative difference = 2.73e-13  (tail beyond X = 25 from pairs a,b <= 1200, ratio <= 4; it is ~1e-6 here)
+PART2_MOVING_BOX_MELLIN PASS
+VAUGHAN_BOX_IDENTITY PASS

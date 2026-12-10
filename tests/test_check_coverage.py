@@ -142,6 +142,24 @@ class CheckCoverageTests(unittest.TestCase):
             cc.pruefe_einheit('DTST', self.einheiten, self.index)
         self.assertIn('NOT_APPLICABLE nur bei', str(e.exception))
 
+    def test_datei_in_arbeit_wird_nur_geprueft(self):
+        """Eine Datei in Arbeit (claims/<Einheit>.json.wip) ist noch keine Auditdatei: Sie wird geprüft, aber es wird nichts
+        geschrieben, und sie gehört nicht zu den Berichten. So blockiert ein laufender Auditor die Berichte nicht."""
+        import contextlib
+        import io
+        from unittest import mock
+        self.schreibe([claim(1)])
+        (self.alt / 'claims/DTST.json').rename(self.alt / 'claims/DTST.json.wip')
+        with mock.patch('sys.argv', ['check_coverage.py', 'DTST.json.wip']), contextlib.redirect_stdout(io.StringIO()) as aus:
+            self.assertEqual(cc.main(), 0)
+        self.assertIn('Datei in Arbeit, nichts geschrieben', aus.getvalue())
+        self.assertFalse((self.alt / 'geprueft/DTST.json').exists())
+        with mock.patch('sys.argv', ['check_coverage.py', 'DTST.json.wip']), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.object(cc, 'pruefe_einheit', side_effect=SystemExit('COVERAGE_FAIL DTST: zitat')):
+            with self.assertRaises(SystemExit):
+                cc.main()
+        self.assertFalse((self.alt / 'geprueft').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,42 @@
+QUELLE 4df435a87671cd9e17338b0272316c57673884ff0495720ef9530c1614813788
+MITMODUL T02A_Positivity 6f5d5c5b17bbaa6513b57d8916c65f31acf153ad7560838d651a9beac84abb98
+MITMODUL T02B_KeinMinimierer 108dd5166f0f4f113262643d5cedcdfc2c74f8f65f0c7b3c592df72bb1c20c71
+MITMODUL T02C_GewichtetesV 6b144ee54df7bedac6f9736e1d626cf75dab046445a61de0a235b8fa38cdb0fc
+MITMODUL T02D_Schalensaetze 8707b57dcc5ba203725ee71ee523e0c6bd23fc077a22849e7644ad5c22024236
+UnboundedGravityCollapseTarget : Parameters → Prop
+fun p Q hQ u =>
+  gravity_energy_strict_positive p Q hQ (↑u).1 (↑u).2
+    u.property : ∀ (p : Parameters) (Q : ℝ), 0 < Q → ∀ (u : GravityDomain p), 0 < gravityEnergy p Q (↑u).1 (↑u).2
+fun p Q _hQ _hw _u _hu =>
+  False : (p : Parameters) →
+  (Q : ℝ) →
+    0 < Q →
+      SSZPaper.InfimumWitness (gravityFunctional p Q) 0 →
+        (_u : GravityDomain p) → SSZPaper.GlobalMinimum (gravityFunctional p Q) _u → Prop
+@integral_mono_ae : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E},
+  Integrable f μ → Integrable g μ → f ≤ᵐ[μ] g → ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+@Integrable.const_mul : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_2} [inst : NormedRing 𝕜]
+  {f : α → 𝕜}, Integrable f μ → ∀ (c : 𝕜), Integrable (fun x => c * f x) μ
+@Integrable.div_const : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_2}
+  [inst : NormedDivisionRing 𝕜] {f : α → 𝕜}, Integrable f μ → ∀ (c : 𝕜), Integrable (fun x => f x / c) μ
+@Integrable.add : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {ε' : Type u_2} [inst : TopologicalSpace ε']
+  [inst_1 : ESeminormedAddMonoid ε'] [ContinuousAdd ε'] {f g : α → ε'},
+  Integrable f μ → Integrable g μ → Integrable (f + g) μ
+Real.exp_mul : ∀ (x y : ℝ), Real.exp (x * y) = Real.exp x ^ y
+@SSZPaper.minimizer_attains_infimum : ∀ {X : Type u_1} (E : X → ℝ) (e : ℝ) (x : X),
+  SSZPaper.InfimumWitness E e → SSZPaper.GlobalMinimum E x → E x = e
+@SSZPaper.collapse_no_global_minimum : ∀ {X : Type u_1} (E : X → ℝ),
+  (∀ (x : X), 0 < E x) → (∀ eps > 0, ∃ x, E x < eps) → SSZPaper.InfimumWitness E 0 ∧ ¬∃ x, SSZPaper.GlobalMinimum E x
+collapse_target_from_profiles : ∀ (p : Parameters),
+  (∀ Q > 0, ∀ eps > 0, ∃ u, gravityFunctional p Q u < eps) → UnboundedGravityCollapseTarget p
+gravity_energy_lower_of_lapse : ∀ (p : Parameters) (d Q : ℝ) (f : MatterProfile) (y : SegmentProfile),
+  GravityAdmissible p f y →
+    0 < d → (∀ᵐ (x : Space), d ≤ Real.exp (y.y x)) → mstar p * d * Q + matterT f + W2 p y ≤ gravityEnergy p Q f y
+concrete_potential_upper : ∀ (p : Parameters) (u : ℝ), 0 ≤ u → potential p u ≤ p.m ^ 2 * u
+matterT_nonnegative : ∀ (f : MatterProfile), 0 ≤ matterT f
+W2_nonnegative : ∀ (p : Parameters) (y : SegmentProfile), 0 ≤ W2 p y
+density_nonnegative : ∀ (f : MatterProfile) (x : Space), 0 ≤ density f x
+mstar_positive : ∀ (p : Parameters), 0 < mstar p
+ENDE 0

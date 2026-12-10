@@ -1,0 +1,29 @@
+QUELLE b0ab4e114a7a2e2ea4a2700f72cbde877d30136719b6cf48b3ca1dac610c1577
+MITMODUL T04Boundedness 39ca77533f59e62e3097160221aa749478dfba2a9b05bf04eedee55702f7d3f4
+MITMODUL T04Distance 9bc994876d7b3f76e219b61b955799bb208741f947e38d249e4057ff6ff31475
+MITMODUL T04Invariance 2a7e2e97d73939af911aa8f9639eedea15c82dc50c50edfbf7e640254b718af3
+@div_le_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (b / c ≤ a ↔ b ≤ a * c)
+@lt_div_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (a < b / c ↔ a * c < b)
+@div_lt_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (b / c < a ↔ b < a * c)
+@div_pos : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [PosMulReflectLT G₀] {a b : G₀},
+  0 < a → 0 < b → 0 < a / b
+@mul_pos : ∀ {α : Type u_1} [inst : MulZeroClass α] {a b : α} [inst_1 : Preorder α] [PosMulStrictMono α],
+  0 < a → 0 < b → 0 < a * b
+@pow_pos : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : PartialOrder M₀] {a : M₀} [PosMulStrictMono M₀]
+  [ZeroLEOneClass M₀], 0 < a → ∀ (n : ℕ), 0 < a ^ n
+@abs_lt : ∀ {α : Type u_1} [inst : AddGroup α] [inst_1 : LinearOrder α] [AddLeftMono α] {a b : α} [AddRightMono α],
+  |a| < b ↔ -b < a ∧ a < b
+@zero_lt_four : ∀ {α : Type u_1} [inst : AddMonoidWithOne α] [inst_1 : PartialOrder α] [ZeroLEOneClass α] [NeZero 1]
+  [AddLeftMono α], 0 < 4
+Real.dist_eq : ∀ (x y : ℝ), dist x y = |x - y|
+@le_max_left : ∀ {α : Type u_1} [inst : LinearOrder α] (a b : α), a ≤ max a b
+@le_max_right : ∀ {α : Type u_1} [inst : LinearOrder α] (a b : α), b ≤ max a b
+@div_nonneg : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [PosMulReflectLT G₀] {a b : G₀},
+  0 ≤ a → 0 ≤ b → 0 ≤ a / b
+@sq_nonneg : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R] [PosMulMono R]
+  [AddLeftMono R] (a : R), 0 ≤ a ^ 2
+Metric.tendsto_atTop.mp : Filter.Tendsto ?m.6 Filter.atTop (nhds ?m.7) → ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (?m.6 n) ?m.7 < ε
+ENDE 0

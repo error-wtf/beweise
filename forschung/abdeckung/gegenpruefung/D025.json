@@ -1,0 +1,478 @@
+{
+ "einheit": "D025",
+ "pruefer": {
+  "roll": "Gegenprüfer",
+  "arbeitszeit": "2026-12-10T13:45:00Z"
+ },
+ "gesamteurteil": "FEHLERHAFT",
+ "urteil": {
+  "D025-C001": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Die Zusammenfassung leitet nichts selbst her; ihr Inhalt trägt im Manuskript nur über die Ketten zu C020/C021 und C029, die keine ausgeführten Beweise enthalten (Differentiation unter dem Integral nur benannt, Zwischenwertsatz-Schritt unausgesprochen, Momentenrekursion und Weierstraß-Schluss nur benannt). Eine auf nur behaupteten Aussagen ruhende Aussage ist nach Leitfaden CONDITIONAL.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 20; Ketten C013-C016 (Zeilen 29-36), C020 (Zeilen 39-43), C029 (Zeilen 48-52)"
+    }
+   ]
+  },
+  "D025-C002": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Status OPEN zutreffend: die führenden Koeffizienten stehen nur als Ergebnis im Text (Zerlegung C034 nur benannt, Koeffizienten nicht hergeleitet). Eigene Nachrechnung bestätigt 4/315 und 1264/42525 exakt als z³- bzw. z⁴-Koeffizienten der Varianz sowie G−I² = b²/3+O(b⁴); das ändert den Status nicht."
+  },
+  "D025-C003": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Status OPEN und Abdeckung zutreffend (Negativteil ohne Gegenmodell nur behauptet). Nach den Statuskorrekturen an C047 (OPEN) und C048 (CONDITIONAL) trägt der positive Teil nur konditional; die Formulierung „belegt“ im beleg_mathematik ist mit Vorsicht zu lesen, ändert aber Status und Abdeckung nicht."
+  },
+  "D025-C004": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Echte Modellannahme (Ruhesphäre, Lorentzstruktur als Referenzgerüst), daher PHYSICAL_POSTULATE und NOT_APPLICABLE zutreffend; beleg_physik nennt Vergleichsgröße."
+  },
+  "D025-C005": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Zitat und Fundstelle stimmen; der beleg registriert selbst die Veraltung relativ zum Replay-Stand. Typprotokoll von mir geprüft: Gruppe SSZ-V16 mit 13 kernelgeprüften Theoremen, nur Standardaxiome."
+  },
+  "D025-C006": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Definition wörtlich in den Zeilen 27-28; NOT_FORMALIZED mit zutreffender Lücke (die Gruppe SSZ-V16 enthält tatsächlich nur die Definition denom)."
+  },
+  "D025-C007": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "OPEN zutreffend: der Wert artanh(b)/b steht ohne Herleitung in der Definitionszeile; die d=3-Spezialisierung der allgemeinen Reihe wird im Manuskript nicht ausgeführt."
+  },
+  "D025-C008": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C009": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Der Satz behauptet die Äquivalenz zweier Mittelungen (gleicher Wert von K_q bei gemeinsamer zufälliger Orientierung der Richtungen und bei Winkelmittelung über e) und hat damit eigenen mathematischen Gehalt; er ist kein bloßer Deutungssatz. Im Manuskript nur behauptet, der Rotationsinvarianz-Schluss ist nicht ausgeführt. Bei Übernahme ist saetze_gezaehlt auf 38 zu erhöhen und das Pflichtfeld luecke anzulegen.",
+   "korrektur": [
+    {
+     "feld": "art",
+     "bisher": "INTERPRETATION",
+     "berichtigt": "CLAIM",
+     "quelle": "Zeile 29"
+    },
+    {
+     "feld": "status_mathematik",
+     "bisher": "NOT_APPLICABLE",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 29"
+    },
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_APPLICABLE",
+     "berichtigt": "NOT_FORMALIZED",
+     "quelle": "Zeile 29"
+    },
+    {
+     "feld": "luecke",
+     "bisher": "fehlt (Feld nicht vorhanden)",
+     "berichtigt": "Beide Mittelungen (Erwartung über gleichverteiltes e bei festen Richtungen bzw. über gemeinsame Haar-Rotation bei fester Messachse) und ihre Gleichheit per Rotationsinvarianz in Lean definieren und beweisen.",
+     "quelle": "Zeile 29"
+    }
+   ]
+  },
+  "D025-C010": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "OPEN zutreffend: Methode benannt („durch direkte Integration“), Rechnung nicht ausgeführt — dasselbe Muster wie bei C047. PART-Zuordnung reciprocal_difference stimmt: Lean beweist exakt 1/b − 1/a = (a−b)/(ab), die Integralidentität selbst nicht."
+  },
+  "D025-C011": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C012": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "OPEN zutreffend (das isotrope Integral wird nirgends hergeleitet). DEFINITION_ONLY für denom stimmt: Lean definiert exakt den Nenner 1−b²+2b²(1−q)u(1−u) = 1−b²|w|², beweist aber nichts über den Erwartungswert."
+  },
+  "D025-C013": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Die Kette läuft über C010, C011 und C012 — die dieselbe Auditdatei durchweg als OPEN (nur behauptet) führt — und Fubini wird nur benannt. Eine Herleitung, die auf einer nur behaupteten Aussage desselben Manuskripts steht, ist nach Leitfaden CONDITIONAL; die Schritt-für-Schritt-Nachrechnung des Auditors hebt den Status nicht. Die Bewertung PROVEN_ANALYTIC ist zudem innerlich inkonsistent mit den OPEN-Einstufungen der drei Bestandteile.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 29-30; C010-C012 (Zeile 29) jeweils status OPEN"
+    }
+   ]
+  },
+  "D025-C014": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "„Mit v=2u−1 folgt“: weder die Substitutionsrechnung (Grenzwechsel, Symmetrie) noch die Stammfunktion artanh(v√(a/A))/√(aA) wird im Manuskript ausgeführt; zudem ruht die Aussage auf C013, das nur konditional ist.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 31-32; hängt an C013 (Zeilen 29-30)"
+    }
+   ]
+  },
+  "D025-C015": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Einsetzungen in die geschlossene Form wären Buchführung (q=1, q=−1, q=−1/3 vom Gegenprüfer nachgerechnet), aber die Basis C014 ist nur konditional; auch die Angabe zur stetigen Fortsetzung bei b=0 ist ein Ergebnis ohne Rechnung.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 33; hängt an C014 (Zeilen 31-32)"
+    }
+   ]
+  },
+  "D025-C016": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Schranken angegeben, gleichmäßige Konvergenz und gliedweise Integration nur benannt; die Koeffizienten (2+q)/3, (7+6q+2q²)/15 und die C_q-Koeffizienten werden im Manuskript nirgends berechnet (die nötigen Integrale sind nur über den in Zeile 51 genannten Wert verfügbar, der Zusammenbau fehlt und steht allein in der Nachrechnung des Auditors). Die Kette steht zudem auf der nur konditionalen Integraldarstellung C013.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 35-36; hängt an C013 (Zeilen 29-30)"
+    }
+   ]
+  },
+  "D025-C017": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Der Schritt selbst (Ablesen des Leitkoeffizienten aus C_q = (q/3)b² + O(b⁴)) ist Buchführung, aber C016 ist nur konditional; nach Leitfaden ist die abhängige Aussage CONDITIONAL.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 37; hängt an C016 (Zeilen 35-36)"
+    }
+   ]
+  },
+  "D025-C018": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Spezialisierung von C016 auf q=0 (b²-Term hebt sich, b⁴-Koeffizient −2/45, vom Gegenprüfer bestätigt) — Buchführung auf einer nur konditionalen Entwicklung.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 37; hängt an C016 (Zeilen 35-36)"
+    }
+   ]
+  },
+  "D025-C019": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Nur der Mechanismus ist benannt („durch bedingte Unabhängigkeit bei festem e“); der tragende Schritt E[X_i|e] = I (Isotropie) ist nicht ausgeführt, und der benutzte Wert I(b) = E X_i steht auf C007, das die Auditdatei selbst als OPEN führt.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 37; hängt an C007 (Zeilen 27-28, OPEN)"
+    }
+   ]
+  },
+  "D025-C020": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Der beleg_mathematik nennt den entscheidenden Zwischenschritt selbst als „im Text unausgesprochen“ (Surjektivität via Zwischenwertsatz samt Stetigkeit) — genau der Leitfaden-Fall „der Lesende müsste den Schritt selbst finden“. Zudem ist die Differentiation unter dem Integral nur benannt, und die Kette ruht auf C013-C015 (konditional).",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 39-43; hängt an C013-C015 (Zeilen 29-33)"
+    }
+   ]
+  },
+  "D025-C021": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Die Anwendung des benannten Mittelwertsatzes auf die untere Schranke aus C020 wäre Buchführung, aber C020 ist nur konditional; die Schrankenherkunft (Grenzen für D, ∫u(1−u)du = 1/6) ist angegeben, nicht ausgeführt.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 42-43; hängt an C020 (Zeilen 39-43)"
+    }
+   ]
+  },
+  "D025-C022": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Unmittelbare Folge von C021 (I(b)² ist bei festem b konstant, also |C_1−C_2| = |K_1−K_2|); C021 ist nur konditional.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 44; hängt an C021 (Zeilen 42-43)"
+    }
+   ]
+  },
+  "D025-C023": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C024": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Beide im Klammerzusatz genannten Zutaten (|cosθ₁−cosθ₂| ≥ 1−cos|θ₁−θ₂| sowie die Sinus-Sehnenschranke sin x ≥ 2x/π) sind im Manuskript selbst unbewiesen, und ihre Verkettung zur Winkelschranke ist nicht ausgeführt; die Aussage gilt nur unter diesen genannten, nicht bewiesenen Ungleichungen.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 44"
+    }
+   ]
+  },
+  "D025-C025": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C026": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C027": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Das Argument ruht auf der strengen Zwischenlage von K_{q*} zwischen I und G, also auf C020 (nur konditional); die Konstruktion der zwei verschiedenen Maße mit gleichem Einzelwert ist im Manuskript nicht ausgeführt, sondern steht in der Nachrechnung des Auditors.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 46; hängt an C020 (Zeilen 39-43)"
+    }
+   ]
+  },
+  "D025-C028": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C029": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Die Kette ist benannt, nicht ausgeführt: die Reihe stammt aus C016 (konditional); der Übergang von K̄ zu den Koeffizienten ∫P_k dρ (Vertauschung von Summe und ρ-Integral) ist ungeschrieben; die dreieckige Momentenextraktion steht nur als „rekursiv“; der Weierstraß-Schluss und der letzte Schritt zur Maßgleichheit sind nur benannt; der Leitkoeffizientwert ∫h^k du = 2^k(k!)²/(2k+1)! wird ohne Beta-Rechnung angegeben. Die eigene Nachrechnung des Auditors ändert den Status nicht.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 48-52; hängt an C016 (Zeilen 35-36)"
+    }
+   ]
+  },
+  "D025-C030": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C031": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C032": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C033": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C034": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Nur die Termzahl wird benannt („Vier Diagonal- und zwölf Nebendiagonalterme ergeben“); die bilineare Varianzexpansion (1/16)[4(G−I²)+12(K_{−1/3}−I²)] ist nicht ausgeführt, und E X_i² = G beruht auf C012, das die Auditdatei als OPEN führt.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 54-55; hängt an C012 (Zeile 29, OPEN)"
+    }
+   ]
+  },
+  "D025-C035": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "NUMERICAL_ONLY zutreffend: nur die symbolische Endordnungskontrolle des Begleitarchivs ist gemeldet, keine analytische Herleitung. Gegenprüfung mit exakter Bruchrechnung: z³-Koeffizient 4/315, z⁴-Koeffizient 1264/42525, z¹ und z² verschwinden — die Lean-PART-Zuordnungen (tetra_second, tetra_variance_sixth) stimmen zur Typenliste."
+  },
+  "D025-C036": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C037": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C038": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C039": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C040": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C041": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C042": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C043": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "OPEN zutreffend (Matrix und Spektrum nur angegeben). PART-Zuordnungen tetra_gram_row (1+3·(−1/3)=0) und tetra_gram_action (a−(b+c+d)/3 = 4a/3 bei Summe null) stimmen exakt zur Typenliste."
+  },
+  "D025-C044": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Direkte Anwendung von C021 (nur konditional); der Projektionsfall für außerhalb [I,G] liegende beobachtete Kernwerte ist im Manuskript nur angedeutet („nach Projektion auf den zulässigen Kernbereich“) und nicht ausgeführt — der Abschluss steht in der Nachrechnung des Auditors.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 62; hängt an C021 (Zeilen 42-43)"
+    }
+   ]
+  },
+  "D025-C045": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Die benannte Zeilensummenschranke ergibt die ∞-Norm (3 Einträge je Zeile mal 3ε/b² = 9ε/b²); der Übergang zur behaupteten 2-Norm (‖A‖₂ = ρ(A) ≤ ‖A‖_∞ für symmetrische Matrizen) steht nicht im Manuskript und stammt aus der Nachrechnung des Auditors; zudem ruht die Aussage auf C044 (konditional).",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 62; hängt an C044 (Zeile 62)"
+    }
+   ]
+  },
+  "D025-C046": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C047": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Es steht nur die Methode („folgt dies aus dem Beta-Integral der Projektion“); weder die Dichtenormierung, noch das Momentintegral, noch dessen Auswertung zu (2k−1)!!/[d(d+2)···(d+2k−2)], noch die Vertauschung von Reihe und Integral sind im Manuskript ausgeführt. Eine nur benannte Methode ist kein Beweis — dasselbe Muster wie bei C010, dort zutreffend OPEN.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeilen 64-66"
+    }
+   ]
+  },
+  "D025-C048": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Erster Teil ist Ablesen aus der Reihe C047 (dort OPEN); zweiter Teil ruht auf nur benannten isotropen zweiten Momenten (E[(e·n)²] = 1/d), die Rechnung ist nicht ausgeführt; daher CONDITIONAL auf C047.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 66; hängt an C047 (Zeilen 64-66, OPEN)"
+    }
+   ]
+  },
+  "D025-C049": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C050": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C051": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C052": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C053": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C054": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C055": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C056": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C057": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Echte Modellannahme (Raum und Ruhesphäre), PHYSICAL_POSTULATE und NOT_APPLICABLE zutreffend."
+  },
+  "D025-C058": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C059": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C060": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C061": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C062": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Kontrolltabelle zutreffend als Meldung des Manuskripts erfasst; NUMERICAL_ONLY zutreffend. Die tragenden Werte hat der Gegenprüfer unabhängig bestätigt (Benchmark C064, Koeffizienten 4/315, 1264/42525, −2/45)."
+  },
+  "D025-C063": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C064": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Alle vier Werte vom Gegenprüfer unabhängig mit 60-stelliger Dezimalarithmetik bestätigt: I = ln2/0.6 = 1.1552453009332421823…, K_{−1/3} = artanh(√(3/11))/√0.2112 = 1.2607686952551405568…, C = −0.07382301007319673398…, Var F_R = 0.00160981611301812683… — in allen angegebenen Stellen übereinstimmend."
+  },
+  "D025-C065": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D025-C066": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Nachtrag der Koordination: Die Aussage steht im Vorschlag der Gegenprüfung (saetze_uebersehen) mit Art, Status und Abdeckung genauso; der Eintrag wurde nach diesem Vorschlag angelegt."
+  }
+ },
+ "saetze_uebersehen": [
+  {
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 2, begründender Nebensatz mit Integralwert"
+   },
+   "zitat": "Die Schranken folgen aus den Grenzen für $D$ und $\\int_0^1u(1-u)du=1/6$.",
+   "vorschlag": {
+    "art": "CLAIM",
+    "aussage": "Integralwert ∫_0^1 u(1−u) du = 1/6; er trägt die untere Schranke b²/3 ≤ ∂_qK_q des Satzes D025-C020 und die Stabilitätsschranke D025-C021.",
+    "status_mathematik": "OPEN",
+    "beleg_mathematik": "Im Manuskript wird nur der Wert genannt (Zeile 42), keine Rechnung; elementar (∫u du − ∫u² du = 1/2 − 1/3 = 1/6), vom Gegenprüfer nachgerechnet. Der Satz ist innerhalb des Zitats von D025-C021 erfasst, hat aber keinen eigenen Eintrag.",
+    "abdeckung": "NOT_FORMALIZED",
+    "luecke": "Das bestimmte Integral (Polynomintegration auf [0,1]) in Lean beweisen.",
+    "haengt_ab": [],
+    "lean": []
+   }
+  }
+ ],
+ "offene_punkte": [
+  "Wenn die Korrektur an D025-C009 übernommen wird (art CLAIM statt INTERPRETATION), ist vollstaendigkeit.saetze_gezaehlt von 37 auf 38 zu erhöhen; bei der bisherigen Einordnung war der Zähler 37 korrekt.",
+  "Typprotokoll selbst geprüft: die Gruppe SSZ-V16 führt genau 13 kernelgeprüfte Theoreme (zuzüglich Hilfslemmas denom._proof_1 und den _simp-Hilfen) mit nur den Standardaxiomen propext, Classical.choice, Quot.sound; alle in der Auditdatei genannten Lean-Namen existieren so. Es gibt keine EXACT-Zuordnung — angesichts der rein algebraischen Lean-Sätze zutreffend; nach den Statuskorrekturen bleiben alle PARTIALLY_FORMALIZED-Werte mit ihren PART- und DEFINITION_ONLY-Zuordnungen gültig.",
+  "Die beleg_mathematik-Felder, die auf die eigene Nachrechnung des Auditors verweisen (unter anderem C001, C002, C003, C013, C016, C029, C034, C035), bleiben als Beschreibung der Auditorleistung wahr; nach Leitfaden heben sie den mathematischen Status nicht, weshalb die zwanzig Statuskorrekturen einzeln nötig sind.",
+  "C005 und C063 registrieren selbst, dass ihre Lean-Stand-Angaben relativ zum Repo veraltet sind; das Typprotokoll des strikten Replays (13 Theoreme, Standardaxiome) bestätigt diese Einordnung."
+ ]
+}

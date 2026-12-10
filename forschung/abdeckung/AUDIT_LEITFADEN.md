@@ -101,11 +101,11 @@ ist dann nicht `PROVEN_ANALYTIC`, sondern `OPEN` (oder `CONDITIONAL`, wenn sie v
 abhängt). Ob der Auditor die Behauptung für sich als zutreffend nachgerechnet hat, gehört in `beleg_mathematik` und
 ändert den Status nicht. Ob die Aussage außerdem formal bewiesen ist, zeigt allein die Abdeckung.
 
-**Erfahrung aus den Gegenprüfungen vom 10.12.2026 (V19, V20, V22, V23, V24).** Die Auditoren dieser fünf Einheiten führten
-39 Aussagen als `PROVEN_ANALYTIC` (V19: 7, V20: 9, V22: 11, V23: 10, V24: 2); die Gegenprüfer stuften 24 davon zurück (17 auf `OPEN`, 7 auf `CONDITIONAL`).
-In V20 führte der Auditor außerdem 17 Abgrenzungs- und Deutungssätze als `PHYSICAL_POSTULATE`; sie sind `NOT_APPLICABLE`. In V20 und V23
-fanden die Gegenprüfer Aussagen mit eigenem mathematischem Gehalt, die kein Eintrag erfasste (in V20 ein „denn“-Satz, in V23 eine
-Identität und eine Tabellenbeobachtung). Typische
+**Erfahrung aus den Gegenprüfungen vom 10.12.2026 (V15-Kapitel, V16, V19, V20, V22, V23, V24).** Die Auditoren dieser sieben Einheiten führten
+64 Aussagen als `PROVEN_ANALYTIC` (V15-Kapitel: 6, V16: 19, V19: 7, V20: 9, V22: 11, V23: 10, V24: 2); die Gegenprüfer stuften 45 davon zurück
+(19 auf `OPEN`, 26 auf `CONDITIONAL`). In V16 trug keine dieser 19 Aussagen im Manuskript eine ausgeführte Herleitung. In V20 führte der Auditor außerdem
+17 Abgrenzungs- und Deutungssätze als `PHYSICAL_POSTULATE`; sie sind `NOT_APPLICABLE`. In V16, V20 und V23 fanden die Gegenprüfer vier Aussagen mit
+eigenem mathematischem Gehalt, die kein Eintrag erfasste (ein Integralwert, ein „denn”-Satz, eine Identität, eine Tabellenbeobachtung). Typische
 Muster, die keine Herleitung sind:
 - Eine Ergebnisgleichung steht im Text, die Substitutionen oder Zwischenschritte aber nur in der Nachrechnung des
   Auditors („ergibt … und daher“).

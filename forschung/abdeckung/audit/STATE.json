@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-10T13:20:27Z",
+ "stand": "2026-12-10T13:51:48Z",
  "auftrag": "/home/error/Dokumente/SSZ_ZCODE_FULL_MASTERPROMPT_2026-12-10.txt (sha256 6e365af4826b97c45509c6e6c7e1153e08cf0bcb74b32ca42cfbc5356e51c25e) und /home/error/Dokumente/SSZ_PROOF.txt (sha256 e3a76e7af9fdb6b3a96fb23668daa7d4a245655de49877587e426977b9962513)",
- "phase": "Phase 2 (Coverage-Audit Welle 1 abgeschlossen: acht Einheiten V17–V24 auditiert und gegengeprüft; Welle 1b läuft); Einzeldossiers T01–T09 in Arbeit; Replay 11 läuft",
+ "phase": "Phase 2 (Coverage-Audit: zehn Einheiten auditiert und gegengeprüft, D034 auditiert, zwei Auditoren und ein Gegenprüfer laufen); Einzeldossiers T01 fertig und in Prüfung, T02–T09 in Arbeit; lokaler Commit f622122",
  "phase_titel": "Bestandsaufnahme und Baseline (read-only)",
  "abschlusskriterien": {
   "A_Audit": "OFFEN",
@@ -9,14 +9,14 @@
  },
  "git": {
   "zweig_lokal": "research/prime-inversion-traversal",
-  "kopf_lokal": "a9b2750",
+  "kopf_lokal": "f622122",
   "origin_main": "957f3785b9d166af453b510b8d8fd63bd12b1a4d",
   "origin_research": "957f3785b9d166af453b510b8d8fd63bd12b1a4d",
   "ungesicherte_aenderungen": null,
-  "hinweis": "Lokaler Commit a9b2750 (Verifikations- und Zählungsberichte folgern im nächsten Commit); kein Push: Release-Tor rot (Vorprüfung: 2 unlesbare Ordner unter physics)."
+  "hinweis": "Zwei lokale Commits am 10.12.2026: 9fa2700 (feste Teilmenge) und f622122 (im sauberen Checkout nachgezogen; dort 21 Gegenproben, 59 Tests und 3 Torkontrollen bestanden). Unversioniert bleiben nur Dateien, die Arbeiter noch schreiben. Kein Push: Release-Tor rot (Vorprüfung physics), Veröffentlichungsfragen offen (USR-02)."
  },
  "replay": {
-  "status": "LAEUFT (Lauf 11 seit 2026-12-10T13:00:41Z)",
+  "status": "ABGESCHLOSSEN (Lauf 11, 2026-12-10T13:00:41Z–13:27:09Z)",
   "zahlen": {
    "gruppen": 18,
    "module": 185,
@@ -34,7 +34,7 @@
    "Tor-Kontrollen/TorKontrolle_Falsch_Geschwaecht"
   ],
   "belegverzeichnis": "forschung/belege/replay-20261210",
-  "hinweis": "Lauf 10 (12:30:36Z–12:55:17Z) war inhaltlich vollständig (Zahlen oben, 0 fehlgeschlagen), aber seine Quittung trug den falsch geschriebenen Schlüssel modelliste_sha256 (eigene Änderung von ZCode an replay.py); Register-, Verifikations- und Toolchain-Werkzeug lehnten sie ab. Schreiber korrigiert; Lauf 11 wiederholt denselben Bestand. Danach Quittung, logs/typen übernehmen, Pipeline, Tests, Manifest, lokaler Commit."
+  "hinweis": "Lauf 11 wiederholt den Bestand von Lauf 10 nach Korrektur des Quittungsschlüssels (modulliste_sha256); alle 194 Modulzeilen inhaltsgleich. Quittung und fünf abweichende Protokolle übernommen. Jede Änderung an module.json oder replay.py erzwingt einen vollen Lauf (26 Minuten)."
  },
  "toolchain": {
   "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -62,7 +62,7 @@
  ],
  "entscheidungen": "forschung/abdeckung/audit/DECISIONS.md",
  "warteschlange": "forschung/abdeckung/audit/QUEUE.jsonl",
- "naechster_schritt": "1) Replay 11 abwarten → Quittung, logs/typen übernehmen → Pipeline, Tests, Manifest → lokaler Commit; 2) Auditoren V16, V14/V15, TOA entgegennehmen (D077 in Arbeit), je einen Gegenprüfer starten, Berichte erzeugen; 3) Dossiers T01–T09 entgegennehmen und gegengeprüfen lassen; 4) Entwurf Replay-Erweiterung prüfen, übernehmen, Replay 12; 5) REPRODUCTION.md, CHANGELOG, ARBEITSSTAND, FIN-01; 6) INV-07 abschließen (eigene Lean-Inhalte außerhalb des Repos klassifizieren); 7) weitere Audit-Wellen (Core paper.tex, Berichte, Gesamtmanuskripte, Originalpapers, Fassungsvergleiche, COV-G).",
+ "naechster_schritt": "1) Benachrichtigungen abwarten: Prüfung Dossier T01, Gegenprüfung TOA, Auditoren D076 und D078 (je Gegenprüfer starten), Dossiers T02–T09 (je Prüfer starten), NUM-01, INV-04, VER-04; 2) nach jedem Abschluss Berichte neu erzeugen und erneut committen (Teilmenge über sauberen Checkout); 3) INV-07 abschließen; 4) weitere Audit-Wellen (Core paper.tex D075, Berichte, Gesamtmanuskripte, Originalpapers, Fassungsvergleiche, COV-G); 5) FIN-01, SSZ-TOA V0.2, korrigierte Lean-Archive.",
  "befunde": {
   "inventur": "61091 einzeln erfasste Fundorte, 8080 verschiedene Inhalte, 0 unlesbar; 51 große Archive, 5 große Ordner, 161 Projektordner als Übersicht; Lean-Inhalte außerhalb des Repos: 253 (einzeln erfasst) sowie 514 in Projektarbeitsbäumen",
   "grosse_archive": "LEAN_RESEARCH_COMPLETE_2026-11-25.zip: 208171 Inhalte; nach Archivindex 182790 aus alpoge-lean-rh (fremd), 25291 aus physics, davon 23485 mit fremder Urhebervermerk-Kopfzeile; LEAN_FLACH.zip: 428 Inhalte, 232 im Repo, 196 nicht im Repo",
@@ -73,45 +73,42 @@
    "Veröffentlichungsfreigabe (USR-02)"
   ],
   "klassifizierung": "434 indizierte Lean-Pfade (Stand 12:55Z): 236 streng, 198 nicht (100 mit eigenen Sätzen = 549 Sätze, 27 Prüfstücke, 18 nur Definitionen, 30 Sonden, 15 Negativkontrollen, 1 mit Axiom, 1 mit sorry, 6 Tor/Ausnahme; davon 175 ohne jeden erfassten Lauf, 23 nur ältere Läufe)",
-  "abdeckung_stand": "V17–V24: 8 Einheiten, 415 Aussagen (Stand nach allen acht Gegenprüfungen; Berichte noch nicht neu erzeugt, weil die Auditdatei D077 in Arbeit ist): vollständig formalisiert 6, teilweise 65, nicht 239, nicht anwendbar 102 (Stand vor den Nachträgen). Im Manuskript bewiesen 17 Aussagen (vor den Gegenprüfungen 40; 24 zurückgestuft: 17 auf OPEN, 7 auf CONDITIONAL; dazu ein Nachtrag). 44 berichtigte Aussagen, 3 nachgetragene. Letzter erzeugter Bericht: 412 Aussagen, 30 bewiesen.",
+  "abdeckung_stand": "Zehn Einheiten gegengeprüft (V15-Kapitel, V16 bis V24): 547 Aussagen; vollständig formalisiert 11, teilweise 100, nicht 301, nicht anwendbar 135; im Manuskript bewiesen 21 (Auditorsursprung 68; 47 zurückgestuft). 66 berichtigte Aussagen, 4 Nachträge. Dazu auditiert, noch nicht gegengeprüft: TOA V0.1 (D034, 135 Aussagen, 6 als bewiesen geführt). Berichte im Repo entsprechen dem Commit f622122 (zehn Einheiten, 546 Aussagen vor dem Nachtrag in V16).",
   "replay_laeufe": "11 Läufe am 10.12.2026; Lauf 10 mit Gruppe Tor-Kontrollen (Basis 4, Tore 4); Lauf 11 läuft",
   "originalregister": "21 genannte Titel: 20 gefunden, 1 unter anderem Titel (= Sagnac.pdf), 0 fehlen; 4 weitere; 24 Dateien, 251 Seiten; keines im Repo",
   "manuskript_befunde": [
    "V18 Zeile 13: Gram-Identität in wörtlicher Zeilen-Lesart falsch, richtig in Spalten-Lesart (KORR-M-001).",
-   "V18, V19, V21, V22: Angaben zum fehlenden Kernelzertifikat sind durch den Replay überholt (KORR-D-001).",
+   "V18, V19, V21, V22: Angaben zum fehlenden Kernelzertifikat sind durch den Replay überholt (KORR-D-001); gleichlautende Angaben in V15-Kapitel (C066), V16 (C005, C063) und TOA (C001, C134) sind vermerkt.",
+   "V16: Keine der 19 als bewiesen geführten Aussagen hat im Manuskript eine ausgeführte Herleitung.",
    "V20: 17 Abgrenzungs- und Deutungssätze waren als PHYSICAL_POSTULATE geführt (jetzt NOT_APPLICABLE); nur eine Aussage (Produktregelzerlegung) ist im Manuskript bewiesen.",
-   "Muster über alle acht Einheiten: Die Auditor-Nachrechnung erweist Behauptungen als zutreffend, aber das Manuskript führt die Schritte meist nicht; „im Manuskript bewiesen\" gilt nur bei ausgeführter Herleitung."
+   "Muster über alle zehn Einheiten: Die Auditor-Nachrechnung erweist Behauptungen als zutreffend, aber das Manuskript führt die Schritte meist nicht; „im Manuskript bewiesen\" gilt nur bei ausgeführter Herleitung."
   ]
  },
  "laufende_arbeiter": {
   "hinweis": "Unabhängige Arbeiter (Subagenten) am 10.12.2026; nach Abschluss Einträge entfernen und Belege in QUEUE.jsonl nachtragen. Kurzanleitungen im Arbeitsbereich ssz-abdeckung/2026-12-10/: auditor-kurzanleitung.md, gegenpruefer-kurzanleitung.md, dossier-kurzanleitung.md + dossier-ziele.md, replay-erweiterung-kurzanleitung.md, versionsgraph-kurzanleitung.md.",
   "auditoren": {
-   "D025 (V16)": "claims/D025.json",
    "D078 (V14-Kapitel)": "claims/D078.json",
-   "D076 (V15 paper.tex)": "claims/D076.json",
-   "D077 (V15-Kapitel)": "claims/D077.json",
-   "D034 (TOA V0.1)": "claims/D034.json"
+   "D076 (V15 paper.tex)": "claims/D076.json (in Arbeit)"
   },
-  "gegenpruefer": {},
+  "gegenpruefer": {
+   "D034 (TOA V0.1)": "gegenpruefung/D034.json"
+  },
   "fertig": {
-   "Auditoren": "D016, D069, D059, D074, D058, D061, D008, D079 (V17–V24)",
-   "Gegenprüfer": "alle acht: D016, D008 (VOLLSTAENDIG); D069, D059, D058, D061, D074, D079 (Berichtigungen eingetragen; Nachträge D074-C064, D079-C054, D079-C055)"
+   "Auditoren": "D016, D069, D059, D074, D058, D061, D008, D079 (V17–V24), D077 (V15-Kapitel), D025 (V16), D034 (TOA V0.1)",
+   "Gegenprüfer": "zehn: D016, D008 (VOLLSTAENDIG); D069, D059, D058, D061, D074, D079, D077, D025 (Berichtigungen eingetragen)"
   },
   "dossiers": {
-   "T01": "abdeckung/dossiers/T01_*.md und beweisversuche/T01/",
-   "T02": "abdeckung/dossiers/T02_*.md und beweisversuche/T02/",
-   "T03": "abdeckung/dossiers/T03_*.md und beweisversuche/T03/",
-   "T04": "abdeckung/dossiers/T04_*.md und beweisversuche/T04/",
-   "T05": "abdeckung/dossiers/T05_*.md und beweisversuche/T05/",
-   "T06": "abdeckung/dossiers/T06_*.md und beweisversuche/T06/",
-   "T07": "abdeckung/dossiers/T07_*.md und beweisversuche/T07/",
-   "T08": "abdeckung/dossiers/T08_*.md und beweisversuche/T08/",
-   "T09": "abdeckung/dossiers/T09_*.md und beweisversuche/T09/"
+   "T02 bis T09": "abdeckung/dossiers/T0N_*.md und beweisversuche/T0N/ (in Arbeit)",
+   "T01": "fertig: abdeckung/dossiers/T01_FlatThresholdTarget.md; Prüfung: abdeckung/dossiers/gegenpruefung/T01.md"
   },
   "num-01": "abdeckung/NUMERICAL_REPRODUCTION_REPORT.md und belege/numerik-20261210/",
   "ver-04": "Arbeitsbereich ssz-abdeckung/2026-12-10/replay-erweiterung/: modulliste-entwurf.json, BERICHT.md, probe-*/",
   "inv-04": "abdeckung/SOURCE_VERSION_GRAPH.json, VERSION_HISTORY_AND_PROVENANCE.md, VERSIONSGRAPH_EINGABE.json, tools/build_version_graph.py, tests/test_build_version_graph.py",
-  "bei_abschluss": "Auditdatei mit `python3 -IB tools/check_coverage.py --check <ID>` prüfen; Gegenprüfung mit `python3 -IB /home/error/.local/share/ssz-abdeckung/2026-12-10/werkzeug/anwenden_gegenpruefung.py <ID>` (erst --trocken) eintragen; Berichte mit `python3 -IB tools/check_coverage.py`; Journal fortschreiben."
+  "bei_abschluss": "Auditdatei mit `python3 -IB tools/check_coverage.py --check <ID>` prüfen; Gegenprüfung mit `python3 -IB /home/error/.local/share/ssz-abdeckung/2026-12-10/werkzeug/anwenden_gegenpruefung.py <ID>` (erst --trocken) eintragen; Berichte mit `python3 -IB tools/check_coverage.py`; Journal fortschreiben.",
+  "werkzeuge_neu": [
+   "tools/build_research_register.py (Protokolle der Beweisversuche an Quellstand gebunden)",
+   "tools/check_coverage.py (Zitatgrenze 600, Dateien in Arbeit .json.wip)"
+  ]
  },
  "werkzeuge_neu": [
   "forschung/abdeckung/CLAIM_SCHEMA.json",
