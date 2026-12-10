@@ -1,8 +1,9 @@
 # Freigabe-, Datenschutz- und Rechteprüfung
 
-Stand: 10. Dezember 2026, 13:32 Uhr (Ortszeit; Gitleaks-Lauf). Prüfung durch ZCode vor jedem Push; **es wurde nichts
-veröffentlicht**. Das Release-Tor ist rot (Berechtigungs-Vorprüfung: zwei nicht betretbare Ordner unter
-`/home/error/physics`), und die Veröffentlichungsfragen unten sind beim Nutzer offen (USR-02).
+Stand: 10. Dezember 2026, 13:32 Uhr (Ortszeit; Gitleaks-Lauf), ergänzt um 20:05 UTC (Entscheidung des Nutzers). Prüfung
+durch ZCode vor jedem Push. Das Release-Tor ist rot (Berechtigungs-Vorprüfung: zwei nicht betretbare Ordner unter
+`/home/error/physics`); die Veröffentlichungsfragen waren offen (USR-02) und sind für den Push am Abend entschieden
+(Abschnitt 5).
 
 ## 1. Was im Repo liegt – gemessen
 
@@ -19,8 +20,8 @@ veröffentlicht**. Das Release-Tor ist rot (Berechtigungs-Vorprüfung: zwei nich
 Zitat (20 bis 600 Zeichen) aus dem Manuskript, und die Berichte wiederholen es (`geprueft/`, `MANUSCRIPT_PROOF_COVERAGE.json`,
 `SEMANTIC_EQUIVALENCE_AUDIT.md` …). Damit stünde beim nächsten Push ein zusammenhängender, wenn auch zitathafter
 Auszug der Manuskripte öffentlich. Das ist für ein wissenschaftliches Abdeckungsarchiv zweckmäßig, aber es ist eine
-Veröffentlichung von Inhalten, für die bisher keine Freigabe vorliegt. **Vor einem Push ist hier die Entscheidung des
-Nutzers nötig** (siehe Abschnitt 5).
+Veröffentlichung von Inhalten, für die eine Freigabe nötig ist. **Der Nutzer hat sie am 10.12.2026 um 20:05 UTC erteilt**
+(Abschnitt 5).
 
 **Autorenzeilen.** Die PDFs nennen die Autoren teils unter einem anderen Namen als [AUTHORS.md](../../AUTHORS.md)
 und [CITATION.cff](../../CITATION.cff). Die Register dieser Abdeckung führen keine Autorenzeilen; wo der Name bereits
@@ -65,24 +66,30 @@ persönliche Angabe; eine Veröffentlichung neuer Dateien mit Autorenzeilen aus 
 
 ## 4. Was ohne Freigabe nicht veröffentlicht wird
 
-1. Manuskripte, Berichte und Originalarbeiten als PDF oder TeX – und die zitierten Auszüge in den Auditdateien, bis
-   der Nutzer entschieden hat.
+1. Manuskripte, Berichte und Originalarbeiten als PDF oder TeX. Die zitierten Auszüge in den Auditdateien sind vom
+   Nutzer freigegeben (10.12.2026).
 2. SSZ-TOA V0.1 (Synthese, Gesamtmanuskript, Quellenordner, Reproduktionsarchiv).
 3. Lokale Archive (ZIP, TAR) und die extrahierten Textgrundlagen.
 4. Jede neue Fassung, die den Eindruck erweckt, Carmen habe sie geprüft oder freigegeben.
 5. Inhalt von `/home/error/physics` und `/mnt/data`, soweit er nicht als eigener Forschungsbestand ausdrücklich
    freigegeben ist.
 
-## 5. Offene Entscheidungen des Nutzers (USR-02)
+## 5. Entscheidungen des Nutzers (USR-02)
 
-| Frage | Folge bei „nein“ | Folge bei „ja“ |
+Entscheidung vom 10.12.2026, 20:05 UTC (ZCode fragte vor dem ersten Push; Antworten des Nutzers wörtlich: „Alles online“,
+„Forschungszweig und main“):
+
+| Frage | Entscheidung | Umsetzung |
 |---|---|---|
-| Dürfen die wörtlichen Manuskriptzitate in den Auditdateien öffentlich werden? | Zitate vor dem Push auf Fundstellen kürzen oder das Repo privat lassen | Push der Abdeckung möglich |
-| Dürfen Manuskripte, Originalarbeiten und TOA V0.1 selbst veröffentlicht werden? | Repo bleibt bei Metadaten und Quellen | eigene, separat versionierte Aufnahme mit Herkunft und SHA-256 |
-| Dürfen die neuen Dossiers (ZCode-Texte) veröffentlicht werden? | nur lokal | Push mit dem Vermerk „KI-Assistenz, nicht von Carmen autorisiert“ |
-| Ist `/mnt/data` Forschungsbestand? | bleibt ausgeschlossen | zweite Rechte-Reparatur und Inventur ergänzen |
+| Dürfen die wörtlichen Manuskriptzitate in den Auditdateien öffentlich werden? | **ja** | Push der Abdeckung mit `claims/`, `geprueft/`, `gegenpruefung/` und den Berichten |
+| Dürfen die neuen Dossiers (ZCode-Texte) veröffentlicht werden? | **ja** („Alles online“) | Push; die Dossiers sind als KI-assistierte Arbeitsstände gekennzeichnet, nicht von Carmen autorisiert |
+| Dürfen Manuskripte, Originalarbeiten und TOA V0.1 selbst veröffentlicht werden? | nicht Gegenstand der Frage | bleiben lokal; eine Aufnahme wäre eine eigene, separat versionierte Fassung mit Herkunft und SHA-256 |
+| Ist `/mnt/data` Forschungsbestand? | offen (USR-04) | bleibt ausgeschlossen |
+| Wohin wird gepusht? | **Forschungszweig und main** | Schnellvorlauf beider Zweige auf denselben Stand, kein Force |
 
-Bis zur Entscheidung: nur lokale Commits, kein Push. Ein bereits öffentliches Repo ist keine Pauschalfreigabe.
+Nicht Gegenstand der Entscheidung: Inhalt von `/home/error/physics` und `/mnt/data`, fremde Bestände ohne Lizenztext,
+Archive und extrahierte Textgrundlagen; sie bleiben unveröffentlicht. Ein bereits öffentliches Repo ist keine
+Pauschalfreigabe; jede neue Klasse von Inhalten wird vor dem Push erneut vorgelegt.
 
 ## 6. Wiederholung der Prüfung
 

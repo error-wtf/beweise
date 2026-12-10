@@ -1,0 +1,1633 @@
+{
+ "schema_version": 1,
+ "einheit": "D032",
+ "titel": "V11-Forschungsnachtrag (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_Lean_Formalisierung_v11/V11_Nachtrag.tex",
+  "sha256": "bad8683eba79e687171e1e6447f573446da4e516d71adac07981959bd1855511"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T19:55:00Z",
+  "bemerkung": "Audit nach Leitfaden vom 10.12.2026; veraltete Pruefstand-Aussagen (Nicht-Kernelverifizierung, Preflight, Tabelle) mit Ueberholt-Vermerk zum strikten Replay vom 10.12.2026 versehen."
+ },
+ "claims": [
+  {
+   "id": "D032-C001",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Statusabsatz vor Abschnitt 1"
+   },
+   "zitat": "Die neuen Resultate betreffen ausdrücklich gewählte mathematische Modelle. Sie schließen nicht die fundamentale SSZ-Theorie, beweisen keine experimentelle Gültigkeit und sind nicht Lean- oder Nanoda-kernelverifiziert. Das ursprüngliche Gesamtmanuskript und die acht Zieltypen bleiben unverändert.",
+   "aussage": "Abgrenzung: Alle Resultate des Nachtrags gelten nur fuer die hier gewaehlten mathematischen Modelle; keine Aussage ueber die fundamentale SSZ-Theorie oder experimentelle Gueltigkeit; Behauptung, die Resultate seien nicht Lean- oder Nanoda-kernelverifiziert.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Keine beweisfaehige mathematische Aussage, sondern Abgrenzung. Der Teil 'nicht Lean- oder Nanoda-kernelverifiziert' ist eine veraltete Standangabe: Die Verifikationsangabe ist durch den strikten Replay vom 10.12.2026 ueberholt: das Typprotokoll der Gruppe SSZ-GM (forschung/belege/replay-20261210, aufbereitet unter lean/typen/SSZ-GM.txt) belegt die Kernelpruefung der Module, darunter saemtliche 20 SSZPaper.DiamondV11-Saetze. (Nanoda bleibt auf die algebraischen Saetze nicht anwendbar; deren Nachweis laeuft ueber den Lean-Kernel).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C002",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 1, Definition der Untergitter"
+   },
+   "zitat": "Seien $n_j$ die normierten Tetraederrichtungen mit Vorzeichenprodukt $+1$ aus V6. Für die Kantenlänge $h>0$ definieren wir \\[ \\mathcal A=h\\operatorname{span}_{\\Z}\\{n_1-n_4,n_2-n_4,n_3-n_4\\},\\qquad \\mathcal B=\\mathcal A+hn_4. \\]",
+   "aussage": "Definition: Das A-Untergitter ist das h-fache Z-Spann der drei Differenzen n_1-n_4, n_2-n_4, n_3-n_4; das B-Untergitter ist A + h*n_4. Die Tetraederrichtungen n_j sind die normierten Richtungen mit Vorzeichenprodukt +1 aus V6.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, keines Beweises beduerftig.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.tetra_difference_det_raw",
+     "beziehung": "PART",
+     "erklaerung": "Belegt konkret die lineare Unabhängigkeit der drei Differenzvektoren (Determinante 16) fuer die im Modell benutzte Koordinatenwahl; definiert aber die Untergitter nicht."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Die Untergitter als Z-Gitter in R^3 mit einer expliziten Tetraederbasis (normierte Richtungen aus V6) sind in Lean nicht definiert; das DiamondV11-Modul belegt nur skalare Bausteine (Unabhaengigkeit der Differenzen fuer die konkrete Koordinatenwahl), nicht die Definition als Objekt."
+  },
+  {
+   "id": "D032-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 1, Satz 2"
+   },
+   "zitat": "Die drei Differenzen sind unabhängig, und $hn_4$ hat in dieser Basis die drei Koeffizienten $-1/4$. Also sind die Untergitter disjunkt.",
+   "aussage": "Behauptung: Die drei Differenzvektoren sind linear unabhaengig; hn_4 hat in dieser Basis die Koeffizienten -1/4; daraus folgen die Disjunktheit der Untergitter A und B.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Keine ausgefuehrte Herleitung: Die Unabhaengigkeit wird behauptet, nicht bewiesen; der Disjunktheitsschluss (hn_4 liegt nicht in A, also ist A geschnitten B leer) wird nur mit 'Also' gezogen, ohne den Zwischenschritt zu benennen. Nachgerechnet habe ich beide Behauptungen; das aendert den Status nicht.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.tetra_difference_det_raw",
+     "beziehung": "WEAKER",
+     "erklaerung": "Konkrete Zahlengleichheit (Determinante 16) fuer die eine Koordinatenwahl; belegt die Unabhaengigkeit nur fuer dieses Beispiel, nie EXACT fuer die allgemeine Behauptung."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.tetra_difference_center",
+     "beziehung": "PART",
+     "erklaerung": "Beweist die Koeffizientenbehauptung in verwandter Form: Aus p1+p2+p3+p4=0 folgt (p1-p4)+(p2-p4)+(p3-p4) = -4*p4, also die -1/4-Darstellung der vierten Richtung; der Disjunktheitsschluss fehlt."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Ein formaler Beweis muesste die lineare Unabhaengigkeit der Differenzen als allgemeine Vektorrechnung in R^3 und den Disjunktheitsschluss A geschnitten B = leer aus hn_4 nicht in A als eigenen Satz fuehren."
+  },
+  {
+   "id": "D032-C004",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 1, Satz 2 (Nachbarschaft)"
+   },
+   "zitat": "Jeder A-Knoten hat vier B-Nachbarn $x+hn_j$ und jeder B-Knoten die inversen Kanten.",
+   "aussage": "Behauptung: Jeder A-Knoten x hat genau die vier B-Nachbarn x + h*n_j (j aus 1..4), und jeder B-Knoten ist mit denselben Kanten invers verbunden; d. h. der Zwei-Untergitter-Graph ist der Diamantgraph mit Vier-Nachbarn-Struktur.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; die Verifikation (x + h*n_j liegt in B, Kantenanzahl, Injektivitaet der vier Nachbarn) ist im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formalisierung des Knotenraums (A und B), der Kantenmenge und des Nachbarschaftssatzes inklusive Injektivitaet der vier Verschiebungen."
+  },
+  {
+   "id": "D032-C005",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 1, Abgrenzungssatz"
+   },
+   "zitat": "Die Diamantstruktur ist eine zusätzliche Modellwahl; die effektive Wellenphasensegmentzahl wird nicht mit der Knotenzahl gleichgesetzt.",
+   "aussage": "Abgrenzung: Die Diamant-Doppeluntergitter-Struktur ist eine gewaehlte Modellentscheidung, nicht hergeleitet; die effektive Wellenphasensegmentzahl wird bewusst nicht an die Knotenzahl gekoppelt.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungs- und Abgrenzungssatz ohne eigenes mathematisches Resultat; 'effektive Wellenphasensegmentzahl' ist ein Begriff aus dem Gesamtmanuskript (V6), hier ohne eigene Definition.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C006",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 33,
+    "marke": "Abschnitt 1, Positivitaet des Graphoperators"
+   },
+   "zitat": "Der positive Graphoperator $K_h u_x=\\frac{3}{2h^2}\\sum_{y\\sim x}(u_x-u_y)$ erfüllt \\[ \\langle u,K_hu\\rangle=\\frac{3}{2h^2}\\sum_{\\{x,y\\}}|u_x-u_y|^2\\ge0, \\] bis auf ein gemeinsames Zellgewicht.",
+   "aussage": "Behauptung: Fuer den Graphoperator K_h gilt die Energieidentitaet <u, K_h u> = (3/2h^2) * Summe ueber ungerichtete Kanten |u_x-u_y|^2 und damit Nichtnegativitaet (bis auf ein nicht naeher bestimmtes gemeinsames Zellgewicht).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Umformung der Doppelsumme zur Kantenform und die Nichtnegativitaet sind nicht ausgefuehrt; die Präzisierung 'bis auf ein gemeinsames Zellgewicht' bleibt im Manuskript unbestimmt (welcher Faktor an welchen Summanden haengt, ist nicht definiert).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.TraversalV10.edge_energy_identity",
+     "beziehung": "PART",
+     "erklaerung": "Belegt den Kantenterm u*(u-v)+v*(v-u)=(u-v)^2, den Baustein der Kantenquadratform."
+    },
+    {
+     "name": "SSZPaper.TraversalV10.laplace_symbol_nonnegative",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Nichtnegativitaet des Operatorsymbols (3*(4-c1-c2-c3-c4))/(2h^2) >= 0 fuer c_j <= 1; ein Hilfsschritt der Positivitaet, nicht die Energieidentitaet."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Definition des Kantensummenoperators, Herleitung der Quadratsummenform und Behandlung des Zellgewichts; keines davon existiert in Lean."
+  },
+  {
+   "id": "D032-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 1, Dispersionsformel"
+   },
+   "zitat": "Mit $S(k)=\\sum_j e^{ihk\\cdot n_j}$ folgt durch Fouriertransformation \\[ K_h(k)=\\frac3{2h^2}\\begin{pmatrix}4&-S\\\\-\\bar S&4\\end{pmatrix},\\qquad \\boxed{\\Lambda_\\pm(k)=\\frac3{2h^2}(4\\pm|S|).} \\]",
+   "aussage": "Behauptung: Die Fouriertransformation des Operators auf den beiden Untergittern liefert die 2x2-Matrix K_h(k) = (3/2h^2) * [[4, -S], [-conj(S), 4]] mit S(k) = Summe_j e^{i h k . n_j}, und die Eigenwerte (beide Ausbreitungszweige) sind Lambda_pm(k) = (3/2h^2) (4 +- |S|).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Folgt durch Fouriertransformation' ohne ausgefuehrte Schritte: Weder die Matrixeinträge noch der Eigenwertschluss (charakteristische Gleichung, Wurzelziehen) sind im Manuskript hergeleitet.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.spectral_root_minus",
+     "beziehung": "PART",
+     "erklaerung": "Belegt, dass W-s die charakteristische Gleichung (W-x)^2-s^2=0 loest (der akustische Zweig als Nullstelle)."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.spectral_root_plus",
+     "beziehung": "PART",
+     "erklaerung": "Belegt dasselbe fuer W+s (der optische Zweig)."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.spectral_gap",
+     "beziehung": "PART",
+     "erklaerung": "Belegt den Zweigabstand (W+s)-(W-s)=2s, also im Modell 2|S|/(2h^2)*3/2; kein Ersatz fuer die Fourierherleitung."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.acoustic_nonnegative",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Nichtnegativitaet des akustischen Zweigs W-s >= 0 unter s <= W."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale 2x2-Spektralrechnung: Fourierdarstellung des Operators, charakteristisches Polynom (4-x)^2-|S|^2 und beide Eigenwerte fuer komplexe S."
+  },
+  {
+   "id": "D032-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 1, Eigenvektor und obere Schranke"
+   },
+   "zitat": "Die charakteristische Gleichung $(4-x)^2-|S|^2=0$ liefert beide Zweige. Für $S\\ne0$ ist $(S/|S|,1)/\\sqrt2$ der akustische Eigenvektor; bei $S=0$ sind beide Zweige entartet. Die obere Schranke $12/h^2$ wird bei $k=0$ im optischen Zweig erreicht.",
+   "aussage": "Behauptungen: (a) die charakteristische Gleichung (4-x)^2-|S|^2=0 liefert beide Zweige; (b) fuer S != 0 ist der Vektor (S/|S|, 1)/sqrt(2) der akustische Eigenvektor; (c) bei S = 0 sind beide Zweige entartet; (d) die obere Schranke 12/h^2 wird bei k = 0 im optischen Zweig erreicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Alle vier Teilaussagen stehen ohne Herleitung: der Eigenvektor wird nicht durch Einsetzen verifiziert, die Entartung nicht gezeigt, die Erreichung der Schranke bei k=0 nicht ausgefuehrt (dort ist S(0)=4, also Lambda_+ = (3/2h^2)*8 = 12/h^2; dieser Einsetzungsschritt fehlt im Text).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.optical_upper",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Schrankenabschaetzung W+s <= 2W (mit W=4, s=|S|<=4 ergibt das 12/h^2); die Erreichung bei k=0 fehlt."
+    },
+    {
+     "name": "SSZPaper.TraversalV10.laplace_symbol_upper",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die globale Symbolschranke (3*(4-c1-...-c4))/(2h^2) <= 12/h^2."
+    },
+    {
+     "name": "SSZPaper.TraversalV10.laplace_symbol_corner",
+     "beziehung": "WEAKER",
+     "erklaerung": "Konkrete Zahlengleichheit der Grenzauswertung (3*(4+4))/(2h^2)=12/h^2; nur der Eckwert, nie EXACT fuer die allgemeine Erreichungsbehauptung."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Ein formaler Beweis muesste den Eigenvektor durch Matrix-Vektor-Rechnung verifizieren, die Entartung bei S=0 zeigen und die Grenzwertauswertung bei k=0 als Satz fuehren."
+  },
+  {
+   "id": "D032-C009",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 1, Schlusssatz"
+   },
+   "zitat": "Dessen physikalische Interpretation ist offen.",
+   "aussage": "Offene Frage: Die physikalische Interpretation des optischen Zweigs (12/h^2-Schranke bei k=0) ist offen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Als offene Frage im Manuskript markiert; keine mathematische Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 2, Momente M1 und M2"
+   },
+   "zitat": "Für $M_j(k)=\\frac14\\sum_i(k\\cdot n_i)^j$ gilt $M_1=0$, $M_2=|k|^2/3$.",
+   "aussage": "Behauptung: Fuer die Tetraedermomente M_j(k) = (1/4) Summe_i (k . n_i)^j gilt M_1(k) = 0 und M_2(k) = |k|^2/3 fuer alle k (Summe der normierten Tetraederrichtungen verschwindet; Summe ihrer Quadrate = (4/3)|k|^2).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet ('gilt'), ohne Herleitung im Manuskript. Nachgerechnet habe ich beide Identitaeten an den normierten Tetraederrichtungen; das aendert den Status nicht.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.Angular.raw_moment_one",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean definiert rawMoment als Projektionssumme (1/4)*Summe ueber die (unnormalisierte) Tetraederfamilie (x+-y+-z); laut Moduldocstring sind physikalische Projektionen diese geteilt durch sqrt(3), also ist M_1 = rawMoment 1 / sqrt(3). Die Aussage rawMoment 1 = 0 ist daher exakt dieselbe Aussage wie M_1 = 0, gleiche Staerke (fuer alle k), kernelgeprueft."
+    },
+    {
+     "name": "SSZPaper.Angular.raw_moment_two",
+     "beziehung": "EXACT",
+     "erklaerung": "rawMoment 2 x y z = x^2+y^2+z^2 ist nach der dokumentierten Normierung (M_2 = rawMoment 2 / 3) exakt die Aussage M_2 = |k|^2/3 fuer alle k; gleicher Inhalt und gleiche Staerke, kernelgeprueft."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "voraussetzungen": [
+    "n_j normierte Tetraederrichtungen mit Vorzeichenprodukt +1"
+   ]
+  },
+  {
+   "id": "D032-C011",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 45,
+    "marke": "Abschnitt 2, Taylorentwicklung von S/4"
+   },
+   "zitat": "Für hinreichend kleines $h|k|$ erhält man \\begin{align*} \\Re(S/4)&=1-h^2M_2/2+h^4M_4/24-h^6M_6/720+O(h^8|k|^8),\\\\ \\Im(S/4)&=-h^3M_3/6+h^5M_5/120+O(h^7|k|^7). \\end{align*}",
+   "aussage": "Behauptung: Fuer hinreichend kleines h|k| gilt die Taylorentwicklung Re(S/4) = 1 - h^2 M_2/2 + h^4 M_4/24 - h^6 M_6/720 + O(h^8|k|^8) und Im(S/4) = -h^3 M_3/6 + h^5 M_5/120 + O(h^7|k|^7).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Erhaelt man' ohne Schritte: das Einsetzen der Exponentialreihe in S(k) = Summe e^{ih k . n_j} und die Trennung nach Re/Im mit den Ordnungstermen sind im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Reihe: Exponentialreihe in h, gliedweises Ausmultiplizieren mit den Momenten M_j und Restgliedkontrolle; im Replay-Typprotokoll existiert dazu kein Satz."
+  },
+  {
+   "id": "D032-C012",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 46,
+    "zeile_bis": 50,
+    "marke": "Abschnitt 2, Dispersionsentwicklung des akustischen Zweigs"
+   },
+   "zitat": "Da der Realteil nahe eins liegt, folgt aus der Entwicklung des Betrags \\[ \\boxed{\\Lambda_-=|k|^2-\\frac{h^2 M_4}{4} +h^4\\left(\\frac{M_6}{120}-\\frac{M_3^2}{12}\\right)+O(h^6|k|^8).} \\]",
+   "aussage": "Behauptung (Kernresultat): Der akustische Zweig entwickelt sich zu Lambda_- = |k|^2 - h^2 M_4/4 + h^4 (M_6/120 - M_3^2/12) + O(h^6|k|^8); der M_3^2-Term entsteht durch die Betragsbildung (spektrale Projektion).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Folgt aus der Entwicklung des Betrags' ohne ausgefuehrte Rechnung: Die Betragsentwicklung |S|^2 = (Re)^2+(Im)^2 mit den Termen aus C011 und das Kuerzen auf Lambda_- = (3/2h^2)(4-|S|) fehlen; nur das Ergebnis steht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Betragsentwicklung: Multiplikation der Reihen, Sortieren nach Potenzen von h, und der Schluss von 4-|S| auf den akustischen Zweig; kein Lean-Satz deckt einen dieser Schritte."
+  },
+  {
+   "id": "D032-C013",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 51,
+    "zeile_bis": 51,
+    "marke": "Abschnitt 2, Deutung des M3^2-Terms"
+   },
+   "zitat": "Der zusätzliche $M_3^2$-Term ist eine Konsequenz der spektralen Projektion.",
+   "aussage": "Deutung: Das Auftreten des M_3^2-Terms in der Dispersion wird der spektralen Projektion (Betragsbildung im Eigenwert) zugeschrieben.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungssatz ohne eigenes Resultat; die zugehoerige Rechnung ist Gegenstand von C012.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 52,
+    "zeile_bis": 52,
+    "marke": "Abschnitt 2, Haar-gemittelte Momente"
+   },
+   "zitat": "\\(\\mathbb E M_4=|k|^4/5\\), \\(\\mathbb E M_6=|k|^6/7\\) und \\(\\mathbb E M_3^2=4|k|^6/315\\). Letzteres folgt aus $M_3=2xyz/\\sqrt3$ und dem Kugelmoment $\\mathbb E x^2y^2z^2=1/105$ für normierte Richtungen.",
+   "aussage": "Behauptungen: Fuer gleichverteilte (Haar-gemittelte) Richtungen gelten E M_4 = |k|^4/5, E M_6 = |k|^6/7 und E M_3^2 = 4|k|^6/315; die letzte Behauptung wird auf die Parameterform M_3 = 2xyz/sqrt(3) und das Kugelmoment E x^2 y^2 z^2 = 1/105 gestuetzt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "E M_4 und E M_6 stehen ohne jede Herleitung; fuer E M_3^2 werden zwei selbst unbelegte Zwischenbehauptungen benannt (Parameterform und Kugelmoment), deren Verkettung nicht ausgefuehrt ist. Nachgerechnet: 4/3 * 1/105 = 4/315 stimmt; das aendert den Status nicht.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.Angular.raw_moment_three",
+     "beziehung": "PART",
+     "erklaerung": "rawMoment 3 x y z = 6xyz ist nach Normierung (Division durch (sqrt 3)^3) exakt die genannte Parameterform M_3 = 2xyz/sqrt(3); sie wird im Manuskript aber nur benannt, nicht bewiesen, und deckt nicht die Momentaussage selbst."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Kugelmomente: Parameterform von M_3 fuer normierte Tetraederrichtungen, das Moment E x^2y^2z^2 auf der Einheitskugel sowie E M_4 und E M_6 als eigene Saetze; keine davon ist in Lean bewiesen."
+  },
+  {
+   "id": "D032-C015",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 52,
+    "zeile_bis": 55,
+    "marke": "Abschnitt 2, gemittelte Dispersion"
+   },
+   "zitat": "Also \\[ \\mathbb E\\Lambda_-=|k|^2-\\frac{h^2|k|^4}{20}+\\frac{h^4|k|^6}{7560}+O(h^6|k|^8). \\]",
+   "aussage": "Behauptung: Haar-gemittelte Dispersion E Lambda_- = |k|^2 - h^2|k|^4/20 + h^4|k|^6/7560 + O(h^6|k|^8).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Das Einsetzen von C014 in C012 ist unmittelbare Buchfuehrung (-E M_4/4 = -h^2|k|^4/20; E M_6/120 - E M_3^2/12 = |k|^6(1/840-1/945) = |k|^6/7560); sie steht aber auf den nur behaupteten Aussagen C012 (Dispersion) und C014 (Momente). Bedingung: die Entwicklungen C012 und C014 muessen zutreffen.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.haar_sixth_correction",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Bruchrechnung des h^4-Koeffizienten 1/840 - (4/315)/12 = 1/7560; konkrete Zahlengleichheit und damit nur ein Schritt des Arguments, nie EXACT fuer den allgemeinen Entwicklungssatz."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Ein formaler Beweis muesste die Dispersion C012 und die Momentaussagen C014 herleiten und das Einsetzen samt O(h^6)-Restglied als Satz fuehren; Lean deckt nur die arithmetische Bruchrechnung des h^4-Koeffizienten.",
+   "haengt_ab": [
+    "D032-C012",
+    "D032-C014"
+   ]
+  },
+  {
+   "id": "D032-C016",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 56,
+    "zeile_bis": 56,
+    "marke": "Abschnitt 2, Abgrenzung zur V10-Mittelung"
+   },
+   "zitat": "Das ist nicht die V10-Haar-Mittelung des Operators (dort $1/840$) und kein Satz über zeitlich wechselnde Orientierungen.",
+   "aussage": "Abgrenzung: Das Resultat C015 ist nicht die V10-Haar-Mittelung des Operators (dort Koeffizient 1/840) und keine Aussage ueber zeitlich wechselnde Orientierungen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungs- und Einordnungssatz ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 58,
+    "zeile_bis": 58,
+    "marke": "Abschnitt 2, Leapfrog-Dispersionsrelation"
+   },
+   "zitat": "Für die gewählte Leapfrog-Regel gilt $\\sin^2(\\omega\\Delta t/2)=v_c^2\\Delta t^2\\Lambda/4$.",
+   "aussage": "Behauptung: Fuer die gewaehlte Leapfrog-Zeitschrittregel gilt die Dispersionsrelation sin^2(omega Delta t/2) = v_c^2 Delta t^2 Lambda/4 (Lambda = raeumlicher Eigenwert).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; das Einsetzen der Mode e^{i omega t} in die Leapfrog-Rekursion mit dem raeumlichen Eigenwert Lambda ist im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Modenrechnung fuer die Leapfrog-Rekursion auf beiden Zweigen und Herleitung der sin^2-Relation; das NoGo-Modul deckt nur skalare Energieinvarianten, nicht diese Relation."
+  },
+  {
+   "id": "D032-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 58,
+    "zeile_bis": 58,
+    "marke": "Abschnitt 2, CFL-Bedingung"
+   },
+   "zitat": "Die scharfe strikte CFL-Bedingung für alle Nichtnullmoden ist $r=v_c\\Delta t/h<1/\\sqrt3$.",
+   "aussage": "Behauptung: Die scharfe strikte CFL-Stabilitaetsbedingung fuer alle Nichtnullmoden der gewaehlten Regel ist r = v_c Delta t / h < 1/sqrt(3); 'scharf' behauptet sowohl Stabilitaet unterhalb als auch Verlust der Stabilitaet am Endpunkt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Keine Modenanalyse im Manuskript: Weder die Stabilitaetsrichtung (alle Nichtnullmoden stabil fuer r < 1/sqrt(3)) noch die Schaerfe (Instabilitaet ab dem Endpunkt) sind hergeleitet; der Endpunkt wird nur qualitativ in C019 angedeutet.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.TraversalV10.cfl_strict",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Hilfsabschaetzung r*L < 4 aus L <= 12 und 3r < 1, den arithmetischen Baustein der CFL-Bedingung; nicht die Modenanalyse."
+    },
+    {
+     "name": "SSZPaper.TraversalV10.leapfrog_positive",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Positivitaet der Leapfrog-Energieform fuer q^2 < 1; Stabilitaetsbaustein fuer den skalaren Fall, nicht fuer beide Zweige."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Stabilitaetsanalyse aller Moden beider Zweige (sin^2-Relation in Lambda) und Schaerfenachweis am Endpunkt r = 1/sqrt(3); in Lean steht nur die skalare Hilfsabschaetzung."
+  },
+  {
+   "id": "D032-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 58,
+    "zeile_bis": 58,
+    "marke": "Abschnitt 2, Nullmodenverhalten"
+   },
+   "zitat": "Der akustische Nullmodus ist frei linear; am CFL-Endpunkt kann der optische Nullwellenzahlmodus linear wachsen.",
+   "aussage": "Behauptung: Der akustische Nullmodus (k = 0, akustischer Zweig) ist ungedaempft und linear (freie Ausbreitung); am CFL-Endpunkt kann der optische Modus bei Nullwellenzahl linear in n wachsen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; die Loesungsdarstellung der Rekursion am Endpunkt (Doppelwurzel) und das freie Wachstum sind nicht ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.second_order_double_root_plus",
+     "beziehung": "PART",
+     "erklaerung": "Belegt, dass A+B*(n+2) = 2*(A+B*(n+1))-(A+B*n) gilt: die lineare Folge loest die Rekursion mit Doppelwurzel +1 (linear wachsender Modus)."
+    },
+    {
+     "name": "SSZPaper.second_order_double_root_minus",
+     "beziehung": "PART",
+     "erklaerung": "Belegt dasselbe fuer die alternierende Doppelwurzel -1 (linear wachsender Modus mit Vorzeichenwechsel)."
+    },
+    {
+     "name": "SSZPaper.second_order_endpoint_degenerate",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Entartung der Energieform am Endpunkt (waveEnergy 1 v v = 0 und waveEnergy (-1) (-v) v = 0), den Baustein des Endpunktverhaltens."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Loesungsklassifikation der Rekursion am Endpunkt (Doppelwurzel, lineare Loesungen) und des Nullmodus; in Lean nur skalare Doppelwurzel-Rechnungen."
+  },
+  {
+   "id": "D032-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 58,
+    "zeile_bis": 58,
+    "marke": "Abschnitt 2, Energieinvariante"
+   },
+   "zitat": "Die V10-Energieinvariante gilt auf beiden Zweigen.",
+   "aussage": "Behauptung: Die diskrete Energieinvariante aus V10 (Erhaltung der quadratischen Form unter der Leapfrog-Rekursion) gilt auf beiden Ausbreitungszweigen des Diamantmodells.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; die Uebertragung der skalaren V10-Invariante auf das Zwei-Zweig-System (Eigenvektorzerspaltung) ist nicht ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.second_order_energy_conserved",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Erhaltung der skalaren Energieform waveEnergy unter dem Leapfrog-Schritt; der Skalarfall der behaupteten Invariante."
+    },
+    {
+     "name": "SSZPaper.TraversalV10.leapfrog_invariant",
+     "beziehung": "PART",
+     "erklaerung": "Belegt dieselbe Invarianz in ungeschriebener Form (z^2+y^2-2qzy = y^2+x^2-2qyx unter z=2qy-x)."
+    },
+    {
+     "name": "SSZPaper.second_order_energy_nonnegative",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Nichtnegativitaet der Energieform unter a^2 <= 1 (Stabilitaetsbereich)."
+    },
+    {
+     "name": "SSZPaper.second_order_energy_decomposition",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Quadrat-Ergaenzung waveEnergy = (u-av)^2 + (1-a^2)v^2, den Baustein der Stabilitaetsanalyse."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Energieinvariante fuer das gekoppelte Zwei-Zweig-System (Vektorrekursion) und deren Nichtnegativitaet; in Lean nur skalare Invarianten."
+  },
+  {
+   "id": "D032-C021",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 58,
+    "zeile_bis": 61,
+    "marke": "Abschnitt 2, akustische omega^2-Entwicklung"
+   },
+   "zitat": "Im akustischen Zweig folgt \\[ \\omega^2/v_c^2=|k|^2+h^2\\left(\\frac{r^2|k|^4}{12}-\\frac{M_4}{4}\\right)+O(h^4|k|^6). \\]",
+   "aussage": "Behauptung: Im akustischen Zweig gilt die Entwicklung omega^2/v_c^2 = |k|^2 + h^2 (r^2|k|^4/12 - M_4/4) + O(h^4|k|^6).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Folgt' ohne Schritte: die Kombination der raeumlichen Entwicklung C012 mit der sin^2-Relation C017 (Inversion der sin-Funktion) ist nicht ausgefuehrt; beide Inputs sind selbst nur behauptet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Inversion der Dispersionsrelation (arcsin-Reihe) kombiniert mit der raeumlichen Entwicklung; kein Lean-Satz deckt diesen Schritt."
+  },
+  {
+   "id": "D032-C022",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 62,
+    "marke": "Abschnitt 2, begruendender Nebensatz (M4-Untergrenze)"
+   },
+   "zitat": "Da $M_4(e)\\ge1/9$ für Einheitsvektoren, bleibt der führende Korrekturterm bei strikter CFL-Stabilität negativ.",
+   "aussage": "Behauptung des begruenden Nebensatzes mit eigenem Gehalt: Fuer alle Einheitsvektoren e gilt M_4(e) >= 1/9 (Untergrenze des vierten Tetraedermoments).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Untergrenze wird benannt, aber im Manuskript nirgends hergeleitet (keine Abschaetzung der vier Projektionsquadrate). Nachgerechnet habe ich sie; das aendert den Status nicht.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.Angular.raw_moment_four_lower",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean beweist fuer alle x,y,z mit x^2+y^2+z^2=1: 1 <= rawMoment 4 x y z. Nach der im Moduldocstring dokumentierten Normierung (M_4 = rawMoment 4 / 9, da die unnormalisierten Richtungen Faktor sqrt(3) tragen) ist das exakt dieselbe Aussage wie M_4(e) >= 1/9 fuer alle Einheitsvektoren; gleicher Inhalt, gleiche Staerke, kernelgeprueft."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "voraussetzungen": [
+    "e Einheitsvektor in R^3"
+   ]
+  },
+  {
+   "id": "D032-C023",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 62,
+    "marke": "Abschnitt 2, Schlusssatz Negativitaet"
+   },
+   "zitat": "Da $M_4(e)\\ge1/9$ für Einheitsvektoren, bleibt der führende Korrekturterm bei strikter CFL-Stabilität negativ.",
+   "aussage": "Behauptung: Unter strikter CFL-Stabilitaet (r < 1/sqrt(3), also r^2 < 1/3) ist der fuehrende Korrekturterm h^2(r^2|k|^4/12 - M_4/4) negativ; mit M_4(k) = |k|^4 M_4(e) laeuft das auf r^2/12 < M_4(e)/4 hinaus.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Die Aussage ruht auf der nur behaupteten Entwicklung C021 (aus der sie ihren Korrekturterm liest) und auf der im Manuskript unbewiesenen Untergrenze C022; der Zusammenschluss selbst (r^2/12 < 1/36 <= M_4(e)/4) ist unmittelbare Buchfuehrung.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.leading_dispersion_negative",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean beweist fuer alle reellen r2, m4: r2 < 1/3 und 1/9 <= m4 impliziert r2/12 - m4/4 < 0. Das ist exakt der Manuskriptschluss mit r2 = r^2 und m4 = M_4(e); der Faktor |k|^4 ist positive Buchfuehrung. Gleiche Voraussetzungen, gleiche Konklusion, kernelgeprueft."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D032-C021",
+    "D032-C022"
+   ],
+   "voraussetzungen": [
+    "r < 1/sqrt(3) (strikte CFL-Stabilität)",
+    "M_4(e) >= 1/9 für Einheitsvektoren"
+   ]
+  },
+  {
+   "id": "D032-C024",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 62,
+    "marke": "Abschnitt 2, Abgrenzung des No-Go"
+   },
+   "zitat": "Das No-Go betrifft diese Zeitregel und diesen Stencil, nicht beliebige SSZ-Modelle.",
+   "aussage": "Abgrenzung: Das negative Resultat (CFL-Korrekturterm) betrifft nur die hier gewaehlte Leapfrog-Zeitregel und diesen raeumlichen Stencil, nicht beliebige SSZ-Modelle.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungssatz ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C025",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 64,
+    "zeile_bis": 64,
+    "marke": "Abschnitt 2, benannter Satz (Kontinuumssatz)"
+   },
+   "zitat": "\\textbf{Satz.} Auf einem festen kompatiblen periodischen Torus, für endlich viele feste Fouriermoden, festes $0<r<1/\\sqrt3$ und akustisch präparierte Zweischrittdaten konvergiert der Fourierinterpolant der diskreten Entwicklung an Gitterzeiten auf $[0,T]$ in jeder festen $H^s$-Norm mit Fehler $O(h^2)$ zur Wellengleichung $u_{tt}=v_c^2\\Delta u$.",
+   "aussage": "Satz: Auf festem kompatiblem periodischen Torus konvergiert fuer endlich viele feste Fouriermoden, festes 0 < r < 1/sqrt(3) und akustisch praeparierte Zweischrittdaten der Fourierinterpolant der diskreten Loesung an Gitterzeiten auf [0,T] in jeder festen H^s-Norm mit Fehler O(h^2) zur Loesung der Wellengleichung u_tt = v_c^2 Delta u.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der mitgelieferte Beweis ist eine Skizze: Die Modenentwicklung omega_h = v_c|k| + O(h^2) ruht auf der unbewiesenen Dispersion (C012/C017); die zentrale Normabschaetzung wird nur behauptet ('liefert die Normabschaetzung'); der Uebergang von der diskreten Summe zum Interpolanten wird nicht gefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formalisierung: Torus und Modenraum, Fourierinterpolant, Frequenzabschaetzung beider Zweige, Lipschitz-Argument in omega_h, endliche Summenabschaetzung und Konvergenzrate O(h^2) in H^s; das DiamondV11-Modul schliesst diese analytische Konvergenz laut eigenem Kommentar ausdruecklich nicht."
+  },
+  {
+   "id": "D032-C026",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 66,
+    "marke": "Abschnitt 2, Beweispfeiler Frequenz und Modenform"
+   },
+   "zitat": "Für jede Nichtnullmode gilt $\\omega_h=v_c|k|+O(h^2)$. Die präparierten Moden haben Form $A_k\\cos(\\omega_h t)+B_k\\sin(\\omega_h t)/\\omega_h$. Beide Zeitfunktionen sind auf $[0,T]$ lokal Lipschitz in $\\omega_h$.",
+   "aussage": "Behauptungen aus dem Beweis: (a) Fuer jede Nichtnullmode gilt omega_h = v_c|k| + O(h^2); (b) die praeparierten Moden haben die Form A_k cos(omega_h t) + B_k sin(omega_h t)/omega_h; (c) beide Zeitfunktionen sind auf [0,T] lokal Lipschitz in omega_h.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: (a) folgt nur durch Wurzelziehen aus der Dispersion C012 (die selbst unbewiesen ist); (b) ist die Loesungsdarstellung der Leapfrog-Rekursion, ohne Verifikation an der zweifrequentigen Rekursion angegeben; (c) ist Buchfuehrung nach (a), aber (a) ist nicht bewiesen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Frequenzentwicklung aus der Dispersionsrelation und Loesungsdarstellung der Moden; beide Schritte existieren nicht im Replay-Typprotokoll.",
+   "haengt_ab": [
+    "D032-C012",
+    "D032-C017"
+   ]
+  },
+  {
+   "id": "D032-C027",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 66,
+    "marke": "Abschnitt 2, Beweiskern Normabschaetzung"
+   },
+   "zitat": "Die gewichtete endliche Fourier-Summe liefert die Normabschätzung.",
+   "aussage": "Behauptung (Beweiskern des Kontinuumssatzes): Die gewichtete endliche Fourier-Summe der Modenfehler liefert die H^s-Normabschaetzung mit Fehler O(h^2).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der einzige Schritt, der die Konvergenzrate traegt, wird nur behauptet; weder die Gewichte noch die Abschaetzung (Summation der Modenfehler in H^s) sind ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Summenabschaetzung: Fehlerterm je Mode, Gewichtung, Hochsummieren in H^s mit Rate O(h^2); im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 66,
+    "marke": "Abschnitt 2, Argument-Phase"
+   },
+   "zitat": "Wegen $M_1=0$ ist $\\arg S=O(h^3)$, der Untergitter-Eigenvektor verursacht keinen Ordnungsverlust.",
+   "aussage": "Behauptung: Wegen M_1 = 0 gilt arg S(k) = O(h^3), daher verursacht der Untergitter-Eigenvektor keinen Ordnungsverlust in der Konvergenz.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Die Aussage ruht auf der Entwicklung C011 (Im S/4 = O(h^3), Re S/4 nahe 1), aus der arg S = Im/Re = O(h^3) unmittelbar folgt; C011 ist selbst nur behauptet. Der Ordnungsverlust-Schluss (Eigenvektor-Effekt hoehere Ordnung) wird nicht ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.Angular.raw_moment_one",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Eingabe M_1 = 0 (nach Normierung exakt); die Phasenbehauptung und der Ordnungsverlust-Schluss fehlen in Lean."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Phasenabschaetzung arg S = O(h^3) aus den Reihen und deren Konsequenz fuer die Eigenvektorzerlegung; nur die Eingabe M_1 = 0 ist in Lean bewiesen.",
+   "haengt_ab": [
+    "D032-C010",
+    "D032-C011"
+   ]
+  },
+  {
+   "id": "D032-C029",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 66,
+    "marke": "Abschnitt 2, Nullmodus exakt"
+   },
+   "zitat": "Der Nullmodus ist exakt.",
+   "aussage": "Behauptung: Der Nullmodus (k = 0) wird durch das diskrete Verfahren exakt (fehlerfrei) reproduziert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; die Verifikation (k=0-Loesung des Verfahrens entspricht exakt der Wellengleichungsloesung) ist nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Behandlung des k=0-Modus beider Zweige und Fehleridentitaet Null; im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C030",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 68,
+    "zeile_bis": 68,
+    "marke": "Abschnitt 2, Ausschlusssatz"
+   },
+   "zitat": "Nicht bewiesen sind beliebige hochfrequente Daten, dynamische Koeffizienten und allgemeine Homogenisierung.",
+   "aussage": "Ausschlusssatz: Der Kontinuumssatz deckt ausdruecklich nicht beliebige hochfrequente Daten, dynamische Koeffizienten und allgemeine Homogenisierung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungs- und Ausschlusssatz; benennt Grenzen des Resultats C025 ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 71,
+    "zeile_bis": 71,
+    "marke": "Abschnitt 3, Verschiebung und Kuboktaeder"
+   },
+   "zitat": "Nach zwei Schritten ist die räumliche Verschiebung $h(n_i-n_j)$. Ihre konvexe Hülle ist ein Kuboktaeder.",
+   "aussage": "Behauptung: Nach zwei Zeitschritten ist die moegliche raeumliche Verschiebung h(n_i - n_j) (Differenzen der vier Richtungen); die konvexe Huelle dieser Verschiebungen ist ein Kuboktaeder.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet: weder die Verschiebungsbehauptung (aus der Zwei-Schritt-Dynamik) noch die Kuboktaeder-Huelle (zwoelf Ecken) werden gezeigt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Zwei-Schritt-Analyse der zulaessigen Verschiebungen und Konvexhuellenberechnung (Kuboktaeder); im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C032",
+   "art": "NOTATION",
+   "fundstelle": {
+    "zeile_von": 71,
+    "zeile_bis": 71,
+    "marke": "Abschnitt 3, Notation p, q, s"
+   },
+   "zitat": "Für eine Einheitsrichtung $e$ seien $p\\ge q\\ge s\\ge0$ die sortierten Beträge ihrer drei Koordinaten.",
+   "aussage": "Notation: Fuer eine Einheitsrichtung e sind p >= q >= s >= 0 die fallend sortierten Betraege der drei Koordinaten von e.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Reine Festlegung der Schreibweise; keine beweisfaehige Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C033",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 71,
+    "zeile_bis": 75,
+    "marke": "Abschnitt 3, Deprojektionsgrenze"
+   },
+   "zitat": "Die scharfe asymptotische geometrische Projektionsgrenze ist \\[ v_{\\mathrm{dep}}(e)=\\frac{h}{2\\Delta t}(\\max_j e\\cdot n_j-\\min_j e\\cdot n_j) =\\frac{h}{\\sqrt3\\Delta t}(p+q). \\]",
+   "aussage": "Behauptung: Die scharfe asymptotische geometrische Projektionsgrenze ist v_dep(e) = (h/2 Delta t)(max_j e.n_j - min_j e.n_j) = (h/(sqrt(3) Delta t))(p+q); beide Gleichheiten werden behauptet, Schaerfe inklusive.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Keine Herleitung: Die Identifikation max-min mit der Zwei-Schritt-Verschiebungsprojektion und die Koordinatenidentitaet max_j e.n_j - min_j e.n_j = 2(p+q)/sqrt(3) sind nicht ausgefuehrt; 'scharf' bleibt unbelegt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.tetra_front_projection",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Frontprojektionsrechnung 4*(3*c*t/(4*sqrt(3))) = sqrt(3)*c*t; verwandte Vier-Nachbarn-Geometrie mit demselben sqrt(3)-Faktor, aber andere Groesse (Frontgeschwindigkeit statt v_dep)."
+    },
+    {
+     "name": "SSZPaper.tetra_front_exceeds_continuum",
+     "beziehung": "PART",
+     "erklaerung": "Belegt c*t < sqrt(3)*c*t, die Front-Ueberhingung; Vorueberlegung zur Geometrie, nicht die v_dep-Formel."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Bestimmung des Projektionsmaximums der Tetraederrichtungen und Identitaet mit den sortierten Koordinatenbeträgen plus Schaerfenachweis; in Lean nur verwandte Frontprojektionssaetze."
+  },
+  {
+   "id": "D032-C034",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 76,
+    "zeile_bis": 79,
+    "marke": "Abschnitt 3, Doppelabschaetzung p+q"
+   },
+   "zitat": "Aus $p^2+q^2+s^2=1$ folgt $1\\le p+q\\le\\sqrt2$: für die Untergrenze nutze $2pq\\ge s^2$, für die Obergrenze Cauchy--Schwarz. Also",
+   "aussage": "Behauptung: Aus p^2+q^2+s^2=1 folgt 1 <= p+q <= sqrt(2); als Beweisweg werden benannt: Untergrenze via 2pq >= s^2, Obergrenze via Cauchy-Schwarz.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Die Untergrenze ist nur hergeleitet, wenn die Ungleichung 2pq >= s^2 gilt; diese wird im Manuskript benannt, aber nicht bewiesen (sie folgt z. B. aus s^2 <= q^2 <= pq). Die Obergrenze ist Cauchy-Schwarz plus Buchfuehrung ((p+q)^2 <= 2(p^2+q^2) <= 2). Die Gesamtbehauptung ist damit nur unter der unbewiesenen Ungleichung gesichert.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.front_lower_square",
+     "beziehung": "PART",
+     "erklaerung": "Beweist exakt die konditionale Untergrenze 1 <= (p+q)^2 unter s^2 <= 2pq und p^2+q^2+s^2=1; deckt aber nur eine der beiden Grenzen der Doppelabschaetzung."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.front_upper_square",
+     "beziehung": "PART",
+     "erklaerung": "Beweist die Obergrenze (p+q)^2 <= 2 unter p^2+q^2+s^2=1 (aequivalent zu p+q <= sqrt(2) bei p+q >= 0); deckt nur die zweite Grenze."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formaler Beweis der Ungleichung 2pq >= s^2 fuer sortierte Koordinatenbeträge von Einheitsvektoren und Zusammenfuehrung beider Grenzen in einem Satz; in Lean steht je Grenze ein Satz, aber nicht die Gesamtbehauptung."
+  },
+  {
+   "id": "D032-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 76,
+    "zeile_bis": 79,
+    "marke": "Abschnitt 3, Kegelabschaetzung der Reichweite"
+   },
+   "zitat": "Also \\[ \\frac1{\\sqrt3r}\\le \\frac{v_{\\mathrm{dep}}}{v_c}\\le\\frac{\\sqrt2}{\\sqrt3r}. \\]",
+   "aussage": "Behauptung: Es gilt 1/(sqrt(3) r) <= v_dep/v_c <= sqrt(2)/(sqrt(3) r) (Kegelabschaetzung der strukturellen Abhaengigkeitsreichweite).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Das Einsetzen von v_c = h*r/Delta t in C033 ist Buchfuehrung, aber C033 (v_dep-Formel) ist unbewiesen und C034 (Doppelabschaetzung) nur konditional; die Abschaetzung erbt beide Luecken.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.front_lower_square",
+     "beziehung": "PART",
+     "erklaerung": "Liefert die konditionale Untergrenze 1 <= p+q, die in die linke Seite der Kegelabschaetzung eingeht."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.front_upper_square",
+     "beziehung": "PART",
+     "erklaerung": "Liefert die Obergrenze p+q <= sqrt(2) fuer die rechte Seite."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formales Zusammensetzen von v_dep-Formel, p+q-Schranken und v_c = r*h/Delta t; die Schrankenbausteine sind in Lean vorhanden, das Zusammensetzen nicht.",
+   "haengt_ab": [
+    "D032-C033",
+    "D032-C034"
+   ]
+  },
+  {
+   "id": "D032-C036",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 80,
+    "zeile_bis": 80,
+    "marke": "Abschnitt 3, Deutung der Reichweite"
+   },
+   "zitat": "Der strukturelle Abhängigkeitsbereich ist bei strikter Stabilität größer als der effektive Wellenkegel. Das ist keine Aussage über beobachtbare Signalstärke oder reale Überlichtkommunikation.",
+   "aussage": "Deutung und Abgrenzung: Bei strikter Stabilitaet (r < 1/sqrt(3), untere Schranke > 1) liegt der strukturelle Abhaengigkeitsbereich ueber dem effektiven Wellenkegel; dies ist keine Aussage ueber beobachtbare Signalstaerke oder reale Ueberlichtkommunikation.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutung des Resultats C035 plus Abgrenzung; die zugehoerige Ungleichungskette ist in C035 erfasst.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C037",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 83,
+    "zeile_bis": 83,
+    "marke": "Abschnitt 3.1, gewichtete Groessen"
+   },
+   "zitat": "Für translationsinvariante Gewichte $b_j>0$, gleiche zeitliche Masse auf beiden Untergittern, setze $W=\\sum_j b_j$, $v=\\sum_j b_jn_j$, $S_b=\\sum_jb_je^{ih k\\cdot n_j}$.",
+   "aussage": "Definition: Fuer translationsinvariante Kantengewichte b_j > 0 und gleiche zeitliche Masse auf beiden Untergittern werden W = Summe b_j, v = Summe b_j n_j und S_b = Summe b_j e^{ih k . n_j} definiert.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, keines Beweises beduerftig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Gewichtete Fouriergroesse S_b und Momentenvektor v als Lean-Objekte; existieren nicht (DiamondV11 arbeitet nur mit skalaren Gewichten in konkreten Rechnungen)."
+  },
+  {
+   "id": "D032-C038",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 83,
+    "zeile_bis": 83,
+    "marke": "Abschnitt 3.1, gewichteter akustischer Zweig"
+   },
+   "zitat": "Der akustische Zweig ist $3(W-|S_b|)/(2h^2)$.",
+   "aussage": "Behauptung: Der akustische Zweig des gewichteten Operators ist Lambda_b,- = 3(W - |S_b|)/(2h^2).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; die gewichtete Spektralrechnung (2x2-Matrix mit Gewichten, akustischer Eigenwert) ist nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale gewichtete Spektralrechnung: Operator mit Gewichten b_j, Fouriermatrix, akustischer Eigenwert; im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C039",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 83,
+    "zeile_bis": 87,
+    "marke": "Abschnitt 3.1, Steifigkeitsmatrix"
+   },
+   "zitat": "Entwicklung von $|S_b|^2$ liefert \\[ \\Lambda_{b,-}=k^T Ck+O(h^2|k|^4),\\qquad \\boxed{C=\\frac34\\left(\\sum_j b_j n_jn_j^T-\\frac{vv^T}{W}\\right).} \\]",
+   "aussage": "Behauptung: Entwicklung von |S_b|^2 liefert Lambda_b,- = k^T C k + O(h^2|k|^4) mit der Steifigkeitsmatrix C = (3/4)(Summe_j b_j n_j n_j^T - v v^T/W).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Entwicklung liefert' ohne Schritte: die Reihenentwicklung von |S_b|^2 und das Zusammensetzen zur Matrixform sind nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Reihenentwicklung der gewichteten Betragsquadrate zu einer 3x3-Matrixform; kein Lean-Satz deckt Matrixrechnungen dieses Typs."
+  },
+  {
+   "id": "D032-C040",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 88,
+    "zeile_bis": 88,
+    "marke": "Abschnitt 3.1, Deutung Momentmatrix"
+   },
+   "zitat": "Die zweite Momentmatrix allein genügt somit nicht.",
+   "aussage": "Deutung: Aus C039 folgt, dass die zweite Momentmatrix allein die effektive Steifigkeit nicht festlegt (der Korrekturterm v v^T/W ist noetig).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutung des Resultats C039 ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C041",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 88,
+    "zeile_bis": 91,
+    "marke": "Abschnitt 3.1, Paarvarianzformel"
+   },
+   "zitat": "Die Paarvarianz-Identität liefert \\[ k^TCk=\\frac3{4W}\\sum_{i<j}b_i b_j\\,[k\\cdot(n_i-n_j)]^2. \\]",
+   "aussage": "Behauptung: Die Paarvarianz-Identitaet liefert k^T C k = (3/4W) Summe_{i<j} b_i b_j [k . (n_i - n_j)]^2.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Paarvarianz-Identitaet selbst wird nur namentlich benannt, nicht hingeschrieben oder bewiesen; der Schluss von ihr auf die k^T C k-Formel ist nicht ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.pair_variance_four",
+     "beziehung": "PART",
+     "erklaerung": "Beweist die Paarvarianz-Identitaet fuer vier Summanden: (Summe a)(Summe a x^2) - (Summe a x)^2 = Summe_{i<j} a_i a_j (x_i-x_j)^2; genau die im Manuskript nur benannte Identitaet, nicht aber der Schluss auf k^T C k."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formaler Schluss von der Paarvarianzidentitaet auf die Quadratform der Steifigkeitsmatrix (Einsetzen der Definitionen von C, W, v); die Identitaet selbst ist in Lean bewiesen, der Schluss nicht."
+  },
+  {
+   "id": "D032-C042",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 92,
+    "zeile_bis": 92,
+    "marke": "Abschnitt 3.1, positive Definitheit"
+   },
+   "zitat": "Wegen der drei unabhängigen Differenzen ist $C$ positiv definit.",
+   "aussage": "Behauptung: Wegen der drei unabhaengigen Differenzen n_i - n_4 ist die Steifigkeitsmatrix C positiv definit (die Paarvarianzformel verschwindet nur auf k = 0).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Die Nichtnegativitaet folgt aus der Paarvarianzformel C041 (nur behauptet), die positive Definitheit zusaetzlich aus der Unabhaengigkeit der Differenzen (C003, selbst nur behauptet); der Zusammenschluss (alle [k.(n_i-n_j)]^2 verschwinden nur fuer k = 0) ist nicht ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.pair_variance_four",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Nichtnegativitaetsstruktur (Summe von Quadraten) der Quadratform."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.tetra_difference_det_raw",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Unabhaengigkeit der Differenzen fuer die konkrete Koordinatenwahl (Determinante 16); nur Beispiel, keine allgemeine Aussage."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formaler Schluss: Paarvarianzformel >= 0 plus Unabhaengigkeitsaussage plus Vanishing-Kriterium; alle drei Bausteine fehlen oder sind in Lean nur teilweise vorhanden.",
+   "haengt_ab": [
+    "D032-C003",
+    "D032-C041"
+   ]
+  },
+  {
+   "id": "D032-C043",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 92,
+    "zeile_bis": 92,
+    "marke": "Abschnitt 3.1, Isotropie bei gleichen Gewichten"
+   },
+   "zitat": "Bei gleichen Gewichten $b_j=b$ gilt $C=bI$.",
+   "aussage": "Behauptung: Bei gleichen Gewichten b_j = b gilt C = bI (isotrope Steifigkeit).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Rechnung (Summe_j n_j n_j^T = (4/3)I und v = b Summe n_j = 0, also C = (3/4)(b*(4/3)I - 0) = bI) ist im Manuskript nicht ausgefuehrt; die benoetigte Isotropie der Momentensumme wird nicht benannt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.isotropic_weighted_raw",
+     "beziehung": "PART",
+     "erklaerung": "Beweist b*((x+y+z)^2+...)/4 = b*(x^2+y^2+z^2): die Isotropie der gewichteten Quadratform bei gleichen Gewichten in skalaren Koordinaten; belegt die Konsequenz C=bI auf Formebene, nicht die Matrixrechnung."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Auswertung der Momentensumme der normierten Tetraederrichtungen (Summe n_j n_j^T = (4/3)I) und Einsetzen in die C-Formel; in Lean nur die skalare Isotropieform."
+  },
+  {
+   "id": "D032-C044",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 92,
+    "zeile_bis": 92,
+    "marke": "Abschnitt 3.1, akustischer Kegel"
+   },
+   "zitat": "Der akustische Kegel ist $-a\\xi_0^2+\\xi^TC\\xi=0$.",
+   "aussage": "Definition: Der akustische Kegel des Modells ist die Nullmenge -a xi_0^2 + xi^T C xi = 0 (a zeitliche Masse, C Steifigkeitsmatrix).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, keines Beweises beduerftig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Kegelobjekt mit Metrik (a, C) in Lean; existiert nicht (die MetricV9-Kegelgroessen gehoeren zu einem anderen Modell)."
+  },
+  {
+   "id": "D032-C045",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 92,
+    "zeile_bis": 92,
+    "marke": "Abschnitt 3.1, Verweis auf V10-Rekonstruktion"
+   },
+   "zitat": "Unter der zusätzlichen absolut normierten Dichteannahme kann die V10-Rekonstruktion angewendet werden.",
+   "aussage": "Bedingter Verweis: Unter einer zusaetzlich zu treffenden absolut normierten Dichteannahme ist die V10-Metrikrekonstruktion anwendbar.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Bedingter Verweis auf ein anderes Manuskript ohne eigene mathematische Behauptung; die genannte Annahme wird hier nicht formuliert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C046",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 95,
+    "marke": "Abschnitt 3.2, quadratische Relaxation"
+   },
+   "zitat": "Sei $b_j=b+\\epsilon d_j$. Weil $\\sum n_j=0$, ist der Relaxationsterm quadratisch in $\\epsilon$.",
+   "aussage": "Behauptung: Fuer die Stoerung b_j = b + eps d_j ist der Relaxationsterm (Beitrag von |S_b| zum akustischen Zweig) quadratisch in eps, und zwar weil Summe_j n_j = 0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der Schluss 'weil Summe n_j = 0' wird nicht ausgefuehrt: das Ausmultiplizieren von S_b und das Wegfallen der linearen eps-Terme fehlen; Summe n_j = 0 selbst ist unbewiesen (nur in C010 als M_1 = 0 aequivalent formal belegt).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.Angular.raw_moment_one",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die Eingabe Summe n_j = 0 (aequivalent zu M_1 = 0 nach Normierung)."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.relaxation_quadratic",
+     "beziehung": "PART",
+     "erklaerung": "Belegt die elementare eps-Struktur (eps*v)*(eps*w) = eps^2*v*w; nur der algebraische Baustein der Quadratsetzung."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Entwicklung von S_b in eps mit Wegfallen der ersten Ordnung via Summe n_j = 0; in Lean nur elementare Bausteine."
+  },
+  {
+   "id": "D032-C047",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 95,
+    "marke": "Abschnitt 3.2, lineare Störung von C"
+   },
+   "zitat": "Die lineare Störung ist $\\delta C=\\frac34\\sum_jd_jn_jn_j^T$. Ihre drei Diagonalen sind identisch, jeweils $\\sum d_j/4$.",
+   "aussage": "Behauptung: Die lineare Stoerung der Steifigkeitsmatrix ist delta C = (3/4) Summe_j d_j n_j n_j^T; ihre drei Diagonaleintraege sind identisch und jeweils Summe d_j / 4.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet: die Differentiation von C nach eps (aus C039, selbst unbewiesen) und die Diagonalenauswertung an den Tetraederrichtungen sind nicht ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.weighted_diagonal_raw",
+     "beziehung": "PART",
+     "erklaerung": "Beweist (a*1^2+b*1^2+c*(-1)^2+d*(-1)^2)/4 = (a+b+c+d)/4: die Diagonalauswertung der vier ±1-Richtungen; konkret, nicht die allgemeine delta C-Ableitung."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.cross_weight_witness",
+     "beziehung": "PART",
+     "erklaerung": "Beweist fuer die d-Richtung: (d-(-d)-(-d)+d)/4 = d und d+(-d)+(-d)+d = 0, ein konkreter Kreuzterm-Witness der Stoerungsgeometrie."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Differentiation der C-Formel und Diagonalenauswertung; in Lean nur die konkrete Diagonalrechnung fuer ±1-Koordinaten."
+  },
+  {
+   "id": "D032-C048",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 95,
+    "marke": "Abschnitt 3.2, Rotation erzeugt keine lineare Störung"
+   },
+   "zitat": "Auch eine infinitesimale gemeinsame Rotation erzeugt aus $C=bI$ keine lineare Störung.",
+   "aussage": "Behauptung: Eine infinitesimale gemeinsame Rotation der vier Richtungen erzeugt aus C = bI keine lineare Stoerung erster Ordnung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; die Rechnung (Rotation der Richtungen, Entwicklung von C erster Ordnung) ist nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Rotationsanalyse: parametrisierte Richtungen, Entwicklung von C erster Ordnung, Verschwinden des linearen Terms; im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C049",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 95,
+    "marke": "Abschnitt 3.2, Plus-Polarisation fehlt"
+   },
+   "zitat": "Daher fehlt für eine Welle entlang $z$ die Plus-Polarisation $\\delta C_{xx}=-\\delta C_{yy}\\ne0$. Ein xy-Scherterm ist darstellbar.",
+   "aussage": "Behauptung: Fuer eine Welle entlang z fehlt die Plus-Polarisation: die benoetigte Bedingung delta C_xx = -delta C_yy mit delta C_xx != 0 ist nicht erreichbar (aus den gleichen Diagonalen folgt delta C_xx = delta C_yy, also delta C_xx = 0); ein xy-Scherterm ist dagegen darstellbar.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Daher' ohne Schritte: Der Schluss (aus gleichen Diagonalen und geforderter antisymmetrischer Paarung folgt Verschwinden) ist nicht ausgefuehrt; die Darstellbarkeit des Scherterms wird nicht gezeigt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.plus_obstruction",
+     "beziehung": "PART",
+     "erklaerung": "Beweist den Kernschluss x = y und x = -y impliziert x = 0: genau die Obstruktionsarithmetik (gleiche Diagonalen schliessen die Plus-Paarung aus); die Polarisationssituation selbst ist nicht formalisiert."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Polarisationsanalyse: Zielpaarung delta C_xx = -delta C_yy != 0 fuer z-Welle, Unmoeglichkeitsbeweis aus der Diagonalstruktur, Scherterm-Konstruktion; in Lean nur der algebraische Kernschluss."
+  },
+  {
+   "id": "D032-C050",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 95,
+    "marke": "Abschnitt 3.2, Reparaturansaetze scheitern"
+   },
+   "zitat": "Konforme Skalierung und lineare Metrikrekonstruktion beheben diese Obstruktion nicht.",
+   "aussage": "Behauptung: Konforme Skalierung und lineare Metrikrekonstruktion beheben die Polarisationsobstruktion nicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; fuer beide Reparaturwege fehlen die Rechnungen (Verhalten von C bzw. des Kegels unter konformer Skalierung; unter linearer Metrikrekonstruktion).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Behandlung beider Reparaturwege: Transformationsverhalten der Steifigkeit unter konformer Skalierung und unter linearer Metrikrekonstruktion mit Polarisationskriterium; im Replay-Typprotokoll existiert nur ein entfernter Skalierungsbaustein (MetricV9.cone_conformal_invariance, Skalierungsinvarianz einer Kegelnullmenge), der die Aussage nicht deckt."
+  },
+  {
+   "id": "D032-C051",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 95,
+    "marke": "Abschnitt 3.2, Haupt-No-Go des Vier-Gewichte-Modells"
+   },
+   "zitat": "Das fest orientierte Vier-Gewichte-Modell genügt nicht für beide tensorförmigen Polarisationsfreiheitsgrade der ART.",
+   "aussage": "Behauptung (Hauptresultat des Abschnitts): Das fest orientierte Vier-Gewichte-Modell genuegt nicht fuer beide tensorfoermigen Polarisationsfreiheitsgrade der ART (Plus- und Kreuzpolarisation).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Das Resultat ruht auf den nur behaupteten Schritten C046-C050 (quadratische Relaxation, gleiche Diagonalen, Rotationsinvarianz, fehlende Plus-Polarisation, scheiternde Reparaturen); kein Schritt davon ist im Manuskript hergeleitet.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.plus_obstruction",
+     "beziehung": "PART",
+     "erklaerung": "Belegt den algebraischen Kern (Gleichheit plus Entgegengesetztheit erzwingt Null), auf dem die Plus-Polarisationsobstruktion beruht."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formales No-Go: Modellraum der Vier-Gewichte-Matrizen, Polarisationskriterien beider ART-Moden, Unmoeglichkeitsbeweis; in Lean nur der algebraische Obstruktionskern.",
+   "haengt_ab": [
+    "D032-C046",
+    "D032-C047",
+    "D032-C048",
+    "D032-C049",
+    "D032-C050"
+   ]
+  },
+  {
+   "id": "D032-C052",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 98,
+    "zeile_bis": 98,
+    "marke": "Abschnitt 4, Modellsetup Rueckkopplung"
+   },
+   "zitat": "Auf einem festen endlichen ungerichteten Diamantgraphen verwende die zeitliche Koordinate $x^0$ als Zeit und $C_h=3/(2h^2)$. Setze $a_x=e^{q_x}$, $b_e=e^{s_e}$, $M_q,M_s>0$, und wähle ein zeitunabhängiges $C^2$-Potential $V(q,s)\\ge0$.",
+   "aussage": "Modelldefinition: Auf festem endlichen ungerichtetem Diamantgraphen wird x^0 als Zeit und C_h = 3/(2h^2) verwendet; Koeffizientenfelder a_x = e^{q_x}, b_e = e^{s_e}, positive Massen M_q, M_s und ein zeitunabhaengiges C^2-Potential V(q,s) >= 0 werden gesetzt.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition (Modellwahl), keines Beweises beduerftig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Diamantgraph als Lean-Datentyp und das Koeffizientensystem (a_x, b_e, Potential) existieren nicht in Lean."
+  },
+  {
+   "id": "D032-C053",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 98,
+    "zeile_bis": 102,
+    "marke": "Abschnitt 4, Lagrangefunktion"
+   },
+   "zitat": "Für reelle Materiefelder $u$ lautet eine gemeinsame Lagrangefunktion \\begin{align*} L={}&\\tfrac12\\sum_x a_x\\dot u_x^2-\\tfrac{C_h}2\\sum_{e=\\{x,y\\}}b_e(u_x-u_y)^2\\\\ &+\\tfrac{M_q}2\\sum_x\\dot q_x^2+\\tfrac{M_s}2\\sum_e\\dot s_e^2-V(q,s). \\end{align*}",
+   "aussage": "Definition: Die gemeinsame Lagrangefunktion fuer reelle Materiefelder u ist L = 1/2 Summe a_x udot^2 - (C_h/2) Summe_Kanten b_e (u_x-u_y)^2 + (M_q/2) Summe qdot^2 + (M_s/2) Summe sdot^2 - V(q,s).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, keines Beweises beduerftig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Die Lagrangefunktion als Lean-Objekt (Feld ueber Graphknoten und Kanten) existiert nicht."
+  },
+  {
+   "id": "D032-C054",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 103,
+    "zeile_bis": 108,
+    "marke": "Abschnitt 4, ODE-Dynamik"
+   },
+   "zitat": "\\textbf{Variation aller drei Variablen} ergibt die geschlossene ODE-Dynamik \\begin{align*} \\frac{\\dd}{\\dd t}(a_x\\dot u_x)+C_h\\sum_{y\\sim x}b_{xy}(u_x-u_y)&=0,\\\\ M_q\\ddot q_x&=\\tfrac12a_x\\dot u_x^2-V_{q_x},\\\\ M_s\\ddot s_e&=-\\tfrac{C_h}2b_e(u_x-u_y)^2-V_{s_e}. \\end{align*}",
+   "aussage": "Behauptung: Variation aller drei Variablen (u, q, s) liefert das geschlossene ODE-System: d/dt(a_x udot_x) + C_h Summe b_{xy}(u_x-u_y) = 0; M_q qddot_x = (1/2) a_x udot_x^2 - V_{q_x}; M_s sddot_e = -(C_h/2) b_e (u_x-u_y)^2 - V_{s_e}.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Variation ... ergibt' ohne Rechnung: die Euler-Lagrange-Ableitungen (insbesondere die Abhaengigkeit von b_e von Kante e und die Potentialgradienten) sind nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Euler-Lagrange-Herleitung fuer die drei Feldfamilien auf dem Graphen; im Replay-Typprotokoll existieren keine Variationsrechnungen (SSZVariationalLogic behandelt nur Infima und Minimierer abstrakt)."
+  },
+  {
+   "id": "D032-C055",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 109,
+    "zeile_bis": 109,
+    "marke": "Abschnitt 4, Deutung der Rueckwirkung"
+   },
+   "zitat": "Die Zeit- und Raumkoeffizienten werden also selbst von Materiequellen verändert. Ihre Veränderung wirkt auf die Ausbreitung der Materie zurück.",
+   "aussage": "Deutung: Die ODE-Dynamik besagt, dass Zeit- und Raumkoeffizienten von Materiequellen veraendert werden und ihre Veraenderung auf die Materieausbreitung zurueckwirkt (Rueckkopplungskreis).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutung des ODE-Systems C054 ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C056",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 109,
+    "zeile_bis": 113,
+    "marke": "Abschnitt 4, erhaltene Energie"
+   },
+   "zitat": "Aus Zeittranslationssymmetrie folgt die exakt erhaltene Energie \\begin{align*} E={}&\\tfrac12\\sum_x a_x\\dot u_x^2+\\tfrac{C_h}2\\sum_e b_e(u_x-u_y)^2\\\\ &+\\tfrac{M_q}2\\sum_x\\dot q_x^2+\\tfrac{M_s}2\\sum_e\\dot s_e^2+V(q,s)\\ge0. \\end{align*}",
+   "aussage": "Behauptung: Aus Zeittranslationssymmetrie folgt, dass E = 1/2 Summe a_x udot^2 + (C_h/2) Summe b_e (u_x-u_y)^2 + (M_q/2) Summe qdot^2 + (M_s/2) Summe sdot^2 + V(q,s) exakt erhalten und E >= 0 ist.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der Noether-Schluss ('aus Zeittranslationssymmetrie') wird nicht ausgefuehrt; die zugehoerige Bilanzrechnung steht nur als Ergebnisformel ohne Zwischenschritte (siehe C057); die Nichtnegativitaet ist Buchfuehrung (a_x, b_e > 0, V >= 0), die Erhaltung selbst bleibt unbelegt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.total_exchange_zero",
+     "beziehung": "PART",
+     "erklaerung": "Belegt den Bilanzschluss in Reinform: em = -A+B und ec = A-B ergeben em+ec = 0 (die Aufhebung der beiden Aenderungsraten); nicht die Herleitung der Raten."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Energiebilanz: d/dt aller fuenf Energieterme, Einsetzen des ODE-Systems, Kuerzen und Schluss auf E konstant; in Lean nur einzelne Substitutionsschritte."
+  },
+  {
+   "id": "D032-C057",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 114,
+    "zeile_bis": 118,
+    "marke": "Abschnitt 4, Energiebilanz"
+   },
+   "zitat": "Direkte Kontrolle der Energiebilanz: \\[ \\dot E_m=-\\tfrac12\\sum_x\\dot a_x\\dot u_x^2+\\tfrac{C_h}2\\sum_e\\dot b_e(u_x-u_y)^2, \\qquad \\dot E_{\\rm coeff}=-\\dot E_m. \\]",
+   "aussage": "Behauptung: Direkte Kontrolle der Energiebilanz liefert Edot_m = -(1/2) Summe adot_x udot_x^2 + (C_h/2) Summe bdot_e (u_x-u_y)^2 und Edot_coeff = -Edot_m.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'Direkte Kontrolle' ohne ausgefuehrte Substitutionen: d/dt der Materieenergie und Einsetzen der ODEs (die die eigentliche Rechnung traegt) fehlen; nur die Ergebnisformeln stehen. Nachgerechnet habe ich die Bilanz aus C054; das aendert den Status nicht.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.DiamondV11.matter_exchange",
+     "beziehung": "PART",
+     "erklaerung": "Beweist den Substitutionsschritt des Materieanteils: aus a*udot + adot*u = -f folgt adot*u^2/2 + a*u*udot + f*u = -adot*u^2/2; ein Baustein der Bilanzrechnung."
+    },
+    {
+     "name": "SSZPaper.DiamondV11.coefficient_exchange",
+     "beziehung": "PART",
+     "erklaerung": "Beweist den analogen Substitutionsschritt des q-Anteils: aus M*qddot = a*u^2/2 - Vq folgt M*qdot*qddot + Vq*qdot = a*qdot*u^2/2."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Differentiation der Energieanteile und Substitution der ODE-Terme; in Lean sind einzelne Substitutionsschritte bewiesen, nicht die Bilanz selbst.",
+   "haengt_ab": [
+    "D032-C054"
+   ]
+  },
+  {
+   "id": "D032-C058",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 119,
+    "zeile_bis": 119,
+    "marke": "Abschnitt 4, Globale Existenz"
+   },
+   "zitat": "\\textbf{Globale Existenz auf dem endlichen Graphen.} Für ein koerzives Potential, beispielsweise $V=(\\kappa_q\\|q\\|^2+\\kappa_s\\|s\\|^2)/2$ mit $\\kappa_q,\\kappa_s>0$, kontrolliert $E$ die Koeffizientenfelder und deren Geschwindigkeiten. Die Exponentialgewichte bleiben positiv und gleichmäßig beschränkt, also ist auch $\\dot u$ beschränkt. Auf jedem endlichen Zeitintervall bleibt $u$ beschränkt. Der lokale ODE-Fortsetzungssatz liefert globale Existenz. Die Konstanten sind gitterabhängig.",
+   "aussage": "Satz: Fuer koerzives Potential (beispielsweise V = (kappa_q ||q||^2 + kappa_s ||s||^2)/2 mit kappa_q, kappa_s > 0) existieren die Loesungen des ODE-Systems C054 auf dem endlichen Graphen global in der Zeit; E kontrolliert Koeffizientenfelder und Geschwindigkeiten, die Exponentialgewichte bleiben positiv und gleichmaessig beschraenkt, udot und u bleiben auf endlichen Intervallen beschraenkt; die Konstanten sind gitterabhaengig.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die Argumentationskette steht vollstaendig im Manuskript, jeder Schritt ist unmittelbare Buchfuehrung oder ein benanntes Standardresultat: (1) Koerzivitaet: E >= (M_q/2)||qdot||^2 + (M_s/2)||sdot||^2 + V(q,s), weil alle uebrigen Terme nichtnegativ sind (a_x, b_e > 0) — Weglassen nichtnegativer Terme; (2) q, s, qdot, sdot beschraenkt durch E — Umstellen; (3) a_x = e^{q_x}, b_e = e^{s_e} positiv und gleichmaessig beschraenkt, weil q beschraenkt — Monotonie der Exponentialfunktion; (4) udot beschraenkt aus (1/2)a_x udot^2 <= E und a_x >= c > 0 — Umstellen; (5) u beschraenkt auf endlichen Intervallen — Integration; (6) Fortsetzungssatz: die rechte Seite ist aus C^2-Potential und glatten Termen lokal Lipschitz-stabil, explosionsfrei nach (1)-(5) — benanntes Standardresultat. Gegenprobe: Ein Lesender muesste keinen eigenen fachlichen Schritt finden; die Lipschitzpruefung des Fortsetzungssatzes ist Standardtheorie fuer C^1-rechte Seiten.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formalisierung des ODE-Systems auf einem endlichen Graphen, Koerzivitaetsabschaetzung und Fortsetzungsargument in Lean; das ODE-System existiert dort nicht.",
+   "voraussetzungen": [
+    "koerzives Potential V(q,s) >= 0",
+    "endlicher ungerichteter Diamantgraph",
+    "reelle Anfangsdaten"
+   ]
+  },
+  {
+   "id": "D032-C059",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 121,
+    "zeile_bis": 121,
+    "marke": "Abschnitt 4, Grenze des Resultats"
+   },
+   "zitat": "Dies ist ein konstruktiver mathematischer Rückkopplungskreis, keine aus Wellenphasensegmenten hergeleitete Gravitation. Die Koeffizienteninertien und das Potential sind gewählte neue Modellparameter. Die positive Gesamtenergie beweist keine relativistische Kausalität, keine universelle Kopplung und keinen kovarianten Kontinuumslimes. Insbesondere fehlen Newton-Konstante und vollständige tensorielle Freiheitsgrade.",
+   "aussage": "Abgrenzung: Der Rueckkopplungskreis ist konstruktive Mathematik, keine aus Wellenphasensegmenten hergeleitete Gravitation; Koeffizienteninertien und Potential sind neue Modellparameter; die positive Gesamtenergie beweist keine relativistische Kausalitaet, keine universelle Kopplung, keinen kovarianten Kontinuumslimes; Newton-Konstante und vollstaendige tensorielle Freiheitsgrade fehlen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungs- und Einordnungssatz ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C060",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 124,
+    "zeile_bis": 124,
+    "marke": "Abschnitt 5, Kegelkriterium"
+   },
+   "zitat": "Zwei reversible Materiefelder auf demselben Graphen können verschiedene positive Koeffizienten $(a_i,b_i)$ besitzen. Ihre isotropen Kegel sind verschieden, wenn $b_1/a_1\\ne b_2/a_2$.",
+   "aussage": "Behauptungen: Zwei reversible Materiefelder auf demselben Graphen koennen verschiedene positive Koeffizienten (a_i, b_i) besitzen; ihre isotropen Kegel sind verschieden, wenn b_1/a_1 != b_2/a_2.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Kegelrechnung fehlt: Aus dem isotropen Kegel (a_i xi_0^2 = b_i |xi|^2, d. h. C = b_i I nach C043, das selbst nur behauptet ist) folgt die Kegelverschiedenheit nur bei verschiedenem b/a; weder die Kegelgeschwindigkeit sqrt(b/a) noch die Koppelung an C043 werden ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.TraversalV10.density_common_factor_cone",
+     "beziehung": "PART",
+     "erklaerung": "Beweist (z*b)/(z*a) = b/a: gemeinsame Faktoren heben sich im Kegelverhaeltnis; Baustein des Vergleichs."
+    },
+    {
+     "name": "SSZPaper.TraversalV10.density_cone_identity",
+     "beziehung": "PART",
+     "erklaerung": "Beweist b/a = A^2/C^2 unter a = C^3/A und b = A*C: das Kegelverhaeltnis im Dichteansatz; verwandte Verhaeltnisrechnung, nicht die hier behauptete Kegelverschiedenheit."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Kegelrechnung: Kegelgleichung mit (a_i, b_i I), Geschwindigkeitsvergleich und Koppelung an die Isotropieaussage; in Lean nur das Verhaeltnis-Rechnen mit Kegelfaktoren."
+  },
+  {
+   "id": "D032-C061",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 124,
+    "zeile_bis": 124,
+    "marke": "Abschnitt 5, kein gemeinsamer Kegel erzwungen"
+   },
+   "zitat": "Die bisherige Geometrie, Reversibilität und Energieerhaltung erzwingen also keinen gemeinsamen Materiekegel.",
+   "aussage": "Behauptung: Die bisherige Geometrie, Reversibilitaet und Energieerhaltung erzwingen keinen gemeinsamen Materiekegel (Existenz eines Modells mit zwei verschiedenen Kegeln widerlegt die Erzwungenheit).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Der Beweis durch Gegenbeispiel laeuft auf C060 (Kegelverschiedenheit bei verschiedenem b/a), das selbst unbewiesen ist; die Schlussweise (ein Gegenbeispiel widerlegt Erzwungenheit) ist Buchfuehrung.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.TraversalV10.density_common_factor_cone",
+     "beziehung": "PART",
+     "erklaerung": "Belegt das Verhaeltnis-Rechnen, das den Vergleich der Kegelverhaeltnisse traegt; nicht die Erzwungenheitsaussage."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formales Gegenbeispiel-Argument: Modell mit zwei Feldern verschiedener Kegelverhaeltnisse, Kegelrechnung je Feld, Negation der Erzwungenheit; die Bausteine sind in Lean nur teilweise vorhanden.",
+   "haengt_ab": [
+    "D032-C060"
+   ]
+  },
+  {
+   "id": "D032-C062",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 124,
+    "zeile_bis": 124,
+    "marke": "Abschnitt 5, offene Normierung"
+   },
+   "zitat": "Die physikalische Normierung der kinetischen Dichte bleibt unabhängig zu bestimmen.",
+   "aussage": "Offene Frage: Die physikalische Normierung der kinetischen Dichte ist unabhaengig zu bestimmen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Als offen markierte Festlegungsaufgabe; keine mathematische Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C063",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 126,
+    "zeile_bis": 129,
+    "marke": "Abschnitt 5, Einstein-Hilbert-Referenz"
+   },
+   "zitat": "Für allgemeines symmetrisches lorentzsches $H$ und $g=\\sqrt{-\\det H}H^{-1}$ lautet die Einstein-Hilbert-Referenz: \\[ S_{\\rm ref}[H,\\psi]=\\frac{c^3}{16\\pi G}\\int\\sqrt{-\\det g}\\,R(g)\\,\\dd^4x+S_m[g,\\psi]. \\]",
+   "aussage": "Definition (Referenz): Fuer allgemeines symmetrisches lorentzsches H wird g = sqrt(-det H) H^{-1} gesetzt und die Einstein-Hilbert-Referenzwirkung S_ref[H,psi] = (c^3/16 pi G) Integral sqrt(-det g) R(g) d^4x + S_m[g,psi] definiert.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition der Referenzwirkung, keines Beweises beduerftig; ausdruecklich als 'Referenz, nicht Herleitung' markiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Lorentzmetriken, Determinantenwurzel und skalare Kruemmung als Lean-Objekte; existieren nicht im Replay-Typprotokoll."
+  },
+  {
+   "id": "D032-C064",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 130,
+    "zeile_bis": 130,
+    "marke": "Abschnitt 5, Feldredefinition"
+   },
+   "zitat": "Die lokal invertierbare Feldredefinition liefert bei passenden Randbedingungen dieselben Einstein-Gleichungen.",
+   "aussage": "Behauptung: Die lokal invertierbare Feldredefinition (H an Stelle von g) liefert bei passenden Randbedingungen dieselben Einstein-Gleichungen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; die Uebertragung der Euler-Lagrange-Aequivalenz unter der Feldredefinition (Variation nach H, Randterme) ist nicht ausgefuehrt; 'passende Randbedingungen' bleiben unbestimmt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Variationsrechnung unter Feldredefinition: Transformation der Wirkung, Vergleich der Euler-Lagrange-Gleichungen, Randbedingungspruefung; im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C065",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 130,
+    "zeile_bis": 130,
+    "marke": "Abschnitt 5, Abgrenzung Referenz"
+   },
+   "zitat": "Dies setzt deren Wirkung voraus; erst eine unabhängige mikroskopische Ableitung wäre ein fundamentaler Abschluss.",
+   "aussage": "Abgrenzung: Der Referenzansatz setzt die Einstein-Gleichungen als gegeben voraus; erst eine unabhaengige mikroskopische Ableitung waere ein fundamentaler Abschluss.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungssatz ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C066",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 133,
+    "zeile_bis": 133,
+    "marke": "Abschnitt 5.1, optische Indizes der V10-Kandidaten"
+   },
+   "zitat": "Die V10-Kandidaten haben optische Indizes $n_{\\rm GR}=(1+U/2)^3/(1-U/2)$ und $n_{\\rm exp}=e^{2U}$.",
+   "aussage": "Behauptung (uebernommen aus V10): Die V10-Kandidaten haben die optischen Indizes n_GR = (1+U/2)^3/(1-U/2) und n_exp = e^{2U}.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "In diesem Manuskript nur uebernommen und behauptet; die Herleitung steht (wenn ueberhaupt) in V10 und ist hier nicht referenziert oder ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.exponential_optical_factor",
+     "beziehung": "PART",
+     "erklaerung": "Beweist Real.exp(-2*y) = Real.exp(-y)^2: die Exponentialidentitaet hinter der n_exp-Form; nur ein Baustein."
+    },
+    {
+     "name": "SSZPaper.TraversalV10.schwarzschild_spatial_density",
+     "beziehung": "PART",
+     "erklaerung": "Beweist (1-u/2)*(1+u/2) = 1-u^2/4: einen algebraischen Baustein der Schwarzschild-Naeherung, aus der n_GR aufgebaut ist; nicht die Indexformel."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Herleitung beider Indizes aus den V10-Modellansaetzen; hier nur elementare Bausteine in Lean."
+  },
+  {
+   "id": "D032-C067",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 133,
+    "zeile_bis": 133,
+    "marke": "Abschnitt 5.1, PPN-Koeffizienten"
+   },
+   "zitat": "Bei $n=1+2U+\\nu U^2+O(U^3)$ gilt $\\nu_{\\rm GR}=7/4$ und $\\nu_{\\rm exp}=2$.",
+   "aussage": "Behauptung: Entwickelt man die optischen Indizes als n = 1 + 2U + nu U^2 + O(U^3), so gilt nu_GR = 7/4 und nu_exp = 2.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Keine Reihenentwicklung im Manuskript: nu_exp = 2 aus der Exponentialreihe ist Standard-Buchfuehrung, aber nicht hingeschrieben; nu_GR = 7/4 aus der gebrochenen Form wird gar nicht angedeutet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Reihenentwicklungen beider Indizes bis zur Ordnung U^2 mit Koeffizientenvergleich; im Replay-Typprotokoll nicht vorhanden (die Ablenk-Differenzidentitaet setzt die Werte nur als Konstanten)."
+  },
+  {
+   "id": "D032-C068",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 133,
+    "zeile_bis": 136,
+    "marke": "Abschnitt 5.1, Ablenkintegral"
+   },
+   "zitat": "Für den asymptotischen Stoßparameter $d$, $\\mu=GM/c^2$, $\\varepsilon=\\mu/d$ und $u=d/r$ ist \\[ \\alpha+\\pi=2\\int_0^{u_0}\\frac{\\dd u}{\\sqrt{n^2-u^2}},\\quad n(u_0)=u_0. \\]",
+   "aussage": "Definition (Rechenvorschrift): Mit asymptotischem Stossparameter d, mu = GM/c^2, eps = mu/d und u = d/r ist die Ablenkung alpha durch alpha + pi = 2 Integral_0^{u_0} du/sqrt(n^2 - u^2) mit Umkehrpunkt n(u_0) = u_0 gegeben.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festlegung der Ablenkrechnung (Standardformel der Optik in statischer Metrik), keines Beweises beduerftig; n ist der in C066 eingefuehrte Index.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Integral mit Umkehrpunktbedingung als Lean-Objekt; existiert nicht."
+  },
+  {
+   "id": "D032-C069",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 137,
+    "zeile_bis": 137,
+    "marke": "Abschnitt 5.1, Ablenkwinkel-Entwicklung"
+   },
+   "zitat": "Quadratische Ergänzung mit $n^2=1+4\\varepsilon u+(4+2\\nu)\\varepsilon^2u^2+O(\\varepsilon^3)$ ergibt nach Entwicklung $\\alpha=4\\varepsilon+\\pi(\\nu+2)\\varepsilon^2+O(\\varepsilon^3)$. Der glatte Rest wird nach Regularisierung am einfachen Umkehrpunkt kontrolliert.",
+   "aussage": "Behauptung: Quadratische Ergaenzung mit n^2 = 1 + 4 eps u + (4+2nu) eps^2 u^2 + O(eps^3) ergibt nach Entwicklung alpha = 4 eps + pi(nu+2) eps^2 + O(eps^3); der glatte Rest wird nach Regularisierung am einfachen Umkehrpunkt kontrolliert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Integralauswertung fehlt vollstaendig: weder die quadratische Ergaenzung im Integranden noch die Entwicklung des Integrals nach eps sind ausgefuehrt; die Restkontrolle wird nur behauptet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Formale Integralauswertung: Entwicklung des Integranden, Integration, O(eps^3)-Restkontrolle am Umkehrpunkt; im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C070",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 137,
+    "zeile_bis": 140,
+    "marke": "Abschnitt 5.1, Ablenkdifferenz"
+   },
+   "zitat": "Daher \\[ \\boxed{\\alpha_{\\rm exp}-\\alpha_{\\rm GR}=\\frac\\pi4(\\mu/d)^2+O((\\mu/d)^3).} \\]",
+   "aussage": "Behauptung: Die Differenz der Ablenkwinkel ist alpha_exp - alpha_GR = (pi/4)(mu/d)^2 + O((mu/d)^3).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Das Einsetzen von C067 (nu_GR = 7/4, nu_exp = 2) in C069 ist Buchfuehrung: pi((2+2) - (7/4+2)) eps^2 = (pi/4) eps^2; sie ruht aber auf den beiden unbewiesenen Aussagen C067 und C069.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZPaper.deflection_second_order_difference",
+     "beziehung": "PART",
+     "erklaerung": "Beweist fuer alle eps: 4*eps + 4*pi*eps^2 - (4*eps + 15*pi/4*eps^2) = pi/4*eps^2; das ist exakt der Einsetzungsschritt mit nu_exp = 2 und nu_GR = 7/4 (15*pi/4 = pi*(7/4+2)). Die O(eps^3)-Restkontrolle und die Herkunft der Reihen fehlen; als konkrete arithmetische Identitaet nie EXACT fuer den allgemeinen asymptotischen Satz."
+    }
+   ],
+   "status_physik": "UNTESTED",
+   "luecke": "Ein formaler Beweis muesste die Reihenentwicklungen C067 und die Integralauswertung C069 herleiten und die Differenz mit O(eps^3)-Restkontrolle als Satz fuehren; Lean deckt nur die arithmetische Differenzidentitaet ohne Restglieder.",
+   "haengt_ab": [
+    "D032-C067",
+    "D032-C069"
+   ]
+  },
+  {
+   "id": "D032-C071",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 141,
+    "zeile_bis": 141,
+    "marke": "Abschnitt 5.1, Sonnenrandwert"
+   },
+   "zitat": "Am Sonnenrand entspricht dies etwa $0{,}73$ Mikrobogensekunden, ohne Plasma- und Rotationseffekte.",
+   "aussage": "Zahlenrechnung: Am Sonnenrand entspricht die Differenz C070 etwa 0,73 Mikrobogensekunden, ohne Plasma- und Rotationseffekte.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Die Einsetzung (mu/d am Sonnenrand, Umrechnung in Bogensekunden) ist nicht ausgefuehrt; nur der Ergebniswert steht. Grob nachgerechnet: mit mu = GM/c^2 = 2,95 km und d = Sonnenscheitel 6,96e5 km ergibt (pi/4)*(mu/d)^2 rad rund 3e-13 rad, also einige Zehntel bis 1 Mikrobogensekunde; der Textwert 0,73 liegt in derselben Groessenordnung, die exakte Einsetzung fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "luecke": "Konkrete Zahlenrechnung mit Sonnenrandparametern als formal gepruefte Auswertung; im Replay-Typprotokoll nicht vorhanden."
+  },
+  {
+   "id": "D032-C072",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 141,
+    "zeile_bis": 141,
+    "marke": "Abschnitt 5.1, Modelltest-Abgrenzung"
+   },
+   "zitat": "Das ist ein Modelltest, keine gemessene SSZ-Abweichung.",
+   "aussage": "Abgrenzung: Das Resultat C070 ist ein Modelltest, keine gemessene SSZ-Abweichung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungssatz ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C073",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 143,
+    "zeile_bis": 152,
+    "marke": "Abschnitt 6, Pruefstand-Tabelle"
+   },
+   "zitat": "Neue algebraische Lean-Quellcodeentwürfe & 20\\\\ Registrierte Entwürfe insgesamt & 318\\\\ Kontrollgruppen / Parser-Tests & 7/7 und 6/6\\\\ Exakte rationale Varianz- und Energietests & 1300/1300\\\\ Numerische Spektren / Frontfälle / Reihen & 400 / 400 / 80\\\\ Lean-Kernel / Nanoda & nicht ausgeführt\\\\ Ursprüngliche Hauptzielzertifikate & 0/8",
+   "aussage": "Pruefstand-Buchfuehrung: 20 neue algebraische Lean-Quellcodeentwuerfe, 318 registrierte Entwuerfe insgesamt, Kontrollgruppen 7/7 und Parser-Tests 6/6, 1300/1300 exakte rationale Varianz- und Energietests, 400/400/80 numerische Spektren/Frontfaelle/Reihen, 'Lean-Kernel / Nanoda nicht ausgefuehrt', 0/8 urspruengliche Hauptzielzertifikate.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Arbeitsstand-Buchfuehrung ohne beweisfaehige mathematische Aussage. Die Zeile 'Lean-Kernel / Nanoda nicht ausgefuehrt' ist durch den strikten Replay vom 10.12.2026 ueberholt: Die Verifikationsangabe ist durch den strikten Replay vom 10.12.2026 ueberholt: das Typprotokoll der Gruppe SSZ-GM (forschung/belege/replay-20261210, aufbereitet unter lean/typen/SSZ-GM.txt) belegt die Kernelpruefung der Module, darunter saemtliche 20 SSZPaper.DiamondV11-Saetze. Nanoda ist auf die algebraischen Saetze nicht anwendbar; die 0/8-Hauptzielzertifikate betreffen die acht Zieltypen aus frueheren Manuskripten und sind von den V11-Entwuerfen zu unterscheiden.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C074",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 154,
+    "zeile_bis": 154,
+    "marke": "Abschnitt 6, Preflight-Status"
+   },
+   "zitat": "Der Replay-Preflight meldet fehlendes \\texttt{Mathlib.olean}. Zieldefinitionen und Gate bleiben byteidentisch.",
+   "aussage": "Standangabe: Der Replay-Preflight des V11-Pakets meldet fehlendes Mathlib.olean; Zieldefinitionen und Gate bleiben byteidentisch.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Keine mathematische Aussage, sondern Pruefstand-Statusangabe. Sie ist durch den strikten Replay vom 10.12.2026 ueberholt: Die Verifikationsangabe ist durch den strikten Replay vom 10.12.2026 ueberholt: das Typprotokoll der Gruppe SSZ-GM (forschung/belege/replay-20261210, aufbereitet unter lean/typen/SSZ-GM.txt) belegt die Kernelpruefung der Module, darunter saemtliche 20 SSZPaper.DiamondV11-Saetze. Das Mathlib.olean-Problem des damaligen Preflights ist im strikten Replay behoben (Kernelausfuehrung belegt).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D032-C075",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 154,
+    "zeile_bis": 154,
+    "marke": "Abschnitt 6, Offenheitsliste"
+   },
+   "zitat": "Plateausatz, kritischer Endpunkt, Homogenisierung, universelle Kopplung und fundamentale Gravitation sind offen.",
+   "aussage": "Offenheitsregistrierung: Plateausatz, kritischer Endpunkt, Homogenisierung, universelle Kopplung und fundamentale Gravitation sind offen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Als offen registrierte Probleme (Begriffe aus dem Gesamtmanuskript); keine hier beweisfaehige Aussage. Bemerkung: fuer Plateau und kritischen Endpunkt existieren im SSZ-GM-Typprotokoll gleichnamige Modulabschnitte (SSZPaper.Plateau, SSZPaper.Critical), die Teilmodelle behandeln; das Manuskript fuehrt die Probleme gleichwohl als offen.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 48,
+  "erfassungsregel": "Zeilenweiser Durchgang durch die 155 Zeilen der TeX-Quelle; jede Definition, jeder Satz, jede Behauptung im Fliesstext mit mathematischem Gehalt, begruende Nebensaetze mit eigenem Gehalt, Beweispfeiler, Ausschluss- und Deutungssaetze, Zahlenrechnungen und die Pruefstand-Tabelle erfasst; Titelzeilen, Paketladen und reine Verweise (V11-ZIP, V1-V10-Kapitelangabe) nicht erfasst.",
+  "begruendung": "saetze_gezaehlt = 48 = 46 CLAIM + 2 THEOREM (C025 Kontinuumssatz, C058 Globale Existenz); alle anderen Eintraege sind DEFINITION, NOTATION, QUESTION, INTERPRETATION oder NUMERICS. Die 20 als 'Lean-Quellcodeentwuerfe' der Tabelle entsprechen den 20 SSZPaper.DiamondV11-Saetzen des Replay-Typprotokolls und sind als Lean-Zuordnungen der jeweiligen Aussagen erfasst."
+ },
+ "offene_fragen": [
+  "'Bis auf ein gemeinsames Zellgewicht' (C006) ist im Manuskript unpraezisiert; gewertet als nicht naeher bestimmte positive Skalierung der Energieform.",
+  "Die 'effektive Wellenphasensegmentzahl' (C005) und die Tetraederrichtungen 'aus V6' werden ohne lokale Definition uebernommen; die Abgrenzung ist daher als INTERPRETATION gefuehrt.",
+  "Die Tabellezeile 'Lean-Kernel / Nanoda: nicht ausgefuehrt', der Preflight-Satz und der Statusabsatz (C073, C074, C001) sind durch den strikten Replay vom 10.12.2026 ueberholt; der Replay belegt die Kernelpruefung inklusive aller 20 DiamondV11-Saetze.",
+  "Die 'Urspruenglichen Hauptzielzertifikate 0/8' betreffen die acht Zieltypen frueherer Manuskripte, nicht die V11-Entwuerfe.",
+  "Lean-Saetze der Gruppe SSZ-GM ohne V11-Bezug (Analytic-, Plateau-, Critical-, MetricV9-, Orientation-, V12- sowie TraversalV10- und Angular-Restsaetze) gehoeren zu anderen Manuskripten derselben Gruppe und sind hier nicht zugeordnet.",
+  "SSZPaper.RotationDynamics.sphere_even_moment_recurrence traegt den Namen eines Kugelmoment-Recurrence, ist im Typprotokoll aber nur die Ringidentitaet 1/(2k+1)*(2k+1)=1; eine Zuordnung zu C014 (Kugelmomente) erschien daher nicht gerechtfertigt."
+ ]
+}

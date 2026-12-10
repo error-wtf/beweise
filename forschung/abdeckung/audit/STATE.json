@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T19:57:43Z",
+ "stand": "2026-12-10T20:06:58Z",
  "auftrag": "/home/error/Dokumente/SSZ_ZCODE_FULL_MASTERPROMPT_2026-12-10.txt (sha256 6e365af4826b97c45509c6e6c7e1153e08cf0bcb74b32ca42cfbc5356e51c25e) und /home/error/Dokumente/SSZ_PROOF.txt (sha256 e3a76e7af9fdb6b3a96fb23668daa7d4a245655de49877587e426977b9962513)",
  "phase": "Phase 2 (Coverage-Audit: 13 Einheiten auditiert, 11 gegengeprüft; Gegenprüfung V15 paper.tex und Auditoren D075/D032/D045 laufen; Dossiers T01, T02, T04 geprüft, T03/T05–T09 nach Kontingentstopp unvollständig; Numerik-Prüfung und Versionsgraph laufen); Erweiterungsauftrag (EXT-00) aufgenommen, Bestandsaufnahme offen",
  "phase_titel": "Bestandsaufnahme und Baseline (read-only)",
@@ -62,7 +62,7 @@
  ],
  "entscheidungen": "forschung/abdeckung/audit/DECISIONS.md",
  "warteschlange": "forschung/abdeckung/audit/QUEUE.jsonl",
- "naechster_schritt": "1) Benachrichtigungen auswerten: Gegenprüfung D078, Auditoren D075/D032, Numerik-Prüfung, INV-04; 2) nächste Auditoren starten (D028, D045, D033, D036, D037, D041; maximal sechs Arbeiter gleichzeitig); 3) Dossiers T03, T06, T07, T09 fertigstellen, T05 und T08 prüfen lassen; Gegenprüfung D076 neu starten; VER-04-Entwurf prüfen; 4) Push nach Freigabe des Nutzers („aktualisiere es online mit allen Beweisen“): Umfang der Manuskriptzitate vorher klären; 5) EXT-00: Bestandsaufnahme der Sätze in SagnacFactorization.lean, Factorization.lean, InnerOuterSegmentation.lean, Greene et al. (arXiv:2206.13590v2) prüfen, Gruppen A–H planen.",
+ "naechster_schritt": "1) Snapshot committen und pushen (Forschungszweig und main, Schnellvorlauf; Freigabe des Nutzers von 20:05 UTC); Remote-Köpfe und CI-Lauf prüfen; 2) laufende Arbeiter auswerten: Auditoren D075, D028, D045; Gegenprüfungen D076, D032; INV-04; danach Gegenprüfer und nächste Auditoren (D033, D036, D037, D041; maximal sechs gleichzeitig); 3) Dossiers T03, T06, T07, T09 fertigstellen, T05 und T08 prüfen lassen; VER-04-Entwurf prüfen; 4) EXT-00: Verwandte Aussagen in Manuskripten und Archiven suchen, Gruppen A bis H starten (forschung/ssz/beobachtung/PLAN.md).",
  "befunde": {
   "inventur": "61091 einzeln erfasste Fundorte, 8080 verschiedene Inhalte, 0 unlesbar; 51 große Archive, 5 große Ordner, 161 Projektordner als Übersicht; Lean-Inhalte außerhalb des Repos: 253 (einzeln erfasst) sowie 514 in Projektarbeitsbäumen",
   "grosse_archive": "LEAN_RESEARCH_COMPLETE_2026-11-25.zip: 208087 Inhalte; nach Archivindex 182790 aus alpoge-lean-rh (fremd), 25291 aus physics, davon 23485 mit fremder Urhebervermerk-Kopfzeile; LEAN_OWN_SOURCES ist Teilmenge davon; LEAN_FLACH.zip: 428 Inhalte, 232 im Repo, 196 nicht im Repo. Eigene Lean-Inhalte außerhalb des Repos: 245 (125 mit Sätzen, 504), 105 ohne Datei gleichen Namens im Repo (EIGENE_LEAN_INHALTE_AUSSERHALB.md).",
@@ -88,16 +88,17 @@
  "laufende_arbeiter": {
   "hinweis": "Unabhängige Arbeiter (Subagenten) am 10.12.2026, seit 19:50 UTC (nach dem Kontingentstopp von 14:29 UTC); höchstens sechs gleichzeitig. Kurzanleitungen im Arbeitsbereich ssz-abdeckung/2026-12-10/.",
   "gegenpruefer": {
-   "D076 (V15 paper.tex)": "gegenpruefung/D076.json(.wip)"
+   "D076 (V15 paper.tex)": "gegenpruefung/D076.json(.wip)",
+   "D032 (V11-Nachtrag)": "gegenpruefung/D032.json(.wip)"
   },
   "auditoren": {
    "D075 (Core paper.tex)": "claims/D075.json(.wip)",
-   "D032 (V11-Nachtrag)": "claims/D032.json(.wip)",
-   "D045 (Original Light-Travel Time)": "claims/D045.json(.wip)"
+   "D045 (Original Light-Travel Time)": "claims/D045.json(.wip)",
+   "D028 (Forschungsbericht V8)": "claims/D028.json(.wip)"
   },
   "inv-04": "abdeckung/SOURCE_VERSION_GRAPH.json, VERSION_HISTORY_AND_PROVENANCE.md, VERSIONSGRAPH_EINGABE.json, tools/build_version_graph.py, tests/test_version_graph.py",
   "fertig": {
-   "Auditoren": "D008, D016, D025, D034, D058, D059, D061, D069, D074, D076, D077, D078, D079",
+   "Auditoren": "D008, D016, D025, D032, D034, D058, D059, D061, D069, D074, D076, D077, D078, D079",
    "Gegenprüfer": "zwölf: D008, D016, D025, D034, D058, D059, D061, D069, D074, D077, D078, D079",
    "Dossiers": "T01, T02, T04 geprüft und berichtigt (dossiers/gegenpruefung/T01.md, T02.md, T04.md)"
   },
