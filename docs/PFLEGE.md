@@ -21,6 +21,7 @@ python3 -IB tools/build_rh_roadmap.py
 python3 -IB tools/build_ssz_index.py
 python3 -IB tools/build_ssz_related_index.py
 python3 -IB tools/build_research_register.py
+python3 -IB tools/compare_statements.py
 ```
 
 Das Forschungsregister `forschung/REGISTER.md` und das Satzregister `forschung/SATZREGISTER.md` werden aus der Replay-Quittung `forschung/belege/quittung.json`, der Modulliste `forschung/module.json` und den Rohbelegen erzeugt. Ihr `--check` vergleicht zusätzlich die Quellhashes, die Rohbelege gegen die Quittung, die Herkunftsliste `forschung/belege/herkunft-20261210.json`, die aufgelösten Axiom-Abfragen und die Zählung im Prüfstand.
@@ -31,7 +32,8 @@ Das Forschungsregister `forschung/REGISTER.md` und das Satzregister `forschung/S
 - **Ein Tor (`tore`) bleibt rot.** Es steht für eine offene Verpflichtung mit dem ursprünglichen Zieltyp. Der Replay verlangt sein Scheitern und bricht ab, wenn es grün wird; wird es bewiesen, ist es als Nachtrag mit Satz, Typ und Axiombasis umzuwidmen, nicht einfach umzubenennen.
 - **Eine Ausnahme (`ausgenommen`) braucht einen Grund in der Liste** und wird nicht kompiliert. Ein absichtlich unvollständiges Prüfziel (`sorry`, Gegenprobe) zählt nicht als Beweis.
 - **Fortschritt als Nachtrag:** Ein fehlerhafter Satz wird nicht still umgeschrieben. Entweder ist nur das Beweisinnere korrigiert (Art `Beweis`), oder die Änderung ist in `korrekturen` je Modul mit Art (`Aussage`, `Deklaration`, `Sonde`) und Begründung festgehalten und steht dadurch im Register. Eine falsche Aussage wird widerlegt und ersetzt, nicht abgeschwächt.
-- **Herkunft:** Zu jeder korrigierten Quelle steht die Vorlage mit SHA-256 in der Herkunftsliste; liegt die Vorlage im Repo oder in einer genannten Git-Revision, prüft das Register-Tor ihren Hash. Die Originaldateien unter `eigen/` und `projekte/` bleiben dabei unverändert; Korrekturen liegen als Overlay in `forschung/`.
+- **Herkunft:** Zu jeder korrigierten Quelle steht die Vorlage mit SHA-256 in der Herkunftsliste. Die Vorlage selbst liegt unverändert im Repo (`quellen/ssz-vorlagen/`, bei Mathverify `projekte/mathverify/`); das Register-Tor prüft ihren Hash.
+- **Aussagen abgleichen:** `python3 -IB tools/compare_statements.py` vergleicht Name, Sorte und Aussagetext jeder Deklaration (bei Definitionen den Rumpf) zwischen Vorlage und Fassung und schreibt `forschung/belege/aussagen-abgleich-20261210.json`. Sein `--check` ist Teil des Release-Tors und schlägt an, wenn eine Aussage abweicht, obwohl das Modul als reine Beweiskorrektur geführt wird, oder wenn Deklarationen verschwinden, ohne dass eine Aussage-Korrektur vermerkt ist. Die Originaldateien unter `eigen/` und `projekte/` bleiben dabei unverändert; Korrekturen liegen als Overlay in `forschung/`.
 - **Drei Schichten je Modul:** strenger Compile, Volldiagnose jedes Theorems (elaborierter Typ, transitive Axiome), Nanoda. Erst das Zusammenspiel trägt den Status `STRENG_NANODA`; ein Modulbuild allein ist kein Audit.
 
 Diese Befehle ändern ausschließlich die von den Generatoren verantworteten Indexdateien und Seiten. Individuelle fachliche Einordnungen zu eigenen Modulen stehen in `docs/module-einordnung.tsv`, nicht in den generierten Markdown-Dateien. Die Ablage `quellen/` enthält bewusst unveränderte Dokumente, die auf ihren Ursprungskontext verweisen können. Der [RH-Forschungsindex](RH-FORSCHUNGSINDEX.md) löst eindeutige Querverweise für dieses Archiv auf, ohne vertrauliche oder nicht freigegebene Arbeitsunterlagen zu kopieren.

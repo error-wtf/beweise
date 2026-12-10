@@ -1,0 +1,52 @@
+# Strikter Lean- und Nanoda-Replay aller Gruppen aus einem frischen Klon, mit den drei
+# Negativkontrollen des Laufs (eingeschmuggeltes Axiom, sorry, Nanoda-Ablehnung), und Vergleich
+# der neuen Quittung mit der archivierten.
+#
+# Läuft nur von Hand (Registerkarte "Actions" → "Strikter …" → "Run workflow") oder, wenn diese
+# Datei selbst geändert wird. Er holt die gepinnte Toolchain und die Bibliotheks-Oleans aus dem
+# Lake-Cache (mehrere Gigabyte); die Bibliotheken werden nicht aus dem Quelltext neu gebaut.
+name: Strikter Lean- und Nanoda-Replay
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lean-replay.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Frischer Replay aus dem Klon
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain und gepinnte Bibliotheksoleans holen (Lake-Cache)
+        working-directory: projekte/mathverify
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lake" exe cache get
+      - name: Strikter Replay aller Gruppen
+        run: |
+          python3 -IB forschung/replay.py \
+            --bin "$HOME/.elan/toolchains/leanprover--lean4---v4.35.0-rc4/bin" \
+            --packages projekte/mathverify/.lake/packages \
+            --out "$RUNNER_TEMP/replay" \
+            --belegverzeichnis belege/replay-20261210
+      - name: Neue Quittung gegen die archivierte vergleichen
+        run: python3 -IB tools/compare_receipt.py "$RUNNER_TEMP/replay/quittung.json"
+      - name: Quittung des Laufs aufheben
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-quittung
+          path: |
+            ${{ runner.temp }}/replay/quittung.json
+            ${{ runner.temp }}/replay/logs/Kontrolle_*.log
+          if-no-files-found: ignore

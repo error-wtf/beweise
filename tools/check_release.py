@@ -107,6 +107,7 @@ def main():
             ('verify_ssz.py',),('build_ssz_index.py','--check'),
             ('verify_ssz_related.py',),('build_ssz_related_index.py','--check'),
             ('build_research_register.py','--check'),
+            ('compare_statements.py','--check'),
             ('verify_archive.py',*(['--local-history'] if args.local_history else [])))
     for script,*options in checks:
         sp.run([sys.executable,'-IB',str(ROOT/'tools'/script),*options],cwd=ROOT,check=True)

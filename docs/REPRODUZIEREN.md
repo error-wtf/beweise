@@ -67,6 +67,24 @@ Voraussetzungen: Toolchain `leanprover/lean4:v4.35.0-rc4` mit `lean`, `leanexpor
 
 Die archivierte Quittung ist [belege/quittung.json](../forschung/belege/quittung.json), die Rohbelege (Laufprotokolle, elaborierte Typen) liegen unter [belege/replay-20261210/](../forschung/belege/replay-20261210/). Daraus erzeugt `python3 -IB tools/build_research_register.py` das [Modulregister](../forschung/REGISTER.md) und das [Satzregister](../forschung/SATZREGISTER.md) (jeder Satz mit Typ und Axiombasis). `--check` davon ist Teil des Release-Tors und baut kein Lean; er vergleicht Quittung, Modulliste, Quellhashes, Rohbelege, Herkunftsliste, aufgelöste Axiom-Abfragen und die Zählung im [Prüfstand](../forschung/PRUEFSTAND.md). Stand bis zum 08.12.2026 war der Forschungszweig allein (26 Module, 144 exportierte Deklarationen, Quittung `belege/nanoda.json`); er ist als Gruppe `RH` und `SSZ-Uhr` Teil desselben Laufs. Die endlichen und symbolischen Kontrollskripte beider Linien stehen neben den Modulen, ihre Ausgaben im [Kontrollprotokoll](../forschung/belege/kontrollen.txt). Stand, Grenzen und dokumentierte Korrekturen: [Prüfstand](../forschung/PRUEFSTAND.md) sowie [Innere Segmentierung](../forschung/ssz/traversal-uhr/INNERE_SEGMENTIERUNG.md).
 
+## Aus einem frischen Klon und in der CI
+
+Der verbindliche Lauf ist der aus einem frischen Klon, nicht aus dem Arbeitsverzeichnis:
+
+```sh
+git clone https://github.com/error-wtf/beweise.git
+cd beweise
+python3 -IB tools/check_release.py
+python3 -IB forschung/replay.py --bin /pfad/zur/toolchain/bin \
+  --packages /pfad/zu/mathlib-projekt/.lake/packages --out /pfad/außerhalb/des/klons \
+  --belegverzeichnis belege/replay-20261210
+python3 -IB tools/compare_receipt.py /pfad/außerhalb/des/klons/quittung.json
+```
+
+`compare_receipt.py` vergleicht die neue Quittung inhaltlich mit der archivierten – je Modul Quellhash, Status, Satz- und Abfragezahlen, aufgelöste Abfragen mit Axiomen und der Hash der elaborierten Typen. Nicht verglichen werden Zeitstempel, Laufzeiten und Hashes von `.olean`-Dateien und Protokollen, weil sie Pfade des Rechners enthalten. `RECEIPT_MATCH` heißt: derselbe Bestand, derselbe Ausgang.
+
+Zwei Läufe erledigen das auf GitHub: [Release-Tor](../.github/workflows/release-gate.yml) bei jedem Push und Pull-Request (statisch, ohne Lean) und [Strikter Lean- und Nanoda-Replay](../.github/workflows/lean-replay.yml) von Hand oder bei Änderung an dieser Datei (holt Toolchain und Bibliotheks-Oleans aus dem Lake-Cache; mehrere Gigabyte, kein Neubau der Bibliotheken). Der statische Lauf prüft den gespeicherten Zustand; erst der Lean-Lauf baut die Beweise neu auf. Was auf GitHub gelaufen ist, steht unter den Aktionen des Repos.
+
 ## Alpöge / Sernau
 
 [Bezugsweg, Index und fünf Einzelsätze](ALPOEGE.md). Für den lizenzierten Quellstand gelten die Befehle in den unveränderten upstream READMEs. Das externe Projekt benutzt Lean `v4.35.0` und seinen eigenen Mathlib-Pin. Externe Comparator- und Kernel-Logs werden als fremde Ergebnisse zitiert und sind nicht als hiesiger Wiederholungslauf deklariert.

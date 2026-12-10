@@ -28,7 +28,8 @@
       (`sol_p3_satisfies_quarter_mass`), und die ursprüngliche Behauptung ist
       widerlegt (`sol_p3_original_claim_is_false`, Gegenbeispiel M = 1, C = −5, r = 1).
   (c) Im Beweis von `sol_p3_satisfies` stand ein `sorry`; der Beweis war nie geführt.
-  Die Sätze (1), (2), (3) und `sol_p3_initial` sind unverändert.
+  Die drei Kernsätze (1), (2), (3) sind unverändert. `sol_p3_initial` trägt denselben Exponenten
+  und bezieht sich jetzt auf die korrigierte Funktion.
 -/
 import Mathlib
 

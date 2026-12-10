@@ -37,6 +37,7 @@ class ResearchRegisterTests(unittest.TestCase):
         reg.verify_marker(self.receipt['zahlen'])
         self.assertEqual(reg.OUTPUT.read_text(encoding='utf-8'), reg.render(self.receipt, self.liste))
         self.assertEqual(reg.SAETZE.read_text(encoding='utf-8'), reg.render_saetze(namen, self.liste, self.receipt))
+        self.assertEqual(reg.INDEX.read_text(encoding='utf-8'), reg.render_index(namen, self.receipt))
 
     def test_tampered_source_hash_rejected(self):
         rows = kopie(self.receipt['module'])

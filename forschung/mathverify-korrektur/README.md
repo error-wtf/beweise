@@ -40,8 +40,8 @@ und „… maschinengeprüft. Kein `sorry` im File.“ Die Korrektur:
 - `sol_p3_original_claim_is_false`: `¬ ∀ M C r, r ≠ 0 → −2/(M/r + C) > 0 → sszt_eq 3 M (fun x => sol_p3 M C x) r`
   (Gegenbeispiel `M = 1`, `C = −5`, `r = 1`).
 
-Die drei Kernsätze der Datei (Entkopplung, Gegenbeispiel der linearen Kopplung, β-Familie) und `sol_p3_initial`
-sind unverändert. Der Nachtrag im Dateikopf beschreibt die Korrektur; `#print axioms` deckt alle fünf Sätze ab.
+Die drei Kernsätze der Datei (Entkopplung, Gegenbeispiel der linearen Kopplung, β-Familie) sind unverändert.
+`sol_p3_initial` trägt denselben Exponenten und bezieht sich jetzt auf die korrigierte Funktion. Der Nachtrag im Dateikopf beschreibt die Korrektur; `#print axioms` deckt alle fünf Sätze ab.
 
 ## Was das nicht ist
 

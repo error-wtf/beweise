@@ -21,11 +21,14 @@ Diese Texte beschreiben die *Entwurfsfassung*; was am 10.12.2026 maschinell gepr
 Die Quellen stammen aus `SSZ_Lean_Formalisierung_v12_2026-12-09.zip`; dessen SHA-256 und je Datei der Hash der
 Entwurfsfassung stehen in [herkunft-20261210.json](../../belege/herkunft-20261210.json). Das Manifest des Archivs
 lautet `SOURCE_DRAFT_NOT_KERNEL_VERIFIED`; ein Build-Verzeichnis oder `.olean` gab es nicht. Im ersten echten Lauf
-am 10.12.2026 blieben 6 der 25 Module bytegleich, 19 wurden korrigiert – ausschließlich Beweisinternes: überzählige
-und unerreichbare Taktiken, fehlende Klammern um zweigliedrige Summen, `rw`-Muster bei Integralen mit mehr als zwei
+am 10.12.2026 blieben 6 der 25 Module bytegleich, 19 wurden korrigiert. In 18 war es nur Beweisinternes: überzählige
+und unerreichbare Taktiken, `rw`-Muster bei Integralen mit mehr als zwei
 Summanden, `positivity` ohne Zugriff auf die Hypothesen, ein fehlender Existenzzeuge, dazu Linter-Hinweise (unbenutzte
-Binder, veraltete Lemma-Namen). Alle Deklarationen sind gegen die Archivfassung abgeglichen: Kein Satz wurde
-umbenannt, keine Voraussetzung gestrichen, kein Axiom oder `sorry` eingeführt.
+Binder, veraltete Lemma-Namen). Die Ausnahme ist `SSZAnalyticTargets.lean`: Dort parsten die Definitionen `matterGradientSq` und
+`matterDistanceSq` nicht, weil eine zweigliedrige Summe ohne Klammern nur über ihr erstes Glied reichte; die Klammern
+sind ergänzt (offenkundig gemeinte Bedeutung, trotzdem geänderte Begriffe). Alle Deklarationen sind gegen die
+Archivfassung abgeglichen ([Aussagen-Abgleich](../../belege/aussagen-abgleich-20261210.json)): Kein Satz wurde umbenannt,
+keine Voraussetzung gestrichen, kein Axiom oder `sorry` eingeführt.
 
 ## Offenes Tor
 

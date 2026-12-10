@@ -33,6 +33,7 @@ LISTE = ROOT / 'forschung/module.json'
 QUITTUNG = ROOT / 'forschung/belege/quittung.json'
 OUTPUT = ROOT / 'forschung/REGISTER.md'
 SAETZE = ROOT / 'forschung/SATZREGISTER.md'
+INDEX = ROOT / 'forschung/SATZINDEX.json'
 STATUS = ROOT / 'forschung/PRUEFSTAND.md'
 AXIOMZEILE = re.compile(r"'([^'\n]+)' (?:depends on axioms: \[([^\[\]]*)\]|does not depend on any axioms)$")
 MARKER = re.compile(r'<!--\s*research-register:\s*gruppen=(\d+)\s+module=(\d+)\s+deklarationen=(\d+)\s+theoreme=(\d+)\s*-->')
@@ -331,6 +332,20 @@ def render_saetze(namen, liste, receipt):
     return '\n'.join(zeilen)
 
 
+def render_index(namen, receipt):
+    """Maschinenlesbarer Satzindex: je diagnostiziertem Theorem Modul, Gruppe, elaborierter Typ, Axiome und Status."""
+    id_von = {row['id']: row for row in receipt['module']}
+    zeilen = []
+    for id_, saetze in namen.items():
+        row = id_von[id_]
+        for s in saetze:
+            oeffentlich = not s['name'].startswith('_private.')
+            zeilen.append({'name': s['name'], 'gruppe': row['gruppe'], 'modul': row['modul'], 'typ': re.sub(r'\s+', ' ', s['type']),
+                           'axiome': s['axioms'], 'status': row['status'] if oeffentlich else 'PRIVAT_NUR_LEAN',
+                           'korrekturarten': sorted({k['art'] for k in row.get('korrekturen', [])})})
+    return json.dumps(sorted(zeilen, key=lambda z: (z['gruppe'], z['modul'], z['name'])), ensure_ascii=False, indent=1) + '\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--check', action='store_true', help='fail if the register is stale or any binding drifted')
@@ -349,6 +364,7 @@ def main():
     if args.check:
         need(OUTPUT.exists() and OUTPUT.read_text(encoding='utf-8') == content, 'register page is stale')
         need(SAETZE.exists() and SAETZE.read_text(encoding='utf-8') == saetze, 'theorem register is stale')
+        need(INDEX.exists() and INDEX.read_text(encoding='utf-8') == render_index(namen, receipt), 'theorem index is stale')
         z = receipt['zahlen']
         print(f"RESEARCH_REGISTER_OK {z['gruppen']} groups; {z['module']} modules; {z['theoreme']} theorems "
               f"({z['nanoda']} Nanoda); {z['deklarationen']} interface declarations; {z['basis']} basis; {z['tore']} open gates; "
@@ -356,6 +372,7 @@ def main():
     else:
         OUTPUT.write_text(content, encoding='utf-8')
         SAETZE.write_text(saetze, encoding='utf-8')
+        INDEX.write_text(render_index(namen, receipt), encoding='utf-8')
         print(f'wrote {OUTPUT.relative_to(ROOT).as_posix()} ({receipt["zahlen"]["module"]} modules) and '
               f'{SAETZE.relative_to(ROOT).as_posix()} ({len(namen)} modules with type evidence)')
 
