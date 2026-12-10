@@ -8,10 +8,10 @@ Abdeckungsgrade: FULLY_FORMALIZED (ein kernelgeprüfter Lean-Satz von gleicher S
 
 ## Gesamtzahl
 
-1364 Aussagen in 21 geprüften Einheiten.
+1368 Aussagen in 21 geprüften Einheiten.
 
 **Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 86. Hiervon vollständig formalisiert: 40; teilweise: 24; nicht: 22.**
-Alle Aussagen: vollständig 153, teilweise 209, nicht 595, nicht anwendbar 407. Darunter 110 Definitionen: vollständig 23, teilweise 10, nicht 77.
+Alle Aussagen: vollständig 153, teilweise 209, nicht 598, nicht anwendbar 408. Darunter 110 Definitionen: vollständig 23, teilweise 10, nicht 77.
 
 **Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 90 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
 
@@ -24,13 +24,13 @@ Alle Aussagen: vollständig 153, teilweise 209, nicht 595, nicht anwendbar 407. 
 | DEFINITION | NOT_APPLICABLE | 3 |
 | DEFINITION | NOT_FORMALIZED | 78 |
 | DEFINITION | PARTIALLY_FORMALIZED | 10 |
-| NOT_APPLICABLE | NOT_APPLICABLE | 299 |
+| NOT_APPLICABLE | NOT_APPLICABLE | 300 |
 | NUMERICAL_ONLY | NOT_APPLICABLE | 2 |
 | NUMERICAL_ONLY | NOT_FORMALIZED | 44 |
 | NUMERICAL_ONLY | PARTIALLY_FORMALIZED | 10 |
 | OPEN | FULLY_FORMALIZED | 74 |
 | OPEN | NOT_APPLICABLE | 71 |
-| OPEN | NOT_FORMALIZED | 342 |
+| OPEN | NOT_FORMALIZED | 345 |
 | OPEN | PARTIALLY_FORMALIZED | 127 |
 | PHYSICAL_POSTULATE | NOT_APPLICABLE | 28 |
 | PHYSICAL_POSTULATE | NOT_FORMALIZED | 7 |
@@ -54,8 +54,8 @@ Alle Aussagen: vollständig 153, teilweise 209, nicht 595, nicht anwendbar 407. 
 | D033 | Sagnac.pdf | 56 | 33 | 0 | 0 | 37 | 19 | FEHLERHAFT: 1 berichtigt (noch nicht eingetragen) |
 | D034 | TOA V0.1 – Synthese (TeX) | 135 | 64 | 0 | 0 | 74 | 61 | FEHLERHAFT: 6 berichtigt (eingetragen) |
 | D036 | Original: Emergent Spatial Axes from Orthogonal Temporal Interference | 32 | 8 | 0 | 0 | 12 | 20 | FEHLERHAFT: 1 berichtigt (noch nicht eingetragen) |
-| D037 | Original: Segmented Spacetime and the Dark Star Problem | 28 | 20 | 0 | 0 | 20 | 8 | steht aus |
-| D041 | Original: Geometric Resolution of the Lorentz Indeterminacy at v=0 | 32 | 18 | 0 | 3 | 18 | 11 | steht aus |
+| D037 | Original: Segmented Spacetime and the Dark Star Problem | 31 | 23 | 0 | 0 | 23 | 8 | LUECKENHAFT: 1 berichtigt (noch nicht eingetragen), 3 übersehen |
+| D041 | Original: Geometric Resolution of the Lorentz Indeterminacy at v=0 | 33 | 18 | 0 | 3 | 18 | 12 | LUECKENHAFT: 0 berichtigt (eingetragen), 1 übersehen |
 | D045 | Original: Additive Decomposition of the Observed Light-Travel Time | 26 | 5 | 0 | 0 | 11 | 15 | VOLLSTAENDIG |
 | D058 | V22 – Resonance Confinement Phase Dynamics (TeX) | 52 | 36 | 2 | 4 | 36 | 10 | FEHLERHAFT: 7 berichtigt (eingetragen) |
 | D059 | V19 – Phase Correlations Stress Energy (TeX) | 60 | 38 | 1 | 10 | 29 | 20 | FEHLERHAFT: 2 berichtigt (eingetragen) |

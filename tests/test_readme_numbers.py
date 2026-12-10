@@ -46,6 +46,8 @@ class DokuNenntWerkzeuge(unittest.TestCase):
                 self.assertIn('tools/'+tool,pflege)
         self.assertIn('build_source_inventory.py --voll',pflege.replace('\n',' '))
         self.assertIn('build_manifest.py',pflege)
+        # Die Nachstellung des Runners gehört zum Push; die Anleitung muss das Werkzeug nennen.
+        self.assertIn('tools/simulate_runner.sh',pflege)
 
 class AuditStand(unittest.TestCase):
     """Die Schlusszeile des Tors nennt Ziel A (Audit-Vollständigkeit) getrennt: Ein grünes Tor heißt nicht fertige Arbeit."""

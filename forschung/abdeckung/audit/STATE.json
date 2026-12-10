@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-10T21:36:26Z",
+ "stand": "2026-12-10T21:56:48Z",
  "auftrag": "/home/error/Dokumente/SSZ_ZCODE_FULL_MASTERPROMPT_2026-12-10.txt (sha256 6e365af4826b97c45509c6e6c7e1153e08cf0bcb74b32ca42cfbc5356e51c25e) und /home/error/Dokumente/SSZ_PROOF.txt (sha256 e3a76e7af9fdb6b3a96fb23668daa7d4a245655de49877587e426977b9962513)",
- "phase": "Phase 2 (Coverage-Audit: 21 Einheiten auditiert, 19 gegengeprüft; Gegenprüfungen D037 und D041 laufen; Replay-Erweiterung VER-04 in Arbeit; strikter Replay aus dem Klon für 09ec756 bestanden; Dossiers T01, T02, T04 geprüft, T05/T08 ungeprüft, T03/T06/T07/T09 ohne Text; Erweiterung: Gruppen A, B, C laufen)",
+ "phase": "Phase 2 (Coverage-Audit: 21 Einheiten auditiert und alle 21 gegengeprüft; Replay-Erweiterung VER-04 in Arbeit; Dossiers T01, T02, T04 geprüft, T05/T08 ungeprüft, T03 in Arbeit, T06/T07/T09 ohne Text; Erweiterung: Gruppen A, B, C laufen; veröffentlicht ist 433881e, dort ist der Schritt Gegenproben des Release-Tor-Workflows rot, die Korrektur folgt mit dem nächsten Snapshot)",
  "phase_titel": "Bestandsaufnahme und Baseline (read-only)",
  "abschlusskriterien": {
   "A_Audit": "OFFEN",
@@ -9,11 +9,11 @@
  },
  "git": {
   "zweig_lokal": "research/prime-inversion-traversal",
-  "kopf_lokal": "vor Snapshot: 09ec756 veröffentlicht (main und Forschungszweig), Release-Tor grün, strikter Replay aus dem Klon bestanden",
-  "origin_main": "957f3785b9d166af453b510b8d8fd63bd12b1a4d",
-  "origin_research": "957f3785b9d166af453b510b8d8fd63bd12b1a4d",
-  "ungesicherte_aenderungen": null,
-  "hinweis": "Vier lokale Commits am 10.12.2026 (letzter 42a40b1, im sauberen Checkout geprüft: 21 Gegenproben, 60 Tests, 3 Torkontrollen, Manifest 3998 Einträge). Kein Push."
+  "kopf_lokal": "vor Snapshot: 433881e veröffentlicht (21:38 UTC, main und Forschungszweig); das Release-Tor besteht auf dem Runner, der Schritt Gegenproben nicht (BLOCKERS BL-10); die Replay-Läufe dafür brechen beim Push der Korrektur ab",
+  "origin_main": "433881ebe2f3aea508c7c42c40c37fd614cc52ff",
+  "origin_research": "433881ebe2f3aea508c7c42c40c37fd614cc52ff",
+  "ungesicherte_aenderungen": "Dossierdateien T03 eines laufenden Arbeiters (vom Snapshot ausgeschlossen)",
+  "hinweis": "Snapshot-Commits entstehen im sauberen Checkout (Erzeuger, 21 Gegenproben, Torkontrollen, Tests, gitleaks, Manifest); seit 2026-12-10T21:56Z zusätzlich mit Runner-Nachstellung des fertigen Commits (tools/simulate_runner.sh)."
  },
  "replay": {
   "status": "ABGESCHLOSSEN (Lauf 11, 2026-12-10T13:00:41Z–13:27:09Z)",
@@ -62,7 +62,7 @@
  ],
  "entscheidungen": "forschung/abdeckung/audit/DECISIONS.md",
  "warteschlange": "forschung/abdeckung/audit/QUEUE.jsonl",
- "naechster_schritt": "1) Snapshot committen und pushen (Forschungszweig und main, Schnellvorlauf; Freigabe des Nutzers von 20:05 UTC); Remote-Köpfe und CI-Lauf prüfen; 2) laufende Arbeiter auswerten: Auditoren D075, D028, D045; Gegenprüfungen D076, D032; INV-04; danach Gegenprüfer und nächste Auditoren (D033, D036, D037, D041; maximal sechs gleichzeitig); 3) Dossiers T03, T06, T07, T09 fertigstellen, T05 und T08 prüfen lassen; VER-04-Entwurf prüfen; 4) EXT-00: Verwandte Aussagen in Manuskripten und Archiven suchen, Gruppen A bis H starten (forschung/ssz/beobachtung/PLAN.md).",
+ "naechster_schritt": "1) Snapshot; ist die Runner-Nachstellung grün, auf beide Zweige pushen und die CI prüfen (Tor etwa eine Minute, Replay etwa 55 Minuten); CI-Nachweis in BLOCKERS BL-10 und QUEUE REL-03 nachtragen. 2) Laufende Arbeiter auswerten: VER-04 (Replay-Erweiterung), Gruppen A, B, C der Erweiterung, Dossier T03; danach Gruppe H als unabhängige Prüfung. 3) Dossier-Schreiber T06, T07, T09 und Prüfer T05, T08 starten; Auditoren D043, D049, D056 … mit Gegenprüfern (höchstens sechs Arbeiter gleichzeitig). 4) Erweiterung: Gruppen D, E, F, G, Integration, Manuskript.",
  "befunde": {
   "inventur": "61091 einzeln erfasste Fundorte, 8080 verschiedene Inhalte, 0 unlesbar; 51 große Archive, 5 große Ordner, 161 Projektordner als Übersicht; Lean-Inhalte außerhalb des Repos: 253 (einzeln erfasst) sowie 514 in Projektarbeitsbäumen",
   "grosse_archive": "LEAN_RESEARCH_COMPLETE_2026-11-25.zip: 208087 Inhalte; nach Archivindex 182790 aus alpoge-lean-rh (fremd), 25291 aus physics, davon 23485 mit fremder Urhebervermerk-Kopfzeile; LEAN_OWN_SOURCES ist Teilmenge davon; LEAN_FLACH.zip: 428 Inhalte, 232 im Repo, 196 nicht im Repo. Eigene Lean-Inhalte außerhalb des Repos: 245 (125 mit Sätzen, 504), 105 ohne Datei gleichen Namens im Repo (EIGENE_LEAN_INHALTE_AUSSERHALB.md).",
@@ -87,28 +87,25 @@
  },
  "laufende_arbeiter": {
   "hinweis": "Unabhängige Arbeiter (Subagenten) am 10.12.2026, seit 19:50 UTC (nach dem Kontingentstopp von 14:29 UTC); höchstens sechs gleichzeitig. Kurzanleitungen im Arbeitsbereich ssz-abdeckung/2026-12-10/.",
-  "gegenpruefer": {
-   "D037 (Dark Star Problem)": "gegenpruefung/D037.json(.wip)",
-   "D041 (Lorentz-Indeterminacy bei v=0)": "gegenpruefung/D041.json(.wip)"
-  },
+  "gegenpruefer": "keine; D037 und D041 sind eingetragen (alle 21 auditierten Einheiten gegengeprüft)",
   "auditoren": {},
   "inv-04": "abdeckung/SOURCE_VERSION_GRAPH.json, VERSION_HISTORY_AND_PROVENANCE.md, VERSIONSGRAPH_EINGABE.json, tools/build_version_graph.py, tests/test_version_graph.py",
   "fertig": {
    "Auditoren": "D008, D016, D025, D028, D032, D033, D034, D036, D037, D045, D058, D059, D061, D069, D074, D075, D076, D077, D078, D079",
-   "Gegenprüfer": "neunzehn (alle auditierten Einheiten)",
+   "Gegenprüfer": "einundzwanzig (alle auditierten Einheiten)",
    "Dossiers": "T01, T02, T04 geprüft und berichtigt (dossiers/gegenpruefung/T01.md, T02.md, T04.md)"
   },
   "unterbrochen": {
-   "Dossiers T03, T05 bis T09": "Beweisversuche und Protokolle auf der Platte; Text fehlt bei T03, T06, T07, T09; T05 und T08 ohne Prüfung",
-   "Gegenprüfung D076": "ohne Datei, neu zu starten",
-   "VER-04": "Entwurf im Arbeitsbereich replay-erweiterung/, ohne Bericht"
+   "Dossiers T05 bis T09": "Beweisversuche und Protokolle auf der Platte; Text fehlt bei T06, T07, T09; T05 und T08 ohne Prüfung"
   },
   "bei_abschluss": "Gegenprüfung mit `python3 -IB /home/error/.local/share/ssz-abdeckung/2026-12-10/werkzeug/anwenden_gegenpruefung.py <ID>` (erst --trocken) eintragen; danach Gegenprüfer starten; Berichte mit check_coverage.py neu erzeugen; Journal fortschreiben.",
   "erweiterung": {
-   "Gruppe C (Beobachtungsäquivalenz)": "/home/error/.local/share/ssz-beobachtung-2026-12-10/{src,notizen}",
-   "Gruppe A (Michelson–Morley)": "dieselbst"
+   "Gruppe A (Michelson–Morley), B (Sagnac und Michelson–Morley), C (Beobachtungsäquivalenz)": "/home/error/.local/share/ssz-beobachtung-2026-12-10/{src,notizen}"
   },
-  "replay_erweiterung": "VER-04: Fortsetzung des Entwurfs (Arbeiter seit 20:56 UTC), Ausgabe forschung-abdeckung-Arbeitsbereich/replay-erweiterung/"
+  "replay_erweiterung": "VER-04: Fortsetzung des Entwurfs (Arbeiter seit 20:56 UTC), Ausgabe forschung-abdeckung-Arbeitsbereich/replay-erweiterung/",
+  "dossiers": {
+   "T03 (CappedGravityExistence)": "Arbeiter seit 21:37 UTC; schreibt dossiers/T03_*.md und dossiers/beweisversuche/T03/ (vom Snapshot ausgeschlossen)"
+  }
  },
  "werkzeuge_neu": [
   "forschung/abdeckung/CLAIM_SCHEMA.json",
@@ -128,5 +125,5 @@
   "tools/register_originals.py",
   "tools/run_gate_controls.sh"
  ],
- "abdeckung_stand": "Einundzwanzig Einheiten auditiert (1364 Aussagen; Stand 21:38 UTC): vollständig formalisiert 153, teilweise 209, nicht 595, nicht anwendbar 407; 88 als bewiesen geführt, 90 nur in Lean bewiesen, 6 als widerlegt geführt. Neunzehn davon gegengeprüft (1304 Aussagen: 153/206/557/388): im Manuskript bewiesen 86 Satzart-Aussagen (40/24/22); 97 berichtigte Aussagen, 11 Nachträge, 59 Rückstufungen von PROVEN_ANALYTIC."
+ "abdeckung_stand": "Einundzwanzig Einheiten auditiert (1368 Aussagen; Stand 21:42 UTC): vollständig formalisiert 153, teilweise 209, nicht 598, nicht anwendbar 408; 88 als bewiesen geführt (davon 86 Satzart-Aussagen: 40/24/22), 90 nur in Lean bewiesen, 6 als widerlegt geführt. Alle einundzwanzig gegeneprüft (1368 Urteile: 1270 bestätigt, 98 berichtigt, keine widersprochen; 15 übersehene Aussagen nachgetragen; 59 Rückstufungen von PROVEN_ANALYTIC)."
 }

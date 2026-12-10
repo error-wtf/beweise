@@ -1,0 +1,171 @@
+{
+ "einheit": "D041",
+ "pruefer": {
+  "roll": "Gegenprüfer",
+  "arbeitszeit": "2026-12-10T21:45:00Z"
+ },
+ "gesamteurteil": "LUECKENHAFT",
+ "urteil": {
+  "D041-C001": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Formel im PDF-Satzbild selbst gelesen: v' = (v1+v2)/(1+v1v2/c2); Art DEFINITION, REFERENCE_MODEL mit benannter Vergleichsgroesse richtig."
+  },
+  "D041-C002": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Eigene Nachrechnung: fuer |v1|<c, |v2|<c ist 1+v1v2/c2 > 0; der Text fuehrt diese Abschaetzung nicht aus, OPEN richtig."
+  },
+  "D041-C003": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Nachrechnung bei v2=-v1: Zaehler identisch 0, Nenner 1-v1^2/c2 verschwindet genau bei |v1|=c; bei v=0 ist der Bruch 0/1=0. Die Lesart des Auditors (0/0 nur an der Lichtgrenze, nicht bei v=0) ist mathematisch und am Text (Zeilen 30-31) richtig."
+  },
+  "D041-C004": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Formel chi = atanh(v/c) im PDF-Satzbild geprueft."
+  },
+  "D041-C005": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Nur behauptet (\"grows indefinitely\"), keine Grenzwertbetrachtung im Text; OPEN richtig; reine Mathematik, NOT_APPLICABLE physik richtig."
+  },
+  "D041-C006": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "OPEN richtig: kein Schritt der Additivitaet im Text (getrennt geprueft, alle fuenf Formeln des Manuskripts gelesen; kein tanh-Theorem). Lean-Zuordnung nachgeprueft: minkowski_pullback_coefficients beweist die Erhaltung der Minkowski-Form unter der mit (cosh u, sinh u) parametrisierten Abbildung, Beweis via linear_combination mit Real.cosh_sq_sub_sinh_sq (Kern cosh^2-sinh^2=1); Identitaet von mir exakt nachgerechnet. PART ist richtig bezeichnet: Hilfsresultat der geometrischen Rapiditaets-/Boost-Darstellung, nicht die Additivitaetsaussage; PREREQUISITE_ONLY scheitert daran, dass das Manuskript die Aussage nicht aus ihm folgert, DIFFERENT daran, dass Hyperbelwinkel und Boost die Objekte des Manuskripts sind. Die erklaerung gibt den Lean-Satz wortfuer-wort richtig wieder."
+  },
+  "D041-C007": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "\"smooth\", \"symmetric\", \"free of algebraic artifacts\" werden nirgends hergeleitet; Existenz erst durch die Definition C011. OPEN richtig."
+  },
+  "D041-C008": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Zitat inkl. fuehrendem Seitentrennzeichen wortwoertlich in Zeilen 53-55 verifiziert; Stetigkeitsbehauptung ohne Schritte, OPEN richtig."
+  },
+  "D041-C009": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Lean nachgeprueft: redshift_nontrivial beweist fuer lapse a c x = 1+a*x/c^2 bei 0<a, 0<c, 0<lapse a c x, x<y das Verhaeltnis lapse x/lapse y in (0,1) - von mir nachgerechnet. Das ist Spezialfall/Instanz (nur statische Rindler-Beobachter, flache Raumzeit) der breiteren Manuskriptaussage: WEAKER richtig bezeichnet; DIFFERENT falsch (gleiche Aussageklasse Frequenzzuweisung), PREREQUISITE_ONLY falsch (keine Vorueberlegung des Manuskripts). OPEN und CONSISTENT richtig."
+  },
+  "D041-C010": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "\"thus\" traegt keine Schritte; OPEN richtig."
+  },
+  "D041-C011": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Formel chi = 1/2 (chi_obj + chi_fall) im PDF-Satzbild geprueft."
+  },
+  "D041-C012": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Bedingung selbst nachgerechnet: mit der aus der (nur behaupteten) Additionsregel C006 unmittelbaren Rahmenregel chi' = chi - chi_mid gilt chi_obj - 1/2(chi_obj+chi_fall) = 1/2(chi_obj-chi_fall) = +Delta, chi_fall - chi_mid = -Delta; auf Geschwindigkeitsebene mit SRT-Subtraktion gegenprobe: (v_obj-v_mid)/(1-v_obj v_mid/c^2) = c*tanh(+-Delta). Die Bedingung ruht auf der im Manuskript genannten, aber nicht bewiesenen Regel C006, also CONDITIONAL (nicht OPEN) nach Leitfaden; die ungenannte Rahmenregel ist im beleg_mathematik und in voraussetzungen offen ausgewiesen. Formeln im PDF geprueft."
+  },
+  "D041-C013": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Erbt die Bedingung von C012 (von mir nachgerechnet: Betraege gleich, Vorzeichen entgegengesetzt); COROLLARY und CONDITIONAL richtig."
+  },
+  "D041-C014": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Aequivalenz selbst nachgerechnet (v=0 iff chi_obj=-chi_fall); im Text fehlen v = c*tanh(chi_mid) und die Injektivitaet von tanh, OPEN richtig. \"genau dann\" durch den zweiten Satz (\"In every other case ... not a point of rest\") gedeckt."
+  },
+  "D041-C015": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D041-C016": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Substantielle physikalische Setzung (wahre Ruhe nur auf Geodaeten), nicht bloessere Abgrenzung; PHYSICAL_ASSUMPTION und REFERENCE_MODEL (Geodaetengleichung) richtig."
+  },
+  "D041-C017": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "REFERENCE_MODEL mit benannter Vergleichsgroesse (statischer Schwarzschild-Beobachter, eigentliche Beschleunigung ungleich null) richtig."
+  },
+  "D041-C018": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Einordnung des eigenen Konstrukts ohne benannte Vergleichsgroesse; UNTESTED vertretbar."
+  },
+  "D041-C019": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Einbettungsbehauptung ruht auf dem unbeitragenen \"therefore\"; OPEN richtig."
+  },
+  "D041-C020": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Kontextsetzung (Photonensphaere, lichtartige Geodaeten) als PHYSICAL_ASSUMPTION mit REFERENCE_MODEL vertretbar."
+  },
+  "D041-C021": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Lean nachgeprueft wie zu C009: redshift_nontrivial ist Instanz (statisch, flach, Frequenzverhaeltnis in (0,1)) und sagt nichts zu v=0 - die erklaerung gibt das genau wieder; WEAKER richtig. OPEN und CONSISTENT richtig."
+  },
+  "D041-C022": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D041-C023": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D041-C024": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Zusammenfassung ohne neue Herleitung; OPEN richtig."
+  },
+  "D041-C025": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "OPEN richtig; UNTESTED ohne benannte Vergleichsgroesse vertretbar (Grenze zu CONSISTENT wie bei C007, aber kein Fehler)."
+  },
+  "D041-C026": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D041-C027": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Einschraenkung zur Rahmenabhaengigkeit einzelner Rapiditaeten im beleg_physik zutreffend."
+  },
+  "D041-C028": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "\"Demonstrates\" ohne ausgefuehrte Herleitung; OPEN richtig."
+  },
+  "D041-C029": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D041-C030": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D041-C031": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D041-C032": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "\"Segmented spacetime\" bleibt im Manuskript undefiniert; UNTESTED richtig."
+  },
+  "D041-C033": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Nachtrag der Koordination: Die Aussage steht im Vorschlag der Gegenprüfung (saetze_uebersehen) mit Art, Status und Abdeckung genauso; der Eintrag wurde nach diesem Vorschlag angelegt."
+  }
+ },
+ "saetze_uebersehen": [
+  {
+   "fundstelle": {
+    "zeile_von": 114,
+    "zeile_bis": 115,
+    "marke": "Abschnitt 3, Schlusssatz der Einordnung (nach C018, vor Abschnittsueberschrift Zeile 119)"
+   },
+   "zitat": "In this sense, the bisector does not represent true equilibrium, but a balanced kinematic\nconfiguration where opposing directions are symmetrically related.",
+   "vorschlag": {
+    "art": "INTERPRETATION",
+    "aussage": "Abgrenzung: Der Winkelhalbierungsrahmen stellt kein wahres Gleichgewicht (true equilibrium) dar, sondern eine ausgewogene kinematische Konfiguration, in der die gegenlaeufigen Richtungen symmetrisch aufeinander bezogen sind. Wiederholung der Einordnung aus Abschnitt 3 (D041-C018) mit Rueckgriff auf die Symmetriebeziehung D041-C013, ohne neuen mathematischen Gehalt.",
+    "status_mathematik": "NOT_APPLICABLE",
+    "beleg_mathematik": "Deutungs-/Abgrenzungssatz; der Symmetrieteil ist bereits D041-C013 (unter deren Bedingung), die Nicht-Gleichgewicht-Einordnung wiederholt D041-C018. Keine eigene, beweisfaehige mathematische Aussage.",
+    "abdeckung": "NOT_APPLICABLE",
+    "luecke": "",
+    "haengt_ab": [
+     "D041-C013",
+     "D041-C018"
+    ],
+    "lean": [],
+    "status_physik": "UNTESTED"
+   }
+  }
+ ],
+ "offene_punkte": [
+  "Die vom Auftrag genannte Verteilung der physikalischen Status (12 CONSISTENT, 13 UNTESTED) trifft nicht zu; die Auditdatei zaehlt 15 CONSISTENT, 5 UNTESTED, 6 REFERENCE_MODEL, 6 NOT_APPLICABLE - einzeln alle geprueft und vertretbar.",
+  "status_physik variiert zwischen Wiederholungen desselben Inhalts (C024 CONSISTENT, dagegen C025 und C031 UNTESTED); einzeln jeweils mit oder ohne benannte Vergleichsgroesse vertretbar, keine Berichtigung.",
+  "Ledingeintrag-Zeilen 65-66 (Einleitung von Abschnitt 2) und die Abstract-Fassung der Aussagen sind nach der Erfassungsregel des Auditors unter C007/C009/C011/C013/C021 erfasst; inhaltlich gedeckt, kein eigener Fehlbestand."
+ ]
+}

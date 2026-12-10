@@ -62,7 +62,7 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 - **Quellen außerhalb des Repos.** Inventur ([COMPLETE_SOURCE_INVENTORY.md](COMPLETE_SOURCE_INVENTORY.md)),
   Fassungsabgleich (`tools/verify_versions.py`), Textgrundlagen der Manuskripte (pdftotext im Arbeitsbereich) und
   damit der ganze Abdeckungsaudit (`tools/check_coverage.py`) lesen unter `/home/error/Dokumente/…`. In einem frischen
-  Klon prüft `verify_versions.py --check` nur die Repo-Seite; `check_coverage.py --check` prüft Zitate nur, wenn die
+  Klon prüft `verify_versions.py --check` Repo-Seite, Zählung und Aufbau der Abgleichsdatei, nicht aber, ob eine Datei wirklich am genannten Ort liegt (das nennt die Schlusszeile); `check_coverage.py --check` prüft Zitate nur, wenn die
   Textgrundlage vorhanden ist.
 - **Bestände, die nobody lesen kann.** Zwei Ordner unter `/home/error/physics` und Teile von `/mnt/data` sind für
   `error` unlesbar ([BERECHTIGUNGEN.md](../../docs/BERECHTIGUNGEN.md)); sie sind nicht untersucht.
@@ -80,8 +80,8 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 | Prüfung | Befehl | Was sie zeigt |
 |---|---|---|
 | Release-Tor | `python3 -IB tools/check_release.py` | Berechtigungs-Vorprüfung (nur wo Forschungsbestände liegen), Manifest, 22 Teilprüfungen; auf diesem Rechner rot wegen der Vorprüfung (zwei Ordner unter `physics`) |
-| Release-Tor ohne örtliche Bestände (Nachstellung des Runners) | frischer Klon, darin `unshare -r -m` mit `mount -t tmpfs none /home/error`, dann `python3 -IB tools/check_release.py` | Was das Tor auf dem Runner wirklich prüft: 21 von 22 Teilprüfungen; Zitate, Originalregister und Toolchain-Hashes werden dort nicht nachgeprüft, und die Schlusszeile sagt es |
-| Einheiten des Archivs | `python3 -IB -m unittest discover -s tests` | Gegenproben der Werkzeuge (Register, Abdeckung, Schema, Verifikationsbericht, Rechte-Skript) |
+| Release-Tor ohne örtliche Bestände (Nachstellung des Runners) | `bash tools/simulate_runner.sh <Repo> <Zielordner außerhalb von /home> --commit=<Hash>` (frischer Klon; `unshare -r -m` verdeckt `/home` mit einem tmpfs; dann Release-Tor und Gegenproben wie im Workflow) | Was das Tor auf dem Runner wirklich prüft: 21 von 22 Teilprüfungen; Zitate, Originalregister, Toolchain-Hashes und die Ortsangaben des Fassungsabgleichs werden dort nicht nachgeprüft, und die Schlusszeile sagt es |
+| Einheiten des Archivs | `python3 -IB -m unittest discover -s tests` | 84 Gegenproben: Ablehnung fehlerhafter Dateisätze und Quittungen, Prüflauf jedes Erzeugers, Aufbau des Fassungsabgleichs (Register, Abdeckung, Schema, Verifikationsbericht, Rechte-Skript) |
 | Strikter Replay aus frischem Klon | siehe [docs/REPRODUZIEREN.md](../../docs/REPRODUZIEREN.md) | `compare_receipt.py` vergleicht die neue Quittung mit der archivierten |
 | Inventur | `python3 -IB tools/build_source_inventory.py --check` | Vollständige Quelleninventur, unverändert |
 | Abdeckung | `python3 -IB tools/check_coverage.py --check` | Jede Aussage gegen Textgrundlage und Typprotokoll |
@@ -91,13 +91,13 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 | Originalarbeiten | `python3 -IB tools/register_originals.py --check` | 21 genannte Titel, 24 Dateien |
 | Toolchain | `python3 -IB tools/build_toolchain_locks.py --check` | Hashes und Revisionen gegen Quittung und Rechner |
 | Korrekturen | `python3 -IB tools/build_correction_register.py --check` | Korrekturen aus drei Quellen mit Belegen |
-| Replay aus frischem Klon (CI) | GitHub-Aktion `lean-replay.yml` | mit Erfolg belegt für `173745e`, `1fb189c`, `4415737`, `957f378` und `09ec756` (Lauf 48642669067 auf `main`, beendet 21:32 UTC; Lauf 48642663077 auf dem Forschungszweig, beendet 21:35 UTC); die Läufe für `eed68f4` wurden beim nächsten Push abgebrochen |
+| Replay aus frischem Klon (CI) | GitHub-Aktion `lean-replay.yml` | mit Erfolg belegt für `173745e`, `1fb189c`, `4415737`, `957f378` und `09ec756` (Lauf 48642669067 auf `main`, beendet 21:32 UTC; Lauf 48642663077 auf dem Forschungszweig, beendet 21:35 UTC); die Läufe für `eed68f4` wurden beim nächsten Push abgebrochen; die Läufe für `433881e` (48653564650 auf `main`, 48653561400 auf dem Forschungszweig, 21:38 UTC angestoßen) brachen beim Push der Korrektur ab, bevor sie endeten (gleicher Lean-Bestand und gleiche Modulliste wie `09ec756`) |
 
 ## Nicht ausgeführt
 
 - Das Release-Tor war auf dem Runner seit dem Push `eed68f4` (20:08 UTC) rot (drei Teilprüfungen setzen örtliche Bestände voraus; behoben, siehe [CHANGELOG](../../CHANGELOG.md)) und ist für `09ec756` (20:40 UTC auf beiden Zweigen) wieder grün; der strikte Replay aus dem Klon für `09ec756` ist auf beiden Zweigen mit Erfolg beendet (21:32 und 21:35 UTC). Jeder neue Push bricht die laufenden Replay-Läufe ab: Vor einem Push ist abzuwarten, bis der Replay des zuletzt veröffentlichten Stands beendet ist, sonst gibt es für keinen Stand des Abends einen Replay aus dem Klon.
-- Kein Replay aus einem frischen Klon für den Bestand ab dem fünften Lauf; der letzte belegte frische Klon ist der
-  Commit `173745e` (113 Dateien).
+- Der Push `433881e` (21:38 UTC) machte den Schritt „Gegenproben“ des Release-Tor-Workflows auf dem Runner rot (drei Fälle von `tests/test_check_modes.py` setzten örtliche Bestände voraus; das Tor selbst bestand; behoben, siehe [CHANGELOG](../../CHANGELOG.md)). Seitdem stellt `tools/simulate_runner.sh` den Runner vor jedem Push nach.
+- Der letzte mit Erfolg belegte frische Klon ist `09ec756` (194 Modulzeilen in 19 Gruppen; gleicher Lean-Bestand und gleiche Modulliste wie `433881e`). Ein früherer Satz hier („letzter belegter frischer Klon ist `173745e`“) war veraltet und ist berichtigt.
 - Kein Replay der 194 übrigen Lean-Pfade ohne strengen Beleg (198 abzüglich der vier absichtlich roten Tore; Entwurf der
   Modullisterweiterung in Arbeit).
 - Die numerischen Läufe stehen im eigenen [Numerik-Reproduktionsbericht](NUMERICAL_REPRODUCTION_REPORT.md): 30 von 32 Skripten

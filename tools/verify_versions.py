@@ -10,8 +10,11 @@ und schreibt quellen/ssz-vorlagen/fassungen-v1-bis-v11/ABGLEICH.json. Mit --chec
   - jede Datei ist gedeckt: Sie ist selbst Quelle des strikten Replays, oder sie ist Vorlage mit
     Herkunftseintrag, deren Fassung Quelle des strikten Replays ist;
   - die festgehaltene Zählung stimmt mit dieser Einordnung;
+  - der Aufbau der Abgleichsdatei stimmt (aufbau): Felder, Stand, Wurzel und Ordnerliste des Werkzeugs, jede
+    Ortsangabe liegt in einem gelisteten Ordner und trägt den Namen ihres Eintrags, die Vorkommen je Ordner sind
+    richtig gezählt, die Einträge sind nach SHA-256 geordnet;
   - sind die Ortsordner vorhanden, müssen sie noch genau den gespeicherten Bestand ergeben; fehlen sie
-    (frischer Klon, CI), wird nur die Repo-Seite geprüft.
+    (frischer Klon, CI), wird die Lage der Dateien außerhalb des Repos nicht nachgeprüft; das nennt die Schlusszeile.
 Der Abgleich ist kein Beweis: Er sagt, wo eine Datei liegt und ob eine strenge Prüfung sie deckt.
 """
 import argparse
@@ -34,6 +37,9 @@ ORDNER = ['SSZ_V24/formal', 'SSZ_V23/formal', 'SSZ_V22/formal', 'SSZ_V21/formal'
           'V13/originalarchive/SSZ_Lean_Formalisierung_v10/lean', 'V13/originalarchive/SSZ_Lean_Formalisierung_v11/lean',
           'lean', 'V11-Fortsetzung/SSZ_Lean_Formalisierung_v11/lean', 'SSZ_Lean_Formalisierung_v12/lean']
 VORZUG = ('quellen/ssz-vorlagen/', 'forschung/', 'quellen/', 'projekte/', 'eigen/')
+FELDER = {'stand', 'wurzel', 'ordner', 'zahlen', 'dateien'}
+EINTRAGSFELDER = {'sha256', 'name', 'repo', 'orte'}
+NICHT_NACHGEPRUEFT = '; AUF DIESEM RECHNER NICHT NACHGEPRUEFT: Ortsangaben (Lage der Dateien außerhalb des Repos)'
 
 
 def need(ok, reason):
@@ -111,8 +117,36 @@ def deckung(root, eintraege):
     return arten
 
 
+def ordner_index(pfad, ordner=ORDNER):
+    """Nummer des Ortsordners, in dem ein Pfad liegt; None außerhalb aller."""
+    return next((i for i, rel in enumerate(ordner) if pfad.startswith(rel + '/')), None)
+
+
+def aufbau(bericht, ordner=ORDNER):
+    """Den Aufbau der gespeicherten Abgleichsdatei prüfen – das, was auch ohne Ortsordner feststeht. Ob eine Datei
+    wirklich an dem genannten Ort liegt, prüft nur ein Rechner mit den Ortsordnern (sammeln)."""
+    need(isinstance(bericht, dict) and set(bericht) == FELDER, 'unexpected fields in stored comparison')
+    need(bericht['stand'] == STAND and bericht['wurzel'] == str(Path(WURZEL)), 'stored date or root differs')
+    need(isinstance(bericht['ordner'], list) and all(isinstance(o, dict) for o in bericht['ordner'])
+         and [o['pfad'] for o in bericht['ordner']] == ordner and all(set(o) == {'pfad', 'dateien'} for o in bericht['ordner']),
+         'stored folder list differs from the list of the tool')
+    vorkommen = [0] * len(ordner)
+    for e in bericht['dateien']:
+        need(isinstance(e, dict) and set(e) == EINTRAGSFELDER and isinstance(e['orte'], list) and e['orte']
+             and all(isinstance(o, str) for o in e['orte']), 'unexpected fields or no local place in a stored entry')
+        stellen = [ordner_index(o) for o in e['orte']]
+        need(None not in stellen, 'local path outside the listed folders: '
+             + next((o for o, i in zip(e['orte'], stellen) if i is None), ''))
+        need(stellen == sorted(stellen), 'local places of a stored entry are not in folder order')
+        need(all(Path(o).name == e['name'] for o in e['orte']), 'file name differs between a stored entry and its local places')
+        for i in stellen:
+            vorkommen[i] += 1
+    need(vorkommen == [o['dateien'] for o in bericht['ordner']] and min(vorkommen) > 0, 'stored file counts of the folders are stale')
+    need([e['sha256'] for e in bericht['dateien']] == sorted(e['sha256'] for e in bericht['dateien']), 'stored entries are not sorted by SHA-256')
+
+
 def pruefen(root, bericht):
-    """Die gespeicherte Abgleichsdatei gegen das Repo prüfen; liefert die Einordnung je Datei."""
+    """Die gespeicherte Abgleichsdatei gegen das Repo prüfen (Inhalt, Zählung, Aufbau); liefert die Zählung."""
     arten = deckung(root, bericht['dateien'])
     for e in bericht['dateien']:
         p = Path(root) / e['repo']
@@ -123,6 +157,7 @@ def pruefen(root, bericht):
             'verschieden': len(bericht['dateien']), 'streck': sum(a == 'STRENG' for a in arten.values()),
             'vorlage': sum(a == 'VORLAGE' for a in arten.values())}
     need(bericht['zahlen'] == soll, f'stored counts are stale: {bericht["zahlen"]} vs {soll}')
+    aufbau(bericht)
     return soll
 
 
@@ -136,7 +171,8 @@ def main():
         z = pruefen(ROOT, bericht)
         frisch = sammeln(ROOT)
         if frisch is None:
-            print('Herkunftsordner nicht vorhanden; nur die Repo-Seite geprüft.')
+            print('Herkunftsordner nicht vorhanden; geprueft sind Repo-Seite, Zaehlung und Aufbau der Abgleichsdatei, '
+                  'nicht die Lage der Dateien außerhalb des Repos.')
         else:
             frisch['zahlen'] = z
             need(frisch == bericht, 'stored comparison is stale')
@@ -151,8 +187,10 @@ def main():
                              'vorlage': sum(a == 'VORLAGE' for a in arten.values())}
         AUSGABE.write_text(text(bericht), encoding='utf-8')
         z = bericht['zahlen']
+        frisch = bericht
     print(f"VERSIONS_OK {z['ordner']} folders; {z['vorkommen']} file occurrences; {z['verschieden']} distinct files; "
-          f"{z['streck']} strict sources; {z['vorlage']} drafts whose corrected version is a strict source")
+          f"{z['streck']} strict sources; {z['vorlage']} drafts whose corrected version is a strict source"
+          + ('' if frisch is not None else NICHT_NACHGEPRUEFT))
     return 0
 
 

@@ -7,7 +7,13 @@ schreibend laufen gelassen; die dabei neu geschriebenen Dateien sind seine Ausga
 Werkzeuge, die die gespeicherte Ausgabe nicht neu erzeugen, sondern Stichproben nehmen, müssen eine veränderte Eingabe
 abweisen (die Inventur: eine Repo-Datei, deren Hash sie festhält).
 Ist der Grundlauf rot, weil der Arbeitsbaum veraltete Ausgaben enthält, wird das Werkzeug übergangen (das Release-Tor
-meldet den veralteten Stand selbst; hier geht es um die Verteidigungskraft von --check). Das Repo bleibt unverändert."""
+meldet den veralteten Stand selbst; hier geht es um die Verteidigungskraft von --check). Das Repo bleibt unverändert.
+
+Ohne örtliche Forschungsbestände (frischer Klon, CI) kann der Schreiblauf der drei Werkzeuge in SCHREIBEN_BRAUCHT_BESTAND
+den gespeicherten Stand nicht erneuern (ihm fehlen die Originalfassungen, die Textgrundlagen der Auditdateien und die
+Toolchain). Dort entfällt der Bytegleichheits-Vergleich; die Abwehrprüfung läuft an den gespeicherten Ausgaben, deren Namen
+fest stehen, damit --check auch auf solchen Rechnern eine veränderte Fassung abweisen muss. Mit Beständen am Rechner gelten
+die strengeren Regeln für alle Werkzeuge."""
 import hashlib
 from pathlib import Path
 import runpy
@@ -27,6 +33,13 @@ WERKZEUGE=('build_evidence_index.py','build_contributions.py','build_catalogue.p
 ORTLICH={'register_originals.py'}
 # --check vergleicht hier nicht mit einem Neuauschnitt (die Inventur wird nur mit --voll geschrieben), sondern prüft Stichproben.
 NUR_EINGABE={'build_source_inventory.py'}
+# Der Schreiblauf dieser Werkzeuge liest örtliche Bestände; ohne sie (keine Forschungswurzel am Rechner) bleibt nur die
+# Abwehrprüfung an ihren gespeicherten Ausgaben.
+SCHREIBEN_BRAUCHT_BESTAND={
+    'verify_versions.py':('quellen/ssz-vorlagen/fassungen-v1-bis-v11/ABGLEICH.json',),
+    'check_coverage.py':('forschung/abdeckung/MANUSCRIPT_PROOF_COVERAGE.json','forschung/abdeckung/MANUSCRIPT_PROOF_COVERAGE.md'),
+    'build_toolchain_locks.py':('forschung/abdeckung/TOOLCHAIN_LOCKS.json','forschung/abdeckung/TOOLCHAIN_LOCKS.md'),
+}
 PRO_WERKZEUG=3
 
 
@@ -86,6 +99,11 @@ class CheckModes(unittest.TestCase):
                 if w in NUR_EINGABE:
                     self.eingabe_veraendern(w)
                     continue
+                if not self.bestand and w in SCHREIBEN_BRAUCHT_BESTAND:
+                    for a in SCHREIBEN_BRAUCHT_BESTAND[w]:
+                        with self.subTest(werkzeug=w,ausgabe=a):
+                            self.ausgabe_veraendern(w,a)
+                    continue
                 vor=self.stand()
                 self.assertEqual(self.lauf(w,True).returncode,0,w+' Schreiblauf')
                 nach=self.stand()
@@ -93,6 +111,10 @@ class CheckModes(unittest.TestCase):
                 self.assertTrue(ausgaben,w+' Schreiblauf hat nichts geschrieben')
                 # Der Schreiblauf wiederholt den gespeicherten Stand byteweise; neue Dateien wären zu melden.
                 self.assertFalse(set(ausgaben)-set(vor),w+' legt neue Dateien an: '+str(sorted(set(ausgaben)-set(vor))[:3]))
+                # Die fest genannten Ausgaben (Rechner ohne Bestände) sind wirklich Ausgaben des Schreiblaufs.
+                self.assertFalse(set(SCHREIBEN_BRAUCHT_BESTAND.get(w,()))-set(ausgaben),
+                                 w+' Schreiblauf schreibt nicht jede fest genannte Ausgabe: '
+                                 +str(sorted(set(SCHREIBEN_BRAUCHT_BESTAND.get(w,()))-set(ausgaben))))
                 for a in ausgaben:
                     self.assertEqual(nach[a][0],vor[a][0],w+' Schreiblauf weicht vom gespeicherten Stand ab: '+a)
                 if len(ausgaben)>PRO_WERKZEUG:
