@@ -235,6 +235,125 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D025-C066** (CLAIM, OPEN, NOT_FORMALIZED): Integralwert ∫_0^1 u(1−u) du = 1/6; er trägt die untere Schranke b²/3 ≤ ∂_qK_q des Satzes D025-C020 und die Stabilitätsschranke D025-C021.
   - Lücke: Das bestimmte Integral (Polynomintegration auf [0,1]) in Lean beweisen.
 
+## D032 – V11-Forschungsnachtrag (TeX) (45)
+
+- **D032-C003** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die drei Differenzvektoren sind linear unabhaengig; hn_4 hat in dieser Basis die Koeffizienten -1/4; daraus folgen die Disjunktheit der Untergitter A und B.
+  - Lücke: Ein formaler Beweis muesste die lineare Unabhaengigkeit der Differenzen als allgemeine Vektorrechnung in R^3 und den Disjunktheitsschluss A geschnitten B = leer aus hn_4 nicht in A als eigenen Satz fuehren.
+  - Lean-Bezug: `SSZPaper.DiamondV11.tetra_difference_det_raw` (WEAKER); `SSZPaper.DiamondV11.tetra_difference_center` (PART)
+- **D032-C004** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Jeder A-Knoten x hat genau die vier B-Nachbarn x + h*n_j (j aus 1..4), und jeder B-Knoten ist mit denselben Kanten invers verbunden; d. h. der Zwei-Untergitter-Graph ist der Diamantgraph mit Vier-Nachbarn-Struktur.
+  - Lücke: Formalisierung des Knotenraums (A und B), der Kantenmenge und des Nachbarschaftssatzes inklusive Injektivitaet der vier Verschiebungen.
+- **D032-C006** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Fuer den Graphoperator K_h gilt die Energieidentitaet <u, K_h u> = (3/2h^2) * Summe ueber ungerichtete Kanten |u_x-u_y|^2 und damit Nichtnegativitaet (bis auf ein nicht naeher bestimmtes gemeinsames Zellgewicht).
+  - Lücke: Formale Definition des Kantensummenoperators, Herleitung der Quadratsummenform und Behandlung des Zellgewichts; keines davon existiert in Lean.
+  - Lean-Bezug: `SSZPaper.TraversalV10.edge_energy_identity` (PART); `SSZPaper.TraversalV10.laplace_symbol_nonnegative` (PART)
+- **D032-C007** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die Fouriertransformation des Operators auf den beiden Untergittern liefert die 2x2-Matrix K_h(k) = (3/2h^2) * [[4, -S], [-conj(S), 4]] mit S(k) = Summe_j e^{i h k . n_j}, und die Eigenwerte (beide Ausbreitungszweige) sind Lambda_pm(k) = (3/2h^2) (4 +- |S|).
+  - Lücke: Formale 2x2-Spektralrechnung: Fourierdarstellung des Operators, charakteristisches Polynom (4-x)^2-|S|^2 und beide Eigenwerte fuer komplexe S.
+  - Lean-Bezug: `SSZPaper.DiamondV11.spectral_root_minus` (PART); `SSZPaper.DiamondV11.spectral_root_plus` (PART); `SSZPaper.DiamondV11.spectral_gap` (PART); `SSZPaper.DiamondV11.acoustic_nonnegative` (PART)
+- **D032-C008** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptungen: (a) die charakteristische Gleichung (4-x)^2-|S|^2=0 liefert beide Zweige; (b) fuer S != 0 ist der Vektor (S/|S|, 1)/sqrt(2) der akustische Eigenvektor; (c) bei S = 0 sind beide Zweige entartet; (d) die obere Schranke 12/h^2 wird bei k = 0 im optischen Zweig erreicht.
+  - Lücke: Ein formaler Beweis muesste den Eigenvektor durch Matrix-Vektor-Rechnung verifizieren, die Entartung bei S=0 zeigen und die Grenzwertauswertung bei k=0 als Satz fuehren.
+  - Lean-Bezug: `SSZPaper.DiamondV11.optical_upper` (PART); `SSZPaper.TraversalV10.laplace_symbol_upper` (PART); `SSZPaper.TraversalV10.laplace_symbol_corner` (WEAKER)
+- **D032-C011** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Fuer hinreichend kleines h|k| gilt die Taylorentwicklung Re(S/4) = 1 - h^2 M_2/2 + h^4 M_4/24 - h^6 M_6/720 + O(h^8|k|^8) und Im(S/4) = -h^3 M_3/6 + h^5 M_5/120 + O(h^7|k|^7).
+  - Lücke: Formale Reihe: Exponentialreihe in h, gliedweises Ausmultiplizieren mit den Momenten M_j und Restgliedkontrolle; im Replay-Typprotokoll existiert dazu kein Satz.
+- **D032-C012** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung (Kernresultat): Der akustische Zweig entwickelt sich zu Lambda_- = |k|^2 - h^2 M_4/4 + h^4 (M_6/120 - M_3^2/12) + O(h^6|k|^8); der M_3^2-Term entsteht durch die Betragsbildung (spektrale Projektion).
+  - Lücke: Formale Betragsentwicklung: Multiplikation der Reihen, Sortieren nach Potenzen von h, und der Schluss von 4-|S| auf den akustischen Zweig; kein Lean-Satz deckt einen dieser Schritte.
+- **D032-C014** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptungen: Fuer gleichverteilte (Haar-gemittelte) Richtungen gelten E M_4 = |k|^4/5, E M_6 = |k|^6/7 und E M_3^2 = 4|k|^6/315; die letzte Behauptung wird auf die Parameterform M_3 = 2xyz/sqrt(3) und das Kugelmoment E x^2 y^2 z^2 = 1/105 gestuetzt.
+  - Lücke: Formale Kugelmomente: Parameterform von M_3 fuer normierte Tetraederrichtungen, das Moment E x^2y^2z^2 auf der Einheitskugel sowie E M_4 und E M_6 als eigene Saetze; keine davon ist in Lean bewiesen.
+  - Lean-Bezug: `SSZPaper.Angular.raw_moment_three` (PART)
+- **D032-C015** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Haar-gemittelte Dispersion E Lambda_- = |k|^2 - h^2|k|^4/20 + h^4|k|^6/7560 + O(h^6|k|^8).
+  - Lücke: Ein formaler Beweis muesste die Dispersion C012 und die Momentaussagen C014 herleiten und das Einsetzen samt O(h^6)-Restglied als Satz fuehren; Lean deckt nur die arithmetische Bruchrechnung des h^4-Koeffizienten.
+  - Lean-Bezug: `SSZPaper.DiamondV11.haar_sixth_correction` (PART)
+- **D032-C017** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Fuer die gewaehlte Leapfrog-Zeitschrittregel gilt die Dispersionsrelation sin^2(omega Delta t/2) = v_c^2 Delta t^2 Lambda/4 (Lambda = raeumlicher Eigenwert).
+  - Lücke: Formale Modenrechnung fuer die Leapfrog-Rekursion auf beiden Zweigen und Herleitung der sin^2-Relation; das NoGo-Modul deckt nur skalare Energieinvarianten, nicht diese Relation.
+- **D032-C018** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die scharfe strikte CFL-Stabilitaetsbedingung fuer alle Nichtnullmoden der gewaehlten Regel ist r = v_c Delta t / h < 1/sqrt(3); 'scharf' behauptet sowohl Stabilitaet unterhalb als auch Verlust der Stabilitaet am Endpunkt.
+  - Lücke: Formale Stabilitaetsanalyse aller Moden beider Zweige (sin^2-Relation in Lambda) und Schaerfenachweis am Endpunkt r = 1/sqrt(3); in Lean steht nur die skalare Hilfsabschaetzung.
+  - Lean-Bezug: `SSZPaper.TraversalV10.cfl_strict` (PART); `SSZPaper.TraversalV10.leapfrog_positive` (PART)
+- **D032-C019** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Der akustische Nullmodus (k = 0, akustischer Zweig) ist ungedaempft und linear (freie Ausbreitung); am CFL-Endpunkt kann der optische Modus bei Nullwellenzahl linear in n wachsen.
+  - Lücke: Formale Loesungsklassifikation der Rekursion am Endpunkt (Doppelwurzel, lineare Loesungen) und des Nullmodus; in Lean nur skalare Doppelwurzel-Rechnungen.
+  - Lean-Bezug: `SSZPaper.second_order_double_root_plus` (PART); `SSZPaper.second_order_double_root_minus` (PART); `SSZPaper.second_order_endpoint_degenerate` (PART)
+- **D032-C020** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die diskrete Energieinvariante aus V10 (Erhaltung der quadratischen Form unter der Leapfrog-Rekursion) gilt auf beiden Ausbreitungszweigen des Diamantmodells.
+  - Lücke: Formale Energieinvariante fuer das gekoppelte Zwei-Zweig-System (Vektorrekursion) und deren Nichtnegativitaet; in Lean nur skalare Invarianten.
+  - Lean-Bezug: `SSZPaper.second_order_energy_conserved` (PART); `SSZPaper.TraversalV10.leapfrog_invariant` (PART); `SSZPaper.second_order_energy_nonnegative` (PART); `SSZPaper.second_order_energy_decomposition` (PART)
+- **D032-C021** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Im akustischen Zweig gilt die Entwicklung omega^2/v_c^2 = |k|^2 + h^2 (r^2|k|^4/12 - M_4/4) + O(h^4|k|^6).
+  - Lücke: Formale Inversion der Dispersionsrelation (arcsin-Reihe) kombiniert mit der raeumlichen Entwicklung; kein Lean-Satz deckt diesen Schritt.
+- **D032-C025** (THEOREM, OPEN, NOT_FORMALIZED): Satz: Auf festem kompatiblem periodischen Torus konvergiert fuer endlich viele feste Fouriermoden, festes 0 < r < 1/sqrt(3) und akustisch praeparierte Zweischrittdaten der Fourierinterpolant der diskreten Loesung an Gitterzeiten auf [0,T] in jeder festen H^s-Norm mit Fehler O(h^2) zur Loesung der Wellengleichung u_tt = v_c^2 Delta u.
+  - Lücke: Formalisierung: Torus und Modenraum, Fourierinterpolant, Frequenzabschaetzung beider Zweige, Lipschitz-Argument in omega_h, endliche Summenabschaetzung und Konvergenzrate O(h^2) in H^s; das DiamondV11-Modul schliesst diese analytische Konvergenz laut eigenem Kommentar ausdruecklich nicht.
+- **D032-C026** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptungen aus dem Beweis: (a) Fuer jede Nichtnullmode gilt omega_h = v_c|k| + O(h^2); (b) die praeparierten Moden haben die Form A_k cos(omega_h t) + B_k sin(omega_h t)/omega_h; (c) beide Zeitfunktionen sind auf [0,T] lokal Lipschitz in omega_h.
+  - Lücke: Formale Frequenzentwicklung aus der Dispersionsrelation und Loesungsdarstellung der Moden; beide Schritte existieren nicht im Replay-Typprotokoll.
+- **D032-C027** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung (Beweiskern des Kontinuumssatzes): Die gewichtete endliche Fourier-Summe der Modenfehler liefert die H^s-Normabschaetzung mit Fehler O(h^2).
+  - Lücke: Formale Summenabschaetzung: Fehlerterm je Mode, Gewichtung, Hochsummieren in H^s mit Rate O(h^2); im Replay-Typprotokoll nicht vorhanden.
+- **D032-C028** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Wegen M_1 = 0 gilt arg S(k) = O(h^3), daher verursacht der Untergitter-Eigenvektor keinen Ordnungsverlust in der Konvergenz.
+  - Lücke: Formale Phasenabschaetzung arg S = O(h^3) aus den Reihen und deren Konsequenz fuer die Eigenvektorzerlegung; nur die Eingabe M_1 = 0 ist in Lean bewiesen.
+  - Lean-Bezug: `SSZPaper.Angular.raw_moment_one` (PART)
+- **D032-C029** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Der Nullmodus (k = 0) wird durch das diskrete Verfahren exakt (fehlerfrei) reproduziert.
+  - Lücke: Formale Behandlung des k=0-Modus beider Zweige und Fehleridentitaet Null; im Replay-Typprotokoll nicht vorhanden.
+- **D032-C031** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Nach zwei Zeitschritten ist die moegliche raeumliche Verschiebung h(n_i - n_j) (Differenzen der vier Richtungen); die konvexe Huelle dieser Verschiebungen ist ein Kuboktaeder.
+  - Lücke: Formale Zwei-Schritt-Analyse der zulaessigen Verschiebungen und Konvexhuellenberechnung (Kuboktaeder); im Replay-Typprotokoll nicht vorhanden.
+- **D032-C033** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die scharfe asymptotische geometrische Projektionsgrenze ist v_dep(e) = (h/2 Delta t)(max_j e.n_j - min_j e.n_j) = (h/(sqrt(3) Delta t))(p+q); beide Gleichheiten werden behauptet, Schaerfe inklusive.
+  - Lücke: Formale Bestimmung des Projektionsmaximums der Tetraederrichtungen und Identitaet mit den sortierten Koordinatenbeträgen plus Schaerfenachweis; in Lean nur verwandte Frontprojektionssaetze.
+  - Lean-Bezug: `SSZPaper.tetra_front_projection` (PART); `SSZPaper.tetra_front_exceeds_continuum` (PART)
+- **D032-C034** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Aus p^2+q^2+s^2=1 folgt 1 <= p+q <= sqrt(2); als Beweisweg werden benannt: Untergrenze via 2pq >= s^2, Obergrenze via Cauchy-Schwarz.
+  - Lücke: Formaler Beweis der Ungleichung 2pq >= s^2 fuer sortierte Koordinatenbeträge von Einheitsvektoren und Zusammenfuehrung beider Grenzen in einem Satz; in Lean steht je Grenze ein Satz, aber nicht die Gesamtbehauptung.
+  - Lean-Bezug: `SSZPaper.DiamondV11.front_lower_square` (PART); `SSZPaper.DiamondV11.front_upper_square` (PART)
+- **D032-C035** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Es gilt 1/(sqrt(3) r) <= v_dep/v_c <= sqrt(2)/(sqrt(3) r) (Kegelabschaetzung der strukturellen Abhaengigkeitsreichweite).
+  - Lücke: Formales Zusammensetzen von v_dep-Formel, p+q-Schranken und v_c = r*h/Delta t; die Schrankenbausteine sind in Lean vorhanden, das Zusammensetzen nicht.
+  - Lean-Bezug: `SSZPaper.DiamondV11.front_lower_square` (PART); `SSZPaper.DiamondV11.front_upper_square` (PART)
+- **D032-C038** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Der akustische Zweig des gewichteten Operators ist Lambda_b,- = 3(W - |S_b|)/(2h^2).
+  - Lücke: Formale gewichtete Spektralrechnung: Operator mit Gewichten b_j, Fouriermatrix, akustischer Eigenwert; im Replay-Typprotokoll nicht vorhanden.
+- **D032-C039** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Entwicklung von |S_b|^2 liefert Lambda_b,- = k^T C k + O(h^2|k|^4) mit der Steifigkeitsmatrix C = (3/4)(Summe_j b_j n_j n_j^T - v v^T/W).
+  - Lücke: Formale Reihenentwicklung der gewichteten Betragsquadrate zu einer 3x3-Matrixform; kein Lean-Satz deckt Matrixrechnungen dieses Typs.
+- **D032-C041** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die Paarvarianz-Identitaet liefert k^T C k = (3/4W) Summe_{i<j} b_i b_j [k . (n_i - n_j)]^2.
+  - Lücke: Formaler Schluss von der Paarvarianzidentitaet auf die Quadratform der Steifigkeitsmatrix (Einsetzen der Definitionen von C, W, v); die Identitaet selbst ist in Lean bewiesen, der Schluss nicht.
+  - Lean-Bezug: `SSZPaper.DiamondV11.pair_variance_four` (PART)
+- **D032-C042** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Wegen der drei unabhaengigen Differenzen n_i - n_4 ist die Steifigkeitsmatrix C positiv definit (die Paarvarianzformel verschwindet nur auf k = 0).
+  - Lücke: Formaler Schluss: Paarvarianzformel >= 0 plus Unabhaengigkeitsaussage plus Vanishing-Kriterium; alle drei Bausteine fehlen oder sind in Lean nur teilweise vorhanden.
+  - Lean-Bezug: `SSZPaper.DiamondV11.pair_variance_four` (PART); `SSZPaper.DiamondV11.tetra_difference_det_raw` (PART)
+- **D032-C043** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Bei gleichen Gewichten b_j = b gilt C = bI (isotrope Steifigkeit).
+  - Lücke: Formale Auswertung der Momentensumme der normierten Tetraederrichtungen (Summe n_j n_j^T = (4/3)I) und Einsetzen in die C-Formel; in Lean nur die skalare Isotropieform.
+  - Lean-Bezug: `SSZPaper.DiamondV11.isotropic_weighted_raw` (PART)
+- **D032-C046** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Fuer die Stoerung b_j = b + eps d_j ist der Relaxationsterm (Beitrag von |S_b| zum akustischen Zweig) quadratisch in eps, und zwar weil Summe_j n_j = 0.
+  - Lücke: Formale Entwicklung von S_b in eps mit Wegfallen der ersten Ordnung via Summe n_j = 0; in Lean nur elementare Bausteine.
+  - Lean-Bezug: `SSZPaper.Angular.raw_moment_one` (PART); `SSZPaper.DiamondV11.relaxation_quadratic` (PART)
+- **D032-C047** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die lineare Stoerung der Steifigkeitsmatrix ist delta C = (3/4) Summe_j d_j n_j n_j^T; ihre drei Diagonaleintraege sind identisch und jeweils Summe d_j / 4.
+  - Lücke: Formale Differentiation der C-Formel und Diagonalenauswertung; in Lean nur die konkrete Diagonalrechnung fuer ±1-Koordinaten.
+  - Lean-Bezug: `SSZPaper.DiamondV11.weighted_diagonal_raw` (PART); `SSZPaper.DiamondV11.cross_weight_witness` (PART)
+- **D032-C048** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Eine infinitesimale gemeinsame Rotation der vier Richtungen erzeugt aus C = bI keine lineare Stoerung erster Ordnung.
+  - Lücke: Formale Rotationsanalyse: parametrisierte Richtungen, Entwicklung von C erster Ordnung, Verschwinden des linearen Terms; im Replay-Typprotokoll nicht vorhanden.
+- **D032-C049** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Fuer eine Welle entlang z fehlt die Plus-Polarisation: die benoetigte Bedingung delta C_xx = -delta C_yy mit delta C_xx != 0 ist nicht erreichbar (aus den gleichen Diagonalen folgt delta C_xx = delta C_yy, also delta C_xx = 0); ein xy-Scherterm ist dagegen darstellbar.
+  - Lücke: Formale Polarisationsanalyse: Zielpaarung delta C_xx = -delta C_yy != 0 fuer z-Welle, Unmoeglichkeitsbeweis aus der Diagonalstruktur, Scherterm-Konstruktion; in Lean nur der algebraische Kernschluss.
+  - Lean-Bezug: `SSZPaper.DiamondV11.plus_obstruction` (PART)
+- **D032-C050** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Konforme Skalierung und lineare Metrikrekonstruktion beheben die Polarisationsobstruktion nicht.
+  - Lücke: Formale Behandlung beider Reparaturwege: Transformationsverhalten der Steifigkeit unter konformer Skalierung und unter linearer Metrikrekonstruktion mit Polarisationskriterium; im Replay-Typprotokoll existiert nur ein entfernter Skalierungsbaustein (MetricV9.cone_conformal_invariance, Skalierungsinvarianz einer Kegelnullmenge), der die Aussage nicht deckt.
+- **D032-C051** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung (Hauptresultat des Abschnitts): Das fest orientierte Vier-Gewichte-Modell genuegt nicht fuer beide tensorfoermigen Polarisationsfreiheitsgrade der ART (Plus- und Kreuzpolarisation).
+  - Lücke: Formales No-Go: Modellraum der Vier-Gewichte-Matrizen, Polarisationskriterien beider ART-Moden, Unmoeglichkeitsbeweis; in Lean nur der algebraische Obstruktionskern.
+  - Lean-Bezug: `SSZPaper.DiamondV11.plus_obstruction` (PART)
+- **D032-C054** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Variation aller drei Variablen (u, q, s) liefert das geschlossene ODE-System: d/dt(a_x udot_x) + C_h Summe b_{xy}(u_x-u_y) = 0; M_q qddot_x = (1/2) a_x udot_x^2 - V_{q_x}; M_s sddot_e = -(C_h/2) b_e (u_x-u_y)^2 - V_{s_e}.
+  - Lücke: Formale Euler-Lagrange-Herleitung fuer die drei Feldfamilien auf dem Graphen; im Replay-Typprotokoll existieren keine Variationsrechnungen (SSZVariationalLogic behandelt nur Infima und Minimierer abstrakt).
+- **D032-C056** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Aus Zeittranslationssymmetrie folgt, dass E = 1/2 Summe a_x udot^2 + (C_h/2) Summe b_e (u_x-u_y)^2 + (M_q/2) Summe qdot^2 + (M_s/2) Summe sdot^2 + V(q,s) exakt erhalten und E >= 0 ist.
+  - Lücke: Formale Energiebilanz: d/dt aller fuenf Energieterme, Einsetzen des ODE-Systems, Kuerzen und Schluss auf E konstant; in Lean nur einzelne Substitutionsschritte.
+  - Lean-Bezug: `SSZPaper.DiamondV11.total_exchange_zero` (PART)
+- **D032-C057** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Direkte Kontrolle der Energiebilanz liefert Edot_m = -(1/2) Summe adot_x udot_x^2 + (C_h/2) Summe bdot_e (u_x-u_y)^2 und Edot_coeff = -Edot_m.
+  - Lücke: Formale Differentiation der Energieanteile und Substitution der ODE-Terme; in Lean sind einzelne Substitutionsschritte bewiesen, nicht die Bilanz selbst.
+  - Lean-Bezug: `SSZPaper.DiamondV11.matter_exchange` (PART); `SSZPaper.DiamondV11.coefficient_exchange` (PART)
+- **D032-C058** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Satz: Fuer koerzives Potential (beispielsweise V = (kappa_q ||q||^2 + kappa_s ||s||^2)/2 mit kappa_q, kappa_s > 0) existieren die Loesungen des ODE-Systems C054 auf dem endlichen Graphen global in der Zeit; E kontrolliert Koeffizientenfelder und Geschwindigkeiten, die Exponentialgewichte bleiben positiv und gleichmaessig beschraenkt, udot und u bleiben auf endlichen Intervallen beschraenkt; die Konstanten sind gitterabhaengig.
+  - Lücke: Formalisierung des ODE-Systems auf einem endlichen Graphen, Koerzivitaetsabschaetzung und Fortsetzungsargument in Lean; das ODE-System existiert dort nicht.
+- **D032-C060** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptungen: Zwei reversible Materiefelder auf demselben Graphen koennen verschiedene positive Koeffizienten (a_i, b_i) besitzen; ihre isotropen Kegel sind verschieden, wenn b_1/a_1 != b_2/a_2.
+  - Lücke: Formale Kegelrechnung: Kegelgleichung mit (a_i, b_i I), Geschwindigkeitsvergleich und Koppelung an die Isotropieaussage; in Lean nur das Verhaeltnis-Rechnen mit Kegelfaktoren.
+  - Lean-Bezug: `SSZPaper.TraversalV10.density_common_factor_cone` (PART); `SSZPaper.TraversalV10.density_cone_identity` (PART)
+- **D032-C061** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Die bisherige Geometrie, Reversibilitaet und Energieerhaltung erzwingen keinen gemeinsamen Materiekegel (Existenz eines Modells mit zwei verschiedenen Kegeln widerlegt die Erzwungenheit).
+  - Lücke: Formales Gegenbeispiel-Argument: Modell mit zwei Feldern verschiedener Kegelverhaeltnisse, Kegelrechnung je Feld, Negation der Erzwungenheit; die Bausteine sind in Lean nur teilweise vorhanden.
+  - Lean-Bezug: `SSZPaper.TraversalV10.density_common_factor_cone` (PART)
+- **D032-C064** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die lokal invertierbare Feldredefinition (H an Stelle von g) liefert bei passenden Randbedingungen dieselben Einstein-Gleichungen.
+  - Lücke: Formale Variationsrechnung unter Feldredefinition: Transformation der Wirkung, Vergleich der Euler-Lagrange-Gleichungen, Randbedingungspruefung; im Replay-Typprotokoll nicht vorhanden.
+- **D032-C066** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung (uebernommen aus V10): Die V10-Kandidaten haben die optischen Indizes n_GR = (1+U/2)^3/(1-U/2) und n_exp = e^{2U}.
+  - Lücke: Formale Herleitung beider Indizes aus den V10-Modellansaetzen; hier nur elementare Bausteine in Lean.
+  - Lean-Bezug: `SSZPaper.exponential_optical_factor` (PART); `SSZPaper.TraversalV10.schwarzschild_spatial_density` (PART)
+- **D032-C067** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Entwickelt man die optischen Indizes als n = 1 + 2U + nu U^2 + O(U^3), so gilt nu_GR = 7/4 und nu_exp = 2.
+  - Lücke: Formale Reihenentwicklungen beider Indizes bis zur Ordnung U^2 mit Koeffizientenvergleich; im Replay-Typprotokoll nicht vorhanden (die Ablenk-Differenzidentitaet setzt die Werte nur als Konstanten).
+- **D032-C069** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Quadratische Ergaenzung mit n^2 = 1 + 4 eps u + (4+2nu) eps^2 u^2 + O(eps^3) ergibt nach Entwicklung alpha = 4 eps + pi(nu+2) eps^2 + O(eps^3); der glatte Rest wird nach Regularisierung am einfachen Umkehrpunkt kontrolliert.
+  - Lücke: Formale Integralauswertung: Entwicklung des Integranden, Integration, O(eps^3)-Restkontrolle am Umkehrpunkt; im Replay-Typprotokoll nicht vorhanden.
+- **D032-C070** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Die Differenz der Ablenkwinkel ist alpha_exp - alpha_GR = (pi/4)(mu/d)^2 + O((mu/d)^3).
+  - Lücke: Ein formaler Beweis muesste die Reihenentwicklungen C067 und die Integralauswertung C069 herleiten und die Differenz mit O(eps^3)-Restkontrolle als Satz fuehren; Lean deckt nur die arithmetische Differenzidentitaet ohne Restglieder.
+  - Lean-Bezug: `SSZPaper.deflection_second_order_difference` (PART)
+
 ## D034 – TOA V0.1 – Synthese (TeX) (64)
 
 - **D034-C001** (CLAIM, OPEN, NOT_FORMALIZED): Statuserklärung der Synthese: Sie enthält nur Synthese und neue bedingte Sätze; keine hergeleitete TOA, keine empirische Bestätigung, keine Prioritätsprüfung; V13 fehlt; Kontinuumsmodelle sind keine fundamentalen Axiome; und es gibt keinen erfolgreichen Lean-/Nanoda-Replay (im Umfang dieser Synthese).

@@ -340,6 +340,384 @@ Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda T
   - Typ: `∀ (a b c d : ℝ), a + b + c + d = 0 → a - (b + c + d) / 3 = 4 * a / 3`
   - Begründung: a − (b+c+d)/3 = 4a/3 für a+b+c+d = 0: Wirkung mit Eigenwert 4/3 auf der Summe-null-Ebene.
 
+## D032-C002 (D032)
+
+Aussage: Definition: Das A-Untergitter ist das h-fache Z-Spann der drei Differenzen n_1-n_4, n_2-n_4, n_3-n_4; das B-Untergitter ist A + h*n_4. Die Tetraederrichtungen n_j sind die normierten Richtungen mit Vorzeichenprodukt +1 aus V6.
+
+Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.tetra_difference_det_raw` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `2 * (0 * -2 - 2 * -2) - 2 * (2 * -2 - 0 * -2) + 0 * (2 * 2 - 0 * 0) = 16`
+  - Begründung: Belegt konkret die lineare Unabhängigkeit der drei Differenzvektoren (Determinante 16) fuer die im Modell benutzte Koordinatenwahl; definiert aber die Untergitter nicht.
+
+## D032-C003 (D032)
+
+Aussage: Behauptung: Die drei Differenzvektoren sind linear unabhaengig; hn_4 hat in dieser Basis die Koeffizienten -1/4; daraus folgen die Disjunktheit der Untergitter A und B.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.tetra_difference_det_raw` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `2 * (0 * -2 - 2 * -2) - 2 * (2 * -2 - 0 * -2) + 0 * (2 * 2 - 0 * 0) = 16`
+  - Begründung: Konkrete Zahlengleichheit (Determinante 16) fuer die eine Koordinatenwahl; belegt die Unabhaengigkeit nur fuer dieses Beispiel, nie EXACT fuer die allgemeine Behauptung.
+- `SSZPaper.DiamondV11.tetra_difference_center` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (p1 p2 p3 p4 : ℝ), p1 + p2 + p3 + p4 = 0 → p1 - p4 + (p2 - p4) + (p3 - p4) = -4 * p4`
+  - Begründung: Beweist die Koeffizientenbehauptung in verwandter Form: Aus p1+p2+p3+p4=0 folgt (p1-p4)+(p2-p4)+(p3-p4) = -4*p4, also die -1/4-Darstellung der vierten Richtung; der Disjunktheitsschluss fehlt.
+
+## D032-C006 (D032)
+
+Aussage: Behauptung: Fuer den Graphoperator K_h gilt die Energieidentitaet <u, K_h u> = (3/2h^2) * Summe ueber ungerichtete Kanten |u_x-u_y|^2 und damit Nichtnegativitaet (bis auf ein nicht naeher bestimmtes gemeinsames Zellgewicht).
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.TraversalV10.edge_energy_identity` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (u v : ℝ), u * (u - v) + v * (v - u) = (u - v) ^ 2`
+  - Begründung: Belegt den Kantenterm u*(u-v)+v*(v-u)=(u-v)^2, den Baustein der Kantenquadratform.
+- `SSZPaper.TraversalV10.laplace_symbol_nonnegative` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (c1 c2 c3 c4 h : ℝ), c1 ≤ 1 → c2 ≤ 1 → c3 ≤ 1 → c4 ≤ 1 → 0 ≤ 3 * (4 - c1 - c2 - c3 - c4) / (2 * h ^ 2)`
+  - Begründung: Belegt die Nichtnegativitaet des Operatorsymbols (3*(4-c1-c2-c3-c4))/(2h^2) >= 0 fuer c_j <= 1; ein Hilfsschritt der Positivitaet, nicht die Energieidentitaet.
+
+## D032-C007 (D032)
+
+Aussage: Behauptung: Die Fouriertransformation des Operators auf den beiden Untergittern liefert die 2x2-Matrix K_h(k) = (3/2h^2) * [[4, -S], [-conj(S), 4]] mit S(k) = Summe_j e^{i h k . n_j}, und die Eigenwerte (beide Ausbreitungszweige) sind Lambda_pm(k) = (3/2h^2) (4 +- |S|).
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.spectral_root_minus` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (W s : ℝ), (W - (W - s)) ^ 2 - s ^ 2 = 0`
+  - Begründung: Belegt, dass W-s die charakteristische Gleichung (W-x)^2-s^2=0 loest (der akustische Zweig als Nullstelle).
+- `SSZPaper.DiamondV11.spectral_root_plus` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (W s : ℝ), (W - (W + s)) ^ 2 - s ^ 2 = 0`
+  - Begründung: Belegt dasselbe fuer W+s (der optische Zweig).
+- `SSZPaper.DiamondV11.spectral_gap` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (W s : ℝ), W + s - (W - s) = 2 * s`
+  - Begründung: Belegt den Zweigabstand (W+s)-(W-s)=2s, also im Modell 2|S|/(2h^2)*3/2; kein Ersatz fuer die Fourierherleitung.
+- `SSZPaper.DiamondV11.acoustic_nonnegative` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (W s : ℝ), s ≤ W → 0 ≤ W - s`
+  - Begründung: Belegt die Nichtnegativitaet des akustischen Zweigs W-s >= 0 unter s <= W.
+
+## D032-C008 (D032)
+
+Aussage: Behauptungen: (a) die charakteristische Gleichung (4-x)^2-|S|^2=0 liefert beide Zweige; (b) fuer S != 0 ist der Vektor (S/|S|, 1)/sqrt(2) der akustische Eigenvektor; (c) bei S = 0 sind beide Zweige entartet; (d) die obere Schranke 12/h^2 wird bei k = 0 im optischen Zweig erreicht.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.optical_upper` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (W s : ℝ), s ≤ W → W + s ≤ 2 * W`
+  - Begründung: Belegt die Schrankenabschaetzung W+s <= 2W (mit W=4, s=|S|<=4 ergibt das 12/h^2); die Erreichung bei k=0 fehlt.
+- `SSZPaper.TraversalV10.laplace_symbol_upper` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (c1 c2 c3 c4 h : ℝ),
+  h ≠ 0 → -1 ≤ c1 → -1 ≤ c2 → -1 ≤ c3 → -1 ≤ c4 → 3 * (4 - c1 - c2 - c3 - c4) / (2 * h ^ 2) ≤ 12 / h ^ 2`
+  - Begründung: Belegt die globale Symbolschranke (3*(4-c1-...-c4))/(2h^2) <= 12/h^2.
+- `SSZPaper.TraversalV10.laplace_symbol_corner` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (h : ℝ), 3 * (4 - -1 - -1 - -1 - -1) / (2 * h ^ 2) = 12 / h ^ 2`
+  - Begründung: Konkrete Zahlengleichheit der Grenzauswertung (3*(4+4))/(2h^2)=12/h^2; nur der Eckwert, nie EXACT fuer die allgemeine Erreichungsbehauptung.
+
+## D032-C010 (D032)
+
+Aussage: Behauptung: Fuer die Tetraedermomente M_j(k) = (1/4) Summe_i (k . n_i)^j gilt M_1(k) = 0 und M_2(k) = |k|^2/3 fuer alle k (Summe der normierten Tetraederrichtungen verschwindet; Summe ihrer Quadrate = (4/3)|k|^2).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZPaper.Angular.raw_moment_one` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZAngularMoments`)
+  - Typ: `∀ (x y z : ℝ), SSZPaper.Angular.rawMoment 1 x y z = 0`
+  - Begründung: Lean definiert rawMoment als Projektionssumme (1/4)*Summe ueber die (unnormalisierte) Tetraederfamilie (x+-y+-z); laut Moduldocstring sind physikalische Projektionen diese geteilt durch sqrt(3), also ist M_1 = rawMoment 1 / sqrt(3). Die Aussage rawMoment 1 = 0 ist daher exakt dieselbe Aussage wie M_1 = 0, gleiche Staerke (fuer alle k), kernelgeprueft.
+- `SSZPaper.Angular.raw_moment_two` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZAngularMoments`)
+  - Typ: `∀ (x y z : ℝ), SSZPaper.Angular.rawMoment 2 x y z = x ^ 2 + y ^ 2 + z ^ 2`
+  - Begründung: rawMoment 2 x y z = x^2+y^2+z^2 ist nach der dokumentierten Normierung (M_2 = rawMoment 2 / 3) exakt die Aussage M_2 = |k|^2/3 fuer alle k; gleicher Inhalt und gleiche Staerke, kernelgeprueft.
+
+## D032-C014 (D032)
+
+Aussage: Behauptungen: Fuer gleichverteilte (Haar-gemittelte) Richtungen gelten E M_4 = |k|^4/5, E M_6 = |k|^6/7 und E M_3^2 = 4|k|^6/315; die letzte Behauptung wird auf die Parameterform M_3 = 2xyz/sqrt(3) und das Kugelmoment E x^2 y^2 z^2 = 1/105 gestuetzt.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.Angular.raw_moment_three` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZAngularMoments`)
+  - Typ: `∀ (x y z : ℝ), SSZPaper.Angular.rawMoment 3 x y z = 6 * x * y * z`
+  - Begründung: rawMoment 3 x y z = 6xyz ist nach Normierung (Division durch (sqrt 3)^3) exakt die genannte Parameterform M_3 = 2xyz/sqrt(3); sie wird im Manuskript aber nur benannt, nicht bewiesen, und deckt nicht die Momentaussage selbst.
+
+## D032-C015 (D032)
+
+Aussage: Behauptung: Haar-gemittelte Dispersion E Lambda_- = |k|^2 - h^2|k|^4/20 + h^4|k|^6/7560 + O(h^6|k|^8).
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.haar_sixth_correction` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `1 / 840 - 4 / 315 / 12 = 1 / 7560`
+  - Begründung: Belegt die Bruchrechnung des h^4-Koeffizienten 1/840 - (4/315)/12 = 1/7560; konkrete Zahlengleichheit und damit nur ein Schritt des Arguments, nie EXACT fuer den allgemeinen Entwicklungssatz.
+
+## D032-C018 (D032)
+
+Aussage: Behauptung: Die scharfe strikte CFL-Stabilitaetsbedingung fuer alle Nichtnullmoden der gewaehlten Regel ist r = v_c Delta t / h < 1/sqrt(3); 'scharf' behauptet sowohl Stabilitaet unterhalb als auch Verlust der Stabilitaet am Endpunkt.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.TraversalV10.cfl_strict` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (r L : ℝ), 0 ≤ r → L ≤ 12 → 3 * r < 1 → r * L < 4`
+  - Begründung: Belegt die Hilfsabschaetzung r*L < 4 aus L <= 12 und 3r < 1, den arithmetischen Baustein der CFL-Bedingung; nicht die Modenanalyse.
+- `SSZPaper.TraversalV10.leapfrog_positive` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (x y q : ℝ), q ^ 2 < 1 → x ≠ 0 ∨ y ≠ 0 → 0 < x ^ 2 + y ^ 2 - 2 * q * x * y`
+  - Begründung: Belegt die Positivitaet der Leapfrog-Energieform fuer q^2 < 1; Stabilitaetsbaustein fuer den skalaren Fall, nicht fuer beide Zweige.
+
+## D032-C019 (D032)
+
+Aussage: Behauptung: Der akustische Nullmodus (k = 0, akustischer Zweig) ist ungedaempft und linear (freie Ausbreitung); am CFL-Endpunkt kann der optische Modus bei Nullwellenzahl linear in n wachsen.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.second_order_double_root_plus` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiscreteNoGo`)
+  - Typ: `∀ (A B : ℝ) (n : ℕ), A + B * ↑(n + 2) = 2 * (A + B * ↑(n + 1)) - (A + B * ↑n)`
+  - Begründung: Belegt, dass A+B*(n+2) = 2*(A+B*(n+1))-(A+B*n) gilt: die lineare Folge loest die Rekursion mit Doppelwurzel +1 (linear wachsender Modus).
+- `SSZPaper.second_order_double_root_minus` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiscreteNoGo`)
+  - Typ: `∀ (A B : ℝ) (n : ℕ),
+  (-1) ^ (n + 2) * (A + B * ↑(n + 2)) = -2 * ((-1) ^ (n + 1) * (A + B * ↑(n + 1))) - (-1) ^ n * (A + B * ↑n)`
+  - Begründung: Belegt dasselbe fuer die alternierende Doppelwurzel -1 (linear wachsender Modus mit Vorzeichenwechsel).
+- `SSZPaper.second_order_endpoint_degenerate` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiscreteNoGo`)
+  - Typ: `∀ (v : ℝ), SSZPaper.waveEnergy 1 v v = 0 ∧ SSZPaper.waveEnergy (-1) (-v) v = 0`
+  - Begründung: Belegt die Entartung der Energieform am Endpunkt (waveEnergy 1 v v = 0 und waveEnergy (-1) (-v) v = 0), den Baustein des Endpunktverhaltens.
+
+## D032-C020 (D032)
+
+Aussage: Behauptung: Die diskrete Energieinvariante aus V10 (Erhaltung der quadratischen Form unter der Leapfrog-Rekursion) gilt auf beiden Ausbreitungszweigen des Diamantmodells.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.second_order_energy_conserved` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiscreteNoGo`)
+  - Typ: `∀ (a u v : ℝ), SSZPaper.waveEnergy a (2 * a * u - v) u = SSZPaper.waveEnergy a u v`
+  - Begründung: Belegt die Erhaltung der skalaren Energieform waveEnergy unter dem Leapfrog-Schritt; der Skalarfall der behaupteten Invariante.
+- `SSZPaper.TraversalV10.leapfrog_invariant` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (x y z q : ℝ), z = 2 * q * y - x → z ^ 2 + y ^ 2 - 2 * q * z * y = y ^ 2 + x ^ 2 - 2 * q * y * x`
+  - Begründung: Belegt dieselbe Invarianz in ungeschriebener Form (z^2+y^2-2qzy = y^2+x^2-2qyx unter z=2qy-x).
+- `SSZPaper.second_order_energy_nonnegative` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiscreteNoGo`)
+  - Typ: `∀ (a u v : ℝ), a ^ 2 ≤ 1 → 0 ≤ SSZPaper.waveEnergy a u v`
+  - Begründung: Belegt die Nichtnegativitaet der Energieform unter a^2 <= 1 (Stabilitaetsbereich).
+- `SSZPaper.second_order_energy_decomposition` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiscreteNoGo`)
+  - Typ: `∀ (a u v : ℝ), SSZPaper.waveEnergy a u v = (u - a * v) ^ 2 + (1 - a ^ 2) * v ^ 2`
+  - Begründung: Belegt die Quadrat-Ergaenzung waveEnergy = (u-av)^2 + (1-a^2)v^2, den Baustein der Stabilitaetsanalyse.
+
+## D032-C022 (D032)
+
+Aussage: Behauptung des begruenden Nebensatzes mit eigenem Gehalt: Fuer alle Einheitsvektoren e gilt M_4(e) >= 1/9 (Untergrenze des vierten Tetraedermoments).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZPaper.Angular.raw_moment_four_lower` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZAngularMoments`)
+  - Typ: `∀ (x y z : ℝ), x ^ 2 + y ^ 2 + z ^ 2 = 1 → 1 ≤ SSZPaper.Angular.rawMoment 4 x y z`
+  - Begründung: Lean beweist fuer alle x,y,z mit x^2+y^2+z^2=1: 1 <= rawMoment 4 x y z. Nach der im Moduldocstring dokumentierten Normierung (M_4 = rawMoment 4 / 9, da die unnormalisierten Richtungen Faktor sqrt(3) tragen) ist das exakt dieselbe Aussage wie M_4(e) >= 1/9 fuer alle Einheitsvektoren; gleicher Inhalt, gleiche Staerke, kernelgeprueft.
+
+## D032-C023 (D032)
+
+Aussage: Behauptung: Unter strikter CFL-Stabilitaet (r < 1/sqrt(3), also r^2 < 1/3) ist der fuehrende Korrekturterm h^2(r^2|k|^4/12 - M_4/4) negativ; mit M_4(k) = |k|^4 M_4(e) laeuft das auf r^2/12 < M_4(e)/4 hinaus.
+
+Status CONDITIONAL, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZPaper.DiamondV11.leading_dispersion_negative` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (r2 m4 : ℝ), r2 < 1 / 3 → 1 / 9 ≤ m4 → r2 / 12 - m4 / 4 < 0`
+  - Begründung: Lean beweist fuer alle reellen r2, m4: r2 < 1/3 und 1/9 <= m4 impliziert r2/12 - m4/4 < 0. Das ist exakt der Manuskriptschluss mit r2 = r^2 und m4 = M_4(e); der Faktor |k|^4 ist positive Buchfuehrung. Gleiche Voraussetzungen, gleiche Konklusion, kernelgeprueft.
+
+## D032-C028 (D032)
+
+Aussage: Behauptung: Wegen M_1 = 0 gilt arg S(k) = O(h^3), daher verursacht der Untergitter-Eigenvektor keinen Ordnungsverlust in der Konvergenz.
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.Angular.raw_moment_one` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZAngularMoments`)
+  - Typ: `∀ (x y z : ℝ), SSZPaper.Angular.rawMoment 1 x y z = 0`
+  - Begründung: Belegt die Eingabe M_1 = 0 (nach Normierung exakt); die Phasenbehauptung und der Ordnungsverlust-Schluss fehlen in Lean.
+
+## D032-C033 (D032)
+
+Aussage: Behauptung: Die scharfe asymptotische geometrische Projektionsgrenze ist v_dep(e) = (h/2 Delta t)(max_j e.n_j - min_j e.n_j) = (h/(sqrt(3) Delta t))(p+q); beide Gleichheiten werden behauptet, Schaerfe inklusive.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.tetra_front_projection` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDirectedGeometry`)
+  - Typ: `∀ (c t : ℝ), 4 * (3 * c * t / (4 * √3)) = √3 * c * t`
+  - Begründung: Belegt die Frontprojektionsrechnung 4*(3*c*t/(4*sqrt(3))) = sqrt(3)*c*t; verwandte Vier-Nachbarn-Geometrie mit demselben sqrt(3)-Faktor, aber andere Groesse (Frontgeschwindigkeit statt v_dep).
+- `SSZPaper.tetra_front_exceeds_continuum` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDirectedGeometry`)
+  - Typ: `∀ (c t : ℝ), 0 < c → 0 < t → c * t < √3 * c * t`
+  - Begründung: Belegt c*t < sqrt(3)*c*t, die Front-Ueberhingung; Vorueberlegung zur Geometrie, nicht die v_dep-Formel.
+
+## D032-C034 (D032)
+
+Aussage: Behauptung: Aus p^2+q^2+s^2=1 folgt 1 <= p+q <= sqrt(2); als Beweisweg werden benannt: Untergrenze via 2pq >= s^2, Obergrenze via Cauchy-Schwarz.
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.front_lower_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (p q s : ℝ), p ^ 2 + q ^ 2 + s ^ 2 = 1 → s ^ 2 ≤ 2 * p * q → 1 ≤ (p + q) ^ 2`
+  - Begründung: Beweist exakt die konditionale Untergrenze 1 <= (p+q)^2 unter s^2 <= 2pq und p^2+q^2+s^2=1; deckt aber nur eine der beiden Grenzen der Doppelabschaetzung.
+- `SSZPaper.DiamondV11.front_upper_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (p q s : ℝ), p ^ 2 + q ^ 2 + s ^ 2 = 1 → (p + q) ^ 2 ≤ 2`
+  - Begründung: Beweist die Obergrenze (p+q)^2 <= 2 unter p^2+q^2+s^2=1 (aequivalent zu p+q <= sqrt(2) bei p+q >= 0); deckt nur die zweite Grenze.
+
+## D032-C035 (D032)
+
+Aussage: Behauptung: Es gilt 1/(sqrt(3) r) <= v_dep/v_c <= sqrt(2)/(sqrt(3) r) (Kegelabschaetzung der strukturellen Abhaengigkeitsreichweite).
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.front_lower_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (p q s : ℝ), p ^ 2 + q ^ 2 + s ^ 2 = 1 → s ^ 2 ≤ 2 * p * q → 1 ≤ (p + q) ^ 2`
+  - Begründung: Liefert die konditionale Untergrenze 1 <= p+q, die in die linke Seite der Kegelabschaetzung eingeht.
+- `SSZPaper.DiamondV11.front_upper_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (p q s : ℝ), p ^ 2 + q ^ 2 + s ^ 2 = 1 → (p + q) ^ 2 ≤ 2`
+  - Begründung: Liefert die Obergrenze p+q <= sqrt(2) fuer die rechte Seite.
+
+## D032-C041 (D032)
+
+Aussage: Behauptung: Die Paarvarianz-Identitaet liefert k^T C k = (3/4W) Summe_{i<j} b_i b_j [k . (n_i - n_j)]^2.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.pair_variance_four` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (a b c d x y z t : ℝ),
+  (a + b + c + d) * (a * x ^ 2 + b * y ^ 2 + c * z ^ 2 + d * t ^ 2) - (a * x + b * y + c * z + d * t) ^ 2 =
+    a * b * (x - y) ^ 2 + a * c * (x - z) ^ 2 + a * d * (x - t) ^ 2 + b * c * (y - z) ^ 2 + b * d * (y - t) ^ 2 +
+      c * d * (z - t) ^ 2`
+  - Begründung: Beweist die Paarvarianz-Identitaet fuer vier Summanden: (Summe a)(Summe a x^2) - (Summe a x)^2 = Summe_{i<j} a_i a_j (x_i-x_j)^2; genau die im Manuskript nur benannte Identitaet, nicht aber der Schluss auf k^T C k.
+
+## D032-C042 (D032)
+
+Aussage: Behauptung: Wegen der drei unabhaengigen Differenzen n_i - n_4 ist die Steifigkeitsmatrix C positiv definit (die Paarvarianzformel verschwindet nur auf k = 0).
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.pair_variance_four` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (a b c d x y z t : ℝ),
+  (a + b + c + d) * (a * x ^ 2 + b * y ^ 2 + c * z ^ 2 + d * t ^ 2) - (a * x + b * y + c * z + d * t) ^ 2 =
+    a * b * (x - y) ^ 2 + a * c * (x - z) ^ 2 + a * d * (x - t) ^ 2 + b * c * (y - z) ^ 2 + b * d * (y - t) ^ 2 +
+      c * d * (z - t) ^ 2`
+  - Begründung: Belegt die Nichtnegativitaetsstruktur (Summe von Quadraten) der Quadratform.
+- `SSZPaper.DiamondV11.tetra_difference_det_raw` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `2 * (0 * -2 - 2 * -2) - 2 * (2 * -2 - 0 * -2) + 0 * (2 * 2 - 0 * 0) = 16`
+  - Begründung: Belegt die Unabhaengigkeit der Differenzen fuer die konkrete Koordinatenwahl (Determinante 16); nur Beispiel, keine allgemeine Aussage.
+
+## D032-C043 (D032)
+
+Aussage: Behauptung: Bei gleichen Gewichten b_j = b gilt C = bI (isotrope Steifigkeit).
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.isotropic_weighted_raw` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (b x y z : ℝ),
+  b * ((x + y + z) ^ 2 + (x - y - z) ^ 2 + (-x + y - z) ^ 2 + (-x - y + z) ^ 2) / 4 = b * (x ^ 2 + y ^ 2 + z ^ 2)`
+  - Begründung: Beweist b*((x+y+z)^2+...)/4 = b*(x^2+y^2+z^2): die Isotropie der gewichteten Quadratform bei gleichen Gewichten in skalaren Koordinaten; belegt die Konsequenz C=bI auf Formebene, nicht die Matrixrechnung.
+
+## D032-C046 (D032)
+
+Aussage: Behauptung: Fuer die Stoerung b_j = b + eps d_j ist der Relaxationsterm (Beitrag von |S_b| zum akustischen Zweig) quadratisch in eps, und zwar weil Summe_j n_j = 0.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.Angular.raw_moment_one` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZAngularMoments`)
+  - Typ: `∀ (x y z : ℝ), SSZPaper.Angular.rawMoment 1 x y z = 0`
+  - Begründung: Belegt die Eingabe Summe n_j = 0 (aequivalent zu M_1 = 0 nach Normierung).
+- `SSZPaper.DiamondV11.relaxation_quadratic` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (eps v w : ℝ), eps * v * (eps * w) = eps ^ 2 * v * w`
+  - Begründung: Belegt die elementare eps-Struktur (eps*v)*(eps*w) = eps^2*v*w; nur der algebraische Baustein der Quadratsetzung.
+
+## D032-C047 (D032)
+
+Aussage: Behauptung: Die lineare Stoerung der Steifigkeitsmatrix ist delta C = (3/4) Summe_j d_j n_j n_j^T; ihre drei Diagonaleintraege sind identisch und jeweils Summe d_j / 4.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.weighted_diagonal_raw` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (a b c d : ℝ), (a * 1 ^ 2 + b * 1 ^ 2 + c * (-1) ^ 2 + d * (-1) ^ 2) / 4 = (a + b + c + d) / 4`
+  - Begründung: Beweist (a*1^2+b*1^2+c*(-1)^2+d*(-1)^2)/4 = (a+b+c+d)/4: die Diagonalauswertung der vier ±1-Richtungen; konkret, nicht die allgemeine delta C-Ableitung.
+- `SSZPaper.DiamondV11.cross_weight_witness` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (d : ℝ), (d - -d - -d + d) / 4 = d ∧ d + -d + -d + d = 0`
+  - Begründung: Beweist fuer die d-Richtung: (d-(-d)-(-d)+d)/4 = d und d+(-d)+(-d)+d = 0, ein konkreter Kreuzterm-Witness der Stoerungsgeometrie.
+
+## D032-C049 (D032)
+
+Aussage: Behauptung: Fuer eine Welle entlang z fehlt die Plus-Polarisation: die benoetigte Bedingung delta C_xx = -delta C_yy mit delta C_xx != 0 ist nicht erreichbar (aus den gleichen Diagonalen folgt delta C_xx = delta C_yy, also delta C_xx = 0); ein xy-Scherterm ist dagegen darstellbar.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.plus_obstruction` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (x y : ℝ), x = y → x = -y → x = 0`
+  - Begründung: Beweist den Kernschluss x = y und x = -y impliziert x = 0: genau die Obstruktionsarithmetik (gleiche Diagonalen schliessen die Plus-Paarung aus); die Polarisationssituation selbst ist nicht formalisiert.
+
+## D032-C051 (D032)
+
+Aussage: Behauptung (Hauptresultat des Abschnitts): Das fest orientierte Vier-Gewichte-Modell genuegt nicht fuer beide tensorfoermigen Polarisationsfreiheitsgrade der ART (Plus- und Kreuzpolarisation).
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.plus_obstruction` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (x y : ℝ), x = y → x = -y → x = 0`
+  - Begründung: Belegt den algebraischen Kern (Gleichheit plus Entgegengesetztheit erzwingt Null), auf dem die Plus-Polarisationsobstruktion beruht.
+
+## D032-C056 (D032)
+
+Aussage: Behauptung: Aus Zeittranslationssymmetrie folgt, dass E = 1/2 Summe a_x udot^2 + (C_h/2) Summe b_e (u_x-u_y)^2 + (M_q/2) Summe qdot^2 + (M_s/2) Summe sdot^2 + V(q,s) exakt erhalten und E >= 0 ist.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.total_exchange_zero` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (A B em ec : ℝ), em = -A + B → ec = A - B → em + ec = 0`
+  - Begründung: Belegt den Bilanzschluss in Reinform: em = -A+B und ec = A-B ergeben em+ec = 0 (die Aufhebung der beiden Aenderungsraten); nicht die Herleitung der Raten.
+
+## D032-C057 (D032)
+
+Aussage: Behauptung: Direkte Kontrolle der Energiebilanz liefert Edot_m = -(1/2) Summe adot_x udot_x^2 + (C_h/2) Summe bdot_e (u_x-u_y)^2 und Edot_coeff = -Edot_m.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.DiamondV11.matter_exchange` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (a adot u udot f : ℝ), a * udot + adot * u = -f → adot * u ^ 2 / 2 + a * u * udot + f * u = -adot * u ^ 2 / 2`
+  - Begründung: Beweist den Substitutionsschritt des Materieanteils: aus a*udot + adot*u = -f folgt adot*u^2/2 + a*u*udot + f*u = -adot*u^2/2; ein Baustein der Bilanzrechnung.
+- `SSZPaper.DiamondV11.coefficient_exchange` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZDiamondFeedback`)
+  - Typ: `∀ (M qdot qddot a u Vq : ℝ), M * qddot = a * u ^ 2 / 2 - Vq → M * qdot * qddot + Vq * qdot = a * qdot * u ^ 2 / 2`
+  - Begründung: Beweist den analogen Substitutionsschritt des q-Anteils: aus M*qddot = a*u^2/2 - Vq folgt M*qdot*qddot + Vq*qdot = a*qdot*u^2/2.
+
+## D032-C060 (D032)
+
+Aussage: Behauptungen: Zwei reversible Materiefelder auf demselben Graphen koennen verschiedene positive Koeffizienten (a_i, b_i) besitzen; ihre isotropen Kegel sind verschieden, wenn b_1/a_1 != b_2/a_2.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.TraversalV10.density_common_factor_cone` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (a b z : ℝ), z ≠ 0 → z * b / (z * a) = b / a`
+  - Begründung: Beweist (z*b)/(z*a) = b/a: gemeinsame Faktoren heben sich im Kegelverhaeltnis; Baustein des Vergleichs.
+- `SSZPaper.TraversalV10.density_cone_identity` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (A C a b : ℝ), A ≠ 0 → C ≠ 0 → a = C ^ 3 / A → b = A * C → b / a = A ^ 2 / C ^ 2`
+  - Begründung: Beweist b/a = A^2/C^2 unter a = C^3/A und b = A*C: das Kegelverhaeltnis im Dichteansatz; verwandte Verhaeltnisrechnung, nicht die hier behauptete Kegelverschiedenheit.
+
+## D032-C061 (D032)
+
+Aussage: Behauptung: Die bisherige Geometrie, Reversibilitaet und Energieerhaltung erzwingen keinen gemeinsamen Materiekegel (Existenz eines Modells mit zwei verschiedenen Kegeln widerlegt die Erzwungenheit).
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.TraversalV10.density_common_factor_cone` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (a b z : ℝ), z ≠ 0 → z * b / (z * a) = b / a`
+  - Begründung: Belegt das Verhaeltnis-Rechnen, das den Vergleich der Kegelverhaeltnisse traegt; nicht die Erzwungenheitsaussage.
+
+## D032-C066 (D032)
+
+Aussage: Behauptung (uebernommen aus V10): Die V10-Kandidaten haben die optischen Indizes n_GR = (1+U/2)^3/(1-U/2) und n_exp = e^{2U}.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.exponential_optical_factor` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZGravityIdentities`)
+  - Typ: `∀ (y : ℝ), Real.exp (-2 * y) = Real.exp (-y) ^ 2`
+  - Begründung: Beweist Real.exp(-2*y) = Real.exp(-y)^2: die Exponentialidentitaet hinter der n_exp-Form; nur ein Baustein.
+- `SSZPaper.TraversalV10.schwarzschild_spatial_density` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZTraversalDensity`)
+  - Typ: `∀ (u : ℝ), (1 - u / 2) * (1 + u / 2) = 1 - u ^ 2 / 4`
+  - Begründung: Beweist (1-u/2)*(1+u/2) = 1-u^2/4: einen algebraischen Baustein der Schwarzschild-Naeherung, aus der n_GR aufgebaut ist; nicht die Indexformel.
+
+## D032-C070 (D032)
+
+Aussage: Behauptung: Die Differenz der Ablenkwinkel ist alpha_exp - alpha_GR = (pi/4)(mu/d)^2 + O((mu/d)^3).
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZPaper.deflection_second_order_difference` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-GM/SSZGravityIdentities`)
+  - Typ: `∀ (eps : ℝ), 4 * eps + 4 * Real.pi * eps ^ 2 - (4 * eps + 15 * Real.pi / 4 * eps ^ 2) = Real.pi / 4 * eps ^ 2`
+  - Begründung: Beweist fuer alle eps: 4*eps + 4*pi*eps^2 - (4*eps + 15*pi/4*eps^2) = pi/4*eps^2; das ist exakt der Einsetzungsschritt mit nu_exp = 2 und nu_GR = 7/4 (15*pi/4 = pi*(7/4+2)). Die O(eps^3)-Restkontrolle und die Herkunft der Reihen fehlen; als konkrete arithmetische Identitaet nie EXACT fuer den allgemeinen asymptotischen Satz.
+
 ## D058-C008 (D058)
 
 Aussage: Für die Bewegungsgleichung qddot = -Kq auf P R^4 und die Energie H = (|qdot|^2 + q^T K q)/2 gilt Hdot = 0 (Energieerhaltung).

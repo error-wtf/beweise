@@ -2,41 +2,41 @@
 
 Erzeugt von `tools/check_coverage.py`; Replay-Beleg `belege/replay-20261210` (2586 Theoreme in 185 Modulen).
 
-Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze (689 in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.
+Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze (899 in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.
 
 Abdeckungsgrade: FULLY_FORMALIZED (ein kernelgeprüfter Lean-Satz von gleicher Stärke und gleichem Inhalt), PARTIALLY_FORMALIZED (nur Teil, Spezialfall, schwächere Folgerung, Voraussetzung, Definition oder Notation), NOT_FORMALIZED (kein Bezug), NOT_APPLICABLE (keine mathematische Aussage, die eines Beweises fähig ist).
 
 ## Gesamtzahl
 
-879 Aussagen in 13 geprüften Einheiten.
+954 Aussagen in 14 geprüften Einheiten.
 
-**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 54. Hiervon vollständig formalisiert: 12; teilweise: 21; nicht: 21.**
-Alle Aussagen: vollständig 80, teilweise 148, nicht 419, nicht anwendbar 232. Darunter 71 Definitionen: vollständig 11, teilweise 7, nicht 53.
+**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 55. Hiervon vollständig formalisiert: 12; teilweise: 21; nicht: 22.**
+Alle Aussagen: vollständig 83, teilweise 175, nicht 445, nicht anwendbar 251. Darunter 78 Definitionen: vollständig 11, teilweise 8, nicht 59.
 
-**Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 57 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
+**Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 60 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
 
 | Mathematischer Status | Abdeckung | Anzahl |
 |---|---|---:|
-| CONDITIONAL | FULLY_FORMALIZED | 2 |
-| CONDITIONAL | NOT_FORMALIZED | 52 |
-| CONDITIONAL | PARTIALLY_FORMALIZED | 24 |
+| CONDITIONAL | FULLY_FORMALIZED | 3 |
+| CONDITIONAL | NOT_FORMALIZED | 53 |
+| CONDITIONAL | PARTIALLY_FORMALIZED | 32 |
 | DEFINITION | FULLY_FORMALIZED | 11 |
 | DEFINITION | NOT_APPLICABLE | 3 |
-| DEFINITION | NOT_FORMALIZED | 54 |
-| DEFINITION | PARTIALLY_FORMALIZED | 7 |
-| NOT_APPLICABLE | NOT_APPLICABLE | 142 |
-| NUMERICAL_ONLY | NOT_APPLICABLE | 1 |
-| NUMERICAL_ONLY | NOT_FORMALIZED | 26 |
+| DEFINITION | NOT_FORMALIZED | 60 |
+| DEFINITION | PARTIALLY_FORMALIZED | 8 |
+| NOT_APPLICABLE | NOT_APPLICABLE | 160 |
+| NUMERICAL_ONLY | NOT_APPLICABLE | 2 |
+| NUMERICAL_ONLY | NOT_FORMALIZED | 27 |
 | NUMERICAL_ONLY | PARTIALLY_FORMALIZED | 9 |
-| OPEN | FULLY_FORMALIZED | 55 |
+| OPEN | FULLY_FORMALIZED | 57 |
 | OPEN | NOT_APPLICABLE | 69 |
-| OPEN | NOT_FORMALIZED | 256 |
-| OPEN | PARTIALLY_FORMALIZED | 84 |
+| OPEN | NOT_FORMALIZED | 273 |
+| OPEN | PARTIALLY_FORMALIZED | 102 |
 | PHYSICAL_POSTULATE | NOT_APPLICABLE | 13 |
 | PHYSICAL_POSTULATE | NOT_FORMALIZED | 7 |
 | PHYSICAL_POSTULATE | PARTIALLY_FORMALIZED | 2 |
 | PROVEN_ANALYTIC | FULLY_FORMALIZED | 12 |
-| PROVEN_ANALYTIC | NOT_FORMALIZED | 22 |
+| PROVEN_ANALYTIC | NOT_FORMALIZED | 23 |
 | PROVEN_ANALYTIC | PARTIALLY_FORMALIZED | 22 |
 | UNKLAR | NOT_APPLICABLE | 4 |
 | UNKLAR | NOT_FORMALIZED | 2 |
@@ -48,6 +48,7 @@ Alle Aussagen: vollständig 80, teilweise 148, nicht 419, nicht anwendbar 232. D
 | D008 | V21 – Mass Resonance Binding (TeX) | 44 | 30 | 0 | 9 | 24 | 11 | VOLLSTAENDIG |
 | D016 | V17 – Geometry from Phase Relations (TeX) | 54 | 33 | 0 | 7 | 30 | 17 | VOLLSTAENDIG |
 | D025 | V16 – Geometry through Correlation (TeX) | 66 | 39 | 0 | 10 | 38 | 18 | FEHLERHAFT: 20 berichtigt (eingetragen), 1 übersehen |
+| D032 | V11-Forschungsnachtrag (TeX) | 75 | 48 | 3 | 27 | 26 | 19 | steht aus |
 | D034 | TOA V0.1 – Synthese (TeX) | 135 | 64 | 0 | 0 | 74 | 61 | FEHLERHAFT: 6 berichtigt (eingetragen) |
 | D058 | V22 – Resonance Confinement Phase Dynamics (TeX) | 52 | 36 | 2 | 4 | 36 | 10 | FEHLERHAFT: 7 berichtigt (eingetragen) |
 | D059 | V19 – Phase Correlations Stress Energy (TeX) | 60 | 38 | 1 | 10 | 29 | 20 | FEHLERHAFT: 2 berichtigt (eingetragen) |
@@ -63,6 +64,7 @@ Alle Aussagen: vollständig 80, teilweise 148, nicht 419, nicht anwendbar 232. D
 
 Vom Werkzeug gezählt: Sätze der Lean-Gruppen einer Einheit, die von keiner Aussage dieser Einheit genannt werden. Sie sind geprüft, aber es ist nicht belegt, welche Aussage des Manuskripts sie tragen.
 
+- D032: 340 – `inj`, `injEq`, `sizeOf_spec`, `GPos`, `bPos`, `ellPos`, `lamLt`, `lamPos`, `mPos`, `inj`, `injEq`, `sizeOf_spec` …
 - D076: 59 – `eq_1`, `eq_1`, `eq_1`, `chart_eta_reverse`, `chart_eta_zero`, `chart_even_reverse`, `chart_odd_reverse`, `chart_pair_inverse`, `eq_1`, `eq_1`, `clock_rate_decreases`, `eq_1` …
 - D077: 203 – `eq_1`, `arbitrary_cycle`, `eq_1`, `centered_chart`, `centered_chart_injective`, `centered_chart_surjective`, `eq_1`, `eq_1`, `chart_beta_isotropic_derivative`, `chart_coeff_inverse`, `chart_coeff_roundtrip`, `chart_directed_minus` …
 - D078: 213 – `eq_1`, `arbitrary_cycle`, `eq_1`, `centered_chart`, `centered_chart_injective`, `centered_chart_surjective`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `chart_eta_zero` …
