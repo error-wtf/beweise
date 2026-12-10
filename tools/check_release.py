@@ -123,6 +123,14 @@ def bestand_vorhanden(wurzeln,vorhanden=lambda w: Path(w).exists()):
     return any(vorhanden(w) for w in wurzeln)
 
 
+def audit_stand(root):
+    """Ziel A (Audit-Vollständigkeit): Zahl der auditierten unter den geforderten Einheiten und die noch fehlenden."""
+    einheiten=json.loads((root/'forschung/abdeckung/EINHEITEN.json').read_text(encoding='utf-8'))
+    gefordert={e for e,v in einheiten.items() if v.get('audit')=='gefordert'}
+    auditiert={f.stem for f in (root/'forschung/abdeckung/claims').glob('*.json')}
+    return len(auditiert&gefordert),len(gefordert),sorted(gefordert-auditiert)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--local-history',action='store_true',help='also verify the optional local content bank')
@@ -159,6 +167,14 @@ def main():
     print(f'RELEASE_ARCHIVE_OK {n} bytes-verified manifest entries; {green} stored Green repro logs; '
           f'{historical} historical controls; {len(checks)-uebergangen} of {len(checks)} subchecks'
           + (f' ({uebergangen} not applicable: no local research holdings on this machine)' if uebergangen else ''))
+    # Das Tor ist grün, weil das Archiv stimmt – nicht, weil die Arbeit fertig wäre. Ziel A ist ein eigenes Abschlusskriterium.
+    auditiert,gefordert,fehlend=audit_stand(ROOT)
+    if fehlend:
+        print(f'AUDIT_COMPLETENESS criterion A (audit completeness) NOT met: {auditiert} of {gefordert} required units audited; '
+              f'missing: {", ".join(fehlend)}')
+    else:
+        print(f'AUDIT_COMPLETENESS criterion A (audit completeness): {auditiert} of {gefordert} required units have an audit file'
+              ' (counter-checks and proof completeness are separate criteria)')
 
 
 if __name__=='__main__':

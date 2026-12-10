@@ -1,6 +1,6 @@
 # SSZ, Michelson–Morley, Sagnac und Beobachtungsunterbestimmtheit – Bestandsaufnahme und Arbeitsplan
 
-Stand: 10. Dezember 2026, 20:15 UTC (ZCode, Koordination). Kein Abschluss: Dieser Ordner hält den Stand eines neuen
+Stand: 10. Dezember 2026 (ZCode, Koordination); den Stand der Arbeit nennt der letzte Eintrag des Protokolls in Abschnitt 6. Kein Abschluss: Dieser Ordner hält den Stand eines neuen
 Forschungs- und Formalisierungsauftrags fest, der den Masterprompt ergänzt ([Auftragskopie](AUFTRAG_ERWEITERUNG_2026-12-10.md),
 SHA-256 `2dea9df7631616504b37f22dfe26b7377c2ea5be27c69bfa639d3da788325561`). Autoren der SSZ-Formalisierungen sind
 Lino Casu und Carmen Casu mit den Werkzeugen ChatGPT/Bingsi, Hermes, ZCode und Codex; die ursprüngliche SSZ-Theorie und

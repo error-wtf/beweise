@@ -47,6 +47,22 @@ class DokuNenntWerkzeuge(unittest.TestCase):
         self.assertIn('build_source_inventory.py --voll',pflege.replace('\n',' '))
         self.assertIn('build_manifest.py',pflege)
 
+class AuditStand(unittest.TestCase):
+    """Die Schlusszeile des Tors nennt Ziel A (Audit-Vollständigkeit) getrennt: Ein grünes Tor heißt nicht fertige Arbeit."""
+
+    def test_geforderte_und_auditierte_einheiten(self):
+        import runpy
+        import tempfile
+        stand=runpy.run_path(str(ROOT/'tools/check_release.py'))['audit_stand']
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); (root/'forschung/abdeckung/claims').mkdir(parents=True)
+            (root/'forschung/abdeckung/EINHEITEN.json').write_text(json.dumps({'D1':{'audit':'gefordert'},'D2':{'audit':'gefordert'},'D3':{'audit':'optional'}}))
+            for name in ('D1','D9','D3.json.wip'):
+                (root/'forschung/abdeckung/claims'/(name if name.endswith('.wip') else name+'.json')).write_text('{}')
+            self.assertEqual(stand(root),(1,2,['D2']))
+            (root/'forschung/abdeckung/claims/D2.json').write_text('{}')
+            self.assertEqual(stand(root),(2,2,[]))
+
 
 if __name__=='__main__':
     unittest.main()
