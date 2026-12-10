@@ -12,8 +12,11 @@ geschrieben; das Release-Tor schlägt an, wenn
   - eine geänderte Datei ohne Korrektureintrag geführt wird oder eine bytegleiche mit Korrektureintrag,
   - die Menge der Deklarationen anders ist als in der Vorlage, ohne dass eine Aussage-Korrektur vorliegt,
   - eine Aussage abweicht, obwohl das Modul als "nur Beweisinternes" geführt wird,
+  - eine `example`-Aussage abweicht oder Examples dazukommen oder verschwinden (sie tragen keinen Namen und werden in
+    ihrer Reihenfolge verglichen; Nachtrag 11.12.2026, Anlass: ein Korrekturvorschlag änderte zwei Examples),
   - die gespeicherte Datei vom neu gebildeten Vergleich abweicht.
-Grenzen: Kommentare, Attribute vor einer Deklaration und Beweistexte werden nicht verglichen.
+Grenzen: Kommentare, Attribute vor einer Deklaration, Deklarationen ohne Namen (z. B. instance) und Beweistexte werden
+nicht verglichen. Eine `set_option … in`-Zeile vor einer Deklaration gehört zu dieser, nicht zum Rumpf der vorigen.
 """
 import argparse
 import hashlib
@@ -26,12 +29,18 @@ ROOT = Path(__file__).resolve().parent.parent
 AUSGABE = ROOT / 'forschung/belege/aussagen-abgleich-20261210.json'
 START = re.compile(r'^[ \t]*(?:private[ \t]+|protected[ \t]+|noncomputable[ \t]+)*(theorem|lemma|def|abbrev|instance|axiom|opaque|structure|class)[ \t]+([^\s:(\[{]+)', re.M)
 MIT_RUMPF = {'def', 'abbrev'}
+BEISPIEL = re.compile(r'^[ \t]*example\b', re.M)
+# Beginn dessen, was nicht mehr zum Rumpf einer Definition gehört: eine Zeile höchstens so weit eingerückt wie das def
+ANSCHLUSS = re.compile(r'^[ \t]*(?:set_option\b[^\n]*\bin[ \t]*$|@\[|example\b)', re.M)
+OHNE_KOMMENTAR = lambda text: re.sub(r'--[^\n]*', '', re.sub(r'/-.*?-/', '', text, flags=re.S))
 DECKEN_MENGE = {'Aussage'}                       # Deklarationen entfernt oder hinzugefügt: nur mit Aussage-Korrektur
 DECKEN_ABWEICHUNG = {'Aussage', 'Deklaration', 'Sonde'}   # Aussagetext abweichend: nicht in "nur Beweisinternes"
 VERFAHREN = ('Deklarationen werden zeilenanfangs am Schlüsselwort erkannt (theorem, lemma, def, abbrev, instance, axiom, opaque, '
              'structure, class; davor private/protected/noncomputable). Verglichen werden Name, Sorte und der Text bis zum ersten '
-             '":=" bzw. ":= by" (Leerraum vereinheitlicht); bei def und abbrev zusätzlich der ganze Rumpf ohne Kommentare. '
-             'Nicht verglichen: Kommentare, Attribute vor der Deklaration, Beweistexte, Deklarationen ohne Namen (z. B. instance).')
+             '":=" bzw. ":= by" (Leerraum vereinheitlicht); bei def und abbrev zusätzlich der ganze Rumpf ohne Kommentare, der vor '
+             'einer nachfolgenden set_option- oder Attributzeile und vor einem example endet. Die example-Aussagen einer Datei '
+             'werden in ihrer Reihenfolge verglichen (Text bis zum ersten ":="). Nicht verglichen: Kommentare, Attribute vor der '
+             'Deklaration, Beweistexte, Deklarationen ohne Namen außer example (z. B. instance).')
 
 
 def need(ok, reason):
@@ -55,7 +64,12 @@ def zerlegen(text):
         sorte, name = START.match(text, a).groups()
         block = text[a:b]
         if sorte in MIT_RUMPF:
-            aussage = norm(re.sub(r'--[^\n]*', '', re.sub(r'/-.*?-/', '', block, flags=re.S)))
+            rand = text.rfind('\n', 0, a) + 1                 # Einrueckung des Schluesselworts
+            for m in ANSCHLUSS.finditer(block, block.find('\n') + 1):
+                if m.start() - (block.rfind('\n', 0, m.start()) + 1) <= a - rand:
+                    block = block[:m.start()]
+                    break
+            aussage = norm(OHNE_KOMMENTAR(block))
         else:
             end = re.search(r':=(?:\s*by)?', block)
             aussage = norm(block[:end.end()] if end else block)
@@ -63,8 +77,19 @@ def zerlegen(text):
     return funde
 
 
+def beispiele(text):
+    """Die `example`-Aussagen einer Datei in Reihenfolge: Text vom Schluesselwort bis zum ersten ":=" (mit "by")."""
+    text = OHNE_KOMMENTAR(text)
+    funde = []
+    for m in BEISPIEL.finditer(text):
+        ende = re.search(r':=(?:\s*by)?', text[m.start():m.start() + 4000])
+        funde.append(norm(text[m.start():m.start() + ende.end()] if ende else text[m.start():m.start() + 600]))
+    return funde
+
+
 def vergleichen(vorlage, fassung):
-    """Abweichungen der Fassung gegenüber der Vorlage: je gemeinsamer Deklaration und als Mengenänderung."""
+    """Abweichungen der Fassung gegenüber der Vorlage: je gemeinsamer Deklaration, der `example`-Aussagen in ihrer
+    Reihenfolge und als Mengenänderung."""
     a, b = zerlegen(vorlage), zerlegen(fassung)
     nach_name = {}
     for eintrag in b:
@@ -78,7 +103,14 @@ def vergleichen(vorlage, fassung):
             abweich.append({'name': name, 'art': 'Definition' if {sorte_a, sorte_b} & MIT_RUMPF else 'Aussage',
                             'vorlage': text_a[:600], 'fassung': text_b[:600]})
     namen_a, namen_b = {n for _, n, _ in a}, {n for _, n, _ in b}
-    return {'deklarationen': len(a), 'entfernt': sorted(namen_a - namen_b), 'hinzugefuegt': sorted(namen_b - namen_a), 'abweichungen': abweich}
+    # `example`-Aussagen tragen keinen Namen: Vergleich in Reihenfolge; eine andere Zahl ist eine Mengenänderung.
+    ea, eb = beispiele(vorlage), beispiele(fassung)
+    for k, (x, y) in enumerate(zip(ea, eb), 1):
+        if x != y:
+            abweich.append({'name': f'example {k}', 'art': 'Aussage', 'vorlage': x[:600], 'fassung': y[:600]})
+    return {'deklarationen': len(a), 'entfernt': sorted(namen_a - namen_b) + [f'example {k}' for k in range(len(eb) + 1, len(ea) + 1)],
+            'hinzugefuegt': sorted(namen_b - namen_a) + [f'example {k}' for k in range(len(ea) + 1, len(eb) + 1)],
+            'beispiele': [len(ea), len(eb)], 'abweichungen': abweich}
 
 
 def bewerten(zeile):

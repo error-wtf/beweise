@@ -84,6 +84,30 @@ class StatementCompareTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'Vorlage weicht von ihrem Hash ab'):
                 cs.sammeln(base)
 
+    def test_examples_werden_in_reihenfolge_verglichen(self):
+        # Anlass (11.12.2026): Ein Korrekturvorschlag änderte zwei `example`-Aussagen; der Abgleich sah nur benannte Deklarationen.
+        vorlage = 'theorem a : True := by trivial\n\nexample : (1 : ℕ) + 1 = 2 := by norm_num\nexample : (2 : ℕ) > 1 := by norm_num\n'
+        fassung = vorlage.replace('(2 : ℕ) > 1', '(2 : ℕ) > 2')
+        self.assertEqual(cs.vergleichen(vorlage, vorlage)['abweichungen'], [])
+        self.assertEqual([x['name'] for x in cs.vergleichen(vorlage, fassung)['abweichungen']], ['example 2'])
+        mehr = fassung + 'example : True := by trivial\n'
+        self.assertEqual(cs.vergleichen(vorlage, mehr)['hinzugefuegt'], ['example 3'])
+        self.assertEqual(cs.vergleichen(mehr, vorlage)['entfernt'], ['example 3'])
+        zeile = dict(repo='x', bytegleich=False, korrekturarten=['Beweis'], **cs.vergleichen(vorlage, fassung))
+        self.assertEqual(cs.bewerten(zeile), ['Aussage abweichend in als beweisintern gefuehrter Datei: x'])
+        self.assertEqual(cs.bewerten(dict(zeile, korrekturarten=['Aussage'])), [])
+        # ein Kommentar, der mit "example" beginnt, ist keins
+        self.assertEqual(cs.vergleichen(vorlage.replace('theorem a', '/- example : False := by sorry -/\ntheorem a'), vorlage)['beispiele'], [2, 2])
+
+    def test_set_option_zeile_gehoert_zur_naechsten_deklaration(self):
+        # Anlass: `set_option linter.unusedVariables false in` vor einem Satz galt als Rumpfänderung der vorigen Definition.
+        vorlage = ('noncomputable def cN (w r : ℝ) : ℝ := r * Real.exp (-w * r)\nset_option linter.unusedVariables false in\n'
+                   'theorem t (w : ℝ) : cN w 1 = Real.exp (-w) := by simp [cN]\n\ndef d : ℕ :=\n  set_option maxRecDepth 4000 in\n  1 + 1\n')
+        fassung = ('noncomputable def cN (w r : ℝ) : ℝ := r * Real.exp (-w * r)\n\ntheorem t (w : ℝ) : cN w 1 = Real.exp (-w) := by rw [cN]; simp\n'
+                   '\ndef d : ℕ :=\n  set_option maxRecDepth 5000 in\n  1 + 1\n')
+        self.assertEqual(cs.vergleichen(vorlage, fassung)['abweichungen'], [])          # eingerückte Zeile im Rumpf bleibt Rumpf
+        self.assertEqual([x['name'] for x in cs.vergleichen(vorlage, fassung.replace('(-w * r)', '(-w + r)', 1))['abweichungen']], ['cN'])
+
 
 if __name__ == '__main__':
     unittest.main()
