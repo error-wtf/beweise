@@ -149,5 +149,40 @@ class SSZAxiomReadbackControls(unittest.TestCase):
             READ_SSZ_AXIOMS(self.raw+self.raw)
 
 
+class PreflightApplicability(unittest.TestCase):
+    """Die Berechtigungs-Vorprüfung prüft nur, wo Forschungsbestände liegen. Auf einem Rechner ohne jede der Wurzeln des
+    Skripts (frischer Klon, CI) bricht das Skript schon vor der eigentlichen Prüfung mit Endecode 1 ab (kein Benutzer, keine
+    aufgelöste Wurzel); das Tor darf dort nicht scheitern, wo es nichts zu prüfen gibt."""
+
+    def test_roots_are_the_literal_list_of_the_script(self):
+        wurzeln=run_path(str(ROOT/'tools/check_release.py'))['forschungswurzeln'](ROOT/'tools/fix_research_permissions.sh')
+        self.assertGreater(len(wurzeln),10)
+        self.assertIn('/home/error/Dokumente/beweise',wurzeln)
+        self.assertEqual(len(wurzeln),len(set(wurzeln)))
+        self.assertTrue(all(w.startswith('/home/error/') for w in wurzeln))
+
+    def test_script_without_root_list_is_rejected(self):
+        forschungswurzeln=run_path(str(ROOT/'tools/check_release.py'))['forschungswurzeln']
+        with tempfile.TemporaryDirectory() as td:
+            skript=Path(td)/'x.sh'
+            skript.write_text('ZIEL=error\n',encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'list of standard roots not found'):
+                forschungswurzeln(skript)
+            skript.write_text('STANDARDWURZELN=(\n  # nur ein Kommentar\n)\n',encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'empty list of standard roots'):
+                forschungswurzeln(skript)
+
+    def test_gate_applies_only_where_holdings_exist(self):
+        bestand=run_path(str(ROOT/'tools/check_release.py'))['bestand_vorhanden']
+        wurzeln=['/home/error/a','/home/error/b']
+        gate=run_path(str(ROOT/'tools/check_release.py'))
+        self.assertEqual(gate['BESTANDSPRUEFUNGEN'],{'register_originals.py'})
+        self.assertLessEqual(gate['BESTANDSPRUEFUNGEN'],{c[0] for c in gate['TEILPRUEFUNGEN']})
+        self.assertIn(('build_version_graph.py','--check'),gate['TEILPRUEFUNGEN'])
+        self.assertFalse(bestand(wurzeln,vorhanden=lambda w: False))
+        self.assertTrue(bestand(wurzeln,vorhanden=lambda w: w.endswith('/b')))
+        self.assertFalse(bestand([],vorhanden=lambda w: True))
+
+
 if __name__=='__main__':
     unittest.main()

@@ -79,7 +79,8 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 
 | Prüfung | Befehl | Was sie zeigt |
 |---|---|---|
-| Release-Tor | `python3 -IB tools/check_release.py` | Berechtigungs-Vorprüfung, Manifest, 21 Teilprüfungen; zurzeit rot wegen der Vorprüfung (zwei Ordner unter `physics`) |
+| Release-Tor | `python3 -IB tools/check_release.py` | Berechtigungs-Vorprüfung (nur wo Forschungsbestände liegen), Manifest, 22 Teilprüfungen; auf diesem Rechner rot wegen der Vorprüfung (zwei Ordner unter `physics`) |
+| Release-Tor ohne örtliche Bestände (Nachstellung des Runners) | frischer Klon, darin `unshare -r -m` mit `mount -t tmpfs none /home/error`, dann `python3 -IB tools/check_release.py` | Was das Tor auf dem Runner wirklich prüft: 21 von 22 Teilprüfungen; Zitate, Originalregister und Toolchain-Hashes werden dort nicht nachgeprüft, und die Schlusszeile sagt es |
 | Einheiten des Archivs | `python3 -IB -m unittest discover -s tests` | Gegenproben der Werkzeuge (Register, Abdeckung, Schema, Verifikationsbericht, Rechte-Skript) |
 | Strikter Replay aus frischem Klon | siehe [docs/REPRODUZIEREN.md](../../docs/REPRODUZIEREN.md) | `compare_receipt.py` vergleicht die neue Quittung mit der archivierten |
 | Inventur | `python3 -IB tools/build_source_inventory.py --check` | Vollständige Quelleninventur, unverändert |
@@ -90,11 +91,11 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 | Originalarbeiten | `python3 -IB tools/register_originals.py --check` | 21 genannte Titel, 24 Dateien |
 | Toolchain | `python3 -IB tools/build_toolchain_locks.py --check` | Hashes und Revisionen gegen Quittung und Rechner |
 | Korrekturen | `python3 -IB tools/build_correction_register.py --check` | Korrekturen aus drei Quellen mit Belegen |
-| Replay aus frischem Klon (CI) | GitHub-Aktion `lean-replay.yml` | zuletzt belegt auf Commit `173745e` (113 Dateien, 17 min 50 s); für den heutigen Stand nicht gelaufen, weil nichts gepusht wurde |
+| Replay aus frischem Klon (CI) | GitHub-Aktion `lean-replay.yml` | mit Erfolg belegt für `173745e`, `1fb189c`, `4415737`, `957f378`; der Lauf für `eed68f4` (20:08 UTC angestoßen) lief bei Redaktionsschluss (20:40 UTC) noch |
 
 ## Nicht ausgeführt
 
-- Kein Push, kein CI-Lauf für den Stand vom Nachmittag.
+- Der Push vom Abend (`eed68f4`, 20:08 UTC) machte das Release-Tor auf dem Runner rot (drei Teilprüfungen setzen örtliche Bestände voraus; behoben, siehe [CHANGELOG](../../CHANGELOG.md)). Der CI-Replay für `eed68f4` war bei Redaktionsschluss (20:40 UTC) nicht beendet; der Stand von danach war noch nicht gepusht.
 - Kein Replay aus einem frischen Klon für den Bestand ab dem fünften Lauf; der letzte belegte frische Klon ist der
   Commit `173745e` (113 Dateien).
 - Kein Replay der 194 übrigen Lean-Pfade ohne strengen Beleg (198 abzüglich der vier absichtlich roten Tore; Entwurf der

@@ -98,7 +98,7 @@ cd /home/error/Dokumente/beweise
 git ls-files | grep -c -E '\.(pdf|tex)$'                      # muss 0 bleiben, solange keine Freigabe vorliegt
 gitleaks detect --source . --no-git --redact                  # keine Funde
 python3 -IB tools/register_originals.py --check               # Originalarbeiten: 0 im Repo
-python3 -IB tools/check_release.py                            # Release-Tor (zurzeit rot: Vorprüfung physics)
+python3 -IB tools/check_release.py                            # Release-Tor (hier zurzeit rot: Vorprüfung physics)
 ```
 
 Diese Prüfung ist eine Momentaufnahme. Sie ersetzt keine rechtliche Beratung und keine Freigabe durch die

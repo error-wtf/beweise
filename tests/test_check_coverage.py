@@ -195,6 +195,31 @@ class CheckCoverageTests(unittest.TestCase):
                 cc.main()
         self.assertFalse((self.alt / 'geprueft').exists())
 
+    def test_pruefung_ohne_textgrundlage_nennt_was_sie_nicht_prueft(self):
+        """Fehlt die Textgrundlage auf diesem Rechner (frischer Klon, CI), kann --check die Zitate nicht nachprüfen. Die
+        gespeicherte Fassung sagt, dass sie bei der Entstehung geprüft wurden: Die Prüfung besteht mit ausdrücklichem Hinweis.
+        Eine gespeicherte Fassung ohne Textprüfung wird abgelehnt."""
+        import contextlib
+        import io
+        from unittest import mock
+        self.schreibe([claim(1)])
+        with mock.patch('sys.argv', ['check_coverage.py']), contextlib.redirect_stdout(io.StringIO()) as aus:
+            self.assertIsNone(cc.main())
+        self.assertNotIn('TEXT BASIS MISSING', aus.getvalue())
+        self.assertTrue(json.loads((self.alt / 'geprueft/DTST.json').read_text(encoding='utf-8'))['text_geprueft'])
+        Path(self.einheiten['DTST']['text']['pfad']).unlink()
+        with mock.patch('sys.argv', ['check_coverage.py', '--check']), contextlib.redirect_stdout(io.StringIO()) as aus:
+            self.assertIsNone(cc.main())
+        self.assertIn('TEXT BASIS MISSING FOR 1 UNITS (1 claims): quotes not re-checked on this machine', aus.getvalue())
+        self.assertFalse(cc.pruefe_einheit('DTST', self.einheiten, self.index)['text_geprueft'])
+        g = json.loads((self.alt / 'geprueft/DTST.json').read_text(encoding='utf-8'))
+        g['text_geprueft'] = False
+        (self.alt / 'geprueft/DTST.json').write_text(json.dumps(g, ensure_ascii=False), encoding='utf-8')
+        with mock.patch('sys.argv', ['check_coverage.py', '--check']), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as e:
+                cc.main()
+        self.assertIn('stored copy was not checked against it', str(e.exception))
+
 
 if __name__ == '__main__':
     unittest.main()

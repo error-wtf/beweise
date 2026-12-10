@@ -94,6 +94,35 @@ def verify_historical_controls(root):
     return len(entries)
 
 
+# Teilprüfungen, die örtliche Forschungsbestände außerhalb des Repos brauchen. Fehlt auf einem Rechner jede Wurzel dieser
+# Bestände (frischer Klon, CI), gibt es dort nichts zu prüfen; die Teilprüfung wird übergangen und das genannt.
+BESTANDSPRUEFUNGEN={'register_originals.py'}
+TEILPRUEFUNGEN=(('build_evidence_index.py','--check'),('build_contributions.py','--check'),
+        ('build_catalogue.py','--check'),('build_mathverify_catalogue.py','--check'),
+        ('build_rh_roadmap.py','--check'),('verify_mathverify.py','--require-replay'),
+        ('verify_ssz.py',),('build_ssz_index.py','--check'),
+        ('verify_ssz_related.py',),('build_ssz_related_index.py','--check'),
+        ('build_research_register.py','--check'),
+        ('compare_statements.py','--check'),
+        ('verify_versions.py','--check'),('build_source_inventory.py','--check'),('check_coverage.py','--check'),('build_verification.py','--check'),
+        ('classify_unverified.py','--check'),('register_originals.py','--check'),('build_toolchain_locks.py','--check'),
+        ('build_correction_register.py','--check'),('build_version_graph.py','--check'))
+
+
+def forschungswurzeln(skript):
+    """Die Standardwurzeln der Berechtigungs-Vorprüfung: die literale Liste im Skript."""
+    m=re.search(r'^STANDARDWURZELN=\(\n(.*?)^\)',skript.read_text(encoding='utf-8'),re.M|re.S)
+    need(m is not None,'permission preflight script: list of standard roots not found')
+    wurzeln=re.findall(r'^\s*(/home/[^/\s]+/\S+)\s*$',m.group(1),re.M)
+    need(wurzeln,'permission preflight script: empty list of standard roots')
+    return wurzeln
+
+
+def bestand_vorhanden(wurzeln,vorhanden=lambda w: Path(w).exists()):
+    """Gibt es auf diesem Rechner mindestens eine der ForschungsWurzeln?"""
+    return any(vorhanden(w) for w in wurzeln)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--local-history',action='store_true',help='also verify the optional local content bank')
@@ -103,29 +132,33 @@ def main():
     # Fehlen die Bestände (frischer Klon, CI), endet sie mit 2; Probleme vor Ort sind ein Fehler. Fehlt auf einem fremden
     # Rechner auch der Benutzer selbst (kein Home-Verzeichnis), endet sie mit 1, bevor etwas geprüft wird: Dort gibt es
     # keine Bestände; ein vorhandenes Home-Verzeichnis bleibt ein Fehler.
-    ziel=re.search(r'^ZIEL=(\w+)',(ROOT/'tools/fix_research_permissions.sh').read_text(encoding='utf-8'),re.M).group(1)
-    vor=sp.run(['bash',str(ROOT/'tools/fix_research_permissions.sh'),'--preflight'],cwd=ROOT)
-    if not Path('/home',ziel).exists() and vor.returncode==1:
-        print(f'permission preflight not applicable on this machine (no home of {ziel}): no local holdings to check')
+    # Berechtigungs-Vorprüfung vor jedem Lauf (Bash): unlesbare Dateien und nicht betretbare Ordner in den Forschungsbeständen.
+    # Sie prüft nur, wo Bestände liegen: Existiert keine der Wurzeln des Skripts (frischer Klon, CI), gibt es nichts zu prüfen,
+    # und das Tor darf nicht an ihrem Endecode scheitern (das Skript bricht ohne Benutzer oder ohne jede Wurzel schon vor der
+    # eigentlichen Prüfung mit 1 ab). Sonst bedeuten 0 und 2 Bestehen (2: alle Wurzeln fehlen). Bekannte Grenze: Fehlt nur
+    # eine einzelne Wurzel, endet das Skript ebenfalls mit 1 und das Tor scheitert; das Skript ist das Werkzeug des Nutzers
+    # für seine sudo-Läufe und bleibt hier unverändert.
+    vor_skript=ROOT/'tools/fix_research_permissions.sh'
+    wurzeln=forschungswurzeln(vor_skript)
+    if not bestand_vorhanden(wurzeln):
+        print(f'permission preflight not applicable on this machine: none of the {len(wurzeln)} research roots exists')
     else:
+        vor=sp.run(['bash',str(vor_skript),'--preflight'],cwd=ROOT)
         need(vor.returncode in (0,2),f'permission preflight failed with exit code {vor.returncode}')
     green=verify_green(ROOT)
     historical=verify_historical_controls(ROOT)
-    checks=(('build_evidence_index.py','--check'),('build_contributions.py','--check'),
-            ('build_catalogue.py','--check'),('build_mathverify_catalogue.py','--check'),
-            ('build_rh_roadmap.py','--check'),('verify_mathverify.py','--require-replay'),
-            ('verify_ssz.py',),('build_ssz_index.py','--check'),
-            ('verify_ssz_related.py',),('build_ssz_related_index.py','--check'),
-            ('build_research_register.py','--check'),
-            ('compare_statements.py','--check'),
-            ('verify_versions.py','--check'),('build_source_inventory.py','--check'),('check_coverage.py','--check'),('build_verification.py','--check'),
-            ('classify_unverified.py','--check'),('register_originals.py','--check'),('build_toolchain_locks.py','--check'),
-            ('build_correction_register.py','--check'),('build_version_graph.py','--check'),
-            ('verify_archive.py',*(['--local-history'] if args.local_history else [])))
+    bestand=bestand_vorhanden(wurzeln)
+    checks=TEILPRUEFUNGEN+(('verify_archive.py',*(['--local-history'] if args.local_history else [])),)
+    uebergangen=0
     for script,*options in checks:
+        if script in BESTANDSPRUEFUNGEN and not bestand:
+            print(f'{script}: not applicable on this machine (it checks local research holdings; none of the {len(wurzeln)} research roots exists)')
+            uebergangen+=1
+            continue
         sp.run([sys.executable,'-IB',str(ROOT/'tools'/script),*options],cwd=ROOT,check=True)
     print(f'RELEASE_ARCHIVE_OK {n} bytes-verified manifest entries; {green} stored Green repro logs; '
-          f'{historical} historical controls; {len(checks)} subchecks')
+          f'{historical} historical controls; {len(checks)-uebergangen} of {len(checks)} subchecks'
+          + (f' ({uebergangen} not applicable: no local research holdings on this machine)' if uebergangen else ''))
 
 
 if __name__=='__main__':

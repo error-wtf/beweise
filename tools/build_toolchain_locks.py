@@ -11,6 +11,9 @@ forschung/abdeckung/TOOLCHAIN_LOCKS.json und .md. Mit --check wird nichts geschr
   - das Lake-Manifest projekte/mathverify/lake-manifest.json (des Replay-Paketsatzes) nennt andere Revisionen;
   - die auf dem Rechner ausgecheckten Pakete (falls vorhanden) stehen auf einer anderen Revision.
 Liegen Toolchain oder Pakete nicht vor (frischer Klon, CI), wird nur der Repo-Teil geprüft; das steht dann im Bericht.
+Unter --check werden die örtlichen Angaben, die nur auf dem Rechner der Entstehung prüfbar waren (Toolchain-Pfad, Hashes
+und Revisionen auf dem Rechner, Prüfungsvermerke), dann aus der gespeicherten Fassung übernommen und nicht bestätigt;
+das steht in der Schlusszeile. Sind Toolchain und Pakete vorhanden, muss alles mit der gespeicherten Fassung übereinstimmen.
 """
 import argparse
 import hashlib
@@ -91,6 +94,36 @@ def sammeln():
     return d
 
 
+def uebernehmen(frisch, gespeichert):
+    """Örtliche Angaben, die auf diesem Rechner nicht prüfbar sind (Wert null), aus der gespeicherten Fassung übernehmen.
+    Liefert die Zahl der übernommenen Angaben. Was hier prüfbar ist, bleibt der frisch erhobene Wert."""
+    if not isinstance(gespeichert, dict) or gespeichert.get('schema_version') != frisch['schema_version']:
+        return 0
+    alt = {w['name']: w for w in gespeichert.get('werkzeuge', [])}
+    n = 0
+    if frisch['lean']['toolchain'] is None and isinstance(gespeichert.get('lean', {}).get('toolchain'), str):
+        frisch['lean']['toolchain'] = gespeichert['lean']['toolchain']
+        n += 1
+    for w in frisch['werkzeuge']:
+        a = alt.get(w['name'])
+        if not isinstance(a, dict) or a.get('sha256') != w['sha256']:
+            continue
+        for feld in ('sha256_auf_dem_rechner', 'pfad'):
+            if w[feld] is None and a.get(feld) is not None:
+                w[feld] = a[feld]
+                n += 1
+    alt = {b['name']: b for b in gespeichert.get('bibliotheken', [])}
+    for b in frisch['bibliotheken']:
+        a = alt.get(b['name'])
+        if b['revision_auf_dem_rechner'] is None and isinstance(a, dict) and a.get('revision') == b['revision'] \
+                and a.get('revision_auf_dem_rechner') is not None:
+            b['revision_auf_dem_rechner'] = a['revision_auf_dem_rechner']
+            n += 1
+    if n and isinstance(gespeichert.get('pruefung'), list):
+        frisch['pruefung'] = list(gespeichert['pruefung'])
+    return n
+
+
 def render(d):
     t = ['# TOOLCHAIN_LOCKS – Werkzeug- und Bibliotheksstand des strikten Replays', '',
          f"Erzeugt von `tools/build_toolchain_locks.py` aus der Quittung vom {d['quittung']['beendet_utc']}. "
@@ -122,6 +155,13 @@ def main():
     p.add_argument('--check', action='store_true', help='nichts schreiben; Abweichungen sind Fehler')
     args = p.parse_args()
     d = sammeln()
+    gemeldet = list(d['pruefung'])      # was dieser Lauf geprüft hat; die übernommenen Vermerke gehören zur gespeicherten Fassung
+    uebernommen = 0
+    if args.check and AUSGABEN[0].is_file():
+        try:
+            uebernommen = uebernehmen(d, json.loads(AUSGABEN[0].read_text(encoding='utf-8')))
+        except json.JSONDecodeError:
+            pass          # die unverständliche Fassung wird unten als Abweichung gemeldet
     ausgaben = dict(zip(AUSGABEN, [json.dumps(d, ensure_ascii=False, indent=1) + '\n', render(d)]))
     for datei, wert in ausgaben.items():
         if args.check:
@@ -130,7 +170,9 @@ def main():
         else:
             datei.write_text(wert, encoding='utf-8')
     print('TOOLCHAIN_LOCKS_OK', d['lean']['version'], len(d['werkzeuge']), 'tools', len(d['bibliotheken']), 'packages',
-          len(d['manifeste']), 'manifests', len(d['toolchain_dateien']), 'toolchain files;', '; '.join(d['pruefung']))
+          len(d['manifeste']), 'manifests', len(d['toolchain_dateien']), 'toolchain files;', '; '.join(gemeldet)
+          + (f'; AUF DIESEM RECHNER NICHT NACHGEPRÜFT: {uebernommen} örtliche Angaben aus der gespeicherten Fassung übernommen'
+             if uebernommen else ''))
 
 
 if __name__ == '__main__':

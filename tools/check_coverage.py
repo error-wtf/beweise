@@ -548,6 +548,21 @@ def main():
         need(set(vorh) == gefordert, f'audited units {sorted(set(vorh) ^ gefordert)} differ from required units')
     definitionen = definitions_index(quittung)
     geprueft = {e: pruefe_einheit(e, einheiten, index, definitionen) for e in gewaehlt}
+    # Fehlt die Textgrundlage auf diesem Rechner (frischer Klon, CI), kann dieser Lauf die Zitate nicht nachprüfen. Ob sie
+    # bei der Entstehung geprüft wurden, steht in der gespeicherten Fassung; sie wird übernommen und im Schluss genannt, nicht
+    # als eigene Prüfung ausgegeben. Eine gespeicherte Fassung, die den Text nie hatte, wird abgelehnt.
+    ohne_text = sorted(e for e, d in geprueft.items() if not d['text_geprueft'])
+    if args.check and ohne_text:
+        for e in ohne_text:
+            f = ABD / 'geprueft' / f'{e}.json'
+            need(f.is_file(), f'missing report: geprueft/{e}.json')
+            gespeichert = load(f)
+            need(gespeichert.get('text_geprueft') is True, f'text basis missing for {e} and stored copy was not checked against it')
+            zitate = {c['id']: c.get('zitat_geprueft') for c in gespeichert['claims']}
+            need(all(zitate.get(c['id']) is True for c in geprueft[e]['claims']), f'text basis missing for {e} and stored copy has unchecked quotes')
+            geprueft[e]['text_geprueft'] = True
+            for c in geprueft[e]['claims']:
+                c['zitat_geprueft'] = True
     ber = berichte(geprueft, quittung, einheiten)
     if not args.check and not args.einheiten:      # das Ganze: geprüfte Fassungen und Berichte
         (ABD / 'geprueft').mkdir(exist_ok=True)
@@ -567,6 +582,9 @@ def main():
     a = Counter(c['abdeckung'] for d in geprueft.values() for c in d['claims'])
     print(f"COVERAGE_OK {len(geprueft)} units, {n} claims; FULLY {a['FULLY_FORMALIZED']}, PARTIAL {a['PARTIALLY_FORMALIZED']}, "
           f"NONE {a['NOT_FORMALIZED']}, N/A {a['NOT_APPLICABLE']}; counter-checked {sum(bool(d['gegenpruefung']) for d in geprueft.values())}")
+    if ohne_text:
+        print(f"TEXT BASIS MISSING FOR {len(ohne_text)} UNITS ({sum(len(geprueft[e]['claims']) for e in ohne_text)} claims): "
+              "quotes not re-checked on this machine")
 
 
 if __name__ == '__main__':
