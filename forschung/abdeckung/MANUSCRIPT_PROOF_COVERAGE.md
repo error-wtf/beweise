@@ -10,15 +10,15 @@ Abdeckungsgrade: FULLY_FORMALIZED (ein kernelgeprüfter Lean-Satz von gleicher S
 
 879 Aussagen in 13 geprüften Einheiten.
 
-**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 58. Hiervon vollständig formalisiert: 13; teilweise: 22; nicht: 23.**
+**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 54. Hiervon vollständig formalisiert: 12; teilweise: 21; nicht: 21.**
 Alle Aussagen: vollständig 80, teilweise 148, nicht 419, nicht anwendbar 232. Darunter 71 Definitionen: vollständig 11, teilweise 7, nicht 53.
 
-**Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 56 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
+**Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 57 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
 
 | Mathematischer Status | Abdeckung | Anzahl |
 |---|---|---:|
 | CONDITIONAL | FULLY_FORMALIZED | 2 |
-| CONDITIONAL | NOT_FORMALIZED | 50 |
+| CONDITIONAL | NOT_FORMALIZED | 52 |
 | CONDITIONAL | PARTIALLY_FORMALIZED | 24 |
 | DEFINITION | FULLY_FORMALIZED | 11 |
 | DEFINITION | NOT_APPLICABLE | 3 |
@@ -28,16 +28,16 @@ Alle Aussagen: vollständig 80, teilweise 148, nicht 419, nicht anwendbar 232. D
 | NUMERICAL_ONLY | NOT_APPLICABLE | 1 |
 | NUMERICAL_ONLY | NOT_FORMALIZED | 26 |
 | NUMERICAL_ONLY | PARTIALLY_FORMALIZED | 9 |
-| OPEN | FULLY_FORMALIZED | 54 |
+| OPEN | FULLY_FORMALIZED | 55 |
 | OPEN | NOT_APPLICABLE | 69 |
 | OPEN | NOT_FORMALIZED | 256 |
-| OPEN | PARTIALLY_FORMALIZED | 83 |
+| OPEN | PARTIALLY_FORMALIZED | 84 |
 | PHYSICAL_POSTULATE | NOT_APPLICABLE | 13 |
 | PHYSICAL_POSTULATE | NOT_FORMALIZED | 7 |
 | PHYSICAL_POSTULATE | PARTIALLY_FORMALIZED | 2 |
-| PROVEN_ANALYTIC | FULLY_FORMALIZED | 13 |
-| PROVEN_ANALYTIC | NOT_FORMALIZED | 24 |
-| PROVEN_ANALYTIC | PARTIALLY_FORMALIZED | 23 |
+| PROVEN_ANALYTIC | FULLY_FORMALIZED | 12 |
+| PROVEN_ANALYTIC | NOT_FORMALIZED | 22 |
+| PROVEN_ANALYTIC | PARTIALLY_FORMALIZED | 22 |
 | UNKLAR | NOT_APPLICABLE | 4 |
 | UNKLAR | NOT_FORMALIZED | 2 |
 
@@ -56,7 +56,7 @@ Alle Aussagen: vollständig 80, teilweise 148, nicht 419, nicht anwendbar 232. D
 | D074 | V20 – Causal Phase Geometry Conservation (TeX) | 64 | 32 | 2 | 9 | 34 | 19 | FEHLERHAFT: 26 berichtigt (eingetragen), 1 übersehen |
 | D076 | V15 – Back to the Core, paper.tex | 128 | 88 | 53 | 37 | 17 | 21 | steht aus |
 | D077 | V15 – Kapitel Momententransport (TeX) | 66 | 37 | 5 | 25 | 21 | 15 | FEHLERHAFT: 2 berichtigt (eingetragen) |
-| D078 | V14 – Kapitel Rapiditätskarte (TeX) | 69 | 43 | 16 | 11 | 27 | 15 | steht aus |
+| D078 | V14 – Kapitel Rapiditätskarte (TeX) | 69 | 43 | 16 | 11 | 27 | 15 | FEHLERHAFT: 4 berichtigt (noch nicht eingetragen) |
 | D079 | V23 – Intrinsic Phase Binding (TeX) | 55 | 34 | 1 | 7 | 38 | 9 | FEHLERHAFT: 6 berichtigt (eingetragen), 2 übersehen |
 
 ## Lean-Sätze ohne zugehörige Manuskriptaussage

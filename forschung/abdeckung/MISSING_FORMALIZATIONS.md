@@ -961,7 +961,7 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
   - Lean-Bezug: `CarmenCore.chart_coeff_roundtrip` (PART); `CarmenCore.chart_coeff_inverse` (PART)
 - **D078-C016** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Allgemeiner Brückensatz: Für stetiges F auf (−1,1) und 𝒱 F(b) := ∫₀¹ F(bx)dx gilt b·𝒱 F(b) = ∫₀^b F(u)du und (b·𝒱 F)' = F; umgekehrt gilt 𝒱[(b·J)'] = J für stetiges J mit b·J(b) stetig differenzierbar, denn die Integrationskonstante bei null ist null.
   - Lücke: Den Volterra-Operator auf stetigen Funktionen, die Substitution und die Umkehrung formalisieren; die Gruppe enthält keine Integraldefinition.
-- **D078-C017** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Auf geraden analytischen Funktionen ist die Koeffizientenabbildung Σ a_k·b^{2k} ⟷ Σ (a_k/(2k+1))·b^{2k} bijektiv, und der Konvergenzradius bleibt erhalten, da (2k+1)^{1/(2k)} → 1.
+- **D078-C017** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Auf geraden analytischen Funktionen ist die Koeffizientenabbildung Σ a_k·b^{2k} ⟷ Σ (a_k/(2k+1))·b^{2k} bijektiv, und der Konvergenzradius bleibt erhalten, da (2k+1)^{1/(2k)} → 1.
   - Lücke: Bijektivität auf der Funktionsebene (analytische gerade Funktionen, Konvergenzradien, Cauchy–Hadamard) formalisieren.
   - Lean-Bezug: `CarmenCore.chart_coeff_inverse` (PART); `CarmenCore.chart_coeff_roundtrip` (PART)
 - **D078-C018** (COUNTERMODEL, OPEN, NOT_FORMALIZED): Ausschluss/Gegenmodell zur gleichmäßigen Stabilität: Die Inversion des Brückenmaps ist nicht gleichmäßig stabil gegen beliebige Messfehler in Funktionswerten; Differentiation verstärkt hochfrequente Störungen. Beispielserie J_n(b) = cos(nb)/n mit kleiner Supremumsnorm auf [−r,r], aber (b·J_n)' = cos(nb)/n − b·sin(nb) bleibt für r > 0 im Allgemeinen nicht klein. Exakte Invertierbarkeit und robuste numerische Inversion sind verschiedene Eigenschaften.
@@ -976,10 +976,10 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D078-C028** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Cayley-Karte bildet (−1,1) bijektiv auf (0,∞) ab.
   - Lücke: Die vier Bestandteile zu einem Bijektivitätssatz über chartRatio zwischen (−1,1) und (0,∞) zusammenführen (Function.Bijective).
   - Lean-Bezug: `CarmenCore.chart_ratio_positive` (PART); `CarmenCore.chart_inverse_sublight` (PART); `CarmenCore.chart_inverse_ratio` (PART); `CarmenCore.chart_ratio_inverse` (PART)
-- **D078-C034** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Mit z = β² und J(z) = Σ_{k≥0} z^k/(2k+1) auf 0 ≤ z < 1 gilt J'(z) = Σ_{k≥1} k·z^{k−1}/(2k+1) ≥ 1/3; die Reihe ist auf kompakten Teilintervallen differenzierbar.
-  - Lücke: Die Reihe J, gleichmäßige Konvergenz auf kompakten Teilintervallen, gliedweise Differentiation und die Schranke J' ≥ 1/3 formalisieren.
-- **D078-C035** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Aus J' ≥ 1/3 (C034) und J(z) → ∞ bei z ↑ 1 (der Logarithmus in eq:v14I) folgt: J : [0,1) → [1,∞) ist streng monoton bijektiv; damit bestimmt I den Betrag |β| eindeutig.
-  - Lücke: Monotonie, Unbeschränktheit und Bijektion von J samt der eindeutigen Betragsrekonstruktion formalisieren; die Lean-Gruppe hat dazu keinen Satz.
+- **D078-C034** (THEOREM, CONDITIONAL, NOT_FORMALIZED): Mit z = β² und J(z) = Σ_{k≥0} z^k/(2k+1) auf 0 ≤ z < 1 gilt J'(z) = Σ_{k≥1} k·z^{k−1}/(2k+1) ≥ 1/3; die Reihe ist auf kompakten Teilintervallen differenzierbar.
+  - Lücke: Die Reihe J, gleichmäßige Konvergenz auf kompakten Teilintervallen (Beweis der genannten Differenzierbarkeitsvoraussetzung), gliedweise Differentiation und die Schranke J' ≥ 1/3 formalisieren.
+- **D078-C035** (THEOREM, CONDITIONAL, NOT_FORMALIZED): Aus J' ≥ 1/3 (C034) und J(z) → ∞ bei z ↑ 1 (der Logarithmus in eq:v14I) folgt: J : [0,1) → [1,∞) ist streng monoton bijektiv; damit bestimmt I den Betrag |β| eindeutig.
+  - Lücke: Monotonie, Unbeschränktheit und Bijektion von J samt der eindeutigen Betragsrekonstruktion formalisieren (einschließlich der Differenzierbarkeitsvoraussetzung aus C034 und des Zwischenwertsatz-Schlussschritts); die Lean-Gruppe hat dazu keinen Satz.
 - **D078-C036** (CLAIM, OPEN, NOT_FORMALIZED): Rekonstruktionsrezept: Bei I = 1 ist β = 0; sonst liefert Bisektion in z die eindeutige positive Wurzel; ein separates Vorzeichen σ oder der gerichtete Anteil H ergibt β = σ·√z.
   - Lücke: Die Bisektionsinversion und die Vorzeichenergänzung aus H formalisieren (H ist als chartOdd verfügbar, die Kombination fehlt).
 - **D078-C037** (THEOREM, OPEN, NOT_FORMALIZED): Neuer Stabilitätssatz: Für zwei zulässige Werte I₁, I₂ folgt aus dem Mittelwertsatz |β₁² − β₂²| ≤ 3·|I₁ − I₂| und ||β₁| − |β₂||| ≤ √(3·|I₁ − I₂|).
