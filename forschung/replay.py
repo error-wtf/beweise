@@ -16,17 +16,22 @@ Je Modul, in Abhaengigkeitsreihenfolge:
 Tore bleiben rot: ein als "tore" gefuehrtes Modul MUSS scheitern; kompiliert es, bricht der Lauf ab.
 Vorab drei Negativkontrollen: eingeschmuggeltes Axiom, `sorry`, Nanoda-Ablehnung.
 Rollen neben module/tore/ausgenommen (je Gruppe, alle mit Angabe in der Liste):
-  fassungen  {Name: Text}     byteverschiedene Fassung eines Moduls: wird unter dem Hilfsnamen fassungen.f<Hash12>.<Blatt>
-                             denselben drei Schichten unterzogen (STRENG_FASSUNG) – der flache Name ist anderswo vergeben,
-                             und ein Hash-Präfix ist als Lean-Bezeichner ungueltig. Auch Module, deren Name mit einer Ziffer
-                             beginnt, bauen unter einem Hilfsnamen.
+  fassungen  {Name: Text} oder {Name: {grund: Text, als: Name, gegen: [Name, …]}}
+                             byteverschiedene Fassung eines Moduls, denselben drei Schichten unterzogen (STRENG_FASSUNG).
+                             Alle Fassungen einer Gruppe bauen in einem eigenen Bauverzeichnis (bau-<Gruppe>), das strenge
+                             Zeilen nie sehen: Ein Name, der anderswo streng gefuehrt ist, bleibt dort unveraendert, und
+                             Pruefstuecke finden ihre Geschwister unter dem im Import genannten Namen. Ein Name mit
+                             Ziffer am Anfang (Hash-Präfix) ist als Lean-Bezeichner ungueltig und baut unter dem
+                             Hilfsnamen fassungen.f<Hash12>.<Blatt>. `als` setzt den Bauamen einer Fassung (etwa der
+                             Namen ohne Präfix); sie baut dann in einem eigenen Verzeichnis. `gegen` nennt die Fassungen
+                             mit Alias, gegen die eine Datei gebaut wird: je Eintrag eine Zeile der Quittung.
   identisch  {Name: Gruppe/Modul}   bytegleiche Doppelgabe: per SHA-256 gegen das streng gepruefte Modul nachgewiesen.
   vorlagen   {Name: Text}    Original einer dokumentierten Korrektur: per Herkunftsliste (sha256_original) an die korrigierte,
                              streng gepruefte Fassung gebunden.
   kontrollen {Name: {erwartet: {Satz: [Axiome]}, grund: Text}}   Pruefaufbau mit eigener Axiomdeklaration: Compile und
                              Volldiagnose muessen genau die erwartete Axiombasis je Abfrage zeigen (KONTROLLE_BESTANDEN).
-`#print axioms` zaehlt nur ausserhalb von Kommentaren (ohne_kommentare). Fuehren mehrere Gruppen denselben Modulnamen
-(Sie teilen sich das Bauziel bau/<Name>.olean), darf ihn kein Modul importieren, und diese Module laufen nacheinander
+`#print axioms` zaehlt nur ausserhalb von Kommentaren (ohne_kommentare). Teilen sich mehrere Zeilen ein Bauziel
+(Bauverzeichnis und Name), darf ihn kein anderes Modul importieren, und diese Zeilen laufen nacheinander
 (namensgleichheiten): sonst erhielten Importe je nach Laufreihenfolge eine fremde Fassung.
 Geschrieben wird ausschliesslich nach --out (darf noch nicht existieren): quittung.json, nanoda.json,
 typen/, logs/. Kein Lake, kein Netz; die Bibliothekscaches werden nur gelesen.
@@ -192,98 +197,163 @@ def hilfsname(name, quelle):
 
 
 def tabelle(data, out):
-    """Eine Zeile je Lean-Datei: Gruppe, Modul, Rolle und Herkunftspfad im Repo."""
+    """Eine Zeile je zu bauender Fassung einer Lean-Datei: Gruppe, Modul, Rolle und Herkunftspfad im Repo.
+    `modul` ist der Bau- und Diagnosename, `name` der Name in der Liste, `ordner` das Bauverzeichnis der Zeile und
+    `gruppenordner` das der Fassungen ihrer Gruppe. Eine Fassung mit `gegen` steht je Gegenstand einmal darin."""
     zeilen = {}
     for gruppe in data['gruppen']:
+        gid = gruppe['id']
         ziel, herkunft, ablage = einziehen(gruppe, out)
         rollen, ziele = {}, {}
+
+        def fuehren(name, rolle):
+            need(name not in rollen, f"Modul doppelt gefuehrt: {gid}/{name}")
+            rollen[name] = rolle
+
         for eintrag in gruppe.get('module', []):
             name = eintrag if isinstance(eintrag, str) else eintrag['modul']
-            need(name not in rollen, f"Modul doppelt gefuehrt: {gruppe['id']}/{name}")
-            rollen[name] = 'forschung' if isinstance(eintrag, str) else eintrag.get('rolle', 'forschung')
-        rollen.update({t: 'tor' for t in gruppe.get('tore', [])})
-        rollen.update({m: 'ausgenommen' for m in gruppe.get('ausgenommen', {})})
-        for schluessel, rolle in (('fassungen', 'fassung'), ('vorlagen', 'vorlage')):
-            for name in gruppe.get(schluessel, {}):
-                need(name not in rollen, f"Modul doppelt gefuehrt: {gruppe['id']}/{name}")
-                rollen[name] = rolle
+            fuehren(name, 'forschung' if isinstance(eintrag, str) else eintrag.get('rolle', 'forschung'))
+        for name in gruppe.get('tore', []):
+            fuehren(name, 'tor')
+        for name in gruppe.get('ausgenommen', {}):
+            fuehren(name, 'ausgenommen')
+        for name in gruppe.get('vorlagen', {}):
+            fuehren(name, 'vorlage')
+        fassungen = {}
+        for name, eintrag in gruppe.get('fassungen', {}).items():
+            fuehren(name, 'fassung')
+            e = eintrag if isinstance(eintrag, dict) else {}
+            need(not e or {'grund'} <= set(e) <= {'grund', 'als', 'gegen'}, f"Fassung ungueltig: {gid}/{name}")
+            need(isinstance(e.get('gegen', []), list), f"gegen muss eine Liste von Namen sein: {gid}/{name}")
+            if 'als' in e:
+                need(gueltiger_name(e['als']), f"Alias ist kein gueltiger Lean-Name: {gid}/{name} -> {e['als']}")
+                bau = e['als']
+            else:
+                bau = name if gueltiger_name(name) else hilfsname(name, ablage[name])
+            fassungen[name] = {'bau': bau, 'alias': 'als' in e, 'gegen': list(e.get('gegen', []))}
+        for name, f in fassungen.items():
+            need(not (f['alias'] and f['gegen']), f"Fassung mit Alias ist selbst Anbieter, nicht Pruefstueck: {gid}/{name}")
+            need(all(g in fassungen and fassungen[g]['alias'] for g in f['gegen']),
+                 f"gegen nennt keine Fassung mit Alias: {gid}/{name} -> {f['gegen']}")
         for name, ziel_id in gruppe.get('identisch', {}).items():
-            need(name not in rollen, f"Modul doppelt gefuehrt: {gruppe['id']}/{name}")
-            rollen[name], ziele[name] = 'identisch', ziel_id
+            fuehren(name, 'identisch')
+            ziele[name] = ziel_id
         for name, eintrag in gruppe.get('kontrollen', {}).items():
-            need(name not in rollen and set(eintrag) == {'erwartet', 'grund'}, f"Kontrolle ungueltig: {gruppe['id']}/{name}")
-            rollen[name], ziele[name] = 'kontrolle', eintrag
+            fuehren(name, 'kontrolle')
+            need(set(eintrag) == {'erwartet', 'grund'}, f"Kontrolle ungueltig: {gid}/{name}")
+            ziele[name] = eintrag
         korrekturen = gruppe.get('korrekturen', [])
         need(all(k['art'] in KORREKTURARTEN and k['modul'] and set(k['modul']) <= set(rollen) and k['text'].strip() for k in korrekturen),
-             f"ungueltige Korrektur in Gruppe {gruppe['id']}")
+             f"ungueltige Korrektur in Gruppe {gid}")
+
+        def eigener_ordner(name):
+            """Bauverzeichnis einer Fassung mit Alias (Anbieter) und der gegen sie gebauten Pruefstuecke."""
+            return out / f"bau-{gid}--{sha(name.encode())[:10]}"
+
+        gruppenordner = out / f"bau-{gid}"
         for name, rel in sorted(herkunft.items()):
-            need(name in rollen, f"nicht gefuehrte Lean-Datei in Gruppe {gruppe['id']}: {rel}")
-            # Grund: Tore und ausgenommene Module brauchen eine Begruendung in der Modulliste
+            need(name in rollen, f"nicht gefuehrte Lean-Datei in Gruppe {gid}: {rel}")
+            # Grund: Tore, ausgenommene Module, Fassungen, Vorlagen, Doppelgaben und Pruefaufbauten brauchen eine Begruendung
             if rollen[name] == 'ausgenommen':
                 grund = gruppe['ausgenommen'][name]
             elif rollen[name] == 'tor':
                 grund = gruppe.get('tore_grund', {}).get(name)
-                need(grund, f"Tor ohne Grund: {gruppe['id']}/{name}")
+                need(grund, f"Tor ohne Grund: {gid}/{name}")
             elif rollen[name] in ('fassung', 'vorlage', 'identisch'):
-                grund = gruppe[{'fassung': 'fassungen', 'vorlage': 'vorlagen', 'identisch': 'identisch'}[rollen[name]]][name]
+                eintrag = gruppe[{'fassung': 'fassungen', 'vorlage': 'vorlagen', 'identisch': 'identisch'}[rollen[name]]][name]
+                grund = eintrag['grund'] if isinstance(eintrag, dict) else eintrag
             else:
                 grund = None
-            quelle, bauname = ablage[name], name
-            if rollen[name] not in NICHT_GEBAUT and (rollen[name] == 'fassung' or not gueltiger_name(name)):
-                # Hilfsname: die Quelle liegt dann unter fassungen/f<Hash12>/<Blatt>.lean im Wurzelordner der Gruppe
-                bauname = hilfsname(name, quelle)
-                ablage_hilf = ziel / Path(*bauname.split('.')).with_suffix('.lean')
-                ablage_hilf.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(quelle, ablage_hilf)
-                quelle = ablage_hilf
-            zeile = {'id': f"{gruppe['id']}/{name}", 'gruppe': gruppe['id'], 'modul': bauname,
-                     'name': name, 'rolle': rollen[name], 'pfad': rel, 'wurzel': ziel, 'quelle': quelle,
-                     'korrekturen': [k for k in korrekturen if name in k['modul']], 'grund': grund,
-                     'ziel': ziele.get(name)}
-            need(name not in {z['name'] for z in zeilen.values() if z['gruppe'] == gruppe['id']}, f"Duplikat {name}")
-            zeilen[zeile['id']] = zeile
+            need(grund is None or isinstance(grund, str) and grund.strip(), f"ohne Begruendung: {gid}/{name}")
+            quelle, bauname, wurzel = ablage[name], name, ziel
+            if rollen[name] == 'fassung':
+                f = fassungen[name]
+                bauname = f['bau']
+                if f['alias'] or not gueltiger_name(name):
+                    # Die Quelle liegt fuer den Bau- und Diagnosenamen an einer eigenen Stelle
+                    wurzel = out / 'quellen' / f"{gid}--{sha(name.encode())[:10]}" if f['alias'] else ziel
+                    quelle = wurzel / Path(*bauname.split('.')).with_suffix('.lean')
+                    quelle.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(ablage[name], quelle)
+                if f['alias']:
+                    faelle = [(f"{gid}/{name}", eigener_ordner(name), None)]
+                elif f['gegen']:
+                    faelle = [(f"{gid}/{name}@{g}", eigener_ordner(g), g) for g in f['gegen']]
+                else:
+                    faelle = [(f"{gid}/{name}", gruppenordner, None)]
+            elif rollen[name] not in NICHT_GEBAUT and not gueltiger_name(name):
+                # Hilfsname auch fuer strenge Zeilen und Pruefaufbauten mit Ziffer am Namensanfang
+                bauname = hilfsname(name, ablage[name])
+                quelle = ziel / Path(*bauname.split('.')).with_suffix('.lean')
+                quelle.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ablage[name], quelle)
+                faelle = [(f"{gid}/{name}", out / 'bau', None)]
+            else:
+                faelle = [(f"{gid}/{name}", out / 'bau', None)]
+            for rid, ordner_, gegen in faelle:
+                need(rid not in zeilen, f"Doppelte Zeile {rid}")
+                zeilen[rid] = {'id': rid, 'gruppe': gid, 'modul': bauname, 'name': name, 'rolle': rollen[name], 'pfad': rel,
+                               'wurzel': wurzel, 'quelle': quelle, 'ordner': ordner_, 'gruppenordner': gruppenordner,
+                               'korrekturen': [k for k in korrekturen if name in k['modul']], 'grund': grund,
+                               'ziel': ziele.get(name), 'gegen': gegen}
         fehlt = sorted(set(rollen) - set(herkunft))
-        need(not fehlt, f"gefuehrte, aber fehlende Module in {gruppe['id']}: {fehlt}")
+        need(not fehlt, f"gefuehrte, aber fehlende Module in {gid}: {fehlt}")
     return zeilen
 
 
 def abhaengigkeiten(zeilen):
-    """Lokale Importe je Modul (gleiche Gruppe zuerst, sonst eindeutiger fremder Modul). `importnamen` haelt die
-    gelesenen Namen fuer namensgleichheiten. Ein Name, den mehrere fremde bauende Zeilen tragen, ist mehrdeutig
-    und ein Fehler (vorher wurde der Import stumm uebergangen und das Modul lief ohne Warten)."""
-    nach_name = {}
+    """Lokale Importe je Zeile. Strenge Zeilen sehen nur strenge Zeilen: gleiche Gruppe zuerst, sonst ein eindeutiger
+    fremder Bauender. Fassungen sehen darueber hinaus die Fassungen ihrer Gruppe unter ihrem Bauamen, und zwar in ihrem
+    eigenen Bauverzeichnis und im Gruppenverzeichnis. Ein Name mit mehreren Anbietern ist mehrdeutig und ein Fehler
+    (vorher wurde der Import stumm uebergangen und das Modul lief ohne Warten). `importnamen` haelt die gelesenen
+    Namen fuer namensgleichheiten."""
+    gefuehrt, fassungen = {}, {}
     for z in zeilen.values():
-        nach_name.setdefault(z['modul'], set()).add(z['id'])
+        if z['rolle'] == 'fassung':
+            fassungen.setdefault((z['gruppe'], z['modul']), []).append(z['id'])
+        else:
+            gefuehrt.setdefault(z['modul'], []).append(z['id'])
     for z in zeilen.values():
         z['importe'], z['importnamen'] = [], []
         for name in IMPORT.findall(z['quelle'].read_text(encoding='utf-8')):
             if name == z['modul']:
                 continue
-            eigene = [i['id'] for i in zeilen.values() if i['gruppe'] == z['gruppe'] and i['modul'] == name]
-            bauende = [i['id'] for i in zeilen.values() if i['gruppe'] != z['gruppe'] and i['modul'] == name
-                       and i['rolle'] != 'ausgenommen']
-            if not eigene and len(bauende) > 1:
-                raise SystemExit(f"REPLAY_FAIL mehrdeutiger Import {name} in {z['id']}: " + ', '.join(sorted(bauende)))
-            treffer = eigene or sorted(bauende)
-            if len(treffer) == 1:
-                z['importe'].append(treffer[0])
+            # eigene Gruppe zuerst (auch eine nicht bauende Zeile ist dort das genannte Modul); fremd nur bauende
+            eigene = sorted(i for i in gefuehrt.get(name, []) if zeilen[i]['gruppe'] == z['gruppe'])
+            fremd = sorted(i for i in gefuehrt.get(name, []) if zeilen[i]['gruppe'] != z['gruppe']
+                           and zeilen[i]['rolle'] not in NICHT_GEBAUT)
+            if z['rolle'] == 'fassung':
+                sichtbar = {z['ordner'], z['gruppenordner']}
+                eigene += [i for i in fassungen.get((z['gruppe'], name), []) if i != z['id'] and zeilen[i]['ordner'] in sichtbar]
+            need(len(set(eigene)) <= 1, f"mehrdeutiger Import {name} in {z['id']}: " + ', '.join(sorted(set(eigene))))
+            if not eigene and len(fremd) > 1:
+                raise SystemExit(f"REPLAY_FAIL mehrdeutiger Import {name} in {z['id']}: " + ', '.join(fremd))
+            if not eigene and not fremd and z['rolle'] == 'fassung':
+                verdeckt = sorted(i for i in fassungen.get((z['gruppe'], name), []))
+                need(not verdeckt, f"Import {name} in {z['id']} gibt es nur als Fassung mit Alias ({', '.join(verdeckt)}): "
+                                   f"`gegen` angeben")
+            if eigene or fremd:
+                z['importe'].append((eigene or fremd)[0])
                 z['importnamen'].append(name)
         z['importe'], z['importnamen'] = sorted(set(z['importe'])), sorted(set(z['importnamen']))
+    for z in zeilen.values():
+        need(z['gegen'] is None or zeilen[f"{z['gruppe']}/{z['gegen']}"]['modul'] in z['importnamen'],
+             f"Pruefstueck {z['id']} importiert die Fassung {z['gegen']} nicht")
 
 
 def namensgleichheiten(zeilen):
-    """Modulnamen mehrerer zu bauender Zeilen: {Name: [Zeilen]}. Sie teilen sich das Bauziel und laufen deshalb in
-    main nacheinander. Importiert werden darf ein solcher Name von keinem Modul (gleiche Gruppe eingeschlossen):
-    Sonst hing die aufgeloeste Fassung von der Reihenfolge ab. Ausgenommene Zeilen bauen nichts und zaehlen nicht."""
+    """Bauziele mehrerer zu bauender Zeilen: {(Bauverzeichnis, Name): [Zeilen]}. Sie teilen sich das Bauziel und laufen
+    deshalb in main nacheinander. Importiert werden darf ein solcher Name von keinem anderen Modul: Sonst hing die
+    aufgeloeste Fassung von der Reihenfolge ab. Nicht gebaute Zeilen bauen nichts und zaehlen nicht."""
     gebaut = {}
     for z in zeilen.values():
-        if z['rolle'] != 'ausgenommen':
-            gebaut.setdefault(z['modul'], []).append(z['id'])
-    gleich = {n: sorted(i) for n, i in gebaut.items() if len(i) > 1}
-    for name, zeilen_ids in sorted(gleich.items()):
-        nutzer = sorted(z['id'] for z in zeilen.values() if name in z['importnamen'])
-        need(not nutzer, f"Modulname in mehreren Gruppen gefuehrt und importiert: {name} ({', '.join(zeilen_ids)}) "
-                         f"von {nutzer[:6]}")
+        if z['rolle'] not in NICHT_GEBAUT:
+            gebaut.setdefault((z['ordner'], z['modul']), []).append(z['id'])
+    gleich = {k: sorted(v) for k, v in gebaut.items() if len(v) > 1}
+    for (ordner, name), besitzer in sorted(gleich.items()):
+        nutzer = sorted(z['id'] for z in zeilen.values() if name in z['importnamen'] and z['id'] not in besitzer)
+        need(not nutzer, f"Modulname in mehreren Zeilen am selben Bauziel {ordner.name}/{name} "
+                         f"({', '.join(besitzer)}) und importiert von {nutzer[:6]}")
     return gleich
 
 
@@ -318,6 +388,14 @@ def main():
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [out / 'bau', *libs])),
                PATH=str(tools) + os.pathsep + os.environ.get('PATH', ''))   # leanexport ruft lean ueber PATH
     lean = str(tools / 'lean')
+
+    def umgebung(zeile=None):
+        """LEAN_PATH einer Zeile: Eine Fassung sieht ihr Bauverzeichnis und das ihrer Gruppe vor dem gemeinsamen;
+        jede andere Zeile (und die Negativkontrollen) nur das gemeinsame. Strenge Module sehen Fassungen nie."""
+        if zeile is None or zeile['ordner'] == out / 'bau':
+            return env
+        pfad = [zeile['ordner']] + ([zeile['gruppenordner']] if zeile['ordner'] != zeile['gruppenordner'] else []) + [out / 'bau', *libs]
+        return dict(env, LEAN_PATH=os.pathsep.join(map(str, pfad)))
     zeilen = tabelle(data, out)
     abhaengigkeiten(zeilen)
     gleich = namensgleichheiten(zeilen)
@@ -340,17 +418,17 @@ def main():
     for z in zeilen.values():
         z['kennung'] = kennung(z['id'])
 
-    def laufen(cmd, log, stdout=None, cwd=None):
+    def laufen(cmd, log, stdout=None, cwd=None, umg=None):
         with log.open('wb') as handle:
-            proc = sp.run(list(map(str, cmd)), cwd=cwd or out, env=env, stdout=handle if stdout is None else stdout,
+            proc = sp.run(list(map(str, cmd)), cwd=cwd or out, env=umg or env, stdout=handle if stdout is None else stdout,
                           stderr=sp.STDOUT if stdout is None else sp.PIPE, timeout=1800)
             if stdout is not None:
                 handle.write(proc.stderr)
         return proc.returncode
 
-    def diagnostizieren(modul, log, sonde):
+    def diagnostizieren(modul, log, sonde, umg=None):
         sonde.write_text(DIAGNOSE.replace('@MODUL@', modul), encoding='utf-8')
-        code = laufen([lean, '-DwarningAsError=true', sonde], log)
+        code = laufen([lean, '-DwarningAsError=true', sonde], log, umg=umg)
         saetze, axiome, ende = [], [], []
         for line in log.read_text(encoding='utf-8', errors='replace').splitlines():
             line = re.sub(r'^.+?:\d+:\d+: info: ', '', line, count=1)
@@ -366,9 +444,10 @@ def main():
     def verarbeiten(zeile):
         modul, rolle = zeile['modul'], zeile['rolle']
         kennung = zeile['kennung']
-        quelle, olean = zeile['quelle'], out / 'bau' / Path(*modul.split('.')).with_suffix('.olean')
+        quelle, olean = zeile['quelle'], zeile['ordner'] / Path(*modul.split('.')).with_suffix('.olean')
         row = {k: zeile[k] for k in ('id', 'gruppe', 'modul', 'rolle', 'pfad', 'importe', 'korrekturen', 'grund')}
-        row.update(name=zeile['name'], source_sha256=sha(quelle.read_bytes()))
+        row.update(name=zeile['name'], source_sha256=sha(quelle.read_bytes()), gegen=zeile['gegen'],
+                   bauordner=zeile['ordner'].relative_to(out).as_posix())
         if rolle == 'ausgenommen':
             return row | {'status': 'AUSGENOMMEN'}
         if rolle in ('identisch', 'vorlage'):
@@ -379,7 +458,7 @@ def main():
         olean.parent.mkdir(parents=True, exist_ok=True)
         log = out / 'logs' / f'{kennung}.compile.log'
         start = time.time()
-        code = laufen([lean, '-j1', '-DwarningAsError=true', '-R', zeile['wurzel'], '-o', olean, quelle], log)
+        code = laufen([lean, '-j1', '-DwarningAsError=true', '-R', zeile['wurzel'], '-o', olean, quelle], log, umg=umgebung(zeile))
         row.update(exit=code, compile_log_sha256=sha(log.read_bytes()), olean_sha256=sha(olean.read_bytes()) if olean.is_file() else None,
                    sekunden=round(time.time() - start, 1))
         if rolle == 'tor':
@@ -401,7 +480,7 @@ def main():
         if code != 0 or not olean.is_file():
             return row | {'status': 'FEHLGESCHLAGEN'}
         audit_log, sonde = out / 'logs' / f'{kennung}.audit.log', out / 'sonden' / f'{kennung}.lean'
-        ok, saetze, axiome = diagnostizieren(modul, audit_log, sonde)
+        ok, saetze, axiome = diagnostizieren(modul, audit_log, sonde, umg=umgebung(zeile))
         row.update(audit_log_sha256=sha(audit_log.read_bytes()), deklarierte_axiome=axiome)
         if not ok:
             return row | {'status': 'DIAGNOSE_FEHLER'}
@@ -430,7 +509,7 @@ def main():
             return row | {'status': 'STRENG_FASSUNG' if rolle == 'fassung' else 'STRENG_NANODA', 'nanoda': 0}
         export, export_log = out / 'export' / f'{kennung}.ndjson', out / 'logs' / f'{kennung}.export.log'
         with export.open('wb') as ziel:
-            ecode = laufen([tools / 'leanexport', modul, '--', *oeffentlich], export_log, stdout=ziel)
+            ecode = laufen([tools / 'leanexport', modul, '--', *oeffentlich], export_log, stdout=ziel, umg=umgebung(zeile))
         roh = export.read_bytes()
         row.update(export_sha256=sha(roh), export_bytes=len(roh), export_log_sha256=sha(export_log.read_bytes()))
         if ecode != 0 or not roh:
@@ -484,8 +563,9 @@ def main():
 
     def arbeit(name):
         try:
-            if zeilen[name]['modul'] in gleich:
-                with namensschloss[zeilen[name]['modul']]:    # gleiches Bauziel: erst fertig pruefen, dann die naechste Gruppe
+            ziel = (zeilen[name]['ordner'], zeilen[name]['modul'])
+            if ziel in gleich:
+                with namensschloss[ziel]:    # gleiches Bauziel: erst fertig pruefen, dann die naechste Zeile
                     row = verarbeiten(zeilen[name])
             else:
                 row = verarbeiten(zeilen[name])

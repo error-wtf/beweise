@@ -8,6 +8,7 @@ In der aktuellen Liste ist `Audit` der einzige solche Name (SSZ-Core und SSZ-V16
 import hashlib
 import json
 import runpy
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -66,17 +67,18 @@ class Namensgleichheiten(unittest.TestCase):
         """aufbau: [(Gruppe, Modulname, [Importe], Rolle)] -> Zeilen wie tabelle sie liefert (mit Lesen der Quelle)."""
         tmp = tempfile.TemporaryDirectory(prefix='replay-namen-')
         self.addCleanup(tmp.cleanup)
-        zeilen = {}
+        zeilen, self.ordner = {}, Path(tmp.name) / 'bau'
         for n, (gruppe, modul, importe, rolle) in enumerate(aufbau):
             quelle = Path(tmp.name) / f'q{n}.lean'
             quelle.write_text(''.join(f'import {i}\n' for i in importe), encoding='utf-8')
-            zeilen[f'{gruppe}/{modul}'] = {'id': f'{gruppe}/{modul}', 'gruppe': gruppe, 'modul': modul, 'rolle': rolle, 'quelle': quelle}
+            zeilen[f'{gruppe}/{modul}'] = {'id': f'{gruppe}/{modul}', 'gruppe': gruppe, 'modul': modul, 'rolle': rolle, 'quelle': quelle,
+                                           'ordner': self.ordner, 'gruppenordner': self.ordner, 'gegen': None}
         return zeilen
 
     def test_gleicher_name_ohne_importeur_wird_einzeln_gefuehrt(self):
         z = self.zeilen([('A', 'Audit', ['CarmenCore'], 'forschung'), ('B', 'Audit', ['Correlation'], 'forschung')])
         abhaengigkeiten(z)
-        self.assertEqual(namensgleichheiten(z), {'Audit': ['A/Audit', 'B/Audit']})
+        self.assertEqual(namensgleichheiten(z), {(self.ordner, 'Audit'): ['A/Audit', 'B/Audit']})
 
     def test_ausgenommene_zeile_baut_nichts(self):
         z = self.zeilen([('A', 'X', [], 'forschung'), ('B', 'X', [], 'ausgenommen')])
@@ -87,7 +89,7 @@ class Namensgleichheiten(unittest.TestCase):
         z = self.zeilen([('A', 'Audit', [], 'forschung'), ('B', 'Audit', [], 'forschung'), ('A', 'Nutzer', ['Audit'], 'forschung')])
         abhaengigkeiten(z)                                          # eigene Gruppe: eindeutig aufgeloest, aber der Name ist gleich gefuehrt
         self.assertEqual(z['A/Nutzer']['importe'], ['A/Audit'])
-        with self.assertRaisesRegex(SystemExit, 'REPLAY_FAIL Modulname in mehreren Gruppen'):
+        with self.assertRaisesRegex(SystemExit, 'REPLAY_FAIL Modulname in mehreren Zeilen am selben Bauziel'):
             namensgleichheiten(z)
 
     def test_mehrdeutiger_import_ist_fehler(self):
@@ -154,17 +156,102 @@ class HilfsnamenUndRollen(unittest.TestCase):
         self.assertEqual(z['G/D']['grund'], 'Vorlage der korrigierten Fassung')
         self.assertEqual(z['G/5fee10c2b4a6.K']['ziel']['erwartet'], {'t': []})
 
-    def test_fassung_unter_hilfsname_trotz_gueltigem_namen(self):
-        # Der flache Name ist anderswo vergeben: Eine Fassung baut auch bei gültigem Namen unter dem Hilfsnamen.
+    def test_fassung_mit_gueltigem_namen_baut_unter_diesem_im_gruppenordner(self):
         (self.root / 'q' / 'E.lean').write_text('theorem e : True := by trivial\n', encoding='utf-8')
         self.data['gruppen'][0]['fassungen'] = {'E': 'Fassung von E'}
         z = tabelle(self.data, self.out)
-        self.assertRegex(z['G/E']['modul'], r'^fassungen\.f[0-9a-f]{12}\.E$')
-        self.assertEqual(z['G/E']['rolle'], 'fassung')
+        self.assertEqual((z['G/E']['modul'], z['G/E']['rolle'], z['G/E']['grund']), ('E', 'fassung', 'Fassung von E'))
+        self.assertEqual(z['G/E']['ordner'], self.out / 'bau-G')                    # strenge Zeilen bauen in out/bau
+        self.assertEqual(z['G/A']['ordner'], self.out / 'bau')
+        self.assertEqual(z['G/E']['quelle'], self.out / 'quellen/G/E.lean')
+
+    def test_pruefstueck_findet_die_geschwister_fassung_strenge_zeilen_nicht(self):
+        # Ein Prüfstück importiert die Fassung unter dem im Import genannten Namen; eine strenge Zeile sieht sie nie.
+        (self.root / 'q' / 'E.lean').write_text('theorem e : True := by trivial\n', encoding='utf-8')
+        (self.root / 'q' / 'P.lean').write_text('import E\ntheorem p : True := by trivial\n', encoding='utf-8')
+        (self.root / 'q' / 'S.lean').write_text('import E\ntheorem s : True := by trivial\n', encoding='utf-8')
+        self.data['gruppen'][0]['module'].append('S')
+        self.data['gruppen'][0]['fassungen'] = {'E': 'Fassung', 'P': 'Prüfstück'}
+        z = tabelle(self.data, self.out)
+        abhaengigkeiten(z)
+        self.assertEqual(z['G/P']['importe'], ['G/E'])
+        self.assertEqual(z['G/S']['importe'], [])                                   # bleibt beim alten Verhalten: Import stumm aufgelöst
+        self.assertEqual(namensgleichheiten(z), {})
+
+    def test_vorlagen_und_doppelgaben_bauen_nicht(self):
+        # Anlass: Mathverify.SszItem9Unterbestimmung – für einen Importeur in einer dritten Gruppe waren eine strenge Zeile und
+        # zwei Vorlagen als drei Bauende gezählt worden („mehrdeutiger Import“). Vorlagen und Doppelgaben bauen nichts.
+        (self.root / 'q2').mkdir()
+        (self.root / 'q2' / 'X.lean').write_text('theorem x : True := by trivial\n', encoding='utf-8')
+        shutil.copyfile(self.root / 'q' / 'D.lean', self.root / 'q2' / 'D.lean')
+        (self.root / 'q3').mkdir()
+        (self.root / 'q3' / 'Y.lean').write_text('import X\ntheorem y : True := by trivial\n', encoding='utf-8')
+        (self.root / 'q' / 'X.lean').write_text('theorem x : True := by trivial\n', encoding='utf-8')
+        self.data['gruppen'][0]['module'].append('X')
+        self.data['gruppen'].append({'id': 'H', 'titel': 'Zwei', 'quellen': [{'wurzel': 'q2'}], 'module': [], 'tore': [],
+                                     'ausgenommen': {}, 'korrekturen': [], 'vorlagen': {'X': 'Vorlage'}, 'identisch': {'D': 'G/A'}})
+        self.data['gruppen'].append({'id': 'K', 'titel': 'Drei', 'quellen': [{'wurzel': 'q3'}], 'module': ['Y'], 'tore': [],
+                                     'ausgenommen': {}, 'korrekturen': []})
+        z = tabelle(self.data, self.out)
+        abhaengigkeiten(z)                                                            # kein „mehrdeutiger Import“
+        self.assertEqual(z['K/Y']['importe'], ['G/X'])
+        self.assertEqual({i: x['rolle'] for i, x in z.items() if x['name'] in ('X', 'D')},
+                         {'G/X': 'forschung', 'H/X': 'vorlage', 'H/D': 'identisch', 'G/D': 'vorlage'})
+
+    def test_eigene_gruppe_zuerst_auch_wenn_dort_nicht_gebaut(self):
+        # Unverändert gegenüber früheren Läufen: In der eigenen Gruppe ist das genannte Modul die dort geführte Zeile,
+        # auch wenn sie als Vorlage nicht baut. Fremd zählen nur bauende Zeilen.
+        (self.root / 'q2').mkdir()
+        (self.root / 'q2' / 'X.lean').write_text('theorem x : True := by trivial\n', encoding='utf-8')
+        (self.root / 'q2' / 'Y.lean').write_text('import X\ntheorem y : True := by trivial\n', encoding='utf-8')
+        (self.root / 'q' / 'X.lean').write_text('theorem x : True := by trivial\n', encoding='utf-8')
+        self.data['gruppen'][0]['module'].append('X')
+        self.data['gruppen'].append({'id': 'H', 'titel': 'Zwei', 'quellen': [{'wurzel': 'q2'}], 'module': ['Y'], 'tore': [],
+                                     'ausgenommen': {}, 'korrekturen': [], 'vorlagen': {'X': 'Vorlage'}})
+        z = tabelle(self.data, self.out)
+        abhaengigkeiten(z)
+        self.assertEqual(z['H/Y']['importe'], ['H/X'])
+
+    def test_alias_und_gegen(self):
+        # Anlass: CheckSSZProfileDisambiguation importiert SSZProfileDisambiguation, von der drei Fassungen mit Hash-Präfix geführt werden.
+        for name, text in (('103b192f5603.M', 'theorem m : True := by trivial\n'), ('368a32a2c764.M', 'theorem m : True := by trivial\n'),
+                           ('ca73181f4439.Check', 'import M\ntheorem c : True := by trivial\n'),
+                           ('0abb47c1d2e3.N', 'import M\ntheorem n : True := by trivial\n')):
+            (self.root / 'q' / f'{name}.lean').write_text(text, encoding='utf-8')
+        g = self.data['gruppen'][0]
+        g['fassungen'] = {'103b192f5603.M': {'grund': 'Fassung', 'als': 'M'}, '368a32a2c764.M': {'grund': 'Fassung', 'als': 'M'},
+                          'ca73181f4439.Check': {'grund': 'Prüfstück', 'gegen': ['103b192f5603.M', '368a32a2c764.M']},
+                          '0abb47c1d2e3.N': {'grund': 'Prüfstück', 'gegen': ['368a32a2c764.M']}}
+        z = tabelle(self.data, self.out)
+        abhaengigkeiten(z)
+        h1, h2 = (self.out / f"bau-G--{hashlib.sha256(n.encode()).hexdigest()[:10]}" for n in ('103b192f5603.M', '368a32a2c764.M'))
+        self.assertEqual(sorted(z), ['G/0abb47c1d2e3.B', 'G/0abb47c1d2e3.N@368a32a2c764.M', 'G/103b192f5603.M', 'G/368a32a2c764.M',
+                                     'G/5fee10c2b4a6.K', 'G/A', 'G/C', 'G/D', 'G/ca73181f4439.Check@103b192f5603.M',
+                                     'G/ca73181f4439.Check@368a32a2c764.M'])
+        self.assertEqual((z['G/103b192f5603.M']['modul'], z['G/103b192f5603.M']['ordner']), ('M', h1))
+        self.assertEqual((z['G/368a32a2c764.M']['ordner'], z['G/368a32a2c764.M']['quelle']), (h2, self.out / f'quellen/G--{hashlib.sha256("368a32a2c764.M".encode()).hexdigest()[:10]}/M.lean'))
+        for suffix, ordner, anbieter in (('103b192f5603.M', h1, 'G/103b192f5603.M'), ('368a32a2c764.M', h2, 'G/368a32a2c764.M')):
+            zeile = z['G/ca73181f4439.Check@' + suffix]
+            self.assertEqual((zeile['ordner'], zeile['importe'], zeile['gegen'], zeile['name']), (ordner, [anbieter], suffix, 'ca73181f4439.Check'))
+        self.assertRegex(z['G/0abb47c1d2e3.N@368a32a2c764.M']['modul'], r'^fassungen\.f[0-9a-f]{12}\.N$')   # Ziffernanfang bleibt Hilfsname
+        self.assertEqual(namensgleichheiten(z), {})
+
+    def test_pruefstueck_ohne_gegen_ist_fehler(self):
+        (self.root / 'q' / '103b192f5603.M.lean').write_text('theorem m : True := by trivial\n', encoding='utf-8')
+        (self.root / 'q' / 'ca73181f4439.Check.lean').write_text('import M\ntheorem c : True := by trivial\n', encoding='utf-8')
+        g = self.data['gruppen'][0]
+        g['fassungen'] = {'103b192f5603.M': {'grund': 'Fassung', 'als': 'M'}, 'ca73181f4439.Check': 'Prüfstück'}
+        with self.assertRaisesRegex(SystemExit, '`gegen` angeben'):
+            abhaengigkeiten(tabelle(self.data, self.out))
+        g['fassungen']['ca73181f4439.Check'] = {'grund': 'Prüfstück', 'gegen': ['A']}
+        with self.assertRaisesRegex(SystemExit, 'gegen nennt keine Fassung mit Alias'):
+            tabelle(self.data, self.out)
 
     def test_doppelt_gefuehrt_ist_fehler(self):
-        self.data['gruppen'][0]['module'].append('C')
-        with self.assertRaisesRegex(SystemExit, 'Modul doppelt gefuehrt: G/C'):
+        # Anlass: SSZPlateauGate stand unter module und unter tore.
+        self.data['gruppen'][0]['tore'] = ['A']
+        self.data['gruppen'][0]['tore_grund'] = {'A': 'muss rot bleiben'}
+        with self.assertRaisesRegex(SystemExit, 'Modul doppelt gefuehrt: G/A'):
             tabelle(self.data, self.out)
 
 
@@ -183,7 +270,8 @@ class AktuelleListe(unittest.TestCase):
 
     def test_einziger_gleich_gefuehrter_name_ist_audit_und_wird_nicht_importiert(self):
         # Eine weitere Namensgleichheit oder ein Importeur von `Audit` muss auffallen, nicht still vorbeilaufen.
-        self.assertEqual(namensgleichheiten(self.zeilen), {'Audit': ['SSZ-Core/Audit', 'SSZ-V16/Audit']})
+        self.assertEqual(namensgleichheiten(self.zeilen),
+                         {(Path(self.tmp.name) / 'bau', 'Audit'): ['SSZ-Core/Audit', 'SSZ-V16/Audit']})
 
     def test_importe_wie_in_der_quittung(self):
         for r in self.quittung['module']:
