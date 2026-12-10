@@ -718,6 +718,50 @@ Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, N
   - Typ: `∀ (eps : ℝ), 4 * eps + 4 * Real.pi * eps ^ 2 - (4 * eps + 15 * Real.pi / 4 * eps ^ 2) = Real.pi / 4 * eps ^ 2`
   - Begründung: Beweist fuer alle eps: 4*eps + 4*pi*eps^2 - (4*eps + 15*pi/4*eps^2) = pi/4*eps^2; das ist exakt der Einsetzungsschritt mit nu_exp = 2 und nu_GR = 7/4 (15*pi/4 = pi*(7/4+2)). Die O(eps^3)-Restkontrolle und die Herkunft der Reihen fehlen; als konkrete arithmetische Identitaet nie EXACT fuer den allgemeinen asymptotischen Satz.
 
+## D041-C006 (D041)
+
+Aussage: Zentrale Behauptung: Unter der Rapiditaetsdarstellung wird die Zusammensetzung von Bewegungen zur einfachen Addition χ′ = χ₁ + χ₂ (im PDF-Satzbild geprüft). D. h. entspricht die Kombination zweier Bewegungen mit Rapiditaeten χ₁, χ₂ (via Formel D041-C001) genau der Rapiditaet χ₁ + χ₂.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `RindlerFrequencyCounterexample.minkowski_pullback_coefficients` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Verwandt/RindlerFrequencyCounterexample`)
+  - Typ: `∀ (u c N dt dx : ℝ),
+  -(c * N * Real.cosh u * dt + Real.sinh u * dx) ^ 2 + (c * N * Real.sinh u * dt + Real.cosh u * dx) ^ 2 =
+    -(c * N) ^ 2 * dt ^ 2 + dx ^ 2`
+  - Begründung: Nachbarresultat, keine Deckung des Inhalts: Der Satz beweist, dass eine mit Hyperbelwinkel u (cosh u, sinh u) parametrisierte Transformation die Minkowski-Form −(c·N)²·dt² + dx² erhaelt (Kern cosh²u − sinh²u = 1). Das stuetzt die geometrische Boost-/Rapiditaetsdarstellung, sagt aber weder χ′ = χ₁ + χ₂ noch etwas zu v = 0 aus; die Additivitaet selbst ist in der Gruppe nicht formalisiert.
+
+## D041-C009 (D041)
+
+Aussage: In gekruemmter Raumzeit gilt das Argument lokal: statische und frei fallende Beobachter koennen verschiedene Geschwindigkeiten oder Frequenzen zuweisen, aber die zugrundeliegende Kinematik bleibt vollstaendig konsistent.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `RindlerFrequencyCounterexample.redshift_nontrivial` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Verwandt/RindlerFrequencyCounterexample`)
+  - Typ: `∀ (a c x y : ℝ),
+  0 < a →
+    0 < c →
+      0 < RindlerFrequencyCounterexample.lapse a c x →
+        x < y →
+          0 < RindlerFrequencyCounterexample.lapse a c x / RindlerFrequencyCounterexample.lapse a c y ∧
+            RindlerFrequencyCounterexample.lapse a c x / RindlerFrequencyCounterexample.lapse a c y < 1`
+  - Begründung: Spezialfall: Fuer zwei statische Rindler-Beobachter (flache Raumzeit, Lapse a = 1 + a·x/c²) beweist der Satz bei x < y und positivem Lapse, dass das Frequenzverhaeltnis wohldefiniert, positiv und echt kleiner als 1 ist — also nichttriviale, singulaerfreie Zuweisung verschiedener Frequenzen. Die Manuskriptaussage ist weiter: statische UND frei fallende Beobachter in gekruemmter Raumzeit, volle Konsistenz der Kinematik.
+
+## D041-C021 (D041)
+
+Aussage: Verschiedene Beobachter (statisch oder frei fallend) weisen unterschiedliche lokale Geschwindigkeiten und Frequenzen zu, aber keine dieser Situationen erzeugt eine algebraische Singularitaet bei v = 0.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `RindlerFrequencyCounterexample.redshift_nontrivial` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Verwandt/RindlerFrequencyCounterexample`)
+  - Typ: `∀ (a c x y : ℝ),
+  0 < a →
+    0 < c →
+      0 < RindlerFrequencyCounterexample.lapse a c x →
+        x < y →
+          0 < RindlerFrequencyCounterexample.lapse a c x / RindlerFrequencyCounterexample.lapse a c y ∧
+            RindlerFrequencyCounterexample.lapse a c x / RindlerFrequencyCounterexample.lapse a c y < 1`
+  - Begründung: Spezialfall: Fuer statische Rindler-Beobachter (flache Raumzeit) beweist der Satz wohldefinierte, nichttriviale Frequenzverhaeltnisse in (0,1) — verschiedene Beobachter, verschiedene endliche Frequenzen. Die Manuskriptaussage ist weiter: statische und frei fallende Beobachter in gekruemmter Raumzeit (nahe der Photonensphaere) und Abwesenheit einer Singularitaet speziell bei v = 0.
+
 ## D058-C008 (D058)
 
 Aussage: Für die Bewegungsgleichung qddot = -Kq auf P R^4 und die Energie H = (|qdot|^2 + q^T K q)/2 gilt Hdot = 0 (Energieerhaltung).

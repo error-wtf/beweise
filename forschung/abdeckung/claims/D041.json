@@ -1,0 +1,747 @@
+{
+ "schema_version": 1,
+ "einheit": "D041",
+ "titel": "Original: Geometric Resolution of the Lorentz Indeterminacy at v=0",
+ "quelle": {
+  "text": "/home/error/.local/share/ssz-abdeckung/2026-12-10/texte/pdf/D041__SegmentedSpacetime-GeometricResolutionoftheLorentzIndeterminacyatv0.pdf.txt",
+  "sha256": "edca466ab1daae63e2fcd16e646b07348b8030de549d58fdb490f78a57a8878b"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T21:25:45Z",
+  "bemerkung": "Semantisches Abdeckungsaudit der Einheit D041; alle Formeln im PDF-Satzbild nachgelesen; Zitate maschinell wortwoertlich aus der Textgrundlage extrahiert."
+ },
+ "claims": [
+  {
+   "id": "D041-C001",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 25,
+    "marke": "Abschnitt 1, Einleitungssatz und erste Gleichung"
+   },
+   "seite": 1,
+   "zitat": "Classical special relativity defines the addition of velocities through a clear and finite relation:",
+   "aussage": "Das Manuskript fuehrt das klassische Additionsgesetz der Geschwindigkeiten ein: v′ = (v₁ + v₂)/(1 + v₁·v₂/c²) (im PDF-Satzbild geprüft: Bruch mit Zähler v₁+v₂ und Nenner 1 + v₁v₂/c²). Dieses Gesetz ist das Bezugsobjekt aller folgenden Aussagen.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Kein Beweis noetig; praesentiertes Standardgesetz der SRT. Formel im PDF-Satzbild nachgelesen.",
+   "luecke": "Formalisierung des Additionsgesetzes als Lean-Definition (z. B. addv : ℝ → ℝ → ℝ → ℝ mit addv v₁ v₂ c = (v₁+v₂)/(1+v₁*v₂/c^2)); in der Gruppe SSZ-Verwandt nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: das relativistische Additionstheorem der Geschwindigkeiten der SRT — dieselbe Formel, gleiche Gestalt in jedem etablierten Referenzmodell.",
+   "gleichung": "v′ = (v₁+v₂)/(1+v₁v₂/c²)"
+  },
+  {
+   "id": "D041-C002",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 1, Absatz nach der Gleichung"
+   },
+   "seite": 1,
+   "zitat": "For all sub-light cases (where the absolute values of both velocities are smaller than the speed of\nlight), this expression remains perfectly regular, even when the two motions are in opposite\ndirections (𝑣₂ = −𝑣₁).",
+   "aussage": "Für alle unterlichtschnellen Fälle (|v₁| < c, |v₂| < c) bleibt der Bruch v′ = (v₁+v₂)/(1+v₁v₂/c²) regulaer (definiert und endlich), auch bei entgegengesetzten Bewegungen v₂ = −v₁.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Kein Rechenweg im Manuskript. Fehlende Herleitung: fuer |v₁|<c und |v₂|<c gilt v₁v₂ > −c², also 0 < 1 + v₁v₂/c² ≤ 2, mithin ist der Bruch definiert und endlich — diese Abschaetzung fuehrt der Text nicht aus, er behauptet nur \"remains perfectly regular\". Nachrechnung des Auditors bestaetigt die Behauptung; das aendert den Status nicht.",
+   "luecke": "Lean-Satz: ∀ v₁ v₂ c, |v₁|<c → |v₂|<c → 0 < 1 + v₁*v₂/c² (bzw. ≠ 0); in der Gruppe nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: Nenner 1 + v₁v₂/c² der SRT-Formel, positiv unterhalb c; die Behauptung entspricht der Standard-SRT.",
+   "voraussetzungen": [
+    "|v₁| < c",
+    "|v₂| < c"
+   ],
+   "haengt_ab": [
+    "D041-C001"
+   ]
+  },
+  {
+   "id": "D041-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 1, Absatz zum 0/0-Problem"
+   },
+   "seite": 1,
+   "zitat": "The often-mentioned “0/0 problem” at v = 0 is not physical. It appears only when the equation is\nincorrectly extended to the light limit, where |v| = c. To reveal the underlying structure, it is more",
+   "aussage": "Das 0/0-Problem tritt nur auf, wenn man die Formel unsinnigerweise bis zur Lichtgrenze |v| = c erweitert; unterhalb davon und im physikalischen Bereich gibt es es nicht. Bei v₂ = −v₁ lautet der Bruch 0/(1 − v₁²/c²): Zaehler und Nenner verschwinden beide genau bei |v₁| = c.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Die Lokalisierung des 0/0 an der Lichtgrenze wird nicht vorgerechnet. Fehlend: die Evaluation Zaehler v₁+v₂ = 0, Nenner 1 − v₁²/c² = 0 bei v₂ = −v₁, |v₁| = c, und die Regularitaet unterhalb davon. Nachrechnung des Auditors bestaetigt beides; der Zusatz \"not physical\" ist Deutung.",
+   "luecke": "Lean-Aussage: bei v₂ = −v₁ verschwinden Zaehler und Nenner genau bei |v₁| = c und der Bruch ist fuer |v₁| < c regulaer; nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: SRT — unterhalb der Lichtgeschwindigkeit ist der Bruch regulaer; einen physikalischen Ausnahmepunkt bei v = 0 gibt es in keinem etablierten Modell.",
+   "voraussetzungen": [
+    "gegenlaeufige Bewegungen v₂ = −v₁ (fuer die 0/0-Diskussion)"
+   ],
+   "haengt_ab": [
+    "D041-C001",
+    "D041-C002"
+   ]
+  },
+  {
+   "id": "D041-C004",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 1, Rapiditätsdefinition mit Gleichung"
+   },
+   "seite": 1,
+   "zitat": "incorrectly extended to the light limit, where |v| = c. To reveal the underlying structure, it is more\nnatural to describe motion using rapidity rather than velocity. Rapidity provides a linear measure of\nmotion, defined by\n\n\n\n                                            𝜒 = 𝑎𝑡𝑎𝑛ℎ (𝑣 ⁄𝑐)",
+   "aussage": "Definition der Rapiditaet als lineares Mass der Bewegung: χ = atanh(v/c) (im PDF-Satzbild geprüft). Sie ersetzt die Geschwindigkeit als Beschreibungsgroesse.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Definition; kein Beweis noetig. Formel im PDF-Satzbild nachgelesen: χ = atanh(v/c).",
+   "luecke": "Lean-Definition χ = Real.arctanh (v/c) (bzw. als Funktion von v/c); in der Gruppe nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: Rapiditaet als Hyperbelwinkel des Boosts ist Standardgroesse der SRT (χ = artanh(v/c)); dieselbe Definition in der Literatur.",
+   "gleichung": "χ = atanh(v/c)"
+  },
+  {
+   "id": "D041-C005",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 1, Satz nach der Rapiditätsgleichung"
+   },
+   "seite": 1,
+   "zitat": "which grows indefinitely as v approaches c.",
+   "aussage": "Die Rapiditaet waechst ueber alle Grenzen, wenn v sich c naehert: lim_{v→c⁻} atanh(v/c) = +∞.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Nur behauptet (\"grows indefinitely\"); keine Grenzwertbetrachtung im Manuskript. Fehlend: der Nachweis, dass atanh an der Stelle 1 divergiert. Nachrechnung des Auditors: artanh hat bei Argument 1 eine Polstelle, also divergiert χ; das aendert den Status nicht.",
+   "luecke": "Lean: TendTo (Real.arctanh (v/c)) atTop unter 0 ≤ v < c; nicht vorhanden.",
+   "voraussetzungen": [
+    "χ = atanh(v/c) (D041-C004)"
+   ],
+   "haengt_ab": [
+    "D041-C004"
+   ]
+  },
+  {
+   "id": "D041-C006",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 46,
+    "marke": "Abschnitt 1, Zusammensetzungsregel mit Gleichung"
+   },
+   "seite": 1,
+   "zitat": "The composition of motions then becomes simple\naddition:\n\n\n\n                                              𝜒′ = 𝜒₁ + 𝜒₂",
+   "aussage": "Zentrale Behauptung: Unter der Rapiditaetsdarstellung wird die Zusammensetzung von Bewegungen zur einfachen Addition χ′ = χ₁ + χ₂ (im PDF-Satzbild geprüft). D. h. entspricht die Kombination zweier Bewegungen mit Rapiditaeten χ₁, χ₂ (via Formel D041-C001) genau der Rapiditaet χ₁ + χ₂.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "RindlerFrequencyCounterexample.minkowski_pullback_coefficients",
+     "beziehung": "PART",
+     "erklaerung": "Nachbarresultat, keine Deckung des Inhalts: Der Satz beweist, dass eine mit Hyperbelwinkel u (cosh u, sinh u) parametrisierte Transformation die Minkowski-Form −(c·N)²·dt² + dx² erhaelt (Kern cosh²u − sinh²u = 1). Das stuetzt die geometrische Boost-/Rapiditaetsdarstellung, sagt aber weder χ′ = χ₁ + χ₂ noch etwas zu v = 0 aus; die Additivitaet selbst ist in der Gruppe nicht formalisiert."
+    }
+   ],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Zentralbehauptung ohne Rechenweg. Fehlende Herleitung: aus v_i = c·tanh χ_i und dem Additionsgesetz C001 folgt die Behauptung erst mit dem tanh-Additionstheorem tanh(χ₁+χ₂) = (tanh χ₁ + tanh χ₂)/(1 + tanh χ₁ tanh χ₂); kein Schritt davon steht im Text. Nachrechnung des Auditors ueber das Standardtheorem bestaetigt die Additivitaet; das aendert den Status nicht.",
+   "luecke": "Ein Lean-Satz muesste aus χ_i = artanh(v_i/c) und dem Additionsgesetz C001 auf χ′ = χ₁ + χ₂ schliessen (tanh-Additionstheorem); nichts davon existiert in der Gruppe SSZ-Verwandt.",
+   "beleg_physik": "Vergleichsgroesse: Rapiditaetsaddition bei Boostkomposition ist SRT-Standard (Boosts bilden (ℝ,+)); die Manuskriptregel entspricht dem etablierten Resultat.",
+   "gleichung": "χ′ = χ₁ + χ₂",
+   "voraussetzungen": [
+    "χ_i = atanh(v_i/c) für beide Bewegungen (D041-C004)"
+   ],
+   "haengt_ab": [
+    "D041-C001",
+    "D041-C004"
+   ]
+  },
+  {
+   "id": "D041-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 50,
+    "zeile_bis": 52,
+    "marke": "Abschnitt 1, Absatz zur indeterminacy"
+   },
+   "seite": 1,
+   "zitat": "In this representation, the so-called “indeterminacy” disappears completely. The midpoint (or\nbisector) frame between two opposite motions can always be defined and remains smooth,\nsymmetric, and free of algebraic artifacts.",
+   "aussage": "In der Rapiditaetsdarstellung verschwindet die sogenannte Indeterminacy vollstaendig; der Mittel- bzw. Winkelhalbierungsrahmen zwischen zwei gegenlaeufigen Bewegungen kann stets definiert werden und bleibt glatt, symmetrisch und frei von algebraischen Artefakten.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Zusammengesetzte Behauptung; der schwaechste Teil bleibt unbelegt. Die Existenz wird erst in Abschnitt 2 durch die Mittelwertformel (D041-C011) geliefert; \"smooth\", \"symmetric\" und \"free of algebraic artifacts\" werden nirgends hergeleitet (z. B. Stetigkeit von χ_mid = ½(χ_obj + χ_fall) oder Symmetrie der transformierten Groessen fehlen als ausgefuehrte Schritte).",
+   "luecke": "Formalisierung der Existenz- und Regularitaetsbehauptung ueber die Mittelwertkonstruktion; nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: Rapiditaetsdarstellung der SRT — χ = artanh(v/c) ist auf (−1,1) glatt, es gibt keinen algebraischen Ausnahmepunkt unterhalb c; die Behauptung ist damit vertraeglich.",
+   "haengt_ab": [
+    "D041-C004",
+    "D041-C011"
+   ]
+  },
+  {
+   "id": "D041-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 53,
+    "zeile_bis": 55,
+    "marke": "Abschnitt 1, Absatz zum Koordinateneffekt"
+   },
+   "seite": 2,
+   "zitat": "\fWhat was previously seen as a breakdown of the Lorentz transformation at zero velocity is now\nrecognized as a mere coordinate effect. When viewed geometrically, the transition through v = 0 is\ncontinuous.",
+   "aussage": "Der frueher als Versagen der Lorentztransformation bei Geschwindigkeit null gedeutete Umstand ist ein Koordinateneffekt; geometrisch betrachtet ist der Uebergang durch v = 0 stetig.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Der Deutungsteil (\"coordinate effect\") hat keinen Beweisanspruch; der mathematische Teil — Stetigkeit des Uebergangs durch v = 0 — wird nicht hergeleitet. Fehlend waere z. B. die explizite Stetigkeit von χ = artanh(v/c) bei v = 0 bzw. von v = c·tanh χ bei χ = 0; nichts davon steht im Text. Nachrechnung des Auditors bestaetigt die Stetigkeit (artanh ist auf (−1,1) stetig); Status bleibt OPEN.",
+   "luecke": "Lean: Stetigkeit von artanh bzw. tanh an der Stelle 0 und daraus die Stetigkeit des Uebergangs; nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: Lorentz-Boost mit v = 0 ist die identische Transformation; die SRT kennt keine physikalische Unstetigkeit bei v = 0, die \"Koordinateneffekt\"-Deutung ist damit vertraeglich.",
+   "haengt_ab": [
+    "D041-C004"
+   ]
+  },
+  {
+   "id": "D041-C009",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 57,
+    "zeile_bis": 58,
+    "marke": "Abschnitt 1, Absatz zur gekrümmten Raumzeit"
+   },
+   "seite": 2,
+   "zitat": "In curved spacetime, this reasoning applies locally as well: static and freely falling observers may\nassign different velocities or frequencies, but the underlying kinematics remain fully consistent. The",
+   "aussage": "In gekruemmter Raumzeit gilt das Argument lokal: statische und frei fallende Beobachter koennen verschiedene Geschwindigkeiten oder Frequenzen zuweisen, aber die zugrundeliegende Kinematik bleibt vollstaendig konsistent.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "RindlerFrequencyCounterexample.redshift_nontrivial",
+     "beziehung": "WEAKER",
+     "erklaerung": "Spezialfall: Fuer zwei statische Rindler-Beobachter (flache Raumzeit, Lapse a = 1 + a·x/c²) beweist der Satz bei x < y und positivem Lapse, dass das Frequenzverhaeltnis wohldefiniert, positiv und echt kleiner als 1 ist — also nichttriviale, singulaerfreie Zuweisung verschiedener Frequenzen. Die Manuskriptaussage ist weiter: statische UND frei fallende Beobachter in gekruemmter Raumzeit, volle Konsistenz der Kinematik."
+    }
+   ],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Behauptet ohne lokale Rechnung: Den statischen und den frei fallenden Beobachtern werden im Text keine Groessen zugewiesen (etwa ueber Lapse-Faktor oder Vierergeschwindigkeit), und \"fully consistent\" wird nicht gezeigt. Fehlende Herleitung: lokale Zerlegung der Bewegungen in Beobachterframes und Wohldefiniertheit der Zuweisungen.",
+   "luecke": "Formalisierung der Beobachterfamilien (statisch und geodaetisch) in einer gekruemmten Raumzeit und Nachweis der wohldefinierten, konsistenten Zuweisungen; der Rindler-Spezialfall deckt nur statische Beobachter im Flachen.",
+   "beleg_physik": "Vergleichsgroesse: Gravitationsrotverschiebung der ART — statische Beobachter (Lapse ω) und geodaetische Beobachter weisen verschiedene lokale Frequenzen zu; die Zuweisungen sind dort wohldefiniert.",
+   "voraussetzungen": [
+    "gekrümmte Raumzeit",
+    "statische und frei fallende Beobachter"
+   ],
+   "haengt_ab": [
+    "D041-C004"
+   ]
+  },
+  {
+   "id": "D041-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 58,
+    "zeile_bis": 59,
+    "marke": "Abschnitt 1, Schlusssatz des Abschnitts"
+   },
+   "seite": 2,
+   "zitat": "rapidity formulation thus restores continuity across all sub-luminal motions.",
+   "aussage": "Die Rapiditaetsformulierung stellt daher die Stetigkeit ueber alle unterlichtschnellen Bewegungen wieder her.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Das \"thus\" traegt keine Schritte; die universelle Stetigkeitsbehauptung fuer alle unterlichtschnellen Bewegungen wird nicht hergeleitet (z. B. Stetigkeit von artanh auf (−1,1) nennt der Text nicht).",
+   "luecke": "Lean: allgemeine Stetigkeits-/Regularitaetsaussage der Rapiditaetsdarstellung auf (−1,1); nicht vorhanden.",
+   "haengt_ab": [
+    "D041-C004"
+   ]
+  },
+  {
+   "id": "D041-C011",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 68,
+    "zeile_bis": 75,
+    "marke": "Abschnitt 2, Definition des Mittelrahmens mit Gleichung"
+   },
+   "seite": 2,
+   "zitat": "Let χ_obj represent the rapidity of the outward (or “object”) motion, and χ_fall the rapidity of the\ninward (or “infall”) motion. The midpoint frame is defined by:\n\n\n\n                                      𝜒 = ½ (𝜒_𝑜𝑏𝑗 + 𝜒_𝑓𝑎𝑙𝑙)\n\n",
+   "aussage": "Definition: χ_obj ist die Rapiditaet der auswaerts (Objekt), χ_fall die der einwaerts (Sturz) gerichteten Bewegung; der Mittelrahmen (bisector frame) ist durch χ = ½(χ_obj + χ_fall) definiert (im PDF-Satzbild geprüft).",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Definition; kein Beweis noetig. Formel im PDF-Satzbild nachgelesen: χ = ½(χ_obj + χ_fall).",
+   "luecke": "Lean-Definition des Mittelrahmens χ_mid = (χ_obj + χ_fall)/2 auf ℝ; in der Gruppe nicht vorhanden.",
+   "gleichung": "χ = ½(χ_obj + χ_fall)",
+   "voraussetzungen": [
+    "χ_obj, χ_fall ∈ ℝ (Rapiditäten der beiden Bewegungen)"
+   ]
+  },
+  {
+   "id": "D041-C012",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 77,
+    "zeile_bis": 85,
+    "marke": "Abschnitt 2, transformierte Rapiditäten mit Gleichungen"
+   },
+   "seite": 2,
+   "zitat": "In this frame, the transformed rapidities appear as equal and opposite values:\n\n\n                                      ′               ′\n                                     𝜒𝑜𝑏𝑗 = +𝛥,      𝜒𝑓𝑎𝑙𝑙 = −𝛥\n\n\n\nwhere 𝛥 = ½ (𝜒𝑜𝑏𝑗 − 𝜒𝑓𝑎𝑙𝑙 ).",
+   "aussage": "Im Mittelrahmen erscheinen die transformierten Rapiditaeten als entgegengesetzt gleiche Werte: χ′_obj = +Δ und χ′_fall = −Δ mit Δ = ½(χ_obj − χ_fall) (Formeln im PDF-Satzbild geprüft).",
+   "status_mathematik": "CONDITIONAL",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Bedingung: Die Umrechnung in den Mittelrahmen muss als Subtraktion der Rahmen-Rapiditaet wirken (χ′ = χ − χ_mid). Diese Regel nennt das Manuskript nicht; sie ruht auf der nur behaupteten Additionsregel D041-C006. Setzt man sie, bleibt unmittelbare Buchfuehrung: χ_obj − ½(χ_obj + χ_fall) = ½(χ_obj − χ_fall) = Δ und χ_fall − ½(χ_obj + χ_fall) = −Δ; nachgerechnet, korrekt.",
+   "luecke": "Lean: transformierte Rapiditaeten χ_obj − χ_mid und χ_fall − χ_mid mit Einsetzen der Mittelwertformel; nicht vorhanden.",
+   "gleichung": "χ′_obj = +Δ, χ′_fall = −Δ, Δ = ½(χ_obj − χ_fall)",
+   "voraussetzungen": [
+    "Zusammensetzungsregel χ′ = χ₁ + χ₂ (D041-C006, nur behauptet)",
+    "Rahmentransformation als Subtraktion der Rahmen-Rapidität (im Manuskript ungenannt)"
+   ],
+   "haengt_ab": [
+    "D041-C006",
+    "D041-C011"
+   ]
+  },
+  {
+   "id": "D041-C013",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 89,
+    "zeile_bis": 90,
+    "marke": "Abschnitt 2, Folgerungssatz"
+   },
+   "seite": 2,
+   "zitat": "This construction ensures that both motions are perfectly symmetric in magnitude and opposite in\ndirection.",
+   "aussage": "Die Konstruktion stellt sicher, dass beide Bewegungen im Mittelrahmen dem Betrag nach gleich und der Richtung nach entgegengesetzt sind: |χ′_obj| = |χ′_fall| = Δ, χ′_obj = −χ′_fall.",
+   "status_mathematik": "CONDITIONAL",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Unmittelbare Folgerung aus D041-C012 (Betrags- und Vorzeichenbeziehung der transformierten Rapiditaeten); sie erbt deren Bedingung (Transformationsregel, die auf der nur behaupteten Additionsregel D041-C006 ruht). Randfall Δ = 0 (exakte Gegensaetze): beide transformierten Rapiditaeten sind 0, \"opposite in direction\" wird trivial.",
+   "luecke": "Lean: Symmetrieaussage |χ′_obj| = |χ′_fall| aus D041-C012; nicht vorhanden.",
+   "haengt_ab": [
+    "D041-C012"
+   ]
+  },
+  {
+   "id": "D041-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 92,
+    "zeile_bis": 94,
+    "marke": "Abschnitt 2, Sonderfall v = 0"
+   },
+   "seite": 2,
+   "zitat": "The special case 𝑣 = 0 occurs only when 𝜒𝑜𝑏𝑗 = −𝜒𝑓𝑎𝑙𝑙 , meaning that the two original motions are\nexact opposites. In every other case, the frame represents a smooth kinematic midpoint, not a point\nof rest.",
+   "aussage": "Der Sonderfall v = 0 (Ruhe des Mittelrahmens) tritt genau dann auf, wenn χ_obj = −χ_fall, d. h. wenn die beiden urspruenglichen Bewegungen exakte Gegensaetze sind; in jedem anderen Fall ist der Rahmen ein glatter kinematischer Mittelpunkt, kein Ruhepunkt.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die Aequivalenz wird nicht hergeleitet. Fehlende Schritte: die Rahmengeschwindigkeit wird nie ueber die Mittel-Rapiditaet definiert (v = c·tanh χ_mid steht nicht im Text), und die noetige Injektivitaet von atanh mit atanh(0) = 0 wird nicht genannt; beides liefert v_mid = 0 ⟺ χ_mid = 0 ⟺ χ_obj = −χ_fall. Nachrechnung des Auditors bestaetigt die Aequivalenz; Status bleibt OPEN.",
+   "luecke": "Lean: Aequivalenz c·tanh(½(χ_obj + χ_fall)) = 0 ↔ χ_obj = −χ_fall (Injektivitaet von tanh); nicht vorhanden.",
+   "gleichung": "v = 0 ⟺ χ_obj = −χ_fall",
+   "voraussetzungen": [
+    "Rapiditätsdefinition D041-C004",
+    "Mittelrahmen D041-C011"
+   ],
+   "haengt_ab": [
+    "D041-C004",
+    "D041-C011"
+   ]
+  },
+  {
+   "id": "D041-C015",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 96,
+    "zeile_bis": 98,
+    "marke": "Abschnitt 2, Deutungssatz"
+   },
+   "seite": 2,
+   "zitat": "The bisector frame therefore eliminates any sense of “singularity” or “discontinuity.” Instead of a\nbreakdown at zero velocity, the transition between opposite motions is continuous and fully defined.\nThis geometric midpoint provides a natural description of symmetry between motion and infall.",
+   "aussage": "Deutung/Zusammenfassung: Der Winkelhalbierungsrahmen beseitigt jeden Sinn von \"Singularity\" oder \"Discontinuity\"; statt eines Versagens bei Geschwindigkeit null ist der Uebergang zwischen Gegensaetzen stetig und vollstaendig definiert. Kein neuer mathematischer Gehalt ueber D041-C007, D041-C008, D041-C012, D041-C014 hinaus.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: wie D041-C008 — Lorentz-Boost mit v = 0 ist die Identitaet; die SRT kennt keinen physikalischen Ausnahmepunkt bei v = 0.",
+   "haengt_ab": [
+    "D041-C007",
+    "D041-C008"
+   ]
+  },
+  {
+   "id": "D041-C016",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 101,
+    "zeile_bis": 102,
+    "marke": "Abschnitt 3, erster Absatz"
+   },
+   "seite": 3,
+   "zitat": "A true rest state exists only for a freely falling observer following a geodesic. Such an observer\nexperiences no proper acceleration and requires no external energy input to maintain motion.",
+   "aussage": "Physikalische Setzung: Einen wahren Ruhezustand gibt es nur fuer einen frei fallenden Beobachter entlang einer Geodaete; ein solcher erfährt keine eigentliche Beschleunigung und benoetigt keine Energiezufuhr.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: Geodaetengleichung — entlang einer Geodaeten ist die eigentliche Beschleunigung null (freier Fall, Aequivalenzprinzip); genau so im etablierten Modell verwirklicht."
+  },
+  {
+   "id": "D041-C017",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 104,
+    "zeile_bis": 107,
+    "marke": "Abschnitt 3, zweiter Absatz"
+   },
+   "seite": 3,
+   "zitat": "By contrast, a holding position - such as hovering above a massive body - requires continuous energy\nexpenditure to counteract gravity. Although the observer appears “at rest” in coordinate terms, they\nare not in dynamical rest: their proper acceleration is non-zero, and energy must constantly be\nsupplied to maintain the position.",
+   "aussage": "Physikalische Setzung: Eine Halteposition (z. B. Schweben ueber einem massiven Koerper) erfordert fortwaehrenden Energieaufwand gegen die Gravitation; der Beobachter erscheint koordinativ \"in Ruhe\", ist aber nicht dynamisch in Ruhe: seine eigentliche Beschleunigung ist ungleich null.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: statischer Beobachter in der Schwarzschild-Metrik, eigentliche Beschleunigung a = M/(r²·√(1−2M/r)) ≠ 0; Halteposition erfordert Schub/Energieaufwand."
+  },
+  {
+   "id": "D041-C018",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 109,
+    "zeile_bis": 112,
+    "marke": "Abschnitt 3, Einordnung des Mittelrahmens"
+   },
+   "seite": 3,
+   "zitat": "This distinction is crucial. The bisector frame we defined belongs to this holding-position category: it\ndescribes a symmetric kinematic state between opposing motions, not a dynamically stable or force-\nfree one. Energy can still flow, and forces can still act, yet the geometry of the frame remains regular\nand smooth.",
+   "aussage": "Einordnung: Der definierte Mittelrahmen gehoert zur Kategorie der Haltepositionen; er beschreibt einen symmetrischen kinematischen Zustand zwischen gegenlaeufigen Bewegungen, keinen dynamisch stabilen oder kraftfreien. Energie und Kraefte koennen weiterhin wirken, die Geometrie des Rahmens bleibt regulaer und glatt.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D041-C011"
+   ]
+  },
+  {
+   "id": "D041-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 121,
+    "zeile_bis": 122,
+    "marke": "Abschnitt 4, erster Absatz"
+   },
+   "seite": 3,
+   "zitat": "The bisector construction is purely local and kinematic, independent of global curvature, and can\ntherefore be consistently embedded into curved metrics.",
+   "aussage": "Die Mittelrahmen-Konstruktion ist rein lokal und kinematisch, unabhaengig von der globalen Kruemmung, und kann daher konsistent in gekruemmte Metriken eingebettet werden.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Die Einbettungsbehauptung ruht auf dem \"therefore\" der nur behaupteten Lokalitaet: Kein Schritt formuliert die Konstruktion in einem lokalen Inertialsystem/Tangentraum oder zeigt, dass χ_obj und χ_fall nur lokale Daten sind.",
+   "luecke": "Lean: lokale Formulierung der Konstruktion (Tangentraumdaten, Unabhaengigkeit von globaler Kruemmung); nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: lokale Beobachterframes/Tangentraumbedeutung der ART — lokal kinematische Konstruktionen sind ueber lokale Inertialsysteme Standard und mit gekruemmten Metriken vertraeglich.",
+   "haengt_ab": [
+    "D041-C007"
+   ]
+  },
+  {
+   "id": "D041-C020",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 124,
+    "zeile_bis": 125,
+    "marke": "Abschnitt 4, Kontext Photonensphäre"
+   },
+   "seite": 3,
+   "zitat": "In curved spacetime, particularly near strong gravitational fields such as the photon sphere, the\nrelevant paths are light-like geodesics. Different observers, static or freely falling, assign distinct local",
+   "aussage": "Physikalische Kontextsetzung: In gekruemmter Raumzeit, insbesondere nahe starker Gravitationsfelder wie der Photonensphaere, sind die relevanten Bahnen lichtartige Geodaeten.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: Photonensphaere der Schwarzschild-Metrik (r = 3GM/c²), relevante Bahnen sind lichtartige Geodaeten — etabliertes Resultat der ART."
+  },
+  {
+   "id": "D041-C021",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 125,
+    "zeile_bis": 126,
+    "marke": "Abschnitt 4, Beobachter und v = 0"
+   },
+   "seite": 3,
+   "zitat": "Different observers, static or freely falling, assign distinct local\nvelocities and frequencies, but none of these situations create an algebraic singularity at 𝑣 = 0.",
+   "aussage": "Verschiedene Beobachter (statisch oder frei fallend) weisen unterschiedliche lokale Geschwindigkeiten und Frequenzen zu, aber keine dieser Situationen erzeugt eine algebraische Singularitaet bei v = 0.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "RindlerFrequencyCounterexample.redshift_nontrivial",
+     "beziehung": "WEAKER",
+     "erklaerung": "Spezialfall: Fuer statische Rindler-Beobachter (flache Raumzeit) beweist der Satz wohldefinierte, nichttriviale Frequenzverhaeltnisse in (0,1) — verschiedene Beobachter, verschiedene endliche Frequenzen. Die Manuskriptaussage ist weiter: statische und frei fallende Beobachter in gekruemmter Raumzeit (nahe der Photonensphaere) und Abwesenheit einer Singularitaet speziell bei v = 0."
+    }
+   ],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Behauptet ohne Rechnung: lokale Zuweisungen (statisch/frei fallend) werden nicht berechnet (z. B. ueber Lapse ω bzw. lokale Vierergeschwindigkeit), und die Abwesenheit einer algebraischen Singularitaet bei v = 0 wird fuer keine dieser Situationen gezeigt.",
+   "luecke": "Formalisierung der Beobachterfamilien in gekruemmter Raumzeit und der Singularitaetenfreiheit der Zuweisungen bei v = 0; der Rindler-Spezialfall deckt nur statische Beobachter im Flachen.",
+   "beleg_physik": "Vergleichsgroesse: Schwarzschild — statische Beobachter (Lapse ω = √(1−2M/r)) und geodaetische Beobachter weisen endliche, verschiedene lokale Frequenzen zu; keine algebraische Singularitaet bei v = 0.",
+   "voraussetzungen": [
+    "gekrümmte Raumzeit nahe starker Felder (Photonensphäre)",
+    "statische und frei fallende Beobachter"
+   ],
+   "haengt_ab": [
+    "D041-C009",
+    "D041-C019"
+   ]
+  },
+  {
+   "id": "D041-C022",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 128,
+    "zeile_bis": 130,
+    "marke": "Abschnitt 4, Abgrenzung Kinematik/Stabilität"
+   },
+   "seite": 3,
+   "zitat": "The midpoint frame merely removes a coordinate artifact in the velocity expression; it does not imply\nany physical “null point” or dynamical stability. If stability is to be assessed, it must be done through\na proper potential analysis, not by kinematics alone.",
+   "aussage": "Abgrenzung: Der Mittelrahmen beseitigt nur ein Koordinatenartefakt im Geschwindigkeitsausdruck; er impliziert keinen physikalischen \"Nullpunkt\" und keine dynamische Stabilitaet. Stabilitaet muesste ueber eine Potentialanalyse geprueft werden, nicht allein kinematisch.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D041-C012"
+   ]
+  },
+  {
+   "id": "D041-C023",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 132,
+    "zeile_bis": 134,
+    "marke": "Abschnitt 4, Schlusssatz"
+   },
+   "seite": 3,
+   "zitat": "In this view, the so-called Lorentz indeterminacy at zero velocity vanishes entirely: the geometry of\nspacetime remains continuous, and the apparent discontinuity is a product of the algebraic form, not\nof physical reality.",
+   "aussage": "Deutung/These: Die sogenannte Lorentz-Indeterminacy bei Geschwindigkeit null verschwindet vollstaendig; die Geometrie der Raumzeit bleibt stetig, und die scheinbare Diskontinuitaet ist ein Produkt der algebraischen Form, nicht der physikalischen Realitaet.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: SRT/ART — bei v = 0 ist die Lorentz-Transformation regulaer (Boost 0 = Identitaet); die These \"algebraische Form, nicht Physik\" ist damit vertraeglich.",
+   "haengt_ab": [
+    "D041-C003",
+    "D041-C008",
+    "D041-C014"
+   ]
+  },
+  {
+   "id": "D041-C024",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 140,
+    "zeile_bis": 140,
+    "marke": "Abschnitt 5, Implikation 1 (Aufzählung)"
+   },
+   "seite": 3,
+   "zitat": "Eliminates the apparent singularity of the classical velocity-fraction form.",
+   "aussage": "Implikationsliste, Punkt 1 (Zusammenfassung ohne neue Herleitung): Die Konstruktion beseitigt die scheinbare Singularitaet der klassischen Geschwindigkeitsbruchform.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Zusammenfassung in der Implikationsliste ohne neue Herleitung; der Inhalt ist die These von D041-C003/D041-C007, die dort nur behauptet ist — die Zusammenfassung ist so stark wie ihr schwaechster Teil.",
+   "luecke": "Wie D041-C003/D041-C007: Regularitaets- und Artefaktfreiheitsaussage in Lean; nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: SRT-Formel C001 — unterhalb c regulaer; \"scheinbare Singularitaet\" trifft die etablierte Lesart.",
+   "haengt_ab": [
+    "D041-C003",
+    "D041-C007"
+   ]
+  },
+  {
+   "id": "D041-C025",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 142,
+    "zeile_bis": 142,
+    "marke": "Abschnitt 5, Implikation 2 (Aufzählung)"
+   },
+   "seite": 3,
+   "zitat": "Introduces a continuous and symmetric midpoint frame for counter-directed motions.",
+   "aussage": "Implikationsliste, Punkt 2 (Zusammenfassung ohne neue Herleitung): Einfuehrung eines stetigen und symmetrischen Mittelrahmens fuer gegenlaeufige Bewegungen.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_mathematik": "Wiederholung von D041-C007/D041-C012 ohne neue Herleitung; Stetigkeit und Symmetrie des Mittelrahmens werden weiterhin nur behauptet.",
+   "luecke": "Wie D041-C007/D041-C012: Existenz- und Symmetrieaussage zum Mittelrahmen in Lean; nicht vorhanden.",
+   "haengt_ab": [
+    "D041-C007",
+    "D041-C012"
+   ]
+  },
+  {
+   "id": "D041-C026",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 144,
+    "zeile_bis": 144,
+    "marke": "Abschnitt 5, Implikation 3 (Aufzählung)"
+   },
+   "seite": 3,
+   "zitat": "Clarifies the distinction between static (accelerated) and freely falling (geodesic) observers.",
+   "aussage": "Implikationsliste, Punkt 3: Die Arbeit klaert angeblich die Unterscheidung zwischen statischen (beschleunigten) und frei fallenden (geodaetischen) Beobachtern; Deutungssatz ohne neuen mathematischen Gehalt.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: eigentliche Beschleunigung — geodaetische Beobachter (null) gegen statische Beobachter (positiv); die Unterscheidung entspricht der etablierten ART."
+  },
+  {
+   "id": "D041-C027",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 146,
+    "zeile_bis": 146,
+    "marke": "Abschnitt 5, Implikation 4 (Aufzählung)"
+   },
+   "seite": 3,
+   "zitat": "Provides a local, coordinate-independent description of relative motion using rapidity space.",
+   "aussage": "Implikationsliste, Punkt 4: Lokale, koordinatenunabhaengige Beschreibung relativer Bewegung im Rapiditaetsraum; Charakterisierungssatz ohne neuen mathematischen Gehalt.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: relative Rapiditaet (Differenz zweier Rapiditaeten) ist boostinvariant; die rapiditaetsbasierte Beschreibung relativer Bewegung ist SRT-Standard. Einschraenkung: einzelne Rapiditaetswerte sind rahmenabhaengig; \"koordinatenunabhaengig\" ist nur auf die Beschreibung relativer Bewegung bezogen wohlverstaendlich."
+  },
+  {
+   "id": "D041-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 148,
+    "zeile_bis": 149,
+    "marke": "Abschnitt 5, Implikation 5 (Aufzählung)"
+   },
+   "seite": 3,
+   "zitat": "Demonstrates that no physical breakdown occurs at v = 0; only the coordinate form becomes ill-\nconditioned.",
+   "aussage": "Implikationsliste, Punkt 5 (Zusammenfassung ohne neue Herleitung): Es tritt kein physikalisches Versagen bei v = 0 auf; nur die Koordinatenform wird schlecht konditioniert (ill-conditioned).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Behauptet \"Demonstrates\", fuehrt aber keine Herleitung aus; der Inhalt ist die These von D041-C003/D041-C008/D041-C021. \"Ill-conditioned\" der Koordinatenform wird nicht quantifiziert.",
+   "luecke": "Wie D041-C003/D041-C008/D041-C021: Wohlkonditioniertheits-/Regularitaetsaussage in Lean; nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: wie D041-C003 — SRT-Formel unterhalb c regulaer, kein physikalischer Ausnahmepunkt bei v = 0.",
+   "haengt_ab": [
+    "D041-C003",
+    "D041-C008",
+    "D041-C021"
+   ]
+  },
+  {
+   "id": "D041-C029",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 152,
+    "zeile_bis": 153,
+    "marke": "Abschnitt 6, erster Satz"
+   },
+   "seite": 4,
+   "zitat": "The so-called Lorentz indeterminacy at zero velocity is not a failure of relativity but a coordinate\nillusion caused by expressing motion as a fractional velocity sum.",
+   "aussage": "Schlussthese: Die sogenannte Lorentz-Indeterminacy bei Geschwindigkeit null ist kein Versagen der Relativitaetstheorie, sondern eine Koordinatenillusio, verursacht durch die Darstellung der Bewegung als Bruchsumme von Geschwindigkeiten.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: SRT — der Bruch ist unterhalb c regulaer; bei v = 0 gibt es keinen physikalischen Ausnahmepunkt; die Illusio-Deutung ist damit vertraeglich.",
+   "haengt_ab": [
+    "D041-C003",
+    "D041-C023"
+   ]
+  },
+  {
+   "id": "D041-C030",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 155,
+    "zeile_bis": 156,
+    "marke": "Abschnitt 6, zweiter Absatz"
+   },
+   "seite": 4,
+   "zitat": "When reformulated geometrically in rapidity space, the relation between opposing motions remains\nentirely regular.",
+   "aussage": "Zusammenfassung ohne neue Herleitung: In der geometrischen Reformulierung im Rapiditaetsraum bleibt die Beziehung zwischen gegenlaeufigen Bewegungen vollstaendig regulaer.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Zusammenfassung ohne neue Herleitung; \"entirely regular\" erbt die unbelegten Aussagen D041-C006 (Additivitaet) und D041-C007 (Regulaeritaet des Mittelrahmens).",
+   "luecke": "Wie D041-C006/D041-C007: Regularitaet der Rapiditaetsdarstellung in Lean; nicht vorhanden.",
+   "beleg_physik": "Vergleichsgroesse: wie D041-C006 — Rapiditaetsaddition ist SRT-Standard und regulaer.",
+   "haengt_ab": [
+    "D041-C006",
+    "D041-C007"
+   ]
+  },
+  {
+   "id": "D041-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 158,
+    "zeile_bis": 159,
+    "marke": "Abschnitt 6, dritter Absatz"
+   },
+   "seite": 4,
+   "zitat": "The midpoint- or bisector-frame offers a smooth, symmetric way to bridge between motion and\ninfall, preserving continuity and removing any artificial “zero-point” behaviour.",
+   "aussage": "Zusammenfassung ohne neue Herleitung: Der Mittel-/Winkelhalbierungsrahmen bietet einen glatten, symmetrischen Uebergang zwischen Bewegung und Sturz, bewahrt Stetigkeit und beseitigt jedes kuenstliche \"Nullpunkt\"-Verhalten.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_mathematik": "Zusammenfassung ohne neue Herleitung; \"smooth\", \"symmetric\", \"preserving continuity\" erben die unbelegten Aussagen D041-C007/D041-C013.",
+   "luecke": "Wie D041-C007/D041-C013: Eigenschaften des Mittelrahmens in Lean; nicht vorhanden.",
+   "haengt_ab": [
+    "D041-C007",
+    "D041-C013"
+   ]
+  },
+  {
+   "id": "D041-C032",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 161,
+    "zeile_bis": 164,
+    "marke": "Abschnitt 6, Schlusssatz mit Verweis auf Segmented Spacetime"
+   },
+   "seite": 4,
+   "zitat": "In curved spacetime, this framework remains valid locally, unifying both flat and gravitational settings\nunder a single geometric interpretation. Segmented spacetime extends this principle further,\nemphasizing that physical continuity is a property of geometry itself, not of the algebra used to\ndescribe it.",
+   "aussage": "Deutung: In gekruemmter Raumzeit bleibt der Rahmen lokal gueltig und vereinigt flache und gravitative Settings unter einer geometrischen Deutung; \"Segmented spacetime\" fuehre dieses Prinzip weiter — physikalische Stetigkeit sei Eigenschaft der Geometrie selbst, nicht der Algebra. \"Segmented spacetime\" wird in diesem Manuskript nicht definiert (nur Literaturverweis).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D041-C019"
+   ]
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 18,
+  "erfassungsregel": "Vollstaendiger Linienzug 1-173 (Zusammenfassung, Abschnitte 1-6, Literaturverzeichnis). Jede mathematisch relevante Behauptung des Fliesstexts ist ein eigener Eintrag in Manuskriptreihenfolge; saemtliche Formeln wurden zusaetzlich im PDF-Satzbild gelesen (pdftotext verstuemmelt Brueche, Indizes, ½, Δ). Zusammenfassungssaetze des Abstracts werden mit ihrer Ausfuehrung im Hauptteil unter dessen Fundstelle erfasst (eine Aussage, ein Eintrag). Die Implikationsliste (Abschnitt 5) und die Schlussabsaetze sind eigene Eintraege, jeweils als Wiederholung markiert. Interpretations-, Abgrenzungs- und Kontextsaetze sind als INTERPRETATION bzw. PHYSICAL_ASSUMPTION erfasst.",
+  "begruendung": "Alle 173 Zeilen wurden Zeile fuer Zeile gelesen und jeder Satz geprueft. Erfasst: 32 Aussagen (C001-C032): 3 Definitionen (Additionsgesetz, Rapiditaet, Mittelrahmen), 1 Korollar (Symmetrie C013), 17 Behauptungen (CLAIM), 3 physikalische Setzungen (C016, C017, C020), 8 Deutungs- und Abgrenzungssaetze. saetze_gezaehlt = 18 entspricht der Zahl der Eintraege mit Satzart CLAIM/COROLLARY. Nicht erfasst: Titel- und Autorenzeile (Zeilen 1-2), Abschnittsueberschriften (Zeilen 18, 63, 99, 119, 138, 150), das Literaturverzeichnis (Zeilen 169-173) sowie reine Verweise ohne eigene Aussage; das Abstract (Zeilen 6-13) enthaelt keine eigene Aussage ueber die im Hauptteil erfassten hinaus (selbe Aussagen: C002, C003, C007, C012, C021)."
+ },
+ "offene_fragen": [
+  "Die Transformationsregel in den Mittelrahmen (χ′ = χ − χ_frame) wird nie genannt; C012/C013 ruhen auf ihr und damit letztlich auf der nur behaupteten Additionsregel C006.",
+  "Die Rahmengeschwindigkeit v in Abschnitt 2 (C014) wird nie ueber die Mittel-Rapiditaet definiert (v = c·tanh χ_mid fehlt); die Aequivalenz v = 0 ⟺ χ_obj = −χ_fall bleibt daher ohne ausgefuehrte Herleitung.",
+  "\"Segmented spacetime\" (C032) bleibt ohne Definition; nur Literaturverweis auf den Preprint von 2025.",
+  "Fuer \"smooth\" und \"coordinate-independent\" (C007, C027) fehlen Praezisierungen: Stetigkeit welcher Abbildung, Invarianz welcher Groessen.",
+  "Das Verhaeltnis von C009 (Abschnitt 1) und C021 (Abschnitt 4) bleibt ungeklaert: \"fully consistent\" gegenueber \"none create an algebraic singularity at v = 0\" — beide ohne Rechnung; eine lokale Beobachteranalyse (z. B. ueber Lapse-Faktoren) fehlt im Manuskript."
+ ]
+}
