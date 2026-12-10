@@ -1,0 +1,53 @@
+theorem E067MasonAlgebra.action_stationarity_iff (b v w r₁ r₂ x₁ x₂ : Real) :
+  Iff
+    (And
+      (forall (t : Real),
+      Eq
+        (HSub.hSub (E067MasonAlgebra.quadratic b v w r₁ r₂ (HAdd.hAdd x₁ t) x₂)
+          (E067MasonAlgebra.quadratic b v w r₁ r₂ x₁ x₂)) (HMul.hMul b (HPow.hPow t (OfNat.ofNat 2))))
+      (forall (t : Real),
+      Eq
+        (HSub.hSub (E067MasonAlgebra.quadratic b v w r₁ r₂ x₁ (HAdd.hAdd x₂ t))
+          (E067MasonAlgebra.quadratic b v w r₁ r₂ x₁ x₂)) (HMul.hMul w (HPow.hPow t (OfNat.ofNat 2)))))
+    (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂) :=
+  _
+
+theorem E067MasonAlgebra.characteristic_transfer (D : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) :
+  forall [inst._@.E067MasonAlgebra.1104253033._hygCtx._hyg.14 : Invertible D]
+    (B : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 3)) Real)
+    (C : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 2)) Real)
+    (A K : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (ν fh : Real),
+  Ne (Matrix.det D) (OfNat.ofNat 0) → Ne (Matrix.det K) (OfNat.ofNat 0) → Eq
+      (HSub.hSub A (HMul.hMul (HMul.hMul C (Invertible.invOf D)) B))
+      (HSub.hSub (HSMul.hSMul (HPow.hPow ν (OfNat.ofNat 2)) K) (HSMul.hSMul fh K)) →
+  Iff (Eq (Matrix.det (Matrix.fromBlocks D B C A)) (OfNat.ofNat 0)) (Eq (HPow.hPow ν (OfNat.ofNat 2)) fh) :=
+  _
+
+theorem E067MasonAlgebra.delta._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem E067MasonAlgebra.direct_solve_iff (b v w r₁ r₂ x₁ x₂ : Real)
+  (hΔ : Ne (E067MasonAlgebra.delta b v w) (OfNat.ofNat 0)) :
+  Iff (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂)
+    (And
+      (Eq x₁
+        (HDiv.hDiv (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 2) w) r₁) (HMul.hMul v r₂))
+          (E067MasonAlgebra.delta b v w)))
+      (Eq x₂
+        (HDiv.hDiv (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) r₂) (HMul.hMul v r₁))
+          (E067MasonAlgebra.delta b v w)))) :=
+  _
+
+theorem E067MasonAlgebra.equations._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem E067MasonAlgebra.feedback_solve_iff (b v w r₁ r₂ x₁ x₂ : Real) (hb : Ne b (OfNat.ofNat 0))
+  (hw : Ne w (OfNat.ofNat 0)) (hΔ : Ne (E067MasonAlgebra.delta b v w) (OfNat.ofNat 0)) :
+  Iff (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂)
+    (And (Eq x₁ (E067MasonAlgebra.mason₁ b v w r₁ r₂)) (Eq x₂ (E067MasonAlgebra.mason₂ b v w r₁ r₂))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

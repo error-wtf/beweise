@@ -1,0 +1,207 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "E067MasonAlgebra.delta.eq_1",
+  "type": "∀ (b v w : ℝ), E067MasonAlgebra.delta b v w = 4 * b * w - v ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "E067MasonAlgebra.equations.eq_1",
+  "type": "∀ (b v w r₁ r₂ x₁ x₂ : ℝ),\n  E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ = (2 * b * x₁ + v * x₂ = r₁ ∧ v * x₁ + 2 * w * x₂ = r₂)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "MasonSingular.block._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.block.eq_1",
+  "type": "∀ (b v w : ℝ), MasonSingular.block b v w = !![2 * b, v; v, 2 * w]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.block_det",
+  "type": "∀ (b v w : ℝ), (MasonSingular.block b v w).det = E067MasonAlgebra.delta b v w"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.rank_one_singular",
+  "type": "∀ (b v w : ℝ), E067MasonAlgebra.delta b v w = 0 → b ≠ 0 ∨ w ≠ 0 → (MasonSingular.block b v w).rank = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.rank_zero_block",
+  "type": "(MasonSingular.block 0 0 0).rank = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.residual_amplification",
+  "type": "∀ (ε ρ : ℝ), ε ≠ 0 → E067MasonAlgebra.equations 1 (2 - ε) 1 ρ (-ρ) (ρ / ε) (-(ρ / ε))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.residual_component_bound",
+  "type": "∀ (b v w r₁ r₂ x₁ x₂ : ℝ),\n  E067MasonAlgebra.delta b v w ≠ 0 →\n    E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ →\n      |x₁| ≤ (|2 * w| * |r₁| + |v| * |r₂|) / |E067MasonAlgebra.delta b v w| ∧\n        |x₂| ≤ (|2 * b| * |r₂| + |v| * |r₁|) / |E067MasonAlgebra.delta b v w|"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.singular_pivot_left",
+  "type": "∀ (b v w r₁ r₂ x₁ x₂ : ℝ),\n  b ≠ 0 →\n    E067MasonAlgebra.delta b v w = 0 →\n      (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ ↔ 2 * b * r₂ = v * r₁ ∧ x₁ = (r₁ - v * x₂) / (2 * b))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.singular_pivot_right",
+  "type": "∀ (v w r₁ r₂ x₁ x₂ : ℝ),\n  w ≠ 0 → E067MasonAlgebra.delta 0 v w = 0 → (E067MasonAlgebra.equations 0 v w r₁ r₂ x₁ x₂ ↔ r₁ = 0 ∧ x₂ = r₂ / (2 * w))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.singular_zero_iff",
+  "type": "∀ (r₁ r₂ x₁ x₂ : ℝ), E067MasonAlgebra.equations 0 0 0 r₁ r₂ x₁ x₂ ↔ r₁ = 0 ∧ r₂ = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "MasonSingular.unique_solution",
+  "type": "∀ (b v w r₁ r₂ : ℝ), E067MasonAlgebra.delta b v w ≠ 0 → ∃! x, E067MasonAlgebra.equations b v w r₁ r₂ x.1 x.2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.offDiag_eq_zero",
+  "type": "∀ (v w : ℝ), E067MasonAlgebra.delta 0 v w = 0 → v = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.rank_lower_of_entry",
+  "type": "∀ (A : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin 2), A i j ≠ 0 → 1 ≤ A.rank"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.rank_outer_le",
+  "type": "∀ (U : Matrix (Fin 2) (Fin 1) ℝ) (V : Matrix (Fin 1) (Fin 2) ℝ), (U * V).rank ≤ 1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [],
+  "name": "_private.MasonSingular.0.MasonSingular.residual_component_bound._simp_1_1",
+  "type": "∀ {G : Type u_1} [inst : SubNegMonoid G] (a b : G), a + -b = a - b"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MasonSingular.0.MasonSingular.singular_zero_iff._simp_1_2",
+  "type": "∀ {α : Sort u_1} {a b : α}, (a = b) = (b = a)"
+ }
+]

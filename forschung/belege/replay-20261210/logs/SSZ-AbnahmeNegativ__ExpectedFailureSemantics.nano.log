@@ -1,0 +1,38 @@
+theorem Audit.Outcome.designatedRed.sizeOf_spec : Eq (SizeOf.sizeOf Audit.Outcome.designatedRed) (OfNat.ofNat 1) := _
+
+theorem Audit.Outcome.green.sizeOf_spec : Eq (SizeOf.sizeOf Audit.Outcome.green) (OfNat.ofNat 1) := _
+
+theorem Audit.Outcome.missing.sizeOf_spec : Eq (SizeOf.sizeOf Audit.Outcome.missing) (OfNat.ofNat 1) := _
+
+theorem Audit.Outcome.ofNat_ctorIdx (x : Audit.Outcome) : Eq (Audit.Outcome.ofNat (Audit.Outcome.ctorIdx x)) x := _
+
+theorem Audit.Outcome.otherFailure.sizeOf_spec : Eq (SizeOf.sizeOf Audit.Outcome.otherFailure) (OfNat.ofNat 1) := _
+
+theorem Audit.expected_failure_accepted : Eq (Audit.matchOutcome Bool.true Audit.Outcome.designatedRed) Bool.true := _
+
+theorem Audit.instDecidableEqOutcome._proof_1 (x._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1
+    y._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1 :
+    Audit.Outcome)
+  (h._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1 :
+    Eq (Audit.Outcome.ctorIdx x._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1)
+      (Audit.Outcome.ctorIdx y._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1)) :
+  Eq x._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1 y._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1 :=
+  _
+
+theorem Audit.instDecidableEqOutcome._proof_2 (x._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1
+    y._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1 :
+    Audit.Outcome)
+  (h._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1 :
+    Not
+      (Eq (Audit.Outcome.ctorIdx x._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1)
+        (Audit.Outcome.ctorIdx y._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1)))
+  (h._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1 :
+    Eq x._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1
+      y._@.ExpectedFailureSemantics.3524018119._hygCtx._hyg.1) :
+  False :=
+  _
+
+theorem Audit.unexpected_green_rejected : Eq (Audit.matchOutcome Bool.true Audit.Outcome.green) Bool.false := _
+
+theorem Audit.unrelated_failure_rejected : Eq (Audit.matchOutcome Bool.true Audit.Outcome.otherFailure) Bool.false := _
+

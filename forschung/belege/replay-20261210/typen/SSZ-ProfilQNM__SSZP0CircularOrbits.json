@@ -1,0 +1,150 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.circular_orbit_angular_momentum",
+  "type": "∀ (l L r : ℝ), 0 < l → 0 < r → (deriv (SSZP0CircularOrbits.potential l L) r = 0 ↔ L ^ 2 = r * l)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.circular_orbit_energy",
+  "type": "∀ (l L r : ℝ), 0 < l → 0 < r → L ^ 2 = r * l → SSZP0CircularOrbits.potential l L r = r / (r + l)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.circular_orbit_stability",
+  "type": "∀ (l L r x : ℝ),\n  0 < l →\n    0 < r →\n      0 < x →\n        L ^ 2 = r * l →\n          SSZP0CircularOrbits.potential l L x - SSZP0CircularOrbits.potential l L r =\n            l * (x - r) ^ 2 / ((x + l) ^ 2 * (r + l))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.coordinate_time_antiderivative",
+  "type": "∀ (l r : ℝ), 0 < r → HasDerivAt (SSZP0CircularOrbits.flightPrimitive l) ((1 + l / r) ^ 2) r"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZP0CircularOrbits.flightPrimitive._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.lapse.eq_1",
+  "type": "∀ (l r : ℝ), SSZP0CircularOrbits.lapse l r = r ^ 2 / (r + l) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.p0_no_positive_photon_sphere",
+  "type": "∀ (l r : ℝ), 0 < l → 0 < r → r * deriv (SSZP0CircularOrbits.lapse l) r ≠ 2 * SSZP0CircularOrbits.lapse l r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative",
+  "type": "∀ (l L r : ℝ), 0 < l → 0 < r → HasDerivAt (SSZP0CircularOrbits.nullPotential l L) (-2 * L ^ 2 / (r + l) ^ 3) r"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.potential.eq_1",
+  "type": "∀ (l L r : ℝ), SSZP0CircularOrbits.potential l L r = (r ^ 2 + L ^ 2) / (r + l) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZP0CircularOrbits.potential_derivative",
+  "type": "∀ (l L r : ℝ), r + l ≠ 0 → HasDerivAt (SSZP0CircularOrbits.potential l L) (2 * (r * l - L ^ 2) / (r + l) ^ 3) r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.SSZP0CircularOrbits.0.SSZP0CircularOrbits.hden",
+  "type": "∀ {l r : ℝ}, 0 < l → 0 < r → (r + l) ^ 2 ≠ 0"
+ }
+]

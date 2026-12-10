@@ -1,0 +1,48 @@
+theorem ConstraintConditioning.inverse_perturbation.{u_1} :
+  forall {R : Type u_1} [inst._@.ConstraintConditioning.3732574270._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.ConstraintConditioning.3732574270._hygCtx._hyg.6 : CompleteSpace R] (u : Units R) (e : R),
+  LT.lt (Norm.norm (HMul.hMul (Units.val (Inv.inv u)) e)) (OfNat.ofNat 1) → Exists
+    (fun (v : Units R) =>
+    And (Eq (Units.val v) (HAdd.hAdd (Units.val u) e))
+      (LE.le (Norm.norm (HSub.hSub (Units.val (Inv.inv v)) (Units.val (Inv.inv u))))
+        (HDiv.hDiv (HMul.hMul (Norm.norm (HMul.hMul (Units.val (Inv.inv u)) e)) (Norm.norm (Units.val (Inv.inv u))))
+          (HSub.hSub (OfNat.ofNat 1) (Norm.norm (HMul.hMul (Units.val (Inv.inv u)) e)))))) :=
+  _
+
+theorem ConstraintConditioning.inverse_perturbation._abel_1_1.{u_1} :
+  forall {R : Type u_1} [inst._@.ConstraintConditioning.3732574270._hygCtx._hyg.3 : NormedRing R] (u v : Units R),
+  Eq (Units.val (Inv.inv v))
+    (HAdd.hAdd (Units.val (Inv.inv u)) (HSub.hSub (Units.val (Inv.inv v)) (Units.val (Inv.inv u)))) :=
+  _
+
+theorem ConstraintConditioning.inverse_perturbation._abel_1_2.{u_1} :
+  forall {R : Type u_1} [inst._@.ConstraintConditioning.3732574270._hygCtx._hyg.3 : NormedRing R] (u : Units R) (e : R)
+    (v : Units R),
+  Eq (HSub.hSub (Units.val (Inv.inv v)) (Units.val (Inv.inv u)))
+    (HSub.hSub
+      (HSub.hSub
+        (HAdd.hAdd (HAdd.hAdd (Units.val (Inv.inv u)) (HSub.hSub (Units.val (Inv.inv v)) (Units.val (Inv.inv u))))
+          (HMul.hMul (HMul.hMul (Units.val (Inv.inv u)) e)
+            (HAdd.hAdd (Units.val (Inv.inv u)) (HSub.hSub (Units.val (Inv.inv v)) (Units.val (Inv.inv u))))))
+        (Units.val (Inv.inv u)))
+      (HMul.hMul (HMul.hMul (Units.val (Inv.inv u)) e)
+        (HAdd.hAdd (Units.val (Inv.inv u)) (HSub.hSub (Units.val (Inv.inv v)) (Units.val (Inv.inv u)))))) :=
+  _
+
+theorem ConstraintConditioning.inverse_perturbation_product.{u_1} :
+  forall {R : Type u_1} [inst._@.ConstraintConditioning.539127268._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.ConstraintConditioning.539127268._hygCtx._hyg.6 : CompleteSpace R] (u : Units R) (e : R),
+  LT.lt (HMul.hMul (Norm.norm (Units.val (Inv.inv u))) (Norm.norm e)) (OfNat.ofNat 1) → Exists
+    (fun (v : Units R) =>
+    And (Eq (Units.val v) (HAdd.hAdd (Units.val u) e))
+      (LE.le (Norm.norm (HSub.hSub (Units.val (Inv.inv v)) (Units.val (Inv.inv u))))
+        (HDiv.hDiv (HMul.hMul (HPow.hPow (Norm.norm (Units.val (Inv.inv u))) (OfNat.ofNat 2)) (Norm.norm e))
+          (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (Norm.norm (Units.val (Inv.inv u))) (Norm.norm e)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

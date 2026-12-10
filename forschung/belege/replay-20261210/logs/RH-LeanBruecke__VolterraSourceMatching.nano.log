@@ -1,0 +1,14 @@
+theorem VolterraSourceControl.matched_at_off_axis_zero (x : Real) :
+  Eq
+    (volterraUminus (fun (y : Real) => Complex.ofReal (VolterraSourceControl.source y))
+      (HAdd.hAdd (Complex.ofReal Real.pi) (HDiv.hDiv Complex.I (OfNat.ofNat 4))) x)
+    (volterraUplus (fun (y : Real) => Complex.ofReal (VolterraSourceControl.source y))
+      (HAdd.hAdd (Complex.ofReal Real.pi) (HDiv.hDiv Complex.I (OfNat.ofNat 4))) x) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

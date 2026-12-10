@@ -1,0 +1,24 @@
+theorem E067BConsumer.consumer_P22 :
+  Eq (E067LeanB.P22 (OfNat.ofNat 1) (OfNat.ofNat 2) (OfNat.ofNat 1) (OfNat.ofNat 1)) (OfNat.ofNat 0) :=
+  _
+
+theorem E067BConsumer.consumer_luminal :
+  Eq
+    (HMul.hMul
+      (Inv.inv
+        (Matrix.diagonal
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 3) Matrix.vecEmpty)))))
+      (HSMul.hSMul (OfNat.ofNat 4)
+        (Matrix.diagonal
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 3) Matrix.vecEmpty))))))
+    (HSMul.hSMul (OfNat.ofNat 4) (OfNat.ofNat 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

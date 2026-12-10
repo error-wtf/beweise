@@ -1,0 +1,74 @@
+theorem Ref.Genuine.brecOn :
+  forall {rs : List Ref.Row} {motive : Nat → Ref.Genuine rs a._@._internal._hyg.0 → Prop}
+    {a._@._internal._hyg.0 : Nat} (t : Ref.Genuine rs a._@._internal._hyg.0),
+  (Nat → (forall (t : Ref.Genuine rs a._@._internal._hyg.0),
+    Ref.Genuine.below _ → motive a._@._internal._hyg.0 _)) →
+  motive a._@._internal._hyg.0 _ :=
+  _
+
+theorem Ref.empty_blocks : Eq (Ref.pass List.nil) Bool.false := _
+
+theorem Ref.missing_blocks :
+  Eq
+    (Ref.blocked
+      (List.cons (Prod.mk Bool.true (List.cons (OfNat.ofNat 1) List.nil))
+        (List.cons (Prod.mk Bool.true (List.cons (OfNat.ofNat 2) List.nil)) List.nil)))
+    (List.cons (OfNat.ofNat 0) (List.cons (OfNat.ofNat 1) List.nil)) :=
+  _
+
+theorem Ref.self_cycle_blocks :
+  Eq (Ref.blocked (List.cons (Prod.mk Bool.true (List.cons (OfNat.ofNat 0) List.nil)) List.nil))
+    (List.cons (OfNat.ofNat 0) List.nil) :=
+  _
+
+theorem Ref.step_sound (rs : List Ref.Row) (n i : Nat) (h : Membership.mem (Ref.steps rs n) i) : Ref.Genuine rs i := _
+
+theorem Ref.step_sound._simp_1_4.{u_1} :
+  forall {α._@.Init.Data.List.Lemmas.4129951353._hygCtx._hyg.49 : Type u_1}
+    {p : α._@.Init.Data.List.Lemmas.4129951353._hygCtx._hyg.49 → Bool}
+    {as : List α._@.Init.Data.List.Lemmas.4129951353._hygCtx._hyg.49}
+    {x : α._@.Init.Data.List.Lemmas.4129951353._hygCtx._hyg.49},
+  Eq (Membership.mem (List.filter p as) x) (And (Membership.mem as x) (Eq (p x) Bool.true)) :=
+  _
+
+theorem Ref.step_sound._simp_1_5 : forall {m n : Nat}, Eq (Membership.mem (List.range n) m) (LT.lt m n) := _
+
+theorem Ref.step_sound._simp_1_6.{u_1} :
+  forall {α : Type u_1} {p : α → Bool} {l : List α},
+  Eq (Eq (List.all l p) Bool.true) (forall (x : α), Membership.mem l x → Eq (p x) Bool.true) :=
+  _
+
+theorem Ref.step_sound._simp_1_7.{u_1} :
+  forall {α : Type u_1} [inst._@.Init.Data.List.Lemmas.2641705576._hygCtx._hyg.5 : BEq α]
+    [inst._@.Init.Data.List.Lemmas.2641705576._hygCtx._hyg.8 : LawfulBEq α] {a : α} {as : List α},
+  Eq (Eq (List.contains as a) Bool.true) (Membership.mem as a) :=
+  _
+
+theorem Ref.steps.eq_1 (rs : List Ref.Row) : Eq (Ref.steps rs (OfNat.ofNat 0)) List.nil := _
+
+theorem Ref.steps.eq_2 (rs : List Ref.Row) (n : Nat) :
+  Eq (Ref.steps rs (Nat.succ n))
+    (List.filter
+      (fun (i : Nat) =>
+      let row : Ref.Row := GetElem?.getElem! rs i;
+      Bool.and (Prod.fst row) (List.all (Prod.snd row) (fun (j : Nat) => List.contains (Ref.steps rs n) j)))
+      (List.range (List.length rs))) :=
+  _
+
+theorem Ref.steps.eq_def (rs : List Ref.Row) (x._@.ClosureReference.2150161048._hygCtx._hyg.8 : Nat) :
+  Eq (Ref.steps rs x._@.ClosureReference.2150161048._hygCtx._hyg.8)
+    (Ref.steps.match_1 (fun (x._@.ClosureReference.2150161048._hygCtx._hyg.8 : Nat) => List Nat)
+      x._@.ClosureReference.2150161048._hygCtx._hyg.8 (fun (_ : Unit) => List.nil)
+      (fun (n : Nat) =>
+      let prev : List Nat := Ref.steps rs n;
+      List.filter
+        (fun (i : Nat) =>
+        let row : Ref.Row := GetElem?.getElem! rs i;
+        Bool.and (Prod.fst row) (List.all (Prod.snd row) (fun (j : Nat) => List.contains prev j)))
+        (List.range (List.length rs)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

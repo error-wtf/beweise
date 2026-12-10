@@ -1,0 +1,46 @@
+theorem SSZ.column_proportional :
+  forall {r φ : Real} (g : Real → Real),
+  DifferentiableAt Real g (HMul.hMul r φ) → Eq (HMul.hMul r (deriv (fun (r' : Real) => g (HMul.hMul r' φ)) r))
+    (HMul.hMul φ (deriv (fun (φ' : Real) => g (HMul.hMul r φ')) φ)) :=
+  _
+
+theorem SSZ.d_only_degenerate (r φ : Real)
+  (hne : Ne (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HMul.hMul r φ)))) (OfNat.ofNat 0)) :
+  HasFDerivAt
+    (fun (p : Prod Real Real) =>
+    HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HMul.hMul (Prod.fst p) (Prod.snd p))))))
+    (HSMul.hSMul
+      (deriv (fun (u : Real) => HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg u))))
+        (HMul.hMul r φ)) (SSZ.prodCovector r φ)) (Prod.mk r φ) :=
+  _
+
+theorem SSZ.hasFDerivAt_prod (r φ : Real) :
+  HasFDerivAt (fun (p : Prod Real Real) => HMul.hMul (Prod.fst p) (Prod.snd p)) (SSZ.prodCovector r φ)
+    (Prod.mk r φ) :=
+  _
+
+theorem SSZ.nogo_rank1.{u_1} :
+  forall {ι : Type u_1} {r φ : Real} (g : ι → Real → Real),
+  (forall (i : ι), DifferentiableAt Real (g i) (HMul.hMul r φ)) → (forall (i : ι),
+  HasFDerivAt (fun (p : Prod Real Real) => g i (HMul.hMul (Prod.fst p) (Prod.snd p)))
+    (HSMul.hSMul (deriv (g i) (HMul.hMul r φ)) (SSZ.prodCovector r φ)) (Prod.mk r φ)) :=
+  _
+
+theorem SSZ.prodCovector._proof_1 : ContinuousAdd Real := _
+
+theorem SSZ.prodCovector._proof_2 : SMulCommClass Real Real Real := _
+
+theorem SSZ.prodCovector._proof_3 : ContinuousConstSMul Real Real := _
+
+theorem SSZ.prodCovector.eq_1 (r φ : Real) :
+  Eq (SSZ.prodCovector r φ)
+    (HAdd.hAdd (HSMul.hSMul φ (ContinuousLinearMap.fst Real Real Real))
+      (HSMul.hSMul r (ContinuousLinearMap.snd Real Real Real))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

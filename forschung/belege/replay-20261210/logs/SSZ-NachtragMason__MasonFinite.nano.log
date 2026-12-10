@@ -1,0 +1,30 @@
+theorem MasonFinite.adjugate_two_sided.{u_1 u_2} :
+  forall {R : Type u_1} {n : Type u_2} [inst._@.MasonFinite.1156765517._hygCtx._hyg.4 : CommRing R]
+    [inst._@.MasonFinite.1156765517._hygCtx._hyg.7 : Fintype n]
+    [inst._@.MasonFinite.1156765517._hygCtx._hyg.10 : DecidableEq n] (A : Matrix n n R),
+  And (Eq (HMul.hMul A (Matrix.adjugate A)) (HSMul.hSMul (Matrix.det A) (OfNat.ofNat 1)))
+    (Eq (HMul.hMul (Matrix.adjugate A) A) (HSMul.hSMul (Matrix.det A) (OfNat.ofNat 1))) :=
+  _
+
+theorem MasonFinite.nilpotent_two_sided.{u_1} :
+  forall {n : Type u_1} [inst._@.MasonFinite.3908726721._hygCtx._hyg.3 : Fintype n]
+    [inst._@.MasonFinite.3908726721._hygCtx._hyg.6 : DecidableEq n] (K : Matrix n n Real) (N : Nat),
+  Eq (HPow.hPow K (HAdd.hAdd N (OfNat.ofNat 1))) (OfNat.ofNat 0) → And
+    (Eq
+      (HMul.hMul (HSub.hSub (OfNat.ofNat 1) K)
+        (Finset.sum (Finset.range (HAdd.hAdd N (OfNat.ofNat 1))) (fun (k : Nat) => HPow.hPow K k))) (OfNat.ofNat 1))
+    (Eq
+      (HMul.hMul (Finset.sum (Finset.range (HAdd.hAdd N (OfNat.ofNat 1))) (fun (k : Nat) => HPow.hPow K k))
+        (HSub.hSub (OfNat.ofNat 1) K)) (OfNat.ofNat 1)) :=
+  _
+
+theorem MasonFinite.quotient_example :
+  Eq (HDiv.hDiv (OfNat.ofNat 10) (OfNat.ofNat 15)) (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

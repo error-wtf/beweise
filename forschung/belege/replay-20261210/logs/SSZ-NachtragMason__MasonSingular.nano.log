@@ -1,0 +1,78 @@
+theorem E067MasonAlgebra.delta.eq_1 (b v w : Real) :
+  Eq (E067MasonAlgebra.delta b v w)
+    (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 4) b) w) (HPow.hPow v (OfNat.ofNat 2))) :=
+  _
+
+theorem E067MasonAlgebra.equations.eq_1 (b v w r₁ r₂ x₁ x₂ : Real) :
+  Eq (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂)
+    (And (Eq (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) x₁) (HMul.hMul v x₂)) r₁)
+      (Eq (HAdd.hAdd (HMul.hMul v x₁) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) w) x₂)) r₂)) :=
+  _
+
+theorem MasonSingular.block._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem MasonSingular.block.eq_1 (b v w : Real) :
+  Eq (MasonSingular.block b v w)
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (HMul.hMul (OfNat.ofNat 2) b) (Matrix.vecCons v Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons v (Matrix.vecCons (HMul.hMul (OfNat.ofNat 2) w) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem MasonSingular.block_det (b v w : Real) :
+  Eq (Matrix.det (MasonSingular.block b v w)) (E067MasonAlgebra.delta b v w) :=
+  _
+
+theorem MasonSingular.rank_one_singular (b v w : Real) (h : Eq (E067MasonAlgebra.delta b v w) (OfNat.ofNat 0))
+  (hnz : Or (Ne b (OfNat.ofNat 0)) (Ne w (OfNat.ofNat 0))) :
+  Eq (Matrix.rank (MasonSingular.block b v w)) (OfNat.ofNat 1) :=
+  _
+
+theorem MasonSingular.rank_zero_block :
+  Eq (Matrix.rank (MasonSingular.block (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0))) (OfNat.ofNat 0) :=
+  _
+
+theorem MasonSingular.residual_amplification (ε ρ : Real) (h : Ne ε (OfNat.ofNat 0)) :
+  E067MasonAlgebra.equations (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 2) ε) (OfNat.ofNat 1) ρ (Neg.neg ρ)
+    (HDiv.hDiv ρ ε) (Neg.neg (HDiv.hDiv ρ ε)) :=
+  _
+
+theorem MasonSingular.residual_component_bound (b v w r₁ r₂ x₁ x₂ : Real)
+  (h : Ne (E067MasonAlgebra.delta b v w) (OfNat.ofNat 0)) (he : E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂) :
+  And
+    (LE.le (abs x₁)
+      (HDiv.hDiv (HAdd.hAdd (HMul.hMul (abs (HMul.hMul (OfNat.ofNat 2) w)) (abs r₁)) (HMul.hMul (abs v) (abs r₂)))
+        (abs (E067MasonAlgebra.delta b v w))))
+    (LE.le (abs x₂)
+      (HDiv.hDiv (HAdd.hAdd (HMul.hMul (abs (HMul.hMul (OfNat.ofNat 2) b)) (abs r₂)) (HMul.hMul (abs v) (abs r₁)))
+        (abs (E067MasonAlgebra.delta b v w)))) :=
+  _
+
+theorem MasonSingular.singular_pivot_left (b v w r₁ r₂ x₁ x₂ : Real) (hb : Ne b (OfNat.ofNat 0))
+  (h : Eq (E067MasonAlgebra.delta b v w) (OfNat.ofNat 0)) :
+  Iff (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂)
+    (And (Eq (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) r₂) (HMul.hMul v r₁))
+      (Eq x₁ (HDiv.hDiv (HSub.hSub r₁ (HMul.hMul v x₂)) (HMul.hMul (OfNat.ofNat 2) b)))) :=
+  _
+
+theorem MasonSingular.singular_pivot_right (v w r₁ r₂ x₁ x₂ : Real) (hw : Ne w (OfNat.ofNat 0))
+  (h : Eq (E067MasonAlgebra.delta (OfNat.ofNat 0) v w) (OfNat.ofNat 0)) :
+  Iff (E067MasonAlgebra.equations (OfNat.ofNat 0) v w r₁ r₂ x₁ x₂)
+    (And (Eq r₁ (OfNat.ofNat 0)) (Eq x₂ (HDiv.hDiv r₂ (HMul.hMul (OfNat.ofNat 2) w)))) :=
+  _
+
+theorem MasonSingular.singular_zero_iff (r₁ r₂ x₁ x₂ : Real) :
+  Iff (E067MasonAlgebra.equations (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0) r₁ r₂ x₁ x₂)
+    (And (Eq r₁ (OfNat.ofNat 0)) (Eq r₂ (OfNat.ofNat 0))) :=
+  _
+
+theorem MasonSingular.unique_solution (b v w r₁ r₂ : Real) (h : Ne (E067MasonAlgebra.delta b v w) (OfNat.ofNat 0)) :
+  ExistsUnique (fun (x : Prod Real Real) => E067MasonAlgebra.equations b v w r₁ r₂ (Prod.fst x) (Prod.snd x)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

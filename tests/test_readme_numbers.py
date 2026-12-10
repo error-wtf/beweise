@@ -7,6 +7,18 @@ import unittest
 from collections import Counter
 
 ROOT=Path(__file__).resolve().parents[1]
+LISTENSCHLUESSEL=('tore','ausgenommen','fassungen','vorlagen','identisch','kontrollen')
+
+
+def modulzeilen(liste):
+    """Alle geführten Zeilen der Modulliste, verschiedene Namen je Gruppe: Module und Abhängigkeiten unter `module`,
+    dazu Tore, Ausnahmen und Fassungen in eigenen Schlüsseln. Ein Name, der wie `SSZPlateauGate` unter `module` und
+    `tore` steht, ist eine Zeile mit Rolle Tor (so führt ihn das Replay-Werkzeug)."""
+    n=0
+    for g in liste['gruppen']:
+        namen={e if isinstance(e,str) else e['modul'] for e in g['module']}
+        n+=len(namen | {x for k in LISTENSCHLUESSEL for x in (g.get(k) or {})})
+    return n
 
 
 class ReadmeNumbers(unittest.TestCase):
@@ -28,11 +40,11 @@ class ReadmeNumbers(unittest.TestCase):
     def test_modulliste_und_rollen(self):
         status=Counter(r['status'] for r in self.quittung['module'])
         self.assertEqual(self.zahl(r'führt (\d+) Modulzeilen in (\d+) Gruppen'),
-                         (sum(len(g['module'])+len(g.get('tore',[])) for g in self.liste['gruppen']),len(self.liste['gruppen'])))
+                         (modulzeilen(self.liste),len(self.liste['gruppen'])))
         self.assertEqual(self.zahl(r'(\d+) gezählte Module, (\d+) Abhängigkeiten, (\d+) bewusst rote Tore, (\d+) ausgenommene'),
                          (status['STRENG_NANODA'],status['STRENG_DIAGNOSE'],status['OFFEN_ERWARTET_ROT'],status['AUSGENOMMEN']))
-        # Jede Modulzeile der Quittung ist ein Eintrag der Modulliste (Modul oder Tor); ausgenommene Module stehen unter `module`.
-        self.assertEqual(sum(status.values()),sum(len(g['module'])+len(g.get('tore',[])) for g in self.liste['gruppen']))
+        # Jede Zeile der Quittung ist ein Eintrag der Modulliste – Modul, Tor oder eine Ausnahme – und umgekehrt.
+        self.assertEqual(sum(status.values()),modulzeilen(self.liste))
 
 class DokuNenntWerkzeuge(unittest.TestCase):
     """Die Pflegeanleitung muss jedes Werkzeug des Release-Tors nennen (am 10.12.2026 fehlten dort neun der 21)."""

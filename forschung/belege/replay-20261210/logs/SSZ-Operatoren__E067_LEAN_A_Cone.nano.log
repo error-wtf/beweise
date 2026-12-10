@@ -1,0 +1,28 @@
+theorem E067LeanA.Z_positivity (φ : Real) (hφ : GT.gt (HSub.hSub (OfNat.ofNat 2) φ) (OfNat.ofNat 0)) :
+  LT.lt (OfNat.ofNat 0)
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 2) φ))
+      (HDiv.hDiv (OfNat.ofNat 3)
+        (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub (OfNat.ofNat 2) φ) (OfNat.ofNat 2))))) :=
+  _
+
+theorem E067LeanA.det_smul_three (K : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (c : Real) :
+  Eq (Matrix.det (HSMul.hSMul c K)) (HMul.hMul (HPow.hPow c (OfNat.ofNat 3)) (Matrix.det K)) :=
+  _
+
+theorem E067LeanA.no_other_roots (K G : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (fh ν : Real)
+  (hK : Ne (Matrix.det K) (OfNat.ofNat 0)) (hG : Eq G (HSMul.hSMul fh K)) (hν : Ne (HPow.hPow ν (OfNat.ofNat 2)) fh) :
+  Ne (Matrix.det (HSub.hSub (HSMul.hSMul (HPow.hPow ν (OfNat.ofNat 2)) K) G)) (OfNat.ofNat 0) :=
+  _
+
+theorem E067LeanA.symbol_under_identity (K G : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (fh ν : Real)
+  (hG : Eq G (HSMul.hSMul fh K)) :
+  Eq (Matrix.det (HSub.hSub (HSMul.hSMul (HPow.hPow ν (OfNat.ofNat 2)) K) G))
+    (HMul.hMul (HPow.hPow (HSub.hSub (HPow.hPow ν (OfNat.ofNat 2)) fh) (OfNat.ofNat 3)) (Matrix.det K)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

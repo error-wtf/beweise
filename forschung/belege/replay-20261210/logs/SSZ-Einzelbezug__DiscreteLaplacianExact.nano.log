@@ -1,0 +1,403 @@
+theorem DiscreteLaplacianExact.baseline_scalars_hold (k : Real)
+  (h : Eq (HSub.hSub (OfNat.ofNat 4) (HMul.hMul (OfNat.ofNat 2) (Real.cos k))) (OfNat.ofNat 0)) :
+  And (GE.ge (Real.cos k) (OfNat.ofNat 2)) (Ne (Real.cos k) (OfNat.ofNat 2)) :=
+  _
+
+theorem DiscreteLaplacianExact.constant_mode_contrast_baseline :
+  And (Eq (HSub.hSub (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Real.cos (OfNat.ofNat 0)))) (OfNat.ofNat 0))
+    (Eq (HSub.hSub (OfNat.ofNat 4) (HMul.hMul (OfNat.ofNat 2) (Real.cos (OfNat.ofNat 0)))) (OfNat.ofNat 2)) :=
+  _
+
+theorem DiscreteLaplacianExact.cyclicDelta.congr_simp :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real) (u : Fin n → Real),
+  Eq u u → (forall (i i : Fin n),
+  Eq i i → Eq (DiscreteLaplacianExact.cyclicDelta _ u i) (DiscreteLaplacianExact.cyclicDelta _ u i)) :=
+  _
+
+theorem DiscreteLaplacianExact.cyclicDelta.eq_1 :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real) (i : Fin n),
+  Eq (DiscreteLaplacianExact.cyclicDelta _ u i) (HSub.hSub (u (DiscreteLaplacianExact.next _ i)) (u i)) :=
+  _
+
+theorem DiscreteLaplacianExact.cyclic_poisson_source_neutral :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) {c κ : Real} {u q : Fin n → Real},
+  Ne κ (OfNat.ofNat 0) → (forall (i : Fin n),
+    Eq (HAdd.hAdd (HMul.hMul (HMul.hMul c c) (DiscreteLaplacianExact.secondDiff _ u i)) (HMul.hMul κ (q i)))
+      (OfNat.ofNat 0)) →
+  Eq (Finset.sum Finset.univ (fun (i : Fin n) => q i)) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.delta_all_eq :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (d : Fin n → Real),
+  (forall (i : Fin n), Eq (d i) (d (DiscreteLaplacianExact.prev _ i))) → (forall (i j : Fin n),
+  Eq (d i) (d j)) :=
+  _
+
+theorem DiscreteLaplacianExact.delta_all_eq._proof_1_1 :
+  forall {n : Nat} (k : Nat) (i : Fin n),
+  Eq (Fin.val i) (HAdd.hAdd k (OfNat.ofNat 1)) → Not (LT.lt (OfNat.ofNat 0) (Fin.val i)) → False :=
+  _
+
+theorem DiscreteLaplacianExact.delta_all_eq._proof_1_2 :
+  forall {n : Nat} (k : Nat) (i : Fin n),
+  Eq (Fin.val i) (HAdd.hAdd k (OfNat.ofNat 1)) → Not (LT.lt (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.delta_all_eq._proof_1_3 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (k : Nat) (i : Fin n),
+  Eq (Fin.val i) (HAdd.hAdd k (OfNat.ofNat 1)) → (forall (hlt : LT.lt (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n),
+  Eq (Fin.val (Fin.mk (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) _)) (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) → Not
+      (Eq (Fin.val (Fin.mk (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) _)) k) →
+  False)) :=
+  _
+
+theorem DiscreteLaplacianExact.dirichletRow._proof_1 :
+  forall {n : Nat} (i : Fin n),
+  And (Ne (Fin.val i) (OfNat.ofNat 0)) (Ne (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n) → LT.lt (Fin.val i) n → Not
+      (LT.lt (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n) →
+  False :=
+  _
+
+theorem DiscreteLaplacianExact.dirichletRow._proof_2 :
+  forall {n : Nat} (i : Fin n),
+  LT.lt (Fin.val i) n → Not (LT.lt (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.dirichletRow._proof_3 :
+  forall {n : Nat} (i : Fin n),
+  Not (Or (Eq (Fin.val i) (OfNat.ofNat 0)) (Eq (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n)) → LT.lt (Fin.val i) n →
+  LT.lt (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n :=
+  _
+
+theorem DiscreteLaplacianExact.dirichletRow._proof_4 :
+  forall {n : Nat} (i : Fin n), LT.lt (Fin.val i) n → LT.lt (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n :=
+  _
+
+theorem DiscreteLaplacianExact.dirichlet_const_mode_row :
+  forall {n : Nat} (c : Real) (i : Fin n),
+  Or (Eq (Fin.val i) (OfNat.ofNat 0)) (Eq (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n) → Eq
+    (DiscreteLaplacianExact.dirichletRow (fun (x._@.DiscreteLaplacianExact.611945655._hygCtx._hyg.38 : Fin n) => c) i)
+    c :=
+  _
+
+theorem DiscreteLaplacianExact.dirichlet_kernel_no_constants :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (c : Real),
+  (forall (i : Fin n),
+    Eq
+      (DiscreteLaplacianExact.dirichletRow (fun (x._@.DiscreteLaplacianExact.853621930._hygCtx._hyg.32 : Fin n) => c) i)
+      (OfNat.ofNat 0)) →
+  Eq c (OfNat.ofNat 0)) :=
+  _
+
+theorem DiscreteLaplacianExact.laplace_symbol_at_zero :
+  Eq (HSub.hSub (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Real.cos (OfNat.ofNat 0)))) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.msd2_f1_family (c0 cx cy cd : Real)
+  (hS0 :
+    Eq
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd c0 (HMul.hMul (OfNat.ofNat 2) cx)) (HMul.hMul (OfNat.ofNat 2) cy))
+        (HMul.hMul (OfNat.ofNat 4) cd)) (OfNat.ofNat 0))
+  (hIso :
+    Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) cx) (HMul.hMul (OfNat.ofNat 4) cd))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) cy) (HMul.hMul (OfNat.ofNat 4) cd))) :
+  And (Eq cy cx)
+    (And (Eq c0 (HSub.hSub (HMul.hMul (Neg.neg (OfNat.ofNat 4)) cd) (HMul.hMul (OfNat.ofNat 4) cy)))
+      (Eq
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd c0 (HMul.hMul (OfNat.ofNat 2) cx)) (HMul.hMul (OfNat.ofNat 2) cy))
+          (HMul.hMul (OfNat.ofNat 4) cd)) (OfNat.ofNat 0))) :=
+  _
+
+theorem DiscreteLaplacianExact.msd2_family_const_mode (c0 cx cy cd c : Real) (h : Eq cy cx)
+  (h0 : Eq c0 (HSub.hSub (HMul.hMul (Neg.neg (OfNat.ofNat 4)) cd) (HMul.hMul (OfNat.ofNat 4) cy))) :
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul c0 c) (HMul.hMul (OfNat.ofNat 2) (HMul.hMul cx c)))
+        (HMul.hMul (OfNat.ofNat 2) (HMul.hMul cy c))) (HMul.hMul (OfNat.ofNat 4) (HMul.hMul cd c))) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.msd2_s1a_zero (c0 cx cy cd : Real) :
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd (HAdd.hAdd (HMul.hMul c0 (OfNat.ofNat 0)) (HMul.hMul cx (OfNat.ofNat 1)))
+                  (HMul.hMul cx (Neg.neg (OfNat.ofNat 1)))) (HMul.hMul cy (OfNat.ofNat 0)))
+              (HMul.hMul cy (OfNat.ofNat 0))) (HMul.hMul cd (OfNat.ofNat 1))) (HMul.hMul cd (Neg.neg (OfNat.ofNat 1))))
+        (HMul.hMul cd (Neg.neg (OfNat.ofNat 1)))) (HMul.hMul cd (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.msd2_s1b_zero (c0 cx cy cd : Real) :
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd (HAdd.hAdd (HMul.hMul c0 (OfNat.ofNat 0)) (HMul.hMul cx (OfNat.ofNat 0)))
+                  (HMul.hMul cx (OfNat.ofNat 0))) (HMul.hMul cy (OfNat.ofNat 1)))
+              (HMul.hMul cy (Neg.neg (OfNat.ofNat 1)))) (HMul.hMul cd (OfNat.ofNat 1)))
+          (HMul.hMul cd (Neg.neg (OfNat.ofNat 1)))) (HMul.hMul cd (OfNat.ofNat 1)))
+      (HMul.hMul cd (Neg.neg (OfNat.ofNat 1)))) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.msd2_s2ab_zero (cd : Real) :
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HMul.hMul cd (HMul.hMul (OfNat.ofNat 1) (OfNat.ofNat 1)))
+          (HMul.hMul cd (HMul.hMul (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 1))))
+        (HMul.hMul cd (HMul.hMul (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1)))))
+      (HMul.hMul cd (HMul.hMul (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))))) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.next._proof_1 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (i : Fin n),
+  LT.lt (HMod.hMod (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n) n) :=
+  _
+
+theorem DiscreteLaplacianExact.next.congr_simp :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i i : Fin n),
+  Eq i i → Eq (DiscreteLaplacianExact.next _ i) (DiscreteLaplacianExact.next _ i) :=
+  _
+
+theorem DiscreteLaplacianExact.next_prev :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i : Fin n),
+  Eq (DiscreteLaplacianExact.next _ (DiscreteLaplacianExact.prev _ i)) i :=
+  _
+
+theorem DiscreteLaplacianExact.next_prev._proof_1_1 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → Fin n → Not (Eq (HAdd.hAdd (HSub.hSub n (OfNat.ofNat 1)) (OfNat.ofNat 1)) n) →
+  False :=
+  _
+
+theorem DiscreteLaplacianExact.next_prev._proof_1_2 :
+  forall {n : Nat} (i : Fin n),
+  GT.gt (Fin.val i) (OfNat.ofNat 0) → Not
+      (Eq (HAdd.hAdd (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) (OfNat.ofNat 1)) (Fin.val i)) →
+  False :=
+  _
+
+theorem DiscreteLaplacianExact.next_val_lt :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i : Fin n),
+  LT.lt (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n → Eq (Fin.val (DiscreteLaplacianExact.next _ i))
+    (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) :=
+  _
+
+theorem DiscreteLaplacianExact.next_val_wrap :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i : Fin n),
+  Eq (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n → Eq (Fin.val (DiscreteLaplacianExact.next _ i)) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.prev._proof_1 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (i : Fin n),
+  LT.lt (HMod.hMod (HSub.hSub (HAdd.hAdd (Fin.val i) n) (OfNat.ofNat 1)) n) n) :=
+  _
+
+theorem DiscreteLaplacianExact.prev.congr_simp :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i i : Fin n),
+  Eq i i → Eq (DiscreteLaplacianExact.prev _ i) (DiscreteLaplacianExact.prev _ i) :=
+  _
+
+theorem DiscreteLaplacianExact.prev_next :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i : Fin n),
+  Eq (DiscreteLaplacianExact.prev _ (DiscreteLaplacianExact.next _ i)) i :=
+  _
+
+theorem DiscreteLaplacianExact.prev_next._proof_1_1 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (i : Fin n),
+  LT.lt (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n → Not
+      (Eq (HSub.hSub (HAdd.hAdd (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n) (OfNat.ofNat 1))
+        (HAdd.hAdd (Fin.val i) n)) →
+  False) :=
+  _
+
+theorem DiscreteLaplacianExact.prev_next._proof_1_2 :
+  forall {n : Nat} (i : Fin n),
+  LT.lt (Fin.val i) n → GE.ge (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n → Not
+      (Eq (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n) →
+  False :=
+  _
+
+theorem DiscreteLaplacianExact.prev_next._proof_1_3 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (i : Fin n),
+  LT.lt (Fin.val i) n → GE.ge (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n → Not
+      (Eq (Fin.val i) (HSub.hSub n (OfNat.ofNat 1))) →
+  False) :=
+  _
+
+theorem DiscreteLaplacianExact.prev_next._proof_1_4 :
+  forall {n : Nat} (i : Fin n),
+  LT.lt (Fin.val i) n → GE.ge (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) n → Eq (Fin.val i)
+      (HSub.hSub n (OfNat.ofNat 1)) →
+  Not (LT.lt (HSub.hSub n (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.prev_val_lt :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i : Fin n),
+  LT.lt (OfNat.ofNat 0) (Fin.val i) → Eq (Fin.val (DiscreteLaplacianExact.prev _ i))
+    (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) :=
+  _
+
+theorem DiscreteLaplacianExact.prev_val_lt._proof_1_1 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (i : Fin n),
+  LT.lt (OfNat.ofNat 0) (Fin.val i) → Not
+      (Eq (HSub.hSub (HAdd.hAdd (Fin.val i) n) (OfNat.ofNat 1))
+        (HAdd.hAdd (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n)) →
+  False) :=
+  _
+
+theorem DiscreteLaplacianExact.prev_val_lt._proof_1_2 :
+  forall {n : Nat} (i : Fin n),
+  LT.lt (OfNat.ofNat 0) (Fin.val i) → Eq (HSub.hSub (HAdd.hAdd (Fin.val i) n) (OfNat.ofNat 1))
+      (HAdd.hAdd (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n) →
+  Not (LT.lt (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.prev_val_wrap :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (i : Fin n),
+  Eq (Fin.val i) (OfNat.ofNat 0) → Eq (Fin.val (DiscreteLaplacianExact.prev _ i)) (HSub.hSub n (OfNat.ofNat 1)) :=
+  _
+
+theorem DiscreteLaplacianExact.prev_val_wrap._proof_1_1 :
+  forall {n : Nat}, LT.lt (OfNat.ofNat 0) n → Fin n → Not (LT.lt (HSub.hSub n (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem DiscreteLaplacianExact.secondDiff.eq_1 :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real) (i : Fin n),
+  Eq (DiscreteLaplacianExact.secondDiff _ u i)
+    (HAdd.hAdd (HSub.hSub (u (DiscreteLaplacianExact.next _ i)) (HMul.hMul (OfNat.ofNat 2) (u i)))
+      (u (DiscreteLaplacianExact.prev _ i))) :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_const :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (c : Real) (i : Fin n),
+  Eq (DiscreteLaplacianExact.secondDiff _ (fun (x._@.DiscreteLaplacianExact.853621930._hygCtx._hyg.32 : Fin n) => c) i)
+    (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_eq_delta :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real) (i : Fin n),
+  Eq (DiscreteLaplacianExact.secondDiff _ u i)
+    (HSub.hSub (DiscreteLaplacianExact.cyclicDelta _ u i)
+      (DiscreteLaplacianExact.cyclicDelta _ u (DiscreteLaplacianExact.prev _ i))) :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_zero_const :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real),
+  (forall (i : Fin n), Eq (DiscreteLaplacianExact.secondDiff _ u i) (OfNat.ofNat 0)) → (forall (i j : Fin n),
+  Eq (u i) (u j)) :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_zero_const._proof_1_2 :
+  forall {n : Nat} (k : Nat) (i : Fin n),
+  Eq (Fin.val i) (HAdd.hAdd k (OfNat.ofNat 1)) → Not (LT.lt (OfNat.ofNat 0) (Fin.val i)) → False :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_zero_const._proof_1_3 :
+  forall {n : Nat} (k : Nat) (i : Fin n),
+  Eq (Fin.val i) (HAdd.hAdd k (OfNat.ofNat 1)) → Not (LT.lt (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_zero_const._proof_1_4 :
+  forall {n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (k : Nat) (i : Fin n),
+  Eq (Fin.val i) (HAdd.hAdd k (OfNat.ofNat 1)) → (forall (hlt : LT.lt (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) n),
+  Eq (Fin.val (Fin.mk (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) _)) (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) → Not
+      (Eq (Fin.val (Fin.mk (HSub.hSub (Fin.val i) (OfNat.ofNat 1)) _)) k) →
+  False)) :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_zero_const._proof_1_5 :
+  forall {n : Nat}, LT.lt (OfNat.ofNat 0) n → Not (LT.lt (HSub.hSub n (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_zero_const._proof_1_6 :
+  forall {n : Nat}, LT.lt (OfNat.ofNat 0) n → Not (Eq (Nat.succ (HSub.hSub n (OfNat.ofNat 1))) n) → False :=
+  _
+
+theorem DiscreteLaplacianExact.secondDiff_zero_const._proof_1_7 :
+  forall {n : Nat}, LT.lt (OfNat.ofNat 0) n → Eq n (OfNat.ofNat 0) → False :=
+  _
+
+theorem DiscreteLaplacianExact.stencil_annihilates_const_iff.{u_1} :
+  forall {n : Nat} {κ : Type u_1} [inst._@.DiscreteLaplacianExact.2984934590._hygCtx._hyg.11 : Fintype κ],
+  LT.lt (OfNat.ofNat 0) n → (forall (offs : κ → Fin n) (w : κ → Real),
+  Iff (Eq (Finset.sum Finset.univ (fun (h : κ) => w h)) (OfNat.ofNat 0))
+    (forall (c : Real),
+    Fin n → Eq
+      (Finset.sum Finset.univ
+        (fun (j : κ) =>
+        HMul.hMul (w j) ((fun (x._@.DiscreteLaplacianExact.2984934590._hygCtx._hyg.83 : Fin n) => c) (offs j))))
+      (OfNat.ofNat 0))) :=
+  _
+
+theorem DiscreteLaplacianExact.stencil_const_mode_value.{u_1} :
+  forall {n : Nat} {κ : Type u_1} [inst._@.DiscreteLaplacianExact.496357032._hygCtx._hyg.11 : Fintype κ]
+    (offs : κ → Fin n) (w : κ → Real) (c : Real),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (j : κ) =>
+      HMul.hMul (w j) ((fun (x._@.DiscreteLaplacianExact.496357032._hygCtx._hyg.47 : Fin n) => c) (offs j))))
+    (HMul.hMul c (Finset.sum Finset.univ (fun (h : κ) => w h))) :=
+  _
+
+theorem DiscreteLaplacianExact.sum_next :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real),
+  Eq (Finset.sum Finset.univ (fun (i : Fin n) => u (DiscreteLaplacianExact.next _ i)))
+    (Finset.sum Finset.univ (fun (i : Fin n) => u i)) :=
+  _
+
+theorem DiscreteLaplacianExact.sum_prev :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real),
+  Eq (Finset.sum Finset.univ (fun (i : Fin n) => u (DiscreteLaplacianExact.prev _ i)))
+    (Finset.sum Finset.univ (fun (i : Fin n) => u i)) :=
+  _
+
+theorem DiscreteLaplacianExact.sum_secondDiff :
+  forall {n : Nat} (hn : LT.lt (OfNat.ofNat 0) n) (u : Fin n → Real),
+  Eq (Finset.sum Finset.univ (fun (i : Fin n) => DiscreteLaplacianExact.secondDiff _ u i)) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.symbol_eq_zero_iff (k : Real) :
+  Iff (Eq (HSub.hSub (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Real.cos k))) (OfNat.ofNat 0))
+    (Exists (fun (n : Int) => Eq (HMul.hMul (Int.cast n) (HMul.hMul (OfNat.ofNat 2) Real.pi)) k)) :=
+  _
+
+theorem DiscreteLaplacianExact.symbol_nonneg (k : Real) :
+  LE.le (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Real.cos k))) :=
+  _
+
+theorem DiscreteLaplacianExact.walk_gap_at_zero (theta eps : Real) (hθ : Ne theta (OfNat.ofNat 0))
+  (hε : Ne eps (OfNat.ofNat 0)) :
+  Ne (HDiv.hDiv theta eps) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.wrong_symbol_ne_zero (k : Real) :
+  Ne (HSub.hSub (OfNat.ofNat 4) (HMul.hMul (OfNat.ofNat 2) (Real.cos k))) (OfNat.ofNat 0) :=
+  _
+
+theorem DiscreteLaplacianExact.wrong_symbol_strictly_positive (k : Real) :
+  LE.le (OfNat.ofNat 2) (HSub.hSub (OfNat.ofNat 4) (HMul.hMul (OfNat.ofNat 2) (Real.cos k))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

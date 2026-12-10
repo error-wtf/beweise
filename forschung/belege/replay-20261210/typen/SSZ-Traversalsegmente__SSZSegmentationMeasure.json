@@ -1,0 +1,168 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.edge.eq_1",
+  "type": "∀ (n i : ℕ), SSZSegmentation.edge n i = ↑i / ↑n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.geo.eq_1",
+  "type": "∀ (a b t : ℝ), SSZSegmentation.geo a b t = Real.exp (Real.log a + (Real.log b - Real.log a) * t)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.geometric_limit",
+  "type": "∀ {a b m : ℝ},\n  0 < a →\n    a < b →\n      ∀ (e : ℝ → ℝ),\n        ContinuousOn e (Set.Icc a b) →\n          Filter.Tendsto (fun n => m * SSZSegmentation.midpoint (e ∘ SSZSegmentation.geo a b) n) Filter.atTop\n            (nhds (m / Real.log (b / a) * ∫ (r : ℝ) in a..b, e r / r))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZSegmentation.geometric_limit._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZSegmentation.geometric_limit._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZSegmentation.geometric_limit._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZSegmentation.geometric_limit._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZSegmentation.geometric_limit._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.geometric_limit._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZSegmentation.geometric_limit._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.linear_limit",
+  "type": "∀ {a b m : ℝ},\n  a < b →\n    ∀ (e : ℝ → ℝ),\n      ContinuousOn e (Set.Icc a b) →\n        Filter.Tendsto (fun n => m * SSZSegmentation.midpoint (e ∘ SSZSegmentation.lin a b) n) Filter.atTop\n          (nhds (m / (b - a) * ∫ (r : ℝ) in a..b, e r))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.mass_preserved",
+  "type": "∀ (m : ℝ) (n : ℕ), 0 < n → m * SSZSegmentation.midpoint (fun x => 1) n = m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.midpoint.eq_1",
+  "type": "∀ (f : ℝ → ℝ) (n : ℕ), SSZSegmentation.midpoint f n = ∑ i ∈ Finset.range n, f (SSZSegmentation.node n i) / ↑n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.midpoint_error_of_oscillation",
+  "type": "∀ (f : ℝ → ℝ) (n : ℕ),\n  0 < n →\n    ContinuousOn f (Set.Icc 0 1) →\n      ∀ (C : ℝ),\n        (∀ i < n,\n            ∀ t ∈ Set.Icc (SSZSegmentation.edge n i) (SSZSegmentation.edge n (i + 1)),\n              |f (SSZSegmentation.node n i) - f t| ≤ C) →\n          |SSZSegmentation.midpoint f n - ∫ (t : ℝ) in 0..1, f t| ≤ C"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.midpoint_tendsto",
+  "type": "∀ (f : ℝ → ℝ),\n  ContinuousOn f (Set.Icc 0 1) →\n    Filter.Tendsto (SSZSegmentation.midpoint f) Filter.atTop (nhds (∫ (t : ℝ) in 0..1, f t))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZSegmentation.node._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZSegmentation.node.eq_1",
+  "type": "∀ (n i : ℕ), SSZSegmentation.node n i = (↑i + 1 / 2) / ↑n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.SSZSegmentationMeasure.0.SSZSegmentation.cell",
+  "type": "∀ (n i : ℕ),\n  0 < n →\n    i < n →\n      0 ≤ SSZSegmentation.edge n i ∧\n        SSZSegmentation.edge n i ≤ SSZSegmentation.node n i ∧\n          SSZSegmentation.node n i ≤ SSZSegmentation.edge n (i + 1) ∧\n            SSZSegmentation.edge n (i + 1) ≤ 1 ∧ SSZSegmentation.edge n (i + 1) - SSZSegmentation.edge n i = 1 / ↑n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.SSZSegmentationMeasure.0.SSZSegmentation.geo_maps",
+  "type": "∀ {a b : ℝ}, 0 < a → a < b → Set.MapsTo (SSZSegmentation.geo a b) (Set.Icc 0 1) (Set.Icc a b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.SSZSegmentationMeasure.0.SSZSegmentation.lin_maps",
+  "type": "∀ {a b : ℝ}, a ≤ b → Set.MapsTo (SSZSegmentation.lin a b) (Set.Icc 0 1) (Set.Icc a b)"
+ }
+]

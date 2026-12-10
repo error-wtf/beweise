@@ -1,6 +1,7 @@
 # Freigabe-, Datenschutz- und Rechteprüfung
 
-Stand: 10. Dezember 2026, 13:32 Uhr (Ortszeit; Gitleaks-Lauf), ergänzt um 20:05 UTC (Entscheidung des Nutzers). Prüfung
+Stand: 10. Dezember 2026, 13:32 Uhr (Ortszeit; Gitleaks-Lauf), ergänzt um 20:05 UTC (Entscheidung des Nutzers) und um 22:15 UTC
+(veröffentlichte Stände, Abschnitt 5a). Prüfung
 durch ZCode vor jedem Push. Das Release-Tor ist rot (Berechtigungs-Vorprüfung: zwei nicht betretbare Ordner unter
 `/home/error/physics`); die Veröffentlichungsfragen waren offen (USR-02) und sind für den Push am Abend entschieden
 (Abschnitt 5).
@@ -90,6 +91,22 @@ Entscheidung vom 10.12.2026, 20:05 UTC (ZCode fragte vor dem ersten Push; Antwor
 Nicht Gegenstand der Entscheidung: Inhalt von `/home/error/physics` und `/mnt/data`, fremde Bestände ohne Lizenztext,
 Archive und extrahierte Textgrundlagen; sie bleiben unveröffentlicht. Ein bereits öffentliches Repo ist keine
 Pauschalfreigabe; jede neue Klasse von Inhalten wird vor dem Push erneut vorgelegt.
+
+### 5a. Veröffentlichte Stände am 10.12.2026
+
+Jeder Push ging als Schnellvorlauf auf `main` und den Forschungszweig; vor jedem Push lief Gitleaks ohne Fund, und seit
+21:50 UTC zusätzlich die Nachstellung des Runners (`tools/simulate_runner.sh`).
+
+| Push (UTC) | Stand | Inhalt gegenüber dem Stand davor |
+|---|---|---|
+| 20:08 | `eed68f4` | Erste Veröffentlichung des Abdeckungsaudits: Auditdateien mit wörtlichen Manuskriptzitaten, Gegenprüfungen, Berichte, Dossiers, Journal |
+| 20:40 | `09ec756` | Release-Tor auf Rechnern ohne örtliche Bestände, acht Gegenproben |
+| 21:38 | `433881e` | Audits D028, D033, D036, D037, D041; Gegenprüfungen D075, D076, D032, D033, D036; Zeilenzählung; Gegenprobe für alle Prüfläufe; README und Pflegeanleitung |
+| 22:00:27 | `8c1e12c` | Gegenprüfungen D037 und D041 eingetragen; Aufbauprüfung des Fassungsabgleichs; `tools/simulate_runner.sh`; Journal |
+
+Keiner dieser Stände enthält Manuskripte, Originalarbeiten, Archive, extrahierte Textgrundlagen oder Inhalte aus
+`/home/error/physics` und `/mnt/data`. Der Push von 21:38 UTC machte den Schritt „Gegenproben“ des Release-Tor-Workflows
+auf dem Runner rot (BLOCKERS BL-10); seit 22:02 UTC ist der Workflow wieder grün.
 
 ## 6. Wiederholung der Prüfung
 

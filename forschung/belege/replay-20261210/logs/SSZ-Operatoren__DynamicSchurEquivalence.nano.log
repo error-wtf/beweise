@@ -1,0 +1,155 @@
+theorem DynamicSchurEquivalence.G._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem DynamicSchurEquivalence.G.eq_1 :
+  Eq DynamicSchurEquivalence.G
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 2) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem DynamicSchurEquivalence.K.eq_1 : Eq DynamicSchurEquivalence.K (OfNat.ofNat 1) := _
+
+theorem DynamicSchurEquivalence.hiddenPencil.eq_1 (t : Real) :
+  Eq (DynamicSchurEquivalence.hiddenPencil t)
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (HSub.hSub t (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (HSub.hSub t (OfNat.ofNat 2)) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem DynamicSchurEquivalence.matrix_pencil_schur.{u_1 u_2 u_3} :
+  forall {m : Type u_1} {n : Type u_2} {«𝕜» : Type u_3}
+    [inst._@.DynamicSchurEquivalence.3490004596._hygCtx._hyg.5 : Fintype m]
+    [inst._@.DynamicSchurEquivalence.3490004596._hygCtx._hyg.8 : DecidableEq m]
+    [inst._@.DynamicSchurEquivalence.3490004596._hygCtx._hyg.11 : Fintype n]
+    [inst._@.DynamicSchurEquivalence.3490004596._hygCtx._hyg.14 : DecidableEq n]
+    [inst._@.DynamicSchurEquivalence.3490004596._hygCtx._hyg.17 : Field «𝕜»] (A : Matrix m m «𝕜»)
+    (B : Matrix m n «𝕜») (C : Matrix n m «𝕜») (D : Matrix n n «𝕜»),
+  Ne (Matrix.det D) (OfNat.ofNat 0) → Eq (Matrix.det (Matrix.fromBlocks A B C D))
+    (HMul.hMul (Matrix.det D) (Matrix.det (DynamicSchurEquivalence.reduced A B C D))) :=
+  _
+
+theorem DynamicSchurEquivalence.pencil.eq_1 (t : Real) :
+  Eq (DynamicSchurEquivalence.pencil t)
+    (HSub.hSub (HSMul.hSMul t DynamicSchurEquivalence.K) DynamicSchurEquivalence.G) :=
+  _
+
+theorem DynamicSchurEquivalence.pencil_det (t : Real) :
+  Eq (Matrix.det (DynamicSchurEquivalence.pencil t))
+    (HMul.hMul (HSub.hSub t (OfNat.ofNat 1)) (HSub.hSub t (OfNat.ofNat 3))) :=
+  _
+
+theorem DynamicSchurEquivalence.pivot.eq_1 (t : Real) :
+  Eq (DynamicSchurEquivalence.pivot t) (DynamicSchurEquivalence.pencil t (OfNat.ofNat 1) (OfNat.ofNat 1)) :=
+  _
+
+theorem DynamicSchurEquivalence.reconstruct_iff.{u_1 u_2 u_3} :
+  forall {m : Type u_1} {n : Type u_2} {«𝕜» : Type u_3}
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.5 : Fintype m]
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.11 : Fintype n]
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.14 : DecidableEq n]
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.17 : Field «𝕜»] (A : Matrix m m «𝕜»)
+    (B : Matrix m n «𝕜») (C : Matrix n m «𝕜») (D : Matrix n n «𝕜»),
+  Ne (Matrix.det D) (OfNat.ofNat 0) → (forall (x : m → «𝕜») (y : n → «𝕜»),
+  Iff
+    (And (Eq (HAdd.hAdd (Matrix.mulVec A x) (Matrix.mulVec B y)) (OfNat.ofNat 0))
+      (Eq (HAdd.hAdd (Matrix.mulVec C x) (Matrix.mulVec D y)) (OfNat.ofNat 0)))
+    (And (Eq (Matrix.mulVec (DynamicSchurEquivalence.reduced A B C D) x) (OfNat.ofNat 0))
+      (Eq y (Neg.neg (Matrix.mulVec (Inv.inv D) (Matrix.mulVec C x)))))) :=
+  _
+
+theorem DynamicSchurEquivalence.reconstruct_iff._abel_1_1.{u_1 u_2 u_3} :
+  forall {m : Type u_3} {n : Type u_1} {«𝕜» : Type u_2}
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.5 : Fintype m]
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.11 : Fintype n]
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.14 : DecidableEq n]
+    [inst._@.DynamicSchurEquivalence.2198062986._hygCtx._hyg.17 : Field «𝕜»] (C : Matrix n m «𝕜»)
+    (D : Matrix n n «𝕜») (x : m → «𝕜») (y : n → «𝕜»),
+  Eq y
+    (HSub.hSub (HAdd.hAdd (Matrix.mulVec (HMul.hMul (Inv.inv D) C) x) y) (Matrix.mulVec (HMul.hMul (Inv.inv D) C) x)) :=
+  _
+
+theorem DynamicSchurEquivalence.reduced.congr_simp.{u_1 u_2 u_3} :
+  forall {m : Type u_1} {n : Type u_2} {«𝕜» : Type u_3}
+    [inst._@.DynamicSchurEquivalence.3906423632._hygCtx._hyg.11 : Fintype n]
+    {inst._@.DynamicSchurEquivalence.3906423632._hygCtx._hyg.14 : DecidableEq n}
+    [inst._@.DynamicSchurEquivalence.3906423632._hygCtx._hyg.14 : DecidableEq n]
+    [inst._@.DynamicSchurEquivalence.3906423632._hygCtx._hyg.17 : Field «𝕜»] (A A : Matrix m m «𝕜»),
+  Eq A A → (forall (B B : Matrix m n «𝕜»),
+  Eq B B → (forall (C C : Matrix n m «𝕜»),
+  Eq C C → (forall (D D : Matrix n n «𝕜»),
+  Eq D D → m → m → Eq a._@._internal._hyg.0 a._@._internal._hyg.0 → m → m → Eq a._@._internal._hyg.0
+      a._@._internal._hyg.0 →
+  Eq (DynamicSchurEquivalence.reduced A B C D a._@._internal._hyg.0 a._@._internal._hyg.0)
+    (DynamicSchurEquivalence.reduced A B C D a._@._internal._hyg.0 a._@._internal._hyg.0)))) :=
+  _
+
+theorem DynamicSchurEquivalence.reduced.eq_1.{u_1 u_2 u_3} :
+  forall {m : Type u_1} {n : Type u_2} {«𝕜» : Type u_3}
+    [inst._@.DynamicSchurEquivalence.3906423632._hygCtx._hyg.11 : Fintype n]
+    [inst._@.DynamicSchurEquivalence.3906423632._hygCtx._hyg.14 : DecidableEq n]
+    [inst._@.DynamicSchurEquivalence.3906423632._hygCtx._hyg.17 : Field «𝕜»] (A : Matrix m m «𝕜»)
+    (B : Matrix m n «𝕜») (C : Matrix n m «𝕜») (D : Matrix n n «𝕜»),
+  Eq (DynamicSchurEquivalence.reduced A B C D) (HSub.hSub A (HMul.hMul (HMul.hMul B (Inv.inv D)) C)) :=
+  _
+
+theorem DynamicSchurEquivalence.scalarSchur._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem DynamicSchurEquivalence.scalarSchur.eq_1 (P : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) :
+  Eq (DynamicSchurEquivalence.scalarSchur P)
+    (HSub.hSub (P (OfNat.ofNat 0) (OfNat.ofNat 0))
+      (HMul.hMul (HMul.hMul (P (OfNat.ofNat 0) (OfNat.ofNat 1)) (Inv.inv (P (OfNat.ofNat 1) (OfNat.ofNat 1))))
+        (P (OfNat.ofNat 1) (OfNat.ofNat 0)))) :=
+  _
+
+theorem DynamicSchurEquivalence.scalar_rational_at_regular_pivot (t : Real) (h : Ne t (OfNat.ofNat 2)) :
+  And
+    (Eq (DynamicSchurEquivalence.scalarSchur (DynamicSchurEquivalence.pencil t))
+      (HSub.hSub (HSub.hSub t (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub t (OfNat.ofNat 2)))))
+    (Eq
+      (HMul.hMul (HSub.hSub t (OfNat.ofNat 2)) (DynamicSchurEquivalence.scalarSchur (DynamicSchurEquivalence.pencil t)))
+      (Matrix.det (DynamicSchurEquivalence.pencil t))) :=
+  _
+
+theorem DynamicSchurEquivalence.separateRoot.eq_1 :
+  Eq DynamicSchurEquivalence.separateRoot
+    (HDiv.hDiv (DynamicSchurEquivalence.scalarSchur DynamicSchurEquivalence.G)
+      (DynamicSchurEquivalence.scalarSchur DynamicSchurEquivalence.K)) :=
+  _
+
+theorem DynamicSchurEquivalence.singular_hidden_mode :
+  And (Eq (Matrix.det (DynamicSchurEquivalence.hiddenPencil (OfNat.ofNat 2))) (OfNat.ofNat 0))
+    (Eq
+      (Matrix.mulVec (DynamicSchurEquivalence.hiddenPencil (OfNat.ofNat 2))
+        (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))) (OfNat.ofNat 0)) :=
+  _
+
+theorem DynamicSchurEquivalence.singular_not_root :
+  And (Eq (DynamicSchurEquivalence.pivot (OfNat.ofNat 2)) (OfNat.ofNat 0))
+    (Ne (Matrix.det (DynamicSchurEquivalence.pencil (OfNat.ofNat 2))) (OfNat.ofNat 0)) :=
+  _
+
+theorem DynamicSchurEquivalence.spectral_equivalence_at_regular_pivot.{u_1 u_2 u_3} :
+  forall {m : Type u_1} {n : Type u_2} {«𝕜» : Type u_3}
+    [inst._@.DynamicSchurEquivalence.228336172._hygCtx._hyg.5 : Fintype m]
+    [inst._@.DynamicSchurEquivalence.228336172._hygCtx._hyg.8 : DecidableEq m]
+    [inst._@.DynamicSchurEquivalence.228336172._hygCtx._hyg.11 : Fintype n]
+    [inst._@.DynamicSchurEquivalence.228336172._hygCtx._hyg.14 : DecidableEq n]
+    [inst._@.DynamicSchurEquivalence.228336172._hygCtx._hyg.17 : Field «𝕜»] (A : Matrix m m «𝕜»)
+    (B : Matrix m n «𝕜») (C : Matrix n m «𝕜») (D : Matrix n n «𝕜»),
+  Ne (Matrix.det D) (OfNat.ofNat 0) → Iff (Eq (Matrix.det (Matrix.fromBlocks A B C D)) (OfNat.ofNat 0))
+    (Eq (Matrix.det (DynamicSchurEquivalence.reduced A B C D)) (OfNat.ofNat 0)) :=
+  _
+
+theorem DynamicSchurEquivalence.static_schur_not_spectral_equiv :
+  And (Eq DynamicSchurEquivalence.separateRoot (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+    (Ne (Matrix.det (DynamicSchurEquivalence.pencil DynamicSchurEquivalence.separateRoot)) (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

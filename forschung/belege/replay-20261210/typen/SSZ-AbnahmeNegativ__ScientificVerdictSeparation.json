@@ -1,0 +1,54 @@
+[
+ {
+  "axioms": [],
+  "name": "Audit.Claim.ofNat_ctorIdx",
+  "type": "∀ (x : Audit.Claim), Audit.Claim.ofNat x.ctorIdx = x"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.Claim.proved.sizeOf_spec",
+  "type": "sizeOf Audit.Claim.proved = 1"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.Claim.refuted.sizeOf_spec",
+  "type": "sizeOf Audit.Claim.refuted = 1"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.Claim.unresolved.sizeOf_spec",
+  "type": "sizeOf Audit.Claim.unresolved = 1"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.Verdict.mk.inj",
+  "type": "∀ {red : Bool} {observation : Audit.Outcome} {theoremState : Audit.Claim} {red_1 : Bool} {observation_1 : Audit.Outcome}\n  {theoremState_1 : Audit.Claim},\n  { red := red, observation := observation, theoremState := theoremState } =\n      { red := red_1, observation := observation_1, theoremState := theoremState_1 } →\n    red = red_1 ∧ observation = observation_1 ∧ theoremState = theoremState_1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Audit.Verdict.mk.injEq",
+  "type": "∀ (red : Bool) (observation : Audit.Outcome) (theoremState : Audit.Claim) (red_1 : Bool) (observation_1 : Audit.Outcome)\n  (theoremState_1 : Audit.Claim),\n  ({ red := red, observation := observation, theoremState := theoremState } =\n      { red := red_1, observation := observation_1, theoremState := theoremState_1 }) =\n    (red = red_1 ∧ observation = observation_1 ∧ theoremState = theoremState_1)"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.Verdict.mk.sizeOf_spec",
+  "type": "∀ (red : Bool) (observation : Audit.Outcome) (theoremState : Audit.Claim),\n  sizeOf { red := red, observation := observation, theoremState := theoremState } =\n    1 + sizeOf red + sizeOf observation + sizeOf theoremState"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.instDecidableEqClaim._proof_1",
+  "type": "∀ (x y : Audit.Claim), x.ctorIdx = y.ctorIdx → x = y"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.instDecidableEqClaim._proof_2",
+  "type": "∀ (x y : Audit.Claim), ¬x.ctorIdx = y.ctorIdx → x = y → False"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.successful_refutation",
+  "type": "∃ v, Audit.replay v = true ∧ v.theoremState = Audit.Claim.refuted"
+ }
+]

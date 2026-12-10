@@ -1,0 +1,45 @@
+theorem RHAuditProfileOrigin.bigT._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RHAuditProfileOrigin.bigT.eq_1 (Φ : Real → Real) (x : Real) :
+  Eq (RHAuditProfileOrigin.bigT Φ x)
+    (HDiv.hDiv
+      (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (deriv Φ x)) (deriv (deriv Φ) x)) (deriv (deriv (deriv Φ)) x))
+      (deriv (deriv Φ) x)) :=
+  _
+
+theorem RHAuditProfileOrigin.bigT_origin_zero :
+  forall {Φ : Real → Real},
+  (forall (x : Real), Eq (Φ (Neg.neg x)) (Φ x)) → Differentiable Real Φ → Differentiable Real (deriv Φ) →
+  Differentiable Real (deriv (deriv Φ)) → LT.lt (OfNat.ofNat 0) (deriv (deriv Φ) (OfNat.ofNat 0)) → And
+    (Eq (deriv Φ (OfNat.ofNat 0)) (OfNat.ofNat 0))
+    (And (Eq (deriv (deriv (deriv Φ)) (OfNat.ofNat 0)) (OfNat.ofNat 0))
+      (And (Eq (RHAuditProfileOrigin.bigT Φ (OfNat.ofNat 0)) (OfNat.ofNat 0))
+        (Ne (deriv (deriv Φ) (OfNat.ofNat 0)) (OfNat.ofNat 0)))) :=
+  _
+
+theorem RHAuditProfileOrigin.even_deriv_at_zero :
+  forall {g : Real → Real},
+  (forall (x : Real), Eq (g (Neg.neg x)) (g x)) → DifferentiableAt Real g (OfNat.ofNat 0) → Eq
+    (deriv g (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem RHAuditProfileOrigin.even_second_deriv :
+  forall {f : Real → Real},
+  (forall (x : Real), Eq (f (Neg.neg x)) (f x)) → Differentiable Real f → Differentiable Real (deriv f) →
+  (forall (x : Real),
+  Eq (deriv (deriv f) (Neg.neg x)) (deriv (deriv f) x)) :=
+  _
+
+theorem RHAuditProfileOrigin.profile_origin_odd_moments :
+  forall {Φ : Real → Real},
+  (forall (x : Real), Eq (Φ (Neg.neg x)) (Φ x)) → Differentiable Real Φ → Differentiable Real (deriv Φ) →
+  Differentiable Real (deriv (deriv Φ)) → And (Eq (deriv Φ (OfNat.ofNat 0)) (OfNat.ofNat 0))
+    (Eq (deriv (deriv (deriv Φ)) (OfNat.ofNat 0)) (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

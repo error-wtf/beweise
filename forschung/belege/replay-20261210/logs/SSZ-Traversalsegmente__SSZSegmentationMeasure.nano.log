@@ -1,0 +1,121 @@
+theorem SSZSegmentation.edge.eq_1 (n i : Nat) : Eq (SSZSegmentation.edge n i) (HDiv.hDiv (Nat.cast i) (Nat.cast n)) := _
+
+theorem SSZSegmentation.geo.eq_1 (a b t : Real) :
+  Eq (SSZSegmentation.geo a b t)
+    (Real.exp (HAdd.hAdd (Real.log a) (HMul.hMul (HSub.hSub (Real.log b) (Real.log a)) t))) :=
+  _
+
+theorem SSZSegmentation.geometric_limit :
+  forall {a b m : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → (forall (e : Real → Real),
+  ContinuousOn e (Set.Icc a b) → Filter.Tendsto
+    (fun (n : Nat) => HMul.hMul m (SSZSegmentation.midpoint (Function.comp e (SSZSegmentation.geo a b)) n)) Filter.atTop
+    (nhds
+      (HMul.hMul (HDiv.hDiv m (Real.log (HDiv.hDiv b a)))
+        (intervalIntegral (fun (r : Real) => HDiv.hDiv (e r) r) a b MeasureTheory.MeasureSpace.volume)))) :=
+  _
+
+theorem SSZSegmentation.geometric_limit._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZSegmentation.geometric_limit._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZSegmentation.geometric_limit._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZSegmentation.geometric_limit._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZSegmentation.geometric_limit._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZSegmentation.geometric_limit._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZSegmentation.geometric_limit._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZSegmentation.linear_limit :
+  forall {a b m : Real},
+  LT.lt a b → (forall (e : Real → Real),
+  ContinuousOn e (Set.Icc a b) → Filter.Tendsto
+    (fun (n : Nat) => HMul.hMul m (SSZSegmentation.midpoint (Function.comp e (SSZSegmentation.lin a b)) n)) Filter.atTop
+    (nhds
+      (HMul.hMul (HDiv.hDiv m (HSub.hSub b a))
+        (intervalIntegral (fun (x : Real) => e x) a b MeasureTheory.MeasureSpace.volume)))) :=
+  _
+
+theorem SSZSegmentation.mass_preserved (m : Real) (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) :
+  Eq
+    (HMul.hMul m
+      (SSZSegmentation.midpoint
+        (fun (x._@.Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus.354588245._hygCtx._hyg.198 : Real) =>
+        OfNat.ofNat 1) n)) m :=
+  _
+
+theorem SSZSegmentation.midpoint.eq_1 (f : Real → Real) (n : Nat) :
+  Eq (SSZSegmentation.midpoint f n)
+    (Finset.sum (Finset.range n) (fun (i : Nat) => HDiv.hDiv (f (SSZSegmentation.node n i)) (Nat.cast n))) :=
+  _
+
+theorem SSZSegmentation.midpoint_error_of_oscillation (f : Real → Real) (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n)
+  (hf : ContinuousOn f (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1))) (C : Real)
+  (osc :
+    (forall (i : Nat),
+    LT.lt i n → (forall (t : Real),
+    Membership.mem (Set.Icc (SSZSegmentation.edge n i) (SSZSegmentation.edge n (HAdd.hAdd i (OfNat.ofNat 1)))) t →
+    LE.le (abs (HSub.hSub (f (SSZSegmentation.node n i)) (f t))) C))) :
+  LE.le
+    (abs
+      (HSub.hSub (SSZSegmentation.midpoint f n)
+        (intervalIntegral (fun (x : Real) => f x) (OfNat.ofNat 0) (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume)))
+    C :=
+  _
+
+theorem SSZSegmentation.midpoint_tendsto (f : Real → Real)
+  (hf : ContinuousOn f (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1))) :
+  Filter.Tendsto (SSZSegmentation.midpoint f) Filter.atTop
+    (nhds
+      (intervalIntegral (fun (x : Real) => f x) (OfNat.ofNat 0) (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem SSZSegmentation.node._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZSegmentation.node.eq_1 (n i : Nat) :
+  Eq (SSZSegmentation.node n i)
+    (HDiv.hDiv (HAdd.hAdd (Nat.cast i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (Nat.cast n)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

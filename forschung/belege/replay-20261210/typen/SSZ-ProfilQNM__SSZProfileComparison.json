@@ -1,0 +1,65 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileComparison.directProfile.eq_1",
+  "type": "∀ (a r : ℝ), SSZProfileComparison.directProfile a r = 1 - Real.exp (-(a * r))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileComparison.direct_deriv",
+  "type": "∀ (a r : ℝ), HasDerivAt (SSZProfileComparison.directProfile a) (a * Real.exp (-(a * r))) r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileComparison.direct_increasing",
+  "type": "∀ (a : ℝ), 0 < a → StrictMono (SSZProfileComparison.directProfile a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileComparison.inverseProfile.eq_1",
+  "type": "∀ (a r : ℝ), SSZProfileComparison.inverseProfile a r = 1 - Real.exp (-(a / r))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileComparison.inverse_decreasing",
+  "type": "∀ (a : ℝ), 0 < a → StrictAntiOn (SSZProfileComparison.inverseProfile a) (Set.Ioi 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileComparison.same_iff_unit",
+  "type": "∀ (a x : ℝ), 0 < a → 0 < x → (SSZProfileComparison.inverseProfile a x = SSZProfileComparison.directProfile a x ↔ x = 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileComparison.wrong_gradient_positive",
+  "type": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < phi / rs * Real.exp (-(phi * rs / r))"
+ }
+]

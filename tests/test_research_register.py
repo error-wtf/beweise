@@ -89,7 +89,10 @@ class ResearchRegisterTests(unittest.TestCase):
             reg.verify_receipt(receipt, self.liste)
 
     def test_unregistered_lean_file_rejected(self):
-        eigene = next(r for r in self.receipt['module'] if not r['pfad'].startswith('forschung/'))['pfad']
+        # eine eigene Datei in einer unbeschränkten Quellwurzel ihrer Gruppe (in beschränkten Wurzeln gilt nur das `nur`-Verzeichnis)
+        wurzeln = {g['id']: [q['wurzel'] for q in g['quellen'] if not q.get('nur') and not q.get('ohne')] for g in self.liste['gruppen']}
+        eigene = next(r['pfad'] for r in self.receipt['module'] if not r['pfad'].startswith('forschung/')
+                      and any(r['pfad'].startswith(w + '/') for w in wurzeln.get(r['gruppe'], [])))
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             for row in self.receipt['module']:

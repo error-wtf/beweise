@@ -1,0 +1,83 @@
+theorem mason_geom_sum :
+  forall {n : Type 0} [inst._@.MasonResolvent.1638657540._hygCtx._hyg.3 : Fintype n]
+    [inst._@.MasonResolvent.1638657540._hygCtx._hyg.6 : DecidableEq n] (K : Matrix n n Real) (N : Nat),
+  Eq
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) K)
+      (Finset.sum (Finset.range (HAdd.hAdd N (OfNat.ofNat 1))) (fun (k : Nat) => HPow.hPow K k)))
+    (HSub.hSub (OfNat.ofNat 1) (HPow.hPow K (HAdd.hAdd N (OfNat.ofNat 1)))) :=
+  _
+
+theorem mason_geom_sum._abel_1_1 :
+  forall {n : Type 0} [inst._@.MasonResolvent.1638657540._hygCtx._hyg.3 : Fintype n]
+    [inst._@.MasonResolvent.1638657540._hygCtx._hyg.6 : DecidableEq n] (K : Matrix n n Real) (N : Nat),
+  Eq
+    (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HPow.hPow K (HAdd.hAdd N (OfNat.ofNat 1))))
+      (HSub.hSub (HPow.hPow K (HAdd.hAdd N (OfNat.ofNat 1))) (HPow.hPow K (HAdd.hAdd N (OfNat.ofNat 2)))))
+    (HSub.hSub (OfNat.ofNat 1) (HPow.hPow K (HAdd.hAdd (HAdd.hAdd N (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :=
+  _
+
+theorem mason_instance_two_thirds :
+  Eq
+    (HSMul.hSMul (OfNat.ofNat 15)
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 5) Matrix.vecEmpty)
+          (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty) Matrix.vecEmpty))))
+    (HMul.hMul
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 5) (Matrix.vecCons (Neg.neg (OfNat.ofNat 5)) Matrix.vecEmpty))
+          (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+            Matrix.vecEmpty)))
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 10) Matrix.vecEmpty)
+          (Matrix.vecCons (Matrix.vecCons (Neg.neg (OfNat.ofNat 5)) Matrix.vecEmpty) Matrix.vecEmpty)))) :=
+  _
+
+theorem mason_nilpotent_inverse :
+  forall {n : Type 0} [inst._@.MasonResolvent.1437926738._hygCtx._hyg.3 : Fintype n]
+    [inst._@.MasonResolvent.1437926738._hygCtx._hyg.6 : DecidableEq n] (K : Matrix n n Real) (N : Nat),
+  Eq (HPow.hPow K (HAdd.hAdd N (OfNat.ofNat 1))) (OfNat.ofNat 0) → Eq
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) K)
+      (Finset.sum (Finset.range (HAdd.hAdd N (OfNat.ofNat 1))) (fun (k : Nat) => HPow.hPow K k))) (OfNat.ofNat 1) :=
+  _
+
+theorem mason_two_kernel (a b c d f₁ f₂ : Real) :
+  Eq
+    (HSMul.hSMul (HSub.hSub (HMul.hMul a d) (HMul.hMul b c))
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons f₁ Matrix.vecEmpty)
+          (Matrix.vecCons (Matrix.vecCons f₂ Matrix.vecEmpty) Matrix.vecEmpty))))
+    (HMul.hMul
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty))
+          (Matrix.vecCons (Matrix.vecCons c (Matrix.vecCons d Matrix.vecEmpty)) Matrix.vecEmpty)))
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons (HSub.hSub (HMul.hMul d f₁) (HMul.hMul b f₂)) Matrix.vecEmpty)
+          (Matrix.vecCons (Matrix.vecCons (HSub.hSub (HMul.hMul a f₂) (HMul.hMul c f₁)) Matrix.vecEmpty)
+            Matrix.vecEmpty)))) :=
+  _
+
+theorem ssz_block_kernel (b v w R₁ R₂ : Real) :
+  Eq
+    (HSMul.hSMul (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 4) b) w) (HMul.hMul v v))
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons R₁ Matrix.vecEmpty)
+          (Matrix.vecCons (Matrix.vecCons R₂ Matrix.vecEmpty) Matrix.vecEmpty))))
+    (HMul.hMul
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons (Matrix.vecCons (HMul.hMul (OfNat.ofNat 2) b) (Matrix.vecCons v Matrix.vecEmpty))
+          (Matrix.vecCons (Matrix.vecCons v (Matrix.vecCons (HMul.hMul (OfNat.ofNat 2) w) Matrix.vecEmpty))
+            Matrix.vecEmpty)))
+      (DFunLike.coe Matrix.of
+        (Matrix.vecCons
+          (Matrix.vecCons (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 2) w) R₁) (HMul.hMul v R₂)) Matrix.vecEmpty)
+          (Matrix.vecCons
+            (Matrix.vecCons (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) R₂) (HMul.hMul v R₁))
+              Matrix.vecEmpty) Matrix.vecEmpty)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

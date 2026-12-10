@@ -1,0 +1,126 @@
+theorem GRes.mk.inj :
+  forall {status : GStatus} {treeState : Option Nat} {status : GStatus} {treeState : Option Nat},
+  Eq (GRes.mk status treeState) (GRes.mk status treeState) → And (Eq status status) (Eq treeState treeState) :=
+  _
+
+theorem GRes.mk.injEq (status : GStatus) (treeState : Option Nat) (status : GStatus) (treeState : Option Nat) :
+  Eq (Eq (GRes.mk status treeState) (GRes.mk status treeState)) (And (Eq status status) (Eq treeState treeState)) :=
+  _
+
+theorem GRes.mk.sizeOf_spec (status : GStatus) (treeState : Option Nat) :
+  Eq (SizeOf.sizeOf (GRes.mk status treeState))
+    (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf status)) (SizeOf.sizeOf treeState)) :=
+  _
+
+theorem GStatus.fail.sizeOf_spec : Eq (SizeOf.sizeOf GStatus.fail) (OfNat.ofNat 1) := _
+
+theorem GStatus.pass.sizeOf_spec : Eq (SizeOf.sizeOf GStatus.pass) (OfNat.ofNat 1) := _
+
+theorem GStatus.unknown.sizeOf_spec : Eq (SizeOf.sizeOf GStatus.unknown) (OfNat.ofNat 1) := _
+
+theorem closurePass.eq_1 (declared : String → Bool) (ids : List String) (deps : String → List String)
+  (results : String → Option GRes) (tree : Nat) :
+  Eq (closurePass declared ids deps results tree)
+    (Bool.and (List.all ids declared)
+      (List.all ids (fun (g : String) => Bool.not (gateVerdict declared deps results tree g)))) :=
+  _
+
+theorem closure_pass_implies_genuine :
+  forall {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat}
+    {g : String} {ids : List String},
+  Eq (closurePass declared ids deps results tree) Bool.true → Membership.mem ids g → Exists
+    (fun (t : Nat) => And (Eq (results g) (Option.some (GRes.mk GStatus.pass (Option.some t)))) (Eq t tree)) :=
+  _
+
+theorem depBlocked.eq_1 (declared : String → Bool) (deps : String → List String) (results : String → Option GRes)
+  (tree : Nat) (g : String) :
+  Eq (depBlocked declared deps results tree g)
+    (List.any (deps g)
+      (fun (d : String) =>
+      Bool.or (Bool.not (declared d))
+        (depBlocked.match_1 (fun (x._@.ClosureEvaluatorSoundness.131185261._hygCtx._hyg.40 : Option GRes) => Bool)
+          (results d) (fun (_ : Unit) => Bool.true)
+          (fun (dr : GRes) => gateBlocked (GRes.status dr) (GRes.treeState dr) tree)))) :=
+  _
+
+theorem dep_fail_blocks :
+  forall {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat}
+    {g d : String},
+  Eq (results g) (Option.some (GRes.mk GStatus.pass (Option.some tree))) → Eq (deps g) (List.cons d List.nil) → Eq
+      (declared d) Bool.true →
+  Eq (results d) (Option.some (GRes.mk GStatus.fail Option.none)) → Eq (gateVerdict declared deps results tree g)
+    Bool.true :=
+  _
+
+theorem gateBlocked.eq_1 (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12 t : Nat) :
+  Eq (gateBlocked GStatus.pass (Option.some t) x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12)
+    (bne t x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12) :=
+  _
+
+theorem gateBlocked.eq_2 (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12 : Nat) :
+  Eq (gateBlocked GStatus.pass Option.none x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12) Bool.true :=
+  _
+
+theorem gateBlocked.eq_3 (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.11 : Option Nat)
+  (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12 : Nat) :
+  Eq
+    (gateBlocked GStatus.fail x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.11
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12) Bool.true :=
+  _
+
+theorem gateBlocked.eq_4 (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.11 : Option Nat)
+  (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12 : Nat) :
+  Eq
+    (gateBlocked GStatus.unknown x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.11
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.12) Bool.true :=
+  _
+
+theorem gateVerdict.eq_1 (declared : String → Bool) (deps : String → List String) (results : String → Option GRes)
+  (tree : Nat) (g : String) :
+  Eq (gateVerdict declared deps results tree g)
+    (depBlocked.match_1 (fun (x._@.ClosureEvaluatorSoundness.131185261._hygCtx._hyg.40 : Option GRes) => Bool)
+      (results g) (fun (_ : Unit) => Bool.true)
+      (fun (r : GRes) =>
+      Bool.or (gateBlocked (GRes.status r) (GRes.treeState r) tree) (depBlocked declared deps results tree g))) :=
+  _
+
+theorem missing_result_blocks :
+  forall {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat}
+    {g : String},
+  Eq (results g) Option.none → Eq (gateVerdict declared deps results tree g) Bool.true :=
+  _
+
+theorem missing_result_breaks_closure :
+  forall {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat}
+    {g : String} {ids : List String},
+  Eq (results g) Option.none → Membership.mem ids g → Eq (closurePass declared ids deps results tree) Bool.true →
+  False :=
+  _
+
+theorem stale_evidence_blocks :
+  forall {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {g : String},
+  Eq (results g) (Option.some (GRes.mk GStatus.pass (Option.some (OfNat.ofNat 5)))) → Eq
+    (gateVerdict declared deps results (OfNat.ofNat 7) g) Bool.true :=
+  _
+
+theorem undeclared_dep_blocks :
+  forall {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {g d : String},
+  Eq (results g) (Option.some (GRes.mk GStatus.pass (Option.some (OfNat.ofNat 5)))) → Eq (deps g)
+      (List.cons d List.nil) →
+  Eq (declared d) Bool.false → Eq (results d) Option.none → Eq (gateVerdict declared deps results (OfNat.ofNat 5) g)
+    Bool.true :=
+  _
+
+theorem unknown_blocks :
+  forall {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat}
+    {g : String} {ts : Option Nat},
+  Eq (results g) (Option.some (GRes.mk GStatus.unknown ts)) → Eq (gateVerdict declared deps results tree g)
+    Bool.true :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

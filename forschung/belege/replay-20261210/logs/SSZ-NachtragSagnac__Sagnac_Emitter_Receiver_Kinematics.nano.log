@@ -1,0 +1,57 @@
+theorem SagnacKinematics.coordinate_delay :
+  forall {L c v tp tm : Real},
+  LT.lt (OfNat.ofNat 0) L → LT.lt (Neg.neg c) v → LT.lt v c → SagnacKinematics.FirstReturn L (HSub.hSub c v)
+      tp →
+  SagnacKinematics.FirstReturn L (HAdd.hAdd c v) tm → Eq (HSub.hSub tp tm)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) L) v)
+      (HSub.hSub (HPow.hPow c (OfNat.ofNat 2)) (HPow.hPow v (OfNat.ofNat 2)))) :=
+  _
+
+theorem SagnacKinematics.detector_delay :
+  forall {L c v tp tm : Real},
+  LT.lt (OfNat.ofNat 0) L → LT.lt (Neg.neg c) v → LT.lt v c → SagnacKinematics.FirstReturn L (HSub.hSub c v)
+      tp →
+  SagnacKinematics.FirstReturn L (HAdd.hAdd c v) tm → Eq
+    (HMul.hMul (SagnacKinematics.detectorFactor c v) (HSub.hSub tp tm))
+    (HMul.hMul (SagnacKinematics.detectorFactor c v)
+      (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) L) v)
+        (HSub.hSub (HPow.hPow c (OfNat.ofNat 2)) (HPow.hPow v (OfNat.ofNat 2))))) :=
+  _
+
+theorem SagnacKinematics.first_return :
+  forall {L speed : Real},
+  LT.lt (OfNat.ofNat 0) L → LT.lt (OfNat.ofNat 0) speed → SagnacKinematics.FirstReturn L speed
+    (HDiv.hDiv L speed) :=
+  _
+
+theorem SagnacKinematics.first_return._proof_1_1 (n : Int) (hn0' : LT.lt (OfNat.ofNat 0) n)
+  (a._@._internal.0.Sagnac_Emitter_Receiver_Kinematics.1057499235._hygCtx._hyg.189 : Not (LE.le (OfNat.ofNat 1) n)) :
+  False :=
+  _
+
+theorem SagnacKinematics.first_return_eq :
+  forall {L speed t : Real},
+  LT.lt (OfNat.ofNat 0) L → LT.lt (OfNat.ofNat 0) speed → SagnacKinematics.FirstReturn L speed t → Eq t
+    (HDiv.hDiv L speed) :=
+  _
+
+theorem SagnacKinematics.first_returns :
+  forall {L c v : Real},
+  LT.lt (OfNat.ofNat 0) L → LT.lt (Neg.neg c) v → LT.lt v c → And
+    (SagnacKinematics.FirstReturn L (HSub.hSub c v) (HDiv.hDiv L (HSub.hSub c v)))
+    (SagnacKinematics.FirstReturn L (HAdd.hAdd c v) (HDiv.hDiv L (HAdd.hAdd c v))) :=
+  _
+
+theorem SagnacKinematics.tangent_ray_not_on_ring :
+  forall {c t : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) t → (forall (R : Real),
+  Ne (HAdd.hAdd (HPow.hPow R (OfNat.ofNat 2)) (HPow.hPow (HMul.hMul c t) (OfNat.ofNat 2)))
+    (HPow.hPow R (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

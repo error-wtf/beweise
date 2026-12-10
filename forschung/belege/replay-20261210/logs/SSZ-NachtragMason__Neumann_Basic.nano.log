@@ -1,0 +1,106 @@
+theorem Neumann.hasSum_neumann.{u_1} :
+  forall {R : Type u_1} [inst._@.Neumann.Basic.3341845141._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.Neumann.Basic.3341845141._hygCtx._hyg.6 : CompleteSpace R] {a : R},
+  LT.lt (Norm.norm a) (OfNat.ofNat 1) → HasSum (fun (n : Nat) => HPow.hPow a n)
+    (Ring.inverse (HSub.hSub (OfNat.ofNat 1) a)) (SummationFilter.unconditional Nat) :=
+  _
+
+theorem Neumann.isUnit_one_sub_neumann.{u_1} :
+  forall {R : Type u_1} [inst._@.Neumann.Basic.1400803952._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.Neumann.Basic.1400803952._hygCtx._hyg.6 : CompleteSpace R] {a : R},
+  LT.lt (Norm.norm a) (OfNat.ofNat 1) → IsUnit (HSub.hSub (OfNat.ofNat 1) a) :=
+  _
+
+theorem Neumann.matrixCompleteSpaceFin2 : CompleteSpace (Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) := _
+
+theorem Neumann.matrixNorm_submultiplicative (A B : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) :
+  LE.le (Norm.norm (HMul.hMul A B)) (HMul.hMul (Norm.norm A) (Norm.norm B)) :=
+  _
+
+theorem Neumann.mul_one_sub_tsum_neumann.{u_1} :
+  forall {R : Type u_1} [inst._@.Neumann.Basic.1365836982._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.Neumann.Basic.1365836982._hygCtx._hyg.6 : CompleteSpace R] {a : R},
+  LT.lt (Norm.norm a) (OfNat.ofNat 1) → Eq
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) a)
+      (tsum (fun (n : Nat) => HPow.hPow a n) (SummationFilter.unconditional Nat))) (OfNat.ofNat 1) :=
+  _
+
+theorem Neumann.neumannMatrix._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem Neumann.neumannMatrix_hasSum :
+  HasSum (fun (n : Nat) => HPow.hPow Neumann.neumannMatrix n)
+    (Ring.inverse (HSub.hSub (OfNat.ofNat 1) Neumann.neumannMatrix)) (SummationFilter.unconditional Nat) :=
+  _
+
+theorem Neumann.neumannMatrix_left :
+  Eq
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) Neumann.neumannMatrix)
+      (tsum (fun (n : Nat) => HPow.hPow Neumann.neumannMatrix n) (SummationFilter.unconditional Nat)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem Neumann.neumannMatrix_norm_eq_opNorm :
+  Eq (Norm.norm Neumann.neumannMatrix) (Norm.norm (DFunLike.coe Matrix.toEuclideanCLM Neumann.neumannMatrix)) :=
+  _
+
+theorem Neumann.neumannMatrix_pow_ne_zero (n : Nat) : Ne (HPow.hPow Neumann.neumannMatrix n) (OfNat.ofNat 0) := _
+
+theorem Neumann.neumannMatrix_right :
+  Eq
+    (HMul.hMul (tsum (fun (n : Nat) => HPow.hPow Neumann.neumannMatrix n) (SummationFilter.unconditional Nat))
+      (HSub.hSub (OfNat.ofNat 1) Neumann.neumannMatrix)) (OfNat.ofNat 1) :=
+  _
+
+theorem Neumann.neumann_series.{u_1} :
+  forall {R : Type u_1} [inst._@.Neumann.Basic.1816277570._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.Neumann.Basic.1816277570._hygCtx._hyg.6 : CompleteSpace R] {a : R},
+  LT.lt (Norm.norm a) (OfNat.ofNat 1) → And
+    (HasSum (fun (n : Nat) => HPow.hPow a n) (Ring.inverse (HSub.hSub (OfNat.ofNat 1) a))
+      (SummationFilter.unconditional Nat))
+    (And
+      (Eq
+        (HMul.hMul (HSub.hSub (OfNat.ofNat 1) a)
+          (tsum (fun (n : Nat) => HPow.hPow a n) (SummationFilter.unconditional Nat))) (OfNat.ofNat 1))
+      (Eq
+        (HMul.hMul (tsum (fun (n : Nat) => HPow.hPow a n) (SummationFilter.unconditional Nat))
+          (HSub.hSub (OfNat.ofNat 1) a)) (OfNat.ofNat 1))) :=
+  _
+
+theorem Neumann.norm_neumannMatrix_lt_one : LT.lt (Norm.norm Neumann.neumannMatrix) (OfNat.ofNat 1) := _
+
+theorem Neumann.real_half_hasSum :
+  HasSum (fun (n : Nat) => HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n) (OfNat.ofNat 2)
+    (SummationFilter.unconditional Nat) :=
+  _
+
+theorem Neumann.real_half_pow_ne_zero (n : Nat) :
+  Ne (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n) (OfNat.ofNat 0) :=
+  _
+
+theorem Neumann.real_half_tsum :
+  Eq
+    (tsum (fun (n : Nat) => HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n)
+      (SummationFilter.unconditional Nat)) (OfNat.ofNat 2) :=
+  _
+
+theorem Neumann.tsum_neumann.{u_1} :
+  forall {R : Type u_1} [inst._@.Neumann.Basic.2271226970._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.Neumann.Basic.2271226970._hygCtx._hyg.6 : CompleteSpace R] {a : R},
+  LT.lt (Norm.norm a) (OfNat.ofNat 1) → Eq (tsum (fun (n : Nat) => HPow.hPow a n) (SummationFilter.unconditional Nat))
+    (Ring.inverse (HSub.hSub (OfNat.ofNat 1) a)) :=
+  _
+
+theorem Neumann.tsum_neumann_mul_one_sub.{u_1} :
+  forall {R : Type u_1} [inst._@.Neumann.Basic.1522027470._hygCtx._hyg.3 : NormedRing R]
+    [inst._@.Neumann.Basic.1522027470._hygCtx._hyg.6 : CompleteSpace R] {a : R},
+  LT.lt (Norm.norm a) (OfNat.ofNat 1) → Eq
+    (HMul.hMul (tsum (fun (n : Nat) => HPow.hPow a n) (SummationFilter.unconditional Nat))
+      (HSub.hSub (OfNat.ofNat 1) a)) (OfNat.ofNat 1) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

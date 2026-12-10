@@ -309,7 +309,8 @@ def zaehlungen(q, module, gruppen, ssz):
           '| 1 (10.12., vormittags; nur `forschung/` und Mathverify-Schnappschuss) | 14 | 108 | 1903 | 950 | 1880 |',
           '| 2 (10.12.; eigene Quellsätze und vier verwandte Beweise) | 17 | 175 | 2586 | 1258 | 2444 |',
           '| 3 (10.12.; Sammeldateien der Fassungen v1 bis v11) | 18 | 185 | 2586 | 1258 | 2444 |',
-          f'| 4 (10.12.; neuntes Ziel im Tor) – dieser Lauf | {z["gruppen"]} | {z["module"]} | {z["theoreme"]} | {z["quelldatei_saetze"]} | {z["nanoda"]} |', '',
+          '| 4 bis 11 (10.12.; neuntes Ziel im Tor, Torkontrollen, kommentarbewusstes Replay-Werkzeug) | 18 | 185 | 2586 | 1258 | 2444 |',
+          f'| 12 (10.12.; Arbeitsfassungen, Nachträge und Prüfstücke erfasst) – dieser Lauf | {z["gruppen"]} | {z["module"]} | {z["theoreme"]} | {z["quelldatei_saetze"]} | {z["nanoda"]} |', '',
           'Die Differenzen sind Zuwächse an Quelltext bei unveränderter Zählweise. 1903 − 1880 = 23 war die Zahl privater Sätze des '
           'ersten Laufs; 113 war die Zahl geführter Dateien und 108 die Zahl gezählter Module (der Unterschied: Basismodule, Tor, Ausnahme).', '',
           '## Was keine dieser Zahlen sagt', '',

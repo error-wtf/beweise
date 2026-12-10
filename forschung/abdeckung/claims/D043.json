@@ -1,0 +1,871 @@
+{
+ "schema_version": 1,
+ "einheit": "D043",
+ "titel": "Original: Local Lorentz Invariance and Frame Dragging",
+ "quelle": {
+  "text": "/home/error/.local/share/ssz-abdeckung/2026-12-10/texte/pdf/D043__ATransformation-BasedDefinitionofLocalLorentzInvarianceandItsConnectiontoFrameDragging.pdf.txt",
+  "sha256": "84cf00db3b8e5b68ae3478d88e0ab671c2c7fabd025f2fa0308f2afd104f52a8"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T22:11:44Z",
+  "bemerkung": "PDF (6 Seiten) zusaetzlich fuer die Mathematik im Satzbild ausgewertet. Alle vier Lean-Quelltexte der Gruppe SSZ-Verwandt vollstaendig gelesen (FLRWLapseEquivalence.lean, RadialSchrodingerTransform.lean, FrequencyLoopNoGo.lean, RindlerFrequencyCounterexample.lean). Das Manuskript enthaelt keine ausgefuehrte Herleitung; alle beweisfaehigen Behauptungen sind daher OPEN, keine Aussage ist PROVEN_ANALYTIC. Einziger Lean-Bezug der Gruppe: RindlerFrequencyCounterexample.minkowski_pullback_coefficients, in C005 als Instanz (WEAKER) der definierenden Lorentzbedingung zugeordnet."
+ },
+ "claims": [
+  {
+   "id": "D043-C001",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 10,
+    "zeile_bis": 22,
+    "marke": "Abstract"
+   },
+   "zitat": "We develop a transformation-based formulation of local Lorentz invariance in which the decisive criterion is not geometric flatness but the equality between the local Lorentz transformation in General Relativity and its counterpart in Special Relativity. When this equality holds, a local frame behaves inertially; when it fails, rotational effects arise. In this picture, frame dragging appears as a direct consequence of a mismatch between the GR and SR transformation structures, independent of",
+   "aussage": "Zusammenfassung des Programms: lokales Lorentz-Invarianz werde transformationsbasiert formuliert; entscheidend sei nicht geometrische Flachheit, sondern die Gleichheit der lokalen Lorentztransformation der GR mit der der SR; gelte die Gleichheit, verhalte sich ein lokales System inertial, andernfalls entstünden Rotationseffekte; Frame Dragging sei direkte Folge der Diskrepanz der GR- und SR-Transformationsstrukturen, unabhängig davon, ob Materie rotiert; das Rahmenwerk umfasse den Sagnac-Effekt als Flachraumzeit-Analogon und integriere sich mit SSZ-Modellen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Zusammenfassender Programm- und Deutungssatz des Abstracts ohne eigene Herleitung; die substanziellen Aussagen sind im Haupttext erfasst (C003, C008-C014, C025-C034).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die zusammengefassten Phaenomene (Frame Dragging in rotierenden Raumzeiten, Sagnac-Asymmetrie ohne Kruemmung) entsprechen der etablierten GR/SR-Sicht; Vergleichsgroessen: Kerr-Metrik, Standard-Sagnac-Laufzeitdifferenz.",
+   "seite": 1,
+   "aenderungen": [
+    {
+     "feld": "fundstelle",
+     "bisher": {
+      "zeile_von": 10,
+      "zeile_bis": 14,
+      "marke": "Abstract"
+     },
+     "laut_gegenpruefung_bisher": {
+      "zeile_von": 10,
+      "zeile_bis": 14,
+      "marke": "Abstract"
+     },
+     "jetzt": {
+      "zeile_von": 10,
+      "zeile_bis": 22,
+      "marke": "Abstract"
+     },
+     "herkunft": "forschung/abdeckung/gegenpruefung/D043.json (Gegenprüfer, 2026-12-10T22:23:54Z)",
+     "quelle": "Textgrundlage Zeilen 15-22 (Abstract-Fortsetzung: \"whether matter itself undergoes physical rotation\" Z.15; \"The framework accommodates the Sagnac effect as the flat-spacetime analogue\" Z.17-18; \"integrates naturally with segmented-spacetime models (SSZ)\" Z.19-20)",
+     "grund": "Zitat und Aussage sind korrekt, aber die Aussage fasst Abstract-Inhalte zusammen, die ausserhalb der genannten Zeilen liegen (\"whether matter itself undergoes physical rotation\" Zeile 15, Sagnac als Flachraumzeit-Analogon Zeilen 17-19, SSZ-Integration Zeilen 19-22). Die Fundstelle muss die Aussage abdecken; das Zitat bleibt innerhalb der erweiterten Fundstelle."
+    }
+   ]
+  },
+  {
+   "id": "D043-C002",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 1, Einordnung der Literatur"
+   },
+   "zitat": "Local Lorentz invariance in the literature is usually formulated geometrically: Any sufficiently small region of a curved spacetime can be approximated by a Minkowski tangent space.",
+   "aussage": "Einordnungssatz: Lokale Lorentz-Invarianz werde in der Literatur ueblicherweise geometrisch formuliert, naemlich als die Aussage, dass jede hinreichend kleine Region einer gekruemmten Raumzeit durch einen Minkowski-Tangentialraum approximiert werden kann.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Einordnungs- und Kontextsatz ohne eigene Herleitung; die etablierte Formulierung wird zitiert, nicht abgeleitet.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die etablierte geometrische Formulierung lokaler Flachheit (Minkowski-Tangentialraum, Aequivalenzprinzip; im Manuskript mit Carroll [2] referenziert).",
+   "seite": 1
+  },
+  {
+   "id": "D043-C003",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 1, vorgeschlagene Definition"
+   },
+   "zitat": "We propose an alternative formulation: Local Lorentz invariance is present exactly when the local Lorentz transformation derived from GR is identical to the Lorentz transformation of SR.",
+   "aussage": "Definition (Vorschlag): Lokale Lorentz-Invarianz liegt genau dann vor, wenn die aus der GR gewonnene lokale Lorentztransformation identisch mit der Lorentztransformation der SR ist (exactly when).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festlegende Definition des Manuskripts, keines Beweises beduerftig; ihr physikalisches Verhaeltnis zur etablierten Verwendungsweise des Begriffs wird erst in C010/C013 deutbar.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "LTGR(l) und LTSR sind in Lean (Gruppe SSZ-Verwandt) nicht als Objekte definiert; eine Formalisierung muesste beide Transformationen (Tetradabbildung der GR, Lorentzgruppe der SR) definieren und den Gleichheitsbegriff festlegen.",
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 1
+  },
+  {
+   "id": "D043-C004",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 43,
+    "zeile_bis": 44,
+    "marke": "Abschnitt 1, Bewertung der Definition"
+   },
+   "zitat": "This definition is operational, mathematically transparent and offers a direct way to characterize the onset of rotational or twisting effects in strong gravitational fields.",
+   "aussage": "Bewertungssatz: Diese Definition sei operational, mathematisch transparent und biete einen direkten Weg, den Einsatz von Rotations- oder Verdrehungseffekten in starken Gravitationsfeldern zu charakterisieren.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Bewertungs- und Programmssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 1
+  },
+  {
+   "id": "D043-C005",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 53,
+    "zeile_bis": 60,
+    "marke": "Abschnitt 2.1, Lorentztransformationen der SR"
+   },
+   "zitat": "In flat spacetime, Lorentz transformations [1,2] satisfy: 𝜇 𝑥 ′𝜇 = Λ 𝜈 𝑥 𝜈 with Λ𝑇 𝜂 Λ = 𝜂.",
+   "aussage": "Definition/Charakterisierung (mit [1,2] referenziert): Lorentztransformationen in flacher Raumzeit haben die Form x'^mu = Lambda^mu_nu x^nu mit der Bedingung Lambda^T eta Lambda = eta (Pseudo-Orthogonalitaet bzgl. der Minkowskimetric eta).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definierende Eigenschaft der Lorentztransformationen (Pseudo-Orthogonalitaet), als bekannt mit [1,2] zitiert; im Manuskript nicht hergeleitet und als Definition keines Beweises beduerftig.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "RindlerFrequencyCounterexample.minkowski_pullback_coefficients",
+     "beziehung": "WEAKER",
+     "erklaerung": "Instanz derselben definierenden Eigenschaft: Lean beweist fuer eine konkrete hyperbolische (Rindler-artige) Karte in 1+1 Dimensionen die Erhaltung der Minkowski-Quadratform, also Lambda^T eta Lambda = eta fuer diese eine Matrixfamilie. Die allgemeine Charakterisierung aller Lorentztransformationen durch Lambda^T eta Lambda = eta (4 Dimensionen, SR-Metrik) wird in der Gruppe nicht formalisiert; daher WEAKER (Instanzbeispiel), nicht EXACT."
+    }
+   ],
+   "luecke": "Ein formaler Beweis der Manuskriptcharakterisierung muesste Lorentztransformationen als Pseudo-Orthogonale bzgl. der SR-Metrik eta definieren und die Bedingung als allgemeinen Satz fuehren; die Gruppe enthaelt nur die eine instanziierte Erhaltungsidentitaet und keine Definition einer Lorentzgruppe.",
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 2,
+   "gleichung": "x'^mu = Lambda^mu_nu x^nu,  Lambda^T eta Lambda = eta"
+  },
+  {
+   "id": "D043-C006",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 70,
+    "marke": "Abschnitt 2.2, Tetradzerlegung der Metrik"
+   },
+   "zitat": "In curved spacetime, a tetrad field 𝑒𝜇𝑎 defines a local Minkowski metric: 𝑔𝜇𝜈 (𝑥) = 𝑒𝜇𝑎 𝑒𝜈𝑏 𝜂𝑎𝑏 .",
+   "aussage": "Definition: In gekruemmter Raumzeit definiert ein Tetradfeld e^a_mu eine lokale Minkowskimetric g_munu(x) = e^a_mu e^b_nu eta_ab.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Standarddefinition der Tetradzerlegung der Metrik; als Definition keines Beweises beduerftig, im Manuskript ohne Herleitung eingefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Tetradfelder e^a_mu und die Zerlegung g_munu = e^a_mu e^b_nu eta_ab sind in Lean (Gruppe SSZ-Verwandt) nicht definiert; eine Formalisierung wuerde das Tetradfeld und die Punktweise Zerlegung der Metrik definieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 2,
+   "gleichung": "g_munu(x) = e^a_mu e^b_nu eta_ab"
+  },
+  {
+   "id": "D043-C007",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 75,
+    "zeile_bis": 79,
+    "marke": "Abschnitt 2.2, Definition LTGR(l)"
+   },
+   "zitat": "This yields a local Lorentz transformation: LTGR(l) : 𝑥 𝑎 = 𝑒𝜇𝑎 𝑥 𝜇 .",
+   "aussage": "Definition: Der Tetrad-mapping x^a = e^a_mu x^mu wird als lokale Lorentztransformation LTGR(l) bezeichnet; das ist das zentrale Objekt des Manuskripts.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festlegende Definition des Objekts LTGR(l) (\"This yields a local Lorentz transformation\"); keines Beweises beduerftig. Was \"Gleichheit\" dieses Objekts mit LTSR bedeutet, wird nicht definiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "LTGR(l) ist in Lean (Gruppe SSZ-Verwandt) nicht definiert; eine Formalisierung muesste die Tetradabbildung x^a = e^a_mu x^mu als Objekt definieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 2,
+   "gleichung": "LTGR(l): x^a = e^a_mu x^mu"
+  },
+  {
+   "id": "D043-C008",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 86,
+    "zeile_bis": 91,
+    "marke": "Abschnitt 3, notwendige und hinreichende Bedingung"
+   },
+   "zitat": "We define: LTGR(l) = LTSR . as the necessary and sufficient condition for local Lorentz invariance.",
+   "aussage": "Definition (formal): LTGR(l) = LTSR wird als notwendige und hinreichende Bedingung fuer lokale Lorentz-Invarianz definiert.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festlegende Definition; keines Beweises beduerftig. Die Noetwend- und Hinreichbarkeit ist hier definitorisch gesetzt, nicht bewiesen; der Gleichheitsbegriff fuer Transformationen bleibt undefiniert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "LTGR(l) und LTSR sind in Lean (Gruppe SSZ-Verwandt) nicht definiert; eine Formalisierung muesste beide Objekte und den verwendeten Gleichheitsbegriff definieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D043-C003",
+    "D043-C007"
+   ],
+   "seite": 2,
+   "gleichung": "LTGR(l) = LTSR"
+  },
+  {
+   "id": "D043-C009",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 99,
+    "marke": "Abschnitt 3, Implikations-Bulletpoints"
+   },
+   "zitat": "This implies: • no rotational or twisting components, • no off-diagonal coupling terms between time and space, • no inertial drift of local frames.",
+   "aussage": "Behauptung: Aus LTGR(l) = LTSR folgen (i) keine Rotations- oder Verdrehungskomponenten, (ii) keine Nebendiagonalkopplungen zwischen Zeit und Raum, (iii) kein Trägheitsdrift lokaler Systeme.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Das Manuskript folgert die drei Punkte mit \"This implies:\" ohne jeden Schritt; weder \"rotational or twisting components\" noch \"inertial drift\" sind definiert, und eine Herleitung aus LTGR(l) = LTSR fehlt. Der Lesende muesste zunaechst praezisieren, was Gleichheit der Transformationen bedeutet, und dann die Abwesenheit der drei Effekte zeigen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "In Inertialsituationen (SR) treten keine Rotationseffekte auf; die drei Punkte sind damit vertraeglich. Vergleichsgroesse: SR-Inertialsystem ohne Zeit-Raum-Kopplung.",
+   "haengt_ab": [
+    "D043-C008"
+   ],
+   "seite": 2
+  },
+  {
+   "id": "D043-C010",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 103,
+    "zeile_bis": 104,
+    "marke": "Abschnitt 3, Abgrenzung von der Flachheit"
+   },
+   "zitat": "The definition is independent of the geometric statement “spacetime is locally flat” and instead focuses on the equality of the transformations themselves.",
+   "aussage": "Abgrenzungssatz: Die Definition sei unabhaengig von der geometrischen Aussage \"die Raumzeit ist lokal flach\" und konzentriere sich auf die Gleichheit der Transformationen selbst.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzender Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 2
+  },
+  {
+   "id": "D043-C011",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 108,
+    "zeile_bis": 113,
+    "marke": "Abschnitt 4, Kerr-Nebendiagonalterm"
+   },
+   "zitat": "In rotating GR solutions, such as the Kerr spacetime [3}, off-diagonal terms appear: 𝑔𝑡𝜙 ≠ 0 signifying a coupling between temporal and angular directions.",
+   "aussage": "Behauptung: In rotierenden GR-Loesungen, etwa der Kerr-Raumzeit [3], treten Nebendiagonalterme g_tphi != 0 auf und bedeuten eine Kopplung zwischen Zeit- und Winkelrichtungen. (Schreibfehler im Manuskript: \"[3}\" statt \"[3]\".)",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet (mit Verweis [3]); die Kerr-Metrik wird nicht hingeschrieben und der Nachweis g_tphi != 0 wird im Manuskript nicht gefuehrt. Das Faktum selbst ist in der etablierten GR richtig (g_tphi = -2Mar sin^2 theta / Sigma fuer a != 0), aber das Manuskript liefert keine Herleitung; \"ohne Beweis behauptet\" ist hier OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau eine Eigenschaft der etablierten Kerr-Loesung: der Zeit-Winkel-Kreuzterm verschwindet nicht fuer Spin a != 0 (Referenz [3]).",
+   "seite": 3,
+   "gleichung": "g_tphi != 0"
+  },
+  {
+   "id": "D043-C012",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 115,
+    "zeile_bis": 117,
+    "marke": "Abschnitt 4, Ungleichheit der Transformationen"
+   },
+   "zitat": "This directly implies: LTGR(l) ≠ LTSR .",
+   "aussage": "Behauptung: Der Nebendiagonalterm g_tphi != 0 impliziert unmittelbar LTGR(l) != LTSR.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "\"This directly implies:\" ohne Schritt. Es fehlt zunaechst eine Praezisation von LTSR als Vergleichsobjekt in der gekruemmten Situation und dann der Nachweis, dass aus g_tphi != 0 die Ungleichheit folgt; der Gleichheitsbegriff fuer Transformationen ist im Manuskript nirgends definiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D043-C008",
+    "D043-C011"
+   ],
+   "seite": 3,
+   "gleichung": "LTGR(l) != LTSR"
+  },
+  {
+   "id": "D043-C013",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 121,
+    "zeile_bis": 126,
+    "marke": "Abschnitt 4, informeller Satz"
+   },
+   "zitat": "We formulate: Theorem (informal). Frame dragging occurs precisely when the local Lorentz transformation of GR deviates from that of SR.",
+   "aussage": "Informeller Satz: Frame Dragging tritt genau dann auf, wenn die lokale Lorentztransformation der GR von der der SR abweicht (precisely when; Wenn-und-Nur-Wenn-Aussage).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als \"Theorem (informal)\" formuliert, ohne Beweis. Die Hinrichtung (Abweichung der Transformationen fuehrt zu Frame Dragging) wird nur durch die informelle Kerr-Beschreibung gestuetzt; die Rueckrichtung (Frame Dragging fuehrt zur Abweichung, fuer \"precisely when\" noetig) wird im Manuskript an keiner Stelle ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Frame Dragging ist etabliert (Lense-Thirring, Kerr); das Kriterium ist eine Umformulierung dieser Phaenomenologie. Begriffliche Spannung vermerkt: in der etablierten Literatur gilt lokale Lorentz-Invarianz als ueberall gueltige lokale Symmetrie; das Manuskript definiert den Begriff um.",
+   "haengt_ab": [
+    "D043-C012"
+   ],
+   "seite": 3
+  },
+  {
+   "id": "D043-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 130,
+    "zeile_bis": 135,
+    "marke": "Abschnitt 4, Konsequenzen"
+   },
+   "zitat": "Consequences: • Local inertial frames acquire rotation relative to static observers, • Geodesics exhibit angular drift, • Freely falling frames are “dragged” by spacetime, • Structures such as Zero-Angular-Momentum Observers (ZAMOs) emerge naturally.",
+   "aussage": "Behauptete Konsequenzen des informellen Satzes: (i) lokale Inertialsysteme erwerben Rotation relativ zu statischen Beobachtern, (ii) Geodaeten zeigen Winkeldrift, (iii) frei fallende Systeme werden von der Raumzeit \"geschleppt\", (iv) Strukturen wie ZAMOs entstehen natuerlich.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als \"Consequences:\" behauptet; keine Herleitung aus dem informellen Satz. Die vier Punkte beschreiben etablierte Kerr-Phaenomene, das Manuskript leitet sie aber nicht her (keine Geodaeten- oder Beobachterrechnung).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die vier Punkte entsprechen etablierten Kerr-Phaenomenen (rotierende lokale Systeme, ZAMOs als etablierte Beobachterklasse); Vergleichsgroesse: Kerr-Geometrie.",
+   "haengt_ab": [
+    "D043-C013"
+   ],
+   "seite": 3
+  },
+  {
+   "id": "D043-C015",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 139,
+    "zeile_bis": 140,
+    "marke": "Abschnitt 4, Charakterisierungsniveau"
+   },
+   "zitat": "This yields a transformation-level characterization of frame dragging, without invoking additional geometric axioms.",
+   "aussage": "Deutungssatz: Dies liefere eine Charakterisierung von Frame Dragging auf Transformationsebene, ohne zusaetzliche geometrische Axiome.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Einordnungs- und Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 3
+  },
+  {
+   "id": "D043-C016",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 147,
+    "zeile_bis": 149,
+    "marke": "Abschnitt 4.1, optische gegen physikalische Bewegung"
+   },
+   "zitat": "An important consequence of the transformation-based framework is the distinction between optical motion (the observed motion of light) and physical motion (the motion of massive matter). In rotating spacetimes such as Kerr, these two do not coincide.",
+   "aussage": "Behauptung: Das Rahmenwerk unterscheidet optische Bewegung (beobachtete Lichtbewegung) von physikalischer Bewegung (Bewegung massiver Materie); in rotierenden Raumzeiten wie Kerr fallen die beiden nicht zusammen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet; die Unterstuetzung liefert nur die informelle Erzaehlung der folgenden Absaetze (Lichtkegelkippung durch g_tphi), keine Herleitung, in der \"optical motion\" und \"physical motion\" definiert und ihre Verschiedenheit gezeigt wuerde.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Der Unterschied zwischen Photonenbahnen und stationaerer Materie in Kerr ist etabliert (Photonen folgen der Geometrie); Vergleichsgroesse: Kerr-Nullgeodaeten.",
+   "seite": 3
+  },
+  {
+   "id": "D043-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 151,
+    "zeile_bis": 152,
+    "marke": "Abschnitt 4.1, stationaere Materie, Licht nicht"
+   },
+   "zitat": "Although massive matter can remain perfectly stationary with respect to a static observer, the light emitted from that matter does not. Because null geodesics are entirely determined by the local",
+   "aussage": "Behauptung: Massive Materie kann bezueglich eines statischen Beobachters voellig stationaer bleiben, das von ihr emittierte Licht jedoch nicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet (\"Although ... does not\"); keine Herleitung. Die Existenz statischer Beobachter (ausserhalb der Ergosphaere) und das Verhalten des emittierten Lichts werden nicht gezeigt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Statische Beobachter existieren in Kerr ausserhalb der Ergosphaere; das von ihnen emittierte Licht folgt Nullgeodaeten. Vergleichsgroesse: Kerr-Stationaritaet.",
+   "seite": 3
+  },
+  {
+   "id": "D043-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 152,
+    "zeile_bis": 153,
+    "marke": "Abschnitt 4.1, Begruendungssatz Nullgeodaeten"
+   },
+   "zitat": "emitted from that matter does not. Because null geodesics are entirely determined by the local geometry, they respond immediately to the rotation of spacetime. In Kerr spacetime, the off-",
+   "aussage": "Begruendungssatz mit eigenem Gehalt: Da Nullgeodaeten vollstaendig durch die lokale Geometrie bestimmt seien, reagierten sie unmittelbar auf die Rotation der Raumzeit.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der Begruendungssatz (\"Because null geodesics are entirely determined by the local geometry, they respond immediately ...\") fuehrt den Schluss selbst nicht aus; \"respond immediately\" ist undefiniert, der Schritt von der Geodaetenbestimmtheit zur unmittelbaren Antwort auf Rotation fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Nullgeodaeten sind in der GR durch die Metrik bestimmt; etablierte GR-Optik. Die Aussage ueber die \"unmittelbare\" Reaktion ist eine Deutung dieser Tatsache.",
+   "haengt_ab": [
+    "D043-C017"
+   ],
+   "seite": 3
+  },
+  {
+   "id": "D043-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 153,
+    "zeile_bis": 159,
+    "marke": "Abschnitt 4.1, Lichtkegelkippung"
+   },
+   "zitat": "geometry, they respond immediately to the rotation of spacetime. In Kerr spacetime, the off- diagonal term 𝑔𝑡𝜙 ≠ 0 tilts the local light cones. As a result, photons propagate asymmetrically even when their source is not moving. This effect is known as optical frame dragging or the dragging of light cones.",
+   "aussage": "Behauptung: In Kerr kippt der Nebendiagonalterm g_tphi != 0 die lokalen Lichtkegel; als Resultat propagieren Photonen asymmetrisch, selbst wenn ihre Quelle sich nicht bewegt; dieser Effekt sei als optical frame dragging bzw. dragging of light cones bekannt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet (\"tilts the local light cones. As a result, ...\"); weder die Kippung der Lichtkegel durch g_tphi noch die asymmetrische Ausbreitung wird hergeleitet (keine Geodaetengleichung, kein Nullkongruenzargument im Manuskript).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die Kippung der Lichtkegel durch g_tphi (optical frame dragging) ist ein etabliertes Kerr-Phaenomen; Vergleichsgroesse: Kerr-Lichtkegel bzw. Photonenregion.",
+   "haengt_ab": [
+    "D043-C011"
+   ],
+   "seite": 3,
+   "gleichung": "g_tphi != 0"
+  },
+  {
+   "id": "D043-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 165,
+    "zeile_bis": 167,
+    "marke": "Abschnitt 4.1, Slogan"
+   },
+   "zitat": "Thus: Matter stationary ≠ Light stationary.",
+   "aussage": "Zusammenfassung als Slogan: \"Matter stationary != Light stationary\" (stationaere Materie ungleich stationaeres Licht).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Sloganfoermiger Schlusssatz ohne eigene Herleitung; steht auf C017 bis C019, die selbst nur behauptet sind.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Faesst den etablierten Unterschied zwischen stationaerer Materie und Lichtausbreitung in Kerr zusammen.",
+   "haengt_ab": [
+    "D043-C017",
+    "D043-C019"
+   ],
+   "seite": 4,
+   "gleichung": "Matter stationary != Light stationary"
+  },
+  {
+   "id": "D043-C021",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 170,
+    "zeile_bis": 172,
+    "marke": "Abschnitt 4.1, Deutung des Beobachtungsbildes"
+   },
+   "zitat": "Light follows the twisted null directions, while matter due to inertia can remain at rest if external forces or stable orbital conditions permit it. The observer perceives the distorted light-paths as apparent motion, even though no physical motion of the matter occurs.",
+   "aussage": "Deutungssatz: Licht folge den verdrehten Nullrichtungen; Materie koenne aus Traegheit in Ruhe bleiben, sofern aeussere Kraefte oder stabile Orbitale Bedingungen erlauben; der Beobachter nehme die verzerrten Lichtwege als scheinbare Bewegung wahr, ohne physikalische Bewegung der Materie.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungs- und Erzaehlsatz des Beobachtungsbildes ohne eigene mathematische Herleitung; die Bedingung (aeussere Kraefte, stabile Orbitale) ist physikalische Erzaehlung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Stationaere Weltlinien erfordern in Kerr Kraefte bzw. stabile Orbits; etablierte GR-Sicht.",
+   "seite": 4
+  },
+  {
+   "id": "D043-C022",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 174,
+    "zeile_bis": 176,
+    "marke": "Abschnitt 4.1, Analogie zur Linse"
+   },
+   "zitat": "This creates an observational illusion analogous to gravitational lensing, but with an additional rotational component: Spacetime curvature bends light, and spacetime rotation twists it. The effect is purely geometric and arises from the deviation between LTGR(l) and LTSR .",
+   "aussage": "Deutungssatz: Das erzeuge eine beobachtungsbedingte Illusion analog zur Gravitationslinse, mit zusaetzlicher Rotationskomponente; Raumzeitkruemmung beuge Licht, Raumzeitrotation verdrehe es; der Effekt sei rein geometrisch und entspringe der Abweichung zwischen LTGR(l) und LTSR.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungssatz; die Zuschreibung des Effekts an die Transformationsabweichung ist die Rahmenlesart, keine Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die Analogie zur Gravitationslinse entspricht der etablierten Sicht (Lichtbeugung durch Kruemmung ist etabliert; die Drehkomponente entspricht Frame Dragging).",
+   "seite": 4
+  },
+  {
+   "id": "D043-C023",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 178,
+    "zeile_bis": 180,
+    "marke": "Abschnitt 4.1, Licht als Indikator"
+   },
+   "zitat": "In this sense, light reveals the Lorentz-structure distortion immediately, while massive matter reacts only through forces and inertial constraints. Optical motion therefore becomes a sensitive indicator of local deviations from Lorentz invariance.",
+   "aussage": "Deutungssatz: Licht zeige die Verzerrung der Lorentzstruktur unmittelbar, Materie reagiere nur ueber Kraefte und Traegheitsbedingungen; optische Bewegung werde daher ein sensibler Indikator lokaler Abweichungen von Lorentz-Invarianz.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Optische Beobachtungen (Linsen, Frame Dragging) sind etablierte Indikatoren rotierender Raumzeiten.",
+   "seite": 4
+  },
+  {
+   "id": "D043-C024",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 186,
+    "zeile_bis": 188,
+    "marke": "Abschnitt 4.2, Uebergang zum Sagnac-Effekt"
+   },
+   "zitat": "The transformation-based view of local Lorentz invariance is not restricted to strongly curved spacetimes or black holes. A closely related phenomenon appears already in flat spacetime when described in a rotating frame: The Sagnac effect [4].",
+   "aussage": "Einordnungssatz: Die transformationsbasierte Sicht sei nicht auf stark gekruemmte Raumzeiten oder schwarze Loescher beschraenkt; ein eng verwandtes Phaenomen erscheine bereits in flacher Raumzeit im rotierenden Frame: der Sagnac-Effekt [4].",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Einordnungs- und Ueberleitungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Der Sagnac-Effekt tritt in flacher Raumzeit im rotierenden Frame auf; etabliert (Post [4]).",
+   "seite": 4
+  },
+  {
+   "id": "D043-C025",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 190,
+    "zeile_bis": 199,
+    "marke": "Abschnitt 4.2, Sagnac-Formel"
+   },
+   "zitat": "In its standard form, the Sagnac effect is observed in a ring interferometer placed on a rotating platform. Two coherent light beams are sent in opposite directions around a closed loop and recombined after one round trip. Even though the spacetime is globally flat, the rotating frame induces a measurable time delay 4𝐴Ω Δ𝑡 = 𝑐2 where 𝐴 is the area enclosed by the loop, 𝛺 the angular velocity of the platform and 𝑐 the invariant causal propagation rate. One beam returns earlier than the other, as if the light had been “dragged” by the rotation [5].",
+   "aussage": "Behauptung (Standardform, mit [5] referenziert): Im Ringinterferometer auf rotierender Plattform induziert der rotierende Frame trotz global flacher Raumzeit eine messbare Laufzeitdifferenz Delta t = 4 A Omega / c^2, wobei A die von der Schleife umschlossene Flaeche, Omega die Winkelgeschwindigkeit der Plattform und c die \"invariante kausale Ausbreitungsrate\" ist; ein Strahl kehre frueher zurueck, als waere das Licht mitgeschleppt worden.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Formel Delta t = 4 A Omega / c^2 wird als etabliertes Standardresultat zitiert [4], nicht hergeleitet; das Manuskript enthaelt keine Rechnung dazu (etabliertes Resultat erster Ordnung, hier ohne Beweis uebernommen).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau das etablierte Sagnac-Resultat erster Ordnung Delta t = 4 A Omega / c^2 (Post 1967 [4]); Referenzmodell Ringinterferometer auf rotierender Plattform.",
+   "seite": 4,
+   "gleichung": "Delta t = 4 A Omega / c^2",
+   "voraussetzungen": [
+    "flache Raumzeit",
+    "rotierende Plattform",
+    "geschlossene Schleife"
+   ]
+  },
+  {
+   "id": "D043-C026",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 203,
+    "zeile_bis": 212,
+    "marke": "Abschnitt 4.2, Dreischritt und LTrot"
+   },
+   "zitat": "1. In an inertial frame, the metric is strictly Minkowski and the Lorentz transformation is the standard LTSR . 2. In the rotating frame, the effective line element acquires off-diagonal terms mixing time and angle, leading to a nontrivial local transformation LTrot . 3. Although the underlying spacetime remains flat, the local relation between time and space coordinates is altered by the rotation of the frame itself. LTrot ≠ LTSR .",
+   "aussage": "Behauptung (Rahmenlesart des Sagnac-Aufbaus in drei Punkten, mit Schlussformel): (1) Im Inertialframe sei die Metrik strikt Minkowski und die Lorentztransformation das Standard-LTSR; (2) im rotierenden Frame akquiriere der effektive Linienausdruck Nebendiagonalterme, die Zeit und Winkel mischen, mit nichttrivialer lokaler Transformation LTrot; (3) obwohl die Raumzeit flach bleibt, sei das lokale Zeit-Raum-Verhaeltnis durch die Framrotation veraendert; zusammengefasst LTrot != LTSR.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der Dreischritt ist nur behauptet: der Linienausdruck des rotierenden Frames mit gemischten Termen (Born-Metrik) wird nicht hingeschrieben oder berechnet, LTrot ist nicht definiert und der Schluss LTrot != LTSR wird ohne Kriterium gefuehrt; nur Punkt 1 ist etablierter Standard.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Rotierende Koordinaten (Born-Metrik) enthalten tatsaechlich Zeit-Winkel-Gemischterme; etablierte Rechnung, im Manuskript aber nicht ausgefuehrt. LTrot != LTSR ist die Rahmenlesart.",
+   "haengt_ab": [
+    "D043-C008",
+    "D043-C025"
+   ],
+   "seite": 4,
+   "gleichung": "LTrot != LTSR"
+  },
+  {
+   "id": "D043-C027",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 213,
+    "zeile_bis": 216,
+    "marke": "Abschnitt 4.2, Flachraumzeit-Analogon"
+   },
+   "zitat": "The Sagnac effect can therefore be understood as a flat-spacetime analogue of frame dragging. No curvature is required, only a departure of the local transformation from the inertial SR Lorentz transformation. Light immediately reflects this deviation, producing an observable phase shift, while matter may remain at rest with respect to the rotating apparatus.",
+   "aussage": "Deutungs- und Ausschlusssatz: Der Sagnac-Effekt sei daher als Flachraumzeit-Analogon von Frame Dragging zu verstehen; keine Kruemmung sei noetig, nur eine Abweichung der lokalen Transformation von der inertialen SR-Lorentztransformation; Licht spiegele die Abweichung unmittelbar (beobachtbare Phasenverschiebung), waehrend Materie bezueglich des rotierenden Apparats in Ruhe bleiben kann.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungs- und Einordnungssatz (\"can therefore be understood as\"); der substanzielle Anteil (Sagnac erfordert keine Kruemmung) ist etabliert, wird hier aber nicht hergeleitet.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Der Sagnac-Effekt erfordert keine Kruemmung; etabliert. Die Gleichsetzung mit Frame Dragging ist die Deutung des Rahmenwerks.",
+   "haengt_ab": [
+    "D043-C026"
+   ],
+   "seite": 4
+  },
+  {
+   "id": "D043-C028",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 219,
+    "zeile_bis": 223,
+    "marke": "Abschnitt 4.2, gemeinsame Struktur"
+   },
+   "zitat": "In both the Kerr case and the Sagnac setup, the key structure is the same: • a nontrivial mixing of temporal and angular directions in the local description, • a deviation of the local transformation from the inertial SR Lorentz transformation, • and a resulting asymmetry in the propagation of light.",
+   "aussage": "Deutungssatz: Im Kerr-Fall wie im Sagnac-Aufbau sei die Schlussstruktur dieselbe: nichttriviales Mischen von Zeit- und Winkelrichtungen in der lokalen Beschreibung, Abweichung der lokalen Transformation von der inertialen SR-Lorentztransformation und eine resultierende Asymmetrie der Lichtausbreitung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Zusammenfassender Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die drei Strukturelemente entsprechen der etablierten Beschreibung beider Phaenomene.",
+   "haengt_ab": [
+    "D043-C026"
+   ],
+   "seite": 5
+  },
+  {
+   "id": "D043-C029",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 225,
+    "zeile_bis": 227,
+    "marke": "Abschnitt 4.2, zentrale Behauptung"
+   },
+   "zitat": "This supports our central claim that optical phenomena such as frame dragging and Sagnac-type phase shifts are direct signatures of a mismatch between the local GR (or rotating-frame) transformation and the SR Lorentz transformation, rather than requiring curvature alone.",
+   "aussage": "Zentrale Behauptung: Optische Phaenomene wie Frame Dragging und Sagnac-artige Phasenverschiebungen seien direkte Signaturen einer Diskrepanz zwischen der lokalen GR- bzw. rotierende-Frame-Transformation und der SR-Lorentztransformation, statt Kruemmung allein zu erfordern.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "\"This supports our central claim ...\" - die Unterstuetzung besteht aus den beiden informellen Analysen (C013-C019, C025-C028), die selbst ohne Herleitung sind; die zentrale Behauptung wird nirgends bewiesen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die behaupteten Signatur-Beziehungen entsprechen den etablierten Phaenomenen (Kerr, Sagnac); die Hauptbehauptung selbst bleibt formal unbewiesen.",
+   "haengt_ab": [
+    "D043-C013",
+    "D043-C026"
+   ],
+   "seite": 5
+  },
+  {
+   "id": "D043-C030",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 233,
+    "zeile_bis": 233,
+    "marke": "Abschnitt 5, SSZ-Rahmenannahme"
+   },
+   "zitat": "In SSZ, spacetime is structured by a segmentation density. We identify:",
+   "aussage": "Annahme des SSZ-Modells: In SSZ ist die Raumzeit durch eine Segmentierungsdichte strukturiert (\"We identify:\" leitet die Zuordnung ein). Die Groesse \"Segmentation\" wird in diesem Manuskript nicht definiert.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Physikalische Rahmenannahme des SSZ-Modells, ohne Definition der Groesse Segmentierungsdichte in diesem Manuskript; keine mathematische Aussage, die eines Beweises faehig ist.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 5
+  },
+  {
+   "id": "D043-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 235,
+    "zeile_bis": 235,
+    "marke": "Abschnitt 5, Segmentation-null-Implikation"
+   },
+   "zitat": "Segmentation = 0 ⇒ LTGR(l) = LTSR .",
+   "aussage": "Behauptung: Segmentation = 0 fuehrt (pfeilweise) zu LTGR(l) = LTSR.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Implikation nur behauptet (\"We identify:\"); \"Segmentation = 0\" ist in diesem Manuskript undefiniert, und die Herleitung der Implikation fehlt vollstaendig (kein Schritt vom Segmentierungswert zur Transformation).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D043-C008",
+    "D043-C030"
+   ],
+   "seite": 5,
+   "gleichung": "Segmentation = 0 => LTGR(l) = LTSR"
+  },
+  {
+   "id": "D043-C032",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 237,
+    "zeile_bis": 237,
+    "marke": "Abschnitt 5, Aequivalenzkette"
+   },
+   "zitat": "SegmentationGR = SegmentationSR ⇔ effective gravitational field = 0 ⇔ LTGR(l) = LTSR .",
+   "aussage": "Behauptung (Aequivalenzkette): Segmentation_GR = Segmentation_SR genau dann, wenn effektives Gravitationsfeld = 0, genau dann, wenn LTGR(l) = LTSR.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Doppelte Aequivalenzkette nur behauptet; Segmentation_GR, Segmentation_SR und \"effective gravitational field\" sind in diesem Manuskript undefiniert, und kein Schritt der Kette wird ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D043-C030",
+    "D043-C031"
+   ],
+   "seite": 5,
+   "gleichung": "Segmentation_GR = Segmentation_SR <=> eff. Gravitationsfeld = 0 <=> LTGR(l) = LTSR"
+  },
+  {
+   "id": "D043-C033",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 239,
+    "zeile_bis": 240,
+    "marke": "Abschnitt 5, verbale Wiederholung"
+   },
+   "zitat": "In this framework, nulling gravity in SR corresponds exactly to equating the segmentation structure",
+   "aussage": "Behauptung (verbale Wiederholung der Kette): In diesem Rahmen entspricht \"Schwerkraft in SR auszuschalten\" exakt der Gleichsetzung der Segmentierungsstruktur der beteiligten Frames.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Verbale Wiederholung der Aequivalenzkette C032 mit \"corresponds exactly\"; keine eigene Herleitung, und die Groessen bleiben undefiniert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D043-C032"
+   ],
+   "seite": 5
+  },
+  {
+   "id": "D043-C034",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 243,
+    "zeile_bis": 243,
+    "marke": "Abschnitt 5, Frame Dragging und Segmentierung"
+   },
+   "zitat": "Thus, frame dragging corresponds to increased segmentation density in this model.",
+   "aussage": "Behauptung: Frame Dragging entspricht in diesem Modell erhoehter Segmentierungsdichte.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "\"Thus, ...\" ohne Herleitung: die Entsprechung von Frame Dragging und erhoehter Segmentierungsdichte wird nur behauptet; sie haengt an den undefinierten Groessen von C032 und an der unbelegten Aequivalenzkette.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "UNTESTED",
+   "haengt_ab": [
+    "D043-C013",
+    "D043-C032"
+   ],
+   "seite": 5
+  },
+  {
+   "id": "D043-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 248,
+    "zeile_bis": 252,
+    "marke": "Abschnitt 6, Schluss: Hinrichtung"
+   },
+   "zitat": "By defining local Lorentz invariance through the equality of local Lorentz transformations in GR and SR, we obtain a new, operational perspective on how spacetime behaves in rotating environments. Instead of relying solely on geometric flatness, this framework characterizes local physics through the transformation properties themselves. Whenever 𝐿𝑇𝐺𝑅(𝑙) = 𝐿𝑇𝑆𝑅 local Lorentz invariance holds, and no rotational or twisting effects arise.",
+   "aussage": "Restatement der Hinrichtung im Schluss: Immer wenn LTGR(l) = LTSR gilt, bestehe lokale Lorentz-Invarianz, und es entstuenden keine Rotations- oder Verdrehungseffekte; die Definition biete eine neue operationale Perspektive statt geometrischer Flachheit.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Restatement von C008/C009 im Schlusssatz (\"Whenever LTGR(l) = LTSR local Lorentz invariance holds, and no rotational or twisting effects arise.\") ohne neue Herleitung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Wie C009: Inertialsituation ohne Rotationseffekte; etablierte SR-Sicht.",
+   "haengt_ab": [
+    "D043-C008",
+    "D043-C009"
+   ],
+   "seite": 5,
+   "gleichung": "LTGR(l) = LTSR"
+  },
+  {
+   "id": "D043-C036",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 254,
+    "zeile_bis": 256,
+    "marke": "Abschnitt 6, Schluss: Verletzung"
+   },
+   "zitat": "In contrast, the violation of this equality provides a direct, transformation-based explanation of frame dragging: the local mixing of temporal and angular directions (e.g., 𝑔𝑡𝜙 ≠ 0) leads to tilted light cones and asymmetric propagation of light, even when massive matter remains stationary. This",
+   "aussage": "Restatement der Verletzungsseite im Schluss: Die lokale Mischung von Zeit- und Winkelrichtungen (z.B. g_tphi != 0) fuehre zu gekippten Lichtkegeln und asymmetrischer Lichtausbreitung, selbst wenn massive Materie stationaer bleibt; die Verletzung der Gleichheit erklere Frame Dragging direkt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Restatement von C012/C019 im Schluss ohne neue Herleitung; die Kette g_tphi != 0, Lichtkegelkippung, asymmetrische Ausbreitung bleibt unbelegt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Restatement der etablierten Kerr-Phaenomene (Lichtkegelkippung, asymmetrische Ausbreitung).",
+   "haengt_ab": [
+    "D043-C012",
+    "D043-C019"
+   ],
+   "seite": 5,
+   "gleichung": "g_tphi != 0"
+  },
+  {
+   "id": "D043-C037",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 260,
+    "zeile_bis": 263,
+    "marke": "Abschnitt 6, Schluss: Sagnac"
+   },
+   "zitat": "Importantly, this perspective extends beyond curved spacetimes. The Sagnac effect demonstrates that similar transformation mismatches arise even in flat spacetime when described in a rotating frame. Here, too, the deviation from the inertial SR Lorentz transformation produces measurable optical asymmetries without requiring curvature.",
+   "aussage": "Restatement des Sagnac-Teils im Schluss: Der Sagnac-Effekt zeige, dass aehnliche Transformationsdiskrepanzen bereits in flacher Raumzeit im rotierenden Frame auftreten; die Abweichung von der inertialen SR-Lorentztransformation erzeuge messbare optische Asymmetrien ohne Kruemmung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Restatement von C026/C027 im Schluss ohne neue Herleitung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Gruppe SSZ-Verwandt (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert weder Tetraden noch lokale Lorentztransformationen LTGR(l) oder LTSR, keine Metrikkoeffizienten wie g_tphi, keine rotierenden Frames und keine Segmentierungsdichte, und sie hat keinen Satz zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac-Laufzeiten oder Segmentierung; ein formaler Beweis muesste zunaechst diese Objekte definieren (Vektorraeume, Metrik, Tetradabbildung, Kriterium der Gleichheit der Transformationen) und die behauptete Implikation beziehungsweise Aequivalenz als kernelgeprueften Satz fuehren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Sagnac ohne Kruemmung ist etabliert (Post [4]); die Rahmenlesart ueber Transformationen bleibt unbelegt.",
+   "haengt_ab": [
+    "D043-C026"
+   ],
+   "seite": 5
+  },
+  {
+   "id": "D043-C038",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 265,
+    "zeile_bis": 270,
+    "marke": "Abschnitt 6, vereinheitlichende Sicht"
+   },
+   "zitat": "Thus, both Kerr frame dragging and the Sagnac effect emerge as manifestations of the same underlying principle: Optical phenomena act as sensitive indicators of local deviations from the SR Lorentz transformation, whether caused by spacetime curvature, frame rotation, or segmentation in SSZ models. This unifying viewpoint suggests that transformation-based methods may be a powerful tool for analysing rotational phenomena across classical GR, alternative spacetime models, and experimental setups.",
+   "aussage": "Deutungs- und Programmsatz: Kerr Frame Dragging und der Sagnac-Effekt seien Erscheinungsformen desselben Prinzips; optische Phaenomene wirkten als sensitive Indikatoren lokaler Abweichungen von der SR-Lorentztransformation, gleichguelting ob verursacht durch Raumzeitkruemmung, Framrotation oder Segmentierung in SSZ-Modellen; transformationsbasierte Methoden seien ein machtvolleres Werkzeug fuer Rotationsphaenomene.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Vereinheitlichender Deutungs- und Programmssatz (\"suggests ... may be\") ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Kerr und Sagnac als optische Indikatoren sind etabliert; der SSZ-Zweig hat keine Vergleichsgroesse (dazu C030 bis C034, dort UNTESTED).",
+   "seite": 5
+  },
+  {
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 256,
+    "zeile_bis": 258,
+    "marke": "Abschnitt 6, Schluss: Erklärungskraft der Unterscheidung optische/physikalische Bewegung"
+   },
+   "zitat": "This distinction between optical motion and physical motion clarifies why light can exhibit apparent high- speed behaviour around rotating bodies while matter does not.",
+   "aussage": "Deutungs- und Restatement-Satz des Schlusses: Die Unterscheidung zwischen optischer Bewegung (beobachtete Lichtbewegung) und physikalischer Bewegung (Bewegung massiver Materie) erklaere, warum Licht um rotierende Koerper scheinbar schnelle Bewegung zeigen kann, waehrend Materie das nicht tut. (Der Satz schliesst unmittelbar an das Zitat von D043-C036 an, dessen \"This\" in Zeile 256 ihn einleitet.)",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_mathematik": "Deutungs- und Zusammenfassungssatz ohne eigene Herleitung; fasst die im Haupttext erfassten Aussagen D043-C016 bis D043-C020 zusammen.",
+   "luecke": "",
+   "haengt_ab": [
+    "D043-C016",
+    "D043-C020"
+   ],
+   "beleg_physik": "Der Unterschied zwischen scheinbarer Lichtbewegung und stationaerer Materie in rotierenden Raumzeiten entspricht der etablierten Kerr-Sicht (Nullgeodaeten vs. stationaere Weltlinien ausserhalb der Ergosphaere); Vergleichsgroesse: Kerr-Geometrie.",
+   "id": "D043-C039",
+   "aenderungen": [
+    {
+     "feld": "neu angelegt",
+     "bisher": null,
+     "jetzt": "D043-C039",
+     "herkunft": "forschung/abdeckung/gegenpruefung/D043.json (Gegenprüfer, 2026-12-10T22:23:54Z)",
+     "quelle": "{\"zeile_von\": 256, \"zeile_bis\": 258, \"marke\": \"Abschnitt 6, Schluss: Erklärungskraft der Unterscheidung optische/physikalische Bewegung\"}",
+     "grund": "von der Gegenprüfung als übersehen gemeldet"
+    }
+   ]
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 20,
+  "erfassungsregel": "Vollzaehlung des Manuskripts Zeile 1 bis 292 (Zeilen = Zeilenumbrueche): jede Definition (SR-Lorentztransformation, Tetradzerlegung, LTGR(l), LLI-Definition), jede behauptete Implikation oder Aequivalenz, das informelle Theorem, alle Begruendungssaeetze mit eigenem mathematischem Gehalt, die angezeigten Formeln und die Schluss-Restatements; ausgenommen Titel, Autorenzeile, Literaturverzeichnis (Zeilen 272 bis 291) und reine Gliederungszeilen ohne eigene Aussage.",
+  "begruendung": "Das Manuskript enthaelt keine ausgefuehrte Rechnung; alle mathematischen Behauptungen stehen als Definitionen oder unbelegte Implikationen (durchgaengig OPEN, kein PROVEN_ANALYTIC). Alle angezeigten Formeln (x'^mu = Lambda x, Lambda^T eta Lambda = eta, g_munu = e e eta, LTGR(l) = LTSR, g_tphi != 0, LTGR(l) != LTSR, g_tphi-Kippung, Delta t = 4 A Omega / c^2, LTrot != LTSR, Segmentation-Formeln) sind je in einem Eintrag erfasst; 20 Eintraege mit Satzart (1 THEOREM, 19 CLAIM), 5 DEFINITION, 1 PHYSICAL_ASSUMPTION, 12 INTERPRETATION. Deutungs-, Abgrenzungs- und Rahmensaetze sind als INTERPRETATION bzw. PHYSICAL_ASSUMPTION mit NOT_APPLICABLE erfasst. Nachtrag der Koordination: 1 übersehene Aussage(n) aus der Gegenprüfung (forschung/abdeckung/gegenpruefung/D043.json (Gegenprüfer, 2026-12-10T22:23:54Z)) als neue Einträge angehängt."
+ },
+ "offene_fragen": [
+  "Der zentrale Begriff der \"Gleichheit\" von LTGR(l) und LTSR wird im Manuskript nirgends praezisiert (Gleichheit als Abbildungen? als funktionale Form? auf welchem Definitionsraum?); ohne diese Praezisation sind C012 sowie die SSZ-Kette C031 bis C034 nicht wohldefiniert.",
+  "Der informelle Satz C013 behauptet eine wenn-und-nur-wenn-Beziehung; die Notwendigkeitsrichtung (Frame Dragging fuehrt zur Abweichung der Transformationen) wird im Manuskript an keiner Stelle angesprochen oder ausgefuehrt.",
+  "Die SSZ-Groessen Segmentation, Segmentation_GR, Segmentation_SR und \"effective gravitational field\" werden in diesem Manuskript nicht definiert; die Bruecke zu SSZ (C031 bis C034) bleibt ohne Definition und ohne Herleitung.",
+  "Kein Satz der Lean-Gruppe SSZ-Verwandt hat direkten Bezug zu lokaler Lorentz-Invarianz, Frame Dragging, Sagnac oder Segmentierung; einzige echte Beruehrung ist die instanziierte Minkowski-Erhaltungsidentitaet RindlerFrequencyCounterexample.minkowski_pullback_coefficients (in C005 als WEAKER zugeordnet).",
+  "Schreibfehler im Manuskript: \"[3}\" statt \"[3]\" (Zeile 108, PDF-Seite 3)."
+ ],
+ "nachtraege_koordination": []
+}

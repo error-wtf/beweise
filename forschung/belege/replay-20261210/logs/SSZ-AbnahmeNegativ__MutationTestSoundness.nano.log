@@ -1,0 +1,14 @@
+theorem Audit.detection_has_witness :
+  forall {α : Type 0} (f m : α → Bool) (xs : List α),
+  Eq (Audit.detects f m xs) Bool.true → Exists (fun (x : α) => And (Membership.mem xs x) (Ne (f x) (m x))) :=
+  _
+
+theorem Audit.detects.eq_1 :
+  forall {α : Type 0} (f mutant : α → Bool) (cases : List α),
+  Eq (Audit.detects f mutant cases) (List.any cases (fun (x : α) => bne (f x) (mutant x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

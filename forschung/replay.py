@@ -15,6 +15,9 @@ Je Modul, in Abhaengigkeitsreihenfolge:
   3. Nanoda: alle oeffentlichen Theoreme exportieren (leanexport) und mit nanoda_bin nachrechnen lassen.
 Tore bleiben rot: ein als "tore" gefuehrtes Modul MUSS scheitern; kompiliert es, bricht der Lauf ab.
 Vorab drei Negativkontrollen: eingeschmuggeltes Axiom, `sorry`, Nanoda-Ablehnung.
+`#print axioms` zaehlt nur ausserhalb von Kommentaren (ohne_kommentare). Fuehren mehrere Gruppen denselben Modulnamen
+(Sie teilen sich das Bauziel bau/<Name>.olean), darf ihn kein Modul importieren, und diese Module laufen nacheinander
+(namensgleichheiten): sonst erhielten Importe je nach Laufreihenfolge eine fremde Fassung.
 Geschrieben wird ausschliesslich nach --out (darf noch nicht existieren): quittung.json, nanoda.json,
 typen/, logs/. Kein Lake, kein Netz; die Bibliothekscaches werden nur gelesen.
 """
@@ -101,6 +104,43 @@ def aufgeloest(text):
     return funde
 
 
+def ohne_kommentare(text):
+    """Den Quelltext ohne Lean-Kommentare: `--` bis zum Zeilenende und schachtelbare `/- … -/`. Kommentarzeichen
+    werden durch Leerzeichen ersetzt, Zeilenumbrueche bleiben (Zeilenanfaenge fuer ^ in den Mustern). Zeichenketten
+    bleiben stehen, damit Kommentarzeichen in ihnen nicht als Kommentar gelten."""
+    ausgabe, i, n = [], 0, len(text)
+    while i < n:
+        if text.startswith('/-', i):
+            tiefe = 1
+            ausgabe.append('  '); i += 2
+            while i < n and tiefe:
+                if text.startswith('/-', i):
+                    tiefe += 1; ausgabe.append('  '); i += 2
+                elif text.startswith('-/', i):
+                    tiefe -= 1; ausgabe.append('  '); i += 2
+                else:
+                    ausgabe.append(text[i] if text[i] == '\n' else ' '); i += 1
+        elif text.startswith('--', i):
+            i = text.find('\n', i)
+            if i < 0:
+                break
+        elif text.startswith('r"', i) or text[i] == '"':
+            roh = text[i] == 'r'
+            anfang = i + (2 if roh else 1)
+            ausgabe.append(text[i:anfang]); i = anfang
+            while i < n:
+                if text[i] == '\\' and not roh and i + 1 < n:
+                    ausgabe.append(text[i:i + 2]); i += 2
+                elif text[i] == '"':
+                    ausgabe.append('"'); i += 1
+                    break
+                else:
+                    ausgabe.append(text[i]); i += 1
+        else:
+            ausgabe.append(text[i]); i += 1
+    return ''.join(ausgabe)
+
+
 def utc():
     return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
@@ -156,20 +196,43 @@ def tabelle(data, out):
 
 
 def abhaengigkeiten(zeilen):
-    """Lokale Importe je Modul (gleiche Gruppe zuerst, sonst eindeutiger fremder Modul)."""
+    """Lokale Importe je Modul (gleiche Gruppe zuerst, sonst eindeutiger fremder Modul). `importnamen` haelt die
+    gelesenen Namen fuer namensgleichheiten. Ein Name, den mehrere fremde bauende Zeilen tragen, ist mehrdeutig
+    und ein Fehler (vorher wurde der Import stumm uebergangen und das Modul lief ohne Warten)."""
     nach_name = {}
     for z in zeilen.values():
         nach_name.setdefault(z['modul'], set()).add(z['id'])
     for z in zeilen.values():
-        z['importe'] = []
+        z['importe'], z['importnamen'] = [], []
         for name in IMPORT.findall(z['quelle'].read_text(encoding='utf-8')):
             if name == z['modul']:
                 continue
             eigene = [i['id'] for i in zeilen.values() if i['gruppe'] == z['gruppe'] and i['modul'] == name]
-            treffer = eigene or sorted(nach_name.get(name, set()))
+            bauende = [i['id'] for i in zeilen.values() if i['gruppe'] != z['gruppe'] and i['modul'] == name
+                       and i['rolle'] != 'ausgenommen']
+            if not eigene and len(bauende) > 1:
+                raise SystemExit(f"REPLAY_FAIL mehrdeutiger Import {name} in {z['id']}: " + ', '.join(sorted(bauende)))
+            treffer = eigene or sorted(bauende)
             if len(treffer) == 1:
                 z['importe'].append(treffer[0])
-        z['importe'] = sorted(set(z['importe']))
+                z['importnamen'].append(name)
+        z['importe'], z['importnamen'] = sorted(set(z['importe'])), sorted(set(z['importnamen']))
+
+
+def namensgleichheiten(zeilen):
+    """Modulnamen mehrerer zu bauender Zeilen: {Name: [Zeilen]}. Sie teilen sich das Bauziel und laufen deshalb in
+    main nacheinander. Importiert werden darf ein solcher Name von keinem Modul (gleiche Gruppe eingeschlossen):
+    Sonst hing die aufgeloeste Fassung von der Reihenfolge ab. Ausgenommene Zeilen bauen nichts und zaehlen nicht."""
+    gebaut = {}
+    for z in zeilen.values():
+        if z['rolle'] != 'ausgenommen':
+            gebaut.setdefault(z['modul'], []).append(z['id'])
+    gleich = {n: sorted(i) for n, i in gebaut.items() if len(i) > 1}
+    for name, zeilen_ids in sorted(gleich.items()):
+        nutzer = sorted(z['id'] for z in zeilen.values() if name in z['importnamen'])
+        need(not nutzer, f"Modulname in mehreren Gruppen gefuehrt und importiert: {name} ({', '.join(zeilen_ids)}) "
+                         f"von {nutzer[:6]}")
+    return gleich
 
 
 def main():
@@ -205,6 +268,8 @@ def main():
     lean = str(tools / 'lean')
     zeilen = tabelle(data, out)
     abhaengigkeiten(zeilen)
+    gleich = namensgleichheiten(zeilen)
+    namensschloss = {name: threading.Lock() for name in gleich}
     gruppen = {g['id'] for g in data['gruppen']}
     need(set(args.nur) <= gruppen, f'unbekannte Gruppe: {sorted(set(args.nur) - gruppen)}')
     todo = {z['id'] for z in zeilen.values() if not args.nur or z['gruppe'] in args.nur}
@@ -275,7 +340,7 @@ def main():
             return row | {'status': 'DIAGNOSE_FEHLER'}
         fremd = sorted({a for s in saetze for a in s['axioms']} - erlaubt)
         text = quelle.read_text(encoding='utf-8')
-        gefragt = AXIOM_FRAGE.findall(text)
+        gefragt = AXIOM_FRAGE.findall(ohne_kommentare(text))
         gedruckt = aufgeloest(log.read_text(encoding='utf-8', errors='replace'))
         namen = {s['name'] for s in saetze}
         # Saetze, die im Quelltext stehen (theoreme zaehlen zusaetzlich automatisch erzeugte Hilfssaetze)
@@ -352,7 +417,11 @@ def main():
 
     def arbeit(name):
         try:
-            row = verarbeiten(zeilen[name])
+            if zeilen[name]['modul'] in gleich:
+                with namensschloss[zeilen[name]['modul']]:    # gleiches Bauziel: erst fertig pruefen, dann die naechste Gruppe
+                    row = verarbeiten(zeilen[name])
+            else:
+                row = verarbeiten(zeilen[name])
         except Exception as exc:  # ein kaputtes Modul darf den Gesamtlauf nicht verhindern
             row = {'id': name, 'gruppe': zeilen[name]['gruppe'], 'modul': zeilen[name]['modul'], 'rolle': zeilen[name]['rolle'],
                    'pfad': zeilen[name]['pfad'], 'importe': zeilen[name]['importe'], 'status': 'LAUFZEITFEHLER', 'fehler': repr(exc)[:400]}

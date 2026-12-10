@@ -1,0 +1,107 @@
+theorem Audit.Lock.mk.inj :
+  forall {commit model operator artifact commit model operator artifact : String},
+  Eq (Audit.Lock.mk commit model operator artifact) (Audit.Lock.mk commit model operator artifact) → And
+    (Eq commit commit) (And (Eq model model) (And (Eq operator operator) (Eq artifact artifact))) :=
+  _
+
+theorem Audit.Lock.mk.injEq (commit model operator artifact commit model operator artifact : String) :
+  Eq (Eq (Audit.Lock.mk commit model operator artifact) (Audit.Lock.mk commit model operator artifact))
+    (And (Eq commit commit) (And (Eq model model) (And (Eq operator operator) (Eq artifact artifact)))) :=
+  _
+
+theorem Audit.Lock.mk.sizeOf_spec (commit model operator artifact : String) :
+  Eq (SizeOf.sizeOf (Audit.Lock.mk commit model operator artifact))
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf commit)) (SizeOf.sizeOf model))
+        (SizeOf.sizeOf operator)) (SizeOf.sizeOf artifact)) :=
+  _
+
+theorem Audit.bound_same : forall {r a : Audit.Lock}, Eq (Audit.bound r a) Bool.true → Eq r a := _
+
+theorem Audit.instDecidableEqLock.decEq._proof_1 (a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24 :
+    String) :
+  Eq
+    (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+      a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+      a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24)
+    (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+      a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+      a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24) :=
+  _
+
+theorem Audit.instDecidableEqLock.decEq._proof_2 (a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25 :
+    String)
+  (h._@.SourceArtifactBinding.719962615._hygCtx._hyg.29 :
+    Not (Eq a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25))
+  (n._@.SourceArtifactBinding.719962615._hygCtx._hyg.29 :
+    Eq
+      (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24)
+      (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+        b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25)) :
+  False :=
+  _
+
+theorem Audit.instDecidableEqLock.decEq._proof_3 (a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.23
+    b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25 :
+    String)
+  (h._@.SourceArtifactBinding.719962615._hygCtx._hyg.28 :
+    Not (Eq a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.23))
+  (n._@.SourceArtifactBinding.719962615._hygCtx._hyg.28 :
+    Eq
+      (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24)
+      (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.23
+        b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25)) :
+  False :=
+  _
+
+theorem Audit.instDecidableEqLock.decEq._proof_4 (a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.21
+    b._@.SourceArtifactBinding.719962615._hygCtx._hyg.23 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25 :
+    String)
+  (h._@.SourceArtifactBinding.719962615._hygCtx._hyg.27 :
+    Not (Eq a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.21))
+  (n._@.SourceArtifactBinding.719962615._hygCtx._hyg.27 :
+    Eq
+      (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24)
+      (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+        b._@.SourceArtifactBinding.719962615._hygCtx._hyg.21 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.23
+        b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25)) :
+  False :=
+  _
+
+theorem Audit.instDecidableEqLock.decEq._proof_5 (a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+    a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.19
+    b._@.SourceArtifactBinding.719962615._hygCtx._hyg.21 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.23
+    b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25 :
+    String)
+  (h._@.SourceArtifactBinding.719962615._hygCtx._hyg.26 :
+    Not (Eq a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.19))
+  (n._@.SourceArtifactBinding.719962615._hygCtx._hyg.26 :
+    Eq
+      (Audit.Lock.mk a._@.SourceArtifactBinding.719962615._hygCtx._hyg.18
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.20 a._@.SourceArtifactBinding.719962615._hygCtx._hyg.22
+        a._@.SourceArtifactBinding.719962615._hygCtx._hyg.24)
+      (Audit.Lock.mk b._@.SourceArtifactBinding.719962615._hygCtx._hyg.19
+        b._@.SourceArtifactBinding.719962615._hygCtx._hyg.21 b._@.SourceArtifactBinding.719962615._hygCtx._hyg.23
+        b._@.SourceArtifactBinding.719962615._hygCtx._hyg.25)) :
+  False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+

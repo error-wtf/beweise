@@ -1,0 +1,66 @@
+theorem SSZCounterexamples.anisotropic._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZCounterexamples.anisotropic.eq_1 (w kr ka kb : Real) :
+  Eq (SSZCounterexamples.anisotropic w kr ka kb)
+    (HSub.hSub
+      (HSub.hSub (HSub.hSub (HPow.hPow w (OfNat.ofNat 2)) (HPow.hPow kr (OfNat.ofNat 2)))
+        (HMul.hMul (OfNat.ofNat 4) (HPow.hPow ka (OfNat.ofNat 2)))) (HPow.hPow kb (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZCounterexamples.coupledForm.eq_1 (x y : Real) :
+  Eq (SSZCounterexamples.coupledForm x y) (HPow.hPow (HAdd.hAdd x y) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZCounterexamples.diagonal_is_not_dof_count :
+  And
+    (forall (x y t : Real),
+    Eq (SSZCounterexamples.coupledForm (HAdd.hAdd x t) (HSub.hSub y t)) (SSZCounterexamples.coupledForm x y))
+    (Ne (SSZCounterexamples.coupledForm (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (SSZCounterexamples.coupledForm (OfNat.ofNat 0) (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZCounterexamples.kinetic.eq_1 (x y : Real) :
+  Eq (SSZCounterexamples.kinetic x y)
+    (HAdd.hAdd (HAdd.hAdd (HMul.hMul x x) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) x) y)) (HMul.hMul y y)) :=
+  _
+
+theorem SSZCounterexamples.metric.eq_1 (w kr ka kb : Real) :
+  Eq (SSZCounterexamples.metric w kr ka kb)
+    (HSub.hSub
+      (HSub.hSub (HSub.hSub (HPow.hPow w (OfNat.ofNat 2)) (HPow.hPow kr (OfNat.ofNat 2)))
+        (HPow.hPow ka (OfNat.ofNat 2))) (HPow.hPow kb (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZCounterexamples.positive_diagonal_indefinite :
+  And (LT.lt (OfNat.ofNat 0) (SSZCounterexamples.kinetic (OfNat.ofNat 1) (OfNat.ofNat 0)))
+    (And (LT.lt (OfNat.ofNat 0) (SSZCounterexamples.kinetic (OfNat.ofNat 0) (OfNat.ofNat 1)))
+      (LT.lt (SSZCounterexamples.kinetic (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1))) (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZCounterexamples.radial_not_full_cone :
+  And
+    (forall (w kr : Real),
+    Eq (SSZCounterexamples.anisotropic w kr (OfNat.ofNat 0) (OfNat.ofNat 0))
+      (SSZCounterexamples.metric w kr (OfNat.ofNat 0) (OfNat.ofNat 0)))
+    (And
+      (Eq (SSZCounterexamples.metric (OfNat.ofNat 1) (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 0)) (OfNat.ofNat 0))
+      (Ne (SSZCounterexamples.anisotropic (OfNat.ofNat 1) (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 0))
+        (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZCounterexamples.real_root_defective :
+  And
+    (forall (l : Real),
+    Iff (Eq (HPow.hPow (HSub.hSub (OfNat.ofNat 1) l) (OfNat.ofNat 2)) (OfNat.ofNat 0)) (Eq l (OfNat.ofNat 1)))
+    (forall (l x y : Real),
+    Ne (Prod.mk x y) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)) → Eq (HAdd.hAdd x y) (HMul.hMul l x) → Eq y
+        (HMul.hMul l y) →
+    And (Eq l (OfNat.ofNat 1)) (Eq y (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
