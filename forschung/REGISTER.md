@@ -379,7 +379,7 @@ Korrekturen und Ausnahmen:
 
 ## Beweisversuche der Einzeldossiers (nicht im Replay)
 
-6 Dateien unter `forschung/abdeckung/dossiers/beweisversuche/` – Arbeitsstand der Einzeldossiers zu den neun analytischen Zielen (`forschung/abdeckung/dossiers/`). Sie sind **nicht Teil des strikten Replays**: kein Nanoda-Lauf, keine Typdiagnose, kein Beleg in der Quittung. Jede Datei wurde einzeln gegen die Bauausgaben eines abgeschlossenen Replays mit `-DwarningAsError=true` kompiliert; das Protokoll liegt neben der Datei. 5 Dateien übersetzt, 1 gescheitert. Ein übersetzter Versuch ist vom Lean-Kernel geprüft, aber noch kein Replay-Beleg; was die Sätze leisten, steht im jeweiligen Dossier. Sie zählen nicht zu den Theoremen des Replays. Dateien mit dem Namen `Kontrolle` sind Umgebungskontrollen (Positiv- und Negativprobe der Bauumgebung), keine Beweisversuche.
+16 Dateien unter `forschung/abdeckung/dossiers/beweisversuche/` – Arbeitsstand der Einzeldossiers zu den neun analytischen Zielen (`forschung/abdeckung/dossiers/`). Sie sind **nicht Teil des strikten Replays**: kein Nanoda-Lauf, keine Typdiagnose, kein Beleg in der Quittung. Jede Datei wurde einzeln gegen die Bauausgaben eines abgeschlossenen Replays mit `-DwarningAsError=true` kompiliert; das Protokoll liegt neben der Datei. 14 Dateien übersetzt, 2 gescheitert. Ein übersetzter Versuch ist vom Lean-Kernel geprüft, aber noch kein Replay-Beleg; was die Sätze leisten, steht im jeweiligen Dossier. Sie zählen nicht zu den Theoremen des Replays. Dateien mit dem Namen `Kontrolle` sind Umgebungskontrollen (Positiv- und Negativprobe der Bauumgebung), keine Beweisversuche.
 
 | Datei | SHA-256 der Datei | SHA-256 des Protokolls | Ende |
 |---|---|---|---:|
@@ -389,3 +389,13 @@ Korrekturen und Ausnahmen:
 | `forschung/abdeckung/dossiers/beweisversuche/T01/SchwellenStruktur.lean` | `63338f74543b01d777861979e3641aa21c4329d59a2a61463a594f79bbc7f79b` | `a0c6837016c6360222cbb0858772050fd2841072abb3093eb6a0326cf47f8898` | 0 |
 | `forschung/abdeckung/dossiers/beweisversuche/T01/UntereSchranke.lean` | `1c187de62a7785d10f9695044b5f8ab3e148841153c278b955a8ca871bda907a` | `8e85252112211607f4183f0fc021b1ffa8e5f6e250be89a0143169f9cb567137` | 0 |
 | `forschung/abdeckung/dossiers/beweisversuche/T01/Vorzeichen.lean` | `2944403053b9847282dea2f6e8fddf73b5ade21a199337d6b3f786d1c179bfad` | `2f39f541983d09a270a94a7315e7c1f998837f3f515a3cdb09c1d46be12c6b0b` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T02/Kontrolle.lean` | `4df435a87671cd9e17338b0272316c57673884ff0495720ef9530c1614813788` | `b838e5091ca3d8d00c4a7f1528c72fe52a3dd0ec737b99a21d0da8f827a9e2da` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T02/T02A_Positivity.lean` | `6f5d5c5b17bbaa6513b57d8916c65f31acf153ad7560838d651a9beac84abb98` | `a52995fb3f1acbaffb8177cff027f9741a62cbbd2298b5bb8550de46d3e98d93` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T02/T02B_KeinMinimierer.lean` | `108dd5166f0f4f113262643d5cedcdfc2c74f8f65f0c7b3c592df72bb1c20c71` | `f15f9b26daf2b4141d463f69d136e0bc54d26bdcf4ebc114b448dea9d56370b1` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T02/T02C_GewichtetesV.lean` | `6b144ee54df7bedac6f9736e1d626cf75dab046445a61de0a235b8fa38cdb0fc` | `efefb9863f7c418359cf06f5d9cb898c37422646c624e48c1513dcab7c35ea88` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T02/T02D_Schalensaetze.lean` | `8707b57dcc5ba203725ee71ee523e0c6bd23fc077a22849e7644ad5c22024236` | `0829937901af0ef4c9968f860f76a437551665329bb6cb32a1ff65f8a31b6d49` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T04/Kontrolle.lean` | `25b8139146d3f71f26ab2b70ce7ca7336c7779410af00f711b637a6e4a285e2a` | `f91321a3f17dde4f762275285406c45cb88cbbac7e5d623048942d7db465b203` | 1 |
+| `forschung/abdeckung/dossiers/beweisversuche/T04/Sonde.lean` | `b0ab4e114a7a2e2ea4a2700f72cbde877d30136719b6cf48b3ca1dac610c1577` | `77ee739c5420a26e34199df487c1c7e08bca4694f4d1916da4095df403822f38` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T04/T04Boundedness.lean` | `39ca77533f59e62e3097160221aa749478dfba2a9b05bf04eedee55702f7d3f4` | `1b3c37a2f9081188d66408450bc2d21ac2563cc01f0b180bee5f829708aadce6` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T04/T04Distance.lean` | `9bc994876d7b3f76e219b61b955799bb208741f947e38d249e4057ff6ff31475` | `e58f1ca69921d4ea8c0bd8a7754de8893d6c6f9f931e1115a10eea2be34a223b` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T04/T04Invariance.lean` | `2a7e2e97d73939af911aa8f9639eedea15c82dc50c50edfbf7e640254b718af3` | `cabcc6372d3bfe7de7b07aa8a356730c706f85b241177c74c2223a01514a8df6` | 0 |

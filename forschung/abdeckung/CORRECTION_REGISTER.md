@@ -1,14 +1,38 @@
 # Korrekturregister
 
-Erzeugt von `tools/build_correction_register.py`: **90 Einträge** – 62 Audit, 1 Dokumentation, 20 Lean-Quelle, 1 Manuskript, 3 Prüfstand, 3 Werkzeug. Maschinenlesbar: [CORRECTION_REGISTER.json](CORRECTION_REGISTER.json).
+Erzeugt von `tools/build_correction_register.py`: **116 Einträge** – 88 Audit, 1 Dokumentation, 20 Lean-Quelle, 1 Manuskript, 3 Prüfstand, 3 Werkzeug. Maschinenlesbar: [CORRECTION_REGISTER.json](CORRECTION_REGISTER.json).
 
 Drei Quellen: kuratierte Einträge ([KORREKTUREN.json](KORREKTUREN.json)), die Korrekturen an Lean-Quellen gegenüber ihren Vorlagen ([module.json](../module.json); die Vorlagen stehen mit Original-Hash in der [Herkunftsliste](../belege/herkunft-20261210.json)) und die Berichtigungen, die die Koordination nach den Gegenprüfungen in die Auditdateien eingetragen hat. Originale – Manuskripte, PDFs, historische Archive – bleiben unverändert; Manuskriptkorrekturen sind Vorschläge für eine künftige Fassung. Eine Werkzeugkorrektur ändert kein Ergebnis der Forschung, sondern die Art, wie es geprüft wird.
 
-## Berichtigungen von Auditangaben nach Gegenprüfungen (62)
+## Berichtigungen von Auditangaben nach Gegenprüfungen (88)
 
 | Nr. | Gegenstand | Stand | Vorher | Nachher | Belege |
 |---|---|---|---|---|---|
 | KORR-A-D016-C023-01 | D016-C023, Feld „haengt_ab“ | UMGESETZT | ["D016-C024", "D016-C025", "D016-C026", "D016-C027"] | ["D016-C024", "D016-C025", "D016-C026", "D016-C027", "D016-C028"] | `forschung/abdeckung/claims/D016.json`<br>`forschung/abdeckung/gegenpruefung/D016.json` |
+| KORR-A-D025-C001-01 | D025-C001, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C009-01 | D025-C009, Feld „art“ | UMGESETZT | INTERPRETATION | CLAIM | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C009-02 | D025-C009, Feld „status_mathematik“ | UMGESETZT | NOT_APPLICABLE | OPEN | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C009-03 | D025-C009, Feld „abdeckung“ | UMGESETZT | NOT_APPLICABLE | NOT_FORMALIZED | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C009-04 | D025-C009, Feld „luecke“ | UMGESETZT | – | Beide Mittelungen (Erwartung über gleichverteiltes e bei festen Richtungen bzw. über gemeinsame Haar-Rotation bei fester Messachse) und ihre Gleichheit per Rotationsinvarianz in Lean definieren und beweisen. | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C013-01 | D025-C013, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C014-01 | D025-C014, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C015-01 | D025-C015, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C016-01 | D025-C016, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C017-01 | D025-C017, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C018-01 | D025-C018, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C019-01 | D025-C019, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C020-01 | D025-C020, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C021-01 | D025-C021, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C022-01 | D025-C022, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C024-01 | D025-C024, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C027-01 | D025-C027, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C029-01 | D025-C029, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C034-01 | D025-C034, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C044-01 | D025-C044, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C045-01 | D025-C045, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C047-01 | D025-C047, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | OPEN | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C048-01 | D025-C048, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
+| KORR-A-D025-C066-01 | D025-C066, Feld „neu angelegt“ | UMGESETZT | – | D025-C066 | `forschung/abdeckung/claims/D025.json`<br>`forschung/abdeckung/gegenpruefung/D025.json` |
 | KORR-A-D058-C020-01 | D058-C020, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | OPEN | `forschung/abdeckung/claims/D058.json`<br>`forschung/abdeckung/gegenpruefung/D058.json` |
 | KORR-A-D058-C020-02 | D058-C020, Feld „beleg_mathematik“ | UMGESETZT | Unmittelbare Folgerung aus D058-C019: der Faktor (-p + 2 sigma/R)·n^j·delta(r-R) ist genau dann die Nulldistribution, wenn -p + 2 sigma/R = 0; die Nichttrivialität von n^j·delta(r-R) ist unmittelbar (Testfunktion 1 auf der Kugelschale). Vom Auditor Schritt für Schritt nachvollzogen. | Hinrichtung trägt durch D058-C019; für die Rückrichtung ist der genannte Zeuge unbrauchbar (Testfunktion 1 liefert integral n^j dOmega = 0), korrekt ist z. B. psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0; da dieser Schritt nicht im Manuskript steht, Status OPEN statt PROVEN_ANALYTIC. | `forschung/abdeckung/claims/D058.json`<br>`forschung/abdeckung/gegenpruefung/D058.json` |
 | KORR-A-D058-C022-01 | D058-C022, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | OPEN | `forschung/abdeckung/claims/D058.json`<br>`forschung/abdeckung/gegenpruefung/D058.json` |
@@ -56,6 +80,8 @@ Drei Quellen: kuratierte Einträge ([KORREKTUREN.json](KORREKTUREN.json)), die K
 | KORR-A-D074-C062-01 | D074-C062, Feld „status_mathematik“ | UMGESETZT | PHYSICAL_POSTULATE | NOT_APPLICABLE | `forschung/abdeckung/claims/D074.json`<br>`forschung/abdeckung/gegenpruefung/D074.json` |
 | KORR-A-D074-C063-01 | D074-C063, Feld „status_mathematik“ | UMGESETZT | PHYSICAL_POSTULATE | NOT_APPLICABLE | `forschung/abdeckung/claims/D074.json`<br>`forschung/abdeckung/gegenpruefung/D074.json` |
 | KORR-A-D074-C064-01 | D074-C064, Feld „neu angelegt“ | UMGESETZT | – | D074-C064 | `forschung/abdeckung/claims/D074.json`<br>`forschung/abdeckung/gegenpruefung/D074.json` |
+| KORR-A-D077-C040-01 | D077-C040, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | OPEN | `forschung/abdeckung/claims/D077.json`<br>`forschung/abdeckung/gegenpruefung/D077.json` |
+| KORR-A-D077-C044-01 | D077-C044, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D077.json`<br>`forschung/abdeckung/gegenpruefung/D077.json` |
 | KORR-A-D079-C022-01 | D079-C022, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D079.json`<br>`forschung/abdeckung/gegenpruefung/D079.json` |
 | KORR-A-D079-C022-02 | D079-C022, Feld „beleg_mathematik“ | UMGESETZT | Die Skalierungsregeln stehen angezeigt im Manuskript: N_x=x^3 N (Zeile 44), B_x=xB und C_x=x^3 C (Derrick-Absatz, Zeile 42, dort als Energie xB+x^3 C). Einsetzen bei festem Q: Q^2/(4 N_x) = Q^2/(4 x^3 N) = x^{-3} A, also E_Q[F_x]=A x^{-3}+B x+C x^3. Reine Substitution; vom Auditor nachgerechnet. | Skalierungsregeln N_x=x^3 N (Zeile 44) und B_x=xB, C_x=x^3 C (Zeile 42) im Manuskript nur behauptet, Variablwechsel nicht ausgeführt (so auch D079-C021); feste-Q-Energie mit 'Daher' nur angezeigt und gilt genau unter den unbewiesenen Skalierungen. Substitution vom Gegenprüfer nachgerechnet (Q^2/(4 x^3 N) = A x^{-3} korrekt), ändert den Status nicht; daher CONDITIONAL. | `forschung/abdeckung/claims/D079.json`<br>`forschung/abdeckung/gegenpruefung/D079.json` |
 | KORR-A-D079-C024-01 | D079-C024, Feld „status_mathematik“ | UMGESETZT | PROVEN_ANALYTIC | CONDITIONAL | `forschung/abdeckung/claims/D079.json`<br>`forschung/abdeckung/gegenpruefung/D079.json` |
