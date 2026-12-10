@@ -2780,6 +2780,407 @@ Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda T
   - Typ: `1 / 4 + 3 / 4 * (-1 / 3) ^ 4 - 1 / 5 = 8 / 135`
   - Begründung: Anisotropiezahl, Quelle Zeile 157.
 
+## D078-C003 (D078)
+
+Aussage: Behauptung: Ein vollständiger Lorentz-Boost ist invertierbar; erst die Projektion auf ausgewählte Observablen kann Informationen verwerfen.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_boost_inverse` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s t x : ℝ),
+  g ^ 2 - s ^ 2 = 1 →
+    CarmenCore.v15Boost g (-s) (CarmenCore.v15Boost g s t x).1 (CarmenCore.v15Boost g s t x).2 = (t, x)`
+  - Begründung: Lean beweist die Invertierbarkeit des algebraischen 1+1-Boosts (v15Boost g s mit g²−s²=1) — Spezialfall der Behauptung über vollständige Lorentz-Boosts.
+- `CarmenCore.chart_even_noninjective` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `¬Function.Injective CarmenCore.chartEven`
+  - Begründung: Lean beweist eine Instanz des Informationsverlusts durch Projektion: die gerade Projektion chartEven ist nicht injektiv und verwirft das Vorzeichen — Instanz, nicht der allgemeine Satz.
+
+## D078-C004 (D078)
+
+Aussage: Modellprämisse des idealen Umlaufs: fester Laborumfang L, konstantes β = v/c mit |β| < 1, T0 = L/c; in der Laborkoordinate gelten die Laufzeiten T± = T0/(1∓β).
+
+Status PHYSICAL_POSTULATE, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda NICHT_GEPRUEFT.
+
+- `CarmenCore.plusTime` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)`
+  - Begründung: Lean definiert plusTime T b = T/(1−b) — die Mitlaufformel T+ = T0/(1−β).
+- `CarmenCore.minusTime` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 13)`
+  - Begründung: Lean definiert minusTime T b = T/(1+b) — die Gegenlaufformel T− = T0/(1+β).
+
+## D078-C005 (D078)
+
+Aussage: Die normierten geraden und ungeraden Laufzeitanteile G := (T+ + T−)/(2T0) und H := (T+ − T−)/(2T0) betragen im idealen Modell G = 1/(1−β²) und H = β/(1−β²).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.sagnac_sum` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (T b : ℝ), 1 - b ≠ 0 → 1 + b ≠ 0 → CarmenCore.plusTime T b + CarmenCore.minusTime T b = 2 * T / (1 - b ^ 2)`
+  - Begründung: sagnac_sum: plusTime T b + minusTime T b = 2·T/(1−b²). Mit plusTime/minusTime als Definitionen von T± und T = T0 ist dies genau (T+ + T−)/(2T0) = 1/(1−β²).
+- `CarmenCore.sagnac_difference` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `∀ (T b : ℝ), 1 - b ≠ 0 → 1 + b ≠ 0 → CarmenCore.plusTime T b - CarmenCore.minusTime T b = 2 * T * b / (1 - b ^ 2)`
+  - Begründung: sagnac_difference: plusTime T b − minusTime T b = 2·T·b/(1−b²) — genau (T+ − T−)/(2T0) = β/(1−β²).
+- `CarmenCore.chartEven` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)`
+  - Begründung: Lean definiert die Größe G direkt als 1/(1−b²) — derselbe Gegenstand wie die normierte gerade Laufzeitanteilfunktion.
+- `CarmenCore.chartOdd` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 13)`
+  - Begründung: Lean definiert die Größe H direkt als b/(1−b²) — derselbe Gegenstand wie der normierte ungerade Anteil.
+
+## D078-C006 (D078)
+
+Aussage: Die Potenzreihe von G enthält alle geraden Potenzen von β, die von H alle ungeraden Potenzen, jeweils mit Koeffizient eins (geometrische Entwicklung von 1/(1−β²) bzw. β/(1−β²)).
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chartGeom` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 142)`
+  - Begründung: Lean definiert die endliche Teilreihe G_n = Σ_{k<n} b^{2k} (n Terme ab k = 0) — das endliche Gegenstück der behaupteten Reihe von G.
+- `CarmenCore.chart_geom_finite_remainder` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), (1 - b ^ 2) * CarmenCore.chartGeom b n = 1 - (b ^ 2) ^ n`
+  - Begründung: Lean beweist die endliche Identität (1−b²)·G_n = 1−(b²)ⁿ — Hilfsresultat zur Reihenentwicklung, nicht die Aussage über die volle Reihe.
+
+## D078-C007 (D078)
+
+Aussage: Erste Identität der Umkehrung (eq:v14GH): β = H/G — die Geschwindigkeit ist der Quotient der normierten Anteile.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_reconstruct_beta` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartOdd b / CarmenCore.chartEven b = b`
+  - Begründung: chart_reconstruct_beta: chartOdd b / chartEven b = b für |b| < 1 — mit chartOdd = H und chartEven = G genau die Manuskriptidentität β = H/G.
+
+## D078-C008 (D078)
+
+Aussage: Zweite Identität der Umkehrung (eq:v14GH): T± = T0·(G ± H), äquivalent 1/(1∓β) = G ± H.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_directed_plus` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b + CarmenCore.chartOdd b = 1 / (1 - b)`
+  - Begründung: chart_directed_plus: chartEven b + chartOdd b = 1/(1−b) für |b| < 1 — genau T+ = T0·(G+H) mit T+/T0 = 1/(1−β).
+- `CarmenCore.chart_directed_minus` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b - CarmenCore.chartOdd b = 1 / (1 + b)`
+  - Begründung: chart_directed_minus: chartEven b − chartOdd b = 1/(1+b) für |b| < 1 — genau T− = T0·(G−H).
+
+## D078-C009 (D078)
+
+Aussage: Dritte Identität der Umkehrung (eq:v14GH): G² − H² = G (algebraische Konsistenzidentität der normierten Anteile).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_norm_hyperbola` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b ^ 2 - CarmenCore.chartOdd b ^ 2 = CarmenCore.chartEven b`
+  - Begründung: chart_norm_hyperbola: chartEven b² − chartOdd b² = chartEven b für |b| < 1 — genau G² − H² = G.
+
+## D078-C012 (D078)
+
+Aussage: Isotrope Reihe (eq:v14I): I(β) = (1/2)·∫_{−1}^{1} dx/(1−βx) = ∫₀¹ dx/(1−β²x²) = Σ_{k≥0} β^{2k}/(2k+1) = artanh β/β für β ≠ 0, mit stetiger Ergänzung I(0) = 1. Die Paarung x,−x liefert die zweite Darstellung; auf |β| ≤ r < 1 konvergiert die geometrische Entwicklung gleichmäßig und absolut, daher ist gliedweise Integration zulässig; die Stammfunktion liefert die geschlossene Form, der stetige Grenzwert folgt aus dem Integral.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda NICHT_GEPRUEFT.
+
+- `CarmenCore.chartIsotropic` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 207)`
+  - Begründung: Lean definiert die geschlossene Form chartIsotropic b = chartEta b / b (Fortsetzung 1 bei b = 0) als Repräsentanten; die Quellnotiz in RapidityChart.lean bezeichnet die Integraläquivalenz ausdrücklich als separate Formalisierungspflicht.
+- `CarmenCore.chartEta` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 206)`
+  - Begründung: Lean definiert artanh b als (log(1+b) − log(1−b))/2 — die geschlossene Form der letzten Gleichheit.
+
+## D078-C014 (D078)
+
+Aussage: Volterra-Ableitungsformel (zweite Formel von eq:v14volterra): G(β) = d/dβ[β·I(β)]; sie folgt aus der Integralformel mit dem Hauptsatz; daraus G = I + β·I'.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_beta_isotropic_derivative` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → HasDerivAt (fun x => x * CarmenCore.chartIsotropic x) (CarmenCore.chartEven b) b`
+  - Begründung: chart_beta_isotropic_derivative: HasDerivAt (fun x => x * chartIsotropic x) (chartEven b) b für |b| < 1 — genau G(b) = d/dβ[β·I(β)](b) für die Manuskriptobjekte (chartIsotropic = I, chartEven = G als geschlossene Formen).
+- `CarmenCore.chartIsotropic` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 207)`
+  - Begründung: Lean definiert I als artanh b/b mit Fortsetzung 1 bei 0 — dasselbe Objekt wie die Manuskriptfunktion.
+- `CarmenCore.chartEven` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)`
+  - Begründung: Lean definiert G als 1/(1−b²) — dasselbe Objekt wie der Manuskriptanteil.
+
+## D078-C015 (D078)
+
+Aussage: Die Koeffizienten 1/(2k+1) der I-Reihe (etwa das „kleine Drittel“ 1/3) entstehen allein durch gliedweise Integration der Terme β^{2k} der G-Reihe und müssen nicht zusätzlich angepasst werden; dasselbe gilt für 1/5, 1/7, …
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_coeff_roundtrip` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * a / (2 * ↑k + 1) = a`
+  - Begründung: Lean beweist die punktweise Koeffizientenalgebra (2k+1)·a/(2k+1) = a — Bestandteil des Koeffizientenmaps, nicht die Integrationsaussage.
+- `CarmenCore.chart_coeff_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * (a / (2 * ↑k + 1)) = a`
+  - Begründung: Lean beweist (2k+1)·(a/(2k+1)) = a — die Umkehrrichtung desselben Koeffizientenmaps.
+
+## D078-C017 (D078)
+
+Aussage: Auf geraden analytischen Funktionen ist die Koeffizientenabbildung Σ a_k·b^{2k} ⟷ Σ (a_k/(2k+1))·b^{2k} bijektiv, und der Konvergenzradius bleibt erhalten, da (2k+1)^{1/(2k)} → 1.
+
+Status PROVEN_ANALYTIC, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_coeff_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * (a / (2 * ↑k + 1)) = a`
+  - Begründung: Lean beweist die punktweise Koeffizientenumkehr (2k+1)·(a/(2k+1)) = a — algebraischer Kern der Bijektion auf Termebene.
+- `CarmenCore.chart_coeff_roundtrip` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * a / (2 * ↑k + 1) = a`
+  - Begründung: Lean beweist (2k+1)·a/(2k+1) = a — die Vorwärtsrichtung desselben Maps.
+
+## D078-C019 (D078)
+
+Aussage: Definition der endlichen Abschnitte: I_n := Σ_{k=0}^{n−1} b^{2k}/(2k+1) und G_n := Σ_{k=0}^{n−1} b^{2k} für n ≥ 1 (n zählt Terme ab k = 0).
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NICHT_GEPRUEFT.
+
+- `CarmenCore.chartSeries` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 140)`
+  - Begründung: Lean definiert chartSeries b n = Σ_{k ∈ range n} b^(2k)/(2k+1) — dasselbe Objekt auf dieselbe Weise wie I_n.
+- `CarmenCore.chartGeom` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 142)`
+  - Begründung: Lean definiert chartGeom b n = Σ_{k ∈ range n} b^(2k) — dasselbe Objekt auf dieselbe Weise wie G_n.
+
+## D078-C021 (D078)
+
+Aussage: Zweite exakte Identität der endlichen Abschnitte: (1−b²)·G_n = 1 − b^{2n}.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_geom_finite_remainder` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), (1 - b ^ 2) * CarmenCore.chartGeom b n = 1 - (b ^ 2) ^ n`
+  - Begründung: chart_geom_finite_remainder: (1−b²)·chartGeom b n = 1−(b²)ⁿ — genau die Identität (1−b²)·G_n = 1−b^{2n}.
+
+## D078-C024 (D078)
+
+Aussage: Aus der isotropen Reihe folgt: η = artanh β = β·I(β) und η' = G — die Rapidität ist artanh β, β·I reproduziert sie, und ihre Ableitung ist der gerade Laufzeitanteil.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_beta_isotropic` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), b * CarmenCore.chartIsotropic b = CarmenCore.chartEta b`
+  - Begründung: chart_beta_isotropic: b·chartIsotropic b = chartEta b — genau η = β·I(β) für die Manuskriptobjekte (chartIsotropic = I, chartEta = η = artanh).
+- `CarmenCore.chart_eta_derivative` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → HasDerivAt CarmenCore.chartEta (CarmenCore.chartEven b) b`
+  - Begründung: chart_eta_derivative: HasDerivAt chartEta (chartEven b) b für |b| < 1 — genau η' = G.
+- `CarmenCore.chartEta` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 206)`
+  - Begründung: Lean definiert η als (log(1+b) − log(1−b))/2 = artanh b.
+- `CarmenCore.chartIsotropic` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 207)`
+  - Begründung: Lean definiert I als artanh b/b mit Fortsetzung 1 bei 0.
+
+## D078-C025 (D078)
+
+Aussage: Erste Zeile der Cayley-Karte (eq:v14chart): Der positive Laufzeitquotient R = T+/T− hat die Cayley- bzw. Möbiusform R = (1+β)/(1−β), und es gilt R = e^{2η}.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_eta_exp_ratio` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → Real.exp (2 * CarmenCore.chartEta b) = CarmenCore.chartRatio b`
+  - Begründung: chart_eta_exp_ratio: exp(2·chartEta b) = chartRatio b für |b| < 1 — genau R = e^{2η}.
+- `CarmenCore.chartRatio` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 10)`
+  - Begründung: Lean definiert die Cayleyform chartRatio b = (1+b)/(1−b) — derselbe Gegenstand wie R als Funktion von β.
+- `CarmenCore.plusTime` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)`
+  - Begründung: Mit den Definitionen plusTime/minusTime ist der Laufzeitquotient T+/T− genau chartRatio β (Direktdivision der beiden Brüche).
+- `CarmenCore.minusTime` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.Sagnac`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 13)`
+  - Begründung: siehe plusTime; R = T+/T− = (1+β)/(1−β) ist Direktfolge der beiden Definitionen.
+
+## D078-C026 (D078)
+
+Aussage: Umkehrung der Cayley-Karte (eq:v14chart, erste Gleichheit der zweiten Zeile): β = (R−1)/(R+1).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_inverse_ratio` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b`
+  - Begründung: chart_inverse_ratio: chartInverse (chartRatio b) = b für |b| < 1; mit chartInverse r = (r−1)/(r+1) genau die Manuskriptformel β = (R−1)/(R+1).
+- `CarmenCore.chartInverse` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 11)`
+  - Begründung: Lean definiert die Umkehrformel chartInverse r = (r−1)/(r+1) — derselbe Gegenstand.
+
+## D078-C027 (D078)
+
+Aussage: Restliche Umformungen der Karte (eq:v14chart): β = tanh η und η = (1/2)·log R.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_eta_exp_ratio` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → Real.exp (2 * CarmenCore.chartEta b) = CarmenCore.chartRatio b`
+  - Begründung: Lean liefert R = e^{2η} als Eingabe der log-Umstellung η = (1/2)·log R; die Umstellung selbst ist kein Lean-Satz.
+- `CarmenCore.chart_inverse_ratio` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b`
+  - Begründung: Lean liefert β = (R−1)/(R+1) als Eingabe der tanh-Umstellung; die tanh-Form selbst ist kein Lean-Satz.
+
+## D078-C028 (D078)
+
+Aussage: Die Cayley-Karte bildet (−1,1) bijektiv auf (0,∞) ab.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_ratio_positive` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → 0 < CarmenCore.chartRatio b`
+  - Begründung: Lean beweist chartRatio b > 0 für |b| < 1 — die Abbildung landet in (0,∞).
+- `CarmenCore.chart_inverse_sublight` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (r : ℝ), 0 < r → |CarmenCore.chartInverse r| < 1`
+  - Begründung: Lean beweist |chartInverse r| < 1 für r > 0 — die Umkehrung landet in (−1,1).
+- `CarmenCore.chart_inverse_ratio` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b`
+  - Begründung: Lean beweist chartInverse ∘ chartRatio = id auf (−1,1) — Injektivitätshalbseite der Bijektion.
+- `CarmenCore.chart_ratio_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (r : ℝ), 0 < r → CarmenCore.chartRatio (CarmenCore.chartInverse r) = r`
+  - Begründung: Lean beweist chartRatio ∘ chartInverse = id auf (0,∞) — Surjektivitätshalbseite der Bijektion.
+
+## D078-C030 (D078)
+
+Aussage: Im kollinearen relativistischen Vergleichsmodell entspricht der Kartenwechsel dem Addieren von Rapiditäten: η₁₂ = η₁ + η₂, R₁₂ = R₁·R₂ und β₁₂ = (β₁+β₂)/(1+β₁β₂); die dritte Identität folgt durch Einsetzen von R₁·R₂ in die Umkehrformel.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_ratio_composition` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (a b : ℝ),
+  |a| < 1 →
+    |b| < 1 →
+      1 + a * b ≠ 0 →
+        1 - (a + b) / (1 + a * b) ≠ 0 →
+          CarmenCore.chartRatio ((a + b) / (1 + a * b)) = CarmenCore.chartRatio a * CarmenCore.chartRatio b`
+  - Begründung: chart_ratio_composition: chartRatio ((a+b)/(1+a·b)) = chartRatio a · chartRatio b — genau die Kernaussage R₁₂ = R₁·R₂ unter der kollinearen Geschwindigkeitskomposition.
+- `CarmenCore.relative_composition` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (a b D E : ℝ),
+  D ≠ 0 →
+    E ≠ 0 →
+      1 + a * b ≠ 0 →
+        ∀ (x : ℝ × ℝ),
+          CarmenCore.relativeTransfer a D (CarmenCore.relativeTransfer b E x) =
+            CarmenCore.relativeTransfer ((a + b) / (1 + a * b)) (D * E / (1 + a * b)) x`
+  - Begründung: Lean beweist die Komposition der 1+1-Transfers mit zusammengesetztem Parameter (a+b)/(1+a·b) — das modellseitige Zustandekommen der Kompositionsregel.
+- `CarmenCore.v15_boost_comp` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (g s a b t x : ℝ),
+  CarmenCore.v15Boost g s (CarmenCore.v15Boost a b t x).1 (CarmenCore.v15Boost a b t x).2 =
+    CarmenCore.v15Boost (g * a + s * b) (g * b + s * a) t x`
+  - Begründung: Lean beweist die Komposition algebraischer 1+1-Boosts — verwandte Gruppenstruktur, kein Bestandteil der Kartenidentität selbst.
+
+## D078-C031 (D078)
+
+Aussage: Umkehr (Richtungswechsel) bedeutet in der Karte R ↦ R⁻¹ und η ↦ −η, d. h. R(−β) = R(β)⁻¹ und η(−β) = −η(β).
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_ratio_reverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartRatio (-b) * CarmenCore.chartRatio b = 1`
+  - Begründung: chart_ratio_reverse: chartRatio (−b)·chartRatio b = 1 für |b| < 1 — genau R(−β) = R(β)⁻¹.
+- `CarmenCore.chart_eta_reverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), CarmenCore.chartEta (-b) = -CarmenCore.chartEta b`
+  - Begründung: chart_eta_reverse: chartEta (−b) = −chartEta b — genau η ↦ −η.
+
+## D078-C033 (D078)
+
+Aussage: I ist gerade (I(−β) = I(β)); I bestimmt daher nicht das Vorzeichen von β.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_isotropic_reverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), CarmenCore.chartIsotropic (-b) = CarmenCore.chartIsotropic b`
+  - Begründung: chart_isotropic_reverse: chartIsotropic (−b) = chartIsotropic b — genau die behauptete Geradheit von I.
+- `CarmenCore.chart_isotropic_noninjective` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `¬Function.Injective CarmenCore.chartIsotropic`
+  - Begründung: chart_isotropic_noninjective: chartIsotropic ist nicht injektiv, Zeugenpaar ±1/2 — zusammen mit der Geradheit genau die Aussage, dass I das Vorzeichen nicht bestimmt („besteimmt nicht das Vorzeichen“ ⟺ Nichtinjektivität bei geradem I).
+- `CarmenCore.chart_series_reverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ) (n : ℕ), CarmenCore.chartSeries (-b) n = CarmenCore.chartSeries b n`
+  - Begründung: Lean beweist die Geradheit der endlichen Reihe chartSeries (−b) n = chartSeries b n — Hilfsresultat.
+
+## D078-C041 (D078)
+
+Aussage: I_rel ist invariant unter gemeinsamen Lorentztransformationen: (ΛU)·(ΛV) = U·V, also bleibt I_rel unverändert; eine Transformation nur eines der beiden Vektoren ändert im Allgemeinen Γ.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_pair_invariant` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b D : ℝ),
+  D ≠ 0 →
+    D ^ 2 = 1 - b ^ 2 →
+      ∀ (u v : ℝ × ℝ),
+        CarmenCore.chartMinkowski (CarmenCore.relativeTransfer b D u) (CarmenCore.relativeTransfer b D v) =
+          CarmenCore.chartMinkowski u v`
+  - Begründung: Lean beweist die Invarianz der 1+1-Kontraktion chartMinkowski unter relativeTransfer mit D² = 1−β² — algebraisches Analogon in einer Ebene, nicht die vierdimensionale Aussage.
+
+## D078-C043 (D078)
+
+Aussage: Die Richtungsintegration in eq:v14I ist im Ruhesystem eines ausgezeichneten Beobachters definiert; gleichmäßige Koordinatenwinkel eines beliebig geboosteten Rahmens sind wegen Aberration im Allgemeinen nicht mehr gleichmäßig.
+
+Status PHYSICAL_POSTULATE, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.v15_aberration_square` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.MomentTransport`)
+  - Typ: `∀ (b x : ℝ), 1 - b * x ≠ 0 → 1 - CarmenCore.v15Aberration b x ^ 2 = (1 - b ^ 2) * (1 - x ^ 2) / (1 - b * x) ^ 2`
+  - Begründung: Lean beweist die Verzerrungsformel 1 − v15Aberration(b,x)² = (1−b²)(1−x²)/(1−b·x)² der 1+1-Aberration — Beleg, dass die Winkeltransformation nicht maßstreu ist; kein Beweis der Behauptung über Kugelverteilungen.
+
+## D078-C048 (D078)
+
+Aussage: Rohrekonstruktion (eq:v14raw): Für positive Daten p = τ₊, m = τ₋ mit h = D·T0 im idealen Modell p = h/(1−β), m = h/(1+β) folgt durch Addition der Kehrwerte und Bildung des Differenzenquotienten: β = (p−m)/(p+m), h = 2·p·m/(p+m), D = h/T0.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_measured_inverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ), 0 < p → 0 < m → CarmenCore.chartInverse (p / m) = (p - m) / (p + m)`
+  - Begründung: chart_measured_inverse: chartInverse (p/m) = (p−m)/(p+m) für p, m > 0; mit β = chartInverse(R) und R = p/m genau die Manuskriptformel β = (p−m)/(p+m).
+- `CarmenCore.clock_pair_inverse` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ),
+  T ≠ 0 →
+    D ≠ 0 →
+      1 - β ≠ 0 →
+        1 + β ≠ 0 →
+          2 * CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D /
+              (T * (CarmenCore.clockPlus T β D + CarmenCore.clockMinus T β D)) =
+            D`
+  - Begründung: clock_pair_inverse: 2·clockPlus·clockMinus/(T·(clockPlus + clockMinus)) = D; mit p = clockPlus T0 β D, m = clockMinus T0 β D, T = T0 genau h = 2pm/(p+m) = D·T0.
+
+## D078-C049 (D078)
+
+Aussage: Umkehrung und Bijektivität: 1−β = 2m/(p+m) und 1+β = 2p/(p+m); daher reproduzieren die inversen Formeln exakt p, m; die Karte (p,m) ⟷ (β,h) ist bijektiv zwischen (0,∞)² und (−1,1)×(0,∞).
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.chart_reconstruct_common_scale` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (p m : ℝ),
+  0 < p → 0 < m → 2 * p * m / (p + m) / (1 - (p - m) / (p + m)) = p ∧ 2 * p * m / (p + m) / (1 + (p - m) / (p + m)) = m`
+  - Begründung: chart_reconstruct_common_scale: (2pm/(p+m))/(1−(p−m)/(p+m)) = p und (2pm/(p+m))/(1+(p−m)/(p+m)) = m für p, m > 0 — genau die exakte Reproduktion von p und m aus (β, h).
+- `CarmenCore.chart_inverse_sublight` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (r : ℝ), 0 < r → |CarmenCore.chartInverse r| < 1`
+  - Begründung: Lean beweist |chartInverse r| < 1 für r > 0 — die Wertebereichshälfte der Bijektivitätsbehauptung.
+
+## D078-C051 (D078)
+
+Aussage: Nulltest: Das Produkt pm/T0² = D²·G ist der bekannte SR-Nulltest; es ist eins, wenn D = 1/√G. Es gilt nur im angenommenen idealen Ringmodell mit konstanter Uhrenrate; das Messpaar erzeugt daher nicht schon allein eine Lorentz-Uhrenrate.
+
+Status OPEN, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `CarmenCore.clock_pair_product` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ),
+  1 - β ≠ 0 → 1 + β ≠ 0 → CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = D ^ 2 * T ^ 2 / (1 - β ^ 2)`
+  - Begründung: clock_pair_product: clockPlus T β D·clockMinus T β D = D²·T²/(1−β²); mit p, m, T0 genau pm = D²·T0²·G, d. h. pm/T0² = D²G.
+- `CarmenCore.clock_pair_nulltest_iff` – **STRONGER** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `∀ (T β D : ℝ), T ≠ 0 → |β| < 1 → (CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = T ^ 2 ↔ D ^ 2 = 1 - β ^ 2)`
+  - Begründung: clock_pair_nulltest_iff: clockPlus·clockMinus = T² ⟺ D² = 1−β² für T ≠ 0, |β| < 1 — beweist mehr als das Manuskript (Hin- und Rückrichtung des Nulltests statt nur „eins, wenn D = 1/√G“).
+- `CarmenCore.nonrelativistic_clock_counterexample` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RelativePhase`)
+  - Typ: `CarmenCore.clockPlus 1 (3 / 5) 1 * CarmenCore.clockMinus 1 (3 / 5) 1 ≠ 1`
+  - Begründung: Lean führt ein Instanzbeispiel (β = 3/5, D = 1), in dem der Nulltest ohne Lorentzrate scheitert — stützt den Ausschlussteil, ist aber nur eine Instanz.
+
+## D078-C052 (D078)
+
+Aussage: Die normierte Darstellung kann mit η oder R anstelle von β verlustfrei gespeichert werden, sofern h erhalten bleibt.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `CarmenCore.chart_ratio_inverse` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (r : ℝ), 0 < r → CarmenCore.chartRatio (CarmenCore.chartInverse r) = r`
+  - Begründung: Lean beweist chartRatio ∘ chartInverse = id auf (0,∞) — Baustein der Verlustfreiheit der R-Speicherung.
+- `CarmenCore.chart_inverse_ratio` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
+  - Typ: `∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b`
+  - Begründung: Lean beweist chartInverse ∘ chartRatio = id auf (−1,1) — die andere Richtung; die η-Speicherung (Injektivität von chartEta) ist in Lean nicht als Satz geführt.
+
 ## D079-C005 (D079)
 
 Aussage: Algebraische Identitaet (quadratische Ergaenzung): U(s) = s[g(s-lambda/(2g))^2 + omega_0^2] mit omega_0^2 = m^2 - lambda^2/(4g), fuer alle s und die zulaessigen Parameter des Modells.

@@ -129,12 +129,23 @@
    },
    "zitat": "V5 & Punktkapazität, Plateau und kritische Ladung. & Plateausatz nicht kernelverifiziert.",
    "aussage": "Meta-Aussage über den Prüfstand: Der Plateausatz aus V5 ist nicht kernelverifiziert.",
-   "status_mathematik": "UNKLAR",
+   "status_mathematik": "OPEN",
    "abdeckung": "NOT_FORMALIZED",
    "beleg_mathematik": "Befund am Typprotokoll des strikten Replays: Einerseits enthält die Gruppe zum Gesamtmanuskript (SSZ-GM) kernelgeprüfte Plateau-Sätze, darunter Aussagen zum Ausschluss eines globalen Minimums, zur Plateau-Energie und zu Infimum-Eigenschaften. Andererseits ist ein eigenes Plateau-Gate-Modul dieser Gruppe im Replay als offen (erwartet rot) geführt. Ob der konkret gemeinte V5-Plateausatz von den kernelgeprüften Sätzen exakt abgedeckt ist, kann ohne Zugang zur V5-Quelle nicht entschieden werden; die pauschale Angabe ist damit am heutigen Stand weder gesichert noch widerlegt.",
    "lean": [],
    "luecke": "Zur Entscheidung müsste der gemeinte V5-Plateausatz identifiziert und gegen die Plateau-Sätze des Replays abgeglichen werden; die Synthese selbst hat keine Lean-Gruppe.",
-   "status_physik": "NOT_APPLICABLE"
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "UNKLAR",
+     "laut_gegenpruefung_bisher": "UNKLAR",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D034.json (Gegenprüfer, 2026-12-10T14:10:00Z)",
+     "quelle": "forschung/belege/quittung.json, Tor SSZ-GM/SSZPlateauGate (OFFEN_ERWARTET_ROT)",
+     "grund": "Die Tor-Liste der Quittung entscheidet die vom Auditor offengelassene Frage: Das Tor SSZ-GM/SSZPlateauGate fordert das unbedingte V5-Plateau-Ziel finite_plateau_closed : forall p, FinitePlateauTarget p ohne zusätzliche Prämissen und ist OFFEN_ERWARTET_ROT; Grund laut Quittung: das Gesamtmanuskript führt diese Zielproposition seit V5 als neuntes Ziel, ein Beweisdossier gibt es dafür nicht, und das Zertifikat existiert nicht. Die kernelgeprüften Plateau-Saetze der SSZ-GM-Gruppe können das unbedingte Ziel nicht schließen (das Tor bricht ab, wenn es grün würde); eine V5-eigene Gruppe existiert nicht, die Fassungen-Gruppe hat 10 Module mit 0 Sätzen. Die Manuskriptangabe 'Plateausatz nicht kernelverifiziert' trifft damit zu; Status OPEN statt UNKLAR."
+    }
+   ]
   },
   {
    "id": "D034-C009",
@@ -728,9 +739,9 @@
    },
    "zitat": "Sei $K=\\RR^4_{\\ge0}$. Jede invertierbare lineare Abbildung $M$ mit $MK=K$ permutiert die Extremalstrahlen und hat $Me_i=a_i e_{\\pi(i)}$ mit $a_i>0$. Aus $M^TLM=L$ und $L_{ij}=-4/3$ für $i\\ne j$ folgt $a_i a_j=1$ für alle Paare. Drei verschiedene Indizes erzwingen $a_i=1$; damit besteht die Gruppe exakt aus den 24 Permutationen.",
    "aussage": "Klassifikation des positiven Labelkegels: Jede invertierbare lineare Abbildung M mit M K = K und M^T L M = L (K = R^4_{>= 0}) ist eine Koordinatenpermutation; die Automorphismengruppe besteht exakt aus den 24 Permutationen.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "OPEN",
    "abdeckung": "NOT_FORMALIZED",
-   "beleg_mathematik": "Beweis im Text nachvollzogen und nachgerechnet: (1) Kegelautomorphismen permutieren die Extremalstrahlen des Orthants, also M e_i = a_i e_{pi(i)}, a_i > 0 (Standardlemma für den Orthant, hier als Schritt behauptet, vom Auditor als korrekt geprüft). (2) Koeffizientenvergleich in M^T L M = L bei den Einheitsvektoren: a_i a_j L_{pi(i) pi(j)} = L_ij liefert a_i a_j = 1 für alle Paare (eine Zeile, nachgerechnet). (3) Drei Paare ergeben a_i^2 = 1, also a_i = 1. (4) Umkehrung: jede Permutation erhält K und L. Zählt 24 Elemente.",
+   "beleg_mathematik": "Offen nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Im Manuskript steht nur das Ergebnis: 'permutiert die Extremalstrahlen und hat Me_i = a_i e_pi(i)' ist ein nur benanntes Standardlemma fuer den Orthant ohne Beweis; 'folgt a_i a_j = 1' ist ein nacktes 'folgt' ohne jede ausgeführte Gleichungskette; 'Drei verschiedene Indizes erzwingen a_i = 1' ist ebenfalls nur behauptet. Alle Zwischenschritte stehen nur in der Nachrechnung des Auditors (beleg_mathematik); das hebt den Status nach Leitfaden nicht an. Der angegebene Beweis-Gliederung nach traegt das Argument, aber es ist im Manuskript nicht ausgeführt: OPEN. Art, Fundstelle, Zitat und Abdeckung NOT_FORMALIZED bleiben richtig.",
    "lean": [],
    "luecke": "Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.",
    "status_physik": "NOT_APPLICABLE",
@@ -739,7 +750,27 @@
     "M invertierbar mit M K = K",
     "M^T L M = L"
    ],
-   "gleichung": "M^T L M = L, M K = K  =>  M = P_pi"
+   "gleichung": "M^T L M = L, M K = K  =>  M = P_pi",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D034.json (Gegenprüfer, 2026-12-10T14:10:00Z)",
+     "quelle": "Manuskript Zeile 113 (D03: Klassifikation des positiven Labelkegels)",
+     "grund": "Im Manuskript steht nur das Ergebnis: 'permutiert die Extremalstrahlen und hat Me_i = a_i e_pi(i)' ist ein nur benanntes Standardlemma fuer den Orthant ohne Beweis; 'folgt a_i a_j = 1' ist ein nacktes 'folgt' ohne jede ausgeführte Gleichungskette; 'Drei verschiedene Indizes erzwingen a_i = 1' ist ebenfalls nur behauptet. Alle Zwischenschritte stehen nur in der Nachrechnung des Auditors (beleg_mathematik); das hebt den Status nach Leitfaden nicht an. Der angegebene Beweis-Gliederung nach traegt das Argument, aber es ist im Manuskript nicht ausgeführt: OPEN. Art, Fundstelle, Zitat und Abdeckung NOT_FORMALIZED bleiben richtig."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Beweis im Text nachvollzogen und nachgerechnet: (1) Kegelautomorphismen permutieren die Extremalstrahlen des Orthants, also M e_i = a_i e_{pi(i)}, a_i > 0 (Standardlemma für den Orthant, hier als Schritt behauptet, vom Auditor als korrekt geprüft). (2) Koeffizientenvergleich in M^T L M = L bei den Einheitsvektoren: a_i a_j L_{pi(i) pi(j)} = L_ij liefert a_i a_j = 1 für alle Paare (eine Zeile, nachgerechnet). (3) Drei Paare ergeben a_i^2 = 1, also a_i = 1. (4) Umkehrung: jede Permutation erhält K und L. Zählt 24 Elemente.",
+     "laut_gegenpruefung_bisher": "Beweis im Text nachvollzogen und nachgerechnet: (1) Kegelautomorphismen permutieren die Extremalstrahlen des Orthants, also M e_i = a_i e_{pi(i)}, a_i > 0 (Standardlemma für den Orthant, hier als Schritt behauptet, vom Auditor als korrekt geprüft). (2) Koeffizientenvergleich in M^T L M = L bei den Einheitsvektoren: a_i a_j L_{pi(i) pi(j)} = L_ij liefert a_i a_j = 1 für alle Paare (eine Zeile, nachgerechnet). (3) Drei Paare ergeben a_i^2 = 1, also a_i = 1. (4) Umkehrung: jede Permutation erhält K und L. Zählt 24 Elemente.",
+     "jetzt": "Offen nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Im Manuskript steht nur das Ergebnis: 'permutiert die Extremalstrahlen und hat Me_i = a_i e_pi(i)' ist ein nur benanntes Standardlemma fuer den Orthant ohne Beweis; 'folgt a_i a_j = 1' ist ein nacktes 'folgt' ohne jede ausgeführte Gleichungskette; 'Drei verschiedene Indizes erzwingen a_i = 1' ist ebenfalls nur behauptet. Alle Zwischenschritte stehen nur in der Nachrechnung des Auditors (beleg_mathematik); das hebt den Status nach Leitfaden nicht an. Der angegebene Beweis-Gliederung nach traegt das Argument, aber es ist im Manuskript nicht ausgeführt: OPEN. Art, Fundstelle, Zitat und Abdeckung NOT_FORMALIZED bleiben richtig.",
+     "herkunft": "D034.json (Koordination (ZCode), Nachpflege aus der Gegenprüfung, 2026-12-10T19:38:16Z)",
+     "quelle": "gegenpruefung/D034.json, Urteil D034-C045",
+     "grund": "Beleg an den berichtigten Status angepasst (Koordination, aus der Begründung der Gegenprüfung)."
+    }
+   ]
   },
   {
    "id": "D034-C046",
@@ -751,14 +782,34 @@
    },
    "zitat": "12 sind eigentlich und zeitorientierungserhaltend (die gemeinsame Komponente ist invariant); 12 sind uneigentlich.",
    "aussage": "Von den 24 Permutationen sind 12 eigentlich und zeitorientierungserhaltend (die gemeinsame Komponente s ist invariant), 12 sind uneigentlich.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
-   "beleg_mathematik": "Abzählung und Argument im Text: unter Permutationen bleibt s = Summe x_i invariant, also die Zeitkomponente; gerade Permutationen 12, ungerade 12 (Vorzeichenkriterium, nachgerechnet).",
+   "beleg_mathematik": "Bedingt nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Die Abzählung 12/12 ruht auf der Klassifikation (Gruppe besteht aus den 24 Permutationen), die im Manuskript nicht bewiesen ist (C045, nun OPEN); 'eigentlich' wird im Text zudem nicht definiert. Im Text steht nur der Invarianz-Nebensatz ('die gemeinsame Komponente ist invariant'); die gerade/ungerade-Abzählung steht nirgends. Nach Kurzanleitung: CONDITIONAL, weil die Aussage auf der unbewiesenen Aussage C045 ruht (haengt_ab ist bereits korrekt angegeben).",
    "lean": [],
    "luecke": "Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.",
    "status_physik": "NOT_APPLICABLE",
    "haengt_ab": [
     "D034-C045"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D034.json (Gegenprüfer, 2026-12-10T14:10:00Z)",
+     "quelle": "Manuskript Zeile 113 (D03: '12 sind eigentlich ...'); Bedingung ist C045",
+     "grund": "Die Abzählung 12/12 ruht auf der Klassifikation (Gruppe besteht aus den 24 Permutationen), die im Manuskript nicht bewiesen ist (C045, nun OPEN); 'eigentlich' wird im Text zudem nicht definiert. Im Text steht nur der Invarianz-Nebensatz ('die gemeinsame Komponente ist invariant'); die gerade/ungerade-Abzählung steht nirgends. Nach Kurzanleitung: CONDITIONAL, weil die Aussage auf der unbewiesenen Aussage C045 ruht (haengt_ab ist bereits korrekt angegeben)."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Abzählung und Argument im Text: unter Permutationen bleibt s = Summe x_i invariant, also die Zeitkomponente; gerade Permutationen 12, ungerade 12 (Vorzeichenkriterium, nachgerechnet).",
+     "laut_gegenpruefung_bisher": "Abzählung und Argument im Text: unter Permutationen bleibt s = Summe x_i invariant, also die Zeitkomponente; gerade Permutationen 12, ungerade 12 (Vorzeichenkriterium, nachgerechnet).",
+     "jetzt": "Bedingt nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Die Abzählung 12/12 ruht auf der Klassifikation (Gruppe besteht aus den 24 Permutationen), die im Manuskript nicht bewiesen ist (C045, nun OPEN); 'eigentlich' wird im Text zudem nicht definiert. Im Text steht nur der Invarianz-Nebensatz ('die gemeinsame Komponente ist invariant'); die gerade/ungerade-Abzählung steht nirgends. Nach Kurzanleitung: CONDITIONAL, weil die Aussage auf der unbewiesenen Aussage C045 ruht (haengt_ab ist bereits korrekt angegeben).",
+     "herkunft": "D034.json (Koordination (ZCode), Nachpflege aus der Gegenprüfung, 2026-12-10T19:38:16Z)",
+     "quelle": "gegenpruefung/D034.json, Urteil D034-C046",
+     "grund": "Beleg an den berichtigten Status angepasst (Koordination, aus der Begründung der Gegenprüfung)."
+    }
    ]
   },
   {
@@ -771,14 +822,34 @@
    },
    "zitat": "Die konforme Variante $M^TLM=\\lambda^2L$ liefert $M=\\lambda P_\\pi$, $\\lambda>0$.",
    "aussage": "Die konforme Variante: M^T L M = lambda^2 L mit M K = K liefert M = lambda * P_pi mit lambda > 0.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
-   "beleg_mathematik": "Gleiches Argument wie D03 mit a_i a_j = lambda^2, also a_i = lambda > 0 (nachgerechnet).",
+   "beleg_mathematik": "Bedingt nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: 'Die konforme Variante ... liefert M = lambda P_pi' ist ein 'liefert' ohne Herleitung; das Argument ist dasselbe Extremalstrahlen-Argument wie bei C045 (haengt_ab C045 bereits angegeben) und steht im Manuskript nicht ausgeführt. Damit CONDITIONAL, nicht PROVEN_ANALYTIC.",
    "lean": [],
    "luecke": "Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.",
    "status_physik": "NOT_APPLICABLE",
    "haengt_ab": [
     "D034-C045"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D034.json (Gegenprüfer, 2026-12-10T14:10:00Z)",
+     "quelle": "Manuskript Zeile 113 (D03: konforme Variante); Bedingung ist das unbewiesene Argument C045",
+     "grund": "'Die konforme Variante ... liefert M = lambda P_pi' ist ein 'liefert' ohne Herleitung; das Argument ist dasselbe Extremalstrahlen-Argument wie bei C045 (haengt_ab C045 bereits angegeben) und steht im Manuskript nicht ausgeführt. Damit CONDITIONAL, nicht PROVEN_ANALYTIC."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Gleiches Argument wie D03 mit a_i a_j = lambda^2, also a_i = lambda > 0 (nachgerechnet).",
+     "laut_gegenpruefung_bisher": "Gleiches Argument wie D03 mit a_i a_j = lambda^2, also a_i = lambda > 0 (nachgerechnet).",
+     "jetzt": "Bedingt nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: 'Die konforme Variante ... liefert M = lambda P_pi' ist ein 'liefert' ohne Herleitung; das Argument ist dasselbe Extremalstrahlen-Argument wie bei C045 (haengt_ab C045 bereits angegeben) und steht im Manuskript nicht ausgeführt. Damit CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "herkunft": "D034.json (Koordination (ZCode), Nachpflege aus der Gegenprüfung, 2026-12-10T19:38:16Z)",
+     "quelle": "gegenpruefung/D034.json, Urteil D034-C047",
+     "grund": "Beleg an den berichtigten Status angepasst (Koordination, aus der Begründung der Gegenprüfung)."
+    }
    ]
   },
   {
@@ -791,14 +862,34 @@
    },
    "zitat": "Es entstehen keine kontinuierlichen Boosts. Insbesondere kann ein nichttrivialer Boost nicht alle positiven Labelanteile auf allen Zuständen bijektiv erhalten.",
    "aussage": "Folgerung: Es gibt keine kontinuierlichen Boosts innerhalb der kegelerhaltenden Lorentzabbildungen; ein nichttrivialer Boost kann die positiven Labelanteile nicht auf allen Zuständen bijektiv erhalten.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "CONDITIONAL",
    "abdeckung": "NOT_FORMALIZED",
-   "beleg_mathematik": "Unmittelbare Folgerung aus der endlichen Klassifikationsgruppe (24 Permutationen): keine kontinuierliche Schar. \"Boost\" wird im Text nicht formal definiert; unter der natürlichen Lesart (Lorentzabbildung bzgl. L, die nicht Permutation ist) trägt die Folgerung. Vom Auditor nachgerechnet.",
+   "beleg_mathematik": "Bedingt nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Die Folgerung 'keine kontinuierlichen Boosts' traegt nur, wenn die Klassifikation C045 steht (endliche Gruppe von 24 Permutationen); diese ist im Manuskript nicht bewiesen. Zusätzlich bleibt 'Boost' im Text undefiniert (steht bereits im beleg_mathematik des Auditors). Damit CONDITIONAL, nicht PROVEN_ANALYTIC.",
    "lean": [],
    "luecke": "Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.",
    "status_physik": "NOT_APPLICABLE",
    "haengt_ab": [
     "D034-C045"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D034.json (Gegenprüfer, 2026-12-10T14:10:00Z)",
+     "quelle": "Manuskript Zeile 113 (D03: 'Es entstehen keine kontinuierlichen Boosts'); Bedingung ist C045",
+     "grund": "Die Folgerung 'keine kontinuierlichen Boosts' traegt nur, wenn die Klassifikation C045 steht (endliche Gruppe von 24 Permutationen); diese ist im Manuskript nicht bewiesen. Zusätzlich bleibt 'Boost' im Text undefiniert (steht bereits im beleg_mathematik des Auditors). Damit CONDITIONAL, nicht PROVEN_ANALYTIC."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Unmittelbare Folgerung aus der endlichen Klassifikationsgruppe (24 Permutationen): keine kontinuierliche Schar. \"Boost\" wird im Text nicht formal definiert; unter der natürlichen Lesart (Lorentzabbildung bzgl. L, die nicht Permutation ist) trägt die Folgerung. Vom Auditor nachgerechnet.",
+     "laut_gegenpruefung_bisher": "Unmittelbare Folgerung aus der endlichen Klassifikationsgruppe (24 Permutationen): keine kontinuierliche Schar. \"Boost\" wird im Text nicht formal definiert; unter der natürlichen Lesart (Lorentzabbildung bzgl. L, die nicht Permutation ist) trägt die Folgerung. Vom Auditor nachgerechnet.",
+     "jetzt": "Bedingt nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Die Folgerung 'keine kontinuierlichen Boosts' traegt nur, wenn die Klassifikation C045 steht (endliche Gruppe von 24 Permutationen); diese ist im Manuskript nicht bewiesen. Zusätzlich bleibt 'Boost' im Text undefiniert (steht bereits im beleg_mathematik des Auditors). Damit CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "herkunft": "D034.json (Koordination (ZCode), Nachpflege aus der Gegenprüfung, 2026-12-10T19:38:16Z)",
+     "quelle": "gegenpruefung/D034.json, Urteil D034-C048",
+     "grund": "Beleg an den berichtigten Status angepasst (Koordination, aus der Begründung der Gegenprüfung)."
+    }
    ]
   },
   {
@@ -914,9 +1005,9 @@
    },
    "zitat": "Wäre $\\vartheta/\\pi$ rational, wäre $2\\cos\\vartheta$ eine rationale algebraische ganze Zahl, also ganzzahlig; $6/5$ widerspricht dem.",
    "aussage": "theta/pi ist irrational: Wäre theta/pi rational, wäre 2 cos(theta) eine rationale algebraische ganze Zahl, also ganzzahlig; mit cos(theta) = 3/5 ist 2 cos(theta) = 6/5, Widerspruch.",
-   "status_mathematik": "PROVEN_ANALYTIC",
+   "status_mathematik": "OPEN",
    "abdeckung": "NOT_FORMALIZED",
-   "beleg_mathematik": "Kompakter Bedingter-Widerspruch-Beweis im Text mit drei Schritten: rationale Vielfache von pi haben algebraisch ganzes 2 cos (klassisches Niven-Lemma, im Text nicht ausgeführt, vom Auditor über die Rekursion der Tschebyscheff-Polynome als korrekt geprüft); rationale algebraische ganze Zahlen sind ganzzahlig; 6/5 ist nicht ganzzahlig. Alle Schritte nachgerechnet.",
+   "beleg_mathematik": "Offen nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Der Widerspruchs-Sketch steht im Text, aber die tragenden Schritte sind nur benannte Standardlemmata: das Niven-Lemma (rationale Vielfache von pi haben algebraisch ganzes 2 cos) und 'rationale algebraisch ganze Zahl, also ganzzahlig'. Beide Beweise fehlen im Manuskript; sie stehen nur in der Nachrechnung des Auditors (Tschebyscheff-Rekursion). Nur benannte Standardlemmata machen die Aussage nicht bewiesen; sie ruht nicht auf einer unbewiesenen Aussage des Manuskripts, daher OPEN statt CONDITIONAL.",
    "lean": [],
    "luecke": "Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.",
    "status_physik": "NOT_APPLICABLE",
@@ -925,6 +1016,26 @@
    ],
    "haengt_ab": [
     "D034-C054"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D034.json (Gegenprüfer, 2026-12-10T14:10:00Z)",
+     "quelle": "Manuskript Zeile 121 (B03: Irrationalitaet von theta/pi)",
+     "grund": "Der Widerspruchs-Sketch steht im Text, aber die tragenden Schritte sind nur benannte Standardlemmata: das Niven-Lemma (rationale Vielfache von pi haben algebraisch ganzes 2 cos) und 'rationale algebraisch ganze Zahl, also ganzzahlig'. Beide Beweise fehlen im Manuskript; sie stehen nur in der Nachrechnung des Auditors (Tschebyscheff-Rekursion). Nur benannte Standardlemmata machen die Aussage nicht bewiesen; sie ruht nicht auf einer unbewiesenen Aussage des Manuskripts, daher OPEN statt CONDITIONAL."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Kompakter Bedingter-Widerspruch-Beweis im Text mit drei Schritten: rationale Vielfache von pi haben algebraisch ganzes 2 cos (klassisches Niven-Lemma, im Text nicht ausgeführt, vom Auditor über die Rekursion der Tschebyscheff-Polynome als korrekt geprüft); rationale algebraische ganze Zahlen sind ganzzahlig; 6/5 ist nicht ganzzahlig. Alle Schritte nachgerechnet.",
+     "laut_gegenpruefung_bisher": "Kompakter Bedingter-Widerspruch-Beweis im Text mit drei Schritten: rationale Vielfache von pi haben algebraisch ganzes 2 cos (klassisches Niven-Lemma, im Text nicht ausgeführt, vom Auditor über die Rekursion der Tschebyscheff-Polynome als korrekt geprüft); rationale algebraische ganze Zahlen sind ganzzahlig; 6/5 ist nicht ganzzahlig. Alle Schritte nachgerechnet.",
+     "jetzt": "Offen nach der Gegenprüfung vom 10.12.2026 (vorher von der Auditur als PROVEN_ANALYTIC geführt). Was im Manuskript steht und fehlt: Der Widerspruchs-Sketch steht im Text, aber die tragenden Schritte sind nur benannte Standardlemmata: das Niven-Lemma (rationale Vielfache von pi haben algebraisch ganzes 2 cos) und 'rationale algebraisch ganze Zahl, also ganzzahlig'. Beide Beweise fehlen im Manuskript; sie stehen nur in der Nachrechnung des Auditors (Tschebyscheff-Rekursion). Nur benannte Standardlemmata machen die Aussage nicht bewiesen; sie ruht nicht auf einer unbewiesenen Aussage des Manuskripts, daher OPEN statt CONDITIONAL.",
+     "herkunft": "D034.json (Koordination (ZCode), Nachpflege aus der Gegenprüfung, 2026-12-10T19:38:16Z)",
+     "quelle": "gegenpruefung/D034.json, Urteil D034-C055",
+     "grund": "Beleg an den berichtigten Status angepasst (Koordination, aus der Begründung der Gegenprüfung)."
+    }
    ]
   },
   {

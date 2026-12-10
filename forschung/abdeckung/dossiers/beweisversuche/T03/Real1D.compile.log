@@ -1,0 +1,119 @@
+QUELLE 2ba3c6bcdfba738fd93cab2b43f43e2029e918b2c947c6b199c36d0034dab4a9
+MITMODUL Bruecken 379740c884770805891e730dcf0400cb68e1ad851b811633c4e1b86291cd9f86
+MITMODUL ReproUntereSchranke 92d1b50cdfe395060c38827a74ac8ddbf3daaf505b740bc0630a89c03ed65bc7
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:75:6: error: linarith failed to find a contradiction
+h h' : ℝ → ℝ
+hd : ∀ (x : ℝ), HasDerivAt h (h' x) x
+hc : Continuous h'
+hcs : HasCompactSupport h
+hz : ∀ x ∉ tsupport h, h' x = 0
+hI : IsCompact (tsupport h)
+hcs' : HasCompactSupport h'
+hint : Integrable h' volume
+U : ℝ
+hU : U ∈ upperBounds (tsupport h)
+L : ℝ
+hL : L ∈ lowerBounds (tsupport h)
+hmemL : ∀ x ∈ tsupport h, L ≤ x
+hmemU : ∀ x ∈ tsupport h, x ≤ U
+hza : h (L - 1) = 0
+hmem : max U L + 1 ∈ tsupport h
+⊢ False
+failed
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:79:33: error: linarith failed to find a contradiction
+h h' : ℝ → ℝ
+hd : ∀ (x : ℝ), HasDerivAt h (h' x) x
+hc : Continuous h'
+hcs : HasCompactSupport h
+hz : ∀ x ∉ tsupport h, h' x = 0
+hI : IsCompact (tsupport h)
+hcs' : HasCompactSupport h'
+hint : Integrable h' volume
+U : ℝ
+hU : U ∈ upperBounds (tsupport h)
+L : ℝ
+hL : L ∈ lowerBounds (tsupport h)
+hmemL : ∀ x ∈ tsupport h, L ≤ x
+hmemU : ∀ x ∈ tsupport h, x ≤ U
+hza : h (L - 1) = 0
+hzb : h (max U L + 1) = 0
+x : ℝ
+hx : max U L + 1 < x
+hmem : x ∈ tsupport h
+⊢ False
+failed
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:82:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∫ (x : ℝ) in ?m.247, h' x) + ∫ (x : ℝ) in ?m.247ᶜ, h' x
+in the target expression
+  ∫ (x : ℝ) in univ, h' x = 0
+
+h h' : ℝ → ℝ
+hd : ∀ (x : ℝ), HasDerivAt h (h' x) x
+hc : Continuous h'
+hcs : HasCompactSupport h
+hz : ∀ x ∉ tsupport h, h' x = 0
+hI : IsCompact (tsupport h)
+hcs' : HasCompactSupport h'
+hint : Integrable h' volume
+U : ℝ
+hU : U ∈ upperBounds (tsupport h)
+L : ℝ
+hL : L ∈ lowerBounds (tsupport h)
+hmemL : ∀ x ∈ tsupport h, L ≤ x
+hmemU : ∀ x ∈ tsupport h, x ≤ U
+hza : h (L - 1) = 0
+hzb : h (max U L + 1) = 0
+hout : ∀ (x : ℝ), x < L - 1 ∨ max U L + 1 < x → h' x = 0
+⊢ ∫ (x : ℝ) in univ, h' x = 0
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:140:4: error: Type mismatch
+  Continuous.add (Continuous.mul hcφ' hcu) (Continuous.mul hcφ hcu)
+has type
+  Continuous (φ' * u' + φ * u')
+but is expected to have type
+  Continuous fun y => φ' y * u y + φ y * u' y
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:149:4: error: Tactic `apply` failed: could not unify the conclusion of `integrable_of_continuous_hasCompactSupport (φ' * u')
+  (Continuous.mul hcφ' hcu)`
+  Integrable (φ' * u') volume
+with the goal
+  Integrable (fun y => φ' y * u y) volume
+
+Note: The full type of `integrable_of_continuous_hasCompactSupport (φ' * u') (Continuous.mul hcφ' hcu)` is
+  HasCompactSupport (φ' * u') → Integrable (φ' * u') volume
+
+φ φ' u u' : ℝ → ℝ
+hφ : ∀ (x : ℝ), HasDerivAt φ (φ' x) x
+hcφ' : Continuous φ'
+hu : ∀ (x : ℝ), HasDerivAt u (u' x) x
+hcu : Continuous u'
+hcsu : HasCompactSupport u
+hcφ : Continuous φ
+hd : ∀ (x : ℝ), HasDerivAt (fun y => φ y * u y) (φ' x * u x + φ x * u' x) x
+hc : Continuous fun y => φ' y * u y + φ y * u' y
+huTsupp : IsCompact (tsupport u)
+hcs : HasCompactSupport fun y => φ y * u y
+h0 : ∫ (x : ℝ), φ' x * u x + φ x * u' x = 0
+⊢ Integrable (fun y => φ' y * u y) volume
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:172:43: error: Type mismatch
+  ContDiffBump.contDiff bumpF
+has type
+  ContDiff ℝ ↑?m.15 ↑bumpF
+but is expected to have type
+  ContDiff ℝ ⊤ phi
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:178:40: error(lean.invalidField): Invalid field `differentiableHasDerivAt`: The environment does not contain `Function.differentiableHasDerivAt`, so it is not possible to project the field `differentiableHasDerivAt` from an expression
+  ContDiff.differentiable phi_contDiff ?m.24
+of type
+  ∀ (x : ℝ), DifferentiableAt ℝ phi x
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:178:30: error: Application type mismatch: The argument
+  le_top
+has type
+  ?m.23 ≤ ⊤
+but is expected to have type
+  ⊤ ≠ 0
+in the application
+  ContDiff.differentiable phi_contDiff le_top
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Real1D.lean:181:16: error(lean.invalidField): Invalid field `deriv`: The environment does not contain `Exists.deriv`, so it is not possible to project the field `deriv` from an expression
+  phi_contDiff
+of type
+  ∃ p, HasFTaylorSeriesUpTo ⊤ phi p ∧ ∀ (i : ℕ), AnalyticOnNhd ℝ (fun x => p x i) univ
+'T03Profil.ibp_phi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ENDE 1

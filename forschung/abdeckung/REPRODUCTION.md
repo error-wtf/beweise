@@ -70,7 +70,10 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
   werden gegen die Bauausgaben eines abgeschlossenen Replays kompiliert; das geht nur nach einem Lauf auf demselben
   Rechner. Jeder Beweisversuch führt sein Protokoll `<Modul>.compile.log` mit dem Hash der übersetzten Datei (`QUELLE`),
   den Ständen der mitgebauten Mitmodule (`MITMODUL`) und dem Endecode (`ENDE`); `build_research_register.py --check`
-  weist Protokolle ab, die nicht zum Stand der Dateien passen.
+  weist Protokolle ab, die nicht zum Stand der Dateien passen, und prüft jeden übersetzten Versuch auf sein Axiom: kein
+  `sorryAx`, nur die drei erlaubten Axiome, jeder Satz mit Axiomzeile. Nach einer Unterbrechung von Arbeitern am 10.12.2026
+  (Modellkontingent, 14:29 UTC) hat die Koordination die Protokolle der Dossiers T03 und T05 bis T09 in zwei Runden neu
+  übersetzt: 38 Dateien, 27 mit Endecode 0, 11 gescheitert.
 
 ## Prüfungen und ihre Wiederholung
 

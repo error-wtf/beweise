@@ -1,0 +1,3649 @@
+{
+ "schema_version": 1,
+ "einheit": "D078",
+ "titel": "V14 – Kapitel Rapiditätskarte (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_V15_Back_to_the_Core/reference/V14_Kapitel.tex",
+  "sha256": "bc4774b1b1e1dd590776bb0f5cddfaa16327c36f278896e1dd3572e541182a2d"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T13:50:34Z",
+  "bemerkung": "Audit der Einheit D078 (V14, Kapitel Rapiditätskarte); Lean-Gruppe SSZ-Core; Zitate aus der TeX-Quelle, Lean-Namen aus dem Typprotokoll des strikten Replays und dem Definitionsindex."
+ },
+ "claims": [
+  {
+   "id": "D078-C001",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 3,
+    "zeile_bis": 3,
+    "marke": "V14 \\status-Notiz"
+   },
+   "zitat": "Neue mathematische Br\\\"ucke aus Carmens Sagnac-Reihe und isotropem Gedankenexperiment (9. Dezember 2026). Die zugrunde liegende SR-Geometrie ist hier eine explizite Vergleichsstruktur, keine Herleitung aus vier Phasen.",
+   "aussage": "Positionierungsbehauptung des Kapitels: Es stellt eine neue mathematische Brücke aus Carmens Sagnac-Reihe und dem isotropen Gedankenexperiment vor (Datierung 9. Dezember 2026); die zugrunde gelegte SR-Geometrie ist dabei ausdrücklich eine explizite Vergleichsstruktur und keine Herleitung aus vier Phasen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C002",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 4,
+    "zeile_bis": 4,
+    "marke": "V14, Einleitung"
+   },
+   "zitat": "Der neue Ausgangspunkt ist die Frage, ob gerichtete Sagnac-Reihen und isotrope Winkelmomente denselben Informationsgehalt besitzen und ob sie sich wie die Koordinaten eines Smith-Diagramms umrechnen lassen.",
+   "aussage": "Leitfrage des Kapitels: Besitzen gerichtete Sagnac-Reihen und isotrope Winkelmomente denselben Informationsgehalt, und lassen sie sich wie die Koordinaten eines Smith-Diagramms ineinander umrechnen? Zu trennen sind laut Text drei Fragen: Invertierbarkeit einer Funktionsdarstellung, Invarianz unter einem gemeinsamen Beobachterwechsel und Rekonstruktion vollständiger physikalischer Daten.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 4,
+    "zeile_bis": 4,
+    "marke": "V14, Einleitung"
+   },
+   "zitat": "Ein vollst\\\"andiger Lorentz-Boost ist invertierbar; erst die Projektion auf ausgew\\\"ahlte Observablen kann Informationen verwerfen.",
+   "aussage": "Behauptung: Ein vollständiger Lorentz-Boost ist invertierbar; erst die Projektion auf ausgewählte Observablen kann Informationen verwerfen.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.v15_boost_inverse",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean beweist die Invertierbarkeit des algebraischen 1+1-Boosts (v15Boost g s mit g²−s²=1) — Spezialfall der Behauptung über vollständige Lorentz-Boosts."
+    },
+    {
+     "name": "CarmenCore.chart_even_noninjective",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean beweist eine Instanz des Informationsverlusts durch Projektion: die gerade Projektion chartEven ist nicht injektiv und verwirft das Vorzeichen — Instanz, nicht der allgemeine Satz."
+    }
+   ],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Ohne Beweis behauptet (Einleitungssatz). Vom Auditor nachgerechnet: Lorentztransformationen bilden eine Gruppe und sind bijektiv; nichtinjektive Projektionen sind im Core für Instanzen belegt (chartEven, chartIsotropic sind nicht injektiv). Das Nachrechnen ändert den Manuskriptstatus nicht.",
+   "luecke": "Invertierbarkeit eines vollständigen (vierdimensionalen) Lorentz-Boosts und die allgemeine Aussage über informationsverwerfende Projektionen formalisieren; Lean enthält nur das 1+1-Boost-Inverse und Einzelinstanzen nichtinjektiver Projektionen.",
+   "beleg_physik": "Vergleichsgröße: Lorentzgruppe der SR. Lorentztransformationen sind bijektiv (Gruppeneigenschaft); Projektionen auf einzelne Observable verlieren im Allgemeinen Information. Das Manuskript kennzeichnet die SR-Geometrie selbst als Vergleichsstruktur (C001).",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.v15_boost_inverse",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean beweist die Invertierbarkeit des algebraischen 1+1-Boosts (v15Boost g s mit g²−s²=1) — Spezialfall der Behauptung über vollständige Lorentz-Boosts.",
+     "modul_id": "SSZ-Core/CarmenCore.MomentTransport",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (g s t x : ℝ),\n  g ^ 2 - s ^ 2 = 1 →\n    CarmenCore.v15Boost g (-s) (CarmenCore.v15Boost g s t x).1 (CarmenCore.v15Boost g s t x).2 = (t, x)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/MomentTransport.lean",
+     "quelle_sha256": "a282e71d5451a84bfc6846085ef1411a89e80882caee1829e56acb50666cdd2f",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_even_noninjective",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean beweist eine Instanz des Informationsverlusts durch Projektion: die gerade Projektion chartEven ist nicht injektiv und verwirft das Vorzeichen — Instanz, nicht der allgemeine Satz.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "¬Function.Injective CarmenCore.chartEven",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C004",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 7,
+    "zeile_bis": 9,
+    "marke": "V14.1 Gerade und ungerade Laufzeitanteile"
+   },
+   "zitat": "F\\\"ur einen ideal gef\\\"uhrten Umlauf mit festem Laborumfang $L$, konstantem $\\beta=v/c$ und $T_0=L/c$ sei $|\\beta|<1$. Dann gelten in der Laborkoordinate\n\\[\n T_\\pm=\\frac{T_0}{1\\mp\\beta},\\qquad",
+   "aussage": "Modellprämisse des idealen Umlaufs: fester Laborumfang L, konstantes β = v/c mit |β| < 1, T0 = L/c; in der Laborkoordinate gelten die Laufzeiten T± = T0/(1∓β).",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.plusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert plusTime T b = T/(1−b) — die Mitlaufformel T+ = T0/(1−β)."
+    },
+    {
+     "name": "CarmenCore.minusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert minusTime T b = T/(1+b) — die Gegenlaufformel T− = T0/(1+β)."
+    }
+   ],
+   "status_physik": "REFERENCE_MODEL",
+   "luecke": "Die Prämissen als zusammenhängende Annahme formalisieren (fester Umfang L, |β| < 1, T0 = L/c); Lean führt nur die beiden Laufzeitfunktionen.",
+   "beleg_physik": "Vergleichsgröße: Sagnac-Effekt in der SR. T± = T0/(1∓β) ist die etablierte Laufzeitformel für Mit- und Gegenlauf auf einem Ring mit Umfang L und Tangentialgeschwindigkeit βc.",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.plusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert plusTime T b = T/(1−b) — die Mitlaufformel T+ = T0/(1−β).",
+     "modul_id": "SSZ-Core/CarmenCore.Sagnac",
+     "gruppe": "SSZ-Core",
+     "zeile": 12,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/Sagnac.lean",
+     "quelle_sha256": "9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.minusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert minusTime T b = T/(1+b) — die Gegenlaufformel T− = T0/(1+β).",
+     "modul_id": "SSZ-Core/CarmenCore.Sagnac",
+     "gruppe": "SSZ-Core",
+     "zeile": 13,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/Sagnac.lean",
+     "quelle_sha256": "9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 13)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "NICHT_GEPRUEFT",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C005",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 10,
+    "zeile_bis": 11,
+    "marke": "V14.1 Gerade und ungerade Laufzeitanteile"
+   },
+   "zitat": "G=\\frac{T_++T_-}{2T_0}=\\frac1{1-\\beta^2},\\qquad H=\\frac{T_+-T_-}{2T_0}=\\frac{\\beta}{1-\\beta^2}.",
+   "aussage": "Die normierten geraden und ungeraden Laufzeitanteile G := (T+ + T−)/(2T0) und H := (T+ − T−)/(2T0) betragen im idealen Modell G = 1/(1−β²) und H = β/(1−β²).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.sagnac_sum",
+     "beziehung": "EXACT",
+     "erklaerung": "sagnac_sum: plusTime T b + minusTime T b = 2·T/(1−b²). Mit plusTime/minusTime als Definitionen von T± und T = T0 ist dies genau (T+ + T−)/(2T0) = 1/(1−β²)."
+    },
+    {
+     "name": "CarmenCore.sagnac_difference",
+     "beziehung": "EXACT",
+     "erklaerung": "sagnac_difference: plusTime T b − minusTime T b = 2·T·b/(1−b²) — genau (T+ − T−)/(2T0) = β/(1−β²)."
+    },
+    {
+     "name": "CarmenCore.chartEven",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Größe G direkt als 1/(1−b²) — derselbe Gegenstand wie die normierte gerade Laufzeitanteilfunktion."
+    },
+    {
+     "name": "CarmenCore.chartOdd",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Größe H direkt als b/(1−b²) — derselbe Gegenstand wie der normierte ungerade Anteil."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Mit „gelten“ ohne ausgeführte Rechenschritte behauptet; die Auswertung ist elementare Algebra (Addition bzw. Subtraktion der Brüche), vom Auditor nachgerechnet.",
+   "gleichung": "G=(T+ + T−)/(2T0)=1/(1−β²); H=(T+ − T−)/(2T0)=β/(1−β²)",
+   "voraussetzungen": [
+    "idealer Umlauf mit T± = T0/(1∓β) (C004)",
+    "|β| < 1",
+    "T0 ≠ 0"
+   ],
+   "haengt_ab": [
+    "D078-C004"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.sagnac_sum",
+     "beziehung": "EXACT",
+     "erklaerung": "sagnac_sum: plusTime T b + minusTime T b = 2·T/(1−b²). Mit plusTime/minusTime als Definitionen von T± und T = T0 ist dies genau (T+ + T−)/(2T0) = 1/(1−β²).",
+     "modul_id": "SSZ-Core/CarmenCore.Sagnac",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (T b : ℝ), 1 - b ≠ 0 → 1 + b ≠ 0 → CarmenCore.plusTime T b + CarmenCore.minusTime T b = 2 * T / (1 - b ^ 2)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/Sagnac.lean",
+     "quelle_sha256": "9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.sagnac_difference",
+     "beziehung": "EXACT",
+     "erklaerung": "sagnac_difference: plusTime T b − minusTime T b = 2·T·b/(1−b²) — genau (T+ − T−)/(2T0) = β/(1−β²).",
+     "modul_id": "SSZ-Core/CarmenCore.Sagnac",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (T b : ℝ), 1 - b ≠ 0 → 1 + b ≠ 0 → CarmenCore.plusTime T b - CarmenCore.minusTime T b = 2 * T * b / (1 - b ^ 2)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/Sagnac.lean",
+     "quelle_sha256": "9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chartEven",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Größe G direkt als 1/(1−b²) — derselbe Gegenstand wie die normierte gerade Laufzeitanteilfunktion.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 12,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.chartOdd",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Größe H direkt als b/(1−b²) — derselbe Gegenstand wie der normierte ungerade Anteil.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 13,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 13)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C006",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "V14.1 Gerade und ungerade Laufzeitanteile"
+   },
+   "zitat": "Die Reihe von $G$ enth\\\"alt alle geraden, die von $H$ alle ungeraden Potenzen mit Koeffizient eins.",
+   "aussage": "Die Potenzreihe von G enthält alle geraden Potenzen von β, die von H alle ungeraden Potenzen, jeweils mit Koeffizient eins (geometrische Entwicklung von 1/(1−β²) bzw. β/(1−β²)).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chartGeom",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die endliche Teilreihe G_n = Σ_{k<n} b^{2k} (n Terme ab k = 0) — das endliche Gegenstück der behaupteten Reihe von G."
+    },
+    {
+     "name": "CarmenCore.chart_geom_finite_remainder",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die endliche Identität (1−b²)·G_n = 1−(b²)ⁿ — Hilfsresultat zur Reihenentwicklung, nicht die Aussage über die volle Reihe."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Ohne ausgeführte Entwicklung behauptet; vom Auditor nachgerechnet: 1/(1−β²) = Σ_{k≥0} β^{2k} und β/(1−β²) = Σ_{k≥0} β^{2k+1} für |β| < 1.",
+   "luecke": "Die unendlichen Reihen mit Koeffizientenfolge (Eins an allen geraden bzw. ungeraden Stellen) samt Konvergenz für |β| < 1 formalisieren; die Reihe von H fehlt in Lean vollständig.",
+   "haengt_ab": [
+    "D078-C005"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chartGeom",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die endliche Teilreihe G_n = Σ_{k<n} b^{2k} (n Terme ab k = 0) — das endliche Gegenstück der behaupteten Reihe von G.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 142,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 142)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.chart_geom_finite_remainder",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die endliche Identität (1−b²)·G_n = 1−(b²)ⁿ — Hilfsresultat zur Reihenentwicklung, nicht die Aussage über die volle Reihe.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ) (n : ℕ), (1 - b ^ 2) * CarmenCore.chartGeom b n = 1 - (b ^ 2) ^ n",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C007",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "V14.1 Gerade und ungerade Laufzeitanteile"
+   },
+   "zitat": "\\boxed{\\beta=H/G,\\qquad T_\\pm=T_0(G\\pm H),\\qquad G^2-H^2=G.}",
+   "aussage": "Erste Identität der Umkehrung (eq:v14GH): β = H/G — die Geschwindigkeit ist der Quotient der normierten Anteile.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_reconstruct_beta",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_reconstruct_beta: chartOdd b / chartEven b = b für |b| < 1 — mit chartOdd = H und chartEven = G genau die Manuskriptidentität β = H/G."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Als Teil von „Die Umkehrung lautet“ ohne ausgeführte Schritte behauptet; vom Auditor nachgerechnet: H/G = (β/(1−β²))·(1−β²) = β.",
+   "gleichung": "eq:v14GH, Identität β = H/G",
+   "voraussetzungen": [
+    "normierte ideale Laufzeiten G = 1/(1−β²), H = β/(1−β²) (C005)",
+    "|β| < 1"
+   ],
+   "haengt_ab": [
+    "D078-C005"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_reconstruct_beta",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_reconstruct_beta: chartOdd b / chartEven b = b für |b| < 1 — mit chartOdd = H und chartEven = G genau die Manuskriptidentität β = H/G.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartOdd b / CarmenCore.chartEven b = b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C008",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "V14.1 Gerade und ungerade Laufzeitanteile"
+   },
+   "zitat": "\\boxed{\\beta=H/G,\\qquad T_\\pm=T_0(G\\pm H),\\qquad G^2-H^2=G.}",
+   "aussage": "Zweite Identität der Umkehrung (eq:v14GH): T± = T0·(G ± H), äquivalent 1/(1∓β) = G ± H.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_directed_plus",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_directed_plus: chartEven b + chartOdd b = 1/(1−b) für |b| < 1 — genau T+ = T0·(G+H) mit T+/T0 = 1/(1−β)."
+    },
+    {
+     "name": "CarmenCore.chart_directed_minus",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_directed_minus: chartEven b − chartOdd b = 1/(1+b) für |b| < 1 — genau T− = T0·(G−H)."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: G+H = (1+β)/(1−β²) = 1/(1−β), G−H = (1−β)/(1−β²) = 1/(1+β).",
+   "gleichung": "eq:v14GH, Identität T± = T0·(G±H)",
+   "voraussetzungen": [
+    "normierte ideale Laufzeiten (C005)",
+    "|β| < 1"
+   ],
+   "haengt_ab": [
+    "D078-C005"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_directed_plus",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_directed_plus: chartEven b + chartOdd b = 1/(1−b) für |b| < 1 — genau T+ = T0·(G+H) mit T+/T0 = 1/(1−β).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b + CarmenCore.chartOdd b = 1 / (1 - b)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_directed_minus",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_directed_minus: chartEven b − chartOdd b = 1/(1+b) für |b| < 1 — genau T− = T0·(G−H).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b - CarmenCore.chartOdd b = 1 / (1 + b)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C009",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "V14.1 Gerade und ungerade Laufzeitanteile"
+   },
+   "zitat": "\\boxed{\\beta=H/G,\\qquad T_\\pm=T_0(G\\pm H),\\qquad G^2-H^2=G.}",
+   "aussage": "Dritte Identität der Umkehrung (eq:v14GH): G² − H² = G (algebraische Konsistenzidentität der normierten Anteile).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_norm_hyperbola",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_norm_hyperbola: chartEven b² − chartOdd b² = chartEven b für |b| < 1 — genau G² − H² = G."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: (1−β²)/(1−β²)² = 1/(1−β²) = G.",
+   "gleichung": "eq:v14GH, Identität G² − H² = G",
+   "voraussetzungen": [
+    "normierte ideale Laufzeiten (C005)"
+   ],
+   "haengt_ab": [
+    "D078-C005"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_norm_hyperbola",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_norm_hyperbola: chartEven b² − chartOdd b² = chartEven b für |b| < 1 — genau G² − H² = G.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartEven b ^ 2 - CarmenCore.chartOdd b ^ 2 = CarmenCore.chartEven b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "V14.1 Gerade und ungerade Laufzeitanteile"
+   },
+   "zitat": "Die dritte Gleichung ist ein algebraisches Konsistenzkriterium f\\\"ur normierte ideale Laufzeiten. Sie gilt nicht ohne Normierung f\\\"ur beliebige Eigenlaufzeiten. F\\\"ur diese werden unten zwei unabh\\\"angige Gr\\\"o\\ss en rekonstruiert.",
+   "aussage": "Ausschlusssatz: Die Identität G² − H² = G ist ein algebraisches Konsistenzkriterium nur für normierte ideale Laufzeiten; sie gilt nicht ohne Normierung für beliebige Eigenlaufzeiten. Für diese werden unten zwei unabhängige Größen rekonstruiert.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Negative Behauptung ohne Gegenbeispiel im Text. Vom Auditor nachgerechnet: für skalierte Eigenlaufzeiten T± = D·T0/(1∓β) mit D ≠ 1 gilt G_D = D·G, H_D = D·H, also G_D² − H_D² = D²·G ≠ G_D (da D²·G = D·G_D genau für D = 1, G > 0) — das Kriterium scheitert ohne Normierung.",
+   "luecke": "Skalierte Eigenlaufzeiten (Faktor D ≠ 1) formalisieren und die Nichtgültigkeit von G² − H² = G ohne Normierung als Satz führen.",
+   "haengt_ab": [
+    "D078-C009"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C011",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Carmens separates Gedankenexperiment verwendet die gleichm\\\"a\\ss ige Richtungsverteilung auf $S^2$. F\\\"ur eine feste Achse hat $x=\\cos\\theta$ die Verteilung $\\dd x/2$ auf $[-1,1]$.",
+   "aussage": "Annahme des separaten Gedankenexperiments: gleichmäßige Richtungsverteilung auf der Sphäre S²; für eine feste Achse ist x = cosθ dann gleichverteilt auf [−1,1] mit Dichte dx/2.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "luecke": "Die uniforme Verteilung auf S² und die Pushforward-Dichte der Achsenprojektion formalisieren; die SSZ-Core-Gruppe enthält keine Maßtheorie auf der Sphäre.",
+   "beleg_physik": "Vergleichsgröße: isotrope Emission. Die gleichmäßige Richtungsverteilung ist das Standardmodell einer isotropen Quelle; dass die Achsenprojektion x = cosθ uniform auf [−1,1] mit Dichte 1/2 ist, ist Standardgeometrie der Kugeloberfläche.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C012",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 27,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "I(\\beta)&=\\frac12\\int_{-1}^1\\frac{\\dd x}{1-\\beta x}\n =\\int_0^1\\frac{\\dd x}{1-\\beta^2x^2}\\nonumber\\\\\n &=\\sum_{k=0}^\\infty\\frac{\\beta^{2k}}{2k+1}\n =\\frac{\\operatorname{artanh}\\beta}{\\beta},\\qquad I(0)=1.\\label{eq:v14I}\n\\end{align}\nDie Paarung $x,-x$ liefert die zweite Darstellung. Auf $|\\beta|\\le r<1$ konvergiert die geometrische Entwicklung gleichm\\\"a\\ss ig und absolut, daher darf gliedweise integriert werden. Die Stammfunktion liefert die letzte Gleichheit f\\\"ur $\\beta\\ne0$; der stetige Grenzwert folgt aus dem Integral.",
+   "aussage": "Isotrope Reihe (eq:v14I): I(β) = (1/2)·∫_{−1}^{1} dx/(1−βx) = ∫₀¹ dx/(1−β²x²) = Σ_{k≥0} β^{2k}/(2k+1) = artanh β/β für β ≠ 0, mit stetiger Ergänzung I(0) = 1. Die Paarung x,−x liefert die zweite Darstellung; auf |β| ≤ r < 1 konvergiert die geometrische Entwicklung gleichmäßig und absolut, daher ist gliedweise Integration zulässig; die Stammfunktion liefert die geschlossene Form, der stetige Grenzwert folgt aus dem Integral.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chartIsotropic",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die geschlossene Form chartIsotropic b = chartEta b / b (Fortsetzung 1 bei b = 0) als Repräsentanten; die Quellnotiz in RapidityChart.lean bezeichnet die Integraläquivalenz ausdrücklich als separate Formalisierungspflicht."
+    },
+    {
+     "name": "CarmenCore.chartEta",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert artanh b als (log(1+b) − log(1−b))/2 — die geschlossene Form der letzten Gleichheit."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Schritte nachvollzogen und nachgerechnet: (1) Paarung: (1/2)·[1/(1−βx) + 1/(1+βx)] = 1/(1−β²x²); (2) die geometrische Entwicklung konvergiert auf |β| ≤ r < 1 × [0,1] gleichmäßig und absolut, gliedweise Integration gibt ∫₀¹ x^{2k} dx = 1/(2k+1); (3) Σ β^{2k}/(2k+1) = artanh β/β für β ≠ 0, Grenzwert bei 0 über das Integral. Alle Schritte tragen.",
+   "luecke": "Das Integral, die geometrische Reihe mit gleichmäßiger Konvergenz, die gliedweise Integration und die Identifikation mit artanh formalisieren; Lean enthält bisher nur die geschlossene Form als Definition.",
+   "gleichung": "eq:v14I",
+   "voraussetzungen": [
+    "isotrope Richtungsverteilung mit Dichte dx/2 (C011)",
+    "|β| < 1 (für die gleichmäßige Konvergenz |β| ≤ r < 1)"
+   ],
+   "haengt_ab": [
+    "D078-C011"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chartIsotropic",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die geschlossene Form chartIsotropic b = chartEta b / b (Fortsetzung 1 bei b = 0) als Repräsentanten; die Quellnotiz in RapidityChart.lean bezeichnet die Integraläquivalenz ausdrücklich als separate Formalisierungspflicht.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 207,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 207)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.chartEta",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert artanh b als (log(1+b) − log(1−b))/2 — die geschlossene Form der letzten Gleichheit.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 206,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 206)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "NICHT_GEPRUEFT",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C013",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 34,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Substitution $u=\\beta x$ (mit orientiertem Integral auch bei negativem $\\beta$) ergibt die zentrale Identit\\\"at\n\\begin{equation}\\label{eq:v14volterra}\n \\boxed{I(\\beta)=\\frac1\\beta\\int_0^\\beta G(u)\\,\\dd u,\\qquad\n G(\\beta)=\\frac{\\dd}{\\dd\\beta}\\bigl[\\beta I(\\beta)\\bigr].}\n\\end{equation}\nBei $\\beta=0$ wird die erste Formel durch $G(0)$ fortgesetzt",
+   "aussage": "Volterra-Integralformel (erste Formel von eq:v14volterra): I(β) = (1/β)·∫₀^β G(u) du; bei β = 0 wird die Formel durch G(0) fortgesetzt.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die genannte Substitution u = βx ist nachgerechnet: ∫₀¹ dx/(1−β²x²) = (1/β)·∫₀^β du/(1−u²) = (1/β)·∫₀^β G(u) du; bei negativem β trägt die Orientierung des Integrals; bei β = 0 liefert der Grenzwert G(0) = 1. Trägt.",
+   "luecke": "I als Integral über G definieren, die Substitution mit orientierten Integralen und die Fortsetzung bei β = 0 formalisieren; die Lean-Gruppe formalisiert keine Integrale.",
+   "gleichung": "eq:v14volterra, Integralformel I(β) = (1/β)∫₀^β G(u)du",
+   "voraussetzungen": [
+    "I nach eq:v14I (C012)",
+    "G = 1/(1−β²)",
+    "|β| < 1"
+   ],
+   "haengt_ab": [
+    "D078-C012"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C014",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 34,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "G(\\beta)=\\frac{\\dd}{\\dd\\beta}\\bigl[\\beta I(\\beta)\\bigr].}\n\\end{equation}\nBei $\\beta=0$ wird die erste Formel durch $G(0)$ fortgesetzt; die zweite folgt aus dem Hauptsatz. Somit ist $G=I+\\beta I'$.",
+   "aussage": "Volterra-Ableitungsformel (zweite Formel von eq:v14volterra): G(β) = d/dβ[β·I(β)]; sie folgt aus der Integralformel mit dem Hauptsatz; daraus G = I + β·I'.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_beta_isotropic_derivative",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_beta_isotropic_derivative: HasDerivAt (fun x => x * chartIsotropic x) (chartEven b) b für |b| < 1 — genau G(b) = d/dβ[β·I(β)](b) für die Manuskriptobjekte (chartIsotropic = I, chartEven = G als geschlossene Formen)."
+    },
+    {
+     "name": "CarmenCore.chartIsotropic",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert I als artanh b/b mit Fortsetzung 1 bei 0 — dasselbe Objekt wie die Manuskriptfunktion."
+    },
+    {
+     "name": "CarmenCore.chartEven",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert G als 1/(1−b²) — dasselbe Objekt wie der Manuskriptanteil."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Aus C013 ist β·I(β) = ∫₀^β G(u)du; der genannte Hauptsatz liefert die Ableitung G(β); die Produktregel gibt G = I + β·I'. Nachgerechnet, trägt. Lean beweist dieselbe Identität für die geschlossenen Formen.",
+   "luecke": "I als Integral über G definieren, die Substitution mit orientierten Integralen und die Fortsetzung bei β = 0 formalisieren; die Lean-Gruppe formalisiert keine Integrale.",
+   "gleichung": "eq:v14volterra, Ableitungsformel G = (d/dβ)[β·I(β)]",
+   "voraussetzungen": [
+    "I(β) = (1/β)∫₀^β G(u)du (C013)",
+    "G stetig"
+   ],
+   "haengt_ab": [
+    "D078-C013"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_beta_isotropic_derivative",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_beta_isotropic_derivative: HasDerivAt (fun x => x * chartIsotropic x) (chartEven b) b für |b| < 1 — genau G(b) = d/dβ[β·I(β)](b) für die Manuskriptobjekte (chartIsotropic = I, chartEven = G als geschlossene Formen).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → HasDerivAt (fun x => x * CarmenCore.chartIsotropic x) (CarmenCore.chartEven b) b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chartIsotropic",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert I als artanh b/b mit Fortsetzung 1 bei 0 — dasselbe Objekt wie die Manuskriptfunktion.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 207,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 207)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.chartEven",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert G als 1/(1−b²) — dasselbe Objekt wie der Manuskriptanteil.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 12,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C015",
+   "art": "EXAMPLE",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Hier ist das kleine Drittel nicht zus\\\"atzlich anzupassen: Es entsteht durch die Integration des Terms $\\beta^2$. Dasselbe gilt f\\\"ur $1/5,1/7,\\dots$.",
+   "aussage": "Die Koeffizienten 1/(2k+1) der I-Reihe (etwa das „kleine Drittel“ 1/3) entstehen allein durch gliedweise Integration der Terme β^{2k} der G-Reihe und müssen nicht zusätzlich angepasst werden; dasselbe gilt für 1/5, 1/7, …",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_coeff_roundtrip",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die punktweise Koeffizientenalgebra (2k+1)·a/(2k+1) = a — Bestandteil des Koeffizientenmaps, nicht die Integrationsaussage."
+    },
+    {
+     "name": "CarmenCore.chart_coeff_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist (2k+1)·(a/(2k+1)) = a — die Umkehrrichtung desselben Koeffizientenmaps."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Direkte Folge der in eq:v14I ausgeführten gliedweisen Integration (C012): ∫ β^{2k} dβ = β^{2k+1}/(2k+1). Nachgerechnet, trägt — keine zusätzliche Anpassung nötig, auch nicht für k ≥ 2.",
+   "luecke": "Den Zusammenhang „Integration des Terms β^{2k} erzeugt den Koeffizienten 1/(2k+1)“ an den Reihen selbst formalisieren.",
+   "haengt_ab": [
+    "D078-C012",
+    "D078-C013"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_coeff_roundtrip",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die punktweise Koeffizientenalgebra (2k+1)·a/(2k+1) = a — Bestandteil des Koeffizientenmaps, nicht die Integrationsaussage.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * a / (2 * ↑k + 1) = a",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_coeff_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist (2k+1)·(a/(2k+1)) = a — die Umkehrrichtung desselben Koeffizientenmaps.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * (a / (2 * ↑k + 1)) = a",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C016",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "F\\\"ur stetiges $F$ auf $(-1,1)$ definiere $\\mathcal V F(b)=\\int_0^1 F(bx)\\dd x$. Dann ist $b\\mathcal V F(b)=\\int_0^b F(u)\\dd u$ und $(b\\mathcal V F)'=F$. Umgekehrt gilt $\\mathcal V[(bJ)']=J$ f\\\"ur stetiges $J$ mit $bJ(b)$ stetig differenzierbar. Denn die Integrationskonstante bei null ist null.",
+   "aussage": "Allgemeiner Brückensatz: Für stetiges F auf (−1,1) und 𝒱 F(b) := ∫₀¹ F(bx)dx gilt b·𝒱 F(b) = ∫₀^b F(u)du und (b·𝒱 F)' = F; umgekehrt gilt 𝒱[(b·J)'] = J für stetiges J mit b·J(b) stetig differenzierbar, denn die Integrationskonstante bei null ist null.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Nachgerechnet: b·𝒱 F(b) = ∫₀¹ F(bx)·b dx = ∫₀^b F(u)du (Substitution u = bx, dieselbe wie in C013); (b·𝒱 F)' = F nach Hauptsatz; Umkehrung mit F = (b·J)': b·𝒱[(bJ)'](b) = ∫₀^b (u·J(u))' du = b·J(b) − 0 — die genannte Konstante ist der Wert an der unteren Grenze. Trägt.",
+   "luecke": "Den Volterra-Operator auf stetigen Funktionen, die Substitution und die Umkehrung formalisieren; die Gruppe enthält keine Integraldefinition.",
+   "gleichung": "𝒱 F(b) = ∫₀¹ F(bx)dx; b·𝒱 F(b) = ∫₀^b F(u)du; 𝒱[(bJ)'] = J",
+   "voraussetzungen": [
+    "F stetig auf (−1,1)",
+    "J stetig mit b·J(b) stetig differenzierbar (Umkehrrichtung)"
+   ],
+   "haengt_ab": [
+    "D078-C013"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C017",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 42,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Auf geraden analytischen Funktionen lautet die bijektive Koeffizientenabbildung\n\\[\n  \\sum_{k\\ge0}a_k b^{2k}\\ \\longleftrightarrow\\\n  \\sum_{k\\ge0}\\frac{a_k}{2k+1}b^{2k}.\n\\]\nDer Konvergenzradius bleibt erhalten, da $(2k+1)^{1/(2k)}\\to1$.",
+   "aussage": "Auf geraden analytischen Funktionen ist die Koeffizientenabbildung Σ a_k·b^{2k} ⟷ Σ (a_k/(2k+1))·b^{2k} bijektiv, und der Konvergenzradius bleibt erhalten, da (2k+1)^{1/(2k)} → 1.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_coeff_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die punktweise Koeffizientenumkehr (2k+1)·(a/(2k+1)) = a — algebraischer Kern der Bijektion auf Termebene."
+    },
+    {
+     "name": "CarmenCore.chart_coeff_roundtrip",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist (2k+1)·a/(2k+1) = a — die Vorwärtsrichtung desselben Maps."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Der Map ist die lineare Koeffizientenabbildung a_k ↦ a_k/(2k+1) mit punktweiser Umkehrung a_k ↦ (2k+1)·a_k; die Umkehrung ist genau 𝒱[(bJ)'] = J aus C016. Radius über Cauchy–Hadamard mit dem genannten Grenzwert ln(2k+1)/(2k) → 0. Nachgerechnet, trägt.",
+   "luecke": "Bijektivität auf der Funktionsebene (analytische gerade Funktionen, Konvergenzradien, Cauchy–Hadamard) formalisieren.",
+   "gleichung": "Σ a_k b^{2k} ⟷ Σ (a_k/(2k+1)) b^{2k}",
+   "voraussetzungen": [
+    "gerade analytische Funktionen auf (−1,1)"
+   ],
+   "haengt_ab": [
+    "D078-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_coeff_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die punktweise Koeffizientenumkehr (2k+1)·(a/(2k+1)) = a — algebraischer Kern der Bijektion auf Termebene.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * (a / (2 * ↑k + 1)) = a",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_coeff_roundtrip",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist (2k+1)·a/(2k+1) = a — die Vorwärtsrichtung desselben Maps.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (k : ℕ) (a : ℝ), (2 * ↑k + 1) * a / (2 * ↑k + 1) = a",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D078-C018",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Die Inversion ist nicht gleichm\\\"a\\ss ig stabil gegen beliebige Messfehler in Funktionswerten: Differentiation verst\\\"arkt hochfrequente St\\\"orungen. Beispielsweise hat $J_n(b)=\\cos(nb)/n$ auf $[-r,r]$ kleine Supremumsnorm, aber $(bJ_n)'=\\cos(nb)/n-b\\sin(nb)$ bleibt f\\\"ur $r>0$ im Allgemeinen nicht klein. Exakte Invertierbarkeit und robuste numerische Inversion sind verschiedene Eigenschaften.",
+   "aussage": "Ausschluss/Gegenmodell zur gleichmäßigen Stabilität: Die Inversion des Brückenmaps ist nicht gleichmäßig stabil gegen beliebige Messfehler in Funktionswerten; Differentiation verstärkt hochfrequente Störungen. Beispielserie J_n(b) = cos(nb)/n mit kleiner Supremumsnorm auf [−r,r], aber (b·J_n)' = cos(nb)/n − b·sin(nb) bleibt für r > 0 im Allgemeinen nicht klein. Exakte Invertierbarkeit und robuste numerische Inversion sind verschiedene Eigenschaften.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne berechnete Schranke. Nachgerechnet: für n ≥ 4π/r liegt in [r/2, r] ein b* mit sin(n·b*) = 1 und cos(n·b*) = 0, also |(b·J_n)'(b*)| = b* ≥ r/2, während ‖J_n‖_∞ = 1/n → 0 — die Instabilität trägt.",
+   "luecke": "Supremumsnormen von J_n und eine untere Schranke für die Ableitung formalisieren.",
+   "haengt_ab": [
+    "D078-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C019",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 45,
+    "zeile_bis": 45,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "F\\\"ur $n\\ge1$ definieren wir $I_n=\\sum_{k=0}^{n-1} b^{2k}/(2k+1)$ und $G_n=\\sum_{k=0}^{n-1}b^{2k}$.",
+   "aussage": "Definition der endlichen Abschnitte: I_n := Σ_{k=0}^{n−1} b^{2k}/(2k+1) und G_n := Σ_{k=0}^{n−1} b^{2k} für n ≥ 1 (n zählt Terme ab k = 0).",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chartSeries",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean definiert chartSeries b n = Σ_{k ∈ range n} b^(2k)/(2k+1) — dasselbe Objekt auf dieselbe Weise wie I_n."
+    },
+    {
+     "name": "CarmenCore.chartGeom",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean definiert chartGeom b n = Σ_{k ∈ range n} b^(2k) — dasselbe Objekt auf dieselbe Weise wie G_n."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chartSeries",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean definiert chartSeries b n = Σ_{k ∈ range n} b^(2k)/(2k+1) — dasselbe Objekt auf dieselbe Weise wie I_n.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 140,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 140)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.chartGeom",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean definiert chartGeom b n = Σ_{k ∈ range n} b^(2k) — dasselbe Objekt auf dieselbe Weise wie G_n.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 142,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 142)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NICHT_GEPRUEFT",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C020",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 45,
+    "zeile_bis": 48,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Exakt gilt\n\\[\n (bI_n)'=G_n,\\qquad (1-b^2)G_n=1-b^{2n}.\n\\]",
+   "aussage": "Erste exakte Identität der endlichen Abschnitte: (b·I_n)' = G_n (gliedweise Differentiation der endlichen Summe).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Mit „Exakt gilt“ ohne Schritte behauptet; nachgerechnet: b·I_n = Σ_{k<n} b^{2k+1}/(2k+1), die Ableitung ist Term für Term Σ_{k<n} b^{2k} = G_n.",
+   "luecke": "Die Ableitung endlicher Potenzsummen (Term-für-Term-Differentiation von chartSeries) formalisieren.",
+   "gleichung": "(b·I_n)' = G_n",
+   "voraussetzungen": [
+    "n ≥ 1",
+    "|b| < 1"
+   ],
+   "haengt_ab": [
+    "D078-C019"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C021",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 45,
+    "zeile_bis": 48,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Exakt gilt\n\\[\n (bI_n)'=G_n,\\qquad (1-b^2)G_n=1-b^{2n}.\n\\]",
+   "aussage": "Zweite exakte Identität der endlichen Abschnitte: (1−b²)·G_n = 1 − b^{2n}.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_geom_finite_remainder",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_geom_finite_remainder: (1−b²)·chartGeom b n = 1−(b²)ⁿ — genau die Identität (1−b²)·G_n = 1−b^{2n}."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: endliche geometrische Summe mit Basis b² (Identität des Restglieds).",
+   "gleichung": "(1−b²)·G_n = 1−b^{2n}",
+   "voraussetzungen": [
+    "n ≥ 1"
+   ],
+   "haengt_ab": [
+    "D078-C019"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_geom_finite_remainder",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_geom_finite_remainder: (1−b²)·chartGeom b n = 1−(b²)ⁿ — genau die Identität (1−b²)·G_n = 1−b^{2n}.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ) (n : ℕ), (1 - b ^ 2) * CarmenCore.chartGeom b n = 1 - (b ^ 2) ^ n",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C022",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 49,
+    "zeile_bis": 53,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Aus der positiven Restreihe folgt f\\\"ur $|b|<1$\n\\begin{equation}\\label{eq:v14error}\n 0\\le I-I_n\\le\\frac{b^{2n}}{(2n+1)(1-b^2)},\\qquad\n G-G_n=\\frac{b^{2n}}{1-b^2}.\n\\end{equation}",
+   "aussage": "Fehlerschranken (eq:v14error) ohne asymptotische Vernachlässigung: für |b| < 1 gilt 0 ≤ I − I_n ≤ b^{2n}/((2n+1)(1−b²)) und G − G_n = b^{2n}/(1−b²).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Mit „Aus der positiven Restreihe folgt“ ohne ausgeführte Ungleichungskette behauptet; nachgerechnet: I − I_n = Σ_{k≥n} b^{2k}/(2k+1) ≤ (1/(2n+1))·Σ_{k≥n} b^{2k} = b^{2n}/((2n+1)(1−b²)); G − G_n = Σ_{k≥n} b^{2k} = b^{2n}/(1−b²).",
+   "luecke": "Restreihen und die Schrankenformel formalisieren; Lean enthält nur die endliche Identität chart_geom_finite_remainder.",
+   "gleichung": "eq:v14error",
+   "voraussetzungen": [
+    "|b| < 1",
+    "n ≥ 1"
+   ],
+   "haengt_ab": [
+    "D078-C012",
+    "D078-C019"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C023",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 54,
+    "zeile_bis": 54,
+    "marke": "V14.2 Isotrope Reihe als invertierbare Funktionstransformation"
+   },
+   "zitat": "Diese Schranken enthalten keine asymptotische Vernachl\\\"assigung. Sie sind f\\\"ur eine vorab festgelegte Geschwindigkeitsschranke ein praktisches Fehlerbudget.",
+   "aussage": "Einordnung: Die Schranken sind exakte Ungleichungen ohne asymptotische Vernachlässigung und dienen für eine vorab festgelegte Geschwindigkeitsschranke als praktisches Fehlerbudget.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C024",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 57,
+    "zeile_bis": 57,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "Aus \\eqref{eq:v14I} folgt $\\eta=\\operatorname{artanh}\\beta=\\beta I(\\beta)$ und $\\eta'=G$.",
+   "aussage": "Aus der isotropen Reihe folgt: η = artanh β = β·I(β) und η' = G — die Rapidität ist artanh β, β·I reproduziert sie, und ihre Ableitung ist der gerade Laufzeitanteil.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_beta_isotropic",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_beta_isotropic: b·chartIsotropic b = chartEta b — genau η = β·I(β) für die Manuskriptobjekte (chartIsotropic = I, chartEta = η = artanh)."
+    },
+    {
+     "name": "CarmenCore.chart_eta_derivative",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_eta_derivative: HasDerivAt chartEta (chartEven b) b für |b| < 1 — genau η' = G."
+    },
+    {
+     "name": "CarmenCore.chartEta",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert η als (log(1+b) − log(1−b))/2 = artanh b."
+    },
+    {
+     "name": "CarmenCore.chartIsotropic",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert I als artanh b/b mit Fortsetzung 1 bei 0."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Mit „Aus eq:v14I folgt“ ohne Schritte behauptet; nachgerechnet: β·I(β) = Σ β^{2k+1}/(2k+1) = artanh β; (artanh β)' = 1/(1−β²) = G.",
+   "gleichung": "η = artanh β = β·I(β); η' = G",
+   "voraussetzungen": [
+    "eq:v14I (C012)",
+    "|β| < 1"
+   ],
+   "haengt_ab": [
+    "D078-C012"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_beta_isotropic",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_beta_isotropic: b·chartIsotropic b = chartEta b — genau η = β·I(β) für die Manuskriptobjekte (chartIsotropic = I, chartEta = η = artanh).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), b * CarmenCore.chartIsotropic b = CarmenCore.chartEta b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_eta_derivative",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_eta_derivative: HasDerivAt chartEta (chartEven b) b für |b| < 1 — genau η' = G.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → HasDerivAt CarmenCore.chartEta (CarmenCore.chartEven b) b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chartEta",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert η als (log(1+b) − log(1−b))/2 = artanh b.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 206,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 206)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.chartIsotropic",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert I als artanh b/b mit Fortsetzung 1 bei 0.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 207,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 207)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C025",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 59,
+    "zeile_bis": 60,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "\\boxed{R=\\frac{1+\\beta}{1-\\beta}=e^{2\\eta},\\qquad\n \\beta=\\frac{R-1}{R+1}=\\tanh\\eta,\\qquad \\eta=\\frac12\\log R.}",
+   "aussage": "Erste Zeile der Cayley-Karte (eq:v14chart): Der positive Laufzeitquotient R = T+/T− hat die Cayley- bzw. Möbiusform R = (1+β)/(1−β), und es gilt R = e^{2η}.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_eta_exp_ratio",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_eta_exp_ratio: exp(2·chartEta b) = chartRatio b für |b| < 1 — genau R = e^{2η}."
+    },
+    {
+     "name": "CarmenCore.chartRatio",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Cayleyform chartRatio b = (1+b)/(1−b) — derselbe Gegenstand wie R als Funktion von β."
+    },
+    {
+     "name": "CarmenCore.plusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Mit den Definitionen plusTime/minusTime ist der Laufzeitquotient T+/T− genau chartRatio β (Direktdivision der beiden Brüche)."
+    },
+    {
+     "name": "CarmenCore.minusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "siehe plusTime; R = T+/T− = (1+β)/(1−β) ist Direktfolge der beiden Definitionen."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: e^{2·artanh β} = (1+β)/(1−β); die Cayleyform folgt aus T± = T0/(1∓β) durch Division (T+/T− = (1+β)/(1−β)).",
+   "gleichung": "eq:v14chart, R = (1+β)/(1−β) = e^{2η}",
+   "voraussetzungen": [
+    "|β| < 1",
+    "η = artanh β (C024)",
+    "R = T+/T−"
+   ],
+   "haengt_ab": [
+    "D078-C024",
+    "D078-C004"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_eta_exp_ratio",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_eta_exp_ratio: exp(2·chartEta b) = chartRatio b für |b| < 1 — genau R = e^{2η}.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → Real.exp (2 * CarmenCore.chartEta b) = CarmenCore.chartRatio b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chartRatio",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Cayleyform chartRatio b = (1+b)/(1−b) — derselbe Gegenstand wie R als Funktion von β.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 10,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 10)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.plusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Mit den Definitionen plusTime/minusTime ist der Laufzeitquotient T+/T− genau chartRatio β (Direktdivision der beiden Brüche).",
+     "modul_id": "SSZ-Core/CarmenCore.Sagnac",
+     "gruppe": "SSZ-Core",
+     "zeile": 12,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/Sagnac.lean",
+     "quelle_sha256": "9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 12)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    },
+    {
+     "name": "CarmenCore.minusTime",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "siehe plusTime; R = T+/T− = (1+β)/(1−β) ist Direktfolge der beiden Definitionen.",
+     "modul_id": "SSZ-Core/CarmenCore.Sagnac",
+     "gruppe": "SSZ-Core",
+     "zeile": 13,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/Sagnac.lean",
+     "quelle_sha256": "9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 13)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C026",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 59,
+    "zeile_bis": 60,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "\\boxed{R=\\frac{1+\\beta}{1-\\beta}=e^{2\\eta},\\qquad\n \\beta=\\frac{R-1}{R+1}=\\tanh\\eta,\\qquad \\eta=\\frac12\\log R.}",
+   "aussage": "Umkehrung der Cayley-Karte (eq:v14chart, erste Gleichheit der zweiten Zeile): β = (R−1)/(R+1).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_inverse_ratio: chartInverse (chartRatio b) = b für |b| < 1; mit chartInverse r = (r−1)/(r+1) genau die Manuskriptformel β = (R−1)/(R+1)."
+    },
+    {
+     "name": "CarmenCore.chartInverse",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Umkehrformel chartInverse r = (r−1)/(r+1) — derselbe Gegenstand."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: (R−1)/(R+1) = β für R = (1+β)/(1−β).",
+   "gleichung": "eq:v14chart, β = (R−1)/(R+1)",
+   "voraussetzungen": [
+    "R > 0 (R = chartRatio β, |β| < 1)"
+   ],
+   "haengt_ab": [
+    "D078-C025"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_inverse_ratio: chartInverse (chartRatio b) = b für |b| < 1; mit chartInverse r = (r−1)/(r+1) genau die Manuskriptformel β = (R−1)/(R+1).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chartInverse",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert die Umkehrformel chartInverse r = (r−1)/(r+1) — derselbe Gegenstand.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "zeile": 11,
+     "art": "def",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 11)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C027",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 59,
+    "zeile_bis": 60,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "\\boxed{R=\\frac{1+\\beta}{1-\\beta}=e^{2\\eta},\\qquad\n \\beta=\\frac{R-1}{R+1}=\\tanh\\eta,\\qquad \\eta=\\frac12\\log R.}",
+   "aussage": "Restliche Umformungen der Karte (eq:v14chart): β = tanh η und η = (1/2)·log R.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_eta_exp_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean liefert R = e^{2η} als Eingabe der log-Umstellung η = (1/2)·log R; die Umstellung selbst ist kein Lean-Satz."
+    },
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean liefert β = (R−1)/(R+1) als Eingabe der tanh-Umstellung; die tanh-Form selbst ist kein Lean-Satz."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: tanh η = (e^{2η}−1)/(e^{2η}+1) = (R−1)/(R+1) = β; log R = 2η. Beides sind reine Umstellungen von C025/C026.",
+   "luecke": "Die tanh- und log-Umformungen (β = tanh η, η = ½·log R) als eigene Sätze formalisieren.",
+   "gleichung": "β = tanh η; η = (1/2)·log R",
+   "voraussetzungen": [
+    "R = e^{2η} (C025)",
+    "β = (R−1)/(R+1) (C026)"
+   ],
+   "haengt_ab": [
+    "D078-C025",
+    "D078-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_eta_exp_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean liefert R = e^{2η} als Eingabe der log-Umstellung η = (1/2)·log R; die Umstellung selbst ist kein Lean-Satz.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → Real.exp (2 * CarmenCore.chartEta b) = CarmenCore.chartRatio b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean liefert β = (R−1)/(R+1) als Eingabe der tanh-Umstellung; die tanh-Form selbst ist kein Lean-Satz.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 62,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "Sie bildet $(-1,1)$ bijektiv auf $(0,\\infty)$ ab.",
+   "aussage": "Die Cayley-Karte bildet (−1,1) bijektiv auf (0,∞) ab.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_ratio_positive",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartRatio b > 0 für |b| < 1 — die Abbildung landet in (0,∞)."
+    },
+    {
+     "name": "CarmenCore.chart_inverse_sublight",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist |chartInverse r| < 1 für r > 0 — die Umkehrung landet in (−1,1)."
+    },
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartInverse ∘ chartRatio = id auf (−1,1) — Injektivitätshalbseite der Bijektion."
+    },
+    {
+     "name": "CarmenCore.chart_ratio_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartRatio ∘ chartInverse = id auf (0,∞) — Surjektivitätshalbseite der Bijektion."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Beweis; nachgerechnet: stetig und streng monoton wachsend auf (−1,1) mit Grenzwerten 0 und ∞; Umkehrformel in C026.",
+   "luecke": "Die vier Bestandteile zu einem Bijektivitätssatz über chartRatio zwischen (−1,1) und (0,∞) zusammenführen (Function.Bijective).",
+   "haengt_ab": [
+    "D078-C025",
+    "D078-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_ratio_positive",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartRatio b > 0 für |b| < 1 — die Abbildung landet in (0,∞).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → 0 < CarmenCore.chartRatio b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_inverse_sublight",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist |chartInverse r| < 1 für r > 0 — die Umkehrung landet in (−1,1).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (r : ℝ), 0 < r → |CarmenCore.chartInverse r| < 1",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartInverse ∘ chartRatio = id auf (−1,1) — Injektivitätshalbseite der Bijektion.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_ratio_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartRatio ∘ chartInverse = id auf (0,∞) — Surjektivitätshalbseite der Bijektion.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (r : ℝ), 0 < r → CarmenCore.chartRatio (CarmenCore.chartInverse r) = r",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C029",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 62,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "Diese reelle Koordinatenkarte hat die algebraische Form der Smith-Chart-Abbildung; sie ist nicht das vollst\\\"andige komplexe Hochfrequenz-Smith-Diagramm.",
+   "aussage": "Abgrenzung: Die reelle Koordinatenkarte hat die algebraische Form der Smith-Chart-Abbildung; sie ist nicht das vollständige komplexe Hochfrequenz-Smith-Diagramm.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C030",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 67,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "Im kollinearen relativistischen Vergleichsmodell entspricht der Kartenwechsel dem Addieren von Rapidit\\\"aten:\n\\[\n \\eta_{12}=\\eta_1+\\eta_2,\\quad R_{12}=R_1R_2,\\quad\n \\beta_{12}=\\frac{\\beta_1+\\beta_2}{1+\\beta_1\\beta_2}.\n\\]\nDie dritte Identit\\\"at folgt direkt durch Einsetzen von $R_1R_2$ in die Umkehrformel.",
+   "aussage": "Im kollinearen relativistischen Vergleichsmodell entspricht der Kartenwechsel dem Addieren von Rapiditäten: η₁₂ = η₁ + η₂, R₁₂ = R₁·R₂ und β₁₂ = (β₁+β₂)/(1+β₁β₂); die dritte Identität folgt durch Einsetzen von R₁·R₂ in die Umkehrformel.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_ratio_composition",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_ratio_composition: chartRatio ((a+b)/(1+a·b)) = chartRatio a · chartRatio b — genau die Kernaussage R₁₂ = R₁·R₂ unter der kollinearen Geschwindigkeitskomposition."
+    },
+    {
+     "name": "CarmenCore.relative_composition",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Komposition der 1+1-Transfers mit zusammengesetztem Parameter (a+b)/(1+a·b) — das modellseitige Zustandekommen der Kompositionsregel."
+    },
+    {
+     "name": "CarmenCore.v15_boost_comp",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Komposition algebraischer 1+1-Boosts — verwandte Gruppenstruktur, kein Bestandteil der Kartenidentität selbst."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die dritte Identität ist durch den genannten Einsetzungsschritt hergeleitet und nachgerechnet: (R₁R₂ − 1)/(R₁R₂ + 1) = (β₁+β₂)/(1+β₁β₂). Die ersten beiden Identitäten sind behauptet; nachgerechnet: R(β₁₂) = R₁·R₂ und daraus die η-Addition als log-Umstellung.",
+   "gleichung": "η₁₂ = η₁+η₂; R₁₂ = R₁·R₂; β₁₂ = (β₁+β₂)/(1+β₁β₂)",
+   "voraussetzungen": [
+    "kollineares relativistisches Vergleichsmodell",
+    "|β₁|, |β₂| < 1",
+    "1 + β₁β₂ ≠ 0"
+   ],
+   "haengt_ab": [
+    "D078-C025"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_ratio_composition",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_ratio_composition: chartRatio ((a+b)/(1+a·b)) = chartRatio a · chartRatio b — genau die Kernaussage R₁₂ = R₁·R₂ unter der kollinearen Geschwindigkeitskomposition.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (a b : ℝ),\n  |a| < 1 →\n    |b| < 1 →\n      1 + a * b ≠ 0 →\n        1 - (a + b) / (1 + a * b) ≠ 0 →\n          CarmenCore.chartRatio ((a + b) / (1 + a * b)) = CarmenCore.chartRatio a * CarmenCore.chartRatio b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.relative_composition",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Komposition der 1+1-Transfers mit zusammengesetztem Parameter (a+b)/(1+a·b) — das modellseitige Zustandekommen der Kompositionsregel.",
+     "modul_id": "SSZ-Core/CarmenCore.RelativePhase",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (a b D E : ℝ),\n  D ≠ 0 →\n    E ≠ 0 →\n      1 + a * b ≠ 0 →\n        ∀ (x : ℝ × ℝ),\n          CarmenCore.relativeTransfer a D (CarmenCore.relativeTransfer b E x) =\n            CarmenCore.relativeTransfer ((a + b) / (1 + a * b)) (D * E / (1 + a * b)) x",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RelativePhase.lean",
+     "quelle_sha256": "349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.v15_boost_comp",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Komposition algebraischer 1+1-Boosts — verwandte Gruppenstruktur, kein Bestandteil der Kartenidentität selbst.",
+     "modul_id": "SSZ-Core/CarmenCore.MomentTransport",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (g s a b t x : ℝ),\n  CarmenCore.v15Boost g s (CarmenCore.v15Boost a b t x).1 (CarmenCore.v15Boost a b t x).2 =\n    CarmenCore.v15Boost (g * a + s * b) (g * b + s * a) t x",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/MomentTransport.lean",
+     "quelle_sha256": "a282e71d5451a84bfc6846085ef1411a89e80882caee1829e56acb50666cdd2f",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 67,
+    "zeile_bis": 67,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "Umkehr bedeutet $R\\mapsto R^{-1}$ und $\\eta\\mapsto-\\eta$.",
+   "aussage": "Umkehr (Richtungswechsel) bedeutet in der Karte R ↦ R⁻¹ und η ↦ −η, d. h. R(−β) = R(β)⁻¹ und η(−β) = −η(β).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_ratio_reverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_ratio_reverse: chartRatio (−b)·chartRatio b = 1 für |b| < 1 — genau R(−β) = R(β)⁻¹."
+    },
+    {
+     "name": "CarmenCore.chart_eta_reverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_eta_reverse: chartEta (−b) = −chartEta b — genau η ↦ −η."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet als Bedeutung der Umkehr; nachgerechnet: R(−β)·R(β) = 1 und η(−β) = −η(β) für die geschlossenen Formen.",
+   "voraussetzungen": [
+    "|β| < 1"
+   ],
+   "haengt_ab": [
+    "D078-C025",
+    "D078-C024"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_ratio_reverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_ratio_reverse: chartRatio (−b)·chartRatio b = 1 für |b| < 1 — genau R(−β) = R(β)⁻¹.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartRatio (-b) * CarmenCore.chartRatio b = 1",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_eta_reverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_eta_reverse: chartEta (−b) = −chartEta b — genau η ↦ −η.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), CarmenCore.chartEta (-b) = -CarmenCore.chartEta b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C032",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 67,
+    "zeile_bis": 67,
+    "marke": "V14.3 Rapidität und Cayley-Karte"
+   },
+   "zitat": "Physikalische Anwendung auf Geschwindigkeiten setzt die kollineare Lorentz-Kompositionsregel bzw. die Transferhypothesen aus Core 0.2 voraus; die algebraische Karte allein beweist sie nicht f\\\"ur SSZ.",
+   "aussage": "Abgrenzung: Die physikalische Anwendung auf Geschwindigkeiten setzt die kollineare Lorentz-Kompositionsregel bzw. die Transferhypothesen aus Core 0.2 voraus; die algebraische Karte allein beweist sie nicht für SSZ.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C033",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 70,
+    "zeile_bis": 70,
+    "marke": "V14.4 Wie viel Information enthält eine einzelne Zahl?"
+   },
+   "zitat": "$I$ ist gerade: $I(-\\beta)=I(\\beta)$. Es bestimmt daher nicht das Vorzeichen.",
+   "aussage": "I ist gerade (I(−β) = I(β)); I bestimmt daher nicht das Vorzeichen von β.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_isotropic_reverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_isotropic_reverse: chartIsotropic (−b) = chartIsotropic b — genau die behauptete Geradheit von I."
+    },
+    {
+     "name": "CarmenCore.chart_isotropic_noninjective",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_isotropic_noninjective: chartIsotropic ist nicht injektiv, Zeugenpaar ±1/2 — zusammen mit der Geradheit genau die Aussage, dass I das Vorzeichen nicht bestimmt („besteimmt nicht das Vorzeichen“ ⟺ Nichtinjektivität bei geradem I)."
+    },
+    {
+     "name": "CarmenCore.chart_series_reverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Geradheit der endlichen Reihe chartSeries (−b) n = chartSeries b n — Hilfsresultat."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: die Reihe in eq:v14I enthält nur gerade Potenzen, also I(−β) = I(β); daraus I(β) = I(−β) für β ≠ 0 mit β ≠ −β.",
+   "voraussetzungen": [
+    "I nach eq:v14I (C012)"
+   ],
+   "haengt_ab": [
+    "D078-C012"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_isotropic_reverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_isotropic_reverse: chartIsotropic (−b) = chartIsotropic b — genau die behauptete Geradheit von I.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), CarmenCore.chartIsotropic (-b) = CarmenCore.chartIsotropic b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_isotropic_noninjective",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_isotropic_noninjective: chartIsotropic ist nicht injektiv, Zeugenpaar ±1/2 — zusammen mit der Geradheit genau die Aussage, dass I das Vorzeichen nicht bestimmt („besteimmt nicht das Vorzeichen“ ⟺ Nichtinjektivität bei geradem I).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "¬Function.Injective CarmenCore.chartIsotropic",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_series_reverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Geradheit der endlichen Reihe chartSeries (−b) n = chartSeries b n — Hilfsresultat.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ) (n : ℕ), CarmenCore.chartSeries (-b) n = CarmenCore.chartSeries b n",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C034",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 70,
+    "zeile_bis": 73,
+    "marke": "V14.4 Wie viel Information enthält eine einzelne Zahl?"
+   },
+   "zitat": "Schreibe $z=\\beta^2$ und $J(z)=\\sum_{k\\ge0}z^k/(2k+1)$ auf $0\\le z<1$. Dann ist\n\\[\n J'(z)=\\sum_{k\\ge1}\\frac{kz^{k-1}}{2k+1}\\ge\\frac13.\n\\]",
+   "aussage": "Mit z = β² und J(z) = Σ_{k≥0} z^k/(2k+1) auf 0 ≤ z < 1 gilt J'(z) = Σ_{k≥1} k·z^{k−1}/(2k+1) ≥ 1/3; die Reihe ist auf kompakten Teilintervallen differenzierbar.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Nachgerechnet: J ist auf kompakten Teilintervallen von [0,1) gleichmäßig konvergent (genannte Voraussetzung), gliedweise Differentiation zulässig; die abgeleitete Reihe ist im Text angegeben, jeder Term ist nichtnegativ und der Term k = 1 ist 1/3, also J' ≥ 1/3. Trägt.",
+   "luecke": "Die Reihe J, gleichmäßige Konvergenz auf kompakten Teilintervallen, gliedweise Differentiation und die Schranke J' ≥ 1/3 formalisieren.",
+   "gleichung": "J'(z) = Σ_{k≥1} k·z^{k−1}/(2k+1) ≥ 1/3",
+   "voraussetzungen": [
+    "z ∈ [0,1)",
+    "J(z) = Σ z^k/(2k+1)"
+   ],
+   "haengt_ab": [
+    "D078-C012"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D078-C035",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 74,
+    "zeile_bis": 74,
+    "marke": "V14.4 Wie viel Information enthält eine einzelne Zahl?"
+   },
+   "zitat": "Die Reihe ist auf kompakten Teilintervallen differenzierbar, und der Logarithmus in \\eqref{eq:v14I} zeigt $J(z)\\to\\infty$ bei $z\\uparrow1$. Somit ist $J:[0,1)\\to[1,\\infty)$ streng monoton bijektiv.",
+   "aussage": "Aus J' ≥ 1/3 (C034) und J(z) → ∞ bei z ↑ 1 (der Logarithmus in eq:v14I) folgt: J : [0,1) → [1,∞) ist streng monoton bijektiv; damit bestimmt I den Betrag |β| eindeutig.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Nachgerechnet: J' ≥ 1/3 > 0 liefert strikte Monotonie; J(0) = 1 (Reihe bei 0); der genannte Logarithmus in eq:v14I (artanh β/β) liefert J(z) → ∞; zusammen mit Stetigkeit gibt das die Bijektion auf [1,∞). Damit ist z = β² aus I eindeutig rekonstruierbar, also auch |β|. Trägt.",
+   "luecke": "Monotonie, Unbeschränktheit und Bijektion von J samt der eindeutigen Betragsrekonstruktion formalisieren; die Lean-Gruppe hat dazu keinen Satz.",
+   "voraussetzungen": [
+    "J' ≥ 1/3 (C034)",
+    "J(z) → ∞ bei z ↑ 1",
+    "I = J(β²)"
+   ],
+   "haengt_ab": [
+    "D078-C034"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D078-C036",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 74,
+    "zeile_bis": 74,
+    "marke": "V14.4 Wie viel Information enthält eine einzelne Zahl?"
+   },
+   "zitat": "Bei $I=1$ ist $\\beta=0$; sonst liefert Bisektion in $z$ die eindeutige positive Wurzel. Ein separates Vorzeichen $\\sigma$ oder der gerichtete Anteil $H$ ergibt $\\beta=\\sigma\\sqrt z$.",
+   "aussage": "Rekonstruktionsrezept: Bei I = 1 ist β = 0; sonst liefert Bisektion in z die eindeutige positive Wurzel; ein separates Vorzeichen σ oder der gerichtete Anteil H ergibt β = σ·√z.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Folgerung aus C035 ohne ausgeführte Schritte behauptet; nachgerechnet: Eindeutigkeit aus der Bijektion von J, Bisektion wegen Monotonie, β = σ·√z trivial.",
+   "luecke": "Die Bisektionsinversion und die Vorzeichenergänzung aus H formalisieren (H ist als chartOdd verfügbar, die Kombination fehlt).",
+   "voraussetzungen": [
+    "J streng monoton bijektiv (C035)"
+   ],
+   "haengt_ab": [
+    "D078-C035"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C037",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 76,
+    "zeile_bis": 80,
+    "marke": "V14.4 Wie viel Information enthält eine einzelne Zahl?"
+   },
+   "zitat": "\\textbf{Neuer Stabilit\\\"atssatz.} F\\\"ur zwei zul\\\"assige Werte $I_1,I_2$ folgt aus dem Mittelwertsatz\n\\[\n |\\beta_1^2-\\beta_2^2|\\le3|I_1-I_2|,\n \\qquad \\big||\\beta_1|-|\\beta_2|\\big|\\le\\sqrt{3|I_1-I_2|}.\n\\]",
+   "aussage": "Neuer Stabilitätssatz: Für zwei zulässige Werte I₁, I₂ folgt aus dem Mittelwertsatz |β₁² − β₂²| ≤ 3·|I₁ − I₂| und ||β₁| − |β₂||| ≤ √(3·|I₁ − I₂|).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Mit „folgt aus dem Mittelwertsatz“ ohne ausgeführte Anwendung behauptet; nachgerechnet: J⁻¹ ist differenzierbar mit Ableitung 1/J' ≤ 3, also |z₁ − z₂| ≤ 3·|I₁ − I₂| (MVT auf J⁻¹); ferner ||β₁| − |β₂||| = |√z₁ − √z₂| ≤ √|z₁ − z₂|. Beides korrekt.",
+   "luecke": "Die Inverse von J samt Ableitungsschranke und die Wurzelabschätzung formalisieren.",
+   "gleichung": "|β₁²−β₂²| ≤ 3|I₁−I₂|; ||β₁|−|β₂||| ≤ √(3|I₁−I₂|)",
+   "voraussetzungen": [
+    "I₁, I₂ zulässige Werte von I (|β| < 1)",
+    "I = J(β²) mit J' ≥ 1/3"
+   ],
+   "haengt_ab": [
+    "D078-C034",
+    "D078-C035"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C038",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 81,
+    "zeile_bis": 81,
+    "marke": "V14.4 Wie viel Information enthält eine einzelne Zahl?"
+   },
+   "zitat": "Fern von null ist die zweite Absch\\\"atzung durch Division der ersten durch $|\\beta_1|+|\\beta_2|$ verbesserbar. In Ruhe ist $I-1=\\beta^2/3+O(\\beta^4)$: Die quadratische Empfindlichkeit erkl\\\"art, weshalb die Richtung und kleine Geschwindigkeiten schwerer aus $I$ allein abzulesen sind.",
+   "aussage": "Fern von null ist die zweite Abschätzung durch Division der ersten durch |β₁| + |β₂| verbesserbar; in Ruhe ist I − 1 = β²/3 + O(β⁴) — die quadratische Empfindlichkeit erklärt, weshalb Richtung und kleine Geschwindigkeiten aus I allein schwer abzulesen sind.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: |β₁² − β₂²| = |β₁ − β₂|·|β₁ + β₂|, also ||β₁| − |β₂||| ≤ 3·|I₁ − I₂|/(|β₁| + |β₂|); das Restglied folgt aus der Reihe I = 1 + β²/3 + β⁴/5 + …",
+   "luecke": "Die Divisionsverbesserung und das Restglied I − 1 = β²/3 + O(β⁴) formalisieren.",
+   "haengt_ab": [
+    "D078-C037"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C039",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 84,
+    "zeile_bis": 88,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "Seien $U,V$ zwei zukunftsgerichtete Vierergeschwindigkeiten am selben Ereignis (oder in einem gemeinsam festgelegten Tangentialraum nach Transport). Mit Signatur $(-+++)$ gilt\n\\[\n U\\cdot U=V\\cdot V=-c^2,\\quad \\Gamma=-\\frac{U\\cdot V}{c^2}\\ge1,\n \\quad b=\\sqrt{1-\\Gamma^{-2}},\\quad \\eta_{\\rm rel}=\\operatorname{arcosh}\\Gamma.\n\\]",
+   "aussage": "Definitionen: Für zukunftsgerichtete Vierergeschwindigkeiten U, V am selben Ereignis (oder in einem gemeinsam festgelegten Tangentialraum nach Transport) mit Signatur (−+++): U·U = V·V = −c²; Γ := −U·V/c² (Γ ≥ 1); b := √(1 − Γ⁻²); η_rel := arcosh Γ.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Minkowski-Raum mit Signatur (−+++), zukunftsgerichtete Einheitsvierergeschwindigkeiten, Skalarprodukt und die relationalen Größen Γ, b, η_rel formalisieren; die Core-Gruppe hat nur 1+1-Kontraktionen.",
+   "gleichung": "Γ = −U·V/c² ≥ 1; b = √(1−Γ⁻²); η_rel = arcosh Γ",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C040",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 89,
+    "zeile_bis": 92,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "Dann ist\n\\begin{equation}\\label{eq:v14inv}\n \\boxed{I_{\\rm rel}(U,V)=\\frac{\\operatorname{arcosh}\\Gamma}{\\sqrt{1-\\Gamma^{-2}}},\\qquad I_{\\rm rel}|_{\\Gamma=1}=1.}\n\\end{equation}",
+   "aussage": "Definition des relationalen Lorentz-Skalars (eq:v14inv): I_rel(U,V) := arcosh Γ / √(1 − Γ⁻²) mit stetiger Ergänzung I_rel = 1 bei Γ = 1.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "I_rel als Funktion von Γ formalisieren (arcosh, Wurzel, Grenzwert bei Γ = 1); die Objekte Γ und das Skalarprodukt fehlen in Lean.",
+   "gleichung": "eq:v14inv",
+   "haengt_ab": [
+    "D078-C039"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C041",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 93,
+    "zeile_bis": 93,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "F\\\"ur eine gemeinsame Lorentztransformation $\\Lambda$ gilt $(\\Lambda U)\\cdot(\\Lambda V)=U\\cdot V$, also bleibt $I_{\\rm rel}$ unver\\\"andert. Eine Transformation nur eines der beiden Vektoren ver\\\"andert im Allgemeinen $\\Gamma$.",
+   "aussage": "I_rel ist invariant unter gemeinsamen Lorentztransformationen: (ΛU)·(ΛV) = U·V, also bleibt I_rel unverändert; eine Transformation nur eines der beiden Vektoren ändert im Allgemeinen Γ.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_pair_invariant",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Invarianz der 1+1-Kontraktion chartMinkowski unter relativeTransfer mit D² = 1−β² — algebraisches Analogon in einer Ebene, nicht die vierdimensionale Aussage."
+    }
+   ],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: Lorentztransformationen erhalten definitionsgemäß das Minkowski-Produkt, damit Γ und I_rel; ein allein geboosteter Vektor ändert U·V generisch.",
+   "luecke": "Vierdimensionale Lorentztransformationen und die Invarianz des Skalarprodukts formalisieren; zusätzlich die generische Γ-Änderung bei Ein-Vektor-Transformation.",
+   "beleg_physik": "Vergleichsgröße: SR. Lorentztransformationen erhalten das Minkowski-Produkt, also Γ und jeden davon abhängigen Skalar; eine Separattransformation eines Vektors ändert den Relativgammaindex im Allgemeinen — Standardinhalt der SR.",
+   "haengt_ab": [
+    "D078-C040"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_pair_invariant",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Invarianz der 1+1-Kontraktion chartMinkowski unter relativeTransfer mit D² = 1−β² — algebraisches Analogon in einer Ebene, nicht die vierdimensionale Aussage.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b D : ℝ),\n  D ≠ 0 →\n    D ^ 2 = 1 - b ^ 2 →\n      ∀ (u v : ℝ × ℝ),\n        CarmenCore.chartMinkowski (CarmenCore.relativeTransfer b D u) (CarmenCore.relativeTransfer b D v) =\n          CarmenCore.chartMinkowski u v",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C042",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 93,
+    "zeile_bis": 93,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "Der skalare Relativabstand ist keine Rekonstruktion beider Vierervektoren, eines Beobachtertetrads oder einer Wigner-Rotation. Die vorzeichenbehaftete Rapidit\\\"at erfordert eine orientierte kollineare Achse. Bei beliebigen Boostrichtungen ist die skalare Addition von Rapidit\\\"aten nicht zul\\\"assig.",
+   "aussage": "Ausschlusssatz: Der skalare Relativabstand ist keine Rekonstruktion beider Vierervektoren, eines Beobachtertetrads oder einer Wigner-Rotation; die vorzeichenbehaftete Rapidität erfordert eine orientierte kollineare Achse; bei beliebigen Boostrichtungen ist die skalare Addition von Rapiditäten nicht zulässig.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Ausschlussbehauptung ohne ausgeführtes Gegenargument; nachgerechnet: aus dem Skalar Γ ist nur die Boostgröße, nicht die Boostrichtung rekonstruierbar; nicht-kollineare Boosts kommutieren nicht (Wigner-Rotation), daher gilt η-Addition nur kollinear.",
+   "luecke": "Nicht-Rekonstruierbarkeit aus dem Skalar (Richtungsfreiheit) und Nichtadditivität bei nichtkollinearen Boosts (Wigner-Rotation) formalisieren.",
+   "beleg_physik": "Vergleichsgröße: SR-Kinematik. Boosts in verschiedenen Richtungen kommutieren nicht und erzeugen eine Wigner-Rotation; die vorzeichenbehaftete Rapidität ist nur entlang einer orientierten kollinearen Achse definiert. Das Manuskript sagt damit dasselbe wie die SR.",
+   "haengt_ab": [
+    "D078-C041"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C043",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 95,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "Die Richtungsintegration in \\eqref{eq:v14I} ist im Ruhesystem eines ausgezeichneten Beobachters definiert. Gleichm\\\"a\\ss ige Koordinatenwinkel eines beliebig geboosteten Rahmens sind wegen Aberration im Allgemeinen nicht mehr gleichm\\\"a\\ss ig.",
+   "aussage": "Die Richtungsintegration in eq:v14I ist im Ruhesystem eines ausgezeichneten Beobachters definiert; gleichmäßige Koordinatenwinkel eines beliebig geboosteten Rahmens sind wegen Aberration im Allgemeinen nicht mehr gleichmäßig.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.v15_aberration_square",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Verzerrungsformel 1 − v15Aberration(b,x)² = (1−b²)(1−x²)/(1−b·x)² der 1+1-Aberration — Beleg, dass die Winkeltransformation nicht maßstreu ist; kein Beweis der Behauptung über Kugelverteilungen."
+    }
+   ],
+   "status_physik": "REFERENCE_MODEL",
+   "luecke": "Die Aberration von Richtungsverteilungen auf der Sphäre (Maßverzerrung des geboosteten Rahmens) formalisieren.",
+   "beleg_physik": "Vergleichsgröße: relativistische Aberration der SR. Richtungsverteilungen transformieren nicht winkeltreu; die 1+1-Aberrationsformel des Core zeigt denselben Effekt algebraisch.",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.v15_aberration_square",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Verzerrungsformel 1 − v15Aberration(b,x)² = (1−b²)(1−x²)/(1−b·x)² der 1+1-Aberration — Beleg, dass die Winkeltransformation nicht maßstreu ist; kein Beweis der Behauptung über Kugelverteilungen.",
+     "modul_id": "SSZ-Core/CarmenCore.MomentTransport",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b x : ℝ), 1 - b * x ≠ 0 → 1 - CarmenCore.v15Aberration b x ^ 2 = (1 - b ^ 2) * (1 - x ^ 2) / (1 - b * x) ^ 2",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/MomentTransport.lean",
+     "quelle_sha256": "a282e71d5451a84bfc6846085ef1411a89e80882caee1829e56acb50666cdd2f",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C044",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 98,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "Sei $k$ ein zuk\\\"unftiger Nullvektor mit Richtung $\\mathbf n$ im Ruhesystem von $U$. Die gemessenen Frequenzen sind proportional zu $-U\\cdot k$ bzw. $-V\\cdot k$. Im Ruhesystem von $U$ ergibt sich mit $x=\\mathbf e\\cdot\\mathbf n$\n\\[\n d(x)=\\frac{\\nu_V}{\\nu_U}=\\Gamma(1-bx).\n\\]",
+   "aussage": "Dopplerfaktor: Die gemessenen Frequenzen sind proportional zu −U·k bzw. −V·k; im Ruhesystem von U gilt mit x = e·n: d(x) = ν_V/ν_U = Γ·(1 − b·x).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Mit „ergibt sich“ ohne ausgeführte Rechnung behauptet; nachgerechnet: im Ruhesystem von U ist V = Γ·c·(1, b·e) und k = (ω/c)·(1, n), also −V·k/−U·k = Γ(1 − b·x). Trägt.",
+   "luecke": "Vierervektoren, Nullvektoren und die Frequenzmessung −U·k formalisieren.",
+   "beleg_physik": "Vergleichsgröße: SR-Dopplerformel. ν_V/ν_U = Γ(1 − b·cosθ) für einen Beobachter V relativ zu U mit Winkel θ im Ruhesystem von U ist die Standardformel des relativistischen Dopplereffekts.",
+   "haengt_ab": [
+    "D078-C039",
+    "D078-C043"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C045",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 99,
+    "zeile_bis": 103,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "F\\\"ur eine in diesem Ruhesystem isotrope Stichprobe von Nullrichtungen folgt exakt\n\\begin{equation}\\label{eq:v14doppler}\n \\langle d\\rangle_U=\\Gamma,\\qquad \\langle d^{-1}\\rangle_U=I(b)/\\Gamma,\n \\qquad \\boxed{\\langle d\\rangle_U\\langle d^{-1}\\rangle_U=I(b).}\n\\end{equation}",
+   "aussage": "Doppler-Mittelwerte (eq:v14doppler): Für eine im Ruhesystem von U isotrope Stichprobe von Nullrichtungen gilt exakt ⟨d⟩_U = Γ, ⟨d⁻¹⟩_U = I(b)/Γ und ⟨d⟩_U·⟨d⁻¹⟩_U = I(b).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_mathematik": "Mit „folgt exakt“ ohne ausgeführte Mittelung behauptet; nachgerechnet: ⟨x⟩ = 0 unter uniformer Verteilung, also ⟨d⟩ = Γ; ⟨d⁻¹⟩ = (1/Γ)·(1/2)·∫_{−1}^{1} dx/(1−b·x) = I(b)/Γ nach eq:v14I; Produkt = I(b).",
+   "luecke": "Erwartungswerte über die uniforme Richtungsverteilung und ihre Verbindung zu I(b) formalisieren.",
+   "beleg_physik": "Vergleichsgröße: SR. Mittelung der Dopplerformel über isotrope Richtungen im Ruhesystem von U gibt ⟨d⟩ = Γ und ⟨d⁻¹⟩ = I(b)/Γ; das Manuskript kennzeichnet die Produktform selbst als SR-Identität, nicht als SSZ-Vorhersage (C047).",
+   "haengt_ab": [
+    "D078-C044",
+    "D078-C012"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C046",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 104,
+    "zeile_bis": 104,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "$d^{-1}$ ist f\\\"ur jedes einzelne Signal der Kehrwert, die beiden gemittelten Faktoren sind dagegen nicht allgemein reziprok.",
+   "aussage": "d⁻¹ ist für jedes einzelne Signal der Kehrwert; die beiden gemittelten Faktoren ⟨d⟩_U und ⟨d⁻¹⟩_U sind dagegen nicht allgemein reziprok zueinander.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: ⟨d⟩·⟨d⁻¹⟩ = I(b) ≠ 1 für b ≠ 0 nach C045.",
+   "luecke": "Die Nichtreziprozität der Mittel formalisieren (etwa I(b) ≠ 1 für b ≠ 0).",
+   "haengt_ab": [
+    "D078-C045"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C047",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 104,
+    "zeile_bis": 104,
+    "marke": "V14.5 Relationaler Lorentz-Skalar und Doppler-Mittelwert"
+   },
+   "zitat": "Die Produktform ist ein m\\\"oglicher operationaler Zugang zur mathematischen Invariante. Sie ist eine SR-Identit\\\"at und noch keine abweichende SSZ-Vorhersage. Eine direkte Laborrealisierung verlangt bekannte Richtungsgewichte und eine einheitliche Frequenzkonvention.",
+   "aussage": "Einordnung: Die Produktform ist ein möglicher operationaler Zugang zur mathematischen Invariante; sie ist eine SR-Identität und noch keine abweichende SSZ-Vorhersage; eine direkte Laborrealisierung verlangt bekannte Richtungsgewichte und eine einheitliche Frequenzkonvention.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C048",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 107,
+    "zeile_bis": 110,
+    "marke": "V14.6 Verlustfreie Rekonstruktion eines idealen Umlaufzeitpaares"
+   },
+   "zitat": "F\\\"ur positive Daten $p=\\tau_+$ und $m=\\tau_-$ setze $h=DT_0$. Im idealen Modell $p=h/(1-\\beta)$, $m=h/(1+\\beta)$ folgt durch Addition der Kehrwerte und Bildung des Differenzenquotienten\n\\begin{equation}\\label{eq:v14raw}\n \\boxed{\\beta=\\frac{p-m}{p+m},\\qquad h=\\frac{2pm}{p+m},\\qquad D=h/T_0.}\n\\end{equation}",
+   "aussage": "Rohrekonstruktion (eq:v14raw): Für positive Daten p = τ₊, m = τ₋ mit h = D·T0 im idealen Modell p = h/(1−β), m = h/(1+β) folgt durch Addition der Kehrwerte und Bildung des Differenzenquotienten: β = (p−m)/(p+m), h = 2·p·m/(p+m), D = h/T0.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_measured_inverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_measured_inverse: chartInverse (p/m) = (p−m)/(p+m) für p, m > 0; mit β = chartInverse(R) und R = p/m genau die Manuskriptformel β = (p−m)/(p+m)."
+    },
+    {
+     "name": "CarmenCore.clock_pair_inverse",
+     "beziehung": "EXACT",
+     "erklaerung": "clock_pair_inverse: 2·clockPlus·clockMinus/(T·(clockPlus + clockMinus)) = D; mit p = clockPlus T0 β D, m = clockMinus T0 β D, T = T0 genau h = 2pm/(p+m) = D·T0."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die genannten Operationen sind nachgerechnet: Addition der Kehrwerte 1/p + 1/m = (1−β)/h + (1+β)/h = 2/h gibt h = 2pm/(p+m); Differenzenquotient (p−m)/(p+m) = [h/(1−β) − h/(1+β)]/[h/(1−β) + h/(1+β)] = β. Trägt.",
+   "gleichung": "eq:v14raw",
+   "voraussetzungen": [
+    "p = τ+ > 0, m = τ− > 0",
+    "h = D·T0",
+    "ideales Modell p = h/(1−β), m = h/(1+β)"
+   ],
+   "haengt_ab": [
+    "D078-C004"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_measured_inverse",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_measured_inverse: chartInverse (p/m) = (p−m)/(p+m) für p, m > 0; mit β = chartInverse(R) und R = p/m genau die Manuskriptformel β = (p−m)/(p+m).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (p m : ℝ), 0 < p → 0 < m → CarmenCore.chartInverse (p / m) = (p - m) / (p + m)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.clock_pair_inverse",
+     "beziehung": "EXACT",
+     "erklaerung": "clock_pair_inverse: 2·clockPlus·clockMinus/(T·(clockPlus + clockMinus)) = D; mit p = clockPlus T0 β D, m = clockMinus T0 β D, T = T0 genau h = 2pm/(p+m) = D·T0.",
+     "modul_id": "SSZ-Core/CarmenCore.RelativePhase",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (T β D : ℝ),\n  T ≠ 0 →\n    D ≠ 0 →\n      1 - β ≠ 0 →\n        1 + β ≠ 0 →\n          2 * CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D /\n              (T * (CarmenCore.clockPlus T β D + CarmenCore.clockMinus T β D)) =\n            D",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RelativePhase.lean",
+     "quelle_sha256": "349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C049",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 111,
+    "zeile_bis": 111,
+    "marke": "V14.6 Verlustfreie Rekonstruktion eines idealen Umlaufzeitpaares"
+   },
+   "zitat": "Umgekehrt gilt $1-\\beta=2m/(p+m)$ und $1+\\beta=2p/(p+m)$; daher reproduzieren die beiden inversen Formeln exakt $p,m$. Die Karte $(p,m)\\leftrightarrow(\\beta,h)$ ist bijektiv zwischen $(0,\\infty)^2$ und $(-1,1)\\times(0,\\infty)$.",
+   "aussage": "Umkehrung und Bijektivität: 1−β = 2m/(p+m) und 1+β = 2p/(p+m); daher reproduzieren die inversen Formeln exakt p, m; die Karte (p,m) ⟷ (β,h) ist bijektiv zwischen (0,∞)² und (−1,1)×(0,∞).",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_reconstruct_common_scale",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_reconstruct_common_scale: (2pm/(p+m))/(1−(p−m)/(p+m)) = p und (2pm/(p+m))/(1+(p−m)/(p+m)) = m für p, m > 0 — genau die exakte Reproduktion von p und m aus (β, h)."
+    },
+    {
+     "name": "CarmenCore.chart_inverse_sublight",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist |chartInverse r| < 1 für r > 0 — die Wertebereichshälfte der Bijektivitätsbehauptung."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die genannten Zwischenidentitäten sind nachgerechnet; mit h = 2pm/(p+m) folgt h/(1−β) = p und h/(1+β) = m — exakte Reproduktion. Bijektivität folgt aus Vorwärts- (C048) und Rückwärtsrichtung; Wertebereiche β ∈ (−1,1), h > 0 für p, m > 0. Trägt.",
+   "voraussetzungen": [
+    "p, m > 0",
+    "β, h nach eq:v14raw (C048)"
+   ],
+   "haengt_ab": [
+    "D078-C048"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_reconstruct_common_scale",
+     "beziehung": "EXACT",
+     "erklaerung": "chart_reconstruct_common_scale: (2pm/(p+m))/(1−(p−m)/(p+m)) = p und (2pm/(p+m))/(1+(p−m)/(p+m)) = m für p, m > 0 — genau die exakte Reproduktion von p und m aus (β, h).",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (p m : ℝ),\n  0 < p → 0 < m → 2 * p * m / (p + m) / (1 - (p - m) / (p + m)) = p ∧ 2 * p * m / (p + m) / (1 + (p - m) / (p + m)) = m",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_inverse_sublight",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist |chartInverse r| < 1 für r > 0 — die Wertebereichshälfte der Bijektivitätsbehauptung.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (r : ℝ), 0 < r → |CarmenCore.chartInverse r| < 1",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D078-C050",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 111,
+    "zeile_bis": 111,
+    "marke": "V14.6 Verlustfreie Rekonstruktion eines idealen Umlaufzeitpaares"
+   },
+   "zitat": "Ohne unabh\\\"angig bestimmtes $T_0$ ist nur die gemeinsame Skala $h$, nicht $D$ einzeln identifizierbar.",
+   "aussage": "Identifizierbarkeit: Ohne unabhängig bestimmtes T0 ist nur die gemeinsame Skala h, nicht D einzeln identifizierbar.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Begründung; nachgerechnet: (p, m) bestimmt β und h = D·T0; die Transformation (D, T0) ↦ (k·D, T0/k) lässt p und m unverändert, also ist D ohne T0 nicht identifizierbar.",
+   "luecke": "Die Skalendegenerierung (D, T0) ↦ (kD, T0/k) als Nichtidentifizierbarkeit formalisieren.",
+   "haengt_ab": [
+    "D078-C048"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C051",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 111,
+    "zeile_bis": 111,
+    "marke": "V14.6 Verlustfreie Rekonstruktion eines idealen Umlaufzeitpaares"
+   },
+   "zitat": "Das Produkt $pm/T_0^2=D^2G$ ist der bekannte SR-Nulltest (eins, wenn $D=1/\\sqrt G$). Es gilt nur im angenommenen idealen Ringmodell mit konstanter Uhrenrate. Das Messpaar erzeugt daher nicht schon allein eine Lorentz-Uhrenrate.",
+   "aussage": "Nulltest: Das Produkt pm/T0² = D²·G ist der bekannte SR-Nulltest; es ist eins, wenn D = 1/√G. Es gilt nur im angenommenen idealen Ringmodell mit konstanter Uhrenrate; das Messpaar erzeugt daher nicht schon allein eine Lorentz-Uhrenrate.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.clock_pair_product",
+     "beziehung": "EXACT",
+     "erklaerung": "clock_pair_product: clockPlus T β D·clockMinus T β D = D²·T²/(1−β²); mit p, m, T0 genau pm = D²·T0²·G, d. h. pm/T0² = D²G."
+    },
+    {
+     "name": "CarmenCore.clock_pair_nulltest_iff",
+     "beziehung": "STRONGER",
+     "erklaerung": "clock_pair_nulltest_iff: clockPlus·clockMinus = T² ⟺ D² = 1−β² für T ≠ 0, |β| < 1 — beweist mehr als das Manuskript (Hin- und Rückrichtung des Nulltests statt nur „eins, wenn D = 1/√G“)."
+    },
+    {
+     "name": "CarmenCore.nonrelativistic_clock_counterexample",
+     "beziehung": "PART",
+     "erklaerung": "Lean führt ein Instanzbeispiel (β = 3/5, D = 1), in dem der Nulltest ohne Lorentzrate scheitert — stützt den Ausschlussteil, ist aber nur eine Instanz."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Identität und Kriterium ohne Schritte behauptet; nachgerechnet: pm = D²·T0²/(1−β²) = D²·T0²·G, also pm/T0² = D²G; pm/T0² = 1 ⟺ D² = 1/G = 1−β² ⟺ D = 1/√G (D > 0).",
+   "gleichung": "pm/T0² = D²·G (Nulltest: 1 genau bei D = 1/√G)",
+   "voraussetzungen": [
+    "ideales Ringmodell mit konstanter Uhrenrate",
+    "p, m > 0",
+    "|β| < 1"
+   ],
+   "haengt_ab": [
+    "D078-C048",
+    "D078-C005"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.clock_pair_product",
+     "beziehung": "EXACT",
+     "erklaerung": "clock_pair_product: clockPlus T β D·clockMinus T β D = D²·T²/(1−β²); mit p, m, T0 genau pm = D²·T0²·G, d. h. pm/T0² = D²G.",
+     "modul_id": "SSZ-Core/CarmenCore.RelativePhase",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (T β D : ℝ),\n  1 - β ≠ 0 → 1 + β ≠ 0 → CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = D ^ 2 * T ^ 2 / (1 - β ^ 2)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RelativePhase.lean",
+     "quelle_sha256": "349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.clock_pair_nulltest_iff",
+     "beziehung": "STRONGER",
+     "erklaerung": "clock_pair_nulltest_iff: clockPlus·clockMinus = T² ⟺ D² = 1−β² für T ≠ 0, |β| < 1 — beweist mehr als das Manuskript (Hin- und Rückrichtung des Nulltests statt nur „eins, wenn D = 1/√G“).",
+     "modul_id": "SSZ-Core/CarmenCore.RelativePhase",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (T β D : ℝ), T ≠ 0 → |β| < 1 → (CarmenCore.clockPlus T β D * CarmenCore.clockMinus T β D = T ^ 2 ↔ D ^ 2 = 1 - β ^ 2)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RelativePhase.lean",
+     "quelle_sha256": "349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.nonrelativistic_clock_counterexample",
+     "beziehung": "PART",
+     "erklaerung": "Lean führt ein Instanzbeispiel (β = 3/5, D = 1), in dem der Nulltest ohne Lorentzrate scheitert — stützt den Ausschlussteil, ist aber nur eine Instanz.",
+     "modul_id": "SSZ-Core/CarmenCore.RelativePhase",
+     "gruppe": "SSZ-Core",
+     "typ": "CarmenCore.clockPlus 1 (3 / 5) 1 * CarmenCore.clockMinus 1 (3 / 5) 1 ≠ 1",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RelativePhase.lean",
+     "quelle_sha256": "349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C052",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 111,
+    "zeile_bis": 111,
+    "marke": "V14.6 Verlustfreie Rekonstruktion eines idealen Umlaufzeitpaares"
+   },
+   "zitat": "Die normierte Darstellung kann mit $\\eta$ oder $R$ anstelle von $\\beta$ verlustfrei gespeichert werden, sofern $h$ erhalten bleibt.",
+   "aussage": "Die normierte Darstellung kann mit η oder R anstelle von β verlustfrei gespeichert werden, sofern h erhalten bleibt.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "CarmenCore.chart_ratio_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartRatio ∘ chartInverse = id auf (0,∞) — Baustein der Verlustfreiheit der R-Speicherung."
+    },
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartInverse ∘ chartRatio = id auf (−1,1) — die andere Richtung; die η-Speicherung (Injektivität von chartEta) ist in Lean nicht als Satz geführt."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: β ↦ η und β ↦ R sind auf (−1,1) injektiv (strikte Monotonie bzw. Umkehrformeln), also verlustfrei bei erhaltenem h.",
+   "luecke": "Verlustfreiheit als Injektivität von chartEta und chartRatio auf (−1,1) bei erhaltener Skala h formalisieren.",
+   "haengt_ab": [
+    "D078-C024",
+    "D078-C025",
+    "D078-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "CarmenCore.chart_ratio_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartRatio ∘ chartInverse = id auf (0,∞) — Baustein der Verlustfreiheit der R-Speicherung.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (r : ℝ), 0 < r → CarmenCore.chartRatio (CarmenCore.chartInverse r) = r",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "CarmenCore.chart_inverse_ratio",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist chartInverse ∘ chartRatio = id auf (−1,1) — die andere Richtung; die η-Speicherung (Injektivität von chartEta) ist in Lean nicht als Satz geführt.",
+     "modul_id": "SSZ-Core/CarmenCore.RapidityChart",
+     "gruppe": "SSZ-Core",
+     "typ": "∀ (b : ℝ), |b| < 1 → CarmenCore.chartInverse (CarmenCore.chartRatio b) = b",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/carmen-core/CarmenCore/RapidityChart.lean",
+     "quelle_sha256": "9e90deba52989b1236bf8491032ccb9d8324858032c47301dcbcf518ed65a11a",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C053",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 114,
+    "zeile_bis": 119,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "Sei $\\mu$ eine Wahrscheinlichkeitsverteilung auf $[-1,1]$ und $|t|<1$ ein unabh\\\"angiger Skalierungsparameter. Dann sind\n\\[\n E(t)=\\int\\frac{1}{1-t^2x^2}\\,\\dd\\mu(x),\\qquad\n O(t)=\\int\\frac{tx}{1-t^2x^2}\\,\\dd\\mu(x)\n\\]\n die geraden und ungeraden Bestandteile der gerichteten Transformierten.",
+   "aussage": "Definitionen: Für eine Wahrscheinlichkeitsverteilung μ auf [−1,1] und einen unabhängigen Skalierungsparameter |t| < 1 sind E(t) := ∫ dμ(x)/(1−t²x²) und O(t) := ∫ t·x·dμ(x)/(1−t²x²) die geraden und ungeraden Bestandteile der gerichteten Transformierten.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Wahrscheinlichkeitsmaße auf [−1,1] und die Integrale E, O formalisieren; die Core-Gruppe hat nur endliche gewichtete Summen (v15Weighted).",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C054",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 119,
+    "zeile_bis": 119,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "Die Taylor-Koeffizienten von $E$ und $O$ sind genau die geraden bzw. ungeraden Momente von $\\mu$. Die volle Funktion $E$ identifiziert die Verteilung von $|x|$ (bzw. von $x^2$).",
+   "aussage": "Die Taylor-Koeffizienten von E und O sind genau die geraden bzw. ungeraden Momente von μ; die volle Funktion E identifiziert die Verteilung von |x| (bzw. von x²).",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Behauptet ohne Schritte; nachgerechnet: 1/(1−t²x²) = Σ t^{2k}·x^{2k} gibt E(t) = Σ t^{2k}·⟨x^{2k}⟩ (gerade Momente) und analog O; E bestimmt damit die Momentenfolge von x² und auf kompakten Trägern die Verteilung von x² (Hausdorff-Momentenproblem).",
+   "luecke": "Momentenentwicklungen und die Identifikation der Verteilung von x² aus E formalisieren.",
+   "haengt_ab": [
+    "D078-C053"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C055",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 119,
+    "zeile_bis": 119,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "Die volle Funktionspaarung $(E,O)$ identifiziert $\\mu$: Sind alle Momente zweier endlicher Wahrscheinlichkeitsma\\ss e auf $[-1,1]$ gleich, stimmen ihre Integrale gegen alle Polynome \\\"uberein; durch gleichm\\\"a\\ss ige Polynomapproximation gilt dies gegen alle stetigen Funktionen und daher sind die Ma\\ss e gleich.",
+   "aussage": "Die volle Funktionspaarung (E, O) identifiziert μ: Sind alle Momente zweier endlicher Wahrscheinlichkeitsmaße auf [−1,1] gleich, stimmen ihre Integrale gegen alle Polynome überein; durch gleichmäßige Polynomapproximation gilt dies gegen alle stetigen Funktionen, und daher sind die Maße gleich.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die Kette ist benannt (Polynomintegrale, gleichmäßige Polynomapproximation); der letzte Schritt („daher sind die Maße gleich“) ist ohne ausgeführte Schritte; nachgerechnet: für endliche Borelmaße auf kompaktem [−1,1] bestimmt die Integration aller stetigen Funktionen das Maß eindeutig (Regularität/Indikatorapproximation) — die Kette trägt; der Status bleibt wegen des unausgeführten Schlussschritts OPEN.",
+   "luecke": "Maßtheoretisches Rahmenwerk (endliche Maße auf [−1,1], Momentenfolge, Weierstraß-Approximation, Eindeutigkeit) formalisieren.",
+   "voraussetzungen": [
+    "endliche Wahrscheinlichkeitsmaße auf [−1,1]",
+    "alle Momente gleich"
+   ],
+   "haengt_ab": [
+    "D078-C054"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C056",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 119,
+    "zeile_bis": 119,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "Das ist eine mathematische Identifizierbarkeit mit ideal vollst\\\"andigen Daten; endliche, verrauschte Messungen gen\\\"ugen nicht im Allgemeinen.",
+   "aussage": "Ausschluss: Die Identifizierbarkeit gilt für ideal vollständige Daten; endliche, verrauschte Messungen genügen im Allgemeinen nicht.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Negative Behauptung ohne Beweis; gestützt durch die Instabilität der Inversion (C018) und das Gegenbeispiel C059, im Text aber nicht ausgeführt.",
+   "luecke": "Nicht-Identifizierbarkeit aus endlichen verrauschten Daten formalisieren (etwa Nichtgleichmäßigkeit der Recovery-Abbildung).",
+   "haengt_ab": [
+    "D078-C055",
+    "D078-C018"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C057",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 121,
+    "zeile_bis": 126,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "Die Transformation \\eqref{eq:v14volterra} l\\\"asst sich auch auf $E(t)$ anwenden. Mit dem gleichm\\\"a\\ss igen Mittel \\\"uber $s\\in[0,1]$ gilt\n\\[\n \\mathcal V E(t)=\\int\\!\\int_0^1\\frac{\\dd s\\,\\dd\\mu(x)}{1-t^2s^2x^2}\n =\\int I(tx)\\,\\dd\\mu(x).\n\\]\nDer Hauptsatz stellt $E$ aus dieser Funktion wieder her.",
+   "aussage": "Die Volterra-Transformation lässt sich auf E anwenden: Mit dem gleichmäßigen Mittel über s ∈ [0,1] gilt 𝒱 E(t) = ∫∫₀¹ ds dμ(x)/(1−t²s²x²) = ∫ I(t·x) dμ(x); der Hauptsatz stellt E aus dieser Funktion wieder her.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die gezeigte Gleichungskette ist nachgerechnet: erste Gleichung durch Definition von E und Vertauschung der Integration (Integrand beschränkt für |t| < 1, μ endlich); zweite Gleichung ist eq:v14I angewandt auf β = t·x; Wiederherstellung von E über (t·𝒱 E(t))' = E aus dem Brückensatz (C016). Trägt.",
+   "luecke": "Den Volterra-Operator auf Verteilungen (Doppelintegral, Vertauschungssatz) und die Wiederherstellung von E formalisieren.",
+   "gleichung": "𝒱 E(t) = ∫∫₀¹ ds dμ(x)/(1−t²s²x²) = ∫ I(t·x) dμ(x)",
+   "voraussetzungen": [
+    "μ Wahrscheinlichkeitsverteilung auf [−1,1]",
+    "|t| < 1",
+    "I nach eq:v14I"
+   ],
+   "haengt_ab": [
+    "D078-C053",
+    "D078-C012",
+    "D078-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C058",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 126,
+    "zeile_bis": 126,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "Diese Erweiterung erkl\\\"art, in welchem idealisierten Sinn ein ganzer Messfunktionsverlauf mehr Information als eine einzelne Zahl transportiert. Eine feste eindimensionale Projektion bestimmt keine allgemeine dreidimensionale Richtungsverteilung.",
+   "aussage": "Die Erweiterung erklärt, in welchem idealisierten Sinn ein ganzer Messfunktionsverlauf mehr Information als eine einzelne Zahl transportiert; eine feste eindimensionale Projektion bestimmt keine allgemeine dreidimensionale Richtungsverteilung.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Der Schlusssatz ist eine Ausschlussbehauptung ohne Beweis; gestützt durch das Gegenbeispiel C059 (zwei Verteilungen mit gleichen aggregierten Werten) und die Richtungsfreiheit eines Skalars (C042), aber nicht ausgeführt.",
+   "luecke": "Die Nichtbestimmtheit einer 3D-Verteilung durch eine feste 1D-Projektion formalisieren.",
+   "haengt_ab": [
+    "D078-C057",
+    "D078-C059"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C059",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 128,
+    "zeile_bis": 128,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "\\textbf{Explizites Gegenbeispiel f\\\"ur ein einziges Paar.} Betrachte die symmetrische Verteilung A mit je Gewicht $1/2$ auf $\\pm1/2$ und B mit Gewicht $2/3$ auf null sowie je $1/6$ auf $\\pm1/\\sqrt2$. Bei $t=1$ (alle St\\\"utzstellen liegen strikt innerhalb des Bereichs) gilt in beiden F\\\"allen $E=4/3$ und $O=0$. Dagegen ist $\\langle x^2\\rangle_A=1/4$ und $\\langle x^2\\rangle_B=1/6$. Zwei aggregierte Laufzeiten k\\\"onnen also nicht die mikroskopische Verteilung bestimmen.",
+   "aussage": "Gegenbeispiel: Verteilung A (je Gewicht 1/2 auf ±1/2) und B (Gewicht 2/3 auf 0, je 1/6 auf ±1/√2) haben bei t = 1 beide E = 4/3 und O = 0, aber ⟨x²⟩_A = 1/4 ≠ 1/6 = ⟨x²⟩_B; zwei aggregierte Laufzeiten können die mikroskopische Verteilung nicht bestimmen.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Die Werte sind im Text als exakte Zahlen angegeben, nicht hergeleitet; vom Auditor exakt nachgerechnet: E_A(1) = 1/(1−1/4) = 4/3, E_B(1) = 2/3 + 2·(1/6)·2 = 4/3, O_A = O_B = 0 (Symmetrie), ⟨x²⟩_A = 2·(1/2)·(1/4) = 1/4, ⟨x²⟩_B = 2·(1/6)·(1/2) = 1/6. Das Beispiel trägt als endlich-exakte Prüfung.",
+   "luecke": "Die beiden diskreten Verteilungen und die Werte E, O, ⟨x²⟩ formalisieren (Lean führt kein Verteilungsgegenbeispiel).",
+   "haengt_ab": [
+    "D078-C054"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C060",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 128,
+    "zeile_bis": 128,
+    "marke": "V14.7 Verallgemeinerung: ganze Richtungsprofile statt einer Geschwindigkeit"
+   },
+   "zitat": "Bei ver\\\"anderlichen Umlaufbedingungen muss zudem die globale Laufzeitformel eigenst\\\"andig begr\\\"undet werden; dieses Ma\\ss modell ist kein allgemeiner Sagnac-Satz.",
+   "aussage": "Abgrenzung: Bei veränderlichen Umlaufbedingungen muss die globale Laufzeitformel eigenständig begründet werden; dieses Maßmodell ist kein allgemeiner Sagnac-Satz.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C061",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 131,
+    "zeile_bis": 131,
+    "marke": "V14.8 Einordnung in den Carmen Core"
+   },
+   "zitat": "Die mathematisch reversible Br\\\"ucke zwischen geraden Reihen, isotropen Winkelmomenten und Rapidit\\\"at setzt kein Gitter, neues Potential oder Materiefeld voraus. Sie ist als eigenst\\\"andiger Analysebaustein mit den Grundhypothesen kompatibel.",
+   "aussage": "Einordnung: Die mathematisch reversible Brücke zwischen geraden Reihen, isotropen Winkelmomenten und Rapidität setzt kein Gitter, kein neues Potential und kein Materiefeld voraus; sie ist als eigenständiger Analysebaustein mit den Grundhypothesen kompatibel.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C062",
+   "art": "CONJECTURE",
+   "fundstelle": {
+    "zeile_von": 131,
+    "zeile_bis": 131,
+    "marke": "V14.8 Einordnung in den Carmen Core"
+   },
+   "zitat": "Nicht bewiesen ist, dass Carmens vier strukturelle Phasen eine gleichm\\\"a\\ss ige Richtungsverteilung, eine bestimmte Transferdynamik oder eine physikalische Uhrenrate erzeugen. Insbesondere wird die SR-Definition $\\Gamma=-U\\cdot V/c^2$ nicht als Herleitung einer emergenten Metrik ausgegeben. Die Lorentzgeometrie ist hier die klar gekennzeichnete Referenz.",
+   "aussage": "Offene Registrierung: Nicht bewiesen ist, dass Carmens vier strukturelle Phasen eine gleichmäßige Richtungsverteilung, eine bestimmte Transferdynamik oder eine physikalische Uhrenrate erzeugen; insbesondere wird die SR-Definition Γ = −U·V/c² nicht als Herleitung einer emergenten Metrik ausgegeben, und die Lorentzgeometrie ist hier die klar gekennzeichnete Referenz.",
+   "status_mathematik": "OPEN",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Das vier-Phasen-Modell samt den drei behaupteten Erzeugungseigenschaften (Richtungsverteilung, Transferdynamik, Uhrenrate) formalisieren, um die Lücke angriffbar zu machen.",
+   "beleg_mathematik": "Offen nach eigener Angabe des Kapitels (Zeile 131): Das vier-Phasen-Modell wird nicht zu einer Richtungsverteilung, einer Transferdynamik oder einer Uhrenrate hergeleitet; diese Herleitungen fehlen im Manuskript vollständig. Die Definition Gamma = -U·V/c^2 wird ausdrücklich nur als Referenz der Speziellen Relativitätstheorie gesetzt, nicht als Herleitung einer emergenten Metrik ausgegeben. Der Eintrag registriert die Lücke; er ist kein Lehrsatz. (Beleg von der Koordination am 10.12.2026 nach der Regel nachgetragen, dass OPEN einen Beleg verlangt.)",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C063",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 131,
+    "zeile_bis": 131,
+    "marke": "V14.8 Einordnung in den Carmen Core"
+   },
+   "zitat": "Alle neun fundamentalen Core-Ziele bleiben offen.",
+   "aussage": "Statusbehauptung: Alle neun fundamentalen Core-Ziele bleiben offen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C064",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 134,
+    "zeile_bis": 134,
+    "marke": "V14.9 V14-Reproduktion und Versionsgrenze"
+   },
+   "zitat": "Das V14-Paket enth\\\"alt die vollst\\\"andigen Originalarchive von Core 0.2 und V12 separat. Ein V13-Archiv lag nicht vor; es wird kein Zwischenstand fingiert. Der aktive, eigenst\\\"andige Core importiert kein V12-Modell. Die zehn bestehenden Forschungsmodule sind byteidentisch erhalten.",
+   "aussage": "Provenienzbehauptung: Das V14-Paket enthält die vollständigen Originalarchive von Core 0.2 und V12 separat; ein V13-Archiv lag nicht vor (es wird kein Zwischenstand fingiert); der aktive eigenständige Core importiert kein V12-Modell; die zehn bestehenden Forschungsmodule sind byteidentisch erhalten.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Strukturangabe zum Paket; innerhalb dieses Audits nicht vollständig verifizierbar (Archive liegen außerhalb der geprüften Grundlagen), aber verträglich mit dem Lean-Bestand des Replays: elf inhaltliche V14-Core-Module (zehn alte plus RapidityChart) plus das spätere V15-Modul MomentTransport.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C065",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 134,
+    "zeile_bis": 134,
+    "marke": "V14.9 V14-Reproduktion und Versionsgrenze"
+   },
+   "zitat": "Das neue Modul \\texttt{RapidityChart.lean} enth\\\"alt 32 algebraische, analytische und endliche Reihen-Beweisentw\\\"urfe; damit liegen 187 Core-Entw\\\"urfe in elf Modulen vor. Die Ableitung der geschlossenen Rapidit\\\"atsform ist auch als Lean-Entwurf enthalten.",
+   "aussage": "Formalisierungsstand: Das neue Modul RapidityChart.lean enthält 32 algebraische, analytische und endliche Reihen-Beweisentwürfe; damit liegen 187 Core-Entwürfe in elf Modulen vor; die Ableitung der geschlossenen Rapiditätsform ist als Lean-Entwurf enthalten.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Vom Auditor nachgezählt an den Quelltexten im Replay-Stand: RapidityChart.lean enthält genau 32 theorem-Deklarationen; die zehn übrigen V14-Core-Module enthalten zusammen 155, also 187 in elf Modulen. Die 26 Entwürfe des späteren V15-Moduls MomentTransport gehören nicht zum V14-Zähler. Die Ableitung der geschlossenen Rapiditätsform entspricht chartEta/chartIsotropic samt den Ableitungssätzen.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C066",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 134,
+    "zeile_bis": 134,
+    "marke": "V14.9 V14-Reproduktion und Versionsgrenze"
+   },
+   "zitat": "Die analytischen Integrations-, Reihen-, Monotonie- und Ma\\ss eargumente sind im Text ausgeschrieben, aber noch nicht vollst\\\"andig in Lean implementiert.",
+   "aussage": "Formalisierungslücke: Die analytischen Integrations-, Reihen-, Monotonie- und Maßeargumente sind im Text ausgeschrieben, aber noch nicht vollständig in Lean implementiert.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Vom Auditor bestätigt: die SSZ-Core-Gruppe enthält keine Sätze zu den Integral-, Reihenkonvergenz-, Monotonie- oder Maßargumenten von I, J, E, O; die Sätze von RapidityChart.lean sind algebraisch bzw. closed-form.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C067",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 134,
+    "zeile_bis": 134,
+    "marke": "V14.9 V14-Reproduktion und Versionsgrenze"
+   },
+   "zitat": "Die neue Python-Kontrollsuite hat acht Gruppen bestanden: 2500 exakte randomisierte rationale Tests, 20 symbolische Polynombeispiele und 200 hochpr\\\"azise numerische F\\\"alle, zus\\\"atzlich symbolische Ableitungen und ein exaktes Verteilungsgegenbeispiel. Dies sind Rechenkontrollen, keine Kernelzertifikate.",
+   "aussage": "Kontrollrechnung: Die neue Python-Kontrollsuite hat acht Gruppen bestanden (2500 exakte randomisierte rationale Tests, 20 symbolische Polynombeispiele, 200 hochpräzise numerische Fälle, zusätzlich symbolische Ableitungen und ein exaktes Verteilungsgegenbeispiel); dies sind Rechenkontrollen, keine Kernelzertifikate.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Bericht über Rechenkontrollen; innerhalb dieses Audits nicht reproduziert (die Suite ist nicht Teil der Textgrundlage). Die Einordnung „Rechenkontrollen, keine Kernelzertifikate“ stimmt mit dem Lean-Bestand überein: keine dieser Kontrollen ist kernelgeprüft.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C068",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 134,
+    "zeile_bis": 134,
+    "marke": "V14.9 V14-Reproduktion und Versionsgrenze"
+   },
+   "zitat": "Die Lean-/Lake-Installation fehlt; Nanoda bleibt ausstehend.",
+   "aussage": "Standbehauptung: Die Lean-/Lake-Installation fehlt; Nanoda bleibt ausstehend.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Überholt: im Repo liegt der strikte Replay belege/replay-20261210 (10. Dezember 2026) vor; alle 14 SSZ-Core-Module haben dort Status STRENG_NANODA, d. h. Lean-Läufe und Nanoda-Prüfungen sind dokumentiert. Die Aussage beschreibt den Stand vom 9. Dezember 2026 und trifft auf den aktuellen Repo-Stand nicht mehr zu.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D078-C069",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 134,
+    "zeile_bis": 134,
+    "marke": "V14.9 V14-Reproduktion und Versionsgrenze"
+   },
+   "zitat": "Die 340 Entw\\\"urfe des separaten V12-Archivs werden nicht zum Core-Z\\\"ahler addiert.",
+   "aussage": "Zählkonvention: Die 340 Entwürfe des separaten V12-Archivs werden nicht zum Core-Zähler addiert.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 43,
+  "erfassungsregel": "Zeilenweise Erfassung aller Definitionen, Sätze, Fließtextbehauptungen mit mathematischem Inhalt, Gegenmodelle, Ausschlusssätze, Vermutungen, physikalischen Annahmen, Interpretationen mit mathematischem Gehalt sowie der Formalisierungs- und Reproduktionsangaben. Mehrgliedrige Kastenformeln sind dort in Einzelansprüche geteilt, wo die Lean-Abdeckung je Identität unterschiedlich ist (eq:v14GH, eq:v14chart, eq:v14volterra, eq:v14raw). Nicht gesondert erfasst als reine Verweise ohne eigene mathematische Aussage: die Satz „Der Rechner im ZIP nutzt die monotone Inversion; die Rundungsgrenze …“ (Zeile 81), „Eine saubere relationale Deutung ist aber möglich“ und „Die Faktoren sind aus der gewählten Beobachterpaar-Geometrie … bestimmt“ (Zeile 95/104); der Satz „Kein reales Laufzeitexperiment wird hier behauptet“ ist als Teil der Einordnung in C047 erfasst.",
+  "begruendung": "Vollständiger zeilenweiser Durchgang über alle 134 Zeilen der TeX-Quelle einschließlich aller Display-Formeln, Absatzüberschriften und der Reproduktionsangaben; jede behauptete oder hergeleitete Identität, jeder Ausschluss, jede Annahme und jede Statusangabe hat einen Eintrag. Die Zählung saetze_gezaehlt umfasst alle Einträge mit Satzart THEOREM/LEMMA/COROLLARY/PROPOSITION/CLAIM (24 THEOREM-, 19 CLAIM-Einträge; Definitionen, Beispiele, Gegenmodelle und Interpretationen zählen nicht als Sätze). Die vermeintlich übersprungenen Textstellen sind oben in erfassungsregel namentlich aufgeführt und begründet."
+ },
+ "offene_fragen": [
+  "C068 („Die Lean-/Lake-Installation fehlt; Nanoda bleibt ausstehend“) ist gegenüber dem Repo-Stand überholt: der strikte Replay belege/replay-20261210 weist alle 14 SSZ-Core-Module als STRENG_NANODA aus. Als veraltet registriert, nicht korrigiert.",
+  "Die Zählbehauptung „340 Entwürfe des separaten V12-Archivs“ (C069) konnte innerhalb des Auditumfangs nicht verifiziert werden; das V12-Archiv ist nicht Teil der geprüften Grundlagen.",
+  "Die Provenienzbehauptungen von C064 (Originalarchive, byteidentische Module) betreffen das V14-Paket außerhalb der geprüften Grundlagen und wurden nur indirekt über den Modulbestand des Replays geprüft.",
+  "Die integralen und reihentheoretischen Argumente (eq:v14I, Volterra, Brückensatz, Maßargumente) sind im Manuskript ausgeschrieben, aber in der Lean-Gruppe nicht formalisiert; das ist die größte zusammenhängende Lücke der Einheit (C012, C013, C016, C017, C022, C034, C035, C055, C057)."
+ ],
+ "lean_ohne_claim": [
+  "CarmenCore.angle.eq_1",
+  "CarmenCore.arbitrary_cycle",
+  "CarmenCore.centeredChart.eq_1",
+  "CarmenCore.centered_chart",
+  "CarmenCore.centered_chart_injective",
+  "CarmenCore.centered_chart_surjective",
+  "CarmenCore.chartEta.eq_1",
+  "CarmenCore.chartEven.eq_1",
+  "CarmenCore.chartIsotropic.eq_1",
+  "CarmenCore.chartOdd.eq_1",
+  "CarmenCore.chartRatio.eq_1",
+  "CarmenCore.chart_eta_zero",
+  "CarmenCore.chart_even_reverse",
+  "CarmenCore.chart_isotropic_zero",
+  "CarmenCore.chart_odd_reverse",
+  "CarmenCore.chart_pair_inverse",
+  "CarmenCore.chart_pair_product",
+  "CarmenCore.chart_series_zero",
+  "CarmenCore.circle_area_relation",
+  "CarmenCore.clockMinus.eq_1",
+  "CarmenCore.clockPlus.eq_1",
+  "CarmenCore.clockRate.eq_1",
+  "CarmenCore.clock_frequency_ratio",
+  "CarmenCore.clock_rate_decreases",
+  "CarmenCore.closed_edges_exact",
+  "CarmenCore.common_redshift_preserves_order",
+  "CarmenCore.common_redshift_ratio",
+  "CarmenCore.composition_radicand",
+  "CarmenCore.cycle_chart_det",
+  "CarmenCore.cycle_reverses_volume",
+  "CarmenCore.cyclicQ.eq_1",
+  "CarmenCore.cyclic_centered",
+  "CarmenCore.cyclic_decomposition",
+  "CarmenCore.cyclic_family_nonnegative",
+  "CarmenCore.cyclic_invariance",
+  "CarmenCore.cyclic_nonregular_example",
+  "CarmenCore.cyclic_planar_countermodel",
+  "CarmenCore.cyclic_relative_mode_action",
+  "CarmenCore.cyclic_strict_centered",
+  "CarmenCore.det3.eq_1",
+  "CarmenCore.directed_product_identity",
+  "CarmenCore.directed_reciprocity_iff",
+  "CarmenCore.dual_involution",
+  "CarmenCore.dual_outside_light_scale",
+  "CarmenCore.dual_product",
+  "CarmenCore.dual_redshift_square",
+  "CarmenCore.duration_scale_invariant",
+  "CarmenCore.edge_residual_obstruction",
+  "CarmenCore.elasticEnergy.eq_1",
+  "CarmenCore.elastic_energy_scale",
+  "CarmenCore.elastic_mass_calibration_free",
+  "CarmenCore.endpoint_log_triangle",
+  "CarmenCore.endpoint_triangle",
+  "CarmenCore.endpoint_triangle_not_curvature_detector",
+  "CarmenCore.energy_convention_conflict",
+  "CarmenCore.equal_pairs_select_tetrahedron",
+  "CarmenCore.exact_edges_closed",
+  "CarmenCore.factor_rate_inverse",
+  "CarmenCore.factorization_rectangle",
+  "CarmenCore.factorization_unique_normalized",
+  "CarmenCore.factors_not_identified",
+  "CarmenCore.fibonacci_ratio_selects_golden",
+  "CarmenCore.finite_path_time",
+  "CarmenCore.four_from_quarter",
+  "CarmenCore.four_phase_does_not_fix_duration",
+  "CarmenCore.frequency_not_traversal_alone",
+  "CarmenCore.frequency_ratio_has_scale_freedom",
+  "CarmenCore.full_angle",
+  "CarmenCore.geometric_remainder",
+  "CarmenCore.geometric_remainder_tends_zero",
+  "CarmenCore.geometric_series_limit_error",
+  "CarmenCore.goldQuarter.eq_1",
+  "CarmenCore.gold_quarter_det",
+  "CarmenCore.gold_quarter_fourth",
+  "CarmenCore.gold_quarter_norm",
+  "CarmenCore.gold_quarter_squared",
+  "CarmenCore.golden_gt_one",
+  "CarmenCore.golden_pos",
+  "CarmenCore.golden_sq",
+  "CarmenCore.golden_unique_positive",
+  "CarmenCore.gram.eq_1",
+  "CarmenCore.growth.eq_1",
+  "CarmenCore.growth_cycle",
+  "CarmenCore.growth_fibonacci",
+  "CarmenCore.growth_positive",
+  "CarmenCore.growth_state_not_periodic",
+  "CarmenCore.growth_step",
+  "CarmenCore.growth_strict_step",
+  "CarmenCore.inverse_ratios_conflict",
+  "CarmenCore.labelVector.eq_1",
+  "CarmenCore.label_centered",
+  "CarmenCore.label_gram",
+  "CarmenCore.label_offdiag",
+  "CarmenCore.label_sum_zero",
+  "CarmenCore.label_unit",
+  "CarmenCore.latency.eq_1",
+  "CarmenCore.locked_signal_no_shift",
+  "CarmenCore.lorentz.eq_1",
+  "CarmenCore.lorentz_positive",
+  "CarmenCore.lorentz_rest",
+  "CarmenCore.lorentz_square",
+  "CarmenCore.minusTime.eq_1",
+  "CarmenCore.no_common_nonzero_form",
+  "CarmenCore.noninteger_effective_count",
+  "CarmenCore.odd_scalar_selection_zero",
+  "CarmenCore.operational_rate",
+  "CarmenCore.opticalFactor.eq_1",
+  "CarmenCore.optical_and_ruler_not_both_same",
+  "CarmenCore.optical_to_ruler",
+  "CarmenCore.period_product",
+  "CarmenCore.phaseMetric.eq_1",
+  "CarmenCore.phase_first_return",
+  "CarmenCore.phase_increment_additive",
+  "CarmenCore.phase_lt_four",
+  "CarmenCore.phase_not_injective",
+  "CarmenCore.phase_only_not_strict_clock",
+  "CarmenCore.phase_period",
+  "CarmenCore.phase_quarter_norm",
+  "CarmenCore.pi_lt_two_golden",
+  "CarmenCore.pi_not_two_golden_under_bound",
+  "CarmenCore.plusTime.eq_1",
+  "CarmenCore.positive_latency",
+  "CarmenCore.positive_reversible_rate",
+  "CarmenCore.qform.eq_1",
+  "CarmenCore.quarter.eq_1",
+  "CarmenCore.quarter_angle",
+  "CarmenCore.quarter_flips_difference",
+  "CarmenCore.quarter_fourth",
+  "CarmenCore.quarter_invariant_form",
+  "CarmenCore.quarter_reverses_transfer",
+  "CarmenCore.quarter_squared",
+  "CarmenCore.radial_time_factor",
+  "CarmenCore.rank_one_rectangle",
+  "CarmenCore.rate_positive",
+  "CarmenCore.rectangle_factorization",
+  "CarmenCore.reference_factor",
+  "CarmenCore.reference_rate",
+  "CarmenCore.reference_xi",
+  "CarmenCore.relativeTransfer.eq_1",
+  "CarmenCore.reversible_segment_invariant",
+  "CarmenCore.rsg_inverse_rate_flat_radial_ruler",
+  "CarmenCore.sagnac_detector_ratio",
+  "CarmenCore.sagnac_direction_reversal",
+  "CarmenCore.sagnac_normalized",
+  "CarmenCore.sagnac_proper_sum",
+  "CarmenCore.same_clock_different_optical",
+  "CarmenCore.same_frequency_forces_reference",
+  "CarmenCore.same_lapse_different_null_speeds",
+  "CarmenCore.same_latency_different_phases",
+  "CarmenCore.same_mismatch_opposite_velocity",
+  "CarmenCore.second_cycle_selects_equal_pairs",
+  "CarmenCore.segmentFactor.eq_1",
+  "CarmenCore.segmentation_product_clock",
+  "CarmenCore.spiral.eq_1",
+  "CarmenCore.spiral_discrete",
+  "CarmenCore.spiral_full_turn",
+  "CarmenCore.spiral_log_index",
+  "CarmenCore.spiral_quarter",
+  "CarmenCore.spiral_zero",
+  "CarmenCore.static_null_relation",
+  "CarmenCore.stationary_redshift",
+  "CarmenCore.stationary_signal_ratio",
+  "CarmenCore.structural_clock_product",
+  "CarmenCore.structural_frequency_increases",
+  "CarmenCore.sublight_radicand",
+  "CarmenCore.totalRate.eq_1",
+  "CarmenCore.total_rate_degeneracy",
+  "CarmenCore.total_rate_factor",
+  "CarmenCore.transfer_composition_polynomial",
+  "CarmenCore.transfer_null_coordinates",
+  "CarmenCore.transfer_preserves_difference",
+  "CarmenCore.transfer_reverse_product",
+  "CarmenCore.transfer_reversibility_iff",
+  "CarmenCore.traversal.eq_1",
+  "CarmenCore.traversal_energy",
+  "CarmenCore.traversal_per_cycle",
+  "CarmenCore.triangle_gauge_invariant",
+  "CarmenCore.two_coordinate_det_zero",
+  "CarmenCore.two_cycle_equal_modes",
+  "CarmenCore.two_cycles_select_tetrahedron",
+  "CarmenCore.v15Boost.eq_1",
+  "CarmenCore.v15Cartesian.eq_1",
+  "CarmenCore.v15Null.eq_1",
+  "CarmenCore.v15Scale.eq_1",
+  "CarmenCore.v15_aberration_den",
+  "CarmenCore.v15_aberration_inverse",
+  "CarmenCore.v15_boost_factors",
+  "CarmenCore.v15_boost_interval",
+  "CarmenCore.v15_boost_null",
+  "CarmenCore.v15_cartesian_inverse",
+  "CarmenCore.v15_cocycle",
+  "CarmenCore.v15_label_roundtrip",
+  "CarmenCore.v15_null_interval",
+  "CarmenCore.v15_null_inverse",
+  "CarmenCore.v15_rotation_inverse",
+  "CarmenCore.v15_rotation_norm",
+  "CarmenCore.v15_scale_comp",
+  "CarmenCore.v15_scale_interval",
+  "CarmenCore.v15_scale_inverse",
+  "CarmenCore.v15_tetra_fourth_norm",
+  "CarmenCore.v15_tetra_third_norm",
+  "CarmenCore.v15_weighted_invariant",
+  "CarmenCore.v15_weighted_mass",
+  "CarmenCore.v15_weighted_pullback",
+  "CarmenCore.v15_weighted_roundtrip",
+  "CarmenCore.v15_wigner_example_nontrivial",
+  "CarmenCore.v15_wigner_example_unit",
+  "CarmenCore.velocity_add_opposite",
+  "CarmenCore.velocity_add_regular",
+  "CarmenCore.wavelength_input_reproduces_c_over_lambda",
+  "CarmenCore.wavelength_substitution",
+  "CarmenCore.xi.eq_1",
+  "CarmenCore.xi_nonneg_iff"
+ ],
+ "lean_hilfslemmata": 219,
+ "text_geprueft": true,
+ "gegenpruefung": {
+  "gesamteurteil": "FEHLERHAFT",
+  "saetze_uebersehen": [],
+  "korrekturen": {
+   "D078-C017": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeilen 37-42"
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Der Map ist die lineare Koeffizientenabbildung a_k ↦ a_k/(2k+1) mit punktweiser Umkehrung a_k ↦ (2k+1)·a_k; die Umkehrung ist genau 𝒱[(bJ)'] = J aus C016. Radius über Cauchy–Hadamard mit dem genannten Grenzwert ln(2k+1)/(2k) → 0. Nachgerechnet, trägt.",
+     "berichtigt": "Keine ausgeführte Herleitung dieser Aussage im Manuskript: Die Bijektivität wird nur benannt („lautet die bijektive Koeffizientenabbildung“); der Schluss aus der Umkehrrichtung des Brückensatzes (C016) auf Reihenebene — analytische Funktionen als Reihen schreiben und das Map termweise anwenden — steht nicht im Text. Beim Radius-Erhalt fehlt der Cauchy–Hadamard-Schritt: der genannte Grenzwert (2k+1)^(1/(2k)) → 1 trägt erst zusammen mit der im Manuskript nicht benannten Wurzelformel. Daher OPEN.",
+     "quelle": "Zeilen 37-42"
+    }
+   ],
+   "D078-C034": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeilen 70-74"
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Nachgerechnet: J ist auf kompakten Teilintervallen von [0,1) gleichmäßig konvergent (genannte Voraussetzung), gliedweise Differentiation zulässig; die abgeleitete Reihe ist im Text angegeben, jeder Term ist nichtnegativ und der Term k = 1 ist 1/3, also J' ≥ 1/3. Trägt.",
+     "berichtigt": "Bedingung (Zeile 74): „Die Reihe ist auf kompakten Teilintervallen differenzierbar“ — sie ist im Manuskript genannt, aber nicht bewiesen; ein Konvergenzargument für die abgeleitete Reihe (gliedweise Differentiation) fehlt. Unter der Bedingung ist die angegebene Ableitungsreihe unmittelbare Buchführung, und die Schranke J' ≥ 1/3 folgt (alle Terme nichtnegativ, Term k = 1 ist 1/3). Daher CONDITIONAL.",
+     "quelle": "Zeilen 70-74"
+    },
+    {
+     "feld": "luecke",
+     "bisher": "Die Reihe J, gleichmäßige Konvergenz auf kompakten Teilintervallen, gliedweise Differentiation und die Schranke J' ≥ 1/3 formalisieren.",
+     "berichtigt": "Die Reihe J, gleichmäßige Konvergenz auf kompakten Teilintervallen (Beweis der genannten Differenzierbarkeitsvoraussetzung), gliedweise Differentiation und die Schranke J' ≥ 1/3 formalisieren.",
+     "quelle": "Zeilen 70-74"
+    }
+   ],
+   "D078-C035": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 74"
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Nachgerechnet: J' ≥ 1/3 > 0 liefert strikte Monotonie; J(0) = 1 (Reihe bei 0); der genannte Logarithmus in eq:v14I (artanh β/β) liefert J(z) → ∞; zusammen mit Stetigkeit gibt das die Bijektion auf [1,∞). Damit ist z = β² aus I eindeutig rekonstruierbar, also auch |β|. Trägt.",
+     "berichtigt": "Bedingung: J' ≥ 1/3 (C034) gilt nur unter der im Manuskript genannten, unbewiesenen Differenzierbarkeitsvoraussetzung der Reihe. Zudem ist der Bijektionsschluss unausgeführt: Stetigkeit von J und der Übergang von „streng monoton, J(0) = 1, Grenzwert ∞“ zur Bijektion auf [1,∞) (Zwischenwertsatz) stehen nicht im Text; der Grenzwert selbst ist mit „der Logarithmus zeigt“ benannt. Daher CONDITIONAL.",
+     "quelle": "Zeile 74"
+    },
+    {
+     "feld": "luecke",
+     "bisher": "Monotonie, Unbeschränktheit und Bijektion von J samt der eindeutigen Betragsrekonstruktion formalisieren; die Lean-Gruppe hat dazu keinen Satz.",
+     "berichtigt": "Monotonie, Unbeschränktheit und Bijektion von J samt der eindeutigen Betragsrekonstruktion formalisieren (einschließlich der Differenzierbarkeitsvoraussetzung aus C034 und des Zwischenwertsatz-Schlussschritts); die Lean-Gruppe hat dazu keinen Satz.",
+     "quelle": "Zeile 74"
+    }
+   ],
+   "D078-C049": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 111"
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Die genannten Zwischenidentitäten sind nachgerechnet; mit h = 2pm/(p+m) folgt h/(1−β) = p und h/(1+β) = m — exakte Reproduktion. Bijektivität folgt aus Vorwärts- (C048) und Rückwärtsrichtung; Wertebereiche β ∈ (−1,1), h > 0 für p, m > 0. Trägt.",
+     "berichtigt": "Die Zwischenidentitäten 1∓β = 2m|2p/(p+m) und die exakte Reproduktion von p, m sind Umstellen und Einsetzen der genannten Formeln (Buchführung). Die Bijektivitätsbehauptung „Die Karte ist bijektiv zwischen (0,∞)² und (−1,1)×(0,∞)“ steht dagegen ohne Herleitung: weder der Wertebereichsschluss |(p−m)/(p+m)| < 1 für p, m > 0 noch der Zusammenschluss von Vorwärts- (C048) und Rückwärtsrichtung zur Bijektion werden im Manuskript ausgeführt. Daher OPEN.",
+     "quelle": "Zeile 111"
+    }
+   ]
+  },
+  "offene_punkte": [
+   "saetze_gezaehlt = 43 stimmt (27 THEOREM- und 16 CLAIM-Eintraege gezogen), aber die Aufschluesselung in vollstaendigkeit.begruendung (24 THEOREM, 19 CLAIM) ist falsch.",
+   "Die Reihendefinition J(z) = Summe z^k/(2k+1) (Zeile 70) und die Definitionen der normierten Anteile G, H (Zeilen 10-11) sind nicht als eigene DEFINITION-Eintraege gefuehrt, sondern in C034 bzw. C005 integriert; der Definitionsgehalt ist dort vollstaendig registriert (im Gegensatz dazu fuehrt der Auditor C019, C039, C040, C053 als eigene DEFINITION-Eintraege). Keine inhaltliche Luecke, aber aus Einheitlichkeitsgruenden nachtragbar.",
+   "Die Provenienz- und Standangaben C064/C067/C069 (Archive, Python-Suite, 340 V12-Entwuerfe) sind innerhalb der geprueften Grundlagen nicht verifizierbar; C065 (32 Theoreme in RapidityChart.lean) wurde vom Gegenpruefer am Quelltext bestaetigt.",
+   "Die vier Herabstufungen (C017, C034, C035, C049) betreffen durchweg Behauptungssaetze mit unausgefuehrten Abschlussschritten (Bijektivitaet, gliedweise Differentiation, Zwischenwertsatz), nicht die algebraische Kernrechnung."
+  ],
+  "urteile": {
+   "D078-C001": "BESTAETIGT",
+   "D078-C002": "BESTAETIGT",
+   "D078-C003": "BESTAETIGT",
+   "D078-C004": "BESTAETIGT",
+   "D078-C005": "BESTAETIGT",
+   "D078-C006": "BESTAETIGT",
+   "D078-C007": "BESTAETIGT",
+   "D078-C008": "BESTAETIGT",
+   "D078-C009": "BESTAETIGT",
+   "D078-C010": "BESTAETIGT",
+   "D078-C011": "BESTAETIGT",
+   "D078-C012": "BESTAETIGT",
+   "D078-C013": "BESTAETIGT",
+   "D078-C014": "BESTAETIGT",
+   "D078-C015": "BESTAETIGT",
+   "D078-C016": "BESTAETIGT",
+   "D078-C017": "KORRIGIERT",
+   "D078-C018": "BESTAETIGT",
+   "D078-C019": "BESTAETIGT",
+   "D078-C020": "BESTAETIGT",
+   "D078-C021": "BESTAETIGT",
+   "D078-C022": "BESTAETIGT",
+   "D078-C023": "BESTAETIGT",
+   "D078-C024": "BESTAETIGT",
+   "D078-C025": "BESTAETIGT",
+   "D078-C026": "BESTAETIGT",
+   "D078-C027": "BESTAETIGT",
+   "D078-C028": "BESTAETIGT",
+   "D078-C029": "BESTAETIGT",
+   "D078-C030": "BESTAETIGT",
+   "D078-C031": "BESTAETIGT",
+   "D078-C032": "BESTAETIGT",
+   "D078-C033": "BESTAETIGT",
+   "D078-C034": "KORRIGIERT",
+   "D078-C035": "KORRIGIERT",
+   "D078-C036": "BESTAETIGT",
+   "D078-C037": "BESTAETIGT",
+   "D078-C038": "BESTAETIGT",
+   "D078-C039": "BESTAETIGT",
+   "D078-C040": "BESTAETIGT",
+   "D078-C041": "BESTAETIGT",
+   "D078-C042": "BESTAETIGT",
+   "D078-C043": "BESTAETIGT",
+   "D078-C044": "BESTAETIGT",
+   "D078-C045": "BESTAETIGT",
+   "D078-C046": "BESTAETIGT",
+   "D078-C047": "BESTAETIGT",
+   "D078-C048": "BESTAETIGT",
+   "D078-C049": "KORRIGIERT",
+   "D078-C050": "BESTAETIGT",
+   "D078-C051": "BESTAETIGT",
+   "D078-C052": "BESTAETIGT",
+   "D078-C053": "BESTAETIGT",
+   "D078-C054": "BESTAETIGT",
+   "D078-C055": "BESTAETIGT",
+   "D078-C056": "BESTAETIGT",
+   "D078-C057": "BESTAETIGT",
+   "D078-C058": "BESTAETIGT",
+   "D078-C059": "BESTAETIGT",
+   "D078-C060": "BESTAETIGT",
+   "D078-C061": "BESTAETIGT",
+   "D078-C062": "BESTAETIGT",
+   "D078-C063": "BESTAETIGT",
+   "D078-C064": "BESTAETIGT",
+   "D078-C065": "BESTAETIGT",
+   "D078-C066": "BESTAETIGT",
+   "D078-C067": "BESTAETIGT",
+   "D078-C068": "BESTAETIGT",
+   "D078-C069": "BESTAETIGT"
+  }
+ }
+}

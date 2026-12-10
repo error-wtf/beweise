@@ -1,0 +1,37 @@
+QUELLE 6b58da672922026e2e143dce801859d28985a3291764bbbee8d8fb2f4548a414
+MITMODUL T05Basis ff7e5642571f98dea720e4e5357a136c0bcd2e7bc9a0e2e9b248faa2c7dee6ed
+MITMODUL T05Reduktion 27060eabfd15367b45dbf00e2cd58a251ae9dc4adc5eb90d2a348093ebd5fb02
+MITMODUL T05Verschiebung bea05455324790e2b0acadc323087932f1342c43bbc1191d62d8d7a6f78c4dc2
+@MeasurePreserving.integrable_comp : ∀ {α : Type u_1} {δ : Type u_2} {ε : Type u_3} {m : MeasurableSpace α}
+  {μ : Measure α} [inst : MeasurableSpace δ] [inst_1 : TopologicalSpace ε] [inst_2 : ContinuousENorm ε] {ν : Measure δ}
+  {g : δ → ε} {f : α → δ}, MeasurePreserving f μ ν → AEStronglyMeasurable g ν → (Integrable (g ∘ f) μ ↔ Integrable g ν)
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe3.lean:8:8: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Integrable.comp_measurePreserving`
+@contDiff_id : ∀ {𝕜 : Type u_1} {E : Type u_2} [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {n : WithTop ℕ∞}, ContDiff 𝕜 n id
+@Homeomorph.addRight : {G : Type u_1} →
+  [inst : TopologicalSpace G] → [inst_1 : AddGroup G] → [SeparatelyContinuousAdd G] → G → G ≃ₜ G
+@Homeomorph.subRight : {G : Type u_1} →
+  [inst : AddGroup G] → [inst_1 : TopologicalSpace G] → [IsTopologicalAddGroup G] → G → G ≃ₜ G
+@HasFDerivAt.sub_const : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {f : E → F} {f' : E →L[𝕜] F} {x : E} (c : F),
+  HasFDerivAt f f' x → HasFDerivAt (fun x => f x - c) f' x
+@fderiv_comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {G : Type u_4}
+  [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] {f : E → F} (x : E) {g : F → G},
+  DifferentiableAt 𝕜 g (f x) → DifferentiableAt 𝕜 f x → fderiv 𝕜 (g ∘ f) x = fderiv 𝕜 g (f x) ∘SL fderiv 𝕜 f x
+@ContinuousLinearMap.comp_id : ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {M₁ : Type u_3} [inst_2 : TopologicalSpace M₁] [inst_3 : AddCommMonoid M₁] {M₂ : Type u_4}
+  [inst_4 : TopologicalSpace M₂] [inst_5 : AddCommMonoid M₂] [inst_6 : Module R₁ M₁] [inst_7 : Module R₂ M₂]
+  (f : M₁ →SL[σ₁₂] M₂), f ∘SL ContinuousLinearMap.id R₁ M₁ = f
+@HasFDerivAt.fderiv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F] [inst_5 : Module 𝕜 F]
+  [inst_6 : TopologicalSpace F] {f : E → F} {f' : E →L[𝕜] F} {x : E} [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+  [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F], HasFDerivAt f f' x → fderiv 𝕜 f x = f'
+@Differentiable.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {G : Type u_4} [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] {f : E → F}
+  {g : F → G}, Differentiable 𝕜 g → Differentiable 𝕜 f → Differentiable 𝕜 (g ∘ f)
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe3.lean:17:8: error(lean.unknownIdentifier): Unknown constant `MeasurableSet.measurableSet_le`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe3.lean:18:8: error(lean.unknownIdentifier): Unknown identifier `memorable`
+ENDE 1

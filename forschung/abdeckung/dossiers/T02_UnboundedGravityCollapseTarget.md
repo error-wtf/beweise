@@ -89,7 +89,7 @@ In Kurzform: das Infimum ist 0 und wird nicht angenommen („unbeschränkter Gra
 | `SSZPaper.Analytic.FlatAdmissible` | 0 < I ∧ Integrable ρ ∧ Integrable matterGradientSq ∧ Integrable P(ρ) | SSZAnalyticTargets.lean:92–95 |
 | `SSZPaper.Analytic.GravityAdmissible` | FlatAdmissible ∧ 0 < J ∧ Integrable (e^(−4y)ρ) ∧ Integrable (e^(−2y)P(ρ)) ∧ Integrable |∇y|² | SSZAnalyticTargets.lean:97–101 |
 | `SSZPaper.Analytic.gravityEnergy` | E_Q^g = Q²/(4·J) + T + V_y + W₂ | SSZAnalyticTargets.lean:116–118 |
-| `SSZPaper.Analytic.GravityDomain` | Subtyp `{u : MatterProfile × SegmentProfile // GravityAdmissible p u.1.1 u.1.2}` | SSZAnalyticTargets.lean:125–126 |
+| `SSZPaper.Analytic.GravityDomain` | Subtyp `{u : MatterProfile × SegmentProfile // GravityAdmissible p u.1 u.2}` | SSZAnalyticTargets.lean:125–126 |
 | `SSZPaper.Analytic.gravityFunctional` | u ↦ gravityEnergy p Q u.1.1 u.1.2 auf dem Subtyp | SSZAnalyticTargets.lean:134–135 |
 | `SSZPaper.Analytic.UnboundedGravityCollapseTarget` | das Ziel | SSZAnalyticTargets.lean:152–155 |
 
@@ -129,7 +129,7 @@ Mathlib-Grundbausteine: `MeasureTheory.volume` (Produkt-Lebesgue-Maß auf `Fin 3
 
 **Nichtleerheitsfalle (wichtig).** `InfimumWitness E 0` enthält die zweite Komponente `∀ ε > 0, ∃ x, E x < ε` (mit ε = 1): das Ziel **impliziert** `Nonempty (GravityDomain p)`. Es ist also nicht vakuum-wahr; im Gegenteil: im gesamten Bestand existiert **kein** konkretes zulässiges `MatterProfile` (Suche nach `MatterProfile where`/`RealProfile where`/`SegmentProfile where` liefert nur `vacuum` in SSZEnergyBridges.lean:276). Selbst die Nichtleerheit der Domäne ist derzeit unformalisierte Arbeit; sie erfordert ein konkretes C¹-Profil mit verifizierter schwacher Ableitung, MemLp und FlatAdmissible (vgl. §5, L1). Das Sammeldossier §1 behauptet, h mit y = 0 sei in allen Domänen zulässig – das ist bislang **nicht** im Kernel.
 
-**e = 0 / Schwellenwert.** Das Ziel hat keine freie Schwellenvariable (anders als T01); der Witnesswert ist fest 0 und nach `SSZPaper.infimum_witness_unique` (SSZ-Variational-Logik; SSZ-GM.txt:2649ff) eindeutig. Die Ladung Q läuft über (0, ∞) ohne Schwellwert; für Q → ∞ gilt dieselbe Konstruktion, weil die Schranke linear in Q mit e^(−A) abklingt. Für Q = 0 würde dieselbe Familie das Infimum 0 ebenfalls liefern (Ladungsterm verschwindet), für Q < 0 analog über Q²; die Beschränkung auf Q > 0 ist physikalische Konvention und keine formale Schwäche.
+**e = 0 / Schwellenwert.** Das Ziel hat keine freie Schwellenvariable (anders als T01); der Witnesswert ist fest 0 und nach `SSZPaper.infimum_witness_unique` (SSZ-Variational-Logik; SSZ-GM.txt:2661) eindeutig. Die Ladung Q läuft über (0, ∞) ohne Schwellwert; für Q → ∞ gilt dieselbe Konstruktion, weil die Schranke linear in Q mit e^(−A) abklingt. Für Q = 0 würde dieselbe Familie das Infimum 0 ebenfalls liefern (Ladungsterm verschwindet), für Q < 0 analog über Q²; die Beschränkung auf Q > 0 ist physikalische Konvention und keine formale Schwäche.
 
 **ℚ versus ℝ.** Alle Quantoren laufen über ℝ (Q, ε, Energiewerte) bzw. über den Subtyp `GravityDomain p`; der Raum ist `Fin 3 → ℝ` über ℝ. Keine versteckten ℚ-Quantoren. Bedingungsquantoren `∀ᵐ` (fast überall) treten in `GravityAdmissible` **nicht** auf (nur in `CapAdmissible`), d. h. die Zulässigkeit des Ziels ist rein integral statt a.e.-formuliert; die a.e.-Quantoren stecken erst in den Beweisen der Ungleichungen.
 
@@ -245,7 +245,7 @@ Warum schwer: Substitution x ↦ x/L (Jacobi L³) im Produkt-Lebesgue-Maß und d
 ```lean
 -- VORSCHLAG, UNBEWIESEN
 def collapseFamily (p : Parameters) (Q A : ℝ) (hQ : 0 < Q) (hA : 0 < A) : GravityDomain p
--- f_A = sqrt(Q/(2*m)) * (dilateMatter h 1/R), y_A = -A * (dilateSegment ζ 1/R), R = exp(-A)
+-- f_A = sqrt(Q/(2*m)) * (dilateMatter h R), y_A = -A * (dilateSegment ζ R), R = exp(-A)   -- (Berichtigung: R, nicht 1/R; siehe Abschnitt 9)
 
 theorem collapseFamily_small_energy (p : Parameters) (Q A : ℝ) (hQ : 0 < Q) (hA : 0 < A) :
     gravityFunctional p Q (collapseFamily p Q A hQ hA)
@@ -378,3 +378,13 @@ grep -n "UnboundedGravityCollapseTarget" /home/error/.local/share/ssz-abdeckung/
 ```
 
 **Gate-Status:** `SSZExactClosureGate.lean` Zeile 15 übersetzt nicht; kein Satz des Typs `∀ p, UnboundedGravityCollapseTarget p` ist in einer Typliste verzeichnet. T02 bleibt offen; die in §6 gelisteten neun Sätze sind die vollständig kernel-verifizierten Bausteine, die ein künftiger Arbeiter direkt verwenden kann.
+
+## 9. Berichtigungen nach der unabhängigen Gegenprüfung (2026-12-10 19:41 UTC)
+
+Die Gegenprüfung (`dossiers/gegenpruefung/T02.md`) bestätigte die Beweisversuche, die Zeilenangaben des Bestands, die Zielaussage und die Definitionen, beanstandete aber drei Stellen des Dossiertexts; sie sind hier berichtigt:
+
+1. **Abschnitt 5, Vorschlag L3 (nicht kompiliert):** Der Kommentar nannte `dilateMatter h 1/R` und `dilateSegment ζ 1/R`. Das widerspricht    der in L2 festgelegten Konvention (`dilateMatter f L` ist x ↦ f(x/L); `normSq` skaliert mit L³, `matterT` mit L). Für die Familie    f_A(x) = h(x/R) mit R = e^(−A) ist das Argument R. Wörtlich mit 1/R würde `matterT` wie e^(A) wachsen und die Schranke wäre unerweisbar.
+2. **Abschnitt 2.1:** Der Subtyp von `GravityDomain` gibt der Quelltext als `{u : MatterProfile × SegmentProfile // GravityAdmissible p u.1 u.2}`    wieder (Zeile 126), nicht mit `u.1.1 u.1.2`. In der Zeile zu `gravityFunctional` ist `u.1.1 u.1.2` richtig, weil `u` dort Element des Subtyps ist.
+3. **Abschnitt 2.4:** `infimum_witness_unique` steht in SSZ-GM.txt bei Zeile 2661 (nicht 2649ff).
+
+**Neues Prüfergebnis (nicht in Lean):** Die Gegenprüfung hat die vier Radialintegrale selbst nachgerechnet (symbolische Bruchrechnung mit Simpson-Kontrolle; h₀ = (1−r²)₊², ζ = 1−3(r−1)²+2(r−1)³) und bestätigt: I₀ = 512π/3465, T₀ = 512π/315, Z₂ = 384π/35, Z₄ = 1440π/77, alle exakt. Der in Abschnitt 0 und Abschnitt 3 offengelegte Vorbehalt „nicht unabhängig verifiziert“ gilt damit als durch die Gegenprüfung ausgeräumt; ein kernelgeprüfter Beweis dieser Integrale steht weiter aus (Kandidat L1). Das Ziel bleibt OPEN, formal PARTIALLY_FORMALIZED; 0 von 9 Zielen geschlossen.

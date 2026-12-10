@@ -234,6 +234,32 @@ def beweisversuche(root=ROOT):
     return funde
 
 
+def versuchsaxiome(versuche, erlaubt, root=ROOT):
+    """Axiomprüfung der übersetzten Beweisversuche: {Pfad: Zahl der Sätze}. Ein Versuch mit Endecode 0 gilt nur als geprüft,
+    wenn sein Protokoll kein sorryAx nennt, jede Axiombasis im Protokoll nur aus den erlaubten Axiomen besteht und jeder Satz
+    der Datei (theorem/lemma außerhalb von Kommentaren) eine Axiomzeile hat (sonst SystemExit). Übersetzte Versuche sind
+    Kernel-geprüft, aber erst diese Prüfung schließt ein hinter einer Fehlerstelle stehendes sorry und nicht gedruckte Sätze aus."""
+    root, erlaubt = Path(root), set(erlaubt)
+    pruefung = {}
+    for pfad, code in versuche.items():
+        if code != 0:
+            continue
+        p = root / pfad
+        text = p.with_name(p.stem + '.compile.log').read_text(encoding='utf-8', errors='replace')
+        need('sorryAx' not in text, f'translated proof attempt uses sorry: {pfad}')
+        basis = {n: {a.strip() for a in b.split(',')} for n, b in
+                 re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, flags=re.S)}
+        basis.update((n, set()) for n in re.findall(r"'([^']+)' does not depend on any axioms", text))
+        fremd = sorted(k for k, b in basis.items() if not b <= erlaubt)
+        need(not fremd, f'translated proof attempt depends on other axioms: {fremd[:4]} ({pfad})')
+        quelltext = re.sub(r'/-.*?-/|--[^\n]*', '', p.read_text(encoding='utf-8'), flags=re.S)
+        saetze = re.findall(r'^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma)\s+([^\s:({\[\]]+)', quelltext, flags=re.M)
+        fehlt = [n for n in saetze if not any(k.split('.')[-1] == n for k in basis)]
+        need(not fehlt, f'translated proof attempt without axiom audit line: {fehlt[:4]} ({pfad})')
+        pruefung[pfad] = len(saetze)
+    return pruefung
+
+
 def verify_coverage(liste, receipt, root=ROOT):
     """Jede .lean-Datei unter forschung/ ist als Quelle gefuehrt – mit einer benannten Ausnahme: Beweisversuche der
     Einzeldossiers unter VERSUCHE, die nicht im Replay sind und je einen eigenen Compile-Protokoll mit Endecode brauchen.
@@ -366,29 +392,34 @@ def render(receipt, liste, versuche=None):
         if hinweise:
             zeilen += ['', 'Korrekturen und Ausnahmen:'] + hinweise
         zeilen.append('')
-    zeilen += render_versuche(beweisversuche() if versuche is None else versuche)
+    zeilen += render_versuche(beweisversuche() if versuche is None else versuche, load_liste()['axiome'])
     return '\n'.join(zeilen)
 
 
-def render_versuche(versuche, root=ROOT):
-    """Abschnitt der Beweisversuche: nicht im Replay, je Datei Hashes von Quelle und Protokoll und der Endecode."""
+def render_versuche(versuche, erlaubt, root=ROOT):
+    """Abschnitt der Beweisversuche: nicht im Replay, je Datei Hashes von Quelle und Protokoll, der Endecode und die Zahl
+    der axiomgeprüften Sätze."""
     if not versuche:
         return []
+    axiome = versuchsaxiome(versuche, erlaubt, root)
     gut = sum(code == 0 for code in versuche.values())
     zeilen = ['## Beweisversuche der Einzeldossiers (nicht im Replay)', '',
               f'{len(versuche)} Dateien unter `{VERSUCHE}` – Arbeitsstand der Einzeldossiers zu den neun analytischen Zielen '
               f'(`forschung/abdeckung/dossiers/`). Sie sind **nicht Teil des strikten Replays**: kein Nanoda-Lauf, keine '
               f'Typdiagnose, kein Beleg in der Quittung. Jede Datei wurde einzeln gegen die Bauausgaben eines abgeschlossenen '
               f'Replays mit `-DwarningAsError=true` kompiliert; das Protokoll liegt neben der Datei. {gut} Dateien übersetzt, '
-              f'{len(versuche) - gut} gescheitert. Ein übersetzter Versuch ist vom Lean-Kernel geprüft, aber noch kein '
+              f'{len(versuche) - gut} gescheitert. Axiomprüfung der übersetzten Dateien: {sum(axiome.values())} Sätze in '
+              f'{len(axiome)} Dateien, jeder mit Axiomzeile und nur den erlaubten Axiomen ({", ".join(sorted(erlaubt))}). '
+              f'Ein übersetzter Versuch ist vom Lean-Kernel geprüft, aber noch kein '
               f'Replay-Beleg; was die Sätze leisten, steht im jeweiligen Dossier. Sie zählen nicht zu den Theoremen des Replays. Dateien mit dem Namen `Kontrolle` sind '
               f'Umgebungskontrollen (Positiv- und Negativprobe der Bauumgebung), keine Beweisversuche.', '',
-              '| Datei | SHA-256 der Datei | SHA-256 des Protokolls | Ende |', '|---|---|---|---:|']
+              '| Datei | SHA-256 der Datei | SHA-256 des Protokolls | Ende | Sätze mit Axiomprüfung |', '|---|---|---|---:|---:|']
     for pfad, code in versuche.items():
         quelldatei = Path(root) / pfad
         protokoll = quelldatei.with_name(quelldatei.stem + '.compile.log')
         zeilen.append(f'| `{pfad}` | `{sha(quelldatei.read_bytes())}` | '
-                      f'{f"`{sha(protokoll.read_bytes())}`" if protokoll.is_file() else "–"} | {code if code is not None else "–"} |')
+                      f'{f"`{sha(protokoll.read_bytes())}`" if protokoll.is_file() else "–"} | {code if code is not None else "–"} | '
+                      f'{axiome.get(pfad, "–")} |')
     zeilen.append('')
     return zeilen
 

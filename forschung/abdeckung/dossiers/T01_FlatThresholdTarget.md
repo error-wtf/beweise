@@ -212,7 +212,7 @@ abgeschrieben; alle mit Axiombasis `propext, Classical.choice, Quot.sound`):
 | `SSZPaper.positive_binding_phase_boundary` (:341) | unter fuenf Hypothesen `∃ qc ≥ qmin, (∀ q > 0, q ≤ qc → e q = m*q) ∧ (∀ q, qc < q → e q < m*q)` | **order-theoretische Huelle von K2∧K3** (ohne K4/K5); alle fuenf Hypothesen (frei, klein, gross, aufwaerts, links-offen) sind analytisch offen |
 | `SSZPaper.binding_is_upward_closed` (:2635) | `0 < q → q ≤ Q → (fallende Quotienten) → e q < m*q → e Q < m*q` | „mit q bindet jede groessere Ladung“ (Input von K3 aus der Skalierung) |
 | `SSZPaper.strict_subadditivity_excludes_split` (:2680), `SSZPaper.strict_subadditive_of_ratio` (:352), `SSZPaper.strict_subadditivity_of_ratio` (:1327) | Subadditivitaetslogik | Werkzeuge fuer §5 des Sammeldossiers (kein T01-Abschluss) |
-| `SSZPaper.charge_lower_bound` (SSZ-GM.txt:1271; SSZMatterEnergy.lean:14) | `0 < I → m*Q ≤ Q²/(4I) + m²·I` | algebraischer Kern der Koerzivitaet |
+| `SSZPaper.charge_lower_bound` (SSZ-GM.txt:1254; SSZMatterEnergy.lean:14) | `0 < I → m*Q ≤ Q²/(4I) + m²·I` | algebraischer Kern der Koerzivitaet |
 | `SSZPaper.matter_coercivity`, `SSZPaper.no_binding_small_norm`, `SSZPaper.proportional_charge_split` | skalare Reduktionen | Werkzeuge; `proportional_charge_split` ist die exakte Ladungsteilung fuer §5.3 |
 | `SSZPaper.exact_threshold_mass_remainder` (:2657) | Restabschaetzung an der Schwelle | Hilfswerkzeug fuer §7.2 (nicht anwendbar ohne Kompaktheit) |
 | `SSZPaper.Analytic.flat_minimum_from_compactness` (:273) | `0 < Q → e < p.m*Q → InfimumWitness … → FlatCompactnessTarget p → ∃ f, GlobalMinimum …` | **Huelle von K5 nur fuer strikt gebundene Ladungen**; an `Q = Qc` (dort `e = m·Qc`) unanwendbar |
@@ -486,3 +486,7 @@ wortgetreu): `[propext, Classical.choice, Quot.sound]` — keine eigenen Axiome,
 **Torprotokoll:** `forschung/belege/replay-20261210/logs/SSZ-GM__SSZExactClosureGate.compile.log`,
 Zeile 1: `error(lean.unknownIdentifier): Unknown identifier 'flat_threshold_closed'` — das
 Haupttor ist und bleibt offen. Keine Aussage dieses Dossiers widerspricht dem.
+
+## 9. Berichtigung nach der unabhängigen Gegenprüfung (2026-12-10 19:41 UTC)
+
+Die Gegenprüfung (`dossiers/gegenpruefung/T01.md`) bestätigte alle sechs Prüfpunkte und beanstandete eine falsche Zeilenangabe in Abschnitt 4: `charge_lower_bound` steht in SSZ-GM.txt bei Zeile 1254 (bei 1271 steht `matter_coercivity`). Die Angabe ist hier berichtigt; Satz und Typ waren richtig. Das Tor bleibt offen: 0 von 9 Zielen geschlossen.

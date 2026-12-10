@@ -1,0 +1,23 @@
+QUELLE 8e8a9530ff78abad0db40cf91e6e9341214ac0a5539e7ebc26a734c765d46fbd
+MITMODUL T05Basis ff7e5642571f98dea720e4e5357a136c0bcd2e7bc9a0e2e9b248faa2c7dee6ed
+MITMODUL T05Reduktion 27060eabfd15367b45dbf00e2cd58a251ae9dc4adc5eb90d2a348093ebd5fb02
+MITMODUL T05Verschiebung bea05455324790e2b0acadc323087932f1342c43bbc1191d62d8d7a6f78c4dc2
+@HasCompactSupport.comp_left : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : TopologicalSpace α]
+  [inst_1 : Zero β] [inst_2 : Zero γ] {g : β → γ} {f : α → β}, HasCompactSupport f → g 0 = 0 → HasCompactSupport (g ∘ f)
+def HasCompactSupport.{u_2, u_4} : {α : Type u_2} → {β : Type u_4} → [TopologicalSpace α] → [Zero β] → (α → β) → Prop :=
+fun {α} {β} [TopologicalSpace α] [Zero β] f => IsCompact (tsupport f)
+@HasCompactSupport.comp_homeomorph : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {M : Type u_3} [inst_2 : Zero M] {f : Y → M},
+  HasCompactSupport f → ∀ (φ : X ≃ₜ Y), HasCompactSupport (f ∘ ⇑φ)
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe2.lean:10:8: error(lean.unknownIdentifier): Unknown constant `HasCompactSupport.of_comp`
+@tsupport_comp_subset : ∀ {X : Type u_1} {α : Type u_2} {β : Type u_3} [inst : Zero α] [inst_1 : TopologicalSpace X]
+  [inst_2 : Zero β] {g : α → β}, g 0 = 0 → ∀ (f : X → α), tsupport (g ∘ f) ⊆ tsupport f
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe2.lean:12:8: error(lean.unknownIdentifier): Unknown constant `IsCompact.of_preimage_continuOn`
+@ContDiff.comp : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F]
+  [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] {n : WithTop ℕ∞} {g : F → G} {f : E → F},
+  ContDiff 𝕜 n g → ContDiff 𝕜 n f → ContDiff 𝕜 n (g ∘ f)
+@contDiff_const : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F]
+  {n : WithTop ℕ∞} {c : F}, ContDiff 𝕜 n fun x => c
+ENDE 1

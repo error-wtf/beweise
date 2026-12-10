@@ -145,7 +145,33 @@ class ResearchRegisterTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'does not reflect sibling module A'):
                 reg.beweisversuche(tmp)
 
-    def test_tampered_evidence_rejected(self):
+    def test_translated_proof_attempts_are_audited_for_axioms(self):
+        """Ein übersetzter Beweisversuch gilt erst als geprüft, wenn sein Protokoll kein sorryAx enthält, jede Axiombasis
+        aus den erlaubten Axiomen besteht und jeder Satz der Datei eine Axiomzeile hat; gescheiterte Versuche bleiben ungeprüft."""
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / reg.VERSUCHE / 'T98'
+            d.mkdir(parents=True)
+            erlaubt = ['propext', 'Classical.choice', 'Quot.sound']
+
+            def fall(quelle, protokoll):
+                (d / 'A.lean').write_text(quelle, encoding='utf-8')
+                (d / 'A.compile.log').write_text(protokoll + '\n', encoding='utf-8')
+
+            pfad = reg.VERSUCHE + 'T98/A.lean'
+            fall('namespace T98\ntheorem a : True := by trivial\n/-! kein sorry, kein axiom -/ theorem b : True := by trivial\nend T98\n',
+                 "QUELLE x\n'T98.a' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'T98.b' does not depend on any axioms\nENDE 0")
+            self.assertEqual(reg.versuchsaxiome({pfad: 0}, erlaubt, tmp), {pfad: 2})
+            self.assertEqual(reg.versuchsaxiome({pfad: 1, pfad.replace('A.lean', 'B.lean'): None}, erlaubt, tmp), {})
+            schlecht = {"QUELLE x\n'T98.a' depends on axioms: [propext, sorryAx]\n'T98.b' does not depend on any axioms\nENDE 0": 'uses sorry',
+                        "QUELLE x\n'T98.a' depends on axioms: [propext, Lean.trustCompiler]\n'T98.b' does not depend on any axioms\nENDE 0": 'other axioms',
+                        "QUELLE x\n'T98.a' depends on axioms: [propext, Classical.choice, Quot.sound]\nENDE 0": 'without axiom audit line'}
+            for protokoll, urteil in schlecht.items():
+                fall('theorem a : True := by trivial\ntheorem b : True := by trivial\n', protokoll)
+                with self.assertRaisesRegex(SystemExit, urteil):
+                    reg.versuchsaxiome({pfad: 0}, erlaubt, tmp)
+            fall('theorem a : True := by trivial\ntheorem b : True := by trivial\n',
+                 "QUELLE x\n'T98.a' depends on axioms: [propext, Classical.choice, Quot.sound]\n'T98.b' does not depend on any axioms\nENDE 0")
+            self.assertIn('2 Sätze in 1 Dateien', '\n'.join(reg.render_versuche({pfad: 0}, erlaubt, tmp)))
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             shutil.copytree(ROOT / 'forschung' / self.receipt['belegverzeichnis'], base / 'forschung' / self.receipt['belegverzeichnis'])

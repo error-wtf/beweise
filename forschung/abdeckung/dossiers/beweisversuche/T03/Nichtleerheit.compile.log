@@ -1,0 +1,164 @@
+QUELLE 88c775971cfc794a71cb7bb00dff2350cc6299e461dbff3459beed52c22deead
+MITMODUL Bruecken 379740c884770805891e730dcf0400cb68e1ad851b811633c4e1b86291cd9f86
+MITMODUL ReproUntereSchranke 92d1b50cdfe395060c38827a74ac8ddbf3daaf505b740bc0630a89c03ed65bc7
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:46:4: error: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:68:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ?m.74 (Function.const ?m.76 ?c)
+in the target expression
+  ∫ (x : Space), F x * (fderiv ℝ (fun x => 0) x) (Pi.single i 1) = -∫ (x : Space), 0 * (fun x => 0) x
+
+F : Space → ℝ
+i : Fin 3
+test : Space → ℝ
+hc : ContDiff ℝ ⊤ test
+hs : HasCompactSupport test
+hz : test = fun x => 0
+⊢ ∫ (x : Space), F x * (fderiv ℝ (fun x => 0) x) (Pi.single i 1) = -∫ (x : Space), 0 * (fun x => 0) x
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:77:39: error: don't know how to synthesize implicit argument `n`
+  @ContDiff.continuous ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ Real.normedAddCommGroup NormedField.toNormedSpace (↑bumpF) (↑?m.10)
+    (ContDiffBump.contDiff bumpF)
+context:
+⊢ WithTop ℕ∞
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:77:39: error: don't know how to synthesize implicit argument `n`
+  @ContDiffBump.contDiff ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+    ExistsContDiffBumpBase.instHasContDiffBumpOfFiniteDimensionalReal 0 bumpF ?m.10
+context:
+⊢ ℕ∞
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:79:49: error: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:81:49: error: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:84:34: error: Type mismatch: After simplification, term
+  ht
+ has type
+  @LE.le ℝ Real.instLE |t| 2
+but is expected to have type
+  @LE.le ℝ Real.instLE |t| bumpF.rIn
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:87:28: error: Type mismatch: After simplification, term
+  ht
+ has type
+  @LE.le ℝ Real.instLE 4 |t|
+but is expected to have type
+  @LE.le ℝ Real.instLE bumpF.rOut |t|
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:92:2: error: `continuous_finset_prod` has been deprecated: Use `continuous_finsetProd` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵p̵P̲rod
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:92:25: error: Application type mismatch: The argument
+  fun i x => Continuous.comp bump_cont ?m.26
+has type
+  ∀ (i : ?m.13) (x : ?m.27 i), Continuous[?m.29 i x, _] (bump ∘ ?m.30 i x)
+of sort `Prop` but is expected to have type
+  Finset ?m.5
+of sort `Type ?u.6` in the application
+  continuous_finset_prod fun i x => Continuous.comp bump_cont ?m.26
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:92:52: error: Application type mismatch: The argument
+  continuous_apply i
+has type
+  Continuous[Pi.topologicalSpace, ?m.25 i] fun p => p i
+but is expected to have type
+  Continuous[?m.29 i x✝, _] (?m.30 i x✝)
+in the application
+  Continuous.comp bump_cont (continuous_apply i)
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:99:27: error: Application type mismatch: The argument
+  hall
+has type
+  ¬∃ i, x i ∉ Icc (-4) 4
+but is expected to have type
+  ∀ i ∈ univ, x i ∈ Icc (-4) 4
+in the application
+  Set.mem_pi.mpr hall
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:101:11: error(lean.unknownIdentifier): Unknown identifier `lt_or_le`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:101:33: error: Tactic `rcases` failed: `x✝ : ?m.84` is not an inductive datatype
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:104:8: error(lean.unknownIdentifier): Unknown identifier `prod_eq_zero`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:109:31: error: Type mismatch
+  isClosed_Icc
+has type
+  IsClosed[?m.32] (Icc ?m.35 ?m.36)
+but is expected to have type
+  x✝ ∈ univ → IsClosed (Icc (?m.23 x✝) (?m.24 x✝))
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:116:35: error: Type mismatch
+  isClosed_Icc
+has type
+  IsClosed[?m.71] (Icc ?m.74 ?m.75)
+but is expected to have type
+  x✝ ∈ univ → IsClosed (Icc (?m.62 x✝) (?m.63 x✝))
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:145:33: error: Type mismatch
+  isClosed_Icc
+has type
+  IsClosed[?m.56] (Icc ?m.59 ?m.60)
+but is expected to have type
+  x✝ ∈ univ → IsClosed (Icc (?m.47 x✝) (?m.48 x✝))
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:155:8: error(lean.unknownIdentifier): Unknown constant `Finset.prod_pow_eq_pow_prod`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:152:53: error: unsolved goals
+x : Space
+⊢ ind x ≤ (∏ i, bump (x i)) ^ 2
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:184:58: error: unexpected token ')'; expected ']'
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:188:6: error(lean.unknownIdentifier): Unknown identifier `hind`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:187:45: error: unsolved goals
+⊢ ∫ (x : Space), ind x = 64
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:206:37: error: Type mismatch
+  isClosed_Icc
+has type
+  IsClosed[?m.85] (Icc ?m.88 ?m.89)
+but is expected to have type
+  x✝ ∈ univ → IsClosed (Icc (?m.76 x✝) (?m.77 x✝))
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:211:2: error: linarith failed to find a contradiction
+hmono : ∫ (x : Space), ind x ≤ ∫ (x : Space), density prof x
+a✝ : ∫ (x : Space), (fun x => F x ^ 2) x ≤ 0
+⊢ False
+failed
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:217:10: error: Function expected at
+  normSq_pos
+but this term has type
+  0 < normSq prof
+
+Note: Expected a function because this term is being applied to the argument
+  p
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:224:33: error(lean.unknownIdentifier): Unknown identifier `integrableFsq`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:227:44: error: numerals are data in Lean, but the expected type is a proposition
+  Measurable fun x => 2 : Prop
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:230:29: error: Application type mismatch: The argument
+  Measurable.const_mul hdM
+has type
+  ∀ (c : ℝ), Measurable fun x => c * density prof x
+but is expected to have type
+  Measurable fun x => (p.m ^ 2 - p.lam) * density prof x
+in the application
+  Measurable.add (Measurable.const_mul hdM)
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:232:45: error: Application type mismatch: The argument
+  Measurable.const_mul hdM
+has type
+  ∀ (c : ℝ), Measurable fun x => c * density prof x
+but is expected to have type
+  Measurable ?m.120
+in the application
+  Measurable.add measurable_const (Measurable.const_mul hdM)
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:232:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Add { x // x ≠ 0 }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T03/Nichtleerheit.lean:234:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case refine_3.refine_2
+p : Parameters
+⊢ ∀ᵐ (a : Space), ‖potential p (density prof a)‖ ≤ density prof a
+'T03Nichtleer.nonempty_cap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'T03Nichtleer.capped_infimum_exists' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'T03Nichtleer.capped_infimum_positive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ENDE 1

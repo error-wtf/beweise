@@ -1,0 +1,41 @@
+QUELLE af1f0330cd9a75caf51dac010b16c03433d6d323f27805429cc543d421250970
+MITMODUL T05Basis ff7e5642571f98dea720e4e5357a136c0bcd2e7bc9a0e2e9b248faa2c7dee6ed
+MITMODUL T05Reduktion 27060eabfd15367b45dbf00e2cd58a251ae9dc4adc5eb90d2a348093ebd5fb02
+MITMODUL T05Verschiebung bea05455324790e2b0acadc323087932f1342c43bbc1191d62d8d7a6f78c4dc2
+@measurePreserving_add_right : ∀ {G : Type u_1} [inst : MeasurableSpace G] [inst_1 : Add G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddRightInvariant] (g : G), MeasurePreserving (fun x => x + g) μ μ
+@MeasurePreserving.integral_comp : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G]
+  [inst_1 : NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {β : Type u_3} {x : MeasurableSpace β} {f : α → β}
+  {ν : Measure β},
+  MeasurePreserving f μ ν → MeasurableEmbedding f → ∀ (g : β → G), ∫ (x : α), g (f x) ∂μ = ∫ (y : β), g y ∂ν
+@MemLp.comp_measurePreserving : ∀ {α : Type u_1} {m0 : MeasurableSpace α} {p : ENNReal} {μ : Measure α} {ε : Type u_2}
+  [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε] {β : Type u_3} {mβ : MeasurableSpace β} {f : α → β}
+  {g : β → ε} {ν : Measure β}, MemLp g p ν → MeasurePreserving f μ ν → MemLp (g ∘ f) p μ
+@integral_add_right_eq_self : ∀ {G : Type u_1} {E : Type u_2} [inst : MeasurableSpace G] [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace ℝ E] {μ : Measure G} [inst_3 : AddGroup G] [MeasurableAdd G] [μ.IsAddRightInvariant] (f : G → E)
+  (g : G), ∫ (x : G), f (x + g) ∂μ = ∫ (x : G), f x ∂μ
+@IsAddLeftInvariant.isAddRightInvariant : ∀ {G : Type u_1} [inst : MeasurableSpace G] [inst_1 : AddCommSemigroup G]
+  {μ : Measure G} [μ.IsAddLeftInvariant], μ.IsAddRightInvariant
+@ae_map_iff : ∀ {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : Measure α}
+  {f : α → β},
+  AEMeasurable f μ →
+    ∀ {p : β → Prop}, MeasurableSet {x | p x} → ((∀ᵐ (y : β) ∂Measure.map f μ, p y) ↔ ∀ᵐ (x : α) ∂μ, p (f x))
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe.lean:25:2: error: Type mismatch
+  measurePreserving_add_right ?m.17 volume
+has type
+  MeasurePreserving (fun (x : Measure ?m.19) => x + volume) ?m.17 ?m.17
+but is expected to have type
+  MeasurePreserving (fun (x : SSZPaper.Analytic.Space) => x + a) volume volume
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe.lean:27:8: error(lean.unknownIdentifier): Unknown constant `ContDiff.sub_const`
+/home/error/Dokumente/beweise/forschung/abdeckung/dossiers/beweisversuche/T05/NamenProbe.lean:28:8: error(lean.unknownIdentifier): Unknown constant `HasCompactSupport.comp_tendsto`
+@Filter.Tendsto.add : ∀ {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : Add M] [ContinuousAdd M] {α : Type u_2}
+  {f g : α → M} {x : Filter α} {a b : M},
+  Filter.Tendsto f x (nhds a) → Filter.Tendsto g x (nhds b) → Filter.Tendsto (fun x => f x + g x) x (nhds (a + b))
+@integral_nonneg : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f : α → E}, 0 ≤ f → 0 ≤ ∫ (x : α), f x ∂μ
+@integral_mono_ae : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E},
+  Integrable f μ → Integrable g μ → f ≤ᵐ[μ] g → ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+ENDE 1

@@ -122,6 +122,11 @@ Keine Herleitung ist auch eine Abgrenzung: Einordnungs- und Deutungssätze sind 
 Eine Aussage ist nur dann `PROVEN_ANALYTIC`, wenn jeder Schritt im Manuskript steht oder eine unmittelbare
 Buchführung ist (Einsetzen, Zusammenfassen, Umstellen). Rechne zur Probe umgekehrt: Welchen Schritt müsste ein
 Lesender selbst finden? Findet er einen, ist die Aussage nicht bewiesen.
+**Der Beleg muss zum Status passen.** Bei `OPEN` nennt `beleg_mathematik` den Grund (und welche Herleitung im Manuskript
+fehlt), bei `CONDITIONAL` die Bedingung. Wird eine Aussage in der Gegenprüfung herabgestuft, ist der Beleg mitzufassen;
+`check_coverage.py` weist seit dem 10.12.2026 einen Eintrag ab, der nach der Herabstufung noch den Beleg eines geführten
+Beweises trägt. Solche Einträge werden in eigener Nacharbeit gefasst; die Fassung steht in `aenderungen` mit der
+Herkunft der Nacharbeit.
 
 **Die Achsen sind getrennt.** Der mathematische Status sagt, ob das *Manuskript* beweist; die Abdeckung sagt, ob *Lean*
 beweist. Eine im Manuskript nur behauptete Aussage (`OPEN`), für die ein exakter, kernelgeprüfter Lean-Satz existiert,

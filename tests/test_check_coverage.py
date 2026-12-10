@@ -142,6 +142,30 @@ class CheckCoverageTests(unittest.TestCase):
             cc.pruefe_einheit('DTST', self.einheiten, self.index)
         self.assertIn('NOT_APPLICABLE nur bei', str(e.exception))
 
+    def test_herabgestufte_aussage_braucht_angepassten_beleg(self):
+        """Der Beleg muss zum Status passen: Bei OPEN ist er Pflicht (warum offen), und eine in der Gegenprüfung von
+        PROVEN_ANALYTIC herabgestufte Aussage darf nicht weiter mit dem Beleg eines geführten Beweises stehen."""
+        herab = [{'feld': 'status_mathematik', 'bisher': 'PROVEN_ANALYTIC', 'jetzt': 'OPEN', 'herkunft': 'gegenpruefung/DTST.json'}]
+        self.schreibe([claim(1, status_mathematik='OPEN', beleg_mathematik='', aenderungen=herab)])
+        with self.assertRaises(SystemExit) as e:
+            cc.pruefe_einheit('DTST', self.einheiten, self.index)
+        for teil in ('beleg_mathematik fehlt', 'nach der Herabstufung nicht berichtigt'):
+            self.assertIn(teil, str(e.exception))
+        self.schreibe([claim(1, status_mathematik='OPEN', aenderungen=herab)])
+        with self.assertRaises(SystemExit) as e:
+            cc.pruefe_einheit('DTST', self.einheiten, self.index)
+        self.assertIn('nach der Herabstufung nicht berichtigt', str(e.exception))
+        self.assertNotIn('beleg_mathematik fehlt', str(e.exception))
+        berichtigt = herab + [{'feld': 'beleg_mathematik', 'bisher': 'Umformen, Zeile 1.', 'jetzt': 'Im Text nur als Ergebnis genannt.'}]
+        self.schreibe([claim(1, status_mathematik='OPEN', beleg_mathematik='Im Text nur als Ergebnis genannt.', aenderungen=berichtigt)])
+        d = cc.pruefe_einheit('DTST', self.einheiten, self.index)
+        self.assertEqual(d['claims'][0]['status_mathematik'], 'OPEN')
+        # Eine Rückstufung innerhalb derselben Gegenprüfung vor der Berichtigung des Belegs und andere Felder stören nicht.
+        anderes = [{'feld': 'beleg_mathematik', 'bisher': 'x', 'jetzt': 'y'},
+                   {'feld': 'status_mathematik', 'bisher': 'OPEN', 'jetzt': 'CONDITIONAL'}]
+        self.schreibe([claim(1, status_mathematik='CONDITIONAL', aenderungen=anderes)])
+        cc.pruefe_einheit('DTST', self.einheiten, self.index)
+
     def test_datei_in_arbeit_wird_nur_geprueft(self):
         """Eine Datei in Arbeit (claims/<Einheit>.json.wip) ist noch keine Auditdatei: Sie wird geprüft, aber es wird nichts
         geschrieben, und sie gehört nicht zu den Berichten. So blockiert ein laufender Auditor die Berichte nicht."""

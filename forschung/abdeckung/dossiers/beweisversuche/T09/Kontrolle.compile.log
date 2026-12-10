@@ -1,0 +1,47 @@
+QUELLE 3a3e4fe2d22b8aa74dceb338c511d521a48511e2b2366e3bd4076890789f1d96
+MITMODUL V01_Zeugfunktion 4b92d26b8f308783b0a0555ec9d940f1b0ef3625a44168a5581cd961c2ec0cc4
+MITMODUL V02_Struktur 81992cf3b44177ed5fe9e3ff31e3b3d8d71f9238845340247eb248c0cc01bccf
+MITMODUL V03_Monotonie_Konkavitaet 1de4c8c14c2273934f70c6d42add59d5c5fb6eae32d259a71cb5e15af091839a
+MITMODUL V04_AbstrakteReproduktion 5a94cb3e22a0af355e7984c5f2ec2fd789e1e30e1cb2d14d9e0e55f92c05983a
+MITMODUL V05_KonkreteReproduktion 042f5bdf9b2ebbcae4a837b9a53ffbf7cba59b418a9e9f3a7b503792483ee9f9
+FinitePlateauTarget : Parameters → Prop
+fun {X} => SSZPaper.InfimumWitness : {X : Type} → (X → ℝ) → ℝ → Prop
+fun {X} => SSZPaper.GlobalMinimum : {X : Type} → (X → ℝ) → X → Prop
+quarticFunctional : (p : Parameters) → ℝ → QuarticDomain p → ℝ
+affine_energy : ∀ (J H : ?m.1 → ℝ) (s t a : ℝ) (x : ?m.1),
+  J x ≠ 0 → energy J H (a * s + (1 - a) * t) x = a * energy J H s x + (1 - a) * energy J H t x
+infimum_monotone : ∀ (J H : ?m.1 → ℝ) (s t e d : ℝ),
+  (∀ (x : ?m.1), 0 < J x) →
+    s ≤ t → SSZPaper.InfimumWitness (energy J H s) e → SSZPaper.InfimumWitness (energy J H t) d → e ≤ d
+infimum_concave : ∀ (J H : ?m.1 → ℝ) (s t a e d k : ℝ),
+  (∀ (x : ?m.1), 0 < J x) →
+    0 ≤ a →
+      a ≤ 1 →
+        SSZPaper.InfimumWitness (energy J H s) e →
+          SSZPaper.InfimumWitness (energy J H t) d →
+            SSZPaper.InfimumWitness (energy J H (a * s + (1 - a) * t)) k → a * e + (1 - a) * d ≤ k
+plateau_excludes_attainment : ∀ (J H : ?m.1 → ℝ) (s t E : ℝ),
+  (∀ (x : ?m.1), 0 < J x) →
+    t < s →
+      SSZPaper.InfimumWitness (energy J H t) E →
+        SSZPaper.InfimumWitness (energy J H s) E → ¬∃ x, SSZPaper.GlobalMinimum (energy J H s) x
+plateau_from_upper_and_lower : ∀ (E : ?m.1 → ℝ) (e C : ℝ),
+  SSZPaper.InfimumWitness E e → (∀ (x : ?m.1), C ≤ E x) → e ≤ C → e = C
+concrete_energy_identity : ∀ (p : Parameters) (Q : ℝ) (u : QuarticDomain p),
+  quarticFunctional p Q u = energy (J4 p) (H4 p) (Q ^ 2) u
+concrete_plateau_no_minimum : ∀ (p : Parameters) (q Q E : ℝ),
+  0 < q →
+    q < Q →
+      SSZPaper.InfimumWitness (quarticFunctional p q) E →
+        SSZPaper.InfimumWitness (quarticFunctional p Q) E → ¬∃ u, SSZPaper.GlobalMinimum (quarticFunctional p Q) u
+infimum_witness_from_lower_bound : ∀ (E : ?m.1 → ℝ),
+  Nonempty ?m.1 → ∀ (a : ℝ), (∀ (x : ?m.1), a ≤ E x) → ∃ e ≥ a, SSZPaper.InfimumWitness E e
+quartic_positive_infimum_from_lapse : ∀ (p : Parameters),
+  Nonempty (QuarticDomain p) → (∀ Q > 0, ∃ E0 > 0, LowEnergyLapse p Q E0) → QuarticPositiveInfimumTarget p
+quartic_positive_infimum_from_morrey : ∀ (p : Parameters),
+  Nonempty (QuarticDomain p) → (∀ Q > 0, ∃ C > 0, MorreyCubeBound p Q C) → QuarticPositiveInfimumTarget p
+SSZPaper.infimum_witness_unique : ∀ (E : ?m.1 → ℝ) (e d : ℝ),
+  SSZPaper.InfimumWitness E e → SSZPaper.InfimumWitness E d → e = d
+SSZPaper.minimizer_attains_infimum : ∀ (E : ?m.1 → ℝ) (e : ℝ) (x : ?m.1),
+  SSZPaper.InfimumWitness E e → SSZPaper.GlobalMinimum E x → E x = e
+ENDE 0

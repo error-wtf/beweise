@@ -1,0 +1,38 @@
+QUELLE 408951fbbd47cb195d40b1836124cc587acc3f5648885ff89ba0fe3391746669
+MITMODUL A01_reproduktion_reduktion e79223d4161aba8e86b1ecdbaf8cf332bf7d91f67aa86bcce73040e54c896ff6
+MITMODUL A02_strikte_positivitaet 0ab0714f06a111463018750ac3dc6bcaf261a2825c96eda43169d097414da3a0
+MITMODUL A03_quartische_lapse_schranke b185c21986c815e99a5361e9afd95677013b7a5dafba950484476d03c68df408
+QuarticPositiveInfimumTarget : Parameters → Prop
+@SSZPaper.InfimumWitness : {X : Type u_1} → (X → ℝ) → ℝ → Prop
+@SSZPaper.GlobalMinimum : {X : Type u_1} → (X → ℝ) → X → Prop
+@infimum_witness_from_lower_bound : ∀ {X : Type u_1} (E : X → ℝ),
+  Nonempty X → ∀ (a : ℝ), (∀ (x : X), a ≤ E x) → ∃ e ≥ a, SSZPaper.InfimumWitness E e
+quartic_functional_positive_bound : ∀ (p : Parameters) (Q E0 : ℝ),
+  0 < Q → 0 < E0 → LowEnergyLapse p Q E0 → ∃ a > 0, ∀ (u : QuarticDomain p), a ≤ quarticFunctional p Q u
+quartic_functional_gap : ∀ (p : Parameters) (Q E0 : ℝ),
+  LowEnergyLapse p Q E0 → ∀ (u : QuarticDomain p), min E0 (mstar p * Q / 4) ≤ quarticFunctional p Q u
+quartic_positive_infimum_from_lapse : ∀ (p : Parameters),
+  Nonempty (QuarticDomain p) → (∀ Q > 0, ∃ E0 > 0, LowEnergyLapse p Q E0) → QuarticPositiveInfimumTarget p
+quartic_positive_infimum_from_morrey : ∀ (p : Parameters),
+  Nonempty (QuarticDomain p) → (∀ Q > 0, ∃ C > 0, MorreyCubeBound p Q C) → QuarticPositiveInfimumTarget p
+gravity_energy_lower_of_lapse : ∀ (p : Parameters) (d Q : ℝ) (f : MatterProfile) (y : SegmentProfile),
+  GravityAdmissible p f y →
+    0 < d → (∀ᵐ (x : Space), d ≤ Real.exp (y.y x)) → mstar p * d * Q + matterT f + W2 p y ≤ gravityEnergy p Q f y
+gravity_energy_strict_positive : ∀ (p : Parameters) (Q : ℝ),
+  0 < Q → ∀ (f : MatterProfile) (y : SegmentProfile), GravityAdmissible p f y → 0 < gravityEnergy p Q f y
+W4_nonnegative : ∀ (p : Parameters) (y : SegmentProfile), 0 ≤ W4 p y
+matterT_nonnegative : ∀ (f : MatterProfile), 0 ≤ matterT f
+morrey_cube_yields_lapse : ∀ (p : Parameters) (Q C : ℝ),
+  0 < C → MorreyCubeBound p Q C → LowEnergyLapse p Q (1 / (8 * C))
+LowEnergyLapse : Parameters → ℝ → ℝ → Prop
+MorreyCubeBound : Parameters → ℝ → ℝ → Prop
+QuarticDomain : Parameters → Type
+quarticFunctional : (p : Parameters) → ℝ → QuarticDomain p → ℝ
+flatToQuartic : (p : Parameters) → FlatDomain p → QuarticDomain p
+mstar_positive : ∀ (p : Parameters), 0 < mstar p
+SSZPaper.charge_lower_bound : ∀ (Q I m : ℝ), 0 < I → m * Q ≤ SSZPaper.chargeTerm Q I + m ^ 2 * I
+@SSZPaper.Plateau.plateau_from_upper_and_lower : ∀ {X : Type u_1} (E : X → ℝ) (e C : ℝ),
+  SSZPaper.InfimumWitness E e → (∀ (x : X), C ≤ E x) → e ≤ C → e = C
+@SSZPaper.minimizing_sequence_from_witness : ∀ {X : Type u_1} (E : X → ℝ) (e : ℝ),
+  SSZPaper.InfimumWitness E e → ∃ seq, MinimizingSequence E e seq
+ENDE 0

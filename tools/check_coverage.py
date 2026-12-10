@@ -220,8 +220,15 @@ def pruefe_einheit(einheit, einheiten, index, definitionen=None, pfad=None):
         pf(isinstance(c.get('lean'), list), f'{c.get("id")}: lean muss eine Liste sein (leer ohne Bezug)')
         pf(bool(c.get('aussage', '').strip()), f'{c.get("id")}: aussage fehlt')
         pf(bool(c.get('zitat', '').strip()), f'{c.get("id")}: zitat fehlt')
-        if c.get('status_mathematik') in {'PROVEN_ANALYTIC', 'REFUTED', 'CONDITIONAL'}:
+        if c.get('status_mathematik') in {'PROVEN_ANALYTIC', 'REFUTED', 'CONDITIONAL', 'OPEN'}:
             pf(bool(c.get('beleg_mathematik', '').strip()), f'{c.get("id")}: beleg_mathematik fehlt')
+        # Eine von PROVEN_ANALYTIC herabgestufte Aussage darf im Beleg nicht weiter als im Manuskript geführt stehen
+        # (Leitfaden: bei CONDITIONAL die Bedingung, bei OPEN der Grund). Ohne berichtigten Beleg widerspricht der Eintrag sich selbst.
+        aenderungen = [a for a in c.get('aenderungen') or [] if isinstance(a, dict)]
+        if any(a.get('feld') == 'status_mathematik' and a.get('bisher') == 'PROVEN_ANALYTIC' and a.get('jetzt') != 'PROVEN_ANALYTIC'
+               for a in aenderungen):
+            pf(any(a.get('feld') == 'beleg_mathematik' for a in aenderungen),
+               f'{c.get("id")}: beleg_mathematik nach der Herabstufung nicht berichtigt')
         if c['abdeckung'] in {'PARTIALLY_FORMALIZED', 'NOT_FORMALIZED'}:
             pf(bool(c.get('luecke', '').strip()), f'{c.get("id")}: luecke fehlt')
         if c.get('status_physik') not in {'NOT_APPLICABLE', 'UNTESTED'}:

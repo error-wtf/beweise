@@ -235,10 +235,12 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D025-C066** (CLAIM, OPEN, NOT_FORMALIZED): Integralwert ∫_0^1 u(1−u) du = 1/6; er trägt die untere Schranke b²/3 ≤ ∂_qK_q des Satzes D025-C020 und die Stabilitätsschranke D025-C021.
   - Lücke: Das bestimmte Integral (Polynomintegration auf [0,1]) in Lean beweisen.
 
-## D034 – TOA V0.1 – Synthese (TeX) (63)
+## D034 – TOA V0.1 – Synthese (TeX) (64)
 
 - **D034-C001** (CLAIM, OPEN, NOT_FORMALIZED): Statuserklärung der Synthese: Sie enthält nur Synthese und neue bedingte Sätze; keine hergeleitete TOA, keine empirische Bestätigung, keine Prioritätsprüfung; V13 fehlt; Kontinuumsmodelle sind keine fundamentalen Axiome; und es gibt keinen erfolgreichen Lean-/Nanoda-Replay (im Umfang dieser Synthese).
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Für eine Formalisierung müssten die beteiligten Objekte in Lean definiert und die Aussage in gleicher Stärke als kernelgeprüfter Satz geführt werden.
+- **D034-C008** (CLAIM, OPEN, NOT_FORMALIZED): Meta-Aussage über den Prüfstand: Der Plateausatz aus V5 ist nicht kernelverifiziert.
+  - Lücke: Zur Entscheidung müsste der gemeinte V5-Plateausatz identifiziert und gegen die Plateau-Sätze des Replays abgeglichen werden; die Synthese selbst hat keine Lean-Gruppe.
 - **D034-C021** (CLAIM, OPEN, NOT_FORMALIZED): Die fünf Core-Annahmen (Phase, goldene Entfaltung, relative Segmentierung, Resonanz, Licht als Observable) samt ihren Deutungen in Frequenz-, Wachstums- und Interferenzarbeit sind Hypothesen, keine bewiesene Physik.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Für eine Formalisierung müssten die beteiligten Objekte in Lean definiert und die Aussage in gleicher Stärke als kernelgeprüfter Satz geführt werden.
 - **D034-C023** (CLAIM, OPEN, NOT_FORMALIZED): Drei Ausschlüsse: Die Vierzyklus-Rückkehr des Labels ist keine Rückkehr eines Maßstabs; das Label allein trägt keine streng monotone Zeitfunktion; der Ereignisindex liefert weder Sekunden noch Lichtgeschwindigkeit.
@@ -267,19 +269,19 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
 - **D034-C043** (CLAIM, OPEN, NOT_FORMALIZED): Die Spalten k_i = (1, n_i) sind Nullvektoren der Referenzform; A mit A e_i = e_{i+1 mod 4} ist eine ungerade Permutation mit A^T L A = L; U = phi*A erfüllt U^T L U = phi^2 L.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
-- **D034-C045** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Klassifikation des positiven Labelkegels: Jede invertierbare lineare Abbildung M mit M K = K und M^T L M = L (K = R^4_{>= 0}) ist eine Koordinatenpermutation; die Automorphismengruppe besteht exakt aus den 24 Permutationen.
+- **D034-C045** (THEOREM, OPEN, NOT_FORMALIZED): Klassifikation des positiven Labelkegels: Jede invertierbare lineare Abbildung M mit M K = K und M^T L M = L (K = R^4_{>= 0}) ist eine Koordinatenpermutation; die Automorphismengruppe besteht exakt aus den 24 Permutationen.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
-- **D034-C046** (PROPOSITION, PROVEN_ANALYTIC, NOT_FORMALIZED): Von den 24 Permutationen sind 12 eigentlich und zeitorientierungserhaltend (die gemeinsame Komponente s ist invariant), 12 sind uneigentlich.
+- **D034-C046** (PROPOSITION, CONDITIONAL, NOT_FORMALIZED): Von den 24 Permutationen sind 12 eigentlich und zeitorientierungserhaltend (die gemeinsame Komponente s ist invariant), 12 sind uneigentlich.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
-- **D034-C047** (COROLLARY, PROVEN_ANALYTIC, NOT_FORMALIZED): Die konforme Variante: M^T L M = lambda^2 L mit M K = K liefert M = lambda * P_pi mit lambda > 0.
+- **D034-C047** (COROLLARY, CONDITIONAL, NOT_FORMALIZED): Die konforme Variante: M^T L M = lambda^2 L mit M K = K liefert M = lambda * P_pi mit lambda > 0.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
-- **D034-C048** (COROLLARY, PROVEN_ANALYTIC, NOT_FORMALIZED): Folgerung: Es gibt keine kontinuierlichen Boosts innerhalb der kegelerhaltenden Lorentzabbildungen; ein nichttrivialer Boost kann die positiven Labelanteile nicht auf allen Zuständen bijektiv erhalten.
+- **D034-C048** (COROLLARY, CONDITIONAL, NOT_FORMALIZED): Folgerung: Es gibt keine kontinuierlichen Boosts innerhalb der kegelerhaltenden Lorentzabbildungen; ein nichttrivialer Boost kann die positiven Labelanteile nicht auf allen Zuständen bijektiv erhalten.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
 - **D034-C049** (PROPOSITION, OPEN, NOT_FORMALIZED): Reversible Kegelkoordinaten: Mit Bx = (s, r), N = (n_0,...,n_3), N*1 = 0, N N^T = (4/3) I_3 gilt für beliebige s, r die Umkehrformel x_i = s/4 + (3/4) n_i*r und die Normalform Q(x) = x^T L x = |r|^2 - s^2.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
 - **D034-C050** (CLAIM, OPEN, NOT_FORMALIZED): Der vollständige Zukunftskegel s >= |r| enthält den Labelkegel strikt; bei s = 1 ist der positive Querschnitt ein Tetraeder und der volle Kegelquerschnitt eine Kugel; r = -n_0 liefert x = (-1/2, 1/2, 1/2, 1/2), null aber nicht positiv.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
-- **D034-C055** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): theta/pi ist irrational: Wäre theta/pi rational, wäre 2 cos(theta) eine rationale algebraische ganze Zahl, also ganzzahlig; mit cos(theta) = 3/5 ist 2 cos(theta) = 6/5, Widerspruch.
+- **D034-C055** (CLAIM, OPEN, NOT_FORMALIZED): theta/pi ist irrational: Wäre theta/pi rational, wäre 2 cos(theta) eine rationale algebraische ganze Zahl, also ganzzahlig; mit cos(theta) = 3/5 ist 2 cos(theta) = 6/5, Widerspruch.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
 - **D034-C056** (CLAIM, OPEN, NOT_FORMALIZED): Dichtekette: Die Potenzen von R_x sind dicht im Rotationskreis um diese Achse; Konjugation mit A liefert einen zweiten Kreis um die orthogonale Achse; beide Kreise erzeugen über Euler-Zerlegung SO(3) in der abgeschlossenen Gruppe; A erweitert auf O(3); die eigentlichen Operationen genügen für Dichtheit in SO(3).
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Ein formaler Beweis müsste die Aussage in gleicher Stärke (Objekte, Voraussetzungen, Behauptung) in Lean führen und kernelgeprüft sein.
@@ -938,6 +940,80 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
   - Lean-Bezug: `CarmenCore.v15_boost_interval` (PART); `CarmenCore.v15_boost_comp` (PART); `CarmenCore.v15_boost_inverse` (PART); `CarmenCore.v15_boost_null` (PART); `CarmenCore.v15_scale_interval` (PART); `CarmenCore.v15_weighted_pullback` (PART); `CarmenCore.v15_weighted_roundtrip` (PART); `CarmenCore.v15_weighted_mass` (PART); `CarmenCore.v15_weighted_invariant` (PART); `CarmenCore.v15_cocycle` (PART); `CarmenCore.v15_tetra_third_norm` (PART); `CarmenCore.v15_tetra_fourth_norm` (PART)
 - **D077-C065** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die kontinuierlichen Mass- und Tensorbeweise sind im Kapitel analytisch ausgeschrieben, aber noch nicht vollstaendig in Lean implementiert.
   - Lücke: Fehlende Objekte: Borelmasse auf S_u, Bildmasse, Momententensoren M_k, Erzeugendenfunktion I_mu, Stone-Weierstraesz-Argument.
+
+## D078 – V14 – Kapitel Rapiditätskarte (TeX) (31)
+
+- **D078-C003** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Ein vollständiger Lorentz-Boost ist invertierbar; erst die Projektion auf ausgewählte Observablen kann Informationen verwerfen.
+  - Lücke: Invertierbarkeit eines vollständigen (vierdimensionalen) Lorentz-Boosts und die allgemeine Aussage über informationsverwerfende Projektionen formalisieren; Lean enthält nur das 1+1-Boost-Inverse und Einzelinstanzen nichtinjektiver Projektionen.
+  - Lean-Bezug: `CarmenCore.v15_boost_inverse` (WEAKER); `CarmenCore.chart_even_noninjective` (WEAKER)
+- **D078-C006** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Potenzreihe von G enthält alle geraden Potenzen von β, die von H alle ungeraden Potenzen, jeweils mit Koeffizient eins (geometrische Entwicklung von 1/(1−β²) bzw. β/(1−β²)).
+  - Lücke: Die unendlichen Reihen mit Koeffizientenfolge (Eins an allen geraden bzw. ungeraden Stellen) samt Konvergenz für |β| < 1 formalisieren; die Reihe von H fehlt in Lean vollständig.
+  - Lean-Bezug: `CarmenCore.chartGeom` (DEFINITION_ONLY); `CarmenCore.chart_geom_finite_remainder` (PART)
+- **D078-C010** (CLAIM, OPEN, NOT_FORMALIZED): Ausschlusssatz: Die Identität G² − H² = G ist ein algebraisches Konsistenzkriterium nur für normierte ideale Laufzeiten; sie gilt nicht ohne Normierung für beliebige Eigenlaufzeiten. Für diese werden unten zwei unabhängige Größen rekonstruiert.
+  - Lücke: Skalierte Eigenlaufzeiten (Faktor D ≠ 1) formalisieren und die Nichtgültigkeit von G² − H² = G ohne Normierung als Satz führen.
+- **D078-C012** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Isotrope Reihe (eq:v14I): I(β) = (1/2)·∫_{−1}^{1} dx/(1−βx) = ∫₀¹ dx/(1−β²x²) = Σ_{k≥0} β^{2k}/(2k+1) = artanh β/β für β ≠ 0, mit stetiger Ergänzung I(0) = 1. Die Paarung x,−x liefert die zweite Darstellung; auf |β| ≤ r < 1 konvergiert die geometrische Entwicklung gleichmäßig und absolut, daher ist gliedweise Integration zulässig; die Stammfunktion liefert die geschlossene Form, der stetige Grenzwert folgt aus dem Integral.
+  - Lücke: Das Integral, die geometrische Reihe mit gleichmäßiger Konvergenz, die gliedweise Integration und die Identifikation mit artanh formalisieren; Lean enthält bisher nur die geschlossene Form als Definition.
+  - Lean-Bezug: `CarmenCore.chartIsotropic` (DEFINITION_ONLY); `CarmenCore.chartEta` (DEFINITION_ONLY)
+- **D078-C013** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Volterra-Integralformel (erste Formel von eq:v14volterra): I(β) = (1/β)·∫₀^β G(u) du; bei β = 0 wird die Formel durch G(0) fortgesetzt.
+  - Lücke: I als Integral über G definieren, die Substitution mit orientierten Integralen und die Fortsetzung bei β = 0 formalisieren; die Lean-Gruppe formalisiert keine Integrale.
+- **D078-C015** (EXAMPLE, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Die Koeffizienten 1/(2k+1) der I-Reihe (etwa das „kleine Drittel“ 1/3) entstehen allein durch gliedweise Integration der Terme β^{2k} der G-Reihe und müssen nicht zusätzlich angepasst werden; dasselbe gilt für 1/5, 1/7, …
+  - Lücke: Den Zusammenhang „Integration des Terms β^{2k} erzeugt den Koeffizienten 1/(2k+1)“ an den Reihen selbst formalisieren.
+  - Lean-Bezug: `CarmenCore.chart_coeff_roundtrip` (PART); `CarmenCore.chart_coeff_inverse` (PART)
+- **D078-C016** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Allgemeiner Brückensatz: Für stetiges F auf (−1,1) und 𝒱 F(b) := ∫₀¹ F(bx)dx gilt b·𝒱 F(b) = ∫₀^b F(u)du und (b·𝒱 F)' = F; umgekehrt gilt 𝒱[(b·J)'] = J für stetiges J mit b·J(b) stetig differenzierbar, denn die Integrationskonstante bei null ist null.
+  - Lücke: Den Volterra-Operator auf stetigen Funktionen, die Substitution und die Umkehrung formalisieren; die Gruppe enthält keine Integraldefinition.
+- **D078-C017** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Auf geraden analytischen Funktionen ist die Koeffizientenabbildung Σ a_k·b^{2k} ⟷ Σ (a_k/(2k+1))·b^{2k} bijektiv, und der Konvergenzradius bleibt erhalten, da (2k+1)^{1/(2k)} → 1.
+  - Lücke: Bijektivität auf der Funktionsebene (analytische gerade Funktionen, Konvergenzradien, Cauchy–Hadamard) formalisieren.
+  - Lean-Bezug: `CarmenCore.chart_coeff_inverse` (PART); `CarmenCore.chart_coeff_roundtrip` (PART)
+- **D078-C018** (COUNTERMODEL, OPEN, NOT_FORMALIZED): Ausschluss/Gegenmodell zur gleichmäßigen Stabilität: Die Inversion des Brückenmaps ist nicht gleichmäßig stabil gegen beliebige Messfehler in Funktionswerten; Differentiation verstärkt hochfrequente Störungen. Beispielserie J_n(b) = cos(nb)/n mit kleiner Supremumsnorm auf [−r,r], aber (b·J_n)' = cos(nb)/n − b·sin(nb) bleibt für r > 0 im Allgemeinen nicht klein. Exakte Invertierbarkeit und robuste numerische Inversion sind verschiedene Eigenschaften.
+  - Lücke: Supremumsnormen von J_n und eine untere Schranke für die Ableitung formalisieren.
+- **D078-C020** (THEOREM, OPEN, NOT_FORMALIZED): Erste exakte Identität der endlichen Abschnitte: (b·I_n)' = G_n (gliedweise Differentiation der endlichen Summe).
+  - Lücke: Die Ableitung endlicher Potenzsummen (Term-für-Term-Differentiation von chartSeries) formalisieren.
+- **D078-C022** (THEOREM, OPEN, NOT_FORMALIZED): Fehlerschranken (eq:v14error) ohne asymptotische Vernachlässigung: für |b| < 1 gilt 0 ≤ I − I_n ≤ b^{2n}/((2n+1)(1−b²)) und G − G_n = b^{2n}/(1−b²).
+  - Lücke: Restreihen und die Schrankenformel formalisieren; Lean enthält nur die endliche Identität chart_geom_finite_remainder.
+- **D078-C027** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Restliche Umformungen der Karte (eq:v14chart): β = tanh η und η = (1/2)·log R.
+  - Lücke: Die tanh- und log-Umformungen (β = tanh η, η = ½·log R) als eigene Sätze formalisieren.
+  - Lean-Bezug: `CarmenCore.chart_eta_exp_ratio` (PART); `CarmenCore.chart_inverse_ratio` (PART)
+- **D078-C028** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Cayley-Karte bildet (−1,1) bijektiv auf (0,∞) ab.
+  - Lücke: Die vier Bestandteile zu einem Bijektivitätssatz über chartRatio zwischen (−1,1) und (0,∞) zusammenführen (Function.Bijective).
+  - Lean-Bezug: `CarmenCore.chart_ratio_positive` (PART); `CarmenCore.chart_inverse_sublight` (PART); `CarmenCore.chart_inverse_ratio` (PART); `CarmenCore.chart_ratio_inverse` (PART)
+- **D078-C034** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Mit z = β² und J(z) = Σ_{k≥0} z^k/(2k+1) auf 0 ≤ z < 1 gilt J'(z) = Σ_{k≥1} k·z^{k−1}/(2k+1) ≥ 1/3; die Reihe ist auf kompakten Teilintervallen differenzierbar.
+  - Lücke: Die Reihe J, gleichmäßige Konvergenz auf kompakten Teilintervallen, gliedweise Differentiation und die Schranke J' ≥ 1/3 formalisieren.
+- **D078-C035** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Aus J' ≥ 1/3 (C034) und J(z) → ∞ bei z ↑ 1 (der Logarithmus in eq:v14I) folgt: J : [0,1) → [1,∞) ist streng monoton bijektiv; damit bestimmt I den Betrag |β| eindeutig.
+  - Lücke: Monotonie, Unbeschränktheit und Bijektion von J samt der eindeutigen Betragsrekonstruktion formalisieren; die Lean-Gruppe hat dazu keinen Satz.
+- **D078-C036** (CLAIM, OPEN, NOT_FORMALIZED): Rekonstruktionsrezept: Bei I = 1 ist β = 0; sonst liefert Bisektion in z die eindeutige positive Wurzel; ein separates Vorzeichen σ oder der gerichtete Anteil H ergibt β = σ·√z.
+  - Lücke: Die Bisektionsinversion und die Vorzeichenergänzung aus H formalisieren (H ist als chartOdd verfügbar, die Kombination fehlt).
+- **D078-C037** (THEOREM, OPEN, NOT_FORMALIZED): Neuer Stabilitätssatz: Für zwei zulässige Werte I₁, I₂ folgt aus dem Mittelwertsatz |β₁² − β₂²| ≤ 3·|I₁ − I₂| und ||β₁| − |β₂||| ≤ √(3·|I₁ − I₂|).
+  - Lücke: Die Inverse von J samt Ableitungsschranke und die Wurzelabschätzung formalisieren.
+- **D078-C038** (CLAIM, OPEN, NOT_FORMALIZED): Fern von null ist die zweite Abschätzung durch Division der ersten durch |β₁| + |β₂| verbesserbar; in Ruhe ist I − 1 = β²/3 + O(β⁴) — die quadratische Empfindlichkeit erklärt, weshalb Richtung und kleine Geschwindigkeiten aus I allein schwer abzulesen sind.
+  - Lücke: Die Divisionsverbesserung und das Restglied I − 1 = β²/3 + O(β⁴) formalisieren.
+- **D078-C041** (THEOREM, OPEN, PARTIALLY_FORMALIZED): I_rel ist invariant unter gemeinsamen Lorentztransformationen: (ΛU)·(ΛV) = U·V, also bleibt I_rel unverändert; eine Transformation nur eines der beiden Vektoren ändert im Allgemeinen Γ.
+  - Lücke: Vierdimensionale Lorentztransformationen und die Invarianz des Skalarprodukts formalisieren; zusätzlich die generische Γ-Änderung bei Ein-Vektor-Transformation.
+  - Lean-Bezug: `CarmenCore.chart_pair_invariant` (PART)
+- **D078-C042** (CLAIM, OPEN, NOT_FORMALIZED): Ausschlusssatz: Der skalare Relativabstand ist keine Rekonstruktion beider Vierervektoren, eines Beobachtertetrads oder einer Wigner-Rotation; die vorzeichenbehaftete Rapidität erfordert eine orientierte kollineare Achse; bei beliebigen Boostrichtungen ist die skalare Addition von Rapiditäten nicht zulässig.
+  - Lücke: Nicht-Rekonstruierbarkeit aus dem Skalar (Richtungsfreiheit) und Nichtadditivität bei nichtkollinearen Boosts (Wigner-Rotation) formalisieren.
+- **D078-C044** (THEOREM, OPEN, NOT_FORMALIZED): Dopplerfaktor: Die gemessenen Frequenzen sind proportional zu −U·k bzw. −V·k; im Ruhesystem von U gilt mit x = e·n: d(x) = ν_V/ν_U = Γ·(1 − b·x).
+  - Lücke: Vierervektoren, Nullvektoren und die Frequenzmessung −U·k formalisieren.
+- **D078-C045** (THEOREM, OPEN, NOT_FORMALIZED): Doppler-Mittelwerte (eq:v14doppler): Für eine im Ruhesystem von U isotrope Stichprobe von Nullrichtungen gilt exakt ⟨d⟩_U = Γ, ⟨d⁻¹⟩_U = I(b)/Γ und ⟨d⟩_U·⟨d⁻¹⟩_U = I(b).
+  - Lücke: Erwartungswerte über die uniforme Richtungsverteilung und ihre Verbindung zu I(b) formalisieren.
+- **D078-C046** (CLAIM, OPEN, NOT_FORMALIZED): d⁻¹ ist für jedes einzelne Signal der Kehrwert; die beiden gemittelten Faktoren ⟨d⟩_U und ⟨d⁻¹⟩_U sind dagegen nicht allgemein reziprok zueinander.
+  - Lücke: Die Nichtreziprozität der Mittel formalisieren (etwa I(b) ≠ 1 für b ≠ 0).
+- **D078-C050** (CLAIM, OPEN, NOT_FORMALIZED): Identifizierbarkeit: Ohne unabhängig bestimmtes T0 ist nur die gemeinsame Skala h, nicht D einzeln identifizierbar.
+  - Lücke: Die Skalendegenerierung (D, T0) ↦ (kD, T0/k) als Nichtidentifizierbarkeit formalisieren.
+- **D078-C052** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die normierte Darstellung kann mit η oder R anstelle von β verlustfrei gespeichert werden, sofern h erhalten bleibt.
+  - Lücke: Verlustfreiheit als Injektivität von chartEta und chartRatio auf (−1,1) bei erhaltener Skala h formalisieren.
+  - Lean-Bezug: `CarmenCore.chart_ratio_inverse` (PART); `CarmenCore.chart_inverse_ratio` (PART)
+- **D078-C054** (THEOREM, OPEN, NOT_FORMALIZED): Die Taylor-Koeffizienten von E und O sind genau die geraden bzw. ungeraden Momente von μ; die volle Funktion E identifiziert die Verteilung von |x| (bzw. von x²).
+  - Lücke: Momentenentwicklungen und die Identifikation der Verteilung von x² aus E formalisieren.
+- **D078-C055** (THEOREM, OPEN, NOT_FORMALIZED): Die volle Funktionspaarung (E, O) identifiziert μ: Sind alle Momente zweier endlicher Wahrscheinlichkeitsmaße auf [−1,1] gleich, stimmen ihre Integrale gegen alle Polynome überein; durch gleichmäßige Polynomapproximation gilt dies gegen alle stetigen Funktionen, und daher sind die Maße gleich.
+  - Lücke: Maßtheoretisches Rahmenwerk (endliche Maße auf [−1,1], Momentenfolge, Weierstraß-Approximation, Eindeutigkeit) formalisieren.
+- **D078-C056** (CLAIM, OPEN, NOT_FORMALIZED): Ausschluss: Die Identifizierbarkeit gilt für ideal vollständige Daten; endliche, verrauschte Messungen genügen im Allgemeinen nicht.
+  - Lücke: Nicht-Identifizierbarkeit aus endlichen verrauschten Daten formalisieren (etwa Nichtgleichmäßigkeit der Recovery-Abbildung).
+- **D078-C057** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Die Volterra-Transformation lässt sich auf E anwenden: Mit dem gleichmäßigen Mittel über s ∈ [0,1] gilt 𝒱 E(t) = ∫∫₀¹ ds dμ(x)/(1−t²s²x²) = ∫ I(t·x) dμ(x); der Hauptsatz stellt E aus dieser Funktion wieder her.
+  - Lücke: Den Volterra-Operator auf Verteilungen (Doppelintegral, Vertauschungssatz) und die Wiederherstellung von E formalisieren.
+- **D078-C058** (CLAIM, OPEN, NOT_FORMALIZED): Die Erweiterung erklärt, in welchem idealisierten Sinn ein ganzer Messfunktionsverlauf mehr Information als eine einzelne Zahl transportiert; eine feste eindimensionale Projektion bestimmt keine allgemeine dreidimensionale Richtungsverteilung.
+  - Lücke: Die Nichtbestimmtheit einer 3D-Verteilung durch eine feste 1D-Projektion formalisieren.
+- **D078-C062** (CONJECTURE, OPEN, NOT_FORMALIZED): Offene Registrierung: Nicht bewiesen ist, dass Carmens vier strukturelle Phasen eine gleichmäßige Richtungsverteilung, eine bestimmte Transferdynamik oder eine physikalische Uhrenrate erzeugen; insbesondere wird die SR-Definition Γ = −U·V/c² nicht als Herleitung einer emergenten Metrik ausgegeben, und die Lorentzgeometrie ist hier die klar gekennzeichnete Referenz.
+  - Lücke: Das vier-Phasen-Modell samt den drei behaupteten Erzeugungseigenschaften (Richtungsverteilung, Transferdynamik, Uhrenrate) formalisieren, um die Lücke angriffbar zu machen.
 
 ## D079 – V23 – Intrinsic Phase Binding (TeX) (33)
 

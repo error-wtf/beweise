@@ -1,6 +1,6 @@
 # Blocker
 
-Stand 2026-12-10T11:28:01Z.
+Stand 2026-12-10T19:51:10Z.
 
 | ID | Was | Warum blockiert | Wer kann lösen | Zustand |
 |---|---|---|---|---|
@@ -10,3 +10,5 @@ Stand 2026-12-10T11:28:01Z.
 | BL-04 | `/home/error/physics/P0_MAGNETISCH_20261203` und `/home/error/physics/primzahl-und-statischer-strom.20261204` (je `root:root`, Modus 700; Inhalt unbekannt) sowie 36 root-eigene Einträge in `P0_CHARAKTERISTIK_20261203`, `P0_GEOMETRIE_20261203` | Lag nicht in den Wurzeln des ersten Reparaturlaufs; `error` hat kein `sudo` | Lino Casu: `cd /home/error/Dokumente && sudo bash fix_research_permissions.sh --dry-run`, dann `--apply`, dann `--verify` | offen; betrifft USR-03 |
 | BL-05 | `/mnt/data`: 12 nicht betretbare Einträge, 319 root-eigene von 319 Dateien | Außerhalb der zulässigen Wurzeln des Skripts (`/home/error/<Name>`); Zugehörigkeit zum Forschungsauftrag beim Nutzer zu klären | Lino Casu | offen; betrifft USR-04 |
 | BL-06 | ~~„Geometric Correction-Series Derivation of the Sagnac Effect“ (genannter Original-Titel)~~ | Unter diesem Titel keine Datei auffindbar; nur `Sagnac.pdf` vorhanden | Lino Casu | **behoben** am 10.12.2026: Der Titel ist die vorhandene `Sagnac.pdf` (gedruckt: „A Geometric Correction-Series Derivation of the Sagnac Return-Time Difference“); siehe `forschung/abdeckung/ORIGINALPAPIER_REGISTER.md` |
+| BL-07 | ~~Modellkontingent des Anbieters erschöpft~~: 21 gleichzeitige Arbeiter um 14:29 UTC gestoppt („Weekly/Monthly Limit Exhausted“) | Zu hohe Parallelität | Anbieter (Reset 19:27:44 UTC) | **behoben** durch den Reset; Folgen beseitigt: Protokolle der Beweisversuche neu übersetzt, Belege nachgepflegt; seitdem höchstens sechs Arbeiter gleichzeitig; Dossiers T03, T06, T07, T09 ohne Text, T05 und T08 ungeprüft (siehe QUEUE) |
+| BL-08 | Automation BINGSI² pausiert | Eigene Regel der Automation (vier Läufe ohne ausführbare Einheit, `consecutive_idle` 4) | Lino Casu | pausiert am 10.12.2026, 19:37 UTC mit CronPauseSelf; läuft nach Fortsetzen durch den Nutzer; Entscheidungen des Nutzers stehen in /home/error/BINGSI2_EXECUTION/state/state.json |
