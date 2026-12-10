@@ -1,0 +1,53 @@
+theorem CarmenCore.factorization_rectangle :
+  forall {ι κ : Type 0} (D : ι → κ → Real),
+  Exists
+      (fun (a : ι → Real) =>
+      Exists (fun (b : κ → Real) => forall (i : ι) (j : κ), Eq (D i j) (HMul.hMul (a i) (b j)))) →
+  (forall (i k : ι) (j l : κ),
+  Eq (HMul.hMul (D i j) (D k l)) (HMul.hMul (D i l) (D k j))) :=
+  _
+
+theorem CarmenCore.factorization_unique_normalized :
+  forall {ι κ : Type 0} (i0 : ι) (a a' : ι → Real) (b b' : κ → Real) (j0 : κ),
+  Eq (a i0) (OfNat.ofNat 1) → Eq (a' i0) (OfNat.ofNat 1) → Ne (b j0) (OfNat.ofNat 0) → (forall (i : ι) (j : κ),
+    Eq (HMul.hMul (a i) (b j)) (HMul.hMul (a' i) (b' j))) →
+  And (Eq a a') (Eq b b') :=
+  _
+
+theorem CarmenCore.factors_not_identified :
+  And (Eq (CarmenCore.totalRate (OfNat.ofNat 1) (OfNat.ofNat 2)) (CarmenCore.totalRate (OfNat.ofNat 2) (OfNat.ofNat 1)))
+    (Ne (OfNat.ofNat 1) (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.rank_one_rectangle (a b c d : Real) :
+  Eq (HMul.hMul (HMul.hMul a c) (HMul.hMul b d)) (HMul.hMul (HMul.hMul a d) (HMul.hMul b c)) :=
+  _
+
+theorem CarmenCore.rectangle_factorization :
+  forall {ι κ : Type 0} (i0 : ι) (j0 : κ) (D : ι → κ → Real),
+  Ne (D i0 j0) (OfNat.ofNat 0) → (forall (i : ι) (j : κ),
+    Eq (HMul.hMul (D i j) (D i0 j0)) (HMul.hMul (D i j0) (D i0 j))) →
+  Exists
+    (fun (a : ι → Real) =>
+    Exists (fun (b : κ → Real) => forall (i : ι) (j : κ), Eq (D i j) (HMul.hMul (a i) (b j)))) :=
+  _
+
+theorem CarmenCore.totalRate.eq_1 (i o : Real) :
+  Eq (CarmenCore.totalRate i o) (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul i o)) :=
+  _
+
+theorem CarmenCore.total_rate_degeneracy (i o k : Real) (hi : Ne i (OfNat.ofNat 0)) (ho : Ne o (OfNat.ofNat 0))
+  (hk : Ne k (OfNat.ofNat 0)) :
+  Eq (CarmenCore.totalRate (HMul.hMul k i) (HDiv.hDiv o k)) (CarmenCore.totalRate i o) :=
+  _
+
+theorem CarmenCore.total_rate_factor (i o : Real) (hi : Ne i (OfNat.ofNat 0)) (ho : Ne o (OfNat.ofNat 0)) :
+  Eq (CarmenCore.totalRate i o) (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) i) (HDiv.hDiv (OfNat.ofNat 1) o)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

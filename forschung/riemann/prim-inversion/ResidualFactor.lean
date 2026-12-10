@@ -53,7 +53,7 @@ theorem choose_sub_two_le {i j : ℕ} (hi : 2 ≤ i) (hj : 2 ≤ j) :
 theorem residualCoeff_nonneg (i j : ℕ) : 0 ≤ residualCoeff i j := by
   unfold residualCoeff
   by_cases h : 0 < i ∧ 0 < j
-  · rw [if_pos h, transportCoeff_choose h.1 h.2]
+  · rw [ite_eq_left h, transportCoeff_choose h.1 h.2]
     have hle : transportCoeff (i - 1) (j - 1) ≤ (Nat.choose (i + j - 2) (i - 1) : ℤ) := by
       by_cases hi : i = 1
       · subst hi
@@ -67,27 +67,27 @@ theorem residualCoeff_nonneg (i j : ℕ) : 0 ≤ residualCoeff i j := by
           simp only [show i - 1 + (j - 1) - 2 = i + j - 4 by omega, show i - 1 - 1 = i - 2 by omega]
           exact_mod_cast hb
     omega
-  · rw [if_neg h]; unfold transportCoeff; split_ifs <;> simp
+  · rw [ite_eq_right h]; unfold transportCoeff; split_ifs <;> simp
 
 theorem residualCoeff_const : residualCoeff 0 0 = 1 := by
   unfold residualCoeff; simp [transportCoeff_origin]
 
 theorem residualCoeff_one_one : residualCoeff 1 1 = 0 := by
   unfold residualCoeff
-  rw [if_pos (by norm_num), transportCoeff_choose (by norm_num) (by norm_num), transportCoeff_origin]
+  rw [ite_eq_left (by norm_num), transportCoeff_choose (by norm_num) (by norm_num), transportCoeff_origin]
   norm_num
 
 theorem residualCoeff_unit (j : ℕ) (hj : 2 ≤ j) : residualCoeff 1 j = 1 := by
   unfold residualCoeff
   have hpos : 0 < j := by omega
   have hne : j - 1 ≠ 0 := by omega
-  simp [residualCoeff, transportCoeff, hpos, hne]
+  simp [transportCoeff, hpos, hne]
 
 theorem residualCoeff_zero_mixed (i j : ℕ) (h : i = 0 ∧ j ≠ 0 ∨ j = 0 ∧ i ≠ 0) : residualCoeff i j = 0 := by
   unfold residualCoeff
   rcases h with ⟨hi, hj⟩ | ⟨hj, hi⟩
-  · rw [if_neg (by simp [hi]), hi, transportCoeff_zero_left hj]; simp
-  · rw [if_neg (by simp [hj]), hj, transportCoeff_zero_right hi]; simp
+  · rw [ite_eq_right (by simp [hi]), hi, transportCoeff_zero_left hj]; simp
+  · rw [ite_eq_right (by simp [hj]), hj, transportCoeff_zero_right hi]; simp
 
 /-- Every non-vanishing residual term other than the constant has total degree at least three. -/
 theorem residualCoeff_degree (i j : ℕ) (hij : (i, j) ≠ (0, 0)) (h : residualCoeff i j ≠ 0) : 3 ≤ i + j := by
@@ -120,7 +120,7 @@ theorem transportCoeff_convolution (m i j : ℕ) (h : min i j = m) :
       show j - (k + 1) = (j - 1) - k by omega])]
     rw [ih (i - 1) (j - 1) hm]
     unfold residualCoeff
-    rw [if_pos ⟨hi, hj⟩]; simp only [Nat.sub_zero]; omega
+    rw [ite_eq_left ⟨hi, hj⟩]; simp only [Nat.sub_zero]; omega
 
 /-- Critical-diagonal value of the residual factor, x = y = p^{-1/2}. -/
 noncomputable def residualDiag (p : ℕ) : ℝ :=
@@ -192,7 +192,7 @@ theorem residual_excess_summable :
   · rw [Real.norm_eq_abs, abs_of_nonneg (residualDiag_excess_nonneg n h.2)]
     have := residualDiag_bound n h.2
     linarith
-  · simp only [norm_zero, zero_le]; positivity
+  · simp only [norm_zero]; positivity
 
 #print axioms residualCoeff_nonneg
 #print axioms residualCoeff_const

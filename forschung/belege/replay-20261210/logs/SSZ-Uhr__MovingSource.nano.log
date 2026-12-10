@@ -1,0 +1,29 @@
+theorem MovingSource.angularRemainder (u b : Real)
+  (h :
+    Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow u (OfNat.ofNat 2))))
+      (OfNat.ofNat 0)) :
+  Eq
+    (HSub.hSub
+      (HSub.hSub
+        (HDiv.hDiv (OfNat.ofNat 1)
+          (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow u (OfNat.ofNat 2)))))
+        (OfNat.ofNat 1)) (HMul.hMul (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow u (OfNat.ofNat 2))))
+    (HDiv.hDiv (HMul.hMul (HPow.hPow b (OfNat.ofNat 4)) (HPow.hPow u (OfNat.ofNat 4)))
+      (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow u (OfNat.ofNat 2))))) :=
+  _
+
+theorem MovingSource.inertia :
+  forall {K c I V m N T : Real},
+  LT.lt (OfNat.ofNat 0) c → Eq (HDiv.hDiv (HMul.hMul K (HMul.hMul (OfNat.ofNat 3) I)) (OfNat.ofNat 2)) (Neg.neg V) →
+  Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) T) V) (OfNat.ofNat 0) → Eq
+    (HAdd.hAdd (HMul.hMul m N) (HDiv.hDiv (HMul.hMul K I) (HPow.hPow c (OfNat.ofNat 2))))
+    (HAdd.hAdd (HMul.hMul m N)
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) T) (HMul.hMul (OfNat.ofNat 3) (HPow.hPow c (OfNat.ofNat 2))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

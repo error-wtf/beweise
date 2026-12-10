@@ -1,0 +1,177 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.lorentz_quadratic_normal_form",
+  "type": "∀ (D c b1 b2 b3 s1 s2 s3 dt x1 x2 x3 : ℝ),\n  D ≠ 0 →\n    (D ^ 2 * (-(c * dt) ^ 2 + (s1 * (x1 - b1 * dt)) ^ 2 + (s2 * (x2 - b2 * dt)) ^ 2 + (s3 * (x3 - b3 * dt)) ^ 2) = 0 ↔\n      (c * dt) ^ 2 = (s1 * (x1 - b1 * dt)) ^ 2 + (s2 * (x2 - b2 * dt)) ^ 2 + (s3 * (x3 - b3 * dt)) ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.symmetricDet3._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.symmetricDet3.eq_1",
+  "type": "∀ (a b c d e f : ℝ), SSZPaper.symmetricDet3 a b c d e f = a * b * c + 2 * d * e * f - a * f ^ 2 - b * e ^ 2 - c * d ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetraCovDetScaled.eq_1",
+  "type": "∀ (x y z : ℝ),\n  SSZPaper.tetraCovDetScaled x y z =\n    SSZPaper.symmetricDet3 (1 - x ^ 2) (1 - y ^ 2) (1 - z ^ 2) (z - x * y) (y - x * z) (x - y * z)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_covariance_determinant",
+  "type": "∀ (w1 w2 w3 w4 : ℝ),\n  w1 + w2 + w3 + w4 = 1 →\n    SSZPaper.tetraCovDetScaled (SSZPaper.tetraX w1 w2 w3 w4) (SSZPaper.tetraY w1 w2 w3 w4)\n        (SSZPaper.tetraZ w1 w2 w3 w4) =\n      256 * w1 * w2 * w3 * w4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_covariance_determinant_normalized",
+  "type": "∀ (w1 w2 w3 w4 : ℝ),\n  w1 + w2 + w3 + w4 = 1 →\n    SSZPaper.tetraCovDetScaled (SSZPaper.tetraX w1 w2 w3 w4) (SSZPaper.tetraY w1 w2 w3 w4)\n          (SSZPaper.tetraZ w1 w2 w3 w4) /\n        27 =\n      256 / 27 * w1 * w2 * w3 * w4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_covariance_positive_det",
+  "type": "∀ (w1 w2 w3 w4 : ℝ),\n  w1 + w2 + w3 + w4 = 1 →\n    0 < w1 →\n      0 < w2 →\n        0 < w3 →\n          0 < w4 →\n            0 <\n              SSZPaper.tetraCovDetScaled (SSZPaper.tetraX w1 w2 w3 w4) (SSZPaper.tetraY w1 w2 w3 w4)\n                (SSZPaper.tetraZ w1 w2 w3 w4)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_front_exceeds_continuum",
+  "type": "∀ (c t : ℝ), 0 < c → 0 < t → c * t < √3 * c * t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_front_projection",
+  "type": "∀ (c t : ℝ), 4 * (3 * c * t / (4 * √3)) = √3 * c * t"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.tetra_front_projection._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.tetra_front_projection._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.tetra_front_projection._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.tetra_front_projection._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.tetra_front_projection._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_front_projection._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.tetra_front_projection._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_isotropic_vacuum",
+  "type": "SSZPaper.tetraCovDetScaled 0 0 0 / 27 = 1 / 27"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_weight_boundary",
+  "type": "∀ (w1 w2 w3 w4 : ℝ),\n  w1 + w2 + w3 + w4 = 1 →\n    w1 * w2 * w3 * w4 = 0 →\n      SSZPaper.tetraCovDetScaled (SSZPaper.tetraX w1 w2 w3 w4) (SSZPaper.tetraY w1 w2 w3 w4)\n          (SSZPaper.tetraZ w1 w2 w3 w4) =\n        0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.tetra_weight_reconstruction",
+  "type": "∀ (w1 w2 w3 w4 x y z : ℝ),\n  w1 + w2 + w3 + w4 = 1 →\n    x = SSZPaper.tetraX w1 w2 w3 w4 →\n      y = SSZPaper.tetraY w1 w2 w3 w4 →\n        z = SSZPaper.tetraZ w1 w2 w3 w4 →\n          w1 = (1 + x + y + z) / 4 ∧ w2 = (1 + x - y - z) / 4 ∧ w3 = (1 - x + y - z) / 4 ∧ w4 = (1 - x - y + z) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.variance_positive_semidefinite",
+  "type": "∀ (w1 w2 w3 w4 x1 x2 x3 x4 b : ℝ),\n  0 ≤ w1 → 0 ≤ w2 → 0 ≤ w3 → 0 ≤ w4 → 0 ≤ w1 * (x1 - b) ^ 2 + w2 * (x2 - b) ^ 2 + w3 * (x3 - b) ^ 2 + w4 * (x4 - b) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.weighted_centering",
+  "type": "∀ (w1 w2 w3 w4 x1 x2 x3 x4 b : ℝ),\n  w1 + w2 + w3 + w4 = 1 →\n    b = w1 * x1 + w2 * x2 + w3 * x3 + w4 * x4 →\n      w1 * (x1 - b) ^ 2 + w2 * (x2 - b) ^ 2 + w3 * (x3 - b) ^ 2 + w4 * (x4 - b) ^ 2 =\n        w1 * x1 ^ 2 + w2 * x2 ^ 2 + w3 * x3 ^ 2 + w4 * x4 ^ 2 - b ^ 2"
+ }
+]

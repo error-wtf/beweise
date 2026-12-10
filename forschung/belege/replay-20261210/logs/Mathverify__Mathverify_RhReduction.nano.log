@@ -1,0 +1,45 @@
+theorem CritOrTrivial._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem prefactor_one_sub_ne_zero :
+  forall {s : Complex},
+  LT.lt (Complex.re s) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → Ne s (OfNat.ofNat 0) → (forall (n : Nat),
+    Ne s (Neg.neg (Nat.cast n))) →
+  Ne
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (OfNat.ofNat 2)
+          (HPow.hPow (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)) (Neg.neg (HSub.hSub (OfNat.ofNat 1) s))))
+        (Complex.Gamma (HSub.hSub (OfNat.ofNat 1) s)))
+      (Complex.cos (HDiv.hDiv (HMul.hMul (Complex.ofReal Real.pi) (HSub.hSub (OfNat.ofNat 1) s)) (OfNat.ofNat 2))))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem prefactor_one_sub_ne_zero._proof_1_1 (k : Int) (hk0 : LT.lt k (OfNat.ofNat 0))
+  (a._@._internal.0.Mathverify.RhReduction.980527423._hygCtx._hyg.533 : Not (LE.le k (Neg.neg (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem prefactor_one_sub_ne_zero._proof_1_2 (k : Int) (hk0 : LT.lt (OfNat.ofNat 0) k)
+  (h._@.Init.GrindInstances.Ring.Fin.2824973222._hygCtx._hyg.50 : Not (LE.le (OfNat.ofNat 0) k)) :
+  False :=
+  _
+
+theorem prefactor_one_sub_ne_zero._proof_1_3 (k : Int) (e0 : Eq (Nat.cast (Int.toNat k)) k)
+  (a._@._internal.0.Mathverify.RhReduction.980527423._hygCtx._hyg.685 :
+    Not (Eq (Nat.cast (HMul.hMul (OfNat.ofNat 2) (Int.toNat k))) (HMul.hMul (OfNat.ofNat 2) k))) :
+  False :=
+  _
+
+theorem rh_from_right_nonvanishing (h :
+    (forall (s : Complex),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → Ne s (OfNat.ofNat 1) → Ne (riemannZeta s)
+      (OfNat.ofNat 0))) (s : Complex) (hs : Eq (riemannZeta s) (OfNat.ofNat 0)) (hs1 : Ne s (OfNat.ofNat 1)) :
+  CritOrTrivial s :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

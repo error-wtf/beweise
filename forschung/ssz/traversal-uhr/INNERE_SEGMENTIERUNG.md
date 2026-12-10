@@ -1,6 +1,6 @@
 # Innere Segmentierung, endliche Traversal-Uhr, gemischte Zustände, Trägheit und Symmetrie
 
-Stand: 08.12.2026 (`research/prime-inversion-traversal`). Vollständige technische Übersicht der sieben neuen Lean-4-Module (62 exportierte Deklarationen) unter `forschung/ssz/traversal-uhr/`, geprüft in einem zusammenhängenden frischen Durchlauf mit Lean `v4.35.0-rc4` (`-DwarningAsError=true`, ohne `sorry`), `leanexport` und `nanoda_bin` (nur `propext`, `Classical.choice`, `Quot.sound`). Quittung und SHA-256-Hashes: [nanoda.json](../../belege/nanoda.json) und [REGISTER.md](../../REGISTER.md).
+Stand: 08.12.2026 (`research/prime-inversion-traversal`). Vollständige technische Übersicht der sieben neuen Lean-4-Module (62 exportierte Deklarationen) unter `forschung/ssz/traversal-uhr/`, geprüft in einem zusammenhängenden frischen Durchlauf mit Lean `v4.35.0-rc4` (`-DwarningAsError=true`, ohne `sorry`), `leanexport` und `nanoda_bin` (nur `propext`, `Classical.choice`, `Quot.sound`). Quittung und SHA-256-Hashes: [REGISTER.md](../../REGISTER.md). Nachtrag 10.12.2026: Die 13 Module sind als Gruppe `SSZ-Uhr` Teil des strikten Replays aller Gruppen; Quittung jetzt [quittung.json](../../belege/quittung.json) (die Quittung vom 08.12.2026 liegt im Git-Verlauf), Grenzen im [Prüfstand](../../PRUEFSTAND.md).
 
 ## Leitprinzipien und Fragestellung
 

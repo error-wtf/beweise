@@ -1,0 +1,35 @@
+theorem PrimeCoefficient.coeff.eq_1 (d r s : Nat) :
+  Eq (PrimeCoefficient.coeff d r s)
+    (ite (And (Nat.Coprime r s) (And (Nat.Coprime d r) (Nat.Coprime d s)))
+      (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius r) (DFunLike.coe ArithmeticFunction.moebius s))
+      (OfNat.ofNat 0)) :=
+  _
+
+theorem PrimeCoefficient.deletePrime :
+  forall {p d : Nat},
+  Nat.Prime p → Not (Dvd.dvd p d) → (forall (r s : Nat),
+  Eq (PrimeCoefficient.coeff d r s)
+    (HSub.hSub
+      (HSub.hSub (PrimeCoefficient.coeff (HMul.hMul d p) r s)
+        (ite (Dvd.dvd p r) (PrimeCoefficient.coeff (HMul.hMul d p) (HDiv.hDiv r p) s) (OfNat.ofNat 0)))
+      (ite (Dvd.dvd p s) (PrimeCoefficient.coeff (HMul.hMul d p) r (HDiv.hDiv s p)) (OfNat.ofNat 0)))) :=
+  _
+
+theorem PrimeCoefficient.deletePrime._simp_1_2 :
+  forall {m n k : Nat}, Eq (Nat.Coprime (HMul.hMul m n) k) (And (Nat.Coprime m k) (Nat.Coprime n k)) :=
+  _
+
+theorem PrimeCoefficient.gcdCoefficient :
+  forall {a b : Nat},
+  LT.lt (OfNat.ofNat 0) a → Eq
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius a) (DFunLike.coe ArithmeticFunction.moebius b))
+    (HMul.hMul (HPow.hPow (DFunLike.coe ArithmeticFunction.moebius (Nat.gcd a b)) (OfNat.ofNat 2))
+      (PrimeCoefficient.coeff (Nat.gcd a b) (HDiv.hDiv a (Nat.gcd a b)) (HDiv.hDiv b (Nat.gcd a b)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

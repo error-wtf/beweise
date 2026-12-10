@@ -1,0 +1,54 @@
+theorem moebius_mul_moebius_mul_zeta.{u_1} :
+  forall {R : Type u_1} [inst._@.VaughanIdentity.1996516726._hygCtx._hyg.3 : CommRing R],
+  Eq
+      (HMul.hMul (ArithmeticFunction.ofInt ArithmeticFunction.moebius)
+        (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta)) (OfNat.ofNat 1) →
+  Eq
+    (HMul.hMul
+      (HMul.hMul (ArithmeticFunction.ofInt ArithmeticFunction.moebius)
+        (ArithmeticFunction.ofInt ArithmeticFunction.moebius))
+      (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta))
+    (ArithmeticFunction.ofInt ArithmeticFunction.moebius) :=
+  _
+
+theorem moebius_mul_moebius_paritaet :
+  forall {a b : Nat},
+  Squarefree a → Squarefree b → Eq
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius a) (DFunLike.coe ArithmeticFunction.moebius b))
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1))
+      (HAdd.hAdd (DFunLike.coe ArithmeticFunction.cardFactors a) (DFunLike.coe ArithmeticFunction.cardFactors b))) :=
+  _
+
+theorem moebius_mul_zeta_int :
+  Eq (HMul.hMul ArithmeticFunction.moebius (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem paritaet_diagonal_gerade :
+  forall {m : Nat},
+  Squarefree m → Eq
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius m) (DFunLike.coe ArithmeticFunction.moebius m))
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) (DFunLike.coe ArithmeticFunction.cardFactors m))) :=
+  _
+
+theorem vaughan_identity.{u_1} :
+  forall {R : Type u_1} [inst._@.VaughanIdentity.326767463._hygCtx._hyg.3 : CommRing R] (a : ArithmeticFunction R),
+  Eq
+      (HMul.hMul (ArithmeticFunction.ofInt ArithmeticFunction.moebius)
+        (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta)) (OfNat.ofNat 1) →
+  Eq (ArithmeticFunction.ofInt ArithmeticFunction.moebius)
+    (HAdd.hAdd
+      (HSub.hSub (HAdd.hAdd a a)
+        (HMul.hMul (HMul.hMul a a) (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta)))
+      (HMul.hMul
+        (HMul.hMul (HSub.hSub (ArithmeticFunction.ofInt ArithmeticFunction.moebius) a)
+          (HSub.hSub (ArithmeticFunction.ofInt ArithmeticFunction.moebius) a))
+        (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

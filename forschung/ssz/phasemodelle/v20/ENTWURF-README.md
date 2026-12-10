@@ -1,0 +1,2 @@
+# SSZ V20 / Core 0.9
+Research draft; no author approval. V19 preserved as supplied (standalone PDF and ZIP). Run `python reference/check_v20.py` with SymPy; run `pdflatex manuscript.tex` twice to reproduce the manuscript. Lean drafts: `cd formal && lake update && lake exe cache get && lake build`. Kernel and Nanoda not run. The continuous conservation proofs are analytical, not formalized. No physical derivation of the metric or empirical test is claimed.

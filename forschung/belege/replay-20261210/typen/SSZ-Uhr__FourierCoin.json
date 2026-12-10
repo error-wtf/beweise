@@ -1,0 +1,56 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FourierCoin.U.eq_1",
+  "type": "∀ (t q : ℝ),\n  FourierCoin.U t q =\n    Matrix.diagonal ![↑(Real.cos q) + Complex.I * ↑(Real.sin q), ↑(Real.cos q) - Complex.I * ↑(Real.sin q)] *\n      ReferenceQuantumWalk.coin t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FourierCoin.detU",
+  "type": "∀ (t q : ℝ), (FourierCoin.U t q).det = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FourierCoin.detU._simp_1_2",
+  "type": "∀ (x : ℝ), Complex.cos ↑x = ↑(Real.cos x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FourierCoin.detU._simp_1_3",
+  "type": "∀ (x : ℝ), Complex.sin ↑x = ↑(Real.sin x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FourierCoin.responseLimit",
+  "type": "∀ (κ : ℝ), Filter.Tendsto (fun x => (1 + κ) * (x * Real.cos x / Real.sin x)) (nhdsWithin 0 {0}ᶜ) (nhds (1 + κ))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FourierCoin.traceU",
+  "type": "∀ (t q : ℝ), (FourierCoin.U t q).trace = 2 * ↑(Real.cos t) * ↑(Real.cos q)"
+ }
+]

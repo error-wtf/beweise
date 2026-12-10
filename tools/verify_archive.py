@@ -153,7 +153,7 @@ def main():
     older,ax_count,replays=verify_evidence()
     links=verify_links([ROOT/'README.md', ROOT/'AUTHORS.md', *((ROOT/'docs').glob('*.md')),
                         *((ROOT/'docs/module').glob('*.md')), *((ROOT/'docs/mathverify-nachweise').glob('*.md')),
-                        *((ROOT/'projekte/mathverify').glob('MODULE.md'))])
+                        *((ROOT/'projekte/mathverify').rglob('*.md')), *((ROOT/'forschung').rglob('*.md'))])
     print(f'ARCHIVE_OK own={len(sources)} lexical_declarations={count} external_editions={external_counts} original_modules=175187 historic_distinct={history} historic_occurrences={occurrences} documentation_links={links} historical_replay={older}/{ax_count} fresh_replays={replays} local={args.local_history}')
 
 

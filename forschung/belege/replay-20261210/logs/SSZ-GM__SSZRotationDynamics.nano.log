@@ -1,0 +1,195 @@
+theorem SSZPaper.RotationDynamics.average_equal (a b c d t : Real) (ha : Eq a t) (hb : Eq b t) (hc : Eq c t)
+  (hd : Eq d t) :
+  Eq (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4)) t :=
+  _
+
+theorem SSZPaper.RotationDynamics.canonical_fourth :
+  Eq (SSZPaper.RotationDynamics.lambda4 (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)))
+    (HDiv.hDiv (OfNat.ofNat 229) (OfNat.ofNat 729)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.canonical_third :
+  Eq (SSZPaper.RotationDynamics.lambda3 (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)))
+    (HDiv.hDiv (OfNat.ofNat 143) (OfNat.ofNat 243)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.diffusion_coefficient (a : Real) :
+  Eq
+    (HMul.hMul (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16)) (HPow.hPow a (OfNat.ofNat 2)))
+      (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3))) (HDiv.hDiv (HPow.hPow a (OfNat.ofNat 2)) (OfNat.ofNat 12)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.fourth_gap_factorization (c : Real) :
+  Eq (HSub.hSub (OfNat.ofNat 1) (SSZPaper.RotationDynamics.lambda4 c))
+    (HDiv.hDiv
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 10) (HSub.hSub (OfNat.ofNat 1) c))
+        (HPow.hPow (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) c) (OfNat.ofNat 1)) (OfNat.ofNat 2))) (OfNat.ofNat 27)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.fourth_gap_positive (c : Real) (hc : LT.lt c (OfNat.ofNat 1))
+  (hne : Ne (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) c) (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  LT.lt (SSZPaper.RotationDynamics.lambda4 c) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZPaper.RotationDynamics.fourth_step_eigenvalue (c d : Real)
+  (hd :
+    Eq (HPow.hPow d (OfNat.ofNat 2))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 16) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2))))
+        (OfNat.ofNat 27))) :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 8)) (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 27)))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 8)) (SSZPaper.RotationDynamics.rotatedFourth c d)))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)))
+    (HMul.hMul (SSZPaper.RotationDynamics.lambda4 c)
+      (HSub.hSub (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 27)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)))) :=
+  _
+
+theorem SSZPaper.RotationDynamics.integral_average_of_equal_integrals.{u_1} :
+  forall {G : Type u_1} [inst._@.SSZRotationDynamics.240675675._hygCtx._hyg.3 : MeasurableSpace G]
+    (mu : MeasureTheory.Measure G) (f g h k : G → Real) (t : Real),
+  MeasureTheory.Integrable f mu → MeasureTheory.Integrable g mu → MeasureTheory.Integrable h mu →
+  MeasureTheory.Integrable k mu → Eq (MeasureTheory.integral mu (fun (i : G) => f i)) t → Eq
+      (MeasureTheory.integral mu (fun (a : G) => g a)) t →
+  Eq (MeasureTheory.integral mu (fun (b : G) => h b)) t → Eq (MeasureTheory.integral mu (fun (x : G) => k x)) t → Eq
+    (HDiv.hDiv (MeasureTheory.integral mu (fun (x : G) => HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (f x) (g x)) (h x)) (k x)))
+      (OfNat.ofNat 4)) t :=
+  _
+
+theorem SSZPaper.RotationDynamics.iterate_scalar (a q : Real) (m : Nat → Real) (h0 : Eq (m (OfNat.ofNat 0)) a)
+  (hs : (forall (n : Nat), Eq (m (HAdd.hAdd n (OfNat.ofNat 1))) (HMul.hMul q (m n)))) (n : Nat) :
+  Eq (m n) (HMul.hMul (HPow.hPow q n) a) :=
+  _
+
+theorem SSZPaper.RotationDynamics.lambda3._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.lambda3._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 6) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.lambda3.eq_1 (c : Real) :
+  Eq (SSZPaper.RotationDynamics.lambda3 c)
+    (HDiv.hDiv
+      (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 8) (HPow.hPow c (OfNat.ofNat 3))) (HMul.hMul (OfNat.ofNat 6) c))
+        (OfNat.ofNat 7)) (OfNat.ofNat 9)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.lambda4._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 39) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.lambda4._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 29) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.lambda4._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 16) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.lambda4._proof_4 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 26) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.lambda4.eq_1 (c : Real) :
+  Eq (SSZPaper.RotationDynamics.lambda4 c)
+    (HDiv.hDiv
+      (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 40) (HPow.hPow c (OfNat.ofNat 3))) (HMul.hMul (OfNat.ofNat 30) c))
+        (OfNat.ofNat 17)) (OfNat.ofNat 27)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.pair_fourth (d : Real)
+  (h : Eq d (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3))) :
+  Eq (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (HPow.hPow d (OfNat.ofNat 2)))) (OfNat.ofNat 15))
+    (HDiv.hDiv (OfNat.ofNat 11) (OfNat.ofNat 135)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.pair_fourth_not_independent :
+  Ne (HDiv.hDiv (OfNat.ofNat 11) (OfNat.ofNat 135)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 9)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.pair_second (d : Real)
+  (h : Eq d (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3))) :
+  Eq (HDiv.hDiv d (OfNat.ofNat 3)) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 9)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.rotatedThird._proof_1 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.rotated_fourth_formula (c d : Real)
+  (hd :
+    Eq (HPow.hPow d (OfNat.ofNat 2))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 16) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2))))
+        (OfNat.ofNat 27))) :
+  Eq (SSZPaper.RotationDynamics.rotatedFourth c d)
+    (HDiv.hDiv
+      (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 512) (HPow.hPow c (OfNat.ofNat 3))) (HMul.hMul (OfNat.ofNat 384) c))
+        (OfNat.ofNat 439)) (OfNat.ofNat 2187)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.rotated_third_formula (c d : Real)
+  (hd :
+    Eq (HPow.hPow d (OfNat.ofNat 2))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 16) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2))))
+        (OfNat.ofNat 27))) :
+  Eq (SSZPaper.RotationDynamics.rotatedThird c d)
+    (HDiv.hDiv
+      (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 128) (HPow.hPow c (OfNat.ofNat 3))) (HMul.hMul (OfNat.ofNat 96) c))
+        (OfNat.ofNat 22)) (OfNat.ofNat 243)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.sphere_even_moment_recurrence (k : Nat) :
+  Eq
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 1)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 1))) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZPaper.RotationDynamics.tetra_second_symbol (x y z : Real) :
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HPow.hPow (HAdd.hAdd (HAdd.hAdd x y) z) (OfNat.ofNat 2))
+          (HPow.hPow (HSub.hSub (HSub.hSub x y) z) (OfNat.ofNat 2)))
+        (HPow.hPow (HSub.hSub (HAdd.hAdd (Neg.neg x) y) z) (OfNat.ofNat 2)))
+      (HPow.hPow (HAdd.hAdd (HSub.hSub (Neg.neg x) y) z) (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 4)
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+        (HPow.hPow z (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZPaper.RotationDynamics.tetra_symmetry_no_mixing :
+  And (Eq (SSZPaper.RotationDynamics.lambda3 (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))) (OfNat.ofNat 1))
+    (Eq (SSZPaper.RotationDynamics.lambda4 (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.third_gap_factorization (c : Real) :
+  Eq (HSub.hSub (OfNat.ofNat 1) (SSZPaper.RotationDynamics.lambda3 c))
+    (HDiv.hDiv
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HSub.hSub (OfNat.ofNat 1) c))
+        (HPow.hPow (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) c) (OfNat.ofNat 1)) (OfNat.ofNat 2))) (OfNat.ofNat 9)) :=
+  _
+
+theorem SSZPaper.RotationDynamics.third_gap_positive (c : Real) (hc : LT.lt c (OfNat.ofNat 1))
+  (hne : Ne (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) c) (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  LT.lt (SSZPaper.RotationDynamics.lambda3 c) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZPaper.RotationDynamics.third_step_eigenvalue (c d : Real)
+  (hd :
+    Eq (HPow.hPow d (OfNat.ofNat 2))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 16) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2))))
+        (OfNat.ofNat 27))) :
+  Eq
+    (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 8)) (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 9)))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 8)) (SSZPaper.RotationDynamics.rotatedThird c d)))
+    (HMul.hMul (SSZPaper.RotationDynamics.lambda3 c) (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 9))) :=
+  _
+
+theorem SSZPaper.RotationDynamics.transition_normalization :
+  Eq
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (HMul.hMul (OfNat.ofNat 8) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16)))) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZPaper.RotationDynamics.u._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 7) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.u._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 8) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.RotationDynamics.v._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

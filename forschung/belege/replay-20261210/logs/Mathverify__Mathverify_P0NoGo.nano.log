@@ -1,0 +1,28 @@
+theorem no_go_core :
+  forall {q f : Real → Real},
+  Continuous q → (forall (x : Real), LE.le (OfNat.ofNat 0) (q x)) → Continuous f → Filter.Eventually
+      (fun (x : Real) => Ne (f x) (OfNat.ofNat 0)) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  MeasureTheory.Integrable (fun (x : Real) => HMul.hMul (q x) (HPow.hPow (f x) (OfNat.ofNat 2)))
+      MeasureTheory.MeasureSpace.volume →
+  Eq
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : Real) => HMul.hMul (q x) (HPow.hPow (f x) (OfNat.ofNat 2)))) (OfNat.ofNat 0) →
+  Eq q (OfNat.ofNat 0) :=
+  _
+
+theorem no_go_core._simp_1_1.{u v} :
+  forall {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α},
+  Eq (Membership.mem (Set.preimage f s) a) (Membership.mem s (f a)) :=
+  _
+
+theorem no_go_core._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.4236658391._hygCtx._hyg.3 : Preorder α] {b x : α},
+  Eq (Membership.mem (Set.Ioi b) x) (LT.lt b x) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

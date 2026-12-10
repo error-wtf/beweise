@@ -1,0 +1,360 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.M_sym.eq_1",
+  "type": "∀ (q : ℝ),\n  InnerSegmentation.M_sym q =\n    (InnerSegmentation.S_half q).conjTranspose * InnerSegmentation.sigmaX * InnerSegmentation.S_half q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.M_sym_eq_rotated_pauli",
+  "type": "∀ (q : ℝ),\n  InnerSegmentation.M_sym q = ↑(Real.cos q) • InnerSegmentation.sigmaX - ↑(Real.sin q) • InnerSegmentation.sigmaY"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.S_half._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.S_half.eq_1",
+  "type": "∀ (q : ℝ),\n  InnerSegmentation.S_half q =\n    Matrix.diagonal ![Complex.exp (-(Complex.I * (↑q / 2))), Complex.exp (Complex.I * (↑q / 2))]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.S_half_unitary",
+  "type": "∀ (q : ℝ),\n  (InnerSegmentation.S_half q).conjTranspose * InnerSegmentation.S_half q = 1 ∧\n    InnerSegmentation.S_half q * (InnerSegmentation.S_half q).conjTranspose = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance",
+  "type": "∀ {θ : ℝ},\n  0 < θ →\n    θ < Real.pi / 2 →\n      ∀ (q : ℝ),\n        have v := InnerSegmentation.vSym θ q;\n        have S := Complex.normSq (v 0) + Complex.normSq (v 1);\n        have J := Complex.normSq (v 0) - Complex.normSq (v 1);\n        have sx := 2 * ((starRingEnd ℂ) (v 0) * v 1).re / S;\n        have sy := 2 * ((starRingEnd ℂ) (v 0) * v 1).im / S;\n        have mExp := (star v ⬝ᵥ (InnerSegmentation.M_sym q).mulVec v).re / S;\n        (InnerSegmentation.U_sym θ q).mulVec v = Complex.exp (-Complex.I * ↑(InnerSegmentation.eps θ q)) • v ∧\n          0 < S ∧\n            J / S = InnerSegmentation.betaG θ q ∧\n              √(S ^ 2 - J ^ 2) / S = InnerSegmentation.dSR θ q ∧\n                sx = InnerSegmentation.dSR θ q ∧ sy = 0 ∧ mExp = InnerSegmentation.dGap θ q"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.U_sym_eigenstate_bloch_and_mass_invariance._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.U_sym_unitary_conj",
+  "type": "∀ (θ q : ℝ),\n  InnerSegmentation.U_sym θ q =\n    (InnerSegmentation.S_half q).conjTranspose * InnerSegmentation.U_phys θ q * InnerSegmentation.S_half q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.abs_beta_lt_cos_iff",
+  "type": "∀ {θ β : ℝ},\n  |β| < 1 →\n    0 ≤ θ →\n      θ < Real.pi / 2 →\n        (|β| < Real.cos θ ↔ |InnerSegmentation.uParam β * Real.tan θ| < 1) ∧\n          (|β| < Real.cos θ ↔ InnerSegmentation.gammaV β * Real.sin θ < 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.comovingPhaseSmooth.eq_1",
+  "type": "∀ (θ β : ℝ),\n  InnerSegmentation.comovingPhaseSmooth θ β =\n    Real.arcsin (InnerSegmentation.gammaV β * Real.sin θ) - β * InnerSegmentation.qStar θ β"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.comovingPhase_integral",
+  "type": "∀ {θ β : ℝ},\n  |β| < 1 →\n    0 ≤ θ →\n      θ < Real.pi / 2 →\n        |β| < Real.cos θ →\n          InnerSegmentation.comovingPhase θ β =\n            1 / InnerSegmentation.gammaV β * ∫ (s : ℝ) in 0..θ, √(1 - (InnerSegmentation.uParam β * Real.tan s) ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.comovingPhase_three_clock_comparison",
+  "type": "∀ {θ β : ℝ},\n  |β| < 1 →\n    0 < θ →\n      θ < Real.pi / 2 →\n        |β| < Real.cos θ →\n          InnerSegmentation.comovingPhase θ β ≤\n              θ / InnerSegmentation.gammaV β * (1 - InnerSegmentation.uParam β ^ 2 * θ ^ 2 / 6) ∧\n            InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β) /\n                  InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β) ≤\n                1 - InnerSegmentation.uParam β ^ 2 * θ ^ 2 / 2 ∧\n              ∫ (s : ℝ) in 0..θ,\n                  1 - InnerSegmentation.uParam β ^ 2 * s ^ 2 / 2 -\n                    (InnerSegmentation.uParam β ^ 2 / 3 + InnerSegmentation.uParam β ^ 4 / 8) * s ^ 4 =\n                θ *\n                  (1 - InnerSegmentation.uParam β ^ 2 * θ ^ 2 / 6 -\n                    (InnerSegmentation.uParam β ^ 2 / 15 + InnerSegmentation.uParam β ^ 4 / 40) * θ ^ 4)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhase",
+  "type": "∀ {s β : ℝ},\n  |β| < 1 →\n    0 < s →\n      s < Real.pi / 2 →\n        |β| < Real.cos s →\n          HasDerivAt (fun t => InnerSegmentation.comovingPhase t β)\n            (1 / InnerSegmentation.gammaV β * √(1 - (InnerSegmentation.uParam β * Real.tan s) ^ 2)) s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth",
+  "type": "∀ {s β : ℝ},\n  |β| < 1 →\n    0 ≤ s →\n      s < Real.pi / 2 →\n        |β| < Real.cos s →\n          HasDerivAt (fun t => InnerSegmentation.comovingPhaseSmooth t β)\n            (1 / InnerSegmentation.gammaV β * √(1 - (InnerSegmentation.uParam β * Real.tan s) ^ 2)) s"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_comovingPhaseSmooth._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.qStar.eq_1",
+  "type": "∀ (θ β : ℝ), InnerSegmentation.qStar θ β = Real.arcsin (InnerSegmentation.uParam β * Real.tan θ)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity",
+  "type": "∀ {θ β : ℝ},\n  |β| < 1 →\n    0 ≤ θ →\n      θ < Real.pi / 2 →\n        |β| < Real.cos θ →\n          Real.cos (InnerSegmentation.qStar θ β) = √(1 - (InnerSegmentation.uParam β * Real.tan θ) ^ 2) ∧\n            InnerSegmentation.eps θ (InnerSegmentation.qStar θ β) =\n                Real.arcsin (InnerSegmentation.gammaV β * Real.sin θ) ∧\n              (0 < θ → InnerSegmentation.betaG θ (InnerSegmentation.qStar θ β) = β)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.qStar_and_eps_identity._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.vSym.eq_1",
+  "type": "∀ (θ q : ℝ),\n  InnerSegmentation.vSym θ q = (InnerSegmentation.S_half q).conjTranspose.mulVec (InnerSegmentation.vPlus θ q)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ComovingPhaseAndSymmetry.0.InnerSegmentation.conj_exp_I_half",
+  "type": "∀ (q : ℝ), (starRingEnd ℂ) (Complex.exp (Complex.I * (↑q / 2))) = Complex.exp (-(Complex.I * (↑q / 2)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ComovingPhaseAndSymmetry.0.InnerSegmentation.conj_exp_neg_I_half",
+  "type": "∀ (q : ℝ), (starRingEnd ℂ) (Complex.exp (-(Complex.I * (↑q / 2)))) = Complex.exp (Complex.I * (↑q / 2))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ComovingPhaseAndSymmetry.0.InnerSegmentation.gammaV_pos",
+  "type": "∀ {β : ℝ}, |β| < 1 → 0 < InnerSegmentation.gammaV β"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ComovingPhaseAndSymmetry.0.InnerSegmentation.normSq_exp_I_half",
+  "type": "∀ (q : ℝ), Complex.normSq (Complex.exp (Complex.I * (↑q / 2))) = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ComovingPhaseAndSymmetry.0.InnerSegmentation.normSq_exp_neg_I_half",
+  "type": "∀ (q : ℝ), Complex.normSq (Complex.exp (-(Complex.I * (↑q / 2)))) = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ComovingPhaseAndSymmetry.0.InnerSegmentation.one_add_u_sq",
+  "type": "∀ {β : ℝ}, |β| < 1 → 1 + InnerSegmentation.uParam β ^ 2 = InnerSegmentation.gammaV β ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ComovingPhaseAndSymmetry.0.InnerSegmentation.one_sub_beta_sq_pos",
+  "type": "∀ {β : ℝ}, |β| < 1 → 0 < 1 - β ^ 2"
+ }
+]

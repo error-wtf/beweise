@@ -1,0 +1,52 @@
+theorem divisorsAntidiagonal_eq_sum_divisors.{u_1} :
+  forall {M : Type u_1} [inst._@.MuMuCoefficients.993964465._hygCtx._hyg.3 : AddCommMonoid M] {m : Nat},
+  Ne m (OfNat.ofNat 0) → (forall (f : Nat → Nat → M),
+  Eq (Finset.sum (Nat.divisorsAntidiagonal m) (fun (x : Prod Nat Nat) => f (Prod.fst x) (Prod.snd x)))
+    (Finset.sum (Nat.divisors m) (fun (r : Nat) => f r (HDiv.hDiv m r)))) :=
+  _
+
+theorem mumu_coefficient :
+  forall {d m : Nat},
+  Squarefree d → Squarefree m → Nat.Coprime d m → Eq
+    (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius)
+      (HMul.hMul (HPow.hPow d (OfNat.ofNat 2)) m))
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius m) (Nat.cast (Finset.card (Nat.divisors m)))) :=
+  _
+
+theorem mumu_eq_zero_of_prime_cube_dvd :
+  forall {n : Nat},
+  Ne (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius) n) (OfNat.ofNat 0) → (forall {p :
+      Nat},
+  Nat.Prime p → Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 3)) n)) :=
+  _
+
+theorem mumu_ne_zero_split :
+  forall {n : Nat},
+  Ne (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius) n) (OfNat.ofNat 0) → Exists
+    (fun (a : Nat) => Exists (fun (b : Nat) => And (Eq n (HMul.hMul a b)) (And (Squarefree a) (Squarefree b)))) :=
+  _
+
+theorem mumu_square :
+  forall {d : Nat},
+  Squarefree d → Eq
+    (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius) (HPow.hPow d (OfNat.ofNat 2)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem mumu_squarefree :
+  forall {m : Nat},
+  Squarefree m → Eq (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius) m)
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius m) (Nat.cast (Finset.card (Nat.divisors m)))) :=
+  _
+
+theorem not_prime_cube_dvd_mul :
+  forall {a b p : Nat},
+  Squarefree a → Squarefree b → Nat.Prime p → Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 3)) (HMul.hMul a b)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

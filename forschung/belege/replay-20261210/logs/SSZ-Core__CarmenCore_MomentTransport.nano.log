@@ -1,0 +1,277 @@
+theorem CarmenCore.v15Boost.eq_1 (g s t x : Real) :
+  Eq (CarmenCore.v15Boost g s t x)
+    (Prod.mk (HSub.hSub (HMul.hMul g t) (HMul.hMul s x)) (HSub.hSub (HMul.hMul g x) (HMul.hMul s t))) :=
+  _
+
+theorem CarmenCore.v15Cartesian._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.v15Cartesian.eq_1 (p m : Real) :
+  Eq (CarmenCore.v15Cartesian p m)
+    (Prod.mk (HDiv.hDiv (HAdd.hAdd p m) (OfNat.ofNat 2)) (HDiv.hDiv (HSub.hSub p m) (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.v15Null.eq_1 (t x : Real) : Eq (CarmenCore.v15Null t x) (Prod.mk (HAdd.hAdd t x) (HSub.hSub t x)) :=
+  _
+
+theorem CarmenCore.v15Scale.eq_1 (r : Real) (z : Prod Real Real) :
+  Eq (CarmenCore.v15Scale r z) (Prod.mk (HDiv.hDiv (Prod.fst z) r) (HMul.hMul r (Prod.snd z))) :=
+  _
+
+theorem CarmenCore.v15_aberration_den (b x : Real) (hb : LT.lt (abs b) (OfNat.ofNat 1))
+  (hx : LE.le (abs x) (OfNat.ofNat 1)) :
+  LT.lt (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul b x)) :=
+  _
+
+theorem CarmenCore.v15_aberration_inverse (b x : Real)
+  (h : Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul b x)) (OfNat.ofNat 0))
+  (h2 : Ne (HSub.hSub (OfNat.ofNat 1) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 0)) :
+  Eq (CarmenCore.v15Aberration (Neg.neg b) (CarmenCore.v15Aberration b x)) x :=
+  _
+
+theorem CarmenCore.v15_aberration_square (b x : Real)
+  (h : Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul b x)) (OfNat.ofNat 0)) :
+  Eq (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (CarmenCore.v15Aberration b x) (OfNat.ofNat 2)))
+    (HDiv.hDiv
+      (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HPow.hPow b (OfNat.ofNat 2)))
+        (HSub.hSub (OfNat.ofNat 1) (HPow.hPow x (OfNat.ofNat 2))))
+      (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (HMul.hMul b x)) (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.v15_boost_comp (g s a b t x : Real) :
+  Eq (CarmenCore.v15Boost g s (Prod.fst (CarmenCore.v15Boost a b t x)) (Prod.snd (CarmenCore.v15Boost a b t x)))
+    (CarmenCore.v15Boost (HAdd.hAdd (HMul.hMul g a) (HMul.hMul s b)) (HAdd.hAdd (HMul.hMul g b) (HMul.hMul s a)) t x) :=
+  _
+
+theorem CarmenCore.v15_boost_factors (g s : Real)
+  (h : Eq (HSub.hSub (HPow.hPow g (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  Eq (HMul.hMul (HSub.hSub g s) (HAdd.hAdd g s)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.v15_boost_interval (g s t x : Real)
+  (h : Eq (HSub.hSub (HPow.hPow g (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  Eq
+    (HSub.hSub (HPow.hPow (Prod.fst (CarmenCore.v15Boost g s t x)) (OfNat.ofNat 2))
+      (HPow.hPow (Prod.snd (CarmenCore.v15Boost g s t x)) (OfNat.ofNat 2)))
+    (HSub.hSub (HPow.hPow t (OfNat.ofNat 2)) (HPow.hPow x (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.v15_boost_inverse (g s t x : Real)
+  (h : Eq (HSub.hSub (HPow.hPow g (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  Eq
+    (CarmenCore.v15Boost g (Neg.neg s) (Prod.fst (CarmenCore.v15Boost g s t x))
+      (Prod.snd (CarmenCore.v15Boost g s t x))) (Prod.mk t x) :=
+  _
+
+theorem CarmenCore.v15_boost_null (g s t x : Real) :
+  Eq (CarmenCore.v15Null (Prod.fst (CarmenCore.v15Boost g s t x)) (Prod.snd (CarmenCore.v15Boost g s t x)))
+    (Prod.mk (HMul.hMul (HSub.hSub g s) (HAdd.hAdd t x)) (HMul.hMul (HAdd.hAdd g s) (HSub.hSub t x))) :=
+  _
+
+theorem CarmenCore.v15_cartesian_inverse (p m : Real) :
+  Eq (CarmenCore.v15Null (Prod.fst (CarmenCore.v15Cartesian p m)) (Prod.snd (CarmenCore.v15Cartesian p m)))
+    (Prod.mk p m) :=
+  _
+
+theorem CarmenCore.v15_cocycle.{u_1} :
+  forall {G : Type u_1} [inst._@.CarmenCore.MomentTransport.1494816060._hygCtx._hyg.3 : Group G] (L2 L1 B0 B1 B2 : G),
+  Eq (HMul.hMul (HMul.hMul (HMul.hMul (Inv.inv B2) L2) B1) (HMul.hMul (HMul.hMul (Inv.inv B1) L1) B0))
+    (HMul.hMul (HMul.hMul (Inv.inv B2) (HMul.hMul L2 L1)) B0) :=
+  _
+
+theorem CarmenCore.v15_cocycle._simp_1_1.{u_1} :
+  forall {G : Type u_1} [inst._@.Mathlib.Algebra.Group.DivInvMonoid.45469925._hygCtx._hyg.3 : DivInvMonoid G] (x : G),
+  Eq (Inv.inv x) (HPow.hPow x (Neg.neg (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.v15_cocycle._simp_1_2.{u_1} :
+  forall {G : Type u_1} [inst._@.Mathlib.Algebra.Group.DivInvMonoid.1851416777._hygCtx._hyg.3 : DivInvMonoid G] (a : G)
+    (n : Nat),
+  Eq (HPow.hPow a n) (HPow.hPow a (Nat.cast n)) :=
+  _
+
+theorem CarmenCore.v15_cocycle._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Algebra.Group.Basic.4103067159._hygCtx._hyg.6 : DivisionMonoid α] (a : α)
+    (m n : Int),
+  Eq (HPow.hPow (HPow.hPow a m) n) (HPow.hPow a (HMul.hMul m n)) :=
+  _
+
+theorem CarmenCore.v15_cocycle._simp_1_4.{u_1} :
+  forall {G : Type u_1} [inst._@.Mathlib.Algebra.Group.Semigroup.2875213658._hygCtx._hyg.3 : Semigroup G] (a b c : G),
+  Eq (HMul.hMul a (HMul.hMul b c)) (HMul.hMul (HMul.hMul a b) c) :=
+  _
+
+theorem CarmenCore.v15_cocycle._simp_1_5.{u_3} :
+  forall {G : Type u_3} [inst._@.Mathlib.Algebra.Group.Basic.4111739801._hygCtx._hyg.6 : Group G] (a : G) (m n : Int),
+  Eq (HMul.hMul (HPow.hPow a m) (HPow.hPow a n)) (HPow.hPow a (HAdd.hAdd m n)) :=
+  _
+
+theorem CarmenCore.v15_cocycle._simp_1_6.{u_3} :
+  forall {G : Type u_3} [inst._@.Mathlib.Algebra.Group.Basic.601486174._hygCtx._hyg.6 : Group G] (a : G) (n : Int),
+  Eq (HMul.hMul (HPow.hPow a n) a) (HPow.hPow a (HAdd.hAdd n (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.v15_cocycle._simp_1_7.{u_3} :
+  forall {G : Type u_3} [inst._@.Mathlib.Algebra.Group.Basic.3787184031._hygCtx._hyg.6 : Group G] (a : G) (n : Int),
+  Eq (HMul.hMul a (HPow.hPow a n)) (HPow.hPow a (HAdd.hAdd (OfNat.ofNat 1) n)) :=
+  _
+
+theorem CarmenCore.v15_label_roundtrip.{u_1 u_2 u_3} :
+  forall {ι : Type u_1} {α : Type u_2} {δ : Type u_3} (p : ι → α) (T : α → δ) (R : δ → α),
+  Function.LeftInverse R T → Eq (Function.comp R (Function.comp T p)) p :=
+  _
+
+theorem CarmenCore.v15_null_interval (t x : Real) :
+  Eq (HMul.hMul (Prod.fst (CarmenCore.v15Null t x)) (Prod.snd (CarmenCore.v15Null t x)))
+    (HSub.hSub (HPow.hPow t (OfNat.ofNat 2)) (HPow.hPow x (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.v15_null_inverse (t x : Real) :
+  Eq (CarmenCore.v15Cartesian (Prod.fst (CarmenCore.v15Null t x)) (Prod.snd (CarmenCore.v15Null t x))) (Prod.mk t x) :=
+  _
+
+theorem CarmenCore.v15_rotation_inverse (a b x y : Real)
+  (h : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  And
+    (Eq
+      (HAdd.hAdd (HMul.hMul a (HSub.hSub (HMul.hMul a x) (HMul.hMul b y)))
+        (HMul.hMul b (HAdd.hAdd (HMul.hMul b x) (HMul.hMul a y)))) x)
+    (Eq
+      (HAdd.hAdd (HMul.hMul (Neg.neg b) (HSub.hSub (HMul.hMul a x) (HMul.hMul b y)))
+        (HMul.hMul a (HAdd.hAdd (HMul.hMul b x) (HMul.hMul a y)))) y) :=
+  _
+
+theorem CarmenCore.v15_rotation_norm (a b x y : Real)
+  (h : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  Eq
+    (HAdd.hAdd (HPow.hPow (HSub.hSub (HMul.hMul a x) (HMul.hMul b y)) (OfNat.ofNat 2))
+      (HPow.hPow (HAdd.hAdd (HMul.hMul b x) (HMul.hMul a y)) (OfNat.ofNat 2)))
+    (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.v15_scale_comp (r s : Real) (z : Prod Real Real) :
+  Eq (CarmenCore.v15Scale r (CarmenCore.v15Scale s z)) (CarmenCore.v15Scale (HMul.hMul r s) z) :=
+  _
+
+theorem CarmenCore.v15_scale_interval (r : Real) (hr : Ne r (OfNat.ofNat 0)) (z : Prod Real Real) :
+  Eq (HMul.hMul (Prod.fst (CarmenCore.v15Scale r z)) (Prod.snd (CarmenCore.v15Scale r z)))
+    (HMul.hMul (Prod.fst z) (Prod.snd z)) :=
+  _
+
+theorem CarmenCore.v15_scale_interval._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.v15_scale_interval._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.v15_scale_interval._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.v15_scale_interval._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.v15_scale_interval._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.v15_scale_interval._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.v15_scale_interval._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.v15_scale_inverse (r : Real) (hr : Ne r (OfNat.ofNat 0)) (z : Prod Real Real) :
+  Eq (CarmenCore.v15Scale (Inv.inv r) (CarmenCore.v15Scale r z)) z :=
+  _
+
+theorem CarmenCore.v15_tetra_fourth_norm :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))
+          (HPow.hPow (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) (OfNat.ofNat 4))))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5))) (HDiv.hDiv (OfNat.ofNat 8) (OfNat.ofNat 135)) :=
+  _
+
+theorem CarmenCore.v15_tetra_third_norm :
+  Eq
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))
+        (HPow.hPow (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) (OfNat.ofNat 3))))
+    (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 9)) :=
+  _
+
+theorem CarmenCore.v15_weighted_invariant.{u_1 u_2} :
+  forall {ι : Type u_1} {α : Type u_2} [inst._@.CarmenCore.MomentTransport.1095911397._hygCtx._hyg.4 : Fintype ι]
+    (w : ι → Real) (p : ι → α) (T : α → α) (f : α → Real),
+  (forall (x : α), Eq (f (T x)) (f x)) → Eq (CarmenCore.v15Weighted w (Function.comp T p) f)
+    (CarmenCore.v15Weighted w p f) :=
+  _
+
+theorem CarmenCore.v15_weighted_mass.{u_1 u_2 u_3} :
+  forall {ι : Type u_1} {α : Type u_2} {δ : Type u_3}
+    [inst._@.CarmenCore.MomentTransport.540005828._hygCtx._hyg.5 : Fintype ι] (w : ι → Real) (p : ι → α)
+    (T : α → δ),
+  Eq
+    (CarmenCore.v15Weighted w (Function.comp T p)
+      (fun (x._@.CarmenCore.MomentTransport.540005828._hygCtx._hyg.35 : δ) => OfNat.ofNat 1))
+    (CarmenCore.v15Weighted w p
+      (fun (x._@.CarmenCore.MomentTransport.540005828._hygCtx._hyg.45 : α) => OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.v15_weighted_pullback.{u_1 u_2 u_3} :
+  forall {ι : Type u_1} {α : Type u_2} {δ : Type u_3}
+    [inst._@.CarmenCore.MomentTransport.1215336547._hygCtx._hyg.5 : Fintype ι] (w : ι → Real) (p : ι → α)
+    (T : α → δ) (f : δ → Real),
+  Eq (CarmenCore.v15Weighted w (Function.comp T p) f) (CarmenCore.v15Weighted w p (Function.comp f T)) :=
+  _
+
+theorem CarmenCore.v15_weighted_roundtrip.{u_1 u_2 u_3} :
+  forall {ι : Type u_1} {α : Type u_2} {δ : Type u_3}
+    [inst._@.CarmenCore.MomentTransport.2065728653._hygCtx._hyg.5 : Fintype ι] (w : ι → Real) (p : ι → α)
+    (T : α → δ) (R : δ → α),
+  Function.LeftInverse R T → (forall (f : α → Real),
+  Eq (CarmenCore.v15Weighted w (Function.comp R (Function.comp T p)) f) (CarmenCore.v15Weighted w p f)) :=
+  _
+
+theorem CarmenCore.v15_wigner_example_nontrivial :
+  Ne (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 113)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.v15_wigner_example_unit :
+  Eq
+    (HAdd.hAdd (HDiv.hDiv (HPow.hPow (OfNat.ofNat 112) (OfNat.ofNat 2)) (HPow.hPow (OfNat.ofNat 113) (OfNat.ofNat 2)))
+      (HDiv.hDiv (HPow.hPow (OfNat.ofNat 15) (OfNat.ofNat 2)) (HPow.hPow (OfNat.ofNat 113) (OfNat.ofNat 2))))
+    (OfNat.ofNat 1) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

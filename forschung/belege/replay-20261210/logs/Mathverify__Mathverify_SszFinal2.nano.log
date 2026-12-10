@@ -1,0 +1,57 @@
+theorem SszFinal2.F1_ne_F2_at_one :
+  Ne (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 10)))
+    (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 10)))) :=
+  _
+
+theorem SszFinal2.coin_norm_preserving (c s p q : Complex)
+  (h1 : Eq (HAdd.hAdd (HMul.hMul c (Star.star c)) (HMul.hMul s (Star.star s))) (OfNat.ofNat 1))
+  (h2 : Eq (HAdd.hAdd (HMul.hMul c (Star.star s)) (HMul.hMul s (Star.star c))) (OfNat.ofNat 0)) :
+  Eq
+    (HAdd.hAdd
+      (HMul.hMul (HAdd.hAdd (HMul.hMul c p) (HMul.hMul s q))
+        (HAdd.hAdd (HMul.hMul (Star.star c) (Star.star p)) (HMul.hMul (Star.star s) (Star.star q))))
+      (HMul.hMul (HAdd.hAdd (HMul.hMul s p) (HMul.hMul c q))
+        (HAdd.hAdd (HMul.hMul (Star.star s) (Star.star p)) (HMul.hMul (Star.star c) (Star.star q)))))
+    (HAdd.hAdd (HMul.hMul p (Star.star p)) (HMul.hMul q (Star.star q))) :=
+  _
+
+theorem SszFinal2.generic_norm_double (t : Real) (h2 : Eq (HMul.hMul t t) (OfNat.ofNat 2)) (ht : Ne t (OfNat.ofNat 0)) :
+  Eq
+    (HMul.hMul (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) t) (HDiv.hDiv (OfNat.ofNat 1) t))
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) t) (HDiv.hDiv (OfNat.ofNat 1) t))) (OfNat.ofNat 2) :=
+  _
+
+theorem SszFinal2.scalar_two_neighbor_doubles_normsq (u a : Real)
+  (hu : Eq u (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2))))
+  (ha : Eq a (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2)))) :
+  Eq (HAdd.hAdd (HMul.hMul (HAdd.hAdd u a) (HAdd.hAdd u a)) (HMul.hMul (HAdd.hAdd u a) (HAdd.hAdd u a)))
+    (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1))) :=
+  _
+
+theorem SszFinal2.sqrt2_cell_doubles_normsq :
+  Eq
+    (HMul.hMul
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2)))
+        (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2))))
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2)))
+        (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2))))) (OfNat.ofNat 2) :=
+  _
+
+theorem SszFinal2.two_admissible_distinct_F :
+  Exists
+    (fun (F₁ : Real → Real) =>
+    Exists
+      (fun (F₂ : Real → Real) =>
+      And
+        (forall (ζ : Real),
+        LE.le (OfNat.ofNat 0) ζ → And (GT.gt (F₁ ζ) (OfNat.ofNat 0)) (GT.gt (F₂ ζ) (OfNat.ofNat 0)))
+        (And (Eq (F₁ (OfNat.ofNat 0)) (OfNat.ofNat 1))
+          (And (Eq (F₂ (OfNat.ofNat 0)) (OfNat.ofNat 1)) (Ne (F₁ (OfNat.ofNat 1)) (F₂ (OfNat.ofNat 1))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,190 @@
+theorem a_u0_expansion (a2 s1 w : Real) :
+  Eq
+    (HAdd.hAdd
+      (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd w (HMul.hMul s1 (HPow.hPow w (OfNat.ofNat 2))))))
+      (HMul.hMul a2 (HPow.hPow (HAdd.hAdd w (HMul.hMul s1 (HPow.hPow w (OfNat.ofNat 2)))) (OfNat.ofNat 2))))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) w))
+          (HMul.hMul (HSub.hSub a2 (HMul.hMul (OfNat.ofNat 2) s1)) (HPow.hPow w (OfNat.ofNat 2))))
+        (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a2) s1) (HPow.hPow w (OfNat.ofNat 3))))
+      (HMul.hMul (HMul.hMul a2 (HPow.hPow s1 (OfNat.ofNat 2))) (HPow.hPow w (OfNat.ofNat 4)))) :=
+  _
+
+theorem beta_coefficient (a2 b1 s1 : Real) (h1 : Eq (HAdd.hAdd b1 (HMul.hMul (OfNat.ofNat 2) s1)) (OfNat.ofNat 0)) :
+  Eq (HSub.hSub a2 (HMul.hMul (OfNat.ofNat 2) s1)) (HAdd.hAdd a2 b1) :=
+  _
+
+theorem gamma_coefficient (b1 s1 : Real) (h1 : Eq (HAdd.hAdd b1 (HMul.hMul (OfNat.ofNat 2) s1)) (OfNat.ofNat 0)) :
+  Eq (HMul.hMul (Neg.neg (OfNat.ofNat 2)) s1) b1 :=
+  _
+
+theorem inversion_remainder (s1 s2 w : Real) :
+  Eq
+    (HSub.hSub
+      (HMul.hMul
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul s1 (HAdd.hAdd w (HMul.hMul s1 (HPow.hPow w (OfNat.ofNat 2))))))
+          (HMul.hMul s2 (HPow.hPow (HAdd.hAdd w (HMul.hMul s1 (HPow.hPow w (OfNat.ofNat 2)))) (OfNat.ofNat 2)))) w)
+      (HAdd.hAdd w (HMul.hMul s1 (HPow.hPow w (OfNat.ofNat 2)))))
+    (HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul (HAdd.hAdd (HPow.hPow s1 (OfNat.ofNat 2)) s2) (HPow.hPow w (OfNat.ofNat 3)))
+        (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) s2) (HPow.hPow w (OfNat.ofNat 4))))
+      (HMul.hMul (HMul.hMul (HPow.hPow s1 (OfNat.ofNat 2)) s2) (HPow.hPow w (OfNat.ofNat 5)))) :=
+  _
+
+theorem isotropy_diff (b1 b2 s1 s2 u : Real) :
+  Eq
+    (HSub.hSub
+      (HMul.hMul
+        (HPow.hPow (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul s1 u)) (HMul.hMul s2 (HPow.hPow u (OfNat.ofNat 2))))
+          (OfNat.ofNat 2))
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b1 u)) (HMul.hMul b2 (HPow.hPow u (OfNat.ofNat 2)))))
+      (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (HMul.hMul s2 (HPow.hPow u (OfNat.ofNat 2)))) (OfNat.ofNat 2)))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HMul.hMul (HAdd.hAdd b1 (HMul.hMul (OfNat.ofNat 2) s1)) u)
+              (HMul.hMul
+                (HAdd.hAdd
+                  (HAdd.hAdd (HAdd.hAdd (HPow.hPow s1 (OfNat.ofNat 2)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) b1))
+                    b2) (HMul.hMul (OfNat.ofNat 4) s2)) (HPow.hPow u (OfNat.ofNat 2))))
+            (HMul.hMul
+              (HAdd.hAdd
+                (HAdd.hAdd
+                  (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) s2)
+                    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) b2)) (HMul.hMul (HPow.hPow s1 (OfNat.ofNat 2)) b1))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s2) b1)) (HPow.hPow u (OfNat.ofNat 3))))
+          (HMul.hMul
+            (HAdd.hAdd
+              (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) b1) s2)
+                (HMul.hMul (HPow.hPow s1 (OfNat.ofNat 2)) b2)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s2) b2))
+            (HPow.hPow u (OfNat.ofNat 4))))
+        (HMul.hMul
+          (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) b2) s2)
+            (HMul.hMul b1 (HPow.hPow s2 (OfNat.ofNat 2)))) (HPow.hPow u (OfNat.ofNat 5))))
+      (HMul.hMul (HMul.hMul b2 (HPow.hPow s2 (OfNat.ofNat 2))) (HPow.hPow u (OfNat.ofNat 6)))) :=
+  _
+
+theorem isotropy_solution (b1 b2 s1 s2 : Real) (h1 : Eq (HAdd.hAdd b1 (HMul.hMul (OfNat.ofNat 2) s1)) (OfNat.ofNat 0))
+  (h2 :
+    Eq
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HPow.hPow s1 (OfNat.ofNat 2)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) b1)) b2)
+        (HMul.hMul (OfNat.ofNat 4) s2)) (OfNat.ofNat 0)) :
+  And (Eq s1 (HDiv.hDiv (Neg.neg b1) (OfNat.ofNat 2)))
+    (Eq s2
+      (HDiv.hDiv (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow b1 (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 4) b2))
+        (OfNat.ofNat 16))) :=
+  _
+
+theorem k2_first_order (b1 s1 s2 w : Real) :
+  Eq
+    (HMul.hMul
+      (HPow.hPow
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul s1 (HAdd.hAdd w (HMul.hMul s1 (HPow.hPow w (OfNat.ofNat 2))))))
+          (HMul.hMul s2 (HPow.hPow (HAdd.hAdd w (HMul.hMul s1 (HPow.hPow w (OfNat.ofNat 2)))) (OfNat.ofNat 2))))
+        (OfNat.ofNat 2)) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b1 w)))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd
+                  (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) s1) b1) w))
+                    (HMul.hMul
+                      (HAdd.hAdd
+                        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow s1 (OfNat.ofNat 2)))
+                          (HMul.hMul (OfNat.ofNat 2) s2)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) b1))
+                      (HPow.hPow w (OfNat.ofNat 2))))
+                  (HMul.hMul
+                    (HAdd.hAdd
+                      (HAdd.hAdd
+                        (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 6) s1) s2)
+                          (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (HPow.hPow s1 (OfNat.ofNat 2))) b1))
+                        (HMul.hMul (OfNat.ofNat 2) (HPow.hPow s1 (OfNat.ofNat 3))))
+                      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s2) b1)) (HPow.hPow w (OfNat.ofNat 3))))
+                (HMul.hMul
+                  (HAdd.hAdd
+                    (HAdd.hAdd
+                      (HAdd.hAdd
+                        (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) s1) b1) s2)
+                          (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow s1 (OfNat.ofNat 2))) s2))
+                        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow s1 (OfNat.ofNat 3))) b1))
+                      (HPow.hPow s1 (OfNat.ofNat 4))) (HPow.hPow s2 (OfNat.ofNat 2))) (HPow.hPow w (OfNat.ofNat 4))))
+              (HMul.hMul
+                (HAdd.hAdd
+                  (HAdd.hAdd
+                    (HAdd.hAdd
+                      (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 4) s1) (HPow.hPow s2 (OfNat.ofNat 2)))
+                        (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow s1 (OfNat.ofNat 2))) s2) b1))
+                      (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (HPow.hPow s1 (OfNat.ofNat 3))) s2))
+                    (HMul.hMul (HPow.hPow s1 (OfNat.ofNat 4)) b1)) (HMul.hMul (HPow.hPow s2 (OfNat.ofNat 2)) b1))
+                (HPow.hPow w (OfNat.ofNat 5))))
+            (HMul.hMul
+              (HAdd.hAdd
+                (HAdd.hAdd
+                  (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 4) s1) b1) (HPow.hPow s2 (OfNat.ofNat 2)))
+                    (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (HPow.hPow s1 (OfNat.ofNat 2)))
+                      (HPow.hPow s2 (OfNat.ofNat 2))))
+                  (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow s1 (OfNat.ofNat 4))) s2))
+                (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (HPow.hPow s1 (OfNat.ofNat 3))) s2) b1))
+              (HPow.hPow w (OfNat.ofNat 6))))
+          (HMul.hMul
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HMul.hMul
+                  (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (HPow.hPow s1 (OfNat.ofNat 2))) (HPow.hPow s2 (OfNat.ofNat 2)))
+                  b1)
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (HPow.hPow s1 (OfNat.ofNat 3))) (HPow.hPow s2 (OfNat.ofNat 2))))
+              (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow s1 (OfNat.ofNat 4))) s2) b1))
+            (HPow.hPow w (OfNat.ofNat 7))))
+        (HMul.hMul
+          (HAdd.hAdd
+            (HMul.hMul
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (HPow.hPow s1 (OfNat.ofNat 3))) (HPow.hPow s2 (OfNat.ofNat 2))) b1)
+            (HMul.hMul (HPow.hPow s1 (OfNat.ofNat 4)) (HPow.hPow s2 (OfNat.ofNat 2)))) (HPow.hPow w (OfNat.ofNat 8))))
+      (HMul.hMul (HMul.hMul (HMul.hMul b1 (HPow.hPow s1 (OfNat.ofNat 4))) (HPow.hPow s2 (OfNat.ofNat 2)))
+        (HPow.hPow w (OfNat.ofNat 9)))) :=
+  _
+
+theorem negprobe_flat_map (b1 : Real) (hb : Ne b1 (OfNat.ofNat 0)) :
+  Ne (HAdd.hAdd b1 (HMul.hMul (OfNat.ofNat 2) (OfNat.ofNat 0))) (OfNat.ofNat 0) :=
+  _
+
+theorem p0_beta_chain :
+  Eq (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 2)) (OfNat.ofNat 2))
+    (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2)) :=
+  _
+
+theorem p0_gamma_chain : Eq (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 2)) (OfNat.ofNat 1) := _
+
+theorem p0_isotropic_s1 :
+  Eq (HAdd.hAdd (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Neg.neg (OfNat.ofNat 1)))) (OfNat.ofNat 0) :=
+  _
+
+theorem p0_isotropy_residual_check :
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Neg.neg (OfNat.ofNat 1))) (OfNat.ofNat 2))) (OfNat.ofNat 1))
+      (HMul.hMul (OfNat.ofNat 4) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))) (OfNat.ofNat 0) :=
+  _
+
+theorem ppn_from_isotropy (a2 b1 b2 s1 s2 : Real)
+  (h1 : Eq (HAdd.hAdd b1 (HMul.hMul (OfNat.ofNat 2) s1)) (OfNat.ofNat 0))
+  (_h2 :
+    Eq
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HPow.hPow s1 (OfNat.ofNat 2)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) s1) b1)) b2)
+        (HMul.hMul (OfNat.ofNat 4) s2)) (OfNat.ofNat 0)) :
+  And (Eq (HMul.hMul (OfNat.ofNat 2) (Neg.neg s1)) b1)
+    (Eq (HSub.hSub a2 (HMul.hMul (OfNat.ofNat 2) s1)) (HAdd.hAdd a2 b1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,300 @@
+theorem SSZPaper.MetricV9.centered_tetra_positive (w1 w2 w3 w4 x1 x2 x3 x4 : Real) (h1 : LT.lt (OfNat.ofNat 0) w1)
+  (h2 : LT.lt (OfNat.ofNat 0) w2) (h3 : LT.lt (OfNat.ofNat 0) w3) (h4 : LT.lt (OfNat.ofNat 0) w4)
+  (h :
+    Eq
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HMul.hMul w1 (HPow.hPow x1 (OfNat.ofNat 2))) (HMul.hMul w2 (HPow.hPow x2 (OfNat.ofNat 2))))
+          (HMul.hMul w3 (HPow.hPow x3 (OfNat.ofNat 2)))) (HMul.hMul w4 (HPow.hPow x4 (OfNat.ofNat 2))))
+      (OfNat.ofNat 0)) :
+  And (Eq x1 (OfNat.ofNat 0)) (And (Eq x2 (OfNat.ofNat 0)) (And (Eq x3 (OfNat.ofNat 0)) (Eq x4 (OfNat.ofNat 0)))) :=
+  _
+
+theorem SSZPaper.MetricV9.clock_factorization (A gamma XiOut XiIn : Real)
+  (h1 : Eq A (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (OfNat.ofNat 1) XiOut)))
+  (h2 : Eq gamma (HAdd.hAdd (OfNat.ofNat 1) XiIn)) :
+  Eq (HDiv.hDiv A gamma)
+    (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) XiOut) (HAdd.hAdd (OfNat.ofNat 1) XiIn))) :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed (A s v : Real) :
+  Eq (HMul.hMul (HPow.hPow A (OfNat.ofNat 2)) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HDiv.hDiv v s) (OfNat.ofNat 2))))
+    (HSub.hSub (HPow.hPow A (OfNat.ofNat 2))
+      (HMul.hMul (HDiv.hDiv (HPow.hPow A (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2)))
+        (HPow.hPow v (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.clock_local_speed._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.comoving_clock_square (A s b v : Real) (hs : Ne s (OfNat.ofNat 0)) (hv : Eq v b) :
+  Eq
+    (HMul.hMul (HPow.hPow A (OfNat.ofNat 2))
+      (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow (HSub.hSub v b) (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2)))))
+    (HPow.hPow A (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZPaper.MetricV9.cone_conformal_invariance (q A : Real) (hA : Ne A (OfNat.ofNat 0)) :
+  Iff (Eq (HMul.hMul (HPow.hPow A (OfNat.ofNat 2)) q) (OfNat.ofNat 0)) (Eq q (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZPaper.MetricV9.cone_drift_expand (t b1 b2 b3 k1 k2 k3 q : Real) :
+  Eq
+    (HAdd.hAdd
+      (Neg.neg
+        (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd t (HMul.hMul b1 k1)) (HMul.hMul b2 k2)) (HMul.hMul b3 k3))
+          (OfNat.ofNat 2))) q)
+    (HSub.hSub
+      (HAdd.hAdd
+        (HSub.hSub (Neg.neg (HPow.hPow t (OfNat.ofNat 2)))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) t)
+            (HAdd.hAdd (HAdd.hAdd (HMul.hMul b1 k1) (HMul.hMul b2 k2)) (HMul.hMul b3 k3)))) q)
+      (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HMul.hMul b1 k1) (HMul.hMul b2 k2)) (HMul.hMul b3 k3)) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.MetricV9.diagonal_metric_determinant (A B : Real) (hA : LT.lt (OfNat.ofNat 0) A)
+  (hB : LT.lt (OfNat.ofNat 0) B) :
+  LT.lt (HMul.hMul (Neg.neg (HPow.hPow A (OfNat.ofNat 2))) (HPow.hPow B (OfNat.ofNat 3))) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.MetricV9.einstein_time_jet (lapA lapB normA normB dot : Real) :
+  Eq
+    (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd lapA normA) dot)
+      (HDiv.hDiv (SSZPaper.MetricV9.scalarJet lapA lapB normA normB dot) (OfNat.ofNat 2)))
+    (HSub.hSub (HMul.hMul (Neg.neg (OfNat.ofNat 2)) lapB) normB) :=
+  _
+
+theorem SSZPaper.MetricV9.exponential_B_from_speed (A : Real) (hA : Ne A (OfNat.ofNat 0)) :
+  Eq (HDiv.hDiv (HPow.hPow A (OfNat.ofNat 2)) (HPow.hPow (HPow.hPow A (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+    (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow A (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.MetricV9.exponential_einstein_jet (lap norm : Real) :
+  Eq (HSub.hSub (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (Neg.neg lap)) norm)
+    (HSub.hSub (HMul.hMul (OfNat.ofNat 2) lap) norm) :=
+  _
+
+theorem SSZPaper.MetricV9.exponential_scalar_jet (lap norm : Real) :
+  Eq (SSZPaper.MetricV9.scalarJet lap (Neg.neg lap) norm norm (Neg.neg norm))
+    (HMul.hMul (OfNat.ofNat 2) (HSub.hSub lap norm)) :=
+  _
+
+theorem SSZPaper.MetricV9.exponential_spatial_ricci_jet (ai aj aij d lap norm : Real) :
+  Eq
+    (HSub.hSub (HSub.hSub (HAdd.hAdd aij (HMul.hMul ai aj)) (HMul.hMul d (HAdd.hAdd (Neg.neg lap) norm)))
+      (SSZPaper.MetricV9.mixedJet ai aj aij (Neg.neg ai) (Neg.neg aj) d (Neg.neg norm)))
+    (HSub.hSub (HMul.hMul d lap) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) ai) aj)) :=
+  _
+
+theorem SSZPaper.MetricV9.exponential_time_jet (lap norm : Real) : Eq (HSub.hSub (HAdd.hAdd lap norm) norm) lap := _
+
+theorem SSZPaper.MetricV9.harmonic_exponential_nonvacuum (A norm : Real) (hA : LT.lt (OfNat.ofNat 0) A)
+  (hn : LT.lt (OfNat.ofNat 0) norm) :
+  LT.lt
+    (HMul.hMul (HPow.hPow A (OfNat.ofNat 2))
+      (SSZPaper.MetricV9.scalarJet (OfNat.ofNat 0) (OfNat.ofNat 0) norm norm (Neg.neg norm))) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.MetricV9.hessian_trace (lapA normA dot : Real) :
+  Eq (HAdd.hAdd (HSub.hSub (HAdd.hAdd lapA normA) (HMul.hMul (OfNat.ofNat 2) dot)) (HMul.hMul (OfNat.ofNat 3) dot))
+    (HAdd.hAdd (HAdd.hAdd lapA normA) dot) :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature (q qi qj qij : Real) :
+  Eq
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) q)
+      (HSub.hSub (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) qi) qj) (HPow.hPow q (OfNat.ofNat 3)))
+        (HDiv.hDiv qij (HPow.hPow q (OfNat.ofNat 2)))))
+    (HSub.hSub (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) qi) qj) (HPow.hPow q (OfNat.ofNat 4)))
+      (HDiv.hDiv qij (HPow.hPow q (OfNat.ofNat 3)))) :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.inverse_lapse_curvature._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.MetricV9.isotropic_B_positive (A s : Real) (hA : LT.lt (OfNat.ofNat 0) A)
+  (hs : LT.lt (OfNat.ofNat 0) s) :
+  LT.lt (OfNat.ofNat 0) (HDiv.hDiv (HPow.hPow A (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.MetricV9.isotropic_B_reconstruction (A s B : Real) (hs : Ne s (OfNat.ofNat 0))
+  (h : Eq (HMul.hMul B (HPow.hPow s (OfNat.ofNat 2))) (HPow.hPow A (OfNat.ofNat 2))) :
+  Eq B (HDiv.hDiv (HPow.hPow A (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.MetricV9.lapse_square_uniqueness (A C : Real) (hA : LT.lt (OfNat.ofNat 0) A)
+  (hC : LT.lt (OfNat.ofNat 0) C) (h : Eq (HPow.hPow A (OfNat.ofNat 2)) (HPow.hPow C (OfNat.ofNat 2))) :
+  Eq A C :=
+  _
+
+theorem SSZPaper.MetricV9.mixed_jet_exponential (ai aj aij d norm : Real) :
+  Eq (SSZPaper.MetricV9.mixedJet ai aj aij (Neg.neg ai) (Neg.neg aj) d (Neg.neg norm))
+    (HSub.hSub (HAdd.hAdd aij (HMul.hMul (HMul.hMul (OfNat.ofNat 3) ai) aj)) (HMul.hMul d norm)) :=
+  _
+
+theorem SSZPaper.MetricV9.mixed_jet_flat_space (ai aj aij d : Real) :
+  Eq (SSZPaper.MetricV9.mixedJet ai aj aij (OfNat.ofNat 0) (OfNat.ofNat 0) d (OfNat.ofNat 0))
+    (HAdd.hAdd aij (HMul.hMul ai aj)) :=
+  _
+
+theorem SSZPaper.MetricV9.mixed_jet_symmetric (ai aj aij bi bj d dot : Real) :
+  Eq (SSZPaper.MetricV9.mixedJet ai aj aij bi bj d dot) (SSZPaper.MetricV9.mixedJet aj ai aij bj bi d dot) :=
+  _
+
+theorem SSZPaper.MetricV9.null_offdiagonal_test (a b c d : Real) (hb : Eq b (Neg.neg a)) (hc : Eq c (Neg.neg a))
+  (h :
+    Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) a) b) c) (HMul.hMul (OfNat.ofNat 2) d))
+      (OfNat.ofNat 0)) :
+  Eq d (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.MetricV9.null_opposite_test (a b c : Real)
+  (hp : Eq (HAdd.hAdd (HAdd.hAdd a (HMul.hMul (OfNat.ofNat 2) b)) c) (OfNat.ofNat 0))
+  (hm : Eq (HAdd.hAdd (HSub.hSub a (HMul.hMul (OfNat.ofNat 2) b)) c) (OfNat.ofNat 0)) :
+  And (Eq b (OfNat.ofNat 0)) (Eq c (Neg.neg a)) :=
+  _
+
+theorem SSZPaper.MetricV9.pauli_det_scalar (omega shift x y z : Real) :
+  Eq
+    (HSub.hSub (HMul.hMul (HSub.hSub (HSub.hSub omega shift) z) (HAdd.hAdd (HSub.hSub omega shift) z))
+      (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))))
+    (HSub.hSub (HPow.hPow (HSub.hSub omega shift) (OfNat.ofNat 2))
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+        (HPow.hPow z (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZPaper.MetricV9.scalarJet._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.MetricV9.scalarJet._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.MetricV9.spatial_diffusion_second_moment (eps : Real) :
+  Eq
+    (HMul.hMul (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HPow.hPow eps (OfNat.ofNat 2)))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) (HDiv.hDiv (HPow.hPow eps (OfNat.ofNat 2)) (OfNat.ofNat 6)) :=
+  _
+
+theorem SSZPaper.MetricV9.spatial_ricci_trace (lap norm : Real) :
+  Eq (HSub.hSub (HAdd.hAdd (Neg.neg lap) norm) (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd lap norm)))
+    (HSub.hSub (HMul.hMul (Neg.neg (OfNat.ofNat 4)) lap) (HMul.hMul (OfNat.ofNat 2) norm)) :=
+  _
+
+theorem SSZPaper.MetricV9.tetra_affine_span (x y z d : Real) (h1 : Eq (HAdd.hAdd (HAdd.hAdd x y) z) d)
+  (h2 : Eq (HSub.hSub (HSub.hSub x y) z) d) (h3 : Eq (HSub.hSub (HAdd.hAdd (Neg.neg x) y) z) d)
+  (h4 : Eq (HAdd.hAdd (HSub.hSub (Neg.neg x) y) z) d) :
+  And (Eq x (OfNat.ofNat 0)) (And (Eq y (OfNat.ofNat 0)) (And (Eq z (OfNat.ofNat 0)) (Eq d (OfNat.ofNat 0)))) :=
+  _
+
+theorem SSZPaper.MetricV9.tetra_first_order_symbol (x y z : Real) :
+  And
+    (Eq
+      (HSub.hSub
+        (HSub.hSub (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd x y) z) (HSub.hSub (HSub.hSub x y) z))
+          (HSub.hSub (HAdd.hAdd (Neg.neg x) y) z)) (HAdd.hAdd (HSub.hSub (Neg.neg x) y) z))
+      (HMul.hMul (OfNat.ofNat 4) x))
+    (And
+      (Eq
+        (HSub.hSub
+          (HAdd.hAdd (HSub.hSub (HAdd.hAdd (HAdd.hAdd x y) z) (HSub.hSub (HSub.hSub x y) z))
+            (HSub.hSub (HAdd.hAdd (Neg.neg x) y) z)) (HAdd.hAdd (HSub.hSub (Neg.neg x) y) z))
+        (HMul.hMul (OfNat.ofNat 4) y))
+      (Eq
+        (HAdd.hAdd
+          (HSub.hSub (HSub.hSub (HAdd.hAdd (HAdd.hAdd x y) z) (HSub.hSub (HSub.hSub x y) z))
+            (HSub.hSub (HAdd.hAdd (Neg.neg x) y) z)) (HAdd.hAdd (HSub.hSub (Neg.neg x) y) z))
+        (HMul.hMul (OfNat.ofNat 4) z))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

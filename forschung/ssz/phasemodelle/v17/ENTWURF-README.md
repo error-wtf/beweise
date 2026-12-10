@@ -1,0 +1,2 @@
+# SSZ V17 — Geometry from Phase Relations
+Research draft; no author approval. V16 predecessor PDF and ZIP preserved unchanged. Run `python reference/check_v17.py` (SymPy). Formal drafts: `cd formal && lake update && lake exe cache get && lake build` if Lean 4.19 is installed. No kernel replay or Nanoda performed here. The covariance construction is conditional and not a derivation of physical space.

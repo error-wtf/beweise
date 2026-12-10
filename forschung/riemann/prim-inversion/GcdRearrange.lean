@@ -147,7 +147,7 @@ theorem gcd_rearrange_full (N : ℕ) (W : ℕ → ℂ) :
   refine (Finset.sum_subset (Finset.filter_subset _ _) ?_).symm
   intro p hmem hp
   rw [Finset.mem_filter] at hp
-  push_neg at hp
+  push Not at hp
   rcases hp hmem with h
   by_cases h1 : Squarefree p.1
   · have h0 : (moebius p.2 : ℂ) = 0 :=

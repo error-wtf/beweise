@@ -23,7 +23,16 @@ python3 -IB tools/build_ssz_related_index.py
 python3 -IB tools/build_research_register.py
 ```
 
-Das Forschungsregister `forschung/REGISTER.md` wird aus der Nanoda-Quittung und der Replay-Modulliste erzeugt; sein `--check` vergleicht zusätzlich die Quellhashes und die Zählung im Prüfstand.
+Das Forschungsregister `forschung/REGISTER.md` und das Satzregister `forschung/SATZREGISTER.md` werden aus der Replay-Quittung `forschung/belege/quittung.json`, der Modulliste `forschung/module.json` und den Rohbelegen erzeugt. Ihr `--check` vergleicht zusätzlich die Quellhashes, die Rohbelege gegen die Quittung, die Herkunftsliste `forschung/belege/herkunft-20261210.json`, die aufgelösten Axiom-Abfragen und die Zählung im Prüfstand.
+
+## Rollen, Tore, Ausnahmen und Korrekturen im Replay
+
+- **Jede Lean-Datei unter `forschung/` ist in `module.json` geführt.** Eine nicht geführte Datei ist ein unregisterierter Beweis und wird vom Register-Tor abgewiesen.
+- **Ein Tor (`tore`) bleibt rot.** Es steht für eine offene Verpflichtung mit dem ursprünglichen Zieltyp. Der Replay verlangt sein Scheitern und bricht ab, wenn es grün wird; wird es bewiesen, ist es als Nachtrag mit Satz, Typ und Axiombasis umzuwidmen, nicht einfach umzubenennen.
+- **Eine Ausnahme (`ausgenommen`) braucht einen Grund in der Liste** und wird nicht kompiliert. Ein absichtlich unvollständiges Prüfziel (`sorry`, Gegenprobe) zählt nicht als Beweis.
+- **Fortschritt als Nachtrag:** Ein fehlerhafter Satz wird nicht still umgeschrieben. Entweder ist nur das Beweisinnere korrigiert (Art `Beweis`), oder die Änderung ist in `korrekturen` je Modul mit Art (`Aussage`, `Deklaration`, `Sonde`) und Begründung festgehalten und steht dadurch im Register. Eine falsche Aussage wird widerlegt und ersetzt, nicht abgeschwächt.
+- **Herkunft:** Zu jeder korrigierten Quelle steht die Vorlage mit SHA-256 in der Herkunftsliste; liegt die Vorlage im Repo oder in einer genannten Git-Revision, prüft das Register-Tor ihren Hash. Die Originaldateien unter `eigen/` und `projekte/` bleiben dabei unverändert; Korrekturen liegen als Overlay in `forschung/`.
+- **Drei Schichten je Modul:** strenger Compile, Volldiagnose jedes Theorems (elaborierter Typ, transitive Axiome), Nanoda. Erst das Zusammenspiel trägt den Status `STRENG_NANODA`; ein Modulbuild allein ist kein Audit.
 
 Diese Befehle ändern ausschließlich die von den Generatoren verantworteten Indexdateien und Seiten. Individuelle fachliche Einordnungen zu eigenen Modulen stehen in `docs/module-einordnung.tsv`, nicht in den generierten Markdown-Dateien. Die Ablage `quellen/` enthält bewusst unveränderte Dokumente, die auf ihren Ursprungskontext verweisen können. Der [RH-Forschungsindex](RH-FORSCHUNGSINDEX.md) löst eindeutige Querverweise für dieses Archiv auf, ohne vertrauliche oder nicht freigegebene Arbeitsunterlagen zu kopieren.
 

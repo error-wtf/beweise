@@ -1,0 +1,112 @@
+theorem CarmenCore.angle._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.angle.eq_1 (n : Nat) :
+  Eq (CarmenCore.angle n) (HMul.hMul (Nat.cast n) (HDiv.hDiv Real.pi (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.arbitrary_cycle (m n : Nat) : Eq (HMod.hMod (HAdd.hAdd n m) m) (HMod.hMod n m) := _
+
+theorem CarmenCore.fibonacci_ratio_selects_golden (g : Real) (hg : LT.lt (OfNat.ofNat 0) g) (R : Real)
+  (hR : Ne R (OfNat.ofNat 0)) (h : Eq (HMul.hMul R (HPow.hPow g (OfNat.ofNat 2))) (HAdd.hAdd (HMul.hMul R g) R)) :
+  Eq g CarmenCore.golden :=
+  _
+
+theorem CarmenCore.four_from_quarter (N : Real)
+  (h : Eq (HMul.hMul N (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) Real.pi)) :
+  Eq N (OfNat.ofNat 4) :=
+  _
+
+theorem CarmenCore.four_phase_does_not_fix_duration (a b : Real) (ha : LT.lt (OfNat.ofNat 0) a)
+  (hb : LT.lt (OfNat.ofNat 0) b) (hab : Ne a b) :
+  And (LT.lt (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 4) a))
+    (And (LT.lt (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 4) b))
+      (Ne (HMul.hMul (OfNat.ofNat 4) a) (HMul.hMul (OfNat.ofNat 4) b))) :=
+  _
+
+theorem CarmenCore.full_angle (n : Nat) :
+  Eq (HSub.hSub (CarmenCore.angle (HAdd.hAdd n (OfNat.ofNat 4))) (CarmenCore.angle n))
+    (HMul.hMul (OfNat.ofNat 2) Real.pi) :=
+  _
+
+theorem CarmenCore.golden._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.golden_gt_one : LT.lt (OfNat.ofNat 1) CarmenCore.golden := _
+
+theorem CarmenCore.golden_pos : LT.lt (OfNat.ofNat 0) CarmenCore.golden := _
+
+theorem CarmenCore.golden_sq :
+  Eq (HPow.hPow CarmenCore.golden (OfNat.ofNat 2)) (HAdd.hAdd CarmenCore.golden (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.golden_unique_positive (g : Real) (hg : LT.lt (OfNat.ofNat 0) g)
+  (h : Eq (HPow.hPow g (OfNat.ofNat 2)) (HAdd.hAdd g (OfNat.ofNat 1))) :
+  Eq g CarmenCore.golden :=
+  _
+
+theorem CarmenCore.growth.eq_1 (R : Real) (n : Nat) :
+  Eq (CarmenCore.growth R n) (HMul.hMul R (HPow.hPow CarmenCore.golden n)) :=
+  _
+
+theorem CarmenCore.growth_cycle (R : Real) (n : Nat) :
+  Eq (CarmenCore.growth R (HAdd.hAdd n (OfNat.ofNat 4)))
+    (HMul.hMul (HPow.hPow CarmenCore.golden (OfNat.ofNat 4)) (CarmenCore.growth R n)) :=
+  _
+
+theorem CarmenCore.growth_fibonacci (R : Real) (n : Nat) :
+  Eq (CarmenCore.growth R (HAdd.hAdd n (OfNat.ofNat 2)))
+    (HAdd.hAdd (CarmenCore.growth R (HAdd.hAdd n (OfNat.ofNat 1))) (CarmenCore.growth R n)) :=
+  _
+
+theorem CarmenCore.growth_positive (R : Real) (hR : LT.lt (OfNat.ofNat 0) R) (n : Nat) :
+  LT.lt (OfNat.ofNat 0) (CarmenCore.growth R n) :=
+  _
+
+theorem CarmenCore.growth_state_not_periodic (R : Real) (hR : LT.lt (OfNat.ofNat 0) R) (n : Nat) :
+  LT.lt (CarmenCore.growth R n) (CarmenCore.growth R (HAdd.hAdd n (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.growth_step (R : Real) (n : Nat) :
+  Eq (CarmenCore.growth R (HAdd.hAdd n (OfNat.ofNat 1))) (HMul.hMul CarmenCore.golden (CarmenCore.growth R n)) :=
+  _
+
+theorem CarmenCore.growth_strict_step (R : Real) (hR : LT.lt (OfNat.ofNat 0) R) (n : Nat) :
+  LT.lt (CarmenCore.growth R n) (CarmenCore.growth R (HAdd.hAdd n (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.phase_first_return (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n)
+  (h : Eq (CarmenCore.phase n) (OfNat.ofNat 0)) :
+  LE.le (OfNat.ofNat 4) n :=
+  _
+
+theorem CarmenCore.phase_first_return._proof_1_1 (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n)
+  (h : Eq (HMod.hMod n (OfNat.ofNat 4)) (OfNat.ofNat 0))
+  (a._@._internal.0.CarmenCore.Phase.2867612909._hygCtx._hyg.26 : Not (LE.le (OfNat.ofNat 4) n)) :
+  False :=
+  _
+
+theorem CarmenCore.phase_lt_four (n : Nat) : LT.lt (CarmenCore.phase n) (OfNat.ofNat 4) := _
+
+theorem CarmenCore.phase_not_injective : Not (Function.Injective CarmenCore.phase) := _
+
+theorem CarmenCore.phase_not_injective._proof_1_1 (hh : Eq (OfNat.ofNat 0) (OfNat.ofNat 4)) : False := _
+
+theorem CarmenCore.phase_period (n : Nat) : Eq (CarmenCore.phase (HAdd.hAdd n (OfNat.ofNat 4))) (CarmenCore.phase n) :=
+  _
+
+theorem CarmenCore.phase_period._proof_1_1 (n : Nat)
+  (a._@._internal.0.CarmenCore.Phase.1767300839._hygCtx._hyg.23 :
+    Not (Eq (HMod.hMod (HAdd.hAdd n (OfNat.ofNat 4)) (OfNat.ofNat 4)) (HMod.hMod n (OfNat.ofNat 4)))) :
+  False :=
+  _
+
+theorem CarmenCore.quarter_angle (n : Nat) :
+  Eq (HSub.hSub (CarmenCore.angle (HAdd.hAdd n (OfNat.ofNat 1))) (CarmenCore.angle n))
+    (HDiv.hDiv Real.pi (OfNat.ofNat 2)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

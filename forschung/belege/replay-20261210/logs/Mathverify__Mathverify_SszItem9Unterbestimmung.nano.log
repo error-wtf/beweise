@@ -1,0 +1,117 @@
+theorem SszItem9.betaOf._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem SszItem9.betaOf._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SszItem9.betaOf.eq_1 (p : Real) :
+  Eq (SszItem9.betaOf p) (HSub.hSub (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2)) (HDiv.hDiv p (OfNat.ofNat 2))) :=
+  _
+
+theorem SszItem9.beta_p0_eq_5_half :
+  Eq (SszItem9.betaOf (OfNat.ofNat 0)) (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2)) :=
+  _
+
+theorem SszItem9.beta_p3_eq_1 : Eq (SszItem9.betaOf (OfNat.ofNat 3)) (OfNat.ofNat 1) := _
+
+theorem SszItem9.counterexample_nonzero (a : Real) (ha : Ne a (OfNat.ofNat 0)) :
+  Ne (deriv (fun (x : Real) => HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) x)) (OfNat.ofNat 0))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem SszItem9.decoupling_slope (b : Real) :
+  Eq (deriv (fun (x : Real) => Real.exp (HMul.hMul b (HPow.hPow x (OfNat.ofNat 2)))) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem SszItem9.deriv_A2_quadratic_at_zero (b : Real) :
+  Eq (deriv (fun (x : Real) => Real.exp (HMul.hMul b (HPow.hPow x (OfNat.ofNat 2)))) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem SszItem9.deriv_linear_coupling_at_zero (a : Real) :
+  Eq (deriv (fun (x : Real) => HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) x)) (OfNat.ofNat 0))
+    (HMul.hMul (OfNat.ofNat 2) a) :=
+  _
+
+theorem SszItem9.endpoints_differ : Ne (SszItem9.betaOf (OfNat.ofNat 0)) (SszItem9.betaOf (OfNat.ofNat 3)) := _
+
+theorem SszItem9.sol_p3_initial (M C r0 Ξ0 : Real) (hinit : Eq (SszItem9.sol_p3 M C r0) Ξ0) :
+  Eq Ξ0
+    (HSub.hSub
+      (HPow.hPow (HDiv.hDiv (Neg.neg (OfNat.ofNat 2)) (HAdd.hAdd (HDiv.hDiv M r0) C))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (OfNat.ofNat 1)) :=
+  _
+
+theorem SszItem9.sol_p3_original_claim_is_false :
+  Not
+    (forall (M C r : Real),
+    Ne r (OfNat.ofNat 0) → GT.gt (HDiv.hDiv (Neg.neg (OfNat.ofNat 2)) (HAdd.hAdd (HDiv.hDiv M r) C))
+        (OfNat.ofNat 0) →
+    SszItem9.sszt_eq (OfNat.ofNat 3) M (fun (x : Real) => SszItem9.sol_p3 M C x) r) :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass (M C r : Real) (hr : Ne r (OfNat.ofNat 0))
+  (hden : Ne (HAdd.hAdd (HDiv.hDiv M r) C) (OfNat.ofNat 0))
+  (hpos : GT.gt (HDiv.hDiv (Neg.neg (OfNat.ofNat 2)) (HAdd.hAdd (HDiv.hDiv M r) C)) (OfNat.ofNat 0)) :
+  Eq (deriv (fun (x : Real) => SszItem9.sol_p3 M C x) r)
+    (HMul.hMul (Neg.neg (HDiv.hDiv M (HMul.hMul (OfNat.ofNat 4) (HPow.hPow r (OfNat.ofNat 2)))))
+      (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (SszItem9.sol_p3 M C r)) (OfNat.ofNat 3))) :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.sol_p3_satisfies_quarter_mass._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.sszt_eq.eq_1 (p M : Real) (Ξ : Real → Real) (r : Real) :
+  Eq (SszItem9.sszt_eq p M Ξ r)
+    (Eq (deriv Ξ r)
+      (HMul.hMul (Neg.neg (HDiv.hDiv M (HPow.hPow r (OfNat.ofNat 2))))
+        (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (Ξ r)) p))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

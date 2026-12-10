@@ -1,0 +1,25 @@
+theorem RectTransport.transfer.{u_1} :
+  forall {S : Type u_1} (D : LinearMap (RingHom.id Real) (S → Real) (S → Real)),
+  Monotone (DFunLike.coe D) → (forall (q x h : S → Real) (s : S) (n : Nat) {l C : Real},
+  LE.le (OfNat.ofNat 0) l → LT.lt l (OfNat.ofNat 1) → LE.le (OfNat.ofNat 0) (h s) → LE.le (OfNat.ofNat 0) C →
+  LE.le q (HSMul.hSMul C h) → Eq x (HAdd.hAdd q (DFunLike.coe D x)) → Eq (DFunLike.coe D h) (HSMul.hSMul l h) → Eq
+      (Nat.iterate (DFunLike.coe D) n x s) (OfNat.ofNat 0) →
+  LE.le (x s) (HMul.hMul (HDiv.hDiv C (HSub.hSub (OfNat.ofNat 1) l)) (h s))) :=
+  _
+
+theorem RectTransport.transfer._abel_1_1.{u_1} :
+  forall {S : Type u_1} (D : LinearMap (RingHom.id Real) (S → Real) (S → Real)) (q x : S → Real) (k : Nat),
+  Eq
+    (HAdd.hAdd (Finset.sum (Finset.range k) (fun (j : Nat) => Nat.iterate (DFunLike.coe D) j q))
+      (HAdd.hAdd (Nat.iterate (DFunLike.coe D) k q) (Nat.iterate (DFunLike.coe D) k (DFunLike.coe D x))))
+    (HAdd.hAdd
+      (HAdd.hAdd (Finset.sum (Finset.range k) (fun (j : Nat) => Nat.iterate (DFunLike.coe D) j q))
+        (Nat.iterate (DFunLike.coe D) k q)) (Nat.iterate (DFunLike.coe D) k (DFunLike.coe D x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

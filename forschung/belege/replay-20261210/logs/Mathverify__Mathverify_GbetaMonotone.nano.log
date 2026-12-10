@@ -1,0 +1,26 @@
+theorem G_korr_identity (T β P kk kk' : Real) :
+  Eq
+    (HSub.hSub (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) kk) (HSub.hSub T (HMul.hMul (OfNat.ofNat 2) β))) kk')
+      (HDiv.hDiv (HMul.hMul P (HPow.hPow kk (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) β)))
+    (HAdd.hAdd
+      (HSub.hSub (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) kk) (HSub.hSub T (HMul.hMul (OfNat.ofNat 4) β))) kk')
+        (HDiv.hDiv (HMul.hMul P (HPow.hPow kk (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) β)))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) β) (HAdd.hAdd (OfNat.ofNat 1) kk))) :=
+  _
+
+theorem G_korr_positive :
+  forall {T β P kk kk' : Real},
+  LT.lt (OfNat.ofNat 0) β → LT.lt (Neg.neg (OfNat.ofNat 1)) kk → LT.lt (OfNat.ofNat 0)
+      (HSub.hSub (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) kk) (HSub.hSub T (HMul.hMul (OfNat.ofNat 4) β))) kk')
+        (HDiv.hDiv (HMul.hMul P (HPow.hPow kk (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) β))) →
+  LT.lt (OfNat.ofNat 0)
+    (HSub.hSub (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) kk) (HSub.hSub T (HMul.hMul (OfNat.ofNat 2) β))) kk')
+      (HDiv.hDiv (HMul.hMul P (HPow.hPow kk (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) β))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,142 @@
+theorem GcdRearrange.bounds_of_mem_pair :
+  forall {N : Nat} {p : Prod Nat Nat},
+  Membership.mem (GcdRearrange.pairSet N) p → And (LE.le (OfNat.ofNat 1) (Prod.fst p))
+    (And (LE.le (Prod.fst p) N)
+      (And (LE.le (OfNat.ofNat 1) (Prod.snd p))
+        (And (LE.le (Prod.snd p) N) (And (Squarefree (Prod.fst p)) (Squarefree (Prod.snd p)))))) :=
+  _
+
+theorem GcdRearrange.gcd_rearrange (N : Nat) (W : Nat → Complex) :
+  Eq
+    (Finset.sum (GcdRearrange.pairSet N)
+      (fun (p : Prod Nat Nat) =>
+      HMul.hMul
+        (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst p)))
+          (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.snd p)))) (W (HMul.hMul (Prod.fst p) (Prod.snd p)))))
+    (Finset.sum (GcdRearrange.tripleSet N)
+      (fun (t : Prod Nat (Prod Nat Nat)) =>
+      HMul.hMul
+        (HMul.hMul
+          (HMul.hMul
+            (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst t)))
+              (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst t))))
+            (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst (Prod.snd t)))))
+          (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.snd (Prod.snd t)))))
+        (W
+          (HMul.hMul (HMul.hMul (HMul.hMul (Prod.fst t) (Prod.fst t)) (Prod.fst (Prod.snd t)))
+            (Prod.snd (Prod.snd t)))))) :=
+  _
+
+theorem GcdRearrange.gcd_rearrange_full (N : Nat) (W : Nat → Complex) :
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+        (fun (b : Nat) =>
+        HMul.hMul
+          (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+            (Int.cast (DFunLike.coe ArithmeticFunction.moebius b))) (W (HMul.hMul a b)))))
+    (Finset.sum (GcdRearrange.tripleSet N)
+      (fun (t : Prod Nat (Prod Nat Nat)) =>
+      HMul.hMul
+        (HMul.hMul
+          (HMul.hMul
+            (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst t)))
+              (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst t))))
+            (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst (Prod.snd t)))))
+          (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.snd (Prod.snd t)))))
+        (W
+          (HMul.hMul (HMul.hMul (HMul.hMul (Prod.fst t) (Prod.fst t)) (Prod.fst (Prod.snd t)))
+            (Prod.snd (Prod.snd t)))))) :=
+  _
+
+theorem GcdRearrange.gcd_rearrange_weighted (N : Nat) (W : Nat → Complex) :
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+        (fun (b : Nat) =>
+        HMul.hMul
+          (HMul.hMul
+            (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+              (Int.cast (DFunLike.coe ArithmeticFunction.moebius b))) (Inv.inv (Nat.cast (HMul.hMul a b))))
+          (W (HMul.hMul a b)))))
+    (Finset.sum (GcdRearrange.tripleSet N)
+      (fun (t : Prod Nat (Prod Nat Nat)) =>
+      HMul.hMul
+        (HMul.hMul
+          (HMul.hMul
+            (HMul.hMul
+              (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst t)))
+                (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst t))))
+              (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.fst (Prod.snd t)))))
+            (Int.cast (DFunLike.coe ArithmeticFunction.moebius (Prod.snd (Prod.snd t)))))
+          (Inv.inv
+            (Nat.cast
+              (HMul.hMul (HMul.hMul (HMul.hMul (Prod.fst t) (Prod.fst t)) (Prod.fst (Prod.snd t)))
+                (Prod.snd (Prod.snd t))))))
+        (W
+          (HMul.hMul (HMul.hMul (HMul.hMul (Prod.fst t) (Prod.fst t)) (Prod.fst (Prod.snd t)))
+            (Prod.snd (Prod.snd t)))))) :=
+  _
+
+theorem GcdRearrange.pairSet.eq_1 (N : Nat) :
+  Eq (GcdRearrange.pairSet N)
+    (Finset.filter (fun (p : Prod Nat Nat) => And (Squarefree (Prod.fst p)) (Squarefree (Prod.snd p)))
+      (SProd.sprod (Finset.Icc (OfNat.ofNat 1) N) (Finset.Icc (OfNat.ofNat 1) N))) :=
+  _
+
+theorem GcdRearrange.toPair.eq_1 (t : Prod Nat (Prod Nat Nat)) :
+  Eq (GcdRearrange.toPair t)
+    (Prod.mk (HMul.hMul (Prod.fst t) (Prod.fst (Prod.snd t))) (HMul.hMul (Prod.fst t) (Prod.snd (Prod.snd t)))) :=
+  _
+
+theorem GcdRearrange.toPair_mem :
+  forall {N : Nat} {t : Prod Nat (Prod Nat Nat)},
+  Membership.mem (GcdRearrange.tripleSet N) t → Membership.mem (GcdRearrange.pairSet N) (GcdRearrange.toPair t) :=
+  _
+
+theorem GcdRearrange.toPair_toTriple :
+  forall {N : Nat} {p : Prod Nat Nat},
+  Membership.mem (GcdRearrange.pairSet N) p → Eq (GcdRearrange.toPair (GcdRearrange.toTriple p)) p :=
+  _
+
+theorem GcdRearrange.toTriple.eq_1 (p : Prod Nat Nat) :
+  Eq (GcdRearrange.toTriple p)
+    (Prod.mk (Nat.gcd (Prod.fst p) (Prod.snd p))
+      (Prod.mk (HDiv.hDiv (Prod.fst p) (Nat.gcd (Prod.fst p) (Prod.snd p)))
+        (HDiv.hDiv (Prod.snd p) (Nat.gcd (Prod.fst p) (Prod.snd p))))) :=
+  _
+
+theorem GcdRearrange.toTriple_mem :
+  forall {N : Nat} {p : Prod Nat Nat},
+  Membership.mem (GcdRearrange.pairSet N) p → Membership.mem (GcdRearrange.tripleSet N) (GcdRearrange.toTriple p) :=
+  _
+
+theorem GcdRearrange.toTriple_toPair :
+  forall {N : Nat} {t : Prod Nat (Prod Nat Nat)},
+  Membership.mem (GcdRearrange.tripleSet N) t → Eq (GcdRearrange.toTriple (GcdRearrange.toPair t)) t :=
+  _
+
+theorem GcdRearrange.tripleSet.eq_1 (N : Nat) :
+  Eq (GcdRearrange.tripleSet N)
+    (Finset.filter
+      (fun (t : Prod Nat (Prod Nat Nat)) =>
+      And (Nat.Coprime (Prod.fst t) (Prod.fst (Prod.snd t)))
+        (And (Nat.Coprime (Prod.fst t) (Prod.snd (Prod.snd t)))
+          (And (Nat.Coprime (Prod.fst (Prod.snd t)) (Prod.snd (Prod.snd t)))
+            (And (Squarefree (Prod.fst t))
+              (And (Squarefree (Prod.fst (Prod.snd t)))
+                (And (Squarefree (Prod.snd (Prod.snd t)))
+                  (And (LE.le (HMul.hMul (Prod.fst t) (Prod.fst (Prod.snd t))) N)
+                    (LE.le (HMul.hMul (Prod.fst t) (Prod.snd (Prod.snd t))) N))))))))
+      (SProd.sprod (Finset.Icc (OfNat.ofNat 1) N)
+        (SProd.sprod (Finset.Icc (OfNat.ofNat 1) N) (Finset.Icc (OfNat.ofNat 1) N)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

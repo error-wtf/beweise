@@ -1,0 +1,46 @@
+theorem ipr_bound_sharp_at_balance (a : Real) (_ha : LE.le (OfNat.ofNat 0) a) :
+  Eq (HDiv.hDiv (HPow.hPow (HMul.hMul (OfNat.ofNat 2) a) (OfNat.ofNat 2)) (OfNat.ofNat 2))
+    (HAdd.hAdd (HMul.hMul a a) (HMul.hMul a a)) :=
+  _
+
+theorem ipr_lower_bound (a b r : Real) (ha : LE.le (OfNat.ofNat 0) a) (hb : LE.le (OfNat.ofNat 0) b)
+  (hr : LE.le (OfNat.ofNat 0) r) :
+  GE.ge (HAdd.hAdd (HAdd.hAdd (HMul.hMul a a) (HMul.hMul b b)) (HMul.hMul r r))
+    (HDiv.hDiv (HPow.hPow (HAdd.hAdd a b) (OfNat.ofNat 2)) (OfNat.ofNat 2)) :=
+  _
+
+theorem neff_point_mass :
+  Eq
+    (HDiv.hDiv (OfNat.ofNat 1)
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul (OfNat.ofNat 1) (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 0) (OfNat.ofNat 0)))
+        (HMul.hMul (OfNat.ofNat 0) (OfNat.ofNat 0)))) (OfNat.ofNat 1) :=
+  _
+
+theorem neff_two_mode_bound (a b r : Real) (ha : LE.le (OfNat.ofNat 0) a) (hb : LE.le (OfNat.ofNat 0) b)
+  (hr : LE.le (OfNat.ofNat 0) r)
+  (hpos : LT.lt (OfNat.ofNat 0) (HAdd.hAdd (HAdd.hAdd (HMul.hMul a a) (HMul.hMul b b)) (HMul.hMul r r)))
+  (hs : LE.le (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 20)) (HAdd.hAdd a b)) :
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (HAdd.hAdd (HMul.hMul a a) (HMul.hMul b b)) (HMul.hMul r r)))
+    (HDiv.hDiv (OfNat.ofNat 800) (OfNat.ofNat 361)) :=
+  _
+
+theorem neff_uniform_three :
+  Eq
+    (HDiv.hDiv (OfNat.ofNat 1)
+      (HAdd.hAdd
+        (HAdd.hAdd (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) (OfNat.ofNat 2))
+          (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+        (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) (OfNat.ofNat 2)))) (OfNat.ofNat 3) :=
+  _
+
+theorem two_mode_convexity (a b : Real) :
+  GE.ge (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (HMul.hMul a a) (HMul.hMul b b)))
+    (HPow.hPow (HAdd.hAdd a b) (OfNat.ofNat 2)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

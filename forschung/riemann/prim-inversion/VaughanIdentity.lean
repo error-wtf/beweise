@@ -26,7 +26,7 @@ theorem vaughan_identity (a : ArithmeticFunction R)
   rw [expand]
   linear_combination (2 * a - (ArithmeticFunction.moebius : ArithmeticFunction R)) * h
 
-theorem moebius_mul_moebius_mul_zeta [CommRing R]
+theorem moebius_mul_moebius_mul_zeta
     (h : (ArithmeticFunction.moebius : ArithmeticFunction R) * ArithmeticFunction.zeta = 1) :
     ((ArithmeticFunction.moebius : ArithmeticFunction R) * (ArithmeticFunction.moebius : ArithmeticFunction R))
         * ArithmeticFunction.zeta = (ArithmeticFunction.moebius : ArithmeticFunction R) := by

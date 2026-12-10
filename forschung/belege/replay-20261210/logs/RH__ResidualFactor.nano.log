@@ -1,0 +1,307 @@
+theorem choose_sub_two_le :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) i → LE.le (OfNat.ofNat 2) j → LE.le
+    (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 4)) (HSub.hSub i (OfNat.ofNat 2)))
+    (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2)) (HSub.hSub i (OfNat.ofNat 1))) :=
+  _
+
+theorem choose_sub_two_le._proof_1_1 :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) i → LE.le (OfNat.ofNat 2) j → Not
+      (Eq (HSub.hSub i (OfNat.ofNat 1))
+        (HSub.hSub (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2)) (HSub.hSub j (OfNat.ofNat 1)))) →
+  False :=
+  _
+
+theorem choose_sub_two_le._proof_1_2 :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) i → LE.le (OfNat.ofNat 2) j → Not
+      (LE.le (HSub.hSub j (OfNat.ofNat 1)) (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2))) →
+  False :=
+  _
+
+theorem choose_sub_two_le._proof_1_3 :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) i → LE.le (OfNat.ofNat 2) j → Not
+      (Eq (HSub.hSub i (OfNat.ofNat 2))
+        (HSub.hSub (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 4)) (HSub.hSub j (OfNat.ofNat 2)))) →
+  False :=
+  _
+
+theorem choose_sub_two_le._proof_1_4 :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) i → LE.le (OfNat.ofNat 2) j → Not
+      (LE.le (HSub.hSub j (OfNat.ofNat 2)) (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 4))) →
+  False :=
+  _
+
+theorem choose_sub_two_le._proof_1_5 :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) i → LE.le (OfNat.ofNat 2) j → Not
+      (Eq (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2))
+        (HAdd.hAdd (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 3)) (OfNat.ofNat 1))) →
+  False :=
+  _
+
+theorem choose_sub_two_le._proof_1_6 :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) j → Not
+      (Eq (HSub.hSub j (OfNat.ofNat 1)) (HAdd.hAdd (HSub.hSub j (OfNat.ofNat 2)) (OfNat.ofNat 1))) →
+  False :=
+  _
+
+theorem choose_sub_two_le._proof_1_7 :
+  forall {i j : Nat},
+  LE.le (OfNat.ofNat 2) i → LE.le (OfNat.ofNat 2) j → Not
+      (LE.le (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 4)) (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 3))) →
+  False :=
+  _
+
+theorem choose_sub_two_le._proof_1_8 :
+  forall {i j : Nat},
+  LE.le (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 4)) (HSub.hSub j (OfNat.ofNat 2)))
+      (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 3)) (HSub.hSub j (OfNat.ofNat 2))) →
+  Not
+      (LE.le (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 4)) (HSub.hSub j (OfNat.ofNat 2)))
+        (HAdd.hAdd (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 3)) (HSub.hSub j (OfNat.ofNat 2)))
+          (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 3)) (HSub.hSub j (OfNat.ofNat 1))))) →
+  False :=
+  _
+
+theorem choose_succ_succ_add (n k : Nat) :
+  Eq (Nat.choose (HAdd.hAdd n (OfNat.ofNat 1)) (HAdd.hAdd k (OfNat.ofNat 1)))
+    (HAdd.hAdd (Nat.choose n k) (Nat.choose n (HAdd.hAdd k (OfNat.ofNat 1)))) :=
+  _
+
+theorem one_div_sqrt_le (p : Nat) (hp : LE.le (OfNat.ofNat 5) p) :
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (Nat.cast p))) (HDiv.hDiv (OfNat.ofNat 13) (OfNat.ofNat 29)) :=
+  _
+
+theorem one_div_sqrt_le._proof_1_1 (p : Nat) (hp : LE.le (OfNat.ofNat 5) p)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) p)) :
+  False :=
+  _
+
+theorem residualCoeff.eq_1 (i j : Nat) :
+  Eq (residualCoeff i j)
+    (HSub.hSub (transportCoeff i j)
+      (ite (And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+        (transportCoeff (HSub.hSub i (OfNat.ofNat 1)) (HSub.hSub j (OfNat.ofNat 1))) (OfNat.ofNat 0))) :=
+  _
+
+theorem residualCoeff_const : Eq (residualCoeff (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 1) := _
+
+theorem residualCoeff_degree (i j : Nat) (hij : Ne (Prod.mk i j) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+  (h : Ne (residualCoeff i j) (OfNat.ofNat 0)) :
+  LE.le (OfNat.ofNat 3) (HAdd.hAdd i j) :=
+  _
+
+theorem residualCoeff_degree._proof_1_1 (i j : Nat) (hi : LT.lt (OfNat.ofNat 0) i) (hj : LT.lt (OfNat.ofNat 0) j)
+  (h11 : Not (And (Eq i (OfNat.ofNat 1)) (Eq j (OfNat.ofNat 1))))
+  (a._@._internal.0.ResidualFactor.816142678._hygCtx._hyg.347 : Not (LE.le (OfNat.ofNat 3) (HAdd.hAdd i j))) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg (i j : Nat) : LE.le (OfNat.ofNat 0) (residualCoeff i j) := _
+
+theorem residualCoeff_nonneg._proof_1_1 (j : Nat)
+  (h : And (LT.lt (OfNat.ofNat 0) (OfNat.ofNat 1)) (LT.lt (OfNat.ofNat 0) j)) (hj : Not (Eq j (OfNat.ofNat 1)))
+  (a._@._internal._hyg.0 : Eq (HSub.hSub j (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_2 (i : Nat) (hi : Not (Eq i (OfNat.ofNat 1)))
+  (h : And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) (OfNat.ofNat 1)))
+  (a._@._internal._hyg.0 : Eq (HSub.hSub i (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_3 (i j : Nat) (h : And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+  (hi : Not (Eq i (OfNat.ofNat 1))) (hj : Not (Eq j (OfNat.ofNat 1)))
+  (a._@._internal.0.ResidualFactor.1310120136._hygCtx._hyg.376 :
+    Not (LT.lt (OfNat.ofNat 0) (HSub.hSub i (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_4 (i j : Nat) (h : And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+  (hj : Not (Eq j (OfNat.ofNat 1)))
+  (a._@._internal.0.ResidualFactor.1310120136._hygCtx._hyg.380 :
+    Not (LT.lt (OfNat.ofNat 0) (HSub.hSub j (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_5 (i j : Nat) (h : And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+  (hi : Not (Eq i (OfNat.ofNat 1))) (hj : Not (Eq j (OfNat.ofNat 1)))
+  (a._@._internal.0.ResidualFactor.1310120136._hygCtx._hyg.430 : Not (LE.le (OfNat.ofNat 2) i)) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_6 (i j : Nat) (h : And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+  (hj : Not (Eq j (OfNat.ofNat 1)))
+  (a._@._internal.0.ResidualFactor.1310120136._hygCtx._hyg.434 : Not (LE.le (OfNat.ofNat 2) j)) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_7 (i j : Nat) (h : And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+  (a._@._internal.0.ResidualFactor.1310120136._hygCtx._hyg.467 :
+    Not
+      (Eq (HSub.hSub (HAdd.hAdd (HSub.hSub i (OfNat.ofNat 1)) (HSub.hSub j (OfNat.ofNat 1))) (OfNat.ofNat 2))
+        (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 4)))) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_8 (i j : Nat) (h : And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+  (a._@._internal.0.ResidualFactor.1310120136._hygCtx._hyg.492 :
+    Not (Eq (HSub.hSub (HSub.hSub i (OfNat.ofNat 1)) (OfNat.ofNat 1)) (HSub.hSub i (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem residualCoeff_nonneg._proof_1_9 (i j : Nat)
+  (hle :
+    LE.le (transportCoeff (HSub.hSub i (OfNat.ofNat 1)) (HSub.hSub j (OfNat.ofNat 1)))
+      (Nat.cast (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2)) (HSub.hSub i (OfNat.ofNat 1)))))
+  (a._@._internal.0.ResidualFactor.1310120136._hygCtx._hyg.501 :
+    Not
+      (LE.le (OfNat.ofNat 0)
+        (HSub.hSub (Nat.cast (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2)) (HSub.hSub i (OfNat.ofNat 1))))
+          (transportCoeff (HSub.hSub i (OfNat.ofNat 1)) (HSub.hSub j (OfNat.ofNat 1)))))) :
+  False :=
+  _
+
+theorem residualCoeff_one_one : Eq (residualCoeff (OfNat.ofNat 1) (OfNat.ofNat 1)) (OfNat.ofNat 0) := _
+
+theorem residualCoeff_unit (j : Nat) (hj : LE.le (OfNat.ofNat 2) j) :
+  Eq (residualCoeff (OfNat.ofNat 1) j) (OfNat.ofNat 1) :=
+  _
+
+theorem residualCoeff_unit._proof_1_1 (j : Nat) (hj : LE.le (OfNat.ofNat 2) j)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) j)) :
+  False :=
+  _
+
+theorem residualCoeff_unit._proof_1_2 (j : Nat) (hj : LE.le (OfNat.ofNat 2) j)
+  (a._@._internal._hyg.0 : Eq (HSub.hSub j (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem residualCoeff_zero_mixed (i j : Nat)
+  (h : Or (And (Eq i (OfNat.ofNat 0)) (Ne j (OfNat.ofNat 0))) (And (Eq j (OfNat.ofNat 0)) (Ne i (OfNat.ofNat 0)))) :
+  Eq (residualCoeff i j) (OfNat.ofNat 0) :=
+  _
+
+theorem residualDiag._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem residualDiag_bound (p : Nat) (hp : LE.le (OfNat.ofNat 5) p) :
+  LE.le (residualDiag p)
+    (HAdd.hAdd (OfNat.ofNat 1)
+      (HMul.hMul (OfNat.ofNat 15) (HPow.hPow (Nat.cast p) (Neg.neg (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))))) :=
+  _
+
+theorem residualDiag_bound._proof_1_1 (p : Nat) (hp : LE.le (OfNat.ofNat 5) p)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) p)) :
+  False :=
+  _
+
+theorem residualDiag_excess_nonneg (p : Nat) (hp : LE.le (OfNat.ofNat 5) p) :
+  LE.le (OfNat.ofNat 0) (HSub.hSub (residualDiag p) (OfNat.ofNat 1)) :=
+  _
+
+theorem residualDiag_excess_nonneg._proof_1_1 (p : Nat) (hp : LE.le (OfNat.ofNat 5) p)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) p)) :
+  False :=
+  _
+
+theorem residual_excess_summable :
+  Summable
+    (fun (n : Nat) =>
+    ite (And (Nat.Prime n) (LE.le (OfNat.ofNat 5) n)) (HSub.hSub (residualDiag n) (OfNat.ofNat 1)) (OfNat.ofNat 0))
+    (SummationFilter.unconditional Nat) :=
+  _
+
+theorem transportCoeff.eq_1 (i j : Nat) :
+  Eq (transportCoeff i j)
+    (ite (And (Eq i (OfNat.ofNat 0)) (Eq j (OfNat.ofNat 0))) (OfNat.ofNat 1)
+      (ite (And (LT.lt (OfNat.ofNat 0) i) (LT.lt (OfNat.ofNat 0) j))
+        (Nat.cast (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2)) (HSub.hSub i (OfNat.ofNat 1))))
+        (OfNat.ofNat 0))) :=
+  _
+
+theorem transportCoeff_choose :
+  forall {i j : Nat},
+  LT.lt (OfNat.ofNat 0) i → LT.lt (OfNat.ofNat 0) j → Eq (transportCoeff i j)
+    (Nat.cast (Nat.choose (HSub.hSub (HAdd.hAdd i j) (OfNat.ofNat 2)) (HSub.hSub i (OfNat.ofNat 1)))) :=
+  _
+
+theorem transportCoeff_choose._simp_1_1.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Defs.PartialOrder.2719800311._hygCtx._hyg.3 : Preorder α] {a b : α},
+  LT.lt b a → Eq (Eq a b) False :=
+  _
+
+theorem transportCoeff_convolution (m i j : Nat) (h : Eq (Min.min i j) m) :
+  Eq
+    (Finset.sum (Finset.range (HAdd.hAdd m (OfNat.ofNat 1)))
+      (fun (k : Nat) => residualCoeff (HSub.hSub i k) (HSub.hSub j k))) (transportCoeff i j) :=
+  _
+
+theorem transportCoeff_convolution._proof_1_1 (i j : Nat) (h : Eq (Min.min i j) (OfNat.ofNat 0))
+  (a._@._internal.0.ResidualFactor.1806361355._hygCtx._hyg.94 :
+    Not (Or (Eq i (OfNat.ofNat 0)) (Eq j (OfNat.ofNat 0)))) :
+  False :=
+  _
+
+theorem transportCoeff_convolution._proof_1_4 (m i j : Nat) (h : Eq (Min.min i j) (HAdd.hAdd m (OfNat.ofNat 1)))
+  (a._@._internal.0.Init.Grind.Ring.Basic.2127905535._hygCtx._hyg.371 : Not (LT.lt (OfNat.ofNat 0) i)) :
+  False :=
+  _
+
+theorem transportCoeff_convolution._proof_1_5 (m i j : Nat) (h : Eq (Min.min i j) (HAdd.hAdd m (OfNat.ofNat 1)))
+  (hi : LT.lt (OfNat.ofNat 0) i)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2127905535._hygCtx._hyg.371 : Not (LT.lt (OfNat.ofNat 0) j)) :
+  False :=
+  _
+
+theorem transportCoeff_convolution._proof_1_6 (m i j : Nat) (h : Eq (Min.min i j) (HAdd.hAdd m (OfNat.ofNat 1)))
+  (hi : LT.lt (OfNat.ofNat 0) i) (hj : LT.lt (OfNat.ofNat 0) j)
+  (a._@._internal.0.ResidualFactor.1806361355._hygCtx._hyg.200 :
+    Not (Eq (Min.min (HSub.hSub i (OfNat.ofNat 1)) (HSub.hSub j (OfNat.ofNat 1))) m)) :
+  False :=
+  _
+
+theorem transportCoeff_convolution._proof_1_7 (m i j k : Nat)
+  (a._@._internal.0.ResidualFactor.1806361355._hygCtx._hyg.279 :
+    Not (Eq (HSub.hSub i (HAdd.hAdd k (OfNat.ofNat 1))) (HSub.hSub (HSub.hSub i (OfNat.ofNat 1)) k))) :
+  False :=
+  _
+
+theorem transportCoeff_convolution._proof_1_8 (m i j k : Nat)
+  (a._@._internal.0.ResidualFactor.1806361355._hygCtx._hyg.306 :
+    Not (Eq (HSub.hSub j (HAdd.hAdd k (OfNat.ofNat 1))) (HSub.hSub (HSub.hSub j (OfNat.ofNat 1)) k))) :
+  False :=
+  _
+
+theorem transportCoeff_convolution._proof_1_9 (m i j : Nat)
+  (a._@._internal.0.ResidualFactor.1806361355._hygCtx._hyg.435 :
+    Not
+      (Eq
+        (HAdd.hAdd (transportCoeff (HSub.hSub i (OfNat.ofNat 1)) (HSub.hSub j (OfNat.ofNat 1)))
+          (HSub.hSub (transportCoeff i j) (transportCoeff (HSub.hSub i (OfNat.ofNat 1)) (HSub.hSub j (OfNat.ofNat 1)))))
+        (transportCoeff i j))) :
+  False :=
+  _
+
+theorem transportCoeff_origin : Eq (transportCoeff (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 1) := _
+
+theorem transportCoeff_zero_left :
+  forall {j : Nat}, Ne j (OfNat.ofNat 0) → Eq (transportCoeff (OfNat.ofNat 0) j) (OfNat.ofNat 0) :=
+  _
+
+theorem transportCoeff_zero_right :
+  forall {i : Nat}, Ne i (OfNat.ofNat 0) → Eq (transportCoeff i (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

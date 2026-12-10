@@ -13,10 +13,10 @@ open ArithmeticFunction
 /-- (-1)^n nach Parität, ohne Rückgriff auf benannte Mathlib-Lemmata (nur pow_mul/pow_two/pow_succ). -/
 theorem neg_one_pow_parity (n : ℕ) : (-1 : ℤ) ^ n = if n % 2 = 0 then 1 else -1 := by
   by_cases h : n % 2 = 0
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     obtain ⟨k, hk⟩ : ∃ k, n = 2 * k := ⟨n / 2, by omega⟩
     rw [hk, pow_mul, pow_two]; ring
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     obtain ⟨k, hk⟩ : ∃ k, n = 2 * k + 1 := ⟨n / 2, by omega⟩
     rw [hk, pow_succ, pow_mul, pow_two]; ring
 
@@ -40,13 +40,13 @@ theorem even_class_decomp (N : ℕ) (w : ℕ → ℕ → ℚ) :
         else 0) := by
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   by_cases hab : Squarefree a ∧ Squarefree b
-  · rw [if_pos hab, parity_indicator a b hab.1 hab.2]
+  · rw [ite_eq_left hab, parity_indicator a b hab.1 hab.2]
     by_cases h : (cardFactors a + cardFactors b) % 2 = 0
-    · rw [if_pos ⟨hab.1, hab.2, h⟩, if_pos h]; ring
-    · rw [if_neg (fun hc => h hc.2.2), if_neg h, zero_mul]
+    · rw [ite_eq_left ⟨hab.1, hab.2, h⟩, ite_eq_left h]; ring
+    · rw [ite_eq_right (fun hc => h hc.2.2), ite_eq_right h, zero_mul]
   · have hab' : ¬ (Squarefree a ∧ Squarefree b ∧ (cardFactors a + cardFactors b) % 2 = 0) :=
       fun hc => hab ⟨hc.1, hc.2.1⟩
-    rw [if_neg hab', if_neg hab]
+    rw [ite_eq_right hab', ite_eq_right hab]
 
 /-- Alle Faktorisierungen eines quadratfreien n tragen dasselbe Vorzeichen: μ(d)μ(n/d) = μ(n) für jedes d ∣ n.
 Folge (Papier, box_vs_full.py): die volle Faltungssumme Σ_n (μ∗μ)(n)/n·K(n/X) und die balancierte Box

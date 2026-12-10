@@ -1,0 +1,50 @@
+theorem SSZ.V17.centered_row_sum :
+  Eq (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3))))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.V17.covariance_distinct :
+  Eq (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))
+    (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 16)) :=
+  _
+
+theorem SSZ.V17.cyclic_centering (p q : Real)
+  (h : Eq (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) p)) q) (OfNat.ofNat 0)) :
+  Eq q (HSub.hSub (Neg.neg (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) p)) :=
+  _
+
+theorem SSZ.V17.equal_offdiag (q : Real)
+  (h : Eq (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) q)) (OfNat.ofNat 0)) :
+  Eq q (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZ.V17.generic_simplex (m q : Real) (hm : GT.gt m (OfNat.ofNat 1))
+  (h : Eq (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HSub.hSub m (OfNat.ofNat 1)) q)) (OfNat.ofNat 0)) :
+  Eq q (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (HSub.hSub m (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZ.V17.normalized_distinct :
+  Eq (HDiv.hDiv (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 16)) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 16)))
+    (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZ.V17.simplex_eigenvalue (x y z w : Real)
+  (h : Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd x y) z) w) (OfNat.ofNat 0)) :
+  Eq
+    (HSub.hSub (HSub.hSub (HSub.hSub x (HDiv.hDiv y (OfNat.ofNat 3))) (HDiv.hDiv z (OfNat.ofNat 3)))
+      (HDiv.hDiv w (OfNat.ofNat 3))) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) x) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZ.V17.variance_quarter :
+  Eq
+    (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+      (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (OfNat.ofNat 2)))
+    (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 16)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

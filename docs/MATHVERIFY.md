@@ -38,6 +38,19 @@ Sechs aktuelle Dateien melden eigene Elaborationsfehler; der unveränderte Quell
 
 Die vollständige [Modulliste](../projekte/mathverify/MODULE.md) verlinkt auf die Rohlogs und die aus Lean ausgelesenen Typen. Die erste Audit-Auswertung erwartete irrtümlich Standortpräfixe vor den Lean-Ausgabezeilen. Ihre [Quittung](../evidence/mathverify-20261203/verifier-attempt-01/receipt.json) bleibt erhalten. Der neue Lauf änderte nur den Ausgabefilter, keine Lean-Quelldatei. Ein erfolgreicher Prüfskriptlauf bedeutet vollständige Klassifikation, nicht einen grünen Gesamtbuild.
 
+## Nachtrag 10.12.2026: strikter Replay mit Korrektur-Overlay
+
+Der Schnappschuss `projekte/mathverify/` bleibt bytegleich; er ist an den historischen Lauf vom 3. Dezember gebunden. Korrigierte Fassungen von acht Dateien liegen als [Korrektur-Overlay](../forschung/mathverify-korrektur/README.md) unter `forschung/mathverify-korrektur/`: die sechs Dateien mit Elaborationsfehlern aus der Tabelle oben, dazu `LyapunovEntries.lean` (unbenutzte Hypothese) und `Sylvester3x3.lean` (veraltete Taktiksyntax). Der strikte Replay vom 10.12.2026 (Lean `v4.35.0-rc4`, `-DwarningAsError=true`, Volldiagnose jedes Theorems, Nanoda) läuft über das Overlay und quittet im [Modulregister](../forschung/REGISTER.md) und im [Satzregister](../forschung/SATZREGISTER.md) (Gruppe `Mathverify`):
+
+| Stand 10.12.2026 | Geprüftes Ergebnis |
+|---|---|
+| Inhaltmodule | 33 Module strikt kompiliert, **302 Theoreme**, jedes mit elaboriertem Typ und nur `propext`, `Classical.choice`, `Quot.sound`; alle 302 öffentlichen Theoreme zusätzlich mit Nanoda nachgerechnet. |
+| Axiom-Abfragen | 92 `#print axioms`-Zeilen, alle vom Kernel aufgelöst und mit der Volldiagnose abgeglichen. |
+| Einstiegsmodule | `Mathverify.lean` und `Main.lean` bauen jetzt als Abhängigkeiten. |
+| `GoalTest.lean` | Bleibt die ausgenommene Negativkontrolle (`1 = 2` mit `sorry`), wird nicht kompiliert und zählt nicht als Beweis. |
+
+Die Theoremzahl schließt automatisch erzeugte Hilfssätze ein. Sie setzt sich aus den 211 Theorem-Deklarationen des historischen Laufs und den Theoremen der seither fehlerhaften Module zusammen, mit einer Aussage-Korrektur: In `SszItem9Unterbestimmung.lean` war der Satz `sol_p3_satisfies` falsch (der „Beweis“ ein `sorry`, der Exponent `1/2` ohne Typangabe die Natürliche-Division `0`). Ersetzt durch `sol_p3_satisfies_quarter_mass` (Gleichung mit der Viertel-Masse `M/4`) und die Widerlegung `sol_p3_original_claim_is_false`. Art und Umfang aller Korrekturen stehen je Modul im Register. Das Projekt `math-verify` selbst wurde nicht geändert; ob die Korrekturen dorthin übernommen werden, ist nicht Teil dieses Repos.
+
 ## Reproduktion
 
 ```sh

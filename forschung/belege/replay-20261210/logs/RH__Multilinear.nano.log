@@ -1,0 +1,18 @@
+theorem multilinear_parity (l : List Nat) (hsq : (forall (a : Nat), Membership.mem l a → Squarefree a)) :
+  Eq (List.prod (List.map (fun (a : Nat) => DFunLike.coe ArithmeticFunction.moebius a) l))
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1))
+      (List.sum (List.map (fun (a : Nat) => DFunLike.coe ArithmeticFunction.cardFactors a) l))) :=
+  _
+
+theorem multilinear_parity_two (a b : Nat) (ha : Squarefree a) (hb : Squarefree b) :
+  Eq (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius a) (DFunLike.coe ArithmeticFunction.moebius b))
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1))
+      (HAdd.hAdd (DFunLike.coe ArithmeticFunction.cardFactors a) (DFunLike.coe ArithmeticFunction.cardFactors b))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

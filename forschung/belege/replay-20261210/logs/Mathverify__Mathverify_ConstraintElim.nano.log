@@ -1,0 +1,20 @@
+theorem ConstraintElim.dphi_direction_positive (a b c d e f : Real) (hc : LT.lt (OfNat.ofNat 0) c) :
+  LT.lt (OfNat.ofNat 0) (Sylvester3x3.q3 a b c d e f (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+theorem ConstraintElim.nonzero_dphi_diag_blocks_projection (a b c d e f : Real) (hc : Ne c (OfNat.ofNat 0)) :
+  Not
+    (forall (x y z : Real), Eq (Sylvester3x3.q3 a b c d e f x y z) (Sylvester3x3.q3 a b c d e f x (OfNat.ofNat 0) z)) :=
+  _
+
+theorem ConstraintElim.projection_invariant_iff (a b c d e f : Real) :
+  Iff (forall (x y z : Real), Eq (Sylvester3x3.q3 a b c d e f x y z) (Sylvester3x3.q3 a b c d e f x (OfNat.ofNat 0) z))
+    (And (Eq b (OfNat.ofNat 0)) (And (Eq c (OfNat.ofNat 0)) (Eq e (OfNat.ofNat 0)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

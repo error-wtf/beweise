@@ -9,14 +9,14 @@ private theorem swap (d r s : ℕ) : coeff d r s = coeff d s r := by
   simp [coeff,(Nat.coprime_comm : r.Coprime s ↔ s.Coprime r),and_comm,and_assoc,mul_comm]
 private theorem leftTerm {p d : ℕ} (hp : p.Prime) (hd : ¬p ∣ d) (r s : ℕ) :
     coeff d (p*r) s = - coeff (d*p) r s := by
-  have hd' := (hp.coprime_iff_not_dvd.mpr hd).symm
+  have _hd' := (hp.coprime_iff_not_dvd.mpr hd).symm
   by_cases hr : p ∣ r
   · have hm : μ (p*r) = 0 := moebius_eq_zero_of_not_squarefree (fun h =>
       Nat.squarefree_iff_prime_squarefree.mp h p hp (mul_dvd_mul_left p hr))
     simp [coeff,Nat.coprime_mul_iff_left,Nat.coprime_mul_iff_right,hp.coprime_iff_not_dvd,hm,hr]
   · have hm : μ (p*r) = -μ r := by
       rw [isMultiplicative_moebius.2 (hp.coprime_iff_not_dvd.mpr hr),moebius_apply_prime hp]; ring
-    simp [coeff,Nat.coprime_mul_iff_left,Nat.coprime_mul_iff_right,hd',hp.coprime_iff_not_dvd,hr,hm]; split_ifs <;> simp_all
+    simp [coeff,Nat.coprime_mul_iff_left,Nat.coprime_mul_iff_right,hp.coprime_iff_not_dvd,hr,hm]; split_ifs <;> simp_all
 
 theorem deletePrime {p d : ℕ} (hp : p.Prime) (hd : ¬p ∣ d) (r s : ℕ) :
     coeff d r s = coeff (d*p) r s - (if p ∣ r then coeff (d*p) (r/p) s else 0)
@@ -44,7 +44,7 @@ theorem gcdCoefficient {a b : ℕ} (ha : 0 < a) : μ a * μ b = μ (a.gcd b)^2 *
        _ = _ := ?_
   by_cases u : d.Coprime r
   · by_cases v : d.Coprime s
-    · have h : coeff d r s = μ r * μ s := if_pos ⟨hrs,u,v⟩
+    · have h : coeff d r s = μ r * μ s := ite_eq_left ⟨hrs,u,v⟩
       rw [h,isMultiplicative_moebius.2 u,isMultiplicative_moebius.2 v]; ring
     · simp [coeff,v,moebius_eq_zero_of_not_squarefree (fun h => v (Nat.coprime_of_squarefree_mul h))]
   · simp [coeff,u,moebius_eq_zero_of_not_squarefree (fun h => u (Nat.coprime_of_squarefree_mul h))]

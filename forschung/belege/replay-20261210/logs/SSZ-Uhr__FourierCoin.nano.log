@@ -1,0 +1,33 @@
+theorem FourierCoin.U.eq_1 (t q : Real) :
+  Eq (FourierCoin.U t q)
+    (HMul.hMul
+      (Matrix.diagonal
+        (Matrix.vecCons (HAdd.hAdd (Complex.ofReal (Real.cos q)) (HMul.hMul Complex.I (Complex.ofReal (Real.sin q))))
+          (Matrix.vecCons (HSub.hSub (Complex.ofReal (Real.cos q)) (HMul.hMul Complex.I (Complex.ofReal (Real.sin q))))
+            Matrix.vecEmpty))) (ReferenceQuantumWalk.coin t)) :=
+  _
+
+theorem FourierCoin.detU (t q : Real) : Eq (Matrix.det (FourierCoin.U t q)) (OfNat.ofNat 1) := _
+
+theorem FourierCoin.detU._simp_1_2 (x : Real) : Eq (Complex.cos (Complex.ofReal x)) (Complex.ofReal (Real.cos x)) := _
+
+theorem FourierCoin.detU._simp_1_3 (x : Real) : Eq (Complex.sin (Complex.ofReal x)) (Complex.ofReal (Real.sin x)) := _
+
+theorem FourierCoin.responseLimit (κ : Real) :
+  Filter.Tendsto
+    (fun (x : Real) => HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) κ) (HDiv.hDiv (HMul.hMul x (Real.cos x)) (Real.sin x)))
+    (nhdsWithin (OfNat.ofNat 0) (Compl.compl (Singleton.singleton (OfNat.ofNat 0))))
+    (nhds (HAdd.hAdd (OfNat.ofNat 1) κ)) :=
+  _
+
+theorem FourierCoin.traceU (t q : Real) :
+  Eq (Matrix.trace (FourierCoin.U t q))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal (Real.cos t))) (Complex.ofReal (Real.cos q))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

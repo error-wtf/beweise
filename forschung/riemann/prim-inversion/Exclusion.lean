@@ -20,7 +20,7 @@ theorem finiteInverse {α : Type*} [AddCommGroup α] (D : α →+ α) (x : α) (
     rw [show D^[n] (x-D x) = D^[n] x - D^[n] (D x) from by
       induction n with
       | zero => rfl
-      | succ k h => simpa only [Function.iterate_succ_apply',map_sub,h]]
+      | succ k h => simp only [Function.iterate_succ_apply',map_sub,h]]
     rw [Function.iterate_succ_apply]; abel
 
 /-- One-sided geometric budget after normalization; no absolute bound on q. -/

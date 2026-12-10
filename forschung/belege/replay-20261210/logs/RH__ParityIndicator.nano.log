@@ -1,0 +1,80 @@
+theorem even_class_decomp (N : Nat) (w : Nat → Nat → Rat) :
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+        (fun (b : Nat) =>
+        ite
+          (And (Squarefree a)
+            (And (Squarefree b)
+              (Eq
+                (HMod.hMod
+                  (HAdd.hAdd (DFunLike.coe ArithmeticFunction.cardFactors a)
+                    (DFunLike.coe ArithmeticFunction.cardFactors b)) (OfNat.ofNat 2)) (OfNat.ofNat 0)))) (w a b)
+          (OfNat.ofNat 0))))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+        (fun (b : Nat) =>
+        ite (And (Squarefree a) (Squarefree b))
+          (HMul.hMul
+            (HDiv.hDiv
+              (Int.cast
+                (HAdd.hAdd (OfNat.ofNat 1)
+                  (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius a) (DFunLike.coe ArithmeticFunction.moebius b))))
+              (OfNat.ofNat 2)) (w a b)) (OfNat.ofNat 0)))) :=
+  _
+
+theorem moebius_split_sign :
+  forall {n : Nat},
+  Squarefree n → (forall {d : Nat},
+  Dvd.dvd d n → Eq
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius d) (DFunLike.coe ArithmeticFunction.moebius (HDiv.hDiv n d)))
+    (DFunLike.coe ArithmeticFunction.moebius n)) :=
+  _
+
+theorem moebius_split_sign_pow :
+  forall {n : Nat},
+  Squarefree n → (forall {d : Nat},
+  Dvd.dvd d n → Eq
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius d) (DFunLike.coe ArithmeticFunction.moebius (HDiv.hDiv n d)))
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (DFunLike.coe ArithmeticFunction.cardFactors n))) :=
+  _
+
+theorem neg_one_pow_parity (n : Nat) :
+  Eq (HPow.hPow (Neg.neg (OfNat.ofNat 1)) n)
+    (ite (Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 0)) (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1))) :=
+  _
+
+theorem neg_one_pow_parity._proof_1_1 (n : Nat) (h : Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 0))
+  (a._@._internal.0.ParityIndicator.1222892805._hygCtx._hyg.133 :
+    Not (Eq n (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv n (OfNat.ofNat 2))))) :
+  False :=
+  _
+
+theorem neg_one_pow_parity._proof_1_2 (n : Nat) (h : Not (Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 0)))
+  (a._@._internal.0.ParityIndicator.1222892805._hygCtx._hyg.236 :
+    Not (Eq n (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv n (OfNat.ofNat 2))) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem parity_indicator (a b : Nat) (ha : Squarefree a) (hb : Squarefree b) :
+  Eq
+    (HDiv.hDiv
+      (Int.cast
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius a) (DFunLike.coe ArithmeticFunction.moebius b))))
+      (OfNat.ofNat 2))
+    (ite
+      (Eq
+        (HMod.hMod
+          (HAdd.hAdd (DFunLike.coe ArithmeticFunction.cardFactors a) (DFunLike.coe ArithmeticFunction.cardFactors b))
+          (OfNat.ofNat 2)) (OfNat.ofNat 0)) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

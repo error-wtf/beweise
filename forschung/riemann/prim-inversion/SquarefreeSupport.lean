@@ -18,12 +18,12 @@ theorem moebiusSq_sum {n : ℕ} : μ n ^ 2 = ∑ d ∈ n.divisors, if d * d ∣ 
       intro d hd
       by_cases hdvd : d * d ∣ n
       · have h1 : d = 1 := Nat.isUnit_iff.mp (hns d hdvd)
-        simp [hdvd, h1]
+        simp [h1]
       · have h1 : d ≠ 1 := fun h => hdvd (by simp [h])
         simp [hdvd, h1]
     rw [Finset.sum_congr rfl key,
-      Finset.sum_eq_single 1 (fun d _ hd => if_neg hd) (fun h => absurd (Nat.one_mem_divisors.mpr hn) h),
-      if_pos rfl, moebius_sq_eq_one_of_squarefree hns, moebius_apply_one]
+      Finset.sum_eq_single 1 (fun d _ hd => ite_eq_right hd) (fun h => absurd (Nat.one_mem_divisors.mpr hn) h),
+      ite_eq_left rfl, moebius_sq_eq_one_of_squarefree hns, moebius_apply_one]
   · have hns' : ¬ ∀ x : ℕ, x * x ∣ n → IsUnit x := hns
     push Not at hns'
     obtain ⟨x, hx, hxu⟩ := hns'
@@ -133,7 +133,7 @@ theorem reindex (g : ℕ → ℝ) (N : ℕ) :
       exact hnn (Nat.zero_dvd.mp hv))
     refine Finset.sum_subset (fun d hd => Finset.mem_Ico.mpr
       ⟨hdpos d hd, Nat.lt_succ_of_le (Nat.le_trans (Nat.le_of_dvd hn0 (Nat.mem_divisors.mp hd).1) hnN)⟩)
-      (fun d _ hne => if_neg (fun h => hne (Nat.mem_divisors.mpr ⟨(dvd_mul_right d d).trans h, hnn⟩)))
+      (fun d _ hne => ite_eq_right (fun h => hne (Nat.mem_divisors.mpr ⟨(dvd_mul_right d d).trans h, hnn⟩)))
   rw [show (∑ n ∈ Ico 1 (N+1), ∑ d ∈ n.divisors, (if d * d ∣ n then (μ d : ℝ) * g n else 0))
       = ∑ n ∈ Ico 1 (N+1), ∑ d ∈ Ico 1 (N+1), (if d * d ∣ n then (μ d : ℝ) * g n else 0) from
     Finset.sum_congr rfl step2, Finset.sum_comm]
@@ -173,14 +173,14 @@ theorem weightFactor {w : ℕ → ℝ} {N d m : ℕ} (hd : 1 ≤ d) :
     (if d * d * m ≤ N then w (d * d * m) / (d * d * m) else 0)
       = (1 / ((d * d : ℕ) : ℝ)) * (if d * d * m ≤ N then w (d * d * m) / m else 0) := by
   by_cases h : d * d * m ≤ N
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     rcases Nat.eq_zero_or_pos m with rfl | hm
     · simp
     · have hz : ((d * d : ℕ) : ℝ) ≠ 0 := by have := hd; positivity
       have hmz : (m : ℝ) ≠ 0 := by positivity
       rw [Nat.cast_mul]
       field_simp
-  · rw [if_neg h, if_neg h, mul_zero]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero]
 
 /-- Diskrete partielle Summation (Abel) mit Mertens-Funktional M k = ∑_{i < k} a i. -/
 theorem abel {α : Type*} [CommRing α] (a f : ℕ → α) (D : ℕ) :
@@ -207,6 +207,9 @@ Konstante L / Y, Cutoff D. Papier: der starke Mertens-Teil liefert den Logarithm
 theorem transferTrivial {f : ℕ → ℝ} {Y L F : ℝ} (hL : 0 ≤ L) (hF : 0 ≤ F) (hY : 0 < Y)
     (hf : ∀ k, |f k| ≤ F) (hlip : ∀ k, |f (k+1) - f k| ≤ L / Y) (D : ℕ) :
     |∑ k ∈ range (D+1), (μ k : ℝ) * f k| ≤ F * (D + 1) + L * D * (D + 1) / (2 * Y) := by
+  have _hL := hL
+  have _hF := hF
+  have _hY := hY
   have hM : ∀ k : ℕ, |∑ i ∈ range k, (μ i : ℝ)| ≤ (k : ℝ) := by
     intro k
     calc |∑ i ∈ range k, (μ i : ℝ)| ≤ ∑ i ∈ range k, |(μ i : ℝ)| := Finset.abs_sum_le_sum_abs _ _

@@ -40,7 +40,7 @@ theorem dispersion (a b : ℝ) : Tendsto
   have h1 := halfSq (a*t); have h2 := halfSq (b*t); have h3 := halfSq (w t)
   rw [hc] at h3
   have eq : F t=(w t/t*sinc (w t/2))^2 := by
-    dsimp [F]; field_simp; simp only [mul_comm t a, mul_comm t b]; linear_combination h3 - h1 - cos (a*t)*h2
+    dsimp [F]; field_simp; simp only [mul_comm t b]; linear_combination h3 - h1 - cos (a*t)*h2
   change √(F t)/sinc (w t/2)=w t/t
   rw [eq, Real.sqrt_sq (by positivity)]; field_simp
 end BandLimit

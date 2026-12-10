@@ -1,0 +1,206 @@
+theorem SSZPaper.Analytic.CapAdmissible._proof_1 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Analytic.Space) SSZPaper.Analytic.Space :=
+  _
+
+theorem SSZPaper.Analytic.MatterProfile.mk.inj :
+  forall {re im re im : SSZPaper.Analytic.RealProfile},
+  Eq (SSZPaper.Analytic.MatterProfile.mk re im) (SSZPaper.Analytic.MatterProfile.mk re im) → And (Eq re re)
+    (Eq im im) :=
+  _
+
+theorem SSZPaper.Analytic.MatterProfile.mk.injEq (re im re im : SSZPaper.Analytic.RealProfile) :
+  Eq (Eq (SSZPaper.Analytic.MatterProfile.mk re im) (SSZPaper.Analytic.MatterProfile.mk re im))
+    (And (Eq re re) (Eq im im)) :=
+  _
+
+theorem SSZPaper.Analytic.MatterProfile.mk.sizeOf_spec (re im : SSZPaper.Analytic.RealProfile) :
+  Eq (SizeOf.sizeOf (SSZPaper.Analytic.MatterProfile.mk re im))
+    (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf re)) (SizeOf.sizeOf im)) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.GPos (self : SSZPaper.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.Parameters.G self) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.bPos (self : SSZPaper.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.Parameters.b self) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.ellPos (self : SSZPaper.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.Parameters.ell self) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.lamLt (self : SSZPaper.Analytic.Parameters) :
+  LT.lt (SSZPaper.Analytic.Parameters.lam self) (HPow.hPow (SSZPaper.Analytic.Parameters.m self) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.lamPos (self : SSZPaper.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.Parameters.lam self) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.mPos (self : SSZPaper.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.Parameters.m self) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.mk.inj :
+  forall {m lam b G ell : Real} {mPos : LT.lt (OfNat.ofNat 0) m} {lamPos : LT.lt (OfNat.ofNat 0) lam}
+    {lamLt : LT.lt lam (HPow.hPow m (OfNat.ofNat 2))} {bPos : LT.lt (OfNat.ofNat 0) b} {GPos : LT.lt (OfNat.ofNat 0) G}
+    {ellPos : LT.lt (OfNat.ofNat 0) ell} {m lam b G ell : Real} {mPos : LT.lt (OfNat.ofNat 0) m}
+    {lamPos : LT.lt (OfNat.ofNat 0) lam} {lamLt : LT.lt lam (HPow.hPow m (OfNat.ofNat 2))}
+    {bPos : LT.lt (OfNat.ofNat 0) b} {GPos : LT.lt (OfNat.ofNat 0) G} {ellPos : LT.lt (OfNat.ofNat 0) ell},
+  Eq (SSZPaper.Analytic.Parameters.mk m lam b G ell _ _ _ _ _ _)
+      (SSZPaper.Analytic.Parameters.mk m lam b G ell _ _ _ _ _ _) →
+  And (Eq m m) (And (Eq lam lam) (And (Eq b b) (And (Eq G G) (Eq ell ell)))) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.mk.injEq (m lam b G ell : Real) (mPos : LT.lt (OfNat.ofNat 0) m)
+  (lamPos : LT.lt (OfNat.ofNat 0) lam) (lamLt : LT.lt lam (HPow.hPow m (OfNat.ofNat 2)))
+  (bPos : LT.lt (OfNat.ofNat 0) b) (GPos : LT.lt (OfNat.ofNat 0) G) (ellPos : LT.lt (OfNat.ofNat 0) ell)
+  (m lam b G ell : Real) (mPos : LT.lt (OfNat.ofNat 0) m) (lamPos : LT.lt (OfNat.ofNat 0) lam)
+  (lamLt : LT.lt lam (HPow.hPow m (OfNat.ofNat 2))) (bPos : LT.lt (OfNat.ofNat 0) b) (GPos : LT.lt (OfNat.ofNat 0) G)
+  (ellPos : LT.lt (OfNat.ofNat 0) ell) :
+  Eq
+    (Eq (SSZPaper.Analytic.Parameters.mk m lam b G ell _ _ _ _ _ _)
+      (SSZPaper.Analytic.Parameters.mk m lam b G ell _ _ _ _ _ _))
+    (And (Eq m m) (And (Eq lam lam) (And (Eq b b) (And (Eq G G) (Eq ell ell))))) :=
+  _
+
+theorem SSZPaper.Analytic.Parameters.mk.sizeOf_spec (m lam b G ell : Real) (mPos : LT.lt (OfNat.ofNat 0) m)
+  (lamPos : LT.lt (OfNat.ofNat 0) lam) (lamLt : LT.lt lam (HPow.hPow m (OfNat.ofNat 2)))
+  (bPos : LT.lt (OfNat.ofNat 0) b) (GPos : LT.lt (OfNat.ofNat 0) G) (ellPos : LT.lt (OfNat.ofNat 0) ell) :
+  Eq (SizeOf.sizeOf (SSZPaper.Analytic.Parameters.mk m lam b G ell _ _ _ _ _ _))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd
+                  (HAdd.hAdd
+                    (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf m)) (SizeOf.sizeOf lam))
+                      (SizeOf.sizeOf b)) (SizeOf.sizeOf G)) (SizeOf.sizeOf ell)) (SizeOf.sizeOf _)) (SizeOf.sizeOf _))
+            (SizeOf.sizeOf _)) (SizeOf.sizeOf _)) (SizeOf.sizeOf _)) (SizeOf.sizeOf _)) :=
+  _
+
+theorem SSZPaper.Analytic.RealProfile.fL2 (self : SSZPaper.Analytic.RealProfile) :
+  MeasureTheory.MemLp (SSZPaper.Analytic.RealProfile.f self) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZPaper.Analytic.RealProfile.gradL2 (self : SSZPaper.Analytic.RealProfile) :
+  forall (i : Fin (OfNat.ofNat 3)),
+  MeasureTheory.MemLp (SSZPaper.Analytic.RealProfile.grad self i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZPaper.Analytic.RealProfile.mk.inj :
+  forall {f : SSZPaper.Analytic.Space → Real} {grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real}
+    {fL2 : MeasureTheory.MemLp f (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume}
+    {gradL2 :
+      (forall (i : Fin (OfNat.ofNat 3)),
+      MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)}
+    {weak : SSZPaper.Analytic.WeakGradient f grad} {f : SSZPaper.Analytic.Space → Real}
+    {grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real}
+    {fL2 : MeasureTheory.MemLp f (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume}
+    {gradL2 :
+      (forall (i : Fin (OfNat.ofNat 3)),
+      MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)}
+    {weak : SSZPaper.Analytic.WeakGradient f grad},
+  Eq (SSZPaper.Analytic.RealProfile.mk f grad _ _ _) (SSZPaper.Analytic.RealProfile.mk f grad _ _ _) → And (Eq f f)
+    (Eq grad grad) :=
+  _
+
+theorem SSZPaper.Analytic.RealProfile.mk.injEq (f : SSZPaper.Analytic.Space → Real)
+  (grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real)
+  (fL2 : MeasureTheory.MemLp f (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)
+  (gradL2 :
+    (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (weak : SSZPaper.Analytic.WeakGradient f grad) (f : SSZPaper.Analytic.Space → Real)
+  (grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real)
+  (fL2 : MeasureTheory.MemLp f (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)
+  (gradL2 :
+    (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (weak : SSZPaper.Analytic.WeakGradient f grad) :
+  Eq (Eq (SSZPaper.Analytic.RealProfile.mk f grad _ _ _) (SSZPaper.Analytic.RealProfile.mk f grad _ _ _))
+    (And (Eq f f) (Eq grad grad)) :=
+  _
+
+theorem SSZPaper.Analytic.RealProfile.mk.sizeOf_spec (f : SSZPaper.Analytic.Space → Real)
+  (grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real)
+  (fL2 : MeasureTheory.MemLp f (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)
+  (gradL2 :
+    (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (weak : SSZPaper.Analytic.WeakGradient f grad) :
+  Eq (SizeOf.sizeOf (SSZPaper.Analytic.RealProfile.mk f grad _ _ _)) (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf _)) :=
+  _
+
+theorem SSZPaper.Analytic.RealProfile.weak (self : SSZPaper.Analytic.RealProfile) :
+  SSZPaper.Analytic.WeakGradient (SSZPaper.Analytic.RealProfile.f self) (SSZPaper.Analytic.RealProfile.grad self) :=
+  _
+
+theorem SSZPaper.Analytic.SegmentProfile.gradL2 (self : SSZPaper.Analytic.SegmentProfile) :
+  forall (i : Fin (OfNat.ofNat 3)),
+  MeasureTheory.MemLp (SSZPaper.Analytic.SegmentProfile.grad self i) (OfNat.ofNat 2)
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZPaper.Analytic.SegmentProfile.mk.inj :
+  forall {y : SSZPaper.Analytic.Space → Real} {grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real}
+    {yL6 : MeasureTheory.MemLp y (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume}
+    {gradL2 :
+      (forall (i : Fin (OfNat.ofNat 3)),
+      MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)}
+    {weak : SSZPaper.Analytic.WeakGradient y grad} {y : SSZPaper.Analytic.Space → Real}
+    {grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real}
+    {yL6 : MeasureTheory.MemLp y (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume}
+    {gradL2 :
+      (forall (i : Fin (OfNat.ofNat 3)),
+      MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)}
+    {weak : SSZPaper.Analytic.WeakGradient y grad},
+  Eq (SSZPaper.Analytic.SegmentProfile.mk y grad _ _ _) (SSZPaper.Analytic.SegmentProfile.mk y grad _ _ _) → And
+    (Eq y y) (Eq grad grad) :=
+  _
+
+theorem SSZPaper.Analytic.SegmentProfile.mk.injEq (y : SSZPaper.Analytic.Space → Real)
+  (grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real)
+  (yL6 : MeasureTheory.MemLp y (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume)
+  (gradL2 :
+    (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (weak : SSZPaper.Analytic.WeakGradient y grad) (y : SSZPaper.Analytic.Space → Real)
+  (grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real)
+  (yL6 : MeasureTheory.MemLp y (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume)
+  (gradL2 :
+    (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (weak : SSZPaper.Analytic.WeakGradient y grad) :
+  Eq (Eq (SSZPaper.Analytic.SegmentProfile.mk y grad _ _ _) (SSZPaper.Analytic.SegmentProfile.mk y grad _ _ _))
+    (And (Eq y y) (Eq grad grad)) :=
+  _
+
+theorem SSZPaper.Analytic.SegmentProfile.mk.sizeOf_spec (y : SSZPaper.Analytic.Space → Real)
+  (grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real)
+  (yL6 : MeasureTheory.MemLp y (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume)
+  (gradL2 :
+    (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (weak : SSZPaper.Analytic.WeakGradient y grad) :
+  Eq (SizeOf.sizeOf (SSZPaper.Analytic.SegmentProfile.mk y grad _ _ _)) (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf _)) :=
+  _
+
+theorem SSZPaper.Analytic.SegmentProfile.weak (self : SSZPaper.Analytic.SegmentProfile) :
+  SSZPaper.Analytic.WeakGradient (SSZPaper.Analytic.SegmentProfile.y self)
+    (SSZPaper.Analytic.SegmentProfile.grad self) :=
+  _
+
+theorem SSZPaper.Analytic.SegmentProfile.yL6 (self : SSZPaper.Analytic.SegmentProfile) :
+  MeasureTheory.MemLp (SSZPaper.Analytic.SegmentProfile.y self) (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZPaper.Analytic.W2._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 7) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Analytic.weightedNorm._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Analytic.weightedV._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

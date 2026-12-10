@@ -1,0 +1,149 @@
+theorem InnerSegmentation.blochRho._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem InnerSegmentation.blochRho.eq_1 (x y z : Real) :
+  Eq (InnerSegmentation.blochRho x y z)
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HSMul.hSMul (Complex.ofReal x) InnerSegmentation.sigmaX))
+          (HSMul.hSMul (Complex.ofReal y) InnerSegmentation.sigmaY))
+        (HSMul.hSMul (Complex.ofReal z) InnerSegmentation.sigmaZ))) :=
+  _
+
+theorem InnerSegmentation.dPerpBloch.eq_1 (x y : Real) :
+  Eq (InnerSegmentation.dPerpBloch x y)
+    (Real.sqrt (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))) :=
+  _
+
+theorem InnerSegmentation.dStromBloch.eq_1 (z : Real) :
+  Eq (InnerSegmentation.dStromBloch z) (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow z (OfNat.ofNat 2)))) :=
+  _
+
+theorem InnerSegmentation.maximally_mixed_counterexample :
+  And
+    (Eq (InnerSegmentation.blochRho (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0))
+      (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+    (And (Eq (InnerSegmentation.dPerpBloch (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 0))
+      (And (Eq (InnerSegmentation.dStromBloch (OfNat.ofNat 0)) (OfNat.ofNat 1))
+        (Eq
+          (Complex.re
+            (Matrix.trace
+              (HMul.hMul (InnerSegmentation.blochRho (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0))
+                (InnerSegmentation.blochRho (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)))))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))) :=
+  _
+
+theorem InnerSegmentation.mixed_state_clock_gap :
+  forall {x y z : Real},
+  LE.le
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2)))
+      (OfNat.ofNat 1) →
+  And
+    (Eq
+      (HSub.hSub (HPow.hPow (InnerSegmentation.dStromBloch z) (OfNat.ofNat 2))
+        (HPow.hPow (InnerSegmentation.dPerpBloch x y) (OfNat.ofNat 2)))
+      (HSub.hSub (OfNat.ofNat 1)
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+          (HPow.hPow z (OfNat.ofNat 2)))))
+    (And
+      (Eq
+        (HSub.hSub (OfNat.ofNat 1)
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+            (HPow.hPow z (OfNat.ofNat 2))))
+        (HMul.hMul (OfNat.ofNat 2)
+          (HSub.hSub (OfNat.ofNat 1)
+            (Complex.re
+              (Matrix.trace (HMul.hMul (InnerSegmentation.blochRho x y z) (InnerSegmentation.blochRho x y z)))))))
+      (LE.le (OfNat.ofNat 0)
+        (HSub.hSub (HPow.hPow (InnerSegmentation.dStromBloch z) (OfNat.ofNat 2))
+          (HPow.hPow (InnerSegmentation.dPerpBloch x y) (OfNat.ofNat 2))))) :=
+  _
+
+theorem InnerSegmentation.purity_iff_clock_eq :
+  forall {x y z : Real},
+  LE.le
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2)))
+      (OfNat.ofNat 1) →
+  And
+    (Iff (Eq (InnerSegmentation.dPerpBloch x y) (InnerSegmentation.dStromBloch z))
+      (Eq
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+          (HPow.hPow z (OfNat.ofNat 2))) (OfNat.ofNat 1)))
+    (And
+      (Iff
+        (Eq
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+            (HPow.hPow z (OfNat.ofNat 2))) (OfNat.ofNat 1))
+        (Eq
+          (Complex.re (Matrix.trace (HMul.hMul (InnerSegmentation.blochRho x y z) (InnerSegmentation.blochRho x y z))))
+          (OfNat.ofNat 1)))
+      (Iff
+        (LT.lt
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+            (HPow.hPow z (OfNat.ofNat 2))) (OfNat.ofNat 1))
+        (LT.lt (InnerSegmentation.dPerpBloch x y) (InnerSegmentation.dStromBloch z)))) :=
+  _
+
+theorem InnerSegmentation.rhoExpect.eq_1 (x y z : Real) (v : Fin (OfNat.ofNat 2) → Complex) :
+  Eq (InnerSegmentation.rhoExpect x y z v)
+    (dotProduct (Star.star v) (Matrix.mulVec (InnerSegmentation.blochRho x y z) v)) :=
+  _
+
+theorem InnerSegmentation.rho_hermitian_and_trace (x y z : Real) :
+  And (Eq (Matrix.conjTranspose (InnerSegmentation.blochRho x y z)) (InnerSegmentation.blochRho x y z))
+    (Eq (Matrix.trace (InnerSegmentation.blochRho x y z)) (OfNat.ofNat 1)) :=
+  _
+
+theorem InnerSegmentation.rho_pos_iff_bloch_ball (x y z : Real) :
+  Iff
+    (forall (v : Fin (OfNat.ofNat 2) → Complex),
+    LE.le (OfNat.ofNat 0) (Complex.re (InnerSegmentation.rhoExpect x y z v)))
+    (LE.le
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2)))
+      (OfNat.ofNat 1)) :=
+  _
+
+theorem InnerSegmentation.rho_purity_and_det (x y z : Real) :
+  And
+    (Eq (Matrix.trace (HMul.hMul (InnerSegmentation.blochRho x y z) (InnerSegmentation.blochRho x y z)))
+      (Complex.ofReal
+        (HDiv.hDiv
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow x (OfNat.ofNat 2))) (HPow.hPow y (OfNat.ofNat 2)))
+            (HPow.hPow z (OfNat.ofNat 2))) (OfNat.ofNat 2))))
+    (Eq (Matrix.det (InnerSegmentation.blochRho x y z))
+      (Complex.ofReal
+        (HDiv.hDiv
+          (HSub.hSub (OfNat.ofNat 1)
+            (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+              (HPow.hPow z (OfNat.ofNat 2)))) (OfNat.ofNat 4)))) :=
+  _
+
+theorem InnerSegmentation.sigmaX.eq_1 :
+  Eq InnerSegmentation.sigmaX
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem InnerSegmentation.sigmaY.eq_1 :
+  Eq InnerSegmentation.sigmaY
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (Neg.neg Complex.I) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons Complex.I (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem InnerSegmentation.sigmaZ.eq_1 :
+  Eq InnerSegmentation.sigmaZ
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

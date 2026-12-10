@@ -1,0 +1,63 @@
+theorem SSZ.V19.boost_flux (u γ β : Real) :
+  Eq (HMul.hMul (HMul.hMul (HPow.hPow γ (OfNat.ofNat 2)) β) (HAdd.hAdd u (HDiv.hDiv u (OfNat.ofNat 3))))
+    (HMul.hMul (HMul.hMul (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) u) (HPow.hPow γ (OfNat.ofNat 2)))
+      β) :=
+  _
+
+theorem SSZ.V19.enthalpy (u : Real) :
+  Eq (HAdd.hAdd u (HDiv.hDiv u (OfNat.ofNat 3))) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) u) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZ.V19.fourth_norm :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))
+          (HPow.hPow (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) (OfNat.ofNat 4))))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5))) (HDiv.hDiv (OfNat.ofNat 8) (OfNat.ofNat 135)) :=
+  _
+
+theorem SSZ.V19.full_extension_diagonal (b : Real)
+  (h : Eq (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) b)) (OfNat.ofNat 0)) :
+  Eq b (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.V19.null_coefficient (a : Real)
+  (h : Eq (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv a (OfNat.ofNat 4))) (OfNat.ofNat 0)) :
+  Eq a (Neg.neg (OfNat.ofNat 4)) :=
+  _
+
+theorem SSZ.V19.null_off_diagonal :
+  Eq (HSub.hSub (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) (OfNat.ofNat 1))
+    (HDiv.hDiv (Neg.neg (OfNat.ofNat 4)) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZ.V19.pair_cone (x y : Real) (hx : LE.le (OfNat.ofNat 0) x) (hy : LE.le (OfNat.ofNat 0) y) :
+  LE.le
+    (HSub.hSub (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+      (HPow.hPow (HAdd.hAdd x y) (OfNat.ofNat 2))) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.V19.relative_entry :
+  Eq (HSub.hSub (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.V19.third_norm :
+  Eq
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))
+        (HPow.hPow (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) (OfNat.ofNat 3))))
+    (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 9)) :=
+  _
+
+theorem SSZ.V19.trace_radiation (u : Real) :
+  Eq (HAdd.hAdd (Neg.neg u) (HMul.hMul (OfNat.ofNat 3) (HDiv.hDiv u (OfNat.ofNat 3)))) (OfNat.ofNat 0) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

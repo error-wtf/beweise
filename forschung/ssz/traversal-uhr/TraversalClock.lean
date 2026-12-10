@@ -5,7 +5,8 @@ namespace TraversalClock
 theorem clockDerivative {θ : ℝ → ℝ} {a : ℝ} (h : HasDerivAt θ a 0) :
     HasDerivAt (fun s => Real.exp s * θ s) (θ 0 + a) 0 := by
   have d := (Real.hasDerivAt_exp 0).mul h
-  convert d using 1 <;> simp [Pi.mul_def]
+  convert d using 1
+  simp
 
 theorem requiredSlope (θ a b : ℝ) (hb : b ≠ 0) :
     b*(θ+a) = b*Real.tan θ ↔ a = Real.tan θ - θ := by

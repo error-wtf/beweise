@@ -1,0 +1,67 @@
+theorem InnerSegmentation.scalar_composition_nogo (S : Real → Real)
+  (hpos : (forall (η : Real), LT.lt (OfNat.ofNat 0) (S η))) (heven : (forall (η : Real), Eq (S (Neg.neg η)) (S η)))
+  (hmul : (forall (η₁ η₂ : Real), Eq (S (HAdd.hAdd η₁ η₂)) (HMul.hMul (S η₁) (S η₂)))) :
+  forall (η : Real), Eq (S η) (OfNat.ofNat 1) :=
+  _
+
+theorem InnerSegmentation.spinor_current_identity (ψ : Fin (OfNat.ofNat 2) → Complex) :
+  let ρp : Real := DFunLike.coe Complex.normSq (ψ (OfNat.ofNat 0));
+  let ρm : Real := DFunLike.coe Complex.normSq (ψ (OfNat.ofNat 1));
+  let S : Real := HAdd.hAdd ρp ρm;
+  let J : Real := HSub.hSub ρp ρm;
+  Eq (HSub.hSub (HPow.hPow S (OfNat.ofNat 2)) (HPow.hPow J (OfNat.ofNat 2)))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 4) ρp) ρm) :=
+  _
+
+theorem InnerSegmentation.spinor_current_lorentz :
+  forall {ψ : Fin (OfNat.ofNat 2) → Complex},
+  LT.lt (OfNat.ofNat 0) (DFunLike.coe Complex.normSq (ψ (OfNat.ofNat 0))) → LT.lt (OfNat.ofNat 0)
+      (DFunLike.coe Complex.normSq (ψ (OfNat.ofNat 1))) →
+  (let ρp : Real := DFunLike.coe Complex.normSq (ψ (OfNat.ofNat 0));
+  let ρm : Real := DFunLike.coe Complex.normSq (ψ (OfNat.ofNat 1));
+  let S : Real := HAdd.hAdd ρp ρm;
+  let J : Real := HSub.hSub ρp ρm;
+  let n : Real := Real.sqrt (HSub.hSub (HPow.hPow S (OfNat.ofNat 2)) (HPow.hPow J (OfNat.ofNat 2)));
+  let β : Real := HDiv.hDiv J S;
+  And (LT.lt (OfNat.ofNat 0) n)
+    (And (Eq (HDiv.hDiv n S) (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow β (OfNat.ofNat 2)))))
+      (Eq (HDiv.hDiv S n)
+        (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow β (OfNat.ofNat 2)))))))) :=
+  _
+
+theorem InnerSegmentation.transfer_invariant_deriv :
+  forall {S J : Real → Real},
+  (forall (η : Real), HasDerivAt S (J η) η) → (forall (η : Real), HasDerivAt J (S η) η) → (forall (η : Real),
+  HasDerivAt (fun (x : Real) => HSub.hSub (HPow.hPow (S x) (OfNat.ofNat 2)) (HPow.hPow (J x) (OfNat.ofNat 2)))
+    (OfNat.ofNat 0) η) :=
+  _
+
+theorem InnerSegmentation.transfer_lorentz_factor (η : Real) :
+  let S : Real := Real.cosh η;
+  let J : Real := Real.sinh η;
+  let β : Real := HDiv.hDiv J S;
+  And (Eq (HSub.hSub (HPow.hPow S (OfNat.ofNat 2)) (HPow.hPow J (OfNat.ofNat 2))) (OfNat.ofNat 1))
+    (And (Eq S (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow β (OfNat.ofNat 2))))))
+      (Eq (HDiv.hDiv (OfNat.ofNat 1) S) (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow β (OfNat.ofNat 2)))))) :=
+  _
+
+theorem InnerSegmentation.transfer_ode_solution (η : Real) :
+  And (HasDerivAt Real.cosh (Real.sinh η) η)
+    (And (HasDerivAt Real.sinh (Real.cosh η) η)
+      (And (Eq (Real.cosh (OfNat.ofNat 0)) (OfNat.ofNat 1)) (Eq (Real.sinh (OfNat.ofNat 0)) (OfNat.ofNat 0)))) :=
+  _
+
+theorem InnerSegmentation.transfer_ode_unique :
+  forall {S J : Real → Real},
+  (forall (η : Real), HasDerivAt S (J η) η) → (forall (η : Real), HasDerivAt J (S η) η) → Eq
+      (S (OfNat.ofNat 0)) (OfNat.ofNat 1) →
+  Eq (J (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (η : Real),
+  And (Eq (S η) (Real.cosh η)) (Eq (J η) (Real.sinh η))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
