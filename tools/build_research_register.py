@@ -45,9 +45,14 @@ GEZAHLT = ('forschung', 'nachtrag')
 # sein Compile-Protokoll mit Endecode neben der Datei.
 VERSUCHE = 'forschung/abdeckung/dossiers/beweisversuche/'
 ROLLEN = {'forschung': 'Forschung', 'nachtrag': 'Nachtrag', 'basis': 'Basis (Abhängigkeit oder Kontrolle)', 'tor': 'Tor (offen)',
-          'ausgenommen': 'ausgenommen (mit Begründung)'}
+          'ausgenommen': 'ausgenommen (mit Begründung)',
+          'fassung': 'Fassung (streng geprüft unter Hilfsname)', 'identisch': 'Doppelgabe (bytegleich mit streng geprüftem Modul)',
+          'vorlage': 'Vorlage (Original einer korrigierten Fassung)', 'kontrolle': 'Prüfaufbau (erwartete Axiombasis gezeigt)'}
 STATUSSEN = {'forschung': {'STRENG_NANODA'}, 'nachtrag': {'STRENG_NANODA'}, 'basis': {'STRENG_DIAGNOSE'},
-             'tor': {'OFFEN_ERWARTET_ROT'}, 'ausgenommen': {'AUSGENOMMEN'}}
+             'tor': {'OFFEN_ERWARTET_ROT'}, 'ausgenommen': {'AUSGENOMMEN'},
+             'fassung': {'STRENG_FASSUNG'}, 'identisch': {'IDENTISCH_STRENG'}, 'vorlage': {'VORLAGE_GEPRUEFT'},
+             'kontrolle': {'KONTROLLE_BESTANDEN'}}
+MIT_GRUND = ('tor', 'ausgenommen', 'fassung', 'vorlage', 'identisch', 'kontrolle')
 
 
 def need(ok, reason):
@@ -107,6 +112,10 @@ def erwartete(liste):
             rollen[name] = 'forschung' if isinstance(eintrag, str) else eintrag.get('rolle', 'forschung')
         rollen.update({t: 'tor' for t in gruppe.get('tore', [])})
         rollen.update({m: 'ausgenommen' for m in gruppe.get('ausgenommen', {})})
+        rollen.update({m: 'fassung' for m in gruppe.get('fassungen', {})})
+        rollen.update({m: 'vorlage' for m in gruppe.get('vorlagen', {})})
+        rollen.update({m: 'identisch' for m in gruppe.get('identisch', {})})
+        rollen.update({m: 'kontrolle' for m in gruppe.get('kontrollen', {})})
         for name, rolle in rollen.items():
             need(f"{gruppe['id']}/{name}" not in result, f'module listed twice: {gruppe["id"]}/{name}')
             result[f"{gruppe['id']}/{name}"] = rolle
@@ -134,8 +143,8 @@ def verify_receipt(receipt, liste, listen_hash=None):
             need(row.get('theoreme', 0) >= len(row.get('deklarationen', [])) and row.get('nanoda', 0) == row.get('theoreme', 0) - row.get('privat', 0)
                  and 0 <= row.get('quelldatei_saetze', 0) <= row.get('theoreme', 0), f'theorem/Nanoda counts inconsistent: {row["id"]}')
     for row in receipt['module']:
-        if row['rolle'] in ('tor', 'ausgenommen'):
-            need(isinstance(row.get('grund'), str) and row['grund'].strip(), f'gate or excluded module without a reason: {row["id"]}')
+        if row['rolle'] in MIT_GRUND:
+            need(isinstance(row.get('grund'), str) and row['grund'].strip(), f'gate, excluded module, version, twin, template or control without a reason: {row["id"]}')
         need(isinstance(row.get('korrekturen', []), list) and all(k['art'] in ('Aussage', 'Deklaration', 'Beweis', 'Sonde') and k['text'].strip()
                                                                 for k in row.get('korrekturen', [])), f'invalid correction entry: {row["id"]}')
     tore = [row for row in receipt['module'] if row['rolle'] == 'tor']
@@ -146,7 +155,12 @@ def verify_receipt(receipt, liste, listen_hash=None):
             'deklarationen': sum(len(row.get('deklarationen', [])) for row in gezaehlt),
             'theoreme': sum(row.get('theoreme', 0) for row in gezaehlt), 'nanoda': sum(row.get('nanoda', 0) for row in gezaehlt),
             'quelldatei_saetze': sum(row.get('quelldatei_saetze', 0) for row in gezaehlt),
-            'basis': sum(row['rolle'] == 'basis' for row in receipt['module']), 'tore': len(tore)}
+            'basis': sum(row['rolle'] == 'basis' for row in receipt['module']), 'tore': len(tore),
+            'fassungen': sum(row['status'] == 'STRENG_FASSUNG' for row in receipt['module']),
+            'identisch': sum(row['status'] == 'IDENTISCH_STRENG' for row in receipt['module']),
+            'vorlagen': sum(row['status'] == 'VORLAGE_GEPRUEFT' for row in receipt['module']),
+            'kontrollen': sum(row['status'] == 'KONTROLLE_BESTANDEN' for row in receipt['module']),
+            'ausgenommen': sum(row['status'] == 'AUSGENOMMEN' for row in receipt['module'])}
     need(zahlen == soll, f'counts in receipt differ from its rows: {zahlen} vs {soll}')
 
 
@@ -293,11 +307,11 @@ def verify_evidence(receipt, root=ROOT, erlaubt=None):
     base = root / 'forschung' / name
     geprueft, namen = 0, {}
     for row in receipt['module']:
-        if row['rolle'] == 'ausgenommen':
+        if row['rolle'] in ('ausgenommen', 'identisch', 'vorlage'):     # nicht gebaut: kein Protokoll, nichts zu vergleichen
             continue
         k = kennung(row['id'])
         for feld, datei in (('compile_log_sha256', f'logs/{k}.compile.log'), ('typen_sha256', f'typen/{k}.json'),
-                            ('nanoda_log_sha256', f'logs/{k}.nano.log')):
+                            ('nanoda_log_sha256', f'logs/{k}.nano.log'), ('audit_log_sha256', f'logs/{k}.audit.log')):
             if feld in row:
                 path = base / datei
                 need(path.is_file(), f'evidence file missing: {datei}')
@@ -387,8 +401,8 @@ def render(receipt, liste, versuche=None):
             zeilen.append(f"| {ROLLEN[row['rolle']]} | `{row['modul']}` | `{row['pfad']}` | {satze} | {row.get('nanoda', '–')} | "
                           f"{len(row.get('deklarationen', []))}{fremd} | `{row['source_sha256']}` |")
         hinweise = [f"- **{k['art']}** `{row['modul']}`: {k['text']}" for row in rows for k in row.get('korrekturen', [])]
-        hinweise += [f"- **{'Tor' if row['rolle'] == 'tor' else 'ausgenommen'}** `{row['modul']}`: {row['grund']}"
-                     for row in rows if row['rolle'] in ('tor', 'ausgenommen')]
+        hinweise += [f"- **{ROLLEN[row['rolle']]}** `{row['name'] if 'name' in row else row['modul']}` (Modul `{row['modul']}`): {row['grund']}"
+                     for row in rows if row['rolle'] in MIT_GRUND]
         if hinweise:
             zeilen += ['', 'Korrekturen und Ausnahmen:'] + hinweise
         zeilen.append('')

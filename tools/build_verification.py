@@ -54,7 +54,8 @@ def sammeln():
             continue
         kandidaten = nach_sha.get(hashlib.sha256(roh).hexdigest(), [])
         # Gleicher Inhalt in zwei Gruppen (dieselbe Quelle an zwei Orten): der Dateiname entscheidet.
-        passend = [k for k in kandidaten if datei.stem.endswith('__' + module[k]['modul'].replace('.', '_'))]
+        # Die Typprotokolle heißen wie die Zeilenkennung (Gruppe__Listenname); ein Hilfsname aendert sie nicht.
+        passend = [k for k in kandidaten if datei.stem.endswith('__' + module[k]['id'].split('/', 1)[-1].replace('.', '_'))]
         need(len(passend) == 1, f'type protocol {datei.name} matches {len(kandidaten)} modules')
         m = module[passend[0]]
         m['_typendatei'] = datei.name

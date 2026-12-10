@@ -9,6 +9,8 @@ gewinnt:
 
     TOR_BEWUSST_ROT                Tor oder Ausnahme des strikten Replays (OFFEN_ERWARTET_ROT, AUSGENOMMEN)
     BYTEGLEICH_MIT_STRENGER_QUELLE  SHA-256 wie eine Quelle des strikten Replays (der Inhalt ist dort geprueft)
+    VORLAGE_STRENG_GEPRUEFTER_KORREKTUR  Original einer korrigierten Fassung, die im selben Lauf streng geprueft ist
+    KONTROLLE_BESTANDEN            Prüfaufbau mit Axiomdeklaration: die erwartete Axiombasis ist im Lauf gezeigt
     NEGATIVKONTROLLE               Ordner ``abnahme-und-negativtests`` oder Datei ``Negative*`` (soll scheitern)
     MIT_AXIOMDEKLARATION           erklaert mindestens ein ``axiom``
     MIT_SORRY                      enthaelt ``sorry`` ausserhalb von Kommentaren
@@ -37,6 +39,8 @@ AUSGABEN = [ROOT / 'forschung/abdeckung/PFADE_OHNE_STRENGEN_BELEG.json',
 REGELN = [
     ('TOR_BEWUSST_ROT', 'Tor oder Ausnahme des strikten Replays: bewusst rot, kein Beweis'),
     ('BYTEGLEICH_MIT_STRENGER_QUELLE', 'SHA-256 wie eine Quelle des strikten Replays'),
+    ('VORLAGE_STRENG_GEPRUEFTER_KORREKTUR', 'Original einer korrigierten Fassung, die im selben Lauf streng geprüft ist (Herkunftsliste)'),
+    ('KONTROLLE_BESTANDEN', 'Prüfaufbau mit Axiomdeklaration: Compile und Volldiagnose zeigen genau die erwartete Axiombasis'),
     ('NEGATIVKONTROLLE', 'Abnahme- und Negativtests; die Datei soll scheitern oder ein Scheitern prüfen'),
     ('MIT_AXIOMDEKLARATION', 'erklärt mindestens ein `axiom`; kann den strikten Replay nicht bestehen'),
     ('MIT_SORRY', 'enthält `sorry` außerhalb von Kommentaren; kann den strikten Replay nicht bestehen'),
@@ -81,10 +85,14 @@ def klasse(pfad, sha, strenge, code, dekl, rote=()):
     """Die erste passende Regel; `strenge` ist {SHA-256: [Modul]} der Quellen des strikten Replays,
     `rote` die Menge der Module des strikten Replays, die fuer diesen Pfad bewusst rot sind."""
     name = Path(pfad).name
-    if rote:
+    if rote & {'OFFEN_ERWARTET_ROT', 'AUSGENOMMEN'}:
         return 'TOR_BEWUSST_ROT'
-    if sha in strenge:
+    if sha in strenge or 'IDENTISCH_STRENG' in rote:
         return 'BYTEGLEICH_MIT_STRENGER_QUELLE'
+    if 'VORLAGE_GEPRUEFT' in rote:
+        return 'VORLAGE_STRENG_GEPRUEFTER_KORREKTUR'
+    if 'KONTROLLE_BESTANDEN' in rote:
+        return 'KONTROLLE_BESTANDEN'
     if 'abnahme-und-negativtests' in pfad.split('/') or name.startswith('Negative'):
         return 'NEGATIVKONTROLLE'
     if dekl['axiom']:

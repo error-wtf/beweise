@@ -21,6 +21,9 @@ LABELS={
     'STRICT_FULL':'Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda',
     'OFFEN_ERWARTET_ROT':'Tor: muss scheitern und scheitert (offene Verpflichtung, kein Beweis)',
     'AUSGENOMMEN':'ausgenommen: wird nicht kompiliert (Grund in der Modulliste, kein Beweis)',
+    'IDENTISCH_STRENG':'Doppelgabe: bytegleich (SHA-256) mit einem im selben Lauf streng geprüften Modul',
+    'VORLAGE_GEPRUEFT':'Vorlage: Original einer korrigierten Fassung, die im selben Lauf streng geprüft ist (Herkunftsliste)',
+    'KONTROLLE_BESTANDEN':'Prüfaufbau mit eigener Axiomdeklaration: Compile und Volldiagnose zeigen genau die erwartete Axiombasis (kein Beweis)',
     'RH_BUILD_WITH_QUERIES':'RH-Build + benannte Axiomabfragen',
     'RH_BUILD_ONLY':'RH-Build ohne protokollierte Axiomabfrage',
     'BUILT_AND_AUDITED':'Mathverify: Modul-Audit',
@@ -30,7 +33,9 @@ LABELS={
     'SSZ_BUILD_WITH_QUERIES':'SSZ-Build + benannte Axiomabfragen',
     'SSZ_BUILD_ONLY':'SSZ-Build ohne protokollierte Axiomabfrage',
 }
-STRICT={'STRENG_NANODA','STRENG_DIAGNOSE'}   # Zustaende des strikten Replays (forschung/replay.py)
+STRICT={'STRENG_NANODA','STRENG_DIAGNOSE','STRENG_FASSUNG'}   # Zustaende des strikten Replays (forschung/replay.py)
+GEBUNDEN={'IDENTISCH_STRENG','VORLAGE_GEPRUEFT'}   # ohne eigenen Lauf: durch Hash beziehungsweise Herkunftsliste gebunden
+NACHGEWIESEN=GEBUNDEN|{'KONTROLLE_BESTANDEN'}
 
 
 def need(ok,reason):
@@ -58,7 +63,7 @@ def strict_rows():
     need(strict['status']=='ABGESCHLOSSEN' and strict['fehlgeschlagen']==[], 'strict replay receipt is not complete')
     base=rel(ROOT/'forschung'/strict['belegverzeichnis'])+'/'
     for row in sorted(strict['module'],key=lambda r:r['id']):
-        if row['status'] not in STRICT|{'OFFEN_ERWARTET_ROT','AUSGENOMMEN'}:
+        if row['status'] not in STRICT|{'OFFEN_ERWARTET_ROT','AUSGENOMMEN'}|NACHGEWIESEN:
             continue
         k=row['id'].replace('/','__').replace('.','_')
         log,typen=f'{base}logs/{k}.compile.log',f'{base}typen/{k}.json'
@@ -66,6 +71,10 @@ def strict_rows():
             need((ROOT/log).is_file() and (ROOT/typen).is_file(), f'strict replay evidence missing: {k}')
         elif row['status']=='OFFEN_ERWARTET_ROT':
             need((ROOT/log).is_file(), f'strict replay evidence missing: {k}'); typen=None   # ein Tor hat nur sein Scheitern als Beleg
+        elif row['status']=='KONTROLLE_BESTANDEN':
+            need((ROOT/log).is_file(), f'strict replay evidence missing: {k}'); typen=None   # der Prüfaufbau hat sein Compile-Protokoll
+        elif row['status'] in GEBUNDEN:
+            log=typen=None   # nicht gebaut: der Nachweis ist der Hashvergleich im Lauf (Quittung)
         else:
             log=typen=None   # ausgenommene Module werden nicht kompiliert; der Grund steht in der Modulliste
         yield dict(run='forschung-replay',title='Strichter Replay 10.12.',module=row['modul'],checked_source=row['pfad'],
@@ -130,6 +139,8 @@ def render(all_rows, docs_of):
     text.append(f'| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | {strict} |')
     offen=sum(any(e['run']=='forschung-replay' and e['status'] in {'OFFEN_ERWARTET_ROT','AUSGENOMMEN'} for e in x['evidence']) and not any(e['status']=='STRICT_FULL' for e in x['evidence']) for x in all_rows)
     text.append(f'| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | {offen} |')
+    gebunden=sum(any(e['run']=='forschung-replay' and e['status'] in NACHGEWIESEN for e in x['evidence']) and not any(e['status']=='STRICT_FULL' for e in x['evidence']) for x in all_rows)
+    text.append(f'| Davon als Doppelgabe, Vorlage oder Prüfaufbau nachgewiesen (ohne eigenen strengen Lauf) | {gebunden} |')
     text.extend(['','Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spiegel, die separat lesbare ZIP-Variante und die Dateien des strikten Replays ([Prüfstand](../forschung/PRUEFSTAND.md)). Für diese Dateien ist der strikte Replay der maßgebliche Beleg; die älteren Läufe bleiben als Historie sichtbar. Sie zählt **Pfade**, nicht unabhängige Theoreme.','',
                  '| Quelle | Details | Konkrete Belege |','|---|---|---|'])
     for item in all_rows:

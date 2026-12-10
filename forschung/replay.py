@@ -15,6 +15,16 @@ Je Modul, in Abhaengigkeitsreihenfolge:
   3. Nanoda: alle oeffentlichen Theoreme exportieren (leanexport) und mit nanoda_bin nachrechnen lassen.
 Tore bleiben rot: ein als "tore" gefuehrtes Modul MUSS scheitern; kompiliert es, bricht der Lauf ab.
 Vorab drei Negativkontrollen: eingeschmuggeltes Axiom, `sorry`, Nanoda-Ablehnung.
+Rollen neben module/tore/ausgenommen (je Gruppe, alle mit Angabe in der Liste):
+  fassungen  {Name: Text}     byteverschiedene Fassung eines Moduls: wird unter dem Hilfsnamen fassungen.f<Hash12>.<Blatt>
+                             denselben drei Schichten unterzogen (STRENG_FASSUNG) – der flache Name ist anderswo vergeben,
+                             und ein Hash-Präfix ist als Lean-Bezeichner ungueltig. Auch Module, deren Name mit einer Ziffer
+                             beginnt, bauen unter einem Hilfsnamen.
+  identisch  {Name: Gruppe/Modul}   bytegleiche Doppelgabe: per SHA-256 gegen das streng gepruefte Modul nachgewiesen.
+  vorlagen   {Name: Text}    Original einer dokumentierten Korrektur: per Herkunftsliste (sha256_original) an die korrigierte,
+                             streng gepruefte Fassung gebunden.
+  kontrollen {Name: {erwartet: {Satz: [Axiome]}, grund: Text}}   Pruefaufbau mit eigener Axiomdeklaration: Compile und
+                             Volldiagnose muessen genau die erwartete Axiombasis je Abfrage zeigen (KONTROLLE_BESTANDEN).
 `#print axioms` zaehlt nur ausserhalb von Kommentaren (ohne_kommentare). Fuehren mehrere Gruppen denselben Modulnamen
 (Sie teilen sich das Bauziel bau/<Name>.olean), darf ihn kein Modul importieren, und diese Module laufen nacheinander
 (namensgleichheiten): sonst erhielten Importe je nach Laufreihenfolge eine fremde Fassung.
@@ -42,7 +52,10 @@ AXIOM_FRAGE = re.compile(r'^#print axioms\s+(\S+)', re.M)
 QUELLSATZ = re.compile(r'^\s*(?:private\s+)?(?:protected\s+)?(?:noncomputable\s+)?(?:theorem|lemma)\s+([^\s:{]+)', re.M)
 AXIOMZEILE = re.compile(r"'([^'\n]+)' (?:depends on axioms: \[([^\[\]]*)\]|does not depend on any axioms)$")
 GEDRUCKT = re.compile(r'^(?:theorem|lemma)\s+([^\s:{]+?)(?:\.\{[^}]*\})?(?=\s|:)', re.M)   # Universum-Anhang .{u} gehoert nicht zum Namen
-ERLAUBT = {'STRENG_NANODA', 'STRENG_DIAGNOSE', 'OFFEN_ERWARTET_ROT', 'AUSGENOMMEN'}
+ERLAUBT = {'STRENG_NANODA', 'STRENG_DIAGNOSE', 'STRENG_FASSUNG', 'OFFEN_ERWARTET_ROT', 'AUSGENOMMEN',
+           'IDENTISCH_STRENG', 'VORLAGE_GEPRUEFT', 'KONTROLLE_BESTANDEN'}
+STRENG = ('STRENG_NANODA', 'STRENG_DIAGNOSE', 'STRENG_FASSUNG')
+NICHT_GEBAUT = ('ausgenommen', 'identisch', 'vorlage')
 KORREKTURARTEN = {'Aussage', 'Deklaration', 'Beweis', 'Sonde'}
 DIAGNOSE = '''import @MODUL@
 import Lean
@@ -146,9 +159,10 @@ def utc():
 
 
 def einziehen(gruppe, out):
-    """Kopiert die .lean-Quellen der Gruppe; spaetere Quellen ueberschreiben fruehere (Korrektur ueber Archiv)."""
+    """Kopiert die .lean-Quellen der Gruppe; spaetere Quellen ueberschreiben fruehere (Korrektur ueber Archiv).
+    herkunft: Modulname -> Pfad im Repo; ablage: Modulname -> Pfad der Kopie."""
     ziel = out / 'quellen' / gruppe['id']
-    herkunft = {}
+    herkunft, ablage = {}, {}
     for quelle in gruppe['quellen']:
         wurzel = ROOT / quelle['wurzel']
         need(wurzel.is_dir(), f"Quelle fehlt: {quelle['wurzel']}")
@@ -161,34 +175,72 @@ def einziehen(gruppe, out):
             kopie = ziel / datei.relative_to(wurzel)
             kopie.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(datei, kopie)
-            herkunft['.'.join(datei.relative_to(wurzel).with_suffix('').parts)] = rel
-    return ziel, herkunft
+            name = '.'.join(datei.relative_to(wurzel).with_suffix('').parts)
+            herkunft[name], ablage[name] = rel, kopie
+    return ziel, herkunft, ablage
+
+
+def gueltiger_name(name):
+    """Ein Lean-Modulname aus Bezeichnern: jede Komponente beginnt mit einem Buchstaben oder Unterstrich."""
+    return all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*", teil) for teil in name.split('.'))
+
+
+def hilfsname(name, quelle):
+    """Bau- und Diagnosename fuer Fassungen und fuer Dateien, deren Name mit einer Ziffer beginnt (Hash-Präfixe):
+    fassungen.f<SHA-256, 12 Stellen>.<Blatt>. Die Kopie liegt dafuer unter dem Wurzelordner der Gruppe."""
+    return f"fassungen.f{sha(quelle.read_bytes())[:12]}.{name.rsplit('.', 1)[-1]}"
 
 
 def tabelle(data, out):
     """Eine Zeile je Lean-Datei: Gruppe, Modul, Rolle und Herkunftspfad im Repo."""
     zeilen = {}
     for gruppe in data['gruppen']:
-        ziel, herkunft = einziehen(gruppe, out)
-        rollen = {}
+        ziel, herkunft, ablage = einziehen(gruppe, out)
+        rollen, ziele = {}, {}
         for eintrag in gruppe.get('module', []):
             name = eintrag if isinstance(eintrag, str) else eintrag['modul']
             need(name not in rollen, f"Modul doppelt gefuehrt: {gruppe['id']}/{name}")
             rollen[name] = 'forschung' if isinstance(eintrag, str) else eintrag.get('rolle', 'forschung')
         rollen.update({t: 'tor' for t in gruppe.get('tore', [])})
         rollen.update({m: 'ausgenommen' for m in gruppe.get('ausgenommen', {})})
+        for schluessel, rolle in (('fassungen', 'fassung'), ('vorlagen', 'vorlage')):
+            for name in gruppe.get(schluessel, {}):
+                need(name not in rollen, f"Modul doppelt gefuehrt: {gruppe['id']}/{name}")
+                rollen[name] = rolle
+        for name, ziel_id in gruppe.get('identisch', {}).items():
+            need(name not in rollen, f"Modul doppelt gefuehrt: {gruppe['id']}/{name}")
+            rollen[name], ziele[name] = 'identisch', ziel_id
+        for name, eintrag in gruppe.get('kontrollen', {}).items():
+            need(name not in rollen and set(eintrag) == {'erwartet', 'grund'}, f"Kontrolle ungueltig: {gruppe['id']}/{name}")
+            rollen[name], ziele[name] = 'kontrolle', eintrag
         korrekturen = gruppe.get('korrekturen', [])
         need(all(k['art'] in KORREKTURARTEN and k['modul'] and set(k['modul']) <= set(rollen) and k['text'].strip() for k in korrekturen),
              f"ungueltige Korrektur in Gruppe {gruppe['id']}")
         for name, rel in sorted(herkunft.items()):
             need(name in rollen, f"nicht gefuehrte Lean-Datei in Gruppe {gruppe['id']}: {rel}")
             # Grund: Tore und ausgenommene Module brauchen eine Begruendung in der Modulliste
-            grund = gruppe.get('ausgenommen', {}).get(name) if rollen[name] == 'ausgenommen' else \
-                gruppe.get('tore_grund', {}).get(name) if rollen[name] == 'tor' else None
-            zeile = {'id': f"{gruppe['id']}/{name}", 'gruppe': gruppe['id'], 'modul': name, 'rolle': rollen[name],
-                     'pfad': rel, 'wurzel': ziel, 'quelle': ziel / Path(*name.split('.')).with_suffix('.lean'),
-                     'korrekturen': [k for k in korrekturen if name in k['modul']], 'grund': grund}
-            need(name not in {z['modul'] for z in zeilen.values() if z['gruppe'] == gruppe['id']}, f"Duplikat {name}")
+            if rollen[name] == 'ausgenommen':
+                grund = gruppe['ausgenommen'][name]
+            elif rollen[name] == 'tor':
+                grund = gruppe.get('tore_grund', {}).get(name)
+                need(grund, f"Tor ohne Grund: {gruppe['id']}/{name}")
+            elif rollen[name] in ('fassung', 'vorlage', 'identisch'):
+                grund = gruppe[{'fassung': 'fassungen', 'vorlage': 'vorlagen', 'identisch': 'identisch'}[rollen[name]]][name]
+            else:
+                grund = None
+            quelle, bauname = ablage[name], name
+            if rollen[name] not in NICHT_GEBAUT and (rollen[name] == 'fassung' or not gueltiger_name(name)):
+                # Hilfsname: die Quelle liegt dann unter fassungen/f<Hash12>/<Blatt>.lean im Wurzelordner der Gruppe
+                bauname = hilfsname(name, quelle)
+                ablage_hilf = ziel / Path(*bauname.split('.')).with_suffix('.lean')
+                ablage_hilf.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(quelle, ablage_hilf)
+                quelle = ablage_hilf
+            zeile = {'id': f"{gruppe['id']}/{name}", 'gruppe': gruppe['id'], 'modul': bauname,
+                     'name': name, 'rolle': rollen[name], 'pfad': rel, 'wurzel': ziel, 'quelle': quelle,
+                     'korrekturen': [k for k in korrekturen if name in k['modul']], 'grund': grund,
+                     'ziel': ziele.get(name)}
+            need(name not in {z['name'] for z in zeilen.values() if z['gruppe'] == gruppe['id']}, f"Duplikat {name}")
             zeilen[zeile['id']] = zeile
         fehlt = sorted(set(rollen) - set(herkunft))
         need(not fehlt, f"gefuehrte, aber fehlende Module in {gruppe['id']}: {fehlt}")
@@ -316,9 +368,12 @@ def main():
         kennung = zeile['kennung']
         quelle, olean = zeile['quelle'], out / 'bau' / Path(*modul.split('.')).with_suffix('.olean')
         row = {k: zeile[k] for k in ('id', 'gruppe', 'modul', 'rolle', 'pfad', 'importe', 'korrekturen', 'grund')}
-        row['source_sha256'] = sha(quelle.read_bytes())
+        row.update(name=zeile['name'], source_sha256=sha(quelle.read_bytes()))
         if rolle == 'ausgenommen':
             return row | {'status': 'AUSGENOMMEN'}
+        if rolle in ('identisch', 'vorlage'):
+            # vorlaeufig; der Nachlauf am Laufende vergleicht den Hash mit dem streng geprueften Ziel (oder der Herkunftsliste)
+            return row | {'status': 'IDENTISCH_STRENG' if rolle == 'identisch' else 'VORLAGE_GEPRUEFT', 'ziel': zeile['ziel']}
         for alt in (olean, olean.with_suffix('.ilean')):
             alt.unlink(missing_ok=True)
         olean.parent.mkdir(parents=True, exist_ok=True)
@@ -330,7 +385,19 @@ def main():
         if rolle == 'tor':
             if code == 0 or olean.is_file():
                 raise RuntimeError(f"Tor ist gruen geworden und gehoert geprueft: {zeile['id']}")
-            return row | {'status': 'OFFEN_ERWARTET_ROT'}
+            # Das Fehlerbild gehoert in die Quittung: Ein Tor muss aus der vorgesehenen Gruendung rot sein.
+            bild = [re.sub(r'^.*?\.lean:', '', z)[:240] for z in log.read_text(encoding='utf-8', errors='replace').splitlines() if ': error' in z]
+            return row | {'status': 'OFFEN_ERWARTET_ROT', 'fehlerbild': bild[:3], 'compile_log_sha256': row['compile_log_sha256']}
+        if rolle == 'kontrolle':
+            audit_log, sonde = out / 'logs' / f'{kennung}.audit.log', out / 'sonden' / f'{kennung}.lean'
+            ok, saetze, axiome = diagnostizieren(modul, audit_log, sonde)
+            erwartet = {n: sorted(a) for n, a in zeile['ziel']['erwartet'].items()}
+            gedruckt = {n: a for n, a in aufgeloest(log.read_text(encoding='utf-8', errors='replace'))}
+            frei = sorted(set(axiome) - erlaubt - {a for w in erwartet.values() for a in w})
+            row.update(audit_log_sha256=sha(audit_log.read_bytes()), deklarierte_axiome=axiome, abfrage_axiome=gedruckt)
+            if code != 0 or not ok or frei or gedruckt != erwartet:
+                return row | {'status': 'KONTROLLE_ABGELEHNT', 'freie_axiome': frei}
+            return row | {'status': 'KONTROLLE_BESTANDEN', 'theoreme': len(saetze)}
         if code != 0 or not olean.is_file():
             return row | {'status': 'FEHLGESCHLAGEN'}
         audit_log, sonde = out / 'logs' / f'{kennung}.audit.log', out / 'sonden' / f'{kennung}.lean'
@@ -360,7 +427,7 @@ def main():
         if rolle == 'basis':
             return row | {'status': 'STRENG_DIAGNOSE'}
         if not oeffentlich:
-            return row | {'status': 'STRENG_NANODA', 'nanoda': 0}
+            return row | {'status': 'STRENG_FASSUNG' if rolle == 'fassung' else 'STRENG_NANODA', 'nanoda': 0}
         export, export_log = out / 'export' / f'{kennung}.ndjson', out / 'logs' / f'{kennung}.export.log'
         with export.open('wb') as ziel:
             ecode = laufen([tools / 'leanexport', modul, '--', *oeffentlich], export_log, stdout=ziel)
@@ -379,7 +446,7 @@ def main():
         row.update(nanoda_config_sha256=sha(cfg.read_bytes()), nanoda_log_sha256=sha(nano_log.read_bytes()))
         if ncode != 0 or not set(oeffentlich) <= gedruckt:
             return row | {'status': 'NANODA_ABGELEHNT'}
-        return row | {'status': 'STRENG_NANODA', 'nanoda': len(oeffentlich)}
+        return row | {'status': 'STRENG_FASSUNG' if rolle == 'fassung' else 'STRENG_NANODA', 'nanoda': len(oeffentlich)}
 
     def kontrolle():
         """Drei Gegenproben: Axiom muss auffallen, sorry muss rot sein, Nanoda muss ablehnen."""
@@ -470,6 +537,19 @@ def main():
                     need(zustand['aktiv'] > 0 or bereit, f"Ablaufplan steckt: {sorted(todo - set(ergebnis))}")
                     lock.wait()
     rows = sorted(ergebnis.values(), key=lambda r: r['id'])
+    # Nachlauf: Doppelgaben und Vorlagen sind erst durch den Vergleich mit dem streng geprueften Ziel erledigt.
+    nach_id = {r['id']: r for r in rows}
+    nach_pfad = {r['pfad']: r for r in rows if r['rolle'] in ('forschung', 'nachtrag', 'basis', 'fassung')}
+    herkunft = json.loads((ROOT / data['herkunft']).read_text(encoding='utf-8'))['dateien'] if data.get('herkunft') else []
+    for r in rows:
+        if r['rolle'] == 'identisch':
+            ziel = nach_id.get(r['ziel'])
+            if ziel is None or ziel['status'] not in STRENG or ziel['source_sha256'] != r['source_sha256']:
+                r['status'] = 'IDENTISCH_UNBELEGT'
+        elif r['rolle'] == 'vorlage':
+            if not any(e['sha256_original'] == r['source_sha256'] and e['repo'] in nach_pfad and nach_pfad[e['repo']]['status'] in STRENG
+                       for e in herkunft):
+                r.update(status='VORLAGE_UNGEBUNDEN')
     bekannt = {}
     for r in rows:
         if r['status'] in ERLAUBT and 'typen_sha256' in r:
@@ -487,7 +567,11 @@ def main():
               'theoreme': sum(r.get('theoreme', 0) for r in gezaehlt),
               'nanoda': sum(r.get('nanoda', 0) for r in gezaehlt),
               'quelldatei_saetze': sum(r.get('quelldatei_saetze', 0) for r in gezaehlt),
-              'basis': sum(r['rolle'] == 'basis' for r in rows), 'tore': sum(r['rolle'] == 'tor' for r in rows)}
+              'basis': sum(r['rolle'] == 'basis' for r in rows), 'tore': sum(r['rolle'] == 'tor' for r in rows),
+              'fassungen': sum(r['status'] == 'STRENG_FASSUNG' for r in rows), 'identisch': sum(r['status'] == 'IDENTISCH_STRENG' for r in rows),
+              'vorlagen': sum(r['status'] == 'VORLAGE_GEPRUEFT' for r in rows),
+              'kontrollen': sum(r['status'] == 'KONTROLLE_BESTANDEN' for r in rows),
+              'ausgenommen': sum(r['status'] == 'AUSGENOMMEN' for r in rows)}
     kaputt = sorted(r['id'] for r in rows if r['status'] not in ERLAUBT)
     quittung = {'status': 'ABGESCHLOSSEN' if not kaputt else 'FEHLGESCHLAGEN', 'lean': version,
                 'begonnen_utc': begonnen, 'beendet_utc': utc(), 'bibliothek_revisionen': pins,

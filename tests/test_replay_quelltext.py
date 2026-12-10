@@ -5,6 +5,7 @@
   - ein Import, dessen Name mehrere bauende Zeilen in fremden Gruppen trägt, ist ein Fehler statt stilles Übergehen;
   - ein Modulname mehrerer Gruppen teilt sich das Bauziel: er darf nicht importiert werden und wird einzeln geführt.
 In der aktuellen Liste ist `Audit` der einzige solche Name (SSZ-Core und SSZ-V16), und er wird nirgends importiert."""
+import hashlib
 import json
 import runpy
 import tempfile
@@ -99,6 +100,72 @@ class Namensgleichheiten(unittest.TestCase):
         abhaengigkeiten(z)
         self.assertEqual(z['C/Nutzer']['importe'], ['B/X'])
         self.assertEqual(namensgleichheiten(z), {})
+
+
+class HilfsnamenUndRollen(unittest.TestCase):
+    """Fassungen, Doppelgaben, Vorlagen, Prüfaufbauten und Dateien mit Ziffern am Namensanfang: Die Liste führt sie unter
+    ihrem Namen, der Lauf baut sie unter einem gültigen Hilfsnamen (fassungen.f<Hash12>.<Blatt>). Aufgebaut wird ein kleiner
+    Quellbaum außerhalb des Repos; ROOT des Werkzeugs zeigt für die Dauer des Tests dorthin."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix='replay-rollen-')
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        # run_path liefert eine Kopie der globalen Namen; die Funktionen lesen ihre eigene Tabelle.
+        self.g = rp['tabelle'].__globals__
+        self.addCleanup(self.g.__setitem__, 'ROOT', self.g['ROOT'])
+        self.g['ROOT'] = self.root
+        self.out = self.root / 'out'
+        (self.out / 'bau').mkdir(parents=True)
+        quellen = self.root / 'q'
+        quellen.mkdir()
+        (quellen / 'A.lean').write_text('theorem a : True := by trivial\n', encoding='utf-8')
+        (quellen / 'C.lean').write_text('theorem c : True := by trivial\n', encoding='utf-8')
+        (quellen / 'D.lean').write_text('theorem d : True := by trivial\n', encoding='utf-8')
+        (quellen / '0abb47c1d2e3.B.lean').write_text('theorem b : True := by trivial\n', encoding='utf-8')
+        (quellen / '5fee10c2b4a6.K.lean').write_text('axiom k : False\ntheorem t : True := by trivial\n', encoding='utf-8')
+        self.data = {'gruppen': [{
+            'id': 'G', 'titel': 'Test', 'quellen': [{'wurzel': 'q'}], 'module': ['A', '0abb47c1d2e3.B'], 'tore': [], 'ausgenommen': {},
+            'korrekturen': [],
+            'identisch': {'C': 'G/A'},
+            'vorlagen': {'D': 'Vorlage der korrigierten Fassung'},
+            'kontrollen': {'5fee10c2b4a6.K': {'erwartet': {'t': []}, 'grund': 'Prüfaufbau'}},
+        }]}
+
+    def test_hilfsnamen_fuer_ziffernanfang(self):
+        z = tabelle(self.data, self.out)
+        self.assertEqual(sorted(z), ['G/0abb47c1d2e3.B', 'G/5fee10c2b4a6.K', 'G/A', 'G/C', 'G/D'])
+        b = z['G/0abb47c1d2e3.B']
+        self.assertEqual(b['rolle'], 'forschung')
+        self.assertRegex(b['modul'], r'^fassungen\.f[0-9a-f]{12}\.B$')          # der Hash ist der der Quelle
+        self.assertEqual(b['modul'], 'fassungen.f' + hashlib.sha256(b['quelle'].read_bytes()).hexdigest()[:12] + '.B')
+        self.assertEqual(z['G/A']['modul'], 'A')
+        self.assertEqual(z['G/A']['quelle'], self.out / 'quellen/G/A.lean')       # ein gültiger Name bleibt, wie er ist
+        for name in ('0abb47c1d2e3.B', '5fee10c2b4a6.K', 'C', 'D'):
+            self.assertTrue(z[f'G/{name}']['quelle'].is_file(), name)
+            self.assertTrue(rp['gueltiger_name'](z[f'G/{name}']['modul']), z[f'G/{name}']['modul'])
+
+    def test_rollen_aus_der_liste(self):
+        z = tabelle(self.data, self.out)
+        rollen = {i: x['rolle'] for i, x in z.items()}
+        self.assertEqual(rollen, {'G/A': 'forschung', 'G/0abb47c1d2e3.B': 'forschung', 'G/5fee10c2b4a6.K': 'kontrolle',
+                                  'G/C': 'identisch', 'G/D': 'vorlage'})
+        self.assertEqual(z['G/C']['ziel'], 'G/A')
+        self.assertEqual(z['G/D']['grund'], 'Vorlage der korrigierten Fassung')
+        self.assertEqual(z['G/5fee10c2b4a6.K']['ziel']['erwartet'], {'t': []})
+
+    def test_fassung_unter_hilfsname_trotz_gueltigem_namen(self):
+        # Der flache Name ist anderswo vergeben: Eine Fassung baut auch bei gültigem Namen unter dem Hilfsnamen.
+        (self.root / 'q' / 'E.lean').write_text('theorem e : True := by trivial\n', encoding='utf-8')
+        self.data['gruppen'][0]['fassungen'] = {'E': 'Fassung von E'}
+        z = tabelle(self.data, self.out)
+        self.assertRegex(z['G/E']['modul'], r'^fassungen\.f[0-9a-f]{12}\.E$')
+        self.assertEqual(z['G/E']['rolle'], 'fassung')
+
+    def test_doppelt_gefuehrt_ist_fehler(self):
+        self.data['gruppen'][0]['module'].append('C')
+        with self.assertRaisesRegex(SystemExit, 'Modul doppelt gefuehrt: G/C'):
+            tabelle(self.data, self.out)
 
 
 class AktuelleListe(unittest.TestCase):
