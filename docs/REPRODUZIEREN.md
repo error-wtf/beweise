@@ -83,7 +83,7 @@ python3 -IB tools/compare_receipt.py /pfad/außerhalb/des/klons/quittung.json
 
 `compare_receipt.py` vergleicht die neue Quittung inhaltlich mit der archivierten – je Modul Quellhash, Status, Satz- und Abfragezahlen, aufgelöste Abfragen mit Axiomen und der Hash der elaborierten Typen. Nicht verglichen werden Zeitstempel, Laufzeiten und Hashes von `.olean`-Dateien und Protokollen, weil sie Pfade des Rechners enthalten. `RECEIPT_MATCH` heißt: derselbe Bestand, derselbe Ausgang.
 
-Zwei Läufe erledigen das auf GitHub: [Release-Tor](../.github/workflows/release-gate.yml) bei jedem Push und Pull-Request (statisch, ohne Lean) und [Strikter Lean- und Nanoda-Replay](../.github/workflows/lean-replay.yml) von Hand oder bei Änderung an dieser Datei (holt Toolchain und Bibliotheks-Oleans aus dem Lake-Cache; mehrere Gigabyte, kein Neubau der Bibliotheken). Der statische Lauf prüft den gespeicherten Zustand; erst der Lean-Lauf baut die Beweise neu auf. Was auf GitHub gelaufen ist, steht unter den Aktionen des Repos.
+Zwei Läufe erledigen das auf GitHub: [Release-Tor](../.github/workflows/release-gate.yml) bei jedem Push und Pull-Request (statisch, ohne Lean) und [Strikter Lean- und Nanoda-Replay](../.github/workflows/lean-replay.yml) bei jedem Push und Pull-Request, zusätzlich von Hand (holt Toolchain und Bibliotheks-Oleans aus dem Lake-Cache; mehrere Gigabyte, kein Neubau der Bibliotheken; auf dem GitHub-Runner rund 18 Minuten). Der statische Lauf prüft den gespeicherten Zustand; erst der Lean-Lauf baut die Beweise neu auf. Was auf GitHub gelaufen ist, steht unter den Aktionen des Repos.
 
 ## Alpöge / Sernau
 

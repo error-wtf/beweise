@@ -2,19 +2,25 @@
 # Negativkontrollen des Laufs (eingeschmuggeltes Axiom, sorry, Nanoda-Ablehnung), und Vergleich
 # der neuen Quittung mit der archivierten.
 #
-# Läuft nur von Hand (Registerkarte "Actions" → "Strikter …" → "Run workflow") oder, wenn diese
-# Datei selbst geändert wird. Er holt die gepinnte Toolchain und die Bibliotheks-Oleans aus dem
-# Lake-Cache (mehrere Gigabyte); die Bibliotheken werden nicht aus dem Quelltext neu gebaut.
+# Läuft bei jedem Push und Pull-Request wie das Release-Tor und zusätzlich von Hand (Registerkarte
+# "Actions" → "Strikter …" → "Run workflow"). Er holt die gepinnte Toolchain und die
+# Bibliotheks-Oleans aus dem Lake-Cache (mehrere Gigabyte); die Bibliotheken werden nicht aus dem
+# Quelltext neu gebaut. Ein Lauf dauert auf dem GitHub-Runner rund 18 Minuten; ein älterer Lauf
+# zum selben Ereignis und Zweig wird durch einen neueren abgebrochen.
 name: Strikter Lean- und Nanoda-Replay
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - '.github/workflows/lean-replay.yml'
+    branches: ['**']
+  pull_request:
 
 permissions:
   contents: read
+
+concurrency:
+  group: lean-replay-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   replay:

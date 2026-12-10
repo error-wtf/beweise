@@ -7,6 +7,8 @@ Klon-HEAD 173745e | Dateien 3454
 
 python3 -IB tools/check_release.py
 ValueError: manifest coverage mismatch: missing=[] extra=['forschung/belege/frischklon-20261210.log']
+# Zu Recht: Diese Protokolldatei lag schon im Arbeitsbaum des Klons und stand noch nicht im Manifest.
+# Der unveränderte Klon war in der Aktion grün (unten, Lauf 48476006108).
 
 python3 -IB -m unittest discover -s tests
 OK
@@ -34,3 +36,18 @@ Lauf: Strikter Lean- und Nanoda-Replay | success | 2026-12-10T04:58:47Z -> 2026-
 
 # Statisches Release-Tor in der GitHub-Aktion, Commit 173745e: success
 # https://github.com/error-wtf/beweise/actions/runs/48476006108
+
+# Zweiter frischer Klon von GitHub, Commit b36c572, diesmal unverändert gelassen (Arbeitsbaum sauber, 3455 Dateien):
+git clone --branch research/prime-inversion-traversal --single-branch https://github.com/error-wtf/beweise.git
+python3 -IB tools/check_release.py
+RELEASE_ARCHIVE_OK 3454 bytes-verified manifest entries; 2 stored Green repro logs; 12 historical controls; 13 subchecks
+rc=0
+python3 -IB -m unittest discover -s tests
+Ran 36 tests … OK
+rc=0
+# Zwischen 173745e und b36c572 unterscheiden sich nur dieses Protokoll, CHANGELOG, Prüfstand und Prüfsummenliste:
+# keine Lean-Datei, keine Modulliste, kein Replay-Werkzeug.
+
+# Statisches Release-Tor in der GitHub-Aktion, Commit b36c572: success
+# https://github.com/error-wtf/beweise/actions/runs/48478411391
+# Ab der nächsten Revision läuft der strikte Lean-Lauf bei jedem Push und Pull-Request, nicht mehr nur von Hand.
