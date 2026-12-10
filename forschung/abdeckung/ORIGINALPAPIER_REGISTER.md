@@ -45,17 +45,17 @@ Dieses Register ist eine Bestandsaufnahme. Es sagt nichts darüber, ob eine Arbe
 
 ## Fundorte, Dubletten und Auditstand
 
-24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 3, Gegenprüfungen für 3 der 24 Einheiten vor.
+24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 5, Gegenprüfungen für 3 der 24 Einheiten vor.
 
 | Einheit | Datei | SHA-256 | Weitere Fundorte | Auditdatei | Gegenprüfung |
 |---|---|---|---|---|---|
 | D033 | `/home/error/Dokumente/Sagnac.pdf` | `4fff9413eb6d90031606edb09d604d5b70235d1a30334920e957ac8d6a65ac3d` | 99 | ja | ja |
 | D035 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-ANewPerspectiveonLightGravityandBlackHoles.pdf` | `2d338ee08f9df4b60294cd21eb3843f19ead10e4557c7e2ace515ee2d2d7f34f` | 98 | nein | nein |
 | D036 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/EmergentSpatialAxesfromOrthogonalTemporalInterference.pdf` | `e8faa14069ba2bab7b09601d1e90d7e0139fcc257e1520be3c8f224a89459340` | 98 | ja | ja |
-| D037 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandtheDarkStarProblem.pdf` | `e1663758bb5c56b4ab27c73a73a00df04725e7b3357c71fbc838dc21a8d3dc49` | 98 | nein | nein |
+| D037 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandtheDarkStarProblem.pdf` | `e1663758bb5c56b4ab27c73a73a00df04725e7b3357c71fbc838dc21a8d3dc49` | 98 | ja | nein |
 | D038 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/RadialScalingGaugeinQuantumMechanics.pdf` | `c262a21c2d236c33df92c49d0a8e03583f909d06918f86071ccd4d328cae27f2` | 98 | nein | nein |
 | D040 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/RadialScalingGaugeforMaxwellFields.pdf` | `21a649e338385dd65356bf190f79df41b87d6bf95e47031513cfab68077dea65` | 98 | nein | nein |
-| D041 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-GeometricResolutionoftheLorentzIndeterminacyatv0.pdf` | `bf3218368d0d37747a1143a594a26c8b0869cbd3e0ffd8e9350170572411081b` | 98 | nein | nein |
+| D041 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-GeometricResolutionoftheLorentzIndeterminacyatv0.pdf` | `bf3218368d0d37747a1143a594a26c8b0869cbd3e0ffd8e9350170572411081b` | 98 | ja | nein |
 | D042 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-InfallingMatterandRadiowaves.pdf` | `9d392644b8e5858063d99358eb64efb209efa007f3648041385acee95b22039f` | 98 | nein | nein |
 | D043 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/ATransformation-BasedDefinitionofLocalLorentzInvarianceandItsConnectiontoFrameDragging.pdf` | `80347071ab0efd1ce3857c3ded9d0fc692e79a60ba6ec43deaec7924e3b0bbe6` | 98 | nein | nein |
 | D044 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-AFrequency-BasedFrameworkforGravityLightandBlackHoles.pdf` | `7c3641a615ee75f1c58f55bd096201c4171a20362889e53ceb6a16761330f55c` | 98 | nein | nein |
