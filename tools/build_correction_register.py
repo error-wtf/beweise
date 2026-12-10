@@ -89,7 +89,7 @@ def render(d):
          '. Maschinenlesbar: [CORRECTION_REGISTER.json](CORRECTION_REGISTER.json).', '',
          'Drei Quellen: kuratierte Einträge ([KORREKTUREN.json](KORREKTUREN.json)), die Korrekturen an Lean-Quellen '
          'gegenüber ihren Vorlagen ([module.json](../module.json); die Vorlagen stehen mit Original-Hash in der '
-         '[Herkunftsliste](belege/herkunft-20261210.json)) und die Berichtigungen, die die Koordination nach den '
+         '[Herkunftsliste](../belege/herkunft-20261210.json)) und die Berichtigungen, die die Koordination nach den '
          'Gegenprüfungen in die Auditdateien eingetragen hat. Originale – Manuskripte, PDFs, historische Archive – '
          'bleiben unverändert; Manuskriptkorrekturen sind Vorschläge für eine künftige Fassung. Eine Werkzeugkorrektur '
          'ändert kein Ergebnis der Forschung, sondern die Art, wie es geprüft wird.', '']

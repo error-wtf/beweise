@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 18 Gruppen, 2600 diagnostizierte Theoreme, davon 14 in der Basisabhängigkeit (nicht in der Quittung gezählt: 2586 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 19 Gruppen, 2601 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 2586 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -2693,3 +2693,9 @@ Stand des Laufs: 18 Gruppen, 2600 diagnostizierte Theoreme, davon 14 in der Basi
 | `_private.RadialSchrodingerTransform.0.RadialTransform.pull` | `RadialSchrodingerTransform` | `∀ (w : ℝ → ℝ) (x : ℝ), DifferentiableAt ℝ w (Real.exp x) → HasDerivAt (fun t => w (Real.exp t)) (deriv w (Real.exp x) * Real.exp x) x` | propext, Classical.choice, Quot.sound |
 | `RindlerFrequencyCounterexample.minkowski_pullback_coefficients` | `RindlerFrequencyCounterexample` | `∀ (u c N dt dx : ℝ), -(c * N * Real.cosh u * dt + Real.sinh u * dx) ^ 2 + (c * N * Real.sinh u * dt + Real.cosh u * dx) ^ 2 = -(c * N) ^ 2 * dt ^ 2 + dx ^ 2` | propext, Classical.choice, Quot.sound |
 | `RindlerFrequencyCounterexample.redshift_nontrivial` | `RindlerFrequencyCounterexample` | `∀ (a c x y : ℝ), 0 < a → 0 < c → 0 < RindlerFrequencyCounterexample.lapse a c x → x < y → 0 < RindlerFrequencyCounterexample.lapse a c x / RindlerFrequencyCounterexample.lapse a c y ∧ RindlerFrequencyCounterexample.lapse a c x / RindlerFrequencyCounterexample.lapse a c y < 1` | propext, Classical.choice, Quot.sound |
+
+## Tor-Kontrollen – Kontrollen der Torform: ein Zertifikat mit Zusatzprämisse und ein abgeschwächtes Zertifikat müssen an der Anforderung des Tors scheitern; ein gültiges Spielzeugziel besteht dieselbe Anforderung (Positivkontrolle, nicht gezählt; ersetzt keines der neun analytischen Ziele)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `SSZPaper.Analytic.kontrolle_toy_closed` | `TorKontrolle_Gueltig_Spielzeug` | `∀ (p : SSZPaper.Analytic.Parameters), SSZPaper.Analytic.KontrolleToyTarget p` | propext, Classical.choice, Quot.sound |

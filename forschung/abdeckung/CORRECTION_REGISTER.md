@@ -2,7 +2,7 @@
 
 Erzeugt von `tools/build_correction_register.py`: **90 Einträge** – 62 Audit, 1 Dokumentation, 20 Lean-Quelle, 1 Manuskript, 3 Prüfstand, 3 Werkzeug. Maschinenlesbar: [CORRECTION_REGISTER.json](CORRECTION_REGISTER.json).
 
-Drei Quellen: kuratierte Einträge ([KORREKTUREN.json](KORREKTUREN.json)), die Korrekturen an Lean-Quellen gegenüber ihren Vorlagen ([module.json](../module.json); die Vorlagen stehen mit Original-Hash in der [Herkunftsliste](belege/herkunft-20261210.json)) und die Berichtigungen, die die Koordination nach den Gegenprüfungen in die Auditdateien eingetragen hat. Originale – Manuskripte, PDFs, historische Archive – bleiben unverändert; Manuskriptkorrekturen sind Vorschläge für eine künftige Fassung. Eine Werkzeugkorrektur ändert kein Ergebnis der Forschung, sondern die Art, wie es geprüft wird.
+Drei Quellen: kuratierte Einträge ([KORREKTUREN.json](KORREKTUREN.json)), die Korrekturen an Lean-Quellen gegenüber ihren Vorlagen ([module.json](../module.json); die Vorlagen stehen mit Original-Hash in der [Herkunftsliste](../belege/herkunft-20261210.json)) und die Berichtigungen, die die Koordination nach den Gegenprüfungen in die Auditdateien eingetragen hat. Originale – Manuskripte, PDFs, historische Archive – bleiben unverändert; Manuskriptkorrekturen sind Vorschläge für eine künftige Fassung. Eine Werkzeugkorrektur ändert kein Ergebnis der Forschung, sondern die Art, wie es geprüft wird.
 
 ## Berichtigungen von Auditangaben nach Gegenprüfungen (62)
 

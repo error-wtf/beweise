@@ -54,7 +54,7 @@ Eine Quittung aus einem Entwurfslauf ist kein Beleg; Belege sind nur Läufe gege
 | 11 | Korrigierter Schlüssel `modulliste_sha256`; sonst derselbe Bestand | Zahlen wie Lauf 10; 13:00:41 bis 13:27:09 UTC (26 min 28 s); alle 194 Modulzeilen inhaltsgleich mit Lauf 10 (`tools/compare_receipt.py`: nur die zwei erwarteten Abweichungen Schlüsselname und Hash des Replay-Werkzeugs) |
 
 Die Läufe 1 bis 4 sind in [CHANGELOG.md](../../CHANGELOG.md) und [docs/ARBEITSSTAND.md](../../docs/ARBEITSSTAND.md)
-beschrieben. Nur die Quittung des letzten Laufs liegt im Repo ([belege/quittung.json](belege/quittung.json)); die
+beschrieben. Nur die Quittung des letzten Laufs liegt im Repo ([belege/quittung.json](../belege/quittung.json)); die
 früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine aufbewahrte Quittung.
 
 ## Was sich nur auf diesem Rechner wiederholen lässt
@@ -96,6 +96,6 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
   Commit `173745e` (113 Dateien).
 - Kein Replay der 194 übrigen Lean-Pfade ohne strengen Beleg (198 abzüglich der vier absichtlich roten Tore; Entwurf der
   Modullisterweiterung in Arbeit).
-- Kein numerischer Reproduktionslauf aus dieser Seite; dazu [NUMERICAL_REPRODUCTION_REPORT.md](NUMERICAL_REPRODUCTION_REPORT.md)
-  (in Arbeit).
+- Kein numerischer Reproduktionslauf aus dieser Seite; der Numerik-Reproduktionsbericht
+  (`NUMERICAL_REPRODUCTION_REPORT.md`) entsteht separat und ist noch nicht fertig.
 - Keine zweite Rechte-Reparatur für `/home/error/physics`; kein Zugriff auf `/mnt/data`.

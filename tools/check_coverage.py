@@ -241,6 +241,7 @@ def pruefe_einheit(einheit, einheiten, index, definitionen=None):
         if quelle is not None:
             n = norm(c.get('zitat', ''))
             pf(len(n) >= 20, f'{c.get("id")}: zitat zu kurz')
+            pf(len(c['zitat']) <= 600, f'{c.get("id")}: zitat länger als 600 Zeichen (CLAIM_SCHEMA.json)')
             pf(n in quelle, f'{c.get("id")}: zitat steht nicht Wort für Wort in der Textgrundlage')
             ausschnitt = norm(' '.join(zeilen[stelle['zeile_von'] - 1:stelle['zeile_bis']])) if zeilen else ''
             pf(n in ausschnitt or ausschnitt and n.replace(' ', '') in ausschnitt.replace(' ', ''),

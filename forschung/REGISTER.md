@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-10T09:17:27Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (2586 Theoreme, davon 1258 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 2444 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (772 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261210](belege/replay-20261210).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-10T13:27:09Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (2586 Theoreme, davon 1258 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 2444 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (772 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261210](belege/replay-20261210).
 
-**18 Gruppen, 185 gezählte Module, 3 Basisabhängigkeiten, 2 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**18 Gruppen, 185 gezählte Module, 4 Basisabhängigkeiten, 4 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -43,8 +43,8 @@ Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-10T09:17:27Z, Lean 4.35.0-rc4. Jedes
 | Forschung | `Mathverify.SszP0Metrics` | `projekte/mathverify/Mathverify/SszP0Metrics.lean` | 13 (13) | 13 | 12 | `caaa11910d6bacdaa7f8c39dcea47ff614539e0fe53f0f852622a5cc30e9b4a8` |
 | Forschung | `Mathverify.Sylvester3x3` | `forschung/mathverify-korrektur/Mathverify/Sylvester3x3.lean` | 14 (4) | 14 | 0 | `6b4092c640cf45c0d3ac88fc779016fb1d20130793d861ef5a5b91ff45b3f155` |
 | Forschung | `Mathverify.VolterraCore` | `projekte/mathverify/Mathverify/VolterraCore.lean` | 4 (2) | 4 | 2 | `0d46fc464dace585a0fb9cecf738acc0f24a91edeb537e025772d90ce5980fa8` |
-| Basis (Abhängigkeit) | `Main` | `projekte/mathverify/Main.lean` | 0 (0) | – | 0 | `e06b5777dbbb8238be5470326f73812ae70ee02b61df38a68bd18daf4c6c9ffe` |
-| Basis (Abhängigkeit) | `Mathverify` | `projekte/mathverify/Mathverify.lean` | 0 (0) | – | 0 | `92f4a20b1d9dce098d3c8221ff2ec57ed3f5b3327136055c4dde940b30246222` |
+| Basis (Abhängigkeit oder Kontrolle) | `Main` | `projekte/mathverify/Main.lean` | 0 (0) | – | 0 | `e06b5777dbbb8238be5470326f73812ae70ee02b61df38a68bd18daf4c6c9ffe` |
+| Basis (Abhängigkeit oder Kontrolle) | `Mathverify` | `projekte/mathverify/Mathverify.lean` | 0 (0) | – | 0 | `92f4a20b1d9dce098d3c8221ff2ec57ed3f5b3327136055c4dde940b30246222` |
 | ausgenommen (mit Begründung) | `Mathverify.GoalTest` | `projekte/mathverify/Mathverify/GoalTest.lean` | – | – | 0 | `126570b6297ca55593a83749ed8bc143b3836ee919eb4ddc64df2fa172ee41dc` |
 
 Korrekturen und Ausnahmen:
@@ -222,7 +222,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `SSZVariationalLogic` | `forschung/ssz/gesamtmanuskript/SSZVariationalLogic.lean` | 10 (10) | 10 | 10 | `fdc116093f46a897437704a5a9622cef2c39a631e673591de76730c3ffd9a160` |
 | Forschung | `SSZWalkDynamics` | `forschung/ssz/gesamtmanuskript/SSZWalkDynamics.lean` | 33 (12) | 33 | 12 | `05b15d9a3147e90eb94bf086da01b0993144235909d67a6174034b5d8d1d3693` |
 | Tor (offen) | `SSZExactClosureGate` | `forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean` | – | – | 0 | `eeaac1ec78e174d3c46b6568bf2978ab8e614f5a7e22f3eaa2e636566ca1bb8a` |
-| Tor (offen) | `SSZPlateauGate` | `forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean` | – | – | 0 | `5d26ee13b47701fdfba2863bb9e6b0a7b91d785bf6e81f61f1490d1454e08fb8` |
+| Tor (offen) | `SSZPlateauGate` | `forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean` | – | – | 0 | `890cfebbd5a15467d03a923c59f36da93defa5004ad7bbaf2d14b5571f9b448c` |
 
 Korrekturen und Ausnahmen:
 - **Deklaration** `SSZAnalyticTargets`: Zwei Definitionen trugen zweigliedrige Summen ohne Klammern: `matterGradientSq` und `matterDistanceSq`. In Lean reicht der Summenbinder `∑ i : Fin 3,` ohne Klammern nur über das erste Glied; das zweite hätte ein ungebundenes `i` enthalten, die Definitionen parsten nicht. Jetzt stehen Klammern um beide Glieder. Das ist die offenkundig gemeinte Bedeutung; die Ausdrücke sind trotzdem anders als in der Vorlage, und die Sätze über diese Definitionen beziehen sich auf die korrigierten Begriffe.
@@ -280,7 +280,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `SegmentationInertia` | `forschung/ssz/traversal-uhr/SegmentationInertia.lean` | 40 (9) | 40 | 9 | `f3df1cbcd201c2d024867b88b66c199103273568a250da2bda082029e43dd7cf` |
 | Forschung | `TraversalClock` | `forschung/ssz/traversal-uhr/TraversalClock.lean` | 4 (4) | 4 | 4 | `4902194f4c352436af6eb789778b151877abe1b52e5f1c38fa334ab124f20606` |
 | Forschung | `TwoComponentTransfer` | `forschung/ssz/traversal-uhr/TwoComponentTransfer.lean` | 7 (7) | 7 | 7 | `57c063b9ab50383bdd2a4423f8c3ae9ab6e60a037a1d7814ef3febe965b9ad3f` |
-| Basis (Abhängigkeit) | `ReferenceQuantumWalk` | `eigen/ssz/ergaenzungen/traversal-segmente/df9043f7f249/ReferenceQuantumWalk.lean` | 14 (6) | – | 0 | `df9043f7f249dc6ef42caffa436cb990be73a8be86a0821c3ae3d0ee60149284` |
+| Basis (Abhängigkeit oder Kontrolle) | `ReferenceQuantumWalk` | `eigen/ssz/ergaenzungen/traversal-segmente/df9043f7f249/ReferenceQuantumWalk.lean` | 14 (6) | – | 0 | `df9043f7f249dc6ef42caffa436cb990be73a8be86a0821c3ae3d0ee60149284` |
 
 Korrekturen und Ausnahmen:
 - **Beweis** `BandLimit`: Nur Beweisinternes: in `BandLimit.dispersion` ein überzähliges `simp`-Argument entfernt; in `TraversalClock.clockDerivative` `convert … using 1 <;> simp [Pi.mul_def]` durch `convert … using 1; simp` ersetzt. Aussagen unverändert.
@@ -364,3 +364,28 @@ Korrekturen und Ausnahmen:
 | Forschung | `FrequencyLoopNoGo` | `eigen/ssz-verwandt/uhren-frequenz/2bc6f84b97c2/FrequencyLoopNoGo.lean` | 4 (3) | 4 | 3 | `2bc6f84b97c2ce9eccd4a9f8cb072e86a6f1cdafb54304272a5b1a4007009c28` |
 | Forschung | `RadialSchrodingerTransform` | `eigen/ssz-verwandt/radiale-transformation/7fa3bd7b5730/RadialSchrodingerTransform.lean` | 7 (6) | 5 | 4 | `7fa3bd7b5730f4678c96ccbc86a6b16da13400c2af1ec89fddd7da6e1fa43f89` |
 | Forschung | `RindlerFrequencyCounterexample` | `eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean` | 2 (2) | 2 | 2 | `d1f4a3907a7b131169482a4cf25e9c22756b8e47f610df5e30ef17ea5ac81300` |
+
+## Tor-Kontrollen – Kontrollen der Torform: ein Zertifikat mit Zusatzprämisse und ein abgeschwächtes Zertifikat müssen an der Anforderung des Tors scheitern; ein gültiges Spielzeugziel besteht dieselbe Anforderung (Positivkontrolle, nicht gezählt; ersetzt keines der neun analytischen Ziele)
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Tor (offen) | `TorKontrolle_Falsch_Geschwaecht` | `forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Geschwaecht.lean` | – | – | 0 | `bb5bdc0f436333ea54dead1964ad403213ff671b8fb7788e55bb90ee3c7e4ac0` |
+| Tor (offen) | `TorKontrolle_Falsch_Praemisse` | `forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Praemisse.lean` | – | – | 0 | `6280264829bb37509981ba7acc84d829908d00e4d3a32debc080c276ef6da0b0` |
+| Basis (Abhängigkeit oder Kontrolle) | `TorKontrolle_Gueltig_Spielzeug` | `forschung/abdeckung/tor-kontrollen/TorKontrolle_Gueltig_Spielzeug.lean` | 1 (1) | – | 1 | `6e014eb17102b72f08644103fd0edbc5f5cdfd681586deb13ded0ddddc8e0da4` |
+
+Korrekturen und Ausnahmen:
+- **Tor** `TorKontrolle_Falsch_Geschwaecht`: Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` als Disjunktion mit `True` (trivial beweisbar); die Anforderung `#check (flat_threshold_closed : ∀ p : Parameters, FlatThresholdTarget p)` muss daran scheitern. Eine abgeschwächte Aussage ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.
+- **Tor** `TorKontrolle_Falsch_Praemisse`: Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` und `finite_plateau_closed` mit der Zusatzprämisse `(h : False)`; die Anforderung `#check (… : ∀ p : Parameters, …)` muss daran scheitern (type mismatch). Ein Zertifikat mit Zusatzprämisse ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.
+
+## Beweisversuche der Einzeldossiers (nicht im Replay)
+
+6 Dateien unter `forschung/abdeckung/dossiers/beweisversuche/` – Arbeitsstand der Einzeldossiers zu den neun analytischen Zielen (`forschung/abdeckung/dossiers/`). Sie sind **nicht Teil des strikten Replays**: kein Nanoda-Lauf, keine Typdiagnose, kein Beleg in der Quittung. Jede Datei wurde einzeln gegen die Bauausgaben eines abgeschlossenen Replays mit `-DwarningAsError=true` kompiliert; das Protokoll liegt neben der Datei. 5 Dateien übersetzt, 1 gescheitert. Ein übersetzter Versuch ist vom Lean-Kernel geprüft, aber noch kein Replay-Beleg; was die Sätze leisten, steht im jeweiligen Dossier. Sie zählen nicht zu den Theoremen des Replays. Dateien mit dem Namen `Kontrolle` sind Umgebungskontrollen (Positiv- und Negativprobe der Bauumgebung), keine Beweisversuche.
+
+| Datei | SHA-256 der Datei | SHA-256 des Protokolls | Ende |
+|---|---|---|---:|
+| `forschung/abdeckung/dossiers/beweisversuche/T01/Kontrolle.lean` | `15c5f78ccc76d31fa51af7c7e811cb57deb39b41d6c75eee6a02399e05396ee2` | `1567f13f59522e86d6142558088d09d82f041e523bd448756e3bda2962ebd672` | 1 |
+| `forschung/abdeckung/dossiers/beweisversuche/T01/MinimiererBruecke.lean` | `f5d02d48addef2cc98f530d8080ccbacbbc8b374c2d7b393856d25efa920401a` | `0f3dbf1b40096d6282e025083bd9f6ebbf47ae1d3a1a2dcb2c225d7e4cd098fa` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T01/QSkalierung.lean` | `1402e05836c71234eb1f5bf6728325e57c134cf5ac503e241456907df50f182d` | `a5f0313889cd9e874a4d2cec3ca09132359cac884e40b5098d767173cc10c289` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T01/SchwellenStruktur.lean` | `63338f74543b01d777861979e3641aa21c4329d59a2a61463a594f79bbc7f79b` | `a0c6837016c6360222cbb0858772050fd2841072abb3093eb6a0326cf47f8898` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T01/UntereSchranke.lean` | `1c187de62a7785d10f9695044b5f8ab3e148841153c278b955a8ca871bda907a` | `8e85252112211607f4183f0fc021b1ffa8e5f6e250be89a0143169f9cb567137` | 0 |
+| `forschung/abdeckung/dossiers/beweisversuche/T01/Vorzeichen.lean` | `2944403053b9847282dea2f6e8fddf73b5ade21a199337d6b3f786d1c179bfad` | `2f39f541983d09a270a94a7315e7c1f998837f3f515a3cdb09c1d46be12c6b0b` | 0 |
