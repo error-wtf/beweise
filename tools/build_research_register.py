@@ -6,7 +6,9 @@ every theorem and a Nanoda check). Without --check the register is written after
 --check nothing is written, and any drift fails the release gate:
   - a source whose bytes no longer match the receipt, or a listed file that is missing;
   - a Lean file under forschung/ or under a source root of module.json (own source sets under eigen/)
-    that module.json does not list (an unregistered proof);
+    that module.json does not list (an unregistered proof); the only exception are the proof attempts of the
+    nine target dossiers under forschung/abdeckung/dossiers/beweisversuche/, each of which needs its own
+    compile log and is listed in the register as "not in the replay";
   - a module list edited after the replay (its hash is recorded in the receipt);
   - a replay that is not complete, failed negative controls, a module that is not in an allowed state,
     or a gate ("tore") that is not red;
@@ -39,7 +41,10 @@ STATUS = ROOT / 'forschung/PRUEFSTAND.md'
 AXIOMZEILE = re.compile(r"'([^'\n]+)' (?:depends on axioms: \[([^\[\]]*)\]|does not depend on any axioms)$")
 MARKER = re.compile(r'<!--\s*research-register:\s*gruppen=(\d+)\s+module=(\d+)\s+deklarationen=(\d+)\s+theoreme=(\d+)\s*-->')
 GEZAHLT = ('forschung', 'nachtrag')
-ROLLEN = {'forschung': 'Forschung', 'nachtrag': 'Nachtrag', 'basis': 'Basis (Abhängigkeit)', 'tor': 'Tor (offen)',
+# Beweisversuche der Einzeldossiers (forschung/abdeckung/dossiers/): Arbeitsstand außerhalb des Replays; jeder braucht
+# sein Compile-Protokoll mit Endecode neben der Datei.
+VERSUCHE = 'forschung/abdeckung/dossiers/beweisversuche/'
+ROLLEN = {'forschung': 'Forschung', 'nachtrag': 'Nachtrag', 'basis': 'Basis (Abhängigkeit oder Kontrolle)', 'tor': 'Tor (offen)',
           'ausgenommen': 'ausgenommen (mit Begründung)'}
 STATUSSEN = {'forschung': {'STRENG_NANODA'}, 'nachtrag': {'STRENG_NANODA'}, 'basis': {'STRENG_DIAGNOSE'},
              'tor': {'OFFEN_ERWARTET_ROT'}, 'ausgenommen': {'AUSGENOMMEN'}}
@@ -198,15 +203,50 @@ def quellmodule(liste, root=ROOT):
     return funde
 
 
+def beweisversuche(root=ROOT):
+    """Beweisversuche der Einzeldossiers unter VERSUCHE: {Pfad: Endecode oder None}. Sie sind nicht im Replay, sondern
+    werden bei Bedarf gegen die Bauausgaben eines abgeschlossenen Replays kompiliert; das Protokoll (<Name>.compile.log)
+    liegt neben der Datei: erste Zeile „QUELLE <SHA-256 der übersetzten Datei>“, je Mitmodul eine Zeile
+    „MITMODUL <Name> <SHA-256 seiner Datei>“, letzte Zeile „ENDE <Code>“. Ohne Protokoll oder Endecode ist ein Versuch ein
+    unregistrierter Beweis (None). Ein Protokoll mit Endecode muss zum Stand der Dateien passen: Die Quellangabe gleich der
+    Datei, und jedes erfolgreich übersetzte Mitmodul desselben Ordners mit seinem Stand aufgeführt (sonst ValueError)."""
+    root = Path(root)
+    funde, koepfe = {}, {}
+    for p in sorted((root / VERSUCHE).rglob('*.lean')):
+        log = p.with_name(p.stem + '.compile.log')
+        zeilen = log.read_text(encoding='utf-8', errors='replace').splitlines() if log.is_file() else []
+        letzte = zeilen[-1].removeprefix('ENDE ').strip() if zeilen else ''
+        funde[p.relative_to(root).as_posix()] = int(letzte) if letzte.isdigit() else None
+        koepfe[p] = [z.split() for z in zeilen if z.startswith(('QUELLE ', 'MITMODUL '))]
+    for p, kopf in koepfe.items():
+        if funde[p.relative_to(root).as_posix()] is None:
+            continue
+        name = p.relative_to(root).as_posix()
+        need([x[1:] for x in kopf if x[0] == 'QUELLE'] == [[sha(p.read_bytes())]], f'compile log does not match the source: {name}')
+        mit = {x[1]: x[2] for x in kopf if x[0] == 'MITMODUL' and len(x) == 3}
+        for q in sorted(p.parent.glob('*.lean')):
+            if q == p:
+                continue
+            if funde[q.relative_to(root).as_posix()] == 0:
+                need(mit.get(q.stem) == sha(q.read_bytes()), f'compile log does not reflect sibling module {q.stem}: {name}')
+            else:
+                need(q.stem not in mit, f'compile log names sibling module {q.stem} without its own successful log: {name}')
+    return funde
+
+
 def verify_coverage(liste, receipt, root=ROOT):
-    """Jede .lean-Datei unter forschung/ ist als Quelle gefuehrt. Unter den Quellwurzeln der Modulliste (auch
-    ausserhalb von forschung/, z. B. eigene Quellsaetze unter eigen/) ist jede Datei als Modul ihrer Gruppe gefuehrt;
-    eine von einer spaeteren Quelle ueberdeckte Datei (Korrektur-Overlay) zaehlt als mitgefuehrt. Jede gefuehrte
-    Datei liegt unter forschung/ oder in einem Quellwurzel ihrer Gruppe."""
+    """Jede .lean-Datei unter forschung/ ist als Quelle gefuehrt – mit einer benannten Ausnahme: Beweisversuche der
+    Einzeldossiers unter VERSUCHE, die nicht im Replay sind und je einen eigenen Compile-Protokoll mit Endecode brauchen.
+    Unter den Quellwurzeln der Modulliste (auch ausserhalb von forschung/, z. B. eigene Quellsaetze unter eigen/) ist jede
+    Datei als Modul ihrer Gruppe gefuehrt; eine von einer spaeteren Quelle ueberdeckte Datei (Korrektur-Overlay) zaehlt als
+    mitgefuehrt. Jede gefuehrte Datei liegt unter forschung/ oder in einem Quellwurzel ihrer Gruppe."""
     root = Path(root)
     gefuehrt = {row['pfad'] for row in receipt['module']}
     vorkommen = {p.relative_to(root).as_posix() for p in (root / 'forschung').rglob('*.lean') if '.lake' not in p.parts}
-    need(vorkommen <= gefuehrt, f'unregistered Lean file under forschung/: {sorted(vorkommen - gefuehrt)[:6]}')
+    versuche = beweisversuche(root)
+    need(all(code is not None for code in versuche.values()),
+         f'proof attempt without compile log: {sorted(p for p, c in versuche.items() if c is None)[:6]}')
+    need(vorkommen - set(versuche) <= gefuehrt, f'unregistered Lean file under forschung/: {sorted(vorkommen - set(versuche) - gefuehrt)[:6]}')
     quellen = quellmodule(liste, root)
     gefuehrte_module = {}
     for row in receipt['module']:
@@ -282,7 +322,7 @@ def verify_marker(zahlen, text=None):
     need(ist == soll, f'count marker {ist} differs from receipt {soll}')
 
 
-def render(receipt, liste):
+def render(receipt, liste, versuche=None):
     titel = {g['id']: g['titel'] for g in liste['gruppen']}
     zahlen = receipt['zahlen']
     zeilen = [
@@ -326,7 +366,31 @@ def render(receipt, liste):
         if hinweise:
             zeilen += ['', 'Korrekturen und Ausnahmen:'] + hinweise
         zeilen.append('')
+    zeilen += render_versuche(beweisversuche() if versuche is None else versuche)
     return '\n'.join(zeilen)
+
+
+def render_versuche(versuche, root=ROOT):
+    """Abschnitt der Beweisversuche: nicht im Replay, je Datei Hashes von Quelle und Protokoll und der Endecode."""
+    if not versuche:
+        return []
+    gut = sum(code == 0 for code in versuche.values())
+    zeilen = ['## Beweisversuche der Einzeldossiers (nicht im Replay)', '',
+              f'{len(versuche)} Dateien unter `{VERSUCHE}` – Arbeitsstand der Einzeldossiers zu den neun analytischen Zielen '
+              f'(`forschung/abdeckung/dossiers/`). Sie sind **nicht Teil des strikten Replays**: kein Nanoda-Lauf, keine '
+              f'Typdiagnose, kein Beleg in der Quittung. Jede Datei wurde einzeln gegen die Bauausgaben eines abgeschlossenen '
+              f'Replays mit `-DwarningAsError=true` kompiliert; das Protokoll liegt neben der Datei. {gut} Dateien übersetzt, '
+              f'{len(versuche) - gut} gescheitert. Ein übersetzter Versuch ist vom Lean-Kernel geprüft, aber noch kein '
+              f'Replay-Beleg; was die Sätze leisten, steht im jeweiligen Dossier. Sie zählen nicht zu den Theoremen des Replays. Dateien mit dem Namen `Kontrolle` sind '
+              f'Umgebungskontrollen (Positiv- und Negativprobe der Bauumgebung), keine Beweisversuche.', '',
+              '| Datei | SHA-256 der Datei | SHA-256 des Protokolls | Ende |', '|---|---|---|---:|']
+    for pfad, code in versuche.items():
+        quelldatei = Path(root) / pfad
+        protokoll = quelldatei.with_name(quelldatei.stem + '.compile.log')
+        zeilen.append(f'| `{pfad}` | `{sha(quelldatei.read_bytes())}` | '
+                      f'{f"`{sha(protokoll.read_bytes())}`" if protokoll.is_file() else "–"} | {code if code is not None else "–"} |')
+    zeilen.append('')
+    return zeilen
 
 
 def render_saetze(namen, liste, receipt):
@@ -387,11 +451,12 @@ def main():
     verify_receipt(receipt, liste)
     verify_sources(receipt['module'])
     verify_coverage(liste, receipt)
+    versuche = beweisversuche()
     belege, namen = verify_evidence(receipt)
     verify_queries(receipt, namen)
     herkunft = verify_provenanz(receipt, herkunft=ROOT / liste['herkunft'])
     verify_marker(receipt['zahlen'])
-    content = render(receipt, liste)
+    content = render(receipt, liste, versuche)
     saetze = render_saetze(namen, liste, receipt)
     if args.check:
         need(OUTPUT.exists() and OUTPUT.read_text(encoding='utf-8') == content, 'register page is stale')

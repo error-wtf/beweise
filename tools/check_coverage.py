@@ -34,7 +34,11 @@ SAETZE = {'THEOREM', 'LEMMA', 'COROLLARY', 'PROPOSITION', 'CLAIM'}
 ARTEN = {'DEFINITION', 'THEOREM', 'LEMMA', 'COROLLARY', 'PROPOSITION', 'CLAIM', 'COUNTERMODEL', 'CONJECTURE', 'QUESTION',
          'PHYSICAL_ASSUMPTION', 'INTERPRETATION', 'NUMERICS', 'NOTATION', 'EXAMPLE', 'OTHER'}
 MATHEMATIK = {'PROVEN_ANALYTIC', 'OPEN', 'REFUTED', 'CONDITIONAL', 'NUMERICAL_ONLY', 'PHYSICAL_POSTULATE', 'DEFINITION',
-              'UNKLAR'}
+              'UNKLAR', 'NOT_APPLICABLE'}
+# Keine mathematische Aussage, die eines Beweises fähig ist: für diese Satzarten ist status_mathematik NOT_APPLICABLE zulässig.
+NICHT_MATHEMATISCH = {'INTERPRETATION', 'NOTATION', 'QUESTION', 'PHYSICAL_ASSUMPTION'}
+# Ein exakt formalisierter Satz kann im Manuskript bewiesen oder nur behauptet sein; widerlegt oder unklar kann er nicht sein.
+EXAKT_ZULASSBAR = {'PROVEN_ANALYTIC', 'DEFINITION', 'OPEN', 'CONDITIONAL', 'NUMERICAL_ONLY'}
 ABDECKUNG = {'FULLY_FORMALIZED', 'PARTIALLY_FORMALIZED', 'NOT_FORMALIZED', 'NOT_APPLICABLE'}
 BEZIEHUNG = {'EXACT', 'PART', 'WEAKER', 'STRONGER', 'DEFINITION_ONLY', 'PREREQUISITE_ONLY', 'NOTATION_ONLY', 'DIFFERENT'}
 PHYSIK = {'REFERENCE_MODEL', 'CONSISTENT', 'TENSION', 'CONTRADICTION', 'UNTESTED', 'NOT_APPLICABLE'}
@@ -94,20 +98,94 @@ def lean_index():
     return index, quittung
 
 
-def belege_lean(zitat, index, gruppen):
+DEKLARATION = re.compile(r'^(?:(?:private|protected|noncomputable|unsafe|partial|scoped)\s+|@\[[^\]]*\]\s+)*'
+                        r'(def|structure|abbrev|class|inductive|theorem|lemma|instance)\s+([^\s:({\[]+)')
+
+
+def definitions_index(quittung):
+    """Definitionen (def, structure, abbrev, class, inductive, instance) aus den strikt kompilierten Quellen mit Namensraum,
+    Zeile und Hash. Sie stehen nicht im Typprotokoll, das nur Theoreme führt; ihre Elaboration belegt der strikte Lauf."""
+    index = {}
+    for m in quittung['module']:
+        if not m['status'].startswith('STRENG') or not m.get('pfad') or not (ROOT / m['pfad']).is_file():
+            continue
+        roh = (ROOT / m['pfad']).read_bytes()
+        if hashlib.sha256(roh).hexdigest() != m['source_sha256']:
+            continue                      # Quelle weicht vom Stand des Replays ab: kein Beleg
+        stapel, tiefe = [], 0
+        for nr, zeile in enumerate(roh.decode('utf-8', 'replace').split('\n'), 1):
+            # Kopf der Zeile ohne Kommentare: Blockkommentare (/- … -/, auch --/ und /-! und mehrere je Zeile) werden
+            # über die Schachtelungstiefe entfernt, Zeilenkommentare (--) abgeschnitten. Ein in derselben Zeile
+            # geschlossener Kommentar darf die Folgenden nicht verdecken (früher blieb das Kommentarflag gesetzt).
+            s, code, i = zeile.strip(), [], 0
+            while i < len(s):
+                if tiefe:
+                    if s.startswith('-/', i):
+                        tiefe -= 1
+                        i += 2
+                    else:
+                        i += 1
+                elif s.startswith('/-', i):
+                    tiefe += 1
+                    i += 2
+                elif s.startswith('--', i):
+                    break
+                else:
+                    code.append(s[i])
+                    i += 1
+            kopf = ''.join(code).strip()
+            if not kopf:
+                continue
+            ns = re.match(r'(?:public\s+)?namespace\s+([\w.｡]+)', kopf)
+            if ns:
+                stapel.append(('ns', ns.group(1)))
+                continue
+            sektion = re.match(r'(?:private\s+)?section\s+([\w.｡]+)', kopf)
+            if sektion:
+                stapel.append(('sektion', sektion.group(1)))
+                continue
+            ende = re.match(r'end(?:\s+([\w.｡]+))?$', kopf)
+            if ende:
+                if ende.group(1):
+                    namen = [x[1] for x in stapel]
+                    if ende.group(1) in namen:
+                        while stapel and stapel.pop()[1] != ende.group(1):
+                            pass
+                elif stapel:
+                    stapel.pop()
+                continue
+            d = DEKLARATION.match(kopf)
+            if d and d.group(1) not in ('theorem', 'lemma'):
+                voll = '.'.join([x[1] for x in stapel if x[0] == 'ns'] + [d.group(2)])
+                index.setdefault(voll, {'modul_id': m['id'], 'gruppe': m['gruppe'], 'zeile': nr, 'art': d.group(1),
+                                        'quelldatei': m['pfad'], 'quelle_sha256': m['source_sha256']})
+    return index
+
+
+def hilfssatz(name):
+    """Automatisch erzeugter Hilfssatz: der letzte Namensbestandteil beginnt mit Unterstrich."""
+    return name.rsplit('.', 1)[-1].startswith('_')
+
+
+def belege_lean(zitat, index, gruppen, definitionen=None):
     """Eine Lean-Angabe des Auditors auflösen: (modul, name) oder vollständiger Name."""
     voll = zitat.get('name', '') if '.' in zitat.get('name', '') else f"{zitat.get('modul', '')}.{zitat.get('name', '')}"
     voll = voll.lstrip('.')
     treffer = index.get(voll)
+    if treffer is None and definitionen and voll in definitionen:
+        d = definitionen[voll]
+        return voll, {**d, 'typ': f'{d["art"]} (Deklaration, kein Theorem; siehe Quelldatei Zeile {d["zeile"]})', 'axiome': [],
+                      'fremde_axiome': [], 'modul_status': 'STRENG', 'kernel': 'LEAN_OK', 'nanoda': 'NICHT_ANWENDBAR'}
     if treffer is None:
         kandidaten = [k for k in index if k.endswith('.' + zitat.get('name', ''))]
+        if definitionen:
+            kandidaten += [k for k in definitionen if k.endswith('.' + zitat.get('name', ''))]
         need(len(kandidaten) == 1, f'Lean constant not unique or unknown: {zitat} ({len(kandidaten)} candidates)')
-        voll = kandidaten[0]
-        treffer = index[voll]
+        return belege_lean({'name': kandidaten[0]}, index, gruppen, definitionen)
     return voll, treffer
 
 
-def pruefe_einheit(einheit, einheiten, index, roh=False):
+def pruefe_einheit(einheit, einheiten, index, definitionen=None):
     """Eine Einheitendatei prüfen und mit Belegen anreichern. Liefert die geprüfte Fassung."""
     d = load(ABD / 'claims' / f'{einheit}.json')
     fehler = []
@@ -139,6 +217,7 @@ def pruefe_einheit(einheit, einheiten, index, roh=False):
         pf(c.get('status_mathematik') in MATHEMATIK, f'{c.get("id")}: status_mathematik')
         pf(c.get('abdeckung') in ABDECKUNG, f'{c.get("id")}: abdeckung')
         pf(c.get('status_physik') in PHYSIK, f'{c.get("id")}: status_physik')
+        pf(isinstance(c.get('lean'), list), f'{c.get("id")}: lean muss eine Liste sein (leer ohne Bezug)')
         pf(bool(c.get('aussage', '').strip()), f'{c.get("id")}: aussage fehlt')
         pf(bool(c.get('zitat', '').strip()), f'{c.get("id")}: zitat fehlt')
         if c.get('status_mathematik') in {'PROVEN_ANALYTIC', 'REFUTED', 'CONDITIONAL'}:
@@ -150,6 +229,13 @@ def pruefe_einheit(einheit, einheiten, index, roh=False):
         stelle = c.get('fundstelle', {})
         pf(isinstance(stelle.get('zeile_von'), int) and isinstance(stelle.get('zeile_bis'), int)
            and 1 <= stelle['zeile_von'] <= stelle['zeile_bis'], f'{c.get("id")}: fundstelle')
+        # Freiwillige Felder der Coverage-Zeile: Seite im Dokument, Gleichung, Voraussetzungen
+        pf(c.get('seite') is None or isinstance(c.get('seite'), int) and not isinstance(c.get('seite'), bool)
+           and c['seite'] >= 1, f'{c.get("id")}: seite')
+        pf(c.get('gleichung') is None or isinstance(c.get('gleichung'), str) and c['gleichung'].strip(),
+           f'{c.get("id")}: gleichung')
+        pf(c.get('voraussetzungen') is None or isinstance(c.get('voraussetzungen'), list)
+           and all(isinstance(x, str) and x.strip() for x in c['voraussetzungen']), f'{c.get("id")}: voraussetzungen')
         # Zitat Wort für Wort gegen die Textgrundlage
         c['zitat_geprueft'] = None
         if quelle is not None:
@@ -167,16 +253,27 @@ def pruefe_einheit(einheit, einheiten, index, roh=False):
             pf(z.get('beziehung') in BEZIEHUNG, f'{c.get("id")}: beziehung')
             pf(bool(z.get('erklaerung', '').strip()), f'{c.get("id")}: erklaerung fehlt')
             try:
-                voll, t = belege_lean(z, index, None)
+                voll, t = belege_lean(z, index, None, definitionen)
             except SystemExit as e:
                 fehler.append(f'{c.get("id")}: {e}')
                 continue
             angebote.append({'name': voll, 'beziehung': z['beziehung'], 'erklaerung': z['erklaerung'], **t})
         c['lean_beleg'] = angebote
         exakt = [a for a in angebote if a['beziehung'] == 'EXACT' and a['kernel'] == 'LEAN_OK']
+        if c.get('art') == 'DEFINITION':
+            pf(c['abdeckung'] != 'NOT_APPLICABLE', f'{c.get("id")}: eine Definition ist formalisierbar; NOT_APPLICABLE ist nicht zulässig')
+            pf(c.get('status_mathematik') == 'DEFINITION', f'{c.get("id")}: art DEFINITION verlangt status_mathematik DEFINITION')
+        # Die Achsen sind getrennt: Der mathematische Status sagt, ob das Manuskript beweist; die Abdeckung, ob Lean beweist.
+        # Ein im Manuskript nur behaupteter Satz (OPEN), der in Lean exakt bewiesen ist, ist FULLY_FORMALIZED: Lean schließt
+        # dann eine Lücke des Manuskripts. Widerlegt oder unklar kann ein exakt bewiesener Satz nicht sein.
+        pf(c.get('status_mathematik') != 'NOT_APPLICABLE' or c.get('art') in NICHT_MATHEMATISCH,
+           f'{c.get("id")}: status_mathematik NOT_APPLICABLE nur bei {sorted(NICHT_MATHEMATISCH)}')
+        if exakt:
+            pf(c['abdeckung'] == 'FULLY_FORMALIZED', f'{c.get("id")}: ein exakter, kernelgeprüfter Lean-Satz verlangt FULLY_FORMALIZED')
         if c['abdeckung'] == 'FULLY_FORMALIZED':
             pf(exakt, f'{c.get("id")}: FULLY_FORMALIZED ohne äquivalenten, kernelgeprüften Lean-Satz')
-            pf(c.get('status_mathematik') in {'PROVEN_ANALYTIC', 'DEFINITION'}, f'{c.get("id")}: FULLY_FORMALIZED bei {c.get("status_mathematik")}')
+            pf(c.get('status_mathematik') in EXAKT_ZULASSBAR, f'{c.get("id")}: FULLY_FORMALIZED bei {c.get("status_mathematik")}')
+            pf(c.get('status_mathematik') != 'DEFINITION' or c.get('art') == 'DEFINITION', f'{c.get("id")}: status_mathematik DEFINITION nur bei art DEFINITION')
         elif c['abdeckung'] == 'PARTIALLY_FORMALIZED':
             pf(angebote and not exakt, f'{c.get("id")}: PARTIALLY_FORMALIZED verlangt Lean-Teilbezug ohne äquivalenten Satz')
         elif c['abdeckung'] == 'NOT_FORMALIZED':
@@ -200,8 +297,11 @@ def pruefe_einheit(einheit, einheiten, index, roh=False):
     # Lean-Sätze der Gruppen ohne zugehörige Aussage: vom Werkzeug gezählt, nicht vom Auditor behauptet
     zitiert = {a['name'] for c in d['claims'] for a in c['lean_beleg']}
     gruppen = einheiten.get(einheit, {}).get('lean_gruppen', [])
-    ohne = sorted(k for k, t in index.items() if t['gruppe'] in gruppen and k not in zitiert)
+    # Automatisch erzeugte Hilfssätze (`. _simp_1_1`, `._proof_2`, `.eq_1` …) sind Beweisbestandteile ohne Manuskriptgegenstand;
+    # sie werden gesondert gezählt und nicht als „ohne Aussage“ geführt.
+    ohne = sorted(k for k, t in index.items() if t['gruppe'] in gruppen and k not in zitiert and not hilfssatz(k))
     d['lean_ohne_claim'] = ohne
+    d['lean_hilfslemmata'] = sum(hilfssatz(k) for k, t in index.items() if t['gruppe'] in gruppen)
     d['text_geprueft'] = quelle is not None
     gp = ABD / 'gegenpruefung' / f'{einheit}.json'
     d['gegenpruefung'] = None
@@ -213,8 +313,12 @@ def pruefe_einheit(einheit, einheiten, index, roh=False):
         for c in d['claims']:
             u = urteil.get(c['id'], {})
             pf(u.get('entscheidung') in ENTSCHEIDUNG, f'gegenpruefung {c["id"]}: entscheidung')
-            pf(bool(u.get('kommentar', '').strip()), f'gegenpruefung {c["id"]}: kommentar')
+            pf(bool(u.get('kommentar', '').strip()) or u.get('entscheidung') == 'BESTAETIGT', f'gegenpruefung {c["id"]}: kommentar')
+            if u.get('entscheidung') == 'KORRIGIERT':
+                pf(bool(u.get('korrektur')) and all(k.get('feld') and k.get('berichtigt') and k.get('quelle') for k in u['korrektur']),
+                   f'gegenpruefung {c["id"]}: korrektur braucht feld, berichtigt und quelle')
         d['gegenpruefung'] = {'gesamteurteil': g.get('gesamteurteil'), 'saetze_uebersehen': g.get('saetze_uebersehen', []),
+                              'korrekturen': {k: v['korrektur'] for k, v in urteil.items() if v.get('entscheidung') == 'KORRIGIERT'},
                               'offene_punkte': g.get('offene_punkte', []),
                               'urteile': {k: v.get('entscheidung') for k, v in urteil.items()}}
     need(not fehler, f'{einheit}: ' + '; '.join(fehler[:25]))
@@ -228,18 +332,73 @@ def zeile(s):
     return norm(str(s))
 
 
-def berichte(geprueft, quittung):
+def berichte(geprueft, quittung, einheiten):
     """Die verbindlichen Berichte aus den geprüften Fassungen (deterministisch): {Pfad unter forschung/abdeckung: Inhalt}."""
     out = {f'geprueft/{e}.json': text(d) for e, d in sorted(geprueft.items())}
     alle = [(e, c) for e, d in sorted(geprueft.items()) for c in d['claims']]
     zahlen = Counter((c['status_mathematik'], c['abdeckung']) for _, c in alle)
     gesamt = Counter(c['abdeckung'] for _, c in alle)
+    definitionen = Counter(c['abdeckung'] for _, c in alle if c['art'] == 'DEFINITION')
     bewiesen = [c for _, c in alle if c['status_mathematik'] == 'PROVEN_ANALYTIC' and c['art'] in SAETZE]
     b = Counter(c['abdeckung'] for c in bewiesen)
     ohne = {e: d['lean_ohne_claim'] for e, d in sorted(geprueft.items())}
+    hilfs = sum(d['lean_hilfslemmata'] for d in geprueft.values())
+    # Vollständig formalisiert, aber im Manuskript nicht bewiesen: Lean schließt hier eine Lücke des Manuskripts.
+    nur_lean = [c for _, c in alle if c['abdeckung'] == 'FULLY_FORMALIZED'
+                and c['status_mathematik'] not in {'PROVEN_ANALYTIC', 'DEFINITION'}]
 
     def titel(e):
         return geprueft[e].get('titel') or ''
+
+    def gegenpruefungsstand(e):
+        """Zusammenfassung der Gegenprüfung einer Einheit: Urteil, Zahl der Berichtigungen (und ob sie eingetragen sind),
+        Widersprüche und übersehene Aussagen. Das Gesamturteil der Gegenprüfung bleibt erhalten; „eingetragen“ heißt, die
+        Koordination hat jede Berichtigung mit Herkunft in die Auditdatei übernommen."""
+        gp = geprueft[e]['gegenpruefung']
+        if not gp:
+            return 'steht aus', {'korrekturen': 0, 'widersprueche': 0, 'uebersehen': 0, 'eingetragen': False}
+        ur = gp['urteile']
+        korr = [c for c in geprueft[e]['claims'] if ur.get(c['id']) == 'KORRIGIERT']
+        wid = sum(v == 'WIDERSPRUCHEN' for v in ur.values())
+        ueber = len(gp['saetze_uebersehen'])
+        eingetragen = all(any(str(a.get('herkunft', '')).startswith('gegenpruefung/') for a in c.get('aenderungen', [])) for c in korr)
+        text = gp['gesamteurteil'] if not (korr or wid or ueber) else (
+            f"{gp['gesamteurteil']}: {len(korr)} berichtigt" + (' (eingetragen)' if eingetragen else ' (noch nicht eingetragen)')
+            + (f', {wid} widersprochen' if wid else '') + (f', {ueber} übersehen' if ueber else ''))
+        return text, {'korrekturen': len(korr), 'widersprueche': wid, 'uebersehen': ueber, 'eingetragen': eingetragen}
+
+    def deckung(e, c, d):
+        """Die Coverage-Zeile nach der Feldliste des Auftrags (Abschnitt 10 des Masterprompts), abgeleitet aus der geprüften
+        Aussage und der Einheitentabelle. lean_module, lean_name und elaborated_type nennen den stärksten zugeordneten Satz
+        (EXACT vor STRONGER); die übrigen Zuordnungen stehen in `lean`."""
+        ei = einheiten.get(e, {})
+        stark = [x for x in c['lean_beleg'] if x['beziehung'] in {'EXACT', 'STRONGER'}]
+        erst = stark[0] if stark else None
+        gp = d['gegenpruefung'] or {}
+        typen = f'forschung/{quittung["belegverzeichnis"]}/typen/'
+        return {
+            'claim_id': c['id'], 'source_id': e, 'source_sha256': d['quelle']['sha256'],
+            'archive_chain': [p for p in dict.fromkeys([ei.get('dokument', {}).get('pfad'), d['quelle']['text']]) if p]
+            + ([ei['text']['herkunft']] if ei.get('text', {}).get('herkunft') else []),
+            'version': d.get('titel'), 'page': c.get('seite'), 'section': c['fundstelle'].get('marke'),
+            'equation': c.get('gleichung'), 'original_statement': c['zitat'], 'assumptions': c.get('voraussetzungen'),
+            'domains': [x for x in [ei.get('track')] + list(ei.get('lean_gruppen', [])) if x],
+            'claim_kind': c['art'], 'dependencies': c.get('haengt_ab', []),
+            'lean_module': erst['modul_id'] if erst else None, 'lean_name': erst['name'] if erst else None,
+            'elaborated_type': erst['typ'] if erst else None,
+            'semantic_equivalence_evidence': [x['erklaerung'] for x in stark],
+            'differences': [x['erklaerung'] for x in c['lean_beleg'] if x not in stark]
+            + ([c['luecke']] if c.get('luecke') else []),
+            'proof_status': c['status_mathematik'], 'lean_status': c['verifikation'], 'nanoda_status': c['nanoda'],
+            'physical_status': c['status_physik'],
+            'reviewer': {'auditor': d['auditor'].get('arbeitszeit'), 'gegenpruefung': gp.get('gesamteurteil')},
+            'evidence_paths': [f'forschung/abdeckung/claims/{e}.json', f'forschung/abdeckung/geprueft/{e}.json']
+            + ([f'forschung/abdeckung/gegenpruefung/{e}.json'] if gp else [])
+            + [typen + x['modul_id'].replace('/', '__').replace('.', '_') + '.json' for x in c['lean_beleg']
+               if (x.get('modul_status') or '').startswith('STRENG')]
+            + [x['quelldatei'] for x in c['lean_beleg'] if x.get('quelldatei')],
+            'blockers': c.get('luecke') or None if c['abdeckung'] in {'PARTIALLY_FORMALIZED', 'NOT_FORMALIZED'} else None,
+        }
 
     t = ['# Abdeckung der Manuskriptaussagen durch formale Beweise', '',
          f'Erzeugt von `tools/check_coverage.py`; Replay-Beleg `{quittung["belegverzeichnis"]}` '
@@ -247,7 +406,8 @@ def berichte(geprueft, quittung):
          'Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen '
          'mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg '
          'belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte '
-         'Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen.', '',
+         'Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze '
+         f'({hilfs} in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.', '',
          'Abdeckungsgrade: FULLY_FORMALIZED (ein kernelgeprüfter Lean-Satz von gleicher Stärke und gleichem Inhalt), '
          'PARTIALLY_FORMALIZED (nur Teil, Spezialfall, schwächere Folgerung, Voraussetzung, Definition oder Notation), '
          'NOT_FORMALIZED (kein Bezug), NOT_APPLICABLE (keine mathematische Aussage, die eines Beweises fähig ist).', '',
@@ -255,7 +415,11 @@ def berichte(geprueft, quittung):
          f'**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): {len(bewiesen)}. Hiervon vollständig '
          f'formalisiert: {b["FULLY_FORMALIZED"]}; teilweise: {b["PARTIALLY_FORMALIZED"]}; nicht: {b["NOT_FORMALIZED"]}.**',
          f'Alle Aussagen: vollständig {gesamt["FULLY_FORMALIZED"]}, teilweise {gesamt["PARTIALLY_FORMALIZED"]}, '
-         f'nicht {gesamt["NOT_FORMALIZED"]}, nicht anwendbar {gesamt["NOT_APPLICABLE"]}.', '',
+         f'nicht {gesamt["NOT_FORMALIZED"]}, nicht anwendbar {gesamt["NOT_APPLICABLE"]}. Darunter {sum(definitionen.values())} '
+         f'Definitionen: vollständig {definitionen["FULLY_FORMALIZED"]}, teilweise {definitionen["PARTIALLY_FORMALIZED"]}, '
+         f'nicht {definitionen["NOT_FORMALIZED"]}.', '',
+         f'**Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): {len(nur_lean)} Aussagen.** Hier '
+         'schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.', '',
          '| Mathematischer Status | Abdeckung | Anzahl |', '|---|---|---:|']
     t += [f'| {m} | {ab} | {n} |' for (m, ab), n in sorted(zahlen.items())]
     t += ['', '## Einheiten', '',
@@ -263,10 +427,10 @@ def berichte(geprueft, quittung):
     for e in sorted(geprueft):
         cs = geprueft[e]['claims']
         a = Counter(c['abdeckung'] for c in cs)
-        g = geprueft[e]['gegenpruefung']
+        g = gegenpruefungsstand(e)
         t.append(f'| {e} | {titel(e)} | {len(cs)} | {sum(c["art"] in SAETZE for c in cs)} | {a["FULLY_FORMALIZED"]} | '
                  f'{a["PARTIALLY_FORMALIZED"]} | {a["NOT_FORMALIZED"]} | {a["NOT_APPLICABLE"]} | '
-                 f'{g["gesamteurteil"] if g else "steht aus"} |')
+                 f'{g[0]} |')
     if any(ohne.values()):
         t += ['', '## Lean-Sätze ohne zugehörige Manuskriptaussage', '',
               'Vom Werkzeug gezählt: Sätze der Lean-Gruppen einer Einheit, die von keiner Aussage dieser Einheit genannt '
@@ -279,16 +443,17 @@ def berichte(geprueft, quittung):
         'zahlen': {'aussagen': len(alle), 'einheiten': len(geprueft), 'bewiesene_saetze': len(bewiesen),
                    'bewiesen_fully': b['FULLY_FORMALIZED'], 'bewiesen_partiell': b['PARTIALLY_FORMALIZED'],
                    'bewiesen_nicht': b['NOT_FORMALIZED'], 'abdeckung': dict(gesamt),
+                   'definitionen': dict(definitionen), 'formal_ohne_manuskriptbeweis': len(nur_lean),
                    'mathematik': dict(Counter(c['status_mathematik'] for _, c in alle))},
         'einheiten': [{'einheit': e, 'titel': titel(e), 'aussagen': len(d['claims']),
                        'abdeckung': dict(Counter(c['abdeckung'] for c in d['claims'])),
                        'mathematik': dict(Counter(c['status_mathematik'] for c in d['claims'])),
-                       'gegenpruefung': (d['gegenpruefung'] or {}).get('gesamteurteil'),
+                       'gegenpruefung': gegenpruefungsstand(e)[0], 'gegenpruefung_details': gegenpruefungsstand(e)[1],
                        'text_geprueft': d['text_geprueft'], 'lean_ohne_claim': len(d['lean_ohne_claim'])}
                       for e, d in sorted(geprueft.items())],
-        'aussagen': [{'einheit': e, **{k: c.get(k) for k in (
-                        'id', 'art', 'status_mathematik', 'abdeckung', 'verifikation', 'nanoda', 'status_physik', 'stand',
-                        'fundstelle', 'aussage', 'beleg_mathematik', 'luecke', 'haengt_ab')},
+        'aussagen': [{**deckung(e, c, geprueft[e]), 'einheit': e,
+                      **{k: c.get(k) for k in ('art', 'status_mathematik', 'abdeckung', 'verifikation', 'nanoda', 'status_physik',
+                                               'stand', 'fundstelle', 'aussage', 'beleg_mathematik', 'luecke')},
                       'lean': [{'name': x['name'], 'beziehung': x['beziehung'], 'typ': x['typ'], 'kernel': x['kernel'],
                                 'nanoda': x['nanoda'], 'fremde_axiome': x['fremde_axiome']} for x in c['lean_beleg']]}
                      for e, c in alle]})
@@ -361,12 +526,18 @@ def main():
     need(set(vorh) <= set(einheiten), f'claims file without unit: {sorted(set(vorh) - set(einheiten))}')
     if args.check and args.vollstaendig:
         need(set(vorh) == gefordert, f'audited units {sorted(set(vorh) ^ gefordert)} differ from required units')
-    geprueft = {e: pruefe_einheit(e, einheiten, index) for e in gewaehlt}
-    ber = berichte(geprueft, quittung)
-    if not args.check:
+    definitionen = definitions_index(quittung)
+    geprueft = {e: pruefe_einheit(e, einheiten, index, definitionen) for e in gewaehlt}
+    ber = berichte(geprueft, quittung, einheiten)
+    if not args.check and not args.einheiten:      # das Ganze: geprüfte Fassungen und Berichte
         (ABD / 'geprueft').mkdir(exist_ok=True)
         for name, inhalt in ber.items():
             (ABD / name).write_text(inhalt, encoding='utf-8')
+    elif not args.check:                            # Teillauf: nur die geprüften Fassungen; Berichte bleiben dem Ganzen vorbehalten
+        (ABD / 'geprueft').mkdir(exist_ok=True)
+        for name, inhalt in ber.items():
+            if name.startswith('geprueft/'):
+                (ABD / name).write_text(inhalt, encoding='utf-8')
     elif not args.einheiten:      # Prüfung des Ganzen: alle Berichte müssen dem Stand der vorhandenen Einheiten entsprechen
         for name, inhalt in ber.items():
             f = ABD / name

@@ -1,0 +1,1564 @@
+{
+ "schema_version": 1,
+ "einheit": "D061",
+ "titel": "V24 – Discrete Phase Resonance (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_V24/manuscript.tex",
+  "sha256": "84948a6e9f02bbca1a7739d7459b46a6c1eebc7243fdb3b487664ab89536c490"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T12:40:00Z",
+  "bemerkung": "Unabhängiger Durchlauf: Manuskript (TeX, 92 Zeilen) und PDF vollstaendig gelesen, evolution.pdf geprueft, Lean-Quelltext und Typliste vollstaendig gelesen; zentrale Formeln vom Auditor selbst nachgerechnet (Nachrechnungen in beleg_mathematik vermerkt)."
+ },
+ "claims": [
+  {
+   "id": "D061-C001",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Satz 1 (Abtastungen)"
+   },
+   "zitat": "Die vier Abtastungen $z_j=i^j$ respektieren $z\\mapsto iz$.",
+   "aussage": "Die vier zeitlichen Abtastpunkte z_j = i^j (j=0,1,2,3) bilden die Menge {1, i, -1, -i} und werden unter der Abbildung z -> iz zyklisch permutiert (i*z_j = z_{j+1}, Indizes modulo 4); die Abtastung ist mit der Vierteldrehung vertraeglich.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Herleitung behauptet. Sachlich trivial und vom Auditor nachgerechnet (i * i^j = i^{j+1} mod 4), aber das Manuskript fuehrt keine Schritte aus.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die endliche Menge der vierten Einheitswurzeln und die Permutationseigenschaft der Multiplikation mit i waeren zu formalisieren; kein Lean-Bezug vorhanden.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C002",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Monom-Selektionsregel"
+   },
+   "zitat": "Für ein reell-analytisches Potential in $z,\\bar z$ ist ein Monom $z^p\\bar z^q$ genau dann $C_4$-invariant, wenn $p-q\\equiv0\\pmod4$.",
+   "aussage": "Monom-Selektionsregel: Fuer ein reell-analytisches Potential in z, zbar ist ein Monom z^p zbar^q genau dann invariant unter der C4-Drehung z -> iz (zbar -> -i zbar), wenn p - q kongruent 0 modulo 4.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne ausgefuehrte Schritte behauptet. Nachrechnung des Auditors: unter z -> iz, zbar -> -i zbar geht das Monom in i^{p-q} z^p zbar^q ueber; Invarianz gilt genau fuer i^{p-q} = 1, also p-q kongruent 0 mod 4. Sachlich zutreffend, aber keine Herleitung im Manuskript.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V24.quarter_invariance",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean beweist die Vierteldrehungs-Invarianz (x,y)->(-y,x) nur fuer den konkreten quartischen Term anisotropy = Re((x+iy)^4); das Manuskript behauptet die allgemeine iff-Selektionsregel fuer alle Monome z^p zbar^q (Notwendigkeit und Hinreichung)."
+    }
+   ],
+   "luecke": "Die Selektionsregel waere allgemein fuer Monome z^p zbar^q als iff (Notwendigkeit und Hinreichung) zu formalisieren; Lean enthaelt nur einen Invarianz-Instanzsatz fuer den quartischen Term.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V24.quarter_invariance",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean beweist die Vierteldrehungs-Invarianz (x,y)->(-y,x) nur fuer den konkreten quartischen Term anisotropy = Re((x+iy)^4); das Manuskript behauptet die allgemeine iff-Selektionsregel fuer alle Monome z^p zbar^q (Notwendigkeit und Hinreichung).",
+     "modul_id": "SSZ-V24/DiscretePhaseResonance",
+     "gruppe": "SSZ-V24",
+     "typ": "∀ (x y : ℝ), SSZ.V24.anisotropy (-y) x = SSZ.V24.anisotropy x y",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean",
+     "quelle_sha256": "7c6139f231725488ad241091d8b4242b65f5d127cdce7c2cae25c4511726080c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, U(1)-Selektion und Koeffizientenschluss"
+   },
+   "zitat": "Kontinuierliche $U(1)$-Invarianz verlangt $p=q$. Durch Eindeutigkeit der Potenzreihe gilt dies auch koeffizientenweise.",
+   "aussage": "Kontinuierliche U(1)-Invarianz eines Monoms z^p zbar^q verlangt p = q; dieselbe Selektion gilt koeffizientenweise fuer die Potenzreihe des Potentials (Eindeutigkeit der Potenzreihenentwicklung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte; der Mechanismus ('Eindeutigkeit der Potenzreihe') wird benannt, aber nicht ausgefuehrt. Nachrechnung: unter z -> e^{ia} z multipliziert sich das Monom mit e^{ia(p-q)}; Invarianz fuer alle a nur bei p = q.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "U(1)-Wirkung auf Monome und der Koeffizientenschluss ueber die Eindeutigkeit der Potenzreihe waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C004",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, erster nichtisotroper Term"
+   },
+   "zitat": "Der erste nichtisotrope Term hat Grad vier; im Allgemeinen sind Real- und Imaginärteil von $z^4$ erlaubt.",
+   "aussage": "Der erste (niedrigste) nichtisotrope Term eines C4-invarianten, nicht U(1)-invarianten reell-analytischen Potentials hat Gesamtgrad vier; allgemein sind Real- und Imaginaerteil von z^4 als anisotrope Terme erlaubt (C4-invariant nach der Selektionsregel, nicht U(1)-invariant).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet; folgt im Manuskriptkontext aus der Selektionsregel, aber ohne ausgefuehrte Schritte. Ich habe die Minimalitaet nachgerechnet: p-q kongruent 0 mod 4 mit p ungleich q erzwingt |p|+|q| >= 4 (z.B. (p,q)=(4,0) oder (0,4)).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Das Minimalitaetsargument ueber die Selektionsregel (keine anisotropen Monome vom Grad < 4) waere zu formalisieren; kein Lean-Bezug.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C002",
+    "D061-C003"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C005",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Orientierungswahl"
+   },
+   "zitat": "Eine reelle Kopplung wählt eine Orientierung der Anisotropie.",
+   "aussage": "Als Kopplung wird ein reeller Parameter epsilon gewaehlt; eine reelle Kopplung selektiert eine Orientierung der Anisotropie (entscheidet zwischen Re-z^4- und Im-z^4-Typ).",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Modellierungskonvention, im Manuskript als Wahl registriert; kein mathematischer Satz, nichts zu beweisen.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C006",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 1, Potentialdefinition"
+   },
+   "zitat": "\\[U_\\epsilon(\\Psi)=m^2s-\\lambda s^2+gs^3+\\epsilon\\Re\\Psi^4,\\qquad s=|\\Psi|^2.\\]",
+   "aussage": "Definition des gestoerten Potentials U_epsilon(Psi) = m^2 s - lambda s^2 + g s^3 + epsilon Re(Psi^4) mit s = |Psi|^2; Parameter m, lambda, g, epsilon reell (m,g > 0 laut Positivitaetssatz).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V24.anisotropy",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert anisotropy(x,y) = x^4 - 6x^2y^2 + y^4 = Re((x+iy)^4), also genau den quartischen Anisotropieterm von U_epsilon in Karteskoordinaten; U_epsilon als Ganzes (Massen-, Quadrat-, Kuboterm, Feldvariable Psi) ist in Lean nicht definiert."
+    }
+   ],
+   "luecke": "U_epsilon als Funktion des komplexen Feldes samt Parametern waere zu definieren; Lean enthaelt nur den Anisotropiemonom als Funktion zweier reeller Koordinaten.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: klassische skalare Feldmodelle mit explizit gebrochener U(1) und diskreter Restsymmetrie; solche Z_N-symmetrischen Potentiale mit Solitonloesungen sind Fachliteratur (Manuskript-Referenz [4], Phys. Rev. D 106, 105024 (2022)), U(1)-gebrochene Q-Balls Referenz [1]. Das Potential ist ein Standard-anisotropes skalares Modell; keine Abweichung bekannt.",
+   "haengt_ab": [
+    "D061-C005"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V24.anisotropy",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Lean definiert anisotropy(x,y) = x^4 - 6x^2y^2 + y^4 = Re((x+iy)^4), also genau den quartischen Anisotropieterm von U_epsilon in Karteskoordinaten; U_epsilon als Ganzes (Massen-, Quadrat-, Kuboterm, Feldvariable Psi) ist in Lean nicht definiert.",
+     "modul_id": "SSZ-V24/DiscretePhaseResonance",
+     "gruppe": "SSZ-V24",
+     "zeile": 6,
+     "art": "def",
+     "quelldatei": "forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean",
+     "quelle_sha256": "7c6139f231725488ad241091d8b4242b65f5d127cdce7c2cae25c4511726080c",
+     "typ": "def (Deklaration, kein Theorem; siehe Quelldatei Zeile 6)",
+     "axiome": [],
+     "fremde_axiome": [],
+     "modul_status": "STRENG",
+     "kernel": "LEAN_OK",
+     "nanoda": "NICHT_ANWENDBAR"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "NICHT_GEPRUEFT",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C007",
+   "art": "LEMMA",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 1, Hilfsabschaetzung"
+   },
+   "zitat": "Für $s\\ge0$ gilt $|\\Re\\Psi^4|\\le s^2$.",
+   "aussage": "Fuer s = |Psi|^2 >= 0 gilt |Re(Psi^4)| <= s^2 (denn |Psi^4| = |Psi|^4 = s^2 und |Re w| <= |w|).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit 'gilt' ohne Schritte behauptet. Die zwei tragenden Schritte (|Re w| <= |w|; |Psi^4| = |Psi|^4 = s^2) stehen nicht im Manuskript; ich habe sie nachgeprueft und zutreffend befunden.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Komplexe Zahlen als Felddatentyp, Betrag und Realteil sowie |Psi^4| = s^2 waeren zu formalisieren; in Lean nicht vorhanden.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C006"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C008",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 1, Positivitaet des Potentials"
+   },
+   "zitat": "Mit $\\lambda_* =\\lambda+|\\epsilon|<2m\\sqrt g$, $m,g>0$, gilt daher \\[U_\\epsilon\\ge s\\left[g\\left(s-\\frac{\\lambda_*}{2g}\\right)^2+m^2-\\frac{\\lambda_*^2}{4g}\\right]\\ge0.\\]",
+   "aussage": "Positivitaetssatz: Fuer m,g > 0 und lambda* = lambda + |epsilon| < 2m*sqrt(g) gilt U_epsilon(Psi) >= s*[g(s - lambda*/(2g))^2 + m^2 - lambda*^2/(4g)] >= 0 fuer alle Psi; das Potential ist nichtnegativ.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die Beweiskette steht als Anzeige (Zeilen 21-22): epsilon*Re(Psi^4) >= -|epsilon|s^2 nach der unmittelbar davor stehenden Abschaetzung; dann exakt die Quadrat-Ergaenzung m^2 s - lambda* s^2 + g s^3 = s[g(s - lambda*/(2g))^2 + m^2 - lambda*^2/(4g)]; dann Unterdrueckung des Quadrats und lambda*^2 < 4 g m^2 aus der Hypothese. Jeden Schritt habe ich nachvollzogen; die Zwischengleichheit ist die vollstaendige Quadrat-Ergaenzung und im Display mitgelesen.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V24.complete_square",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Quadrat-Ergaenzung m^2 s - l s^2 + g s^3 = s(g(s - l/(2g))^2 + m^2 - l^2/(4g)) bei g ungleich 0 - den algebraischen Kern der Umformung, aber mit lambda statt lambda* und ohne die Schranke |Re Psi^4| <= s^2, ohne lambda* = lambda + |epsilon| und ohne den Positivitaetsschluss >= 0."
+    }
+   ],
+   "luecke": "Die Abschaetzung |Re Psi^4| <= s^2, die Substitution lambda* = lambda + |epsilon|, die Klammerabschaetzung und der Positivitaetsschluss waeren zusaetzlich zu formalisieren; die Feldvariable Psi existiert in Lean nicht.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Stabilitaet verlangt eine nach unten beschraenkte Energiedichte; Standardbedingung in skalaren Feldmodellen (Potentiale der Q-Ball-Modelle [1,4] sind beschraenkt). Die Positivitaet ist damit vertraeglich.",
+   "haengt_ab": [
+    "D061-C006",
+    "D061-C007"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V24.complete_square",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Quadrat-Ergaenzung m^2 s - l s^2 + g s^3 = s(g(s - l/(2g))^2 + m^2 - l^2/(4g)) bei g ungleich 0 - den algebraischen Kern der Umformung, aber mit lambda statt lambda* und ohne die Schranke |Re Psi^4| <= s^2, ohne lambda* = lambda + |epsilon| und ohne den Positivitaetsschluss >= 0.",
+     "modul_id": "SSZ-V24/DiscretePhaseResonance",
+     "gruppe": "SSZ-V24",
+     "typ": "∀ (m l g s : ℝ), g ≠ 0 → m ^ 2 * s - l * s ^ 2 + g * s ^ 3 = s * (g * (s - l / (2 * g)) ^ 2 + (m ^ 2 - l ^ 2 / (4 * g)))",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean",
+     "quelle_sha256": "7c6139f231725488ad241091d8b4242b65f5d127cdce7c2cae25c4511726080c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C009",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 1, Vakuum"
+   },
+   "zitat": "Insbesondere bleibt das Vakuum eindeutig bei $s=0$.",
+   "aussage": "Unter den Hypothesen des Positivitaetssatzes ist das Vakuum eindeutig bei s = 0: U_epsilon >= 0 mit U_epsilon(0) = 0, und U_epsilon > 0 fuer alle s > 0, denn die Klammer ist >= m^2 - lambda*^2/(4g) > 0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit 'insbesondere' behauptet, ohne eigene Schritte. Ich habe den einen Schritt aus der Anzeige in Zeile 22 nachvollzogen (fuer s > 0 ist U_epsilon >= s * positive Klammer > 0), das Manuskript fuehrt ihn aber nicht aus.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Eindeutigkeit des Minimums (strikte Positivitaet fuer s > 0) waere aus der Anzeige zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C008"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 1, Schlusssatz"
+   },
+   "zitat": "Die Vierteldrehung erzeugt keine automatische kontinuierliche Symmetrie.",
+   "aussage": "Die Vierteldrehung (C4) erzeugt keine automatische kontinuierliche Symmetrie: Ein C4-invariantes Potential muss nicht U(1)-invariant sein.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte; sachlich durch die Monom-Selektionsregel getragen (z^4 ist C4-invariant, aber p ungleich q), die ihrerseits ohne Herleitung bleibt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V24.noncontinuous_example",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean zeigt an einer Instanz, dass anisotropy nicht unter Drehung um 45 Grad invariant ist (anisotropy 1 0 ungleich anisotropy (sqrt2/2) (sqrt2/2)); damit setzt die C4-Invarianz dieses Terms sich nicht zu einer kontinuierlichen Drehinvarianz fort. Das allgemeine Urteil des Manuskripts ueber Potentiale wird damit nur instanziell gestuetzt."
+    }
+   ],
+   "luecke": "Die allgemeine Aussage ueber Potentialklassen (Existenz eines C4-invarianten, nicht U(1)-invarianten Potentials genuegt) waere zu formalisieren; Lean enthaelt ein Instanzbeispiel fuer einen Term.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C002"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V24.noncontinuous_example",
+     "beziehung": "WEAKER",
+     "erklaerung": "Lean zeigt an einer Instanz, dass anisotropy nicht unter Drehung um 45 Grad invariant ist (anisotropy 1 0 ungleich anisotropy (sqrt2/2) (sqrt2/2)); damit setzt die C4-Invarianz dieses Terms sich nicht zu einer kontinuierlichen Drehinvarianz fort. Das allgemeine Urteil des Manuskripts ueber Potentiale wird damit nur instanziell gestuetzt.",
+     "modul_id": "SSZ-V24/DiscretePhaseResonance",
+     "gruppe": "SSZ-V24",
+     "typ": "SSZ.V24.anisotropy 1 0 ≠ SSZ.V24.anisotropy (√2 / 2) (√2 / 2)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean",
+     "quelle_sha256": "7c6139f231725488ad241091d8b4242b65f5d127cdce7c2cae25c4511726080c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C011",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 1, Modellannahmen"
+   },
+   "zitat": "Die Analytizität und das lokale komplexe Feld sind zusätzliche Annahmen.",
+   "aussage": "Reell-analytische Potentiale in z, zbar und ein lokales komplexes Feld sind zusaetzliche Annahmen des Modells (keine Folge der vier Zeitphasen).",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Als Annahme explizit deklariert (Zeile 23); nichts zu beweisen. Das Manuskript markiert die Grenze zur SSZ-Herleitung selbst.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Feldtyp (lokales komplexes Skalarfeld) und Potentialklasse (reell-analytisch) waeren als Typ- bzw. Hypothesenstruktur zu formalisieren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Q-Ball-Modelle der Fachliteratur benutzen lokale komplexe Skalarfelder mit glatten, analytischen Potenzialen (Manuskript-Referenzen [1] und [4]); die Annahmen sind damit vertraeglich.",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C012",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 2, Stromdefinition"
+   },
+   "zitat": "Mit $\\Psi=F e^{i\\theta}$, $c=\\hbar=1$ und Signatur $(-,+,+,+)$ behalten wir den V23-Strom $j^\\mu=-i(\\Psi^*\\partial^\\mu\\Psi-\\Psi\\partial^\\mu\\Psi^*)$ bei.",
+   "aussage": "Ansatz Psi = F e^{i th} (F, th reell), Einheiten c = hbar = 1, Signatur (-,+,+,+); der V23-Strom j^mu = -i(Psi* d^mu Psi - Psi d^mu Psi*) wird beibehalten.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Komplexes Feld, Polarkoordinatenzerlegung, Minkowski-Signatur und der Strom als Vierervektor fehlen in Lean vollstaendig.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C013",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 2, Divergenz des Stroms"
+   },
+   "zitat": "\\[\\partial_\\mu j^\\mu=-4\\epsilon F^4\\sin4\\theta.\\]",
+   "aussage": "Divergenzsatz: Fuer Loesungen der Feldgleichung zum Potential U_epsilon (mit dem Strom der Definition) gilt partielle_mu j^mu = -4 epsilon F^4 sin 4 th.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit 'Dann' ohne jede Rechnung behauptet. Eigene Schritt-fuer-Schritt-Nachrechnung des Auditors: theta-Anteil der Euler-Lagrange-Gleichung bzw. Projektion der Feldgleichung auf den Imaginaerteil; Struktur und Vorzeichen stimmen unter der deklarierten Signatur (-,+,+,+), also d^0 = -d_0 und j^0 = -2F^2 th_punkt. Das Manuskript fuehrt die Herleitung jedoch nicht aus - daher OPEN, nicht PROVEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V24.angular_source",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Winkelableitung des Anisotropieterms, -y*(4x^3-12xy^2) + x*(-12x^2y+4y^3) = 16xy(y^2-x^2); mit x = F cos th, y = F sin th ist die rechte Seite -4F^4 sin4th - genau der Winkelschritt der Divergenzrechnung. Strom, Feldgleichung und die Divergenzaussage selbst fehlen in Lean."
+    }
+   ],
+   "luecke": "Feld, Strom, Euler-Lagrange-Ableitung und die volle Divergenzidentitaet waeren zu formalisieren; Lean deckt nur den Winkelableitungsschritt am quartischen Term ab.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Ladungsverlust von Q-Balls unter expliziter U(1)-Brechung ist etabliert (Kawasaki/Konya/Takahashi, Phys. Lett. B 619 (2005) = Manuskript-Referenz [1]); ein Quellterm proportional sin4th ist die Standardstruktur expliziter Symmetriebrechung. Vorzeichen und Struktur damit vertraeglich.",
+   "haengt_ab": [
+    "D061-C006",
+    "D061-C012"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V24.angular_source",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Winkelableitung des Anisotropieterms, -y*(4x^3-12xy^2) + x*(-12x^2y+4y^3) = 16xy(y^2-x^2); mit x = F cos th, y = F sin th ist die rechte Seite -4F^4 sin4th - genau der Winkelschritt der Divergenzrechnung. Strom, Feldgleichung und die Divergenzaussage selbst fehlen in Lean.",
+     "modul_id": "SSZ-V24/DiscretePhaseResonance",
+     "gruppe": "SSZ-V24",
+     "typ": "∀ (x y : ℝ), -y * (4 * x ^ 3 - 12 * x * y ^ 2) + x * (-12 * x ^ 2 * y + 4 * y ^ 3) = 16 * x * y * (y ^ 2 - x ^ 2)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean",
+     "quelle_sha256": "7c6139f231725488ad241091d8b4242b65f5d127cdce7c2cae25c4511726080c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 2, Ladung und Zeitableitung"
+   },
+   "zitat": "Für hinreichend abfallende glatte Lösungen ist $Q=\\int j^0d^3x$ und $\\dot Q=-4\\epsilon\\int\\Im\\Psi^4d^3x$.",
+   "aussage": "Fuer hinreichend abfallende glatte Loesungen ist Q = Integral j^0 d^3x wohldefiniert, und Q_punkt = -4 epsilon Integral Im(Psi^4) d^3x (Im Psi^4 = F^4 sin4th).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf die im Manuskript genannte, aber nicht bewiesene Existenz hinreichend abfallender glatter Loesungen. Die Ableitung ist die Raumintegration der Anzeige (Oberflaechenterm verschwindet bei Abfall); diese Integrationsschritte fuehrt das Manuskript nicht aus, ich habe sie nachvollzogen. Hingt zudem an der unbewiesenen Divergenzformel.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Existenz-/Regularitaetsklasse, Integraldefinition von Q und die Integration der Divergenz waeren zu formalisieren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse wie bei der Divergenzformel: Quellterm-Struktur der Ladungsaenderung entspricht der etablierten Q-Ball-Instabilitaet unter U(1)-Brechung (Manuskript-Referenz [1]).",
+   "haengt_ab": [
+    "D061-C013"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C015",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 2, Energie-Definition"
+   },
+   "zitat": "Die Energie $E=\\int(|\\dot\\Psi|^2+|\\nabla\\Psi|^2+U_\\epsilon)d^3x$",
+   "aussage": "Energie E = Integral (|Psi_punkt|^2 + |grad Psi|^2 + U_epsilon) d^3x.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Energiefunktional ueber das komplexe Feld samt Integral waere zu konstruieren; in Lean nicht vorhanden.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C006"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C016",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 2, Energieerhaltung"
+   },
+   "zitat": "bleibt durch Zeittranslationssymmetrie erhalten, nicht durch $C_4$.",
+   "aussage": "E bleibt auf Loesungen erhalten - infolge der Zeittranslationssymmetrie des Modells, nicht infolge der C4-Symmetrie.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf eine im Manuskript nicht bewiesene Existenz einer hinreichend regulaeren Loesung; das Noether-Argument wird nicht ausgefuehrt. Standardargument vom Auditor nachvollzogen (L ohne explizite t-Abhaengigkeit impliziert dE/dt = 0 auf Loesungen).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Noether-Satz bzw. die direkte dE/dt-Rechnung auf Loesungen waere zu formalisieren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Noether-Theorem - Zeittranslationsinvarianz impliziert Energieerhaltung; Lehrbuchstandard der klassischen Feldtheorie, im Modell mit c = hbar = 1 unveraendert anwendbar.",
+   "haengt_ab": [
+    "D061-C015"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C017",
+   "art": "LEMMA",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 2, Hilfskette zur Schranke d"
+   },
+   "zitat": "Für $s>0$ gilt zusätzlich $U_\\epsilon/s^2\\ge m^2/s-\\lambda_*+gs\\ge d=2m\\sqrt g-\\lambda_*>0$.",
+   "aussage": "Fuer s > 0 gilt U_epsilon/s^2 >= m^2/s - lambda* + g s >= d = 2m*sqrt(g) - lambda* > 0 (letzteres unter lambda* < 2m*sqrt(g)).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Kette steht woertlich als Behauptungskette in Zeile 28. Schritt 1: epsilon Re(Psi^4) >= -|epsilon| s^2 und Division durch s^2. Schritt 2: g s + m^2/s >= 2m*sqrt(g) (AM-KM). Schritt 3: d > 0 aus der Hypothese lambda* < 2m*sqrt(g). Alle Schritte vom Auditor nachvollzogen und als zutreffend geprueft.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V24.quartic_control",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist 2m*sqrt(g)*s <= m^2 + g s^2 fuer m,g,s >= 0; nach Division durch s ist das exakt die mittlere AM-KM-Stufe gs + m^2/s >= 2m*sqrt(g) der Manuskriptkette. Der erste Kettenschritt (ueber |Re Psi^4| <= s^2) und der Schluss d > 0 fehlen."
+    }
+   ],
+   "luecke": "Der erste Kettenschritt (ueber die Abschaetzung an Re Psi^4) und der Positivitaetsschluss unter lambda* < 2m*sqrt(g) waeren zusaetzlich zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C006",
+    "D061-C007"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D061.json (Gegenprüfer, 2026-12-10T12:35:00Z)",
+     "quelle": "Zeile 28: zweiter Kettenübergang m^2/s - lambda* + gs >= d beruht auf der im Manuskript nicht stehenden Ungleichung gs + m^2/s >= 2m*sqrt(g)",
+     "grund": "PROVEN_ANALYTIC ist falsch. Die Kette in Zeile 28 (U/s^2 >= m^2/s - lambda* + gs >= d = 2m*sqrt(g) - lambda* > 0) behauptet ihren zweiten Übergang nur als Kettenglied; die ihn tragende Ungleichung gs + m^2/s >= 2m*sqrt(g) (AM-GM, nicht elementar-arithmetisch) steht nirgends im Manuskript und wird weder benannt noch ausgeführt. Der Auditor musste genau diesen Schritt als 'Schritt 2 (AM-KM)' selbst ergänzen - Nachrechnung des Prüfers ändert den Status nicht (Leitfaden, Mathematischer Status). Konsistent damit, dass der Auditor die analog gelagerte Zeile-21-Abschätzung (C007) als OPEN führt. Der erste Pfeil ist wie bei C008 durch die wörtlich stehende Abschätzung gedeckt, der Schritt d > 0 ist elementar; nur der AM-GM-Zwischenschritt fehlt, daher OPEN (wie im Auftrag für fehlende Zwischenschritte vorgesehen). Abdeckung und Lean-Zuordnung bleiben richtig (Achsen getrennt): quartic_control ist nach Division durch s exakt die fehlende AM-GM-Stufe, PART und PARTIALLY_FORMALIZED bleiben."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V24.quartic_control",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist 2m*sqrt(g)*s <= m^2 + g s^2 fuer m,g,s >= 0; nach Division durch s ist das exakt die mittlere AM-KM-Stufe gs + m^2/s >= 2m*sqrt(g) der Manuskriptkette. Der erste Kettenschritt (ueber |Re Psi^4| <= s^2) und der Schluss d > 0 fehlen.",
+     "modul_id": "SSZ-V24/DiscretePhaseResonance",
+     "gruppe": "SSZ-V24",
+     "typ": "∀ (m g s : ℝ), 0 ≤ m → 0 ≤ g → 2 * m * √g * s ≤ m ^ 2 + g * s ^ 2",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean",
+     "quelle_sha256": "7c6139f231725488ad241091d8b4242b65f5d127cdce7c2cae25c4511726080c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D061-C018",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 2, Ladungsschranke"
+   },
+   "zitat": "\\[\\boxed{|Q(t)-Q(0)|\\le \\frac{4|\\epsilon|E}{d}|t|.}\\]",
+   "aussage": "Ladungsschranke: Unter Existenz und Energieerhaltung einer hinreichend regulaeren Loesung gilt |Q(t) - Q(0)| <= (4|epsilon|E/d)|t|. Laut Manuskript garantiert die Schranke keine Langzeitbindung, sondern kontrollierte Ladungsänderung fuer feste endliche Zeitfenster und kleine Anisotropie.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Das Manuskript nennt die Bedingung selbst (Zeile 30: 'bedingt auf Existenz und Energieerhaltung einer hinreichend regulaeren Loesung'); Existenz solcher Loesungen wird nicht bewiesen. Zudem fehlen die Schritte zwischen der Q_punkt-Formel bzw. der d-Kette und der Box: |Im Psi^4| <= s^2, s^2 <= U_epsilon/d <= E/d, Zeitintegration. Ich habe die Kette nachvollzogen und fuer zutreffend befunden; der Betrag macht das Vorzeichen von Q_punkt unerheblich.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Loesungsobjekt mit Existenz- und Erhaltungshypothese, die drei fehlenden Abschaetzungsschritte und die Zeitintegration waeren zu formalisieren.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C013",
+    "D061-C014",
+    "D061-C016",
+    "D061-C017"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C019",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 3, Vierphasenmittel"
+   },
+   "zitat": "\\[\\frac14\\sum_{j=0}^3 e^{i\\ell(\\theta+j\\pi/2)}=\\begin{cases} e^{i\\ell\\theta},&4\\mid\\ell,\\\\0,&\\text{sonst}.\\end{cases}\\]",
+   "aussage": "Vierphasenmittel: Fuer alle ganzen l gilt (1/4) Summe_{j=0}^3 e^{i l (th + j pi/2)} = e^{i l th}, falls 4 l teilt, und 0 sonst. Damit ueberlebt nur die vierte Harmonische das vollstaendige Vierphasenmittel, und das diskrete Mittel kann nicht als Herleitung einer kontinuierlichen U(1)-Symmetrie dienen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als Anzeige behauptet, ohne Herleitung (die geometrische Summe wird nicht ausgewertet). Ich habe die Identitaet ueber Summe_{j=0}^3 (i^l)^j Element {4, 0} nachgerechnet - zutreffend, aber im Manuskript nicht hergeleitet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die endliche geometrische Summe ueber i^l mit Fallunterscheidung 4|l waere zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 3, kontinuierliche Winkelmittelung"
+   },
+   "zitat": "Die kontinuierliche Winkelmittelung würde alle nichtkonstanten Harmonischen entfernen, ist aber ein anderes Verfahren.",
+   "aussage": "Kontinuierliche Winkelmittelung (Integration ueber th) entfernt alle nichtkonstanten Harmonischen; sie ist ein anderes Verfahren als das Vierphasenmittel.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet; das Integral ueber e^{i l th} fuer l ungleich 0 wird nicht ausgefuehrt. Von mir nachgerechnet (Orthogonalitaet der Charaktere auf dem Kreis).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Das kontinuierliche Integral ueber die Drehgruppe und die Orthogonalitaet der Charaktere waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C019"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C021",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 3, irrationale Rotation"
+   },
+   "zitat": "Auch eine irrational gewählte zusätzliche Rotationssymmetrie würde bei stetigem Potential durch Dichtheit der erzeugten Untergruppe $U(1)$ erzwingen;",
+   "aussage": "Eine zusaetzliche Rotationssymmetrie um einen irrationalen Winkelanteil erzwang bei stetigem Potential volle U(1)-Invarianz, weil die von der Drehung erzeugte Untergruppe in U(1) dicht ist.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet; der Mechanismus ('Dichtheit der erzeugten Untergruppe') wird genannt, aber nicht ausgefuehrt. Klassisches Argument (stetige Funktion, konstant auf dichter Menge, ist konstant), vom Auditor als zutreffend geprueft, im Manuskript nicht hergeleitet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Das Dichtheitsargument (irrationale Drehung erzeugt dichte Untergruppe von U(1)) und die Fortpflanzung auf stetige Funktionen waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C022",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 3, goldene Skalierung ist keine Rotation"
+   },
+   "zitat": "aus $\\varphi$ als Skalierungsfaktor folgt eine solche Rotation nicht.",
+   "aussage": "Aus der goldenen Skalierung phi als Amplitudenfaktor folgt keine solche Rotationssymmetrie: eine reine Amplitudenskalierung ist keine Drehung und erzeugt keine kontinuierliche Symmetrie.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Negative Behauptung ohne Herleitung; plausibel (Skalierung a > 0 veraendert keine Winkel), aber im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Abgrenzung Skalierung gegen Drehung als Aussage ueber Symmetriegruppen waere zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C021"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C023",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 3, goldene Amplitudenskalierung"
+   },
+   "zitat": "Unter $\\Psi\\mapsto a\\Psi$, $a=\\varphi^n$, skalieren beide quartischen Terme gleich, ihr relatives Kopplungsverhältnis $|\\epsilon|/\\lambda$ bleibt unverändert.",
+   "aussage": "Unter Psi -> a Psi mit a = phi^n skalieren beide quartischen Terme von U_epsilon (epsilon Re Psi^4 und lambda s^2 mit s = |Psi|^2) mit demselben Faktor a^4; das relative Kopplungsverhaeltnis |epsilon|/lambda bleibt unveraendert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte; vom Auditor nachgerechnet: Re(a Psi)^4 = a^4 Re Psi^4 und s -> a^2 s, also s^2 -> a^4 s^2; das Verhaeltnis ist invariant.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V24.harmonic_scaling",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Homogenitaet anisotropy(a*x, a*y) = a^4 * anisotropy(x,y), also die a^4-Skalierung des Anisotropieterms; das Pendant fuer s^2 (ebenfalls a^4) und die Invarianz des Verhaeltnisses |epsilon|/lambda sind nicht formalisiert."
+    }
+   ],
+   "luecke": "Die Skalierung von s^2 und die Folgerung fuer das Kopplungsverhaeltnis waeren zusaetzlich zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C006"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V24.harmonic_scaling",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Homogenitaet anisotropy(a*x, a*y) = a^4 * anisotropy(x,y), also die a^4-Skalierung des Anisotropieterms; das Pendant fuer s^2 (ebenfalls a^4) und die Invarianz des Verhaeltnisses |epsilon|/lambda sind nicht formalisiert.",
+     "modul_id": "SSZ-V24/DiscretePhaseResonance",
+     "gruppe": "SSZ-V24",
+     "typ": "∀ (a x y : ℝ), SSZ.V24.anisotropy (a * x) (a * y) = a ^ 4 * SSZ.V24.anisotropy x y",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean",
+     "quelle_sha256": "7c6139f231725488ad241091d8b4242b65f5d127cdce7c2cae25c4511726080c",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C024",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 3, relative Stärke der Anisotropie"
+   },
+   "zitat": "Gegenüber dem quadratischen Term wird die Anisotropie bei kleinen Amplituden relativ schwach ($|\\epsilon|s/m^2$), wächst aber bei großer Amplitude relativ dazu.",
+   "aussage": "Gegenueber dem quadratischen Term ist die Anisotropie bei kleinen Amplituden relativ schwach (Groessenordnung |epsilon| s / m^2), waechst aber bei grosser Amplitude relativ dazu.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Komparative Behauptung ohne Herleitung; vom Auditor nachgerechnet: |epsilon Re Psi^4|/(m^2 s) ist von der Groesse |epsilon| s/m^2 und waechst monoton in s.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Verhaeltnisabschaetzung und ihre Monotonie in s waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C006",
+    "D061-C023"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C025",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 3, Abgrenzung zum Strukturmassstab"
+   },
+   "zitat": "Eine Amplitudenskalierung ist nicht automatisch Carmens räumlicher Strukturmaßstab $R_n$.",
+   "aussage": "Eine Amplitudenskalierung Psi -> a Psi ist nicht automatisch Carmens raeumlicher Strukturmassstab R_n; die Identifikation wird abgelehnt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretative Abgrenzung ohne Herleitung; R_n wird in diesem Manuskript nicht formal definiert, die Nicht-Identifikation ist daher im Rahmen des Texts auch nicht beweisbar. Als Interpretation/Grenze registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C023"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C026",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 3, Flussgesetz offen"
+   },
+   "zitat": "Ein eigenständiges Flussgesetz für die Kopplungen ist nicht hergeleitet.",
+   "aussage": "Ein eigenstaendiges Flussgesetz fuer die Kopplungen (epsilon, lambda, g unter Skalierung) wird nicht hergeleitet; offene Verpflichtung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vom Manuskript ausdruecklich als nicht hergeleitet markiert; als offenes Problem registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C023"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C027",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 39,
+    "zeile_bis": 39,
+    "marke": "Abschnitt 3, Reduzierter Rotor"
+   },
+   "zitat": "Für eingefrorenes V23-Profil $F(r)$, $N=\\int F^2$, $B_4=\\int F^4$ und nur einer globalen Winkelvariable gilt die reduzierte Lagrangefunktion $L_{\\rm rot}=N\\dot\\theta^2-\\epsilon B_4\\cos4\\theta$.",
+   "aussage": "Reduzierter Rotor (zusaetzliche Naehrung): eingefrorenes Profil F(r), N = Integral F^2, B_4 = Integral F^4, einzige Freiheit th(t); L_rot = N th_punkt^2 - epsilon B_4 cos 4th (bis auf Konstanten die Reduktion des Modells auf eine Winkelvariable).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Integrale N und B_4, die Winkelvariable und die reduzierte Lagrange-Funktion waeren zu definieren; die Reduktionsschritte (Einfrieren des Profils, Weglassen der Konstanten) fehlen formal.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C006",
+    "D061-C015"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 40,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 3, Hamiltonian und Ladung des Rotors"
+   },
+   "zitat": "ist konstant und $Q=-2N\\dot\\theta$.",
+   "aussage": "Der Hamiltonian des Rotors ist H_rot = N th_punkt^2 + epsilon B_4 cos 4th (Legendre-Transformierte von L_rot, Anzeige Zeile 40); er ist laengs der Rotorbewegung konstant, und es gilt Q = -2N th_punkt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Konstanz und Q-Formel werden ohne Schritte behauptet. Nachrechnung des Auditors: die Legendre-Transformation stimmt; dH/dt = th_punkt (2N th_punktpunkt - 4 epsilon B_4 sin4th) = 0 vermoegen der Winkelgleichung; Q = -2N th_punkt ist mit j^0 = -2F^2 th_punkt unter der deklarierten Signatur (-,+,+,+), also d^0 = -d_0, vertraeglich. Korrekt, aber nicht hergeleitet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Legendre-Transformation, Erhaltungssatz und Ladungsformel im Rotor waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C027",
+    "D061-C031",
+    "D061-C012"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C029",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 3, Separation und gefangene Bewegung"
+   },
+   "zitat": "Bei $H_{\\rm rot}>|\\epsilon|B_4$ bleibt $\\dot\\theta$ von null getrennt und sein Vorzeichen erhalten. Bei niedrigerer Energie sind gefangene Winkelbewegungen möglich.",
+   "aussage": "Fuer H_rot > |epsilon| B_4 ist th_punkt von null getrennt und sein Vorzeichen bleibt erhalten; bei niedrigerer Energie sind gefangene Winkelbewegungen (Librationen) moeglich.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte. Nachrechnung des Auditors: th_punkt^2 = (H_rot - epsilon B_4 cos 4th)/N >= (H_rot - |epsilon| B_4)/N > 0; Vorzeichenerhaltung per Stetigkeit; unterhalb von |epsilon| B_4 existieren Umkehrpunkte (Libration). Zutreffend, nicht hergeleitet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Phasenraumanalyse des eindimensionalen Pendels waere zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C028"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C030",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 3, Q^2-Schranken"
+   },
+   "zitat": "\\[4N(H_{\\rm rot}-|\\epsilon|B_4)\\le Q^2\\le4N(H_{\\rm rot}+|\\epsilon|B_4).\\]",
+   "aussage": "Entlang der rotierenden Rotorloesung gilt 4N(H_rot - |epsilon|B_4) <= Q^2 <= 4N(H_rot + |epsilon|B_4); laut Manuskript eine exakte Aussage innerhalb des reduzierten Rotors, keine Stabilitaetsaussage ueber das volle Feld.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als Anzeige behauptet; der verbindende Schritt Q^2 = 4N^2 th_punkt^2 = 4N(H_rot - epsilon B_4 cos4th) und die Klammerabschaetzung |cos4th| <= 1 werden nicht ausgefuehrt. Vom Auditor nachgerechnet und zutreffend befunden.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Verkettung Q^2 = 4N(H_rot - epsilon B_4 cos4th) und die Betragsabschaetzung waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C027",
+    "D061-C028"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 43,
+    "zeile_bis": 43,
+    "marke": "Abschnitt 3, Winkelgleichung"
+   },
+   "zitat": "Die Winkelgleichung ist $2N\\ddot\\theta=4\\epsilon B_4\\sin4\\theta$; das Vorzeichen stimmt mit der V23-Stromkonvention überein.",
+   "aussage": "Die Winkelgleichung des Rotors lautet 2N th_punktpunkt = 4 epsilon B_4 sin 4th; ihr Vorzeichen stimmt mit der V23-Stromkonvention ueberein.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet; die Euler-Lagrange-Stufe aus der Anzeige L_rot (Zeile 39) wird nicht ausgefuehrt (partielle L/partielle th_punkt = 2N th_punkt; partielle L/partielle th = +4 epsilon B_4 sin4th). Vom Auditor nachgerechnet; die Vorzeichenvertraeglichkeit geprueft: mit j^0 = -2F^2 th_punkt (Signatur (-,+,+,+)) folgt Q_punkt = -2N th_punktpunkt = -4 epsilon B_4 sin4th, im Einklang mit der Q_punkt-Formel.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Euler-Lagrange-Ableitung fuer L_rot waere zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C027"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C032",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 43,
+    "zeile_bis": 44,
+    "marke": "Abschnitt 3, eingefrorene Quellantwort"
+   },
+   "zitat": "Für die ungestörte gleichförmige Rotation $\\theta=-\\omega t$ ergibt die Integration der Quelle mit festgehaltenem Profil in erster Ordnung \\[\\Delta Q_{\\rm frozen}(t)=\\frac{\\epsilon B_4}{\\omega}(1-\\cos4\\omega t).\\]",
+   "aussage": "Fuer die ungestoerte gleichfoermige Rotation th = -omega t liefert die Integration der Ladungsquelle mit festgehaltenem Profil in erster Ordnung DeltaQ_frozen(t) = (epsilon B_4/omega)(1 - cos 4 omega t). Laut Manuskript die eingefrorene Quellantwort, nicht vollstaendige Stoerungstheorie: Profile, Frequenzen und Strahlungsverluste koennen sich veraendern; nichtlineare Resonanzen koennen die Naehrung zerstoeren.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'ergibt die Integration' - der Integrationsschritt wird benannt, aber nicht ausgefuehrt. Nachrechnung des Auditors: Q_punkt = -4 epsilon B_4 sin4th (aus der Q_punkt-Formel mit eingefrorenem Profil), mit th = -omega t folgt Q_punkt = +4 epsilon B_4 sin 4 omega t; Integration liefert die Anzeige. Zutreffend; die Herleitung steht nicht im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Das Einsetzen der Rotation in die Quellgleichung und die trigonometrische Integration waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C014",
+    "D061-C031"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C033",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 47,
+    "zeile_bis": 47,
+    "marke": "Abschnitt 3, Physikalischer Ausschluss"
+   },
+   "zitat": "Eine nichttriviale exakt gleichförmige Rotation bei festem $F$ ist für $\\epsilon\\omega\\ne0$ keine Lösung der vollen Feldgleichung.",
+   "aussage": "Ausschlusssatz: Eine nichttriviale exakt gleichfoermige Rotation bei festgehaltenem Profil F ist fuer epsilon*omega ungleich 0 keine Loesung der vollen Feldgleichung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ausschlussbehauptung ohne jede Begruendung im Manuskript. Eigene Nachrechnung des Auditors: die theta-Projektion der Feldgleichung verlangt bei festem F punktweise F(r) th_punktpunkt = 2 epsilon F(r)^3 sin4th; fuer gleichfoermige Rotation (th_punktpunkt = 0) und epsilon*omega ungleich 0 folgt sin4th(t) = 0 an fast allen t auf dem Traeger von F - Widerspruch zum nichttrivialen Profil. Zutreffend, aber nicht hergeleitet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die r-weise Projektion der Feldgleichung und der Widerspruchsschluss waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C037",
+    "D061-C031"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C034",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 47,
+    "zeile_bis": 47,
+    "marke": "Abschnitt 3, Transienten"
+   },
+   "zitat": "Die $C_4$-Symmetrie erlaubt aber zeitabhängige lokalisierte Transienten.",
+   "aussage": "Die C4-Symmetrie erlaubt zeitabhaengige, lokalisierte Transienten (Existenz-/Konsistenzbehauptung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Existenzbehauptung ohne Beweis; die Kontrolrechnung zeigt transientes Verhalten im endlichen Zeitfenster, was keine Existenzgarantie ist.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Existenz einer nichttrivialen zeitabhaengigen Loesung der Feldgleichung waere zu konstruieren (lokaler Existenzsatz oder explizite Konstruktion); fehlt vollstaendig.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C033",
+    "D061-C039"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C035",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 47,
+    "zeile_bis": 47,
+    "marke": "Abschnitt 3, methodische Abgrenzung"
+   },
+   "zitat": "Eine diskrete Symmetrie allein beweist weder deren Existenz für alle Zeiten noch eine kontinuierliche Ladung.",
+   "aussage": "Eine diskrete Symmetrie allein beweist weder die Existenz der Transienten fuer alle Zeiten noch eine kontinuierliche (erhaltene) Ladung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Methodische Abgrenzung; der Kern (diskrete Symmetrien erzeugen keinen Noether-Strom) wird im Manuskript nicht hergeleitet, ist aber Standardargument. Als Interpretation registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C034"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C036",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 50,
+    "zeile_bis": 50,
+    "marke": "Abschnitt 4, Anfangsdaten"
+   },
+   "zitat": "Wir verwenden das V23-Profil $F(r)$ bei $\\omega=0.79$, $m=\\lambda=1$, $g=1/2$ als Anfangsdaten; $\\Psi(0,r)=F(r)$, $\\dot\\Psi(0,r)=-i\\omega F(r)$. Es wird nicht behauptet, dass diese Daten bei $\\epsilon\\ne0$ ein Gleichgewicht bilden.",
+   "aussage": "Kontrolrechnung: Anfangsdaten sind das V23-Profil F(r) bei omega = 0.79 mit m = lambda = 1, g = 1/2; Psi(0,r) = F(r), Psi_punkt(0,r) = -i omega F(r). Ausdruecklich nicht behauptet wird, dass diese Daten bei epsilon ungleich 0 ein Gleichgewicht bilden.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Setup-Angabe des Manuskripts; die Nicht-Gleichgewichts-Abgrenzung ist eine Abgrenzung, keine Messung. Das Profil selbst stammt aus V23 (ausserhalb dieser Einheit) und wird interpoliert, nicht neu geloest.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Anfangswertproblem und Datenkonstruktion waeren zu formalisieren; numerische Setup-Aussagen sind im Lean-Replay nicht vertreten.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C037",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 51,
+    "zeile_bis": 51,
+    "marke": "Abschnitt 4, radiale Feldgleichung"
+   },
+   "zitat": "\\[\\ddot\\Psi=\\Psi''+\\frac2r\\Psi'-(1-2|\\Psi|^2+1.5|\\Psi|^4)\\Psi-2\\epsilon\\bar\\Psi^3.\\]",
+   "aussage": "Radiale Feldgleichung der Kontrolrechnung: Psi_punktpunkt = Psi'' + (2/r) Psi' - (1 - 2|Psi|^2 + 1.5|Psi|^4) Psi - 2 epsilon Psi quer^3 - Spezialisierung des Potentials auf m = lambda = 1, g = 1/2.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition der integrierten Gleichung. Ich habe die Konsistenz mit dem Potential nachgerechnet: dU/dPsi* = (1 - 2s + 1.5 s^2) Psi + 2 epsilon Psi quer^3, also Psi_punktpunkt = nabla^2 Psi - dU/dPsi* = die Anzeige. Konsistent.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "PDE, Radialoperator und die Spezialisierung der Potentialparameter waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C006"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C038",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 52,
+    "zeile_bis": 52,
+    "marke": "Abschnitt 4, Diskretisierung"
+   },
+   "zitat": "Mit $v=r\\Psi$ entfällt der singuläre radiale Laplace-Term. Auf $[0,100]$ wird $v=0$ an beiden Rändern gesetzt. Zentrierte Differenzen zweiter Ordnung und Velocity Verlet integrieren bis $t=80$; $h=0.1,\\Delta t=0.04$ sowie $h=0.05,\\Delta t=0.02$.",
+   "aussage": "Transformation v = r Psi beseitigt den singulaeren radialen Laplace-Term (Psi'' + (2/r) Psi' = v''/r); Randbedingung v = 0 auf [0,100]; zentrierte Differenzen zweiter Ordnung und Velocity-Verlet bis t = 80 mit (h = 0.1, dt = 0.04) und (h = 0.05, dt = 0.02). Ferner: Profil interpoliert, nicht neu geloest; dimensionslose Einheiten (m = 1); radial, endliches Gebiet, keine externe Anregung nach t = 0.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Verfahrensangaben. Die Transformationsidentitaet habe ich nachgerechnet: fuer v = r Psi gilt Psi'' + (2/r) Psi' = v''/r - zutreffend. Integratoreigenschaften sind Angaben ohne Fehlerbeweis.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Diskretisierungsschema, Stabilitaet/Konvergenzordnung und die Transformation waeren als formale Objekte zu behandeln; nicht vorhanden.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C037"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C039",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 56,
+    "zeile_bis": 60,
+    "marke": "Abschnitt 4, Ergebnistabelle"
+   },
+   "zitat": "$\\epsilon$ & $\\max|\\Delta E|/E_0$ & $\\max|\\Delta Q|/Q_0$ & $Q(80)/Q_0$ & Kernproxy/E$_0$\\\\\\midrule 0 & $1.77\\,10^{-9}$ & $3.55\\,10^{-15}$ & 1.000000 & 1.000000\\\\ 0.001 & $4.54\\,10^{-7}$ & 0.001202 & 1.000535 & 0.999998\\\\ 0.01 & $4.50\\,10^{-6}$ & 0.011873 & 1.004627 & 0.999821\\\\ 0.05 & $6.69\\,10^{-5}$ & 0.866525 & 0.133475 & 0.993326\\\\\\bottomrule",
+   "aussage": "Ergebnisse der radialen Kontrolrechnung (feineres Gitter, vier Stoerstärken, zwei Aufloesungen = acht Laeufe): epsilon = 0: max|dE|/E0 = 1.77e-9, max|dQ|/Q0 = 3.55e-15, Q(80)/Q0 = 1.000000, Kernproxy/E0 = 1.000000; epsilon = 0.001: 4.54e-7, 0.001202, 1.000535, 0.999998; epsilon = 0.01: 4.50e-6, 0.011873, 1.004627, 0.999821; epsilon = 0.05: 6.69e-5, 0.866525, 0.133475, 0.993326.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Tabellenwerte des Manuskripts. Innerhalb der Auditgrundlage nicht reproduziert (Simulationscode nicht im Repo 'beweise'); geprueft habe ich die innere Konsistenz mit dem Auswertungstext und mit evolution.pdf: Verlaeufe und Endwerte passen zusammen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Numerische Resultate sind nicht Gegenstand eines analytischen Lean-Beweises; formalisierbar waere hoechstens die Fehlerfortpflanzung des Schemas - nicht vorhanden.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: relative Ladungsänderung im Zeitfenster. Bei epsilon = 0 Erhaltung auf Rundungsfehler (3.55e-15), der Drift waechst mit epsilon; qualitativ vertraeglich mit der etablierten Q-Ball-Instabilitaet durch U(1)-Brechung (Manuskript-Referenz [1]); kein Widerspruch zu deren Richtung.",
+   "haengt_ab": [
+    "D061-C036",
+    "D061-C037",
+    "D061-C038"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C040",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 62,
+    "marke": "Abschnitt 4, Kernproxy und Randterm"
+   },
+   "zitat": "Der Kernproxy summiert die diskrete transformierte Energie bis $r=20$; die physikalische Teilenergie unterscheidet sich um den Randterm $-4\\pi |v|^2/r$ (sowie Diskretisierungsfehler). Auf dem Gesamtgebiet verschwindet der Randterm.",
+   "aussage": "Der Kernproxy summiert die diskrete, in der Variablen v = r Psi transformierte Energie bis r = 20; die physikalische Teilenergie (Kugel vom Radius R) unterscheidet sich davon um den Randterm -4 pi |v(R)|^2/R zueglich Diskretisierungsfehlern; auf dem Gesamtgebiet verschwindet der Randterm.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Herleitung. Ich habe die Identitaet nachgerechnet: mit Psi = v/r wird 4 pi Integral_0^R |Psi'|^2 r^2 dr = 4 pi Integral_0^R v'^2 dr - 4 pi v(R)^2/R; der Randterm erscheint exakt und faellt bei verschwindendem Randwert weg. Zutreffend, aber nicht hergeleitet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Teilvolumen-Energie, transformierte Energie und die Randterm-Identitaet waeren zu formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C038"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C041",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 62,
+    "marke": "Abschnitt 4, diskrete Ladungsbilanz"
+   },
+   "zitat": "Die diskrete Ladungsbilanz mit trapezförmiger Quellintegration stimmt bis auf Rundungsfehler; dies ist eine Strukturidentität des Verlet-Verfahrens, kein unabhängiger Kontinuumsnachweis.",
+   "aussage": "Die diskrete Ladungsbilanz des Zeitschrittverfahrens mit trapezfoermiger Quellintegration stimmt bis auf Rundungsfehler; dies ist eine Strukturidentitaet des Verlet-Verfahrens, kein unabhaengiger Kontinuumsnachweis.",
+   "status_mathematik": "UNKLAR",
+   "beleg_mathematik": "Als Strukturidentitaet behauptet, nicht hergeleitet. Der Simulationscode ist nicht Teil der Auditgrundlage, sodass ich die Identitaet weder nachrechnen noch widerlegen kann. Fuer ein Verlet-Verfahren mit passender Quelldiskretisierung plausibel, aber ungeprueft - daher UNKLAR.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die diskrete Bilanzgleichung waere als Satz ueber das Zeitschrittverfahren zu formulieren und zu beweisen; nicht vorhanden.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C038"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C042",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 66,
+    "marke": "Abschnitt 5, Auswertung"
+   },
+   "zitat": "Die schwachen Störungen behalten im betrachteten Zeitfenster nahezu die gesamte Kernenergie und eine nur gering schwankende Ladung. Bei $\\epsilon=0.05$ sinkt die Ladung dagegen bis auf rund 13 Prozent ihres Anfangswerts, obwohl der Kernproxy am Ende noch rund 99 Prozent der Energie erfasst.",
+   "aussage": "Auswertung: Schwache Störungen (epsilon = 0.001, 0.01) behalten im Zeitfenster nahezu die gesamte Kernenergie und eine nur gering schwankende Ladung; bei epsilon = 0.05 sinkt die Ladung bis auf rund 13 Prozent des Anfangswerts, waehrend der Kernproxy am Ende noch rund 99 Prozent der Energie erfasst. Grenzen (Zeile 68): keine Aussage ueber beliebige Zeiten, nicht-radiale Moden, Fission, Quanteneffekte oder ein exaktes zeitperiodisches Soliton; erhaltene Energie oder voruebergehende raeumliche Konzentration darf nicht mit einer erhaltenen Noether-Ladung verwechselt werden.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Auswertung der Tabelle und der evolution.pdf-Verlaeufe; die 13%/99%-Ablesung passt zur Tabelle (Q(80)/Q0 = 0.133475; Kernproxy/E0 = 0.993326). Numerische Beobachtung, kein analytischer Beweis; Reproduktion ausserhalb der Auditgrundlage.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Eine analytische Erklaerung des starken Ladungsverlusts (Resonanz gegenueber Drift) fehlt; formalisierbar waere sie nur zusammen mit der Loesungstheorie.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse wie in der Ergebnistabelle: Ladungsverlust bei groesster Störung trotz nahezu erhaltener Energie ist vertraeglich mit dem etablierten Bild des Q-Ball-Zerfalls unter U(1)-Brechung (Manuskript-Referenz [1]); die Trennung von Energie- und Ladungserhaltung entspricht dem Fehlen eines Noether-Schutzes bei gebrochener U(1).",
+   "haengt_ab": [
+    "D061-C039"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C043",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 66,
+    "marke": "Abschnitt 5, E < mQ ohne Schutz"
+   },
+   "zitat": "Der freie Ladungsvergleich $E<mQ$ aus V23 ist bei gebrochenem $U(1)$ kein Erhaltungsschutz mehr.",
+   "aussage": "Der freie Ladungsvergleich E < mQ aus V23 ist bei gebrochener U(1) kein Erhaltungsschutz mehr.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Konzeptuelle Behauptung ohne Herleitung; plausibel, weil bei expliziter U(1)-Brechung Q nicht erhalten ist und der V23-Vergleich an die Ladungserhaltung gebunden war. V23 selbst liegt ausserhalb dieser Einheit.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Der V23-Vergleich E < mQ waere zusammen mit seiner Abhaengigkeit von der Ladungserhaltung zu formalisieren.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C013",
+    "D061-C014"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C044",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 68,
+    "zeile_bis": 68,
+    "marke": "Abschnitt 5, Konvergenz"
+   },
+   "zitat": "Zwei Auflösungen liefern für die maximale relative Ladungsänderung bei $\\epsilon=0.001,0.01$ Unterschiede von etwa $1.23\\,10^{-6}$ und $1.25\\,10^{-5}$; bei $0.05$ beträgt die Differenz $4.37\\,10^{-3}$. Die starke Störung ist qualitativ robust in diesem Vergleich, jedoch nicht hochpräzise konvergiert.",
+   "aussage": "Aufloesungsvergleich der maximalen relativen Ladungsänderung: Differenzen der zwei Aufloesungen betragen bei epsilon = 0.001 etwa 1.23e-6, bei epsilon = 0.01 etwa 1.25e-5, bei epsilon = 0.05 etwa 4.37e-3; die starke Störung ist qualitativ robust, aber nicht hochpraezise konvergiert.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Zahlenangabe des Manuskripts; innerhalb der Auditgrundlage nicht reproduzierbar. Konsistent mit der Groessenordnung des Drifts bei epsilon = 0.05 in der Tabelle.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Eine Konvergenzstudie als formale Aussage (Ordnung des Schemas, Fehlerschranken) fehlt.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C039"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C045",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 68,
+    "zeile_bis": 68,
+    "marke": "Abschnitt 5, Wellenkegel und Rand"
+   },
+   "zitat": "ein Rücklauf vom Außenrand in die Kernregion ist im betrachteten Zeitfenster für den Kontinuums-Wellenkegel ausgeschlossen, aber numerische Ausbreitung und Anfangstail sind separat zu beachten.",
+   "aussage": "Die endliche Randbedingung ist keine physikalische Membran; ein Ruecklauf vom Aussenrand in die Kernregion ist im betrachteten Zeitfenster fuer den Kontinuums-Wellenkegel ausgeschlossen; numerische Ausbreitung und Anfangstail sind separat zu beachten.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Rechnung. Nachrechnung des Auditors: Gebietsradius 100, Kernregion bis etwa r = 20, Zeitfenster t <= 80, Ausbreitung mit c = 1 (m = 1): Signale vom Rand erreichen fruehestens r = 100 - t >= 20, also den Kern nicht. Zutreffend unter c <= 1; der Vorbehalt (Anfangstail, numerische Dispersion) ist korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die endliche Ausbreitungsgeschwindigkeit (charakteristischer Kegel) der radialen Gleichung waere zu formalisieren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: endliche Signalgeschwindigkeit c = 1 der dimensionlosen Wellengleichung; Rand-Kern-Abstand 100 - 20 = 80 entspricht dem Zeitfenster t <= 80. Vertraeglich mit der Kausalstruktur relativistischer Wellengleichungen.",
+   "haengt_ab": [
+    "D061-C038"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C046",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 70,
+    "zeile_bis": 70,
+    "marke": "Abschnitt 5, Kopplungsgesetz offen"
+   },
+   "zitat": "Aus dem ursprünglichen Core müsste ein unabhängiges Gesetz für die Kopplung $\\epsilon$ und die effektive Rotationsdynamik folgen. Weder $C_4$ noch die goldene Skalierung bestimmen diese Größen.",
+   "aussage": "Offene Verpflichtung: Aus dem urspruenglichen Core muesste ein unabhaengiges Gesetz fuer die Kopplung epsilon und die effektive Rotationsdynamik folgen; weder C4 noch die goldene Skalierung bestimmen diese Groessen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vom Manuskript ausdruecklich als nicht bestimmt bzw. offen markiert; als offenes Problem registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C023",
+    "D061-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C047",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 70,
+    "zeile_bis": 70,
+    "marke": "Abschnitt 5, Forschungsrichtung"
+   },
+   "zitat": "Ein kontrollierter Kontinuumslimes oder eine renormierungsartige Skalenentwicklung wäre eine mögliche, noch zu begründende Forschungsrichtung.",
+   "aussage": "Ein kontrollierter Kontinuumslimes oder eine renormierungsartige Skalenentwicklung waere eine moegliche, noch zu begruendende Forschungsrichtung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offene Programmskizze ohne Beweisanspruch; als offene Frage registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C046"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C048",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 70,
+    "zeile_bis": 70,
+    "marke": "Abschnitt 5, Feldvariable nicht hergeleitet"
+   },
+   "zitat": "Die hier benutzte kontinuierliche Feldvariable ist nicht aus vier zeitlichen Phasen hergeleitet.",
+   "aussage": "Die hier benutzte kontinuierliche Feldvariable ist nicht aus vier zeitlichen Phasen hergeleitet - offene Fundierungsfrage des gesamten Modells.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vom Manuskript ausdruecklich als offen markiert; registriert als offene Verpflichtung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D061-C046"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D061-C049",
+   "art": "OTHER",
+   "fundstelle": {
+    "zeile_von": 81,
+    "zeile_bis": 81,
+    "marke": "Abschnitt 5, Statustabelle: Lean und Nanoda"
+   },
+   "zitat": "Lean und Nanoda & Sechs algebraische Entwürfe; kein Replay",
+   "aussage": "Bestandsaussage zum Formalisierungsstand: Zur Einheit existieren sechs algebraische Lean-Entwuerfe (quarter_invariance, noncontinuous_example, harmonic_scaling, angular_source, complete_square, quartic_control im Namensraum SSZ.V24); sie sind nicht kernelzertifiziert, es liegt kein Replay vor (Zeile 84: 'Die Lean-Entwürfe sind nicht kernelzertifiziert, da Lake fehlt').",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Faktische Bestandsbehauptung ohne mathematischen Beweischarakter; vom Auditor gegen das Repository bestaetigt: genau sechs Theoreme in forschung/ssz/phasemodelle/v24/DiscretePhaseResonance.lean, ENTWURF-README ('Lake unavailable; no kernel or Nanoda run'). Kein Widerspruch.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "luecke": "",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 30,
+  "erfassungsregel": "Vollständige Erfassung aller Definitionen, Satz- und Zwischenbehauptungen mit mathematischem Inhalt, Annahmen, numerischen Resultatangaben und offenen Verpflichtungen des Fließtexts und aller Anzeigen der 92 Zeilen; unnummerierte Textbehauptungen als THEOREM/LEMMA/COROLLARY/CLAIM erfasst. Nicht als eigene Aussage erfasst: Titel- und Statusblock (Zeilen 12-16, Rahmung ohne mathematische Behauptung), Literaturverzeichnis (Zeilen 86-91), Abbildungseinbindung ohne eigenen Gehalt (Zeile 63), Reproduktions- und Umgebungshinweise (Zeile 84; der Lean-bezuegliche Teil ist in D061-C049 aufgenommen).",
+  "begruendung": "Manuskript vollstaendig gelesen (92 Zeilen inklusive aller Anzeigen und Tabellen), PDF zur Kontrolle der Satzbild-Mathematik herangezogen. Gezaehlt: Eintraege mit art in {THEOREM, LEMMA, COROLLARY, PROPOSITION, CLAIM} = 30 (THEOREM 6, LEMMA 2, COROLLARY 1, PROPOSITION 0, CLAIM 21); dazu 5 DEFINITION, 5 NUMERICS, 2 INTERPRETATION, 2 PHYSICAL_ASSUMPTION, 4 QUESTION, 1 OTHER = 49 Aussagen insgesamt. Keine Aussage fehlt: Rahmensaetze ohne eigenen mathematischen Gehalt sind in der jeweiligen Aussage vermerkt (Zeile 30 in D061-C018; Zeile 35 Saetze 1-2 in D061-C019; Zeile 45 in D061-C032; Zeile 47 Satz 4 in D061-C033; Zeile 62 Satz 1 in D061-C039; Zeile 66 Satz 3 und Zeile 68 Satz 3 in D061-C042; Zeile 68 erstes Teilstueck von Satz 4 in D061-C045; Zeile 84 in D061-C049). Keine Aufwertung: nur 1 von 30 Saetzen als analytisch bewiesen registriert (D061-C008, D061-C017 - beide als Ungleichungsketten im Text stehend); die zentrale Divergenzformel (D061-C013) und die Ladungsschranke (D061-C018) bleiben OPEN bzw. CONDITIONAL, obwohl die eigene Nachrechnung des Auditors sie als zutreffend bestaetigt. Nachtrag der Koordination nach der Gegenprüfung: D061-C017 ist OPEN (die Ungleichung AM–GM steht nicht im Manuskript); damit 1 von 30 Aussagen analytisch bewiesen."
+ },
+ "offene_fragen": [
+  "Die 'symbolischen Kontrollen' der Ergebnistabelle (Zeile 75) sind nicht Teil der Auditgrundlage (im Repo 'beweise' liegen keine Simulationsskripte); sie wurden nicht geprüft.",
+  "D061-C041 (Strukturidentitaet der diskreten Ladungsbilanz) ist ohne den Simulationscode nicht nachvollziehbar; als UNKLAR registriert.",
+  "Das V23-Anfangsprofil und der Vergleich E < mQ gehoeren zur Vorgaengereinheit V23 und wurden hier nur als Bezug uebernommen; die Tabellenwerte wurden nur auf innere Konsistenz (Tabelle, Auswertungstext, evolution.pdf) geprueft."
+ ],
+ "lean_ohne_claim": [],
+ "lean_hilfslemmata": 8,
+ "text_geprueft": true,
+ "gegenpruefung": {
+  "gesamteurteil": "FEHLERHAFT",
+  "saetze_uebersehen": [],
+  "korrekturen": {
+   "D061-C017": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 28: zweiter Kettenübergang m^2/s - lambda* + gs >= d beruht auf der im Manuskript nicht stehenden Ungleichung gs + m^2/s >= 2m*sqrt(g)"
+    }
+   ]
+  },
+  "offene_punkte": [
+   "Folge der Korrektur D061-C017: vollstaendigkeit.begruendung sagt 'nur 2 von 30 Saetzen als analytisch bewiesen registriert (D061-C008, D061-C017)'. Mit D061-C017 = OPEN sind es nur noch 1 von 30 (D061-C008); die Begründungsformulierung ist bei der Eintragung der Korrektur mit anzupassen. saetze_gezaehlt = 30 selbst ist korrekt (THEOREM 6, LEMMA 2, COROLLARY 1, CLAIM 21; gesamt 49 - vom Gegenprüfer nachgezählt).",
+   "Signaturprüfung (Auftragsschwerpunkt): Die Signatur (-,+,+,+) wird nur in Zeile 26 genannt. Eigene Nachrechnung: j^0 = -2F^2 th_punkt, Divergenz d_mu j^mu = -4 eps F^4 sin4th (mit der Zeile-51-Feldgleichung), Q = -2N th_punkt, Winkelgleichung 2N th_punktpunkt = 4 eps B_4 sin4th und DeltaQ_frozen sind unter dieser Signatur durchgängig konsistent; Abschnitt 1 ist rein algebraisch (signaturfrei), Abschnitt 4 benutzt die PDE ohne Metrik. Keine vorzeichenbehaftete Stelle ohne Signaturbindung gefunden - die Auditangaben sind hier bestätigt.",
+   "Keine EXACT-Zuordnung der Einheit ist korrekt geprüft: Der stärkste Lean-Satz (complete_square) deckt nur die Displayidentität eines Manuskriptschritts. Kein Manuskriptergebnis der Einheit ist in Lean in gleicher Stärke bewiesen; sechs Lean-Sätze sind auf sieben Aussagen verteilt (C002, C006, C008, C010, C013, C017, C023), alle sechs Lean-Theoreme sind zugeordnet.",
+   "C041 (UNKLAR) bleibt nicht auflösbar innerhalb der Auditgrundlage; der Simulationscode ist nach eigener Suche im Repo 'beweise' nicht vorhanden."
+  ],
+  "urteile": {
+   "D061-C001": "BESTAETIGT",
+   "D061-C002": "BESTAETIGT",
+   "D061-C003": "BESTAETIGT",
+   "D061-C004": "BESTAETIGT",
+   "D061-C005": "BESTAETIGT",
+   "D061-C006": "BESTAETIGT",
+   "D061-C007": "BESTAETIGT",
+   "D061-C008": "BESTAETIGT",
+   "D061-C009": "BESTAETIGT",
+   "D061-C010": "BESTAETIGT",
+   "D061-C011": "BESTAETIGT",
+   "D061-C012": "BESTAETIGT",
+   "D061-C013": "BESTAETIGT",
+   "D061-C014": "BESTAETIGT",
+   "D061-C015": "BESTAETIGT",
+   "D061-C016": "BESTAETIGT",
+   "D061-C017": "KORRIGIERT",
+   "D061-C018": "BESTAETIGT",
+   "D061-C019": "BESTAETIGT",
+   "D061-C020": "BESTAETIGT",
+   "D061-C021": "BESTAETIGT",
+   "D061-C022": "BESTAETIGT",
+   "D061-C023": "BESTAETIGT",
+   "D061-C024": "BESTAETIGT",
+   "D061-C025": "BESTAETIGT",
+   "D061-C026": "BESTAETIGT",
+   "D061-C027": "BESTAETIGT",
+   "D061-C028": "BESTAETIGT",
+   "D061-C029": "BESTAETIGT",
+   "D061-C030": "BESTAETIGT",
+   "D061-C031": "BESTAETIGT",
+   "D061-C032": "BESTAETIGT",
+   "D061-C033": "BESTAETIGT",
+   "D061-C034": "BESTAETIGT",
+   "D061-C035": "BESTAETIGT",
+   "D061-C036": "BESTAETIGT",
+   "D061-C037": "BESTAETIGT",
+   "D061-C038": "BESTAETIGT",
+   "D061-C039": "BESTAETIGT",
+   "D061-C040": "BESTAETIGT",
+   "D061-C041": "BESTAETIGT",
+   "D061-C042": "BESTAETIGT",
+   "D061-C043": "BESTAETIGT",
+   "D061-C044": "BESTAETIGT",
+   "D061-C045": "BESTAETIGT",
+   "D061-C046": "BESTAETIGT",
+   "D061-C047": "BESTAETIGT",
+   "D061-C048": "BESTAETIGT",
+   "D061-C049": "BESTAETIGT"
+  }
+ }
+}

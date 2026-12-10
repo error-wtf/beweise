@@ -1,0 +1,1799 @@
+{
+ "schema_version": 1,
+ "einheit": "D058",
+ "titel": "V22 – Resonance Confinement Phase Dynamics (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_V22/manuscript.tex",
+  "sha256": "19a898089cef0dd9f4e33c609a69b6e2bbb6d424d9473bdfb54f18dc00d892d3"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T12:00:00Z",
+  "bemerkung": "Strikte Leitfadenanwendung: gilt/folgt/ergibt ohne ausgeführte Schritte wurde nie PROVEN_ANALYTIC gesetzt; PROVEN_ANALYTIC nur, wo die entscheidenden Identitäten oder Schritte im Text stehen (beziehungsweise die Aussage selbst eine im Text ausgewiesene, vom Auditor nachgerechnete Identität ist) und die Restmontage mechanisch ist. Das Manuskript benutzt keine Satz-Umgebungen; alle Behauptungen stehen im Fließtext und sind als CLAIM beziehungsweise COROLLARY erfasst."
+ },
+ "claims": [
+  {
+   "id": "D058-C001",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Status-Absatz"
+   },
+   "zitat": "Wir trennen interne Modenstabilität, räumliche Bindung und die noch fehlende Ableitung aus dem ursprünglichen Core.",
+   "aussage": "Programmatische Abgrenzung des Manuskripts: interne Modenstabilität, räumliche Bindung und die Ableitung aus dem ursprünglichen Core werden als getrennte Probleme behandelt; die Ableitung aus dem ursprünglichen Core wird ausdrücklich als noch fehlend erklärt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Status- und Offenheitserklärung ohne Beweis; die als fehlend erklärte Ableitung wird im Manuskript nicht unternommen.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C002",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "Abschnitt 1, Satz 1 (Definitionen)"
+   },
+   "zitat": "Sei $A$ die zyklische Permutation der vier Phasen, $P_0=J_4/4$ und $P=I_4-P_0$.",
+   "aussage": "Definitionen: A ist die zyklische Permutation der vier Phasen (4-Zyklus-Permutationsmatrix), P_0 = J_4/4 der Gleichverteilungsprojektor, P = I_4 - P_0 das Komplement; der Zustandsraum der internen Dynamik ist P R^4.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festsetzung, kein Beweis nötig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "luecke": "Lean müsste 4x4-Matrizen, die zyklische Permutationsmatrix, J_4 und die Projektoren P_0, P definieren; in PhaseBinding.lean nicht vorhanden.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "Abschnitt 1, Satz 2 (Klassifikation)"
+   },
+   "zitat": "Eine reelle symmetrische Matrix, die mit $A$ kommutiert, hat die Form $K=\\operatorname{circ}(a,b,d,b)$.",
+   "aussage": "Klassifikation: Jede reelle symmetrische 4x4-Matrix K, die mit der zyklischen Permutation A kommutiert, ist eine symmetrische zirkulante Matrix der Form K = circ(a,b,d,b) mit drei freien reellen Parametern a, b, d.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweisschritte behauptet. Vom Auditor als wahr nachgerechnet: der Kommutant des 4-Zyklus ist genau die Algebra der zirkulanten Matrizen, und Symmetrie erzwingt dort d-Parameter gleich b, also circ(a,b,d,b); der Kommutantenschritt wird im Text nicht ausgeführt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C002"
+   ],
+   "luecke": "Formalisierung: Permutationsmatrix A, zirkulante Matrizen, Nachweis, dass Kommutation mit A genau die Zirkulanten ergibt, und dass Symmetrie b = d erzwingt; in Lean nicht vorhanden.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C004",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "Abschnitt 1, Satz 3"
+   },
+   "zitat": "Die Forderung $K\\mathbf1=0$ ergibt $a+2b+d=0$.",
+   "aussage": "Für K = circ(a,b,d,b) ist die Bedingung K·1 = 0 (Spurfreiheit im Einsvektor) der linearen Bedingung a + 2b + d = 0 äquivalent; das Manuskript behauptet die Implikation K·1 = 0 ergibt a+2b+d = 0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Unmittelbare Rechnung (Zeilensumme a+2b+d), im Text ohne ausgeführte Schritte; vom Auditor nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C002",
+    "D058-C003"
+   ],
+   "luecke": "Matrix-Vektor-Rechnung an der zirkulanten Form in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C005",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "Abschnitt 1, Satz 4 (Eigenwerte)"
+   },
+   "zitat": "Auf den Quadraturen $f,g$ aus V18 wirkt $K$ mit Eigenwert $a-d$, auf der Alternanz $h$ mit $a-2b+d$.",
+   "aussage": "Auf den Quadraturvektoren f, g aus V18 wirkt K = circ(a,b,d,b) mit dem Eigenwert a-d; auf der Alternanz h mit dem Eigenwert a-2b+d.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ergebnis ohne Rechnung behauptet; f, g, h werden nicht lokal definiert, sondern aus V18 übernommen. Vom Auditor an der Zirkulantenstruktur nachgerechnet: zum Eigenvektor (1,i,-1,-i) gehört der Eigenwert a-d, zu (1,-1,1,-1) gehört a-2b+d; gültig unter der (hier nicht beweisbaren) Annahme, dass f, g, h diese Zirkulanten-Eigenvektoren sind.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C002",
+    "D058-C003"
+   ],
+   "luecke": "Definitionen von f, g, h (aus V18) und Eigenwertnachweis für zirkulante Matrizen in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C006",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Anzeige (Definitionen)"
+   },
+   "zitat": "P_{fg}=(ff^T+gg^T)/2,\\quad P_h=hh^T/4",
+   "aussage": "Definition der Projektoren P_fg = (ff^T + gg^T)/2 (auf die Spanne der Quadraturen f, g) und P_h = hh^T/4 (auf die Alternanz h).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festsetzung, kein Beweis nötig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C002"
+   ],
+   "luecke": "Vektoren f, g, h und die beiden Projektoren in Lean definieren; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Anzeige (Äquivalenz)"
+   },
+   "zitat": "K=\\alpha P_{fg}+\\delta P_h,\\quad P_{fg}=(ff^T+gg^T)/2,\\quad P_h=hh^T/4",
+   "aussage": "Äquivalenz: Die Familie der reellen symmetrischen Matrizen mit A-Kommutation und K·1 = 0 ist genau die Familie K = alpha·P_fg + delta·P_h mit freien reellen alpha, delta (alpha = a-d, delta = a-2b+d); die Zuordnung der Parameter ist bijektiv.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit Äquivalent behauptet, ohne Herleitung. Vom Auditor nachgerechnet: mit d = -a-2b gilt alpha = a-d = 2(a+b) und delta = a-2b+d = -4b; umgekehrt b = -delta/4 und a = alpha/2 - b, also Bijektivität; P_fg und P_h zerlegen den Einsenvektor-Orthogonalraum in Quadratur- und Alternanzteil.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C003",
+    "D058-C004",
+    "D058-C005",
+    "D058-C006"
+   ],
+   "luecke": "Zirkulantenparametrisierung, beide Projektoren und die Bijektivität der Parameterzuordnung in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Satz 5 (Energieerhaltung)"
+   },
+   "zitat": "Für $\\ddot q=-Kq$ auf $P\\mathbb R^4$ und $H=(|\\dot q|^2+q^TKq)/2$ gilt $\\dot H=0$.",
+   "aussage": "Für die Bewegungsgleichung qddot = -Kq auf P R^4 und die Energie H = (|qdot|^2 + q^T K q)/2 gilt Hdot = 0 (Energieerhaltung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "gilt ohne ausgeführte Rechnung; vom Auditor nachgerechnet: Hdot = qdot^T (qddot + Kq) = 0 für symmetrisches K. Der Schritt steht nicht im Text, daher nicht PROVEN_ANALYTIC.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V22.mode_energy_rate",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die skalare Auslöschung v*(-k*q) + k*q*v = 0 für beliebige reelle q, v, k - genau der Kreuzterm-Abbruch in d/dt (q^T K q)/2. Die Manuskriptaussage ist die Energieerhaltung für das vierdimensionale System mit K = alpha P_fg + delta P_h; der Lean-Satz ist nur der eindimensionale Spezialfall dieses einen Rechenschritts, nicht die Aussage selbst."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C007"
+   ],
+   "luecke": "Lean müsste q, qdot in R^4 (bzw. auf P R^4), ein symmetrisches K mit K·1 = 0 und H definieren und Hdot = qdot^T (qddot + Kq) = 0 für alle Lösungen von qddot = -Kq beweisen.",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V22.mode_energy_rate",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die skalare Auslöschung v*(-k*q) + k*q*v = 0 für beliebige reelle q, v, k - genau der Kreuzterm-Abbruch in d/dt (q^T K q)/2. Die Manuskriptaussage ist die Energieerhaltung für das vierdimensionale System mit K = alpha P_fg + delta P_h; der Lean-Satz ist nur der eindimensionale Spezialfall dieses einen Rechenschritts, nicht die Aussage selbst.",
+     "modul_id": "SSZ-V22/PhaseBinding",
+     "gruppe": "SSZ-V22",
+     "typ": "∀ (q v k : ℝ), v * (-k * q) + k * q * v = 0",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v22/PhaseBinding.lean",
+     "quelle_sha256": "e42fc7afbea007e25589a1bf66696a288eec999fe5050cd441469ebab722a234",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C009",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Satz 6"
+   },
+   "zitat": "Strikte positive Definitheit ($\\alpha,\\delta>0$) liefert beschränkte Oszillationen.",
+   "aussage": "Strikte positive Definitheit der Rückstellkraft (alpha > 0, delta > 0) liefert beschränkte Oszillationen der Lösungen von qddot = -Kq.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; das Standardargument ( positiv definite Energieform erzwingt kompakte, also beschränkte Niveaumengen) wird nicht ausgeführt. Vom Auditor als korrekt nachgerechnet, aber kein Beweis im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C007",
+    "D058-C008"
+   ],
+   "luecke": "Definitheit von alpha P_fg + delta P_h auf P R^4, Energieabschätzung und Beschränktheit der Lösungen in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Satz 7"
+   },
+   "zitat": "Negative Eigenwerte liefern exponentielle Instabilität, Nullmoden erlauben lineares Wachstum.",
+   "aussage": "Negative Eigenwerte von K liefern exponentiell wachsende (instabile) Lösungen; Nullmoden (Eigenwert null) erlauben linear wachsende Lösungen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Rechnung behauptet; das Standardverhalten linearer ODEs (e^{lambda t} beziehungsweise a·t) wird nicht ausgeführt. Vom Auditor nachgerechnet und korrekt befunden, aber ohne Schritte im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C007"
+   ],
+   "luecke": "Lösungsformen der linearen ODE für negative Eigenwerte und Nullmoden in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C011",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Kernaussage"
+   },
+   "zitat": "Der Zyklus fixiert weder die Vorzeichen noch die Frequenzen.",
+   "aussage": "Hauptbehauptung von Abschnitt 1: Der zyklische Phasenzyklus (bedingungsgemäße A-Kommutation) legt weder die Vorzeichen noch die Werte der Rückstellparameter alpha, delta und damit weder Stabilitätstyp noch Frequenzen fest.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Die Klassifikation (D058-C003) und die Äquivalenzzerlegung (D058-C007) werden im Manuskript behauptet, aber nicht bewiesen; unter ihnen ist die Folgerung unmittelbar, weil (alpha, delta) ganz R^2 durchläuft.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C003",
+    "D058-C007"
+   ],
+   "luecke": "Klassifikation und Parametrisierung müssten formalisiert sein; dann wäre die Nichtfestgelegtheit von Vorzeichen und Frequenzen als Aussage über die freien Parameter beweisbar.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C012",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Satz 9"
+   },
+   "zitat": "Volle Permutationssymmetrie erzwingt $\\alpha=\\delta$, nicht deren Wert.",
+   "aussage": "Volle Permutationssymmetrie (Kommutation mit der vollen S_4 statt nur mit A) erzwingt alpha = delta, legt aber deren Wert nicht fest.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Schritte behauptet; vom Auditor nachgerechnet: der Zentralisator von S_4 in M_4(R) ist span{I, J}; mit K·1 = 0 folgt K = c(J - 4I), also auf P R^4 alpha = delta = -4c mit freiem c. Die Schritte stehen nicht im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C007"
+   ],
+   "luecke": "Zentralisator der vollen Permutationsgruppe und die Folgerung alpha = delta in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C013",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Satz 10"
+   },
+   "zitat": "Auch $\\varphi A$ wählt keinen dieser Operatoren aus.",
+   "aussage": "Auch die mit der goldenen Zahl skalierte Folge phi·A wählt keinen der Rückstelloperatoren aus (keine Selektion durch die goldene Skalierung der Zyklusgruppe).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte; unmittelbar, weil Kommutation mit phi·A für phi nicht null äquivalent zur Kommutation mit A ist; vom Auditor nachgerechnet, aber nicht im Text ausgeführt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C003"
+   ],
+   "luecke": "Äquivalenz von A-Kommutation und phi·A-Kommutation in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Fazit"
+   },
+   "zitat": "Ein konservativer Operator ist somit ein zusätzliches Dynamikpostulat; interne Stabilität ist keine räumliche Bindung.",
+   "aussage": "Fazit: Ein konservativer Rückstelloperator (Symmetrie beziehungsweise alpha, delta > 0) ist ein zusätzliches Dynamikpostulat, das nicht aus dem Zyklus folgt; interne Modenstabilität und räumliche Bindung sind begrifflich verschiedene Dinge.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Wie D058-C011 hängt die Folgerung an der unbewiesenen Klassifikation (D058-C003); unter ihr ist sie unmittelbar, weil positive Definitheit eine Zusatzforderung an freie Parameter ist.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C011",
+    "D058-C012"
+   ],
+   "luecke": "Wie D058-C011; die conceptuelle Trennung wäre zusätzlich als formale Unterscheidung zweier Stabilitätsbegriffe zu präzisieren.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C015",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 2, Annahmen"
+   },
+   "zitat": "Wir setzen flache Raumzeit, $c=1$, einen Kugelradius $R>0$, homogen isotrope Strahlung innen und eine dünne Kugelmembran mit konstanter positiver Oberflächenenergiedichte und Spannung $\\sigma$ voraus. Die Strahlung hat $p=u/3$. Die Membran ist ein zusätzlicher physikalischer Sektor, nicht Teil der bisherigen Core-Axiome.",
+   "aussage": "Physikalische Grundannahmen des Referenzmodells: flache Raumzeit, c = 1, Kugelradius R > 0, innen homogen isotrope Strahlung mit der Zustandsgleichung p = u/3, dünne Kugelmembran mit konstanter positiver Oberflächenenergiedichte und Spannung sigma; die Membran ist ein zusätzlicher Sektor außerhalb der bisherigen Core-Axiome.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Explizite Modellannahme, kein Beweisgegenstand.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "p = u/3 ist die etablierte Zustandsgleichung des Photonengases beziehungsweise der Hohlraumstrahlung; eine dünne Kugelmembran mit Oberflächenspannung entspricht dem Laplace- beziehungsweise dünnen-Schalen-Bild. Vergleichsgrößen: Strahlungsgas (p = u/3) und Laplace-Druck 2·sigma/R.",
+   "haengt_ab": [],
+   "luecke": "Modellannahmen als definitorisches Umfeld in Lean (Kugelgeometrie, Feld- und Wandterme); nicht vorhanden.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C016",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 2, methodischer Hinweis"
+   },
+   "zitat": "Ein isotroper Strahlungstensor ist eine makroskopische Beschreibung; vier frei laufende Strahlen allein erzeugen keine reflektierende Randbedingung.",
+   "aussage": "Ein isotroper Strahlungstensor ist eine makroskopische Beschreibung; vier frei laufende Strahlen allein erzeugen keine reflektierende Randbedingung (die Wand muss als Wechselwirkungssektor angenommen werden).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Qualitative physikalische Behauptung ohne Herleitung; methodische Begrenzung des Modells, nicht als Satz bewiesen.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Verträglich mit der kinetischen Gastheorie: Reflexion ist dort eine Randwechselwirkung an der Wand, keine Folge freier Ausbreitung; Vergleichsgröße: Randbedingungen der kinetischen Theorie.",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C017",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Tensoransatz (Definition)"
+   },
+   "zitat": "T^{ij}=p\\delta^{ij}\\Theta(R-r)-\\sigma(\\delta^{ij}-n^in^j)\\delta(r-R).",
+   "aussage": "Definition des Spannungs-Energie-Tensors des Referenzmodells: T^{00} = u·Theta(R-r) + sigma·delta(r-R), T^{0i} = 0, T^{ij} = p·delta^{ij}·Theta(R-r) - sigma·(delta^{ij} - n^i n^j)·delta(r-R) mit n = x/r; also Heaviside-Anteil im Kugelinneren und Flächen-Delta-Anteil auf der Membran mit tangentialem Spannungsmuster.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festsetzung des Modellansatzes, kein Beweis nötig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Bauart entspricht etablierten dünnen Schalen (Israel-Oberflächenspannungstensor) plus Strahlungsfluid; Vergleichsgröße: Israel-Dünnschichtformalismus und perfektes Strahlungsfluid.",
+   "haengt_ab": [
+    "D058-C015"
+   ],
+   "luecke": "Distributionen (Heaviside, Flächen-Delta), sphärische Geometrie und Tensorfelder müssten in Lean definiert werden; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 2, Distribution (Normierung)"
+   },
+   "zitat": "die Distribution $\\delta(r-R)$ integriert gegen $d^3x$ zu $4\\pi R^2$.",
+   "aussage": "Die Distribution delta(r-R) integriert gegen d^3x zu 4·pi·R^2 (Flächennormierung der radialen Delta-Distribution).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ergebnis ohne ausgeführte Integration behauptet; vom Auditor nachgerechnet: R^2 mal Kugeloberfläche 4·pi.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C017"
+   ],
+   "luecke": "Integration der radialen Delta-Distribution über R^3 in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 2, Divergenzidentität"
+   },
+   "zitat": "Im statischen Fall ist $\\partial_iT^{ij}=(-p+2\\sigma/R)n^j\\delta(r-R)$, da $\\partial_i(\\delta^{ij}-n^in^j)=-2n^j/r$ und der Tangentialprojektor die radiale Ableitung der Delta-Distribution annulliert.",
+   "aussage": "Im statischen Fall gilt die distributionelle Identität part_i T^{ij} = (-p + 2·sigma/R)·n^j·delta(r-R); Begründung über part_i(delta^{ij} - n^i n^j) = -2 n^j/r und darüber, dass der Tangentialprojektor die radiale Ableitung der Delta-Distribution annulliert.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Beide entscheidenden Zwischenidentitäten stehen im Text; die Produktregelzerlegung habe ich Schritt für Schritt nachvollzogen und verifiziert: der Heaviside-Term liefert -p·n^j·delta(r-R), die Projektor-Divergenz liefert +sigma·(2/r)·n^j·delta(r-R), und der Term P_t^{ij}·part_i delta(r-R) verschwindet, weil P_t^{ij}·n_i = 0. Beide genannten Hilfsidentitäten sind korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C017",
+    "D058-C018"
+   ],
+   "luecke": "Distributionen, sphärische Geometrie und die Produktregel für Heaviside und Flächen-Delta in Lean; alles fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C020",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 2, Erhaltungsbedingung"
+   },
+   "zitat": "Somit gilt die lokale distributionelle Erhaltung genau bei",
+   "aussage": "Korollar: Lokale distributionelle Erhaltung (part_i T^{ij} = 0) gilt genau bei p = 2·sigma/R (hin und zurück; der Wert steht in der eingerahmten Formel der Folgzeile).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Hinrichtung trägt durch D058-C019; für die Rückrichtung ist der genannte Zeuge unbrauchbar (Testfunktion 1 liefert integral n^j dOmega = 0), korrekt ist z. B. psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0; da dieser Schritt nicht im Manuskript steht, Status OPEN statt PROVEN_ANALYTIC.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "p = 2·sigma/R ist genau das Young-Laplace-Gesetz delta-p = 2·sigma/R für eine sphärische Grenzfläche mit Oberflächenspannung; Vergleichsgröße: Laplace-Druck der Grenzflächenphysik.",
+   "haengt_ab": [
+    "D058-C019"
+   ],
+   "luecke": "Wie D058-C019; zusätzlich die Äquivalenzumkehr (aus Erhaltung folgt der Druckwert) als Aussage über Nulldistributionen.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 22-23: Somit gilt die lokale distributionelle Erhaltung genau bei [p=2 sigma/R] — Hinrichtung durch D058-C019 getragen, Rückrichtung (genau bei) ohne den im Text fehlenden Schritt (Nichttrivialität von n^j delta(r-R)); ein somit ohne ausgeführte Schritte ist nach Leitfaden keine Herleitung.",
+     "grund": "Der Status ist zu hoch: Das Manuskript leitet nur die Hinrichtung (p = 2 sigma/R liefert Erhaltung, getragen durch die ausgeführte Identität D058-C019). Die Rückrichtung von genau bei (Erhaltung nur bei p = 2 sigma/R) braucht die Nichttrivialität von n^j delta(r-R), die im Manuskript nicht genannt wird; ein damit-Schluss ohne diesen Schritt ist nach Leitfaden keine Herleitung. Zudem ist der Zeuge im beleg falsch: Die Testfunktion 1 auf der Kugelschale liefert für die Komponente n^j den Wert R^2 * integral n^j dOmega = 0, belegt die Nichttrivialität also gerade nicht; korrekt ist zum Beispiel psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0. Abdeckung NOT_FORMALIZED und fehlender Lean-Bezug bleiben richtig."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Unmittelbare Folgerung aus D058-C019: der Faktor (-p + 2 sigma/R)·n^j·delta(r-R) ist genau dann die Nulldistribution, wenn -p + 2 sigma/R = 0; die Nichttrivialität von n^j·delta(r-R) ist unmittelbar (Testfunktion 1 auf der Kugelschale). Vom Auditor Schritt für Schritt nachvollzogen.",
+     "laut_gegenpruefung_bisher": "die Nichttrivialität von n^j·delta(r-R) ist unmittelbar (Testfunktion 1 auf der Kugelschale)",
+     "jetzt": "Hinrichtung trägt durch D058-C019; für die Rückrichtung ist der genannte Zeuge unbrauchbar (Testfunktion 1 liefert integral n^j dOmega = 0), korrekt ist z. B. psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0; da dieser Schritt nicht im Manuskript steht, Status OPEN statt PROVEN_ANALYTIC.",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 22-23 (manuscript.tex); Nichttrivialitätsprobe an der Distribution n^j delta(r-R)",
+     "grund": "Der Status ist zu hoch: Das Manuskript leitet nur die Hinrichtung (p = 2 sigma/R liefert Erhaltung, getragen durch die ausgeführte Identität D058-C019). Die Rückrichtung von genau bei (Erhaltung nur bei p = 2 sigma/R) braucht die Nichttrivialität von n^j delta(r-R), die im Manuskript nicht genannt wird; ein damit-Schluss ohne diesen Schritt ist nach Leitfaden keine Herleitung. Zudem ist der Zeuge im beleg falsch: Die Testfunktion 1 auf der Kugelschale liefert für die Komponente n^j den Wert R^2 * integral n^j dOmega = 0, belegt die Nichttrivialität also gerade nicht; korrekt ist zum Beispiel psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0. Abdeckung NOT_FORMALIZED und fehlender Lean-Bezug bleiben richtig."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D058-C021",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Größen (Definitionen)"
+   },
+   "zitat": "Mit $V=4\\pi R^3/3$ und $E_s=4\\pi\\sigma R^2$ gilt $E_r=uV$ und",
+   "aussage": "Definitionen: V = 4·pi·R^3/3 (Kugelvolumen), E_s = 4·pi·sigma·R^2 (Membranenergie), E_r = u·V (Strahlungsenergie).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festsetzung, kein Beweis nötig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C015",
+    "D058-C017"
+   ],
+   "luecke": "Diese skalaren Größen als reelle Ausdrücke in Lean definieren; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C022",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 3, Strahlungsintegral"
+   },
+   "zitat": "\\int T_r^{ij}d^3x=(E_r/3)\\delta^{ij}",
+   "aussage": "Das Volumenintegral des Strahlungsanteils des Spannungstensors ist integral T_r^{ij} d^3x = (E_r/3)·delta^{ij}.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Direkte Substitution der im Text vorliegenden Größen (p = u/3 aus D058-C015, T_r^{ij} = p·delta^{ij}·Theta aus D058-C017, V und E_r aus D058-C021): p·V·delta^{ij} = (u/3)·V·delta^{ij} = (E_r/3)·delta^{ij}; mechanisch, vom Auditor nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C015",
+    "D058-C017",
+    "D058-C021"
+   ],
+   "luecke": "Tensorintegration über das Heaviside-Gebiet in Lean; fehlt.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 26-27 (manuscript.tex): Mit V=4 pi R^3/3 ... gilt E_r=uV und [Integralanzeige] — Ergebnisangabe ohne ausgeführte Schritte oder benannte Identität; die Begründung existiert nur in der Nachrechnung des Auditors.",
+     "grund": "Der Status ist zu hoch: Das Manuskript stellt die erste Integralgleichung in Z. 26-27 als bloßes Ergebnis dar (gilt ... und) — ohne jeden Zwischenschritt oder Grund; anders als die zweite Gleichung (Z. 28: folgt aus der Winkelintegral-Identität) nennt der Text für die erste überhaupt nichts. Die Substitutionskette p*V = (u/3)*V = (E_r/3)*delta^ij steht nur in der Nachrechnung des Auditors; nach Leitfaden gehört diese in beleg_mathematik und hebt den Status nicht. Abdeckung NOT_FORMALIZED bleibt richtig."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D058-C023",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Membranintegral"
+   },
+   "zitat": "\\int T_s^{ij}d^3x=-(2E_s/3)\\delta^{ij}",
+   "aussage": "Das Volumenintegral des Membrananteils ist integral T_s^{ij} d^3x = -(2·E_s/3)·delta^{ij}; das Manuskript führt dies auf die Winkelintegral-Identität integral n^i n^j dOmega = 4·pi·delta^{ij}/3 zurück.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die entscheidende Winkelintegral-Identität steht im Text (selbst unbewiesen, aber Standard); die Substitution habe ich nachgerechnet: -sigma·R^2·(4·pi - 4·pi/3)·delta^{ij} = -(8·pi/3)·sigma·R^2·delta^{ij} = -(2·E_s/3)·delta^{ij}. Die zitierte Identität integral n^i n^j dOmega wird selbst nicht bewiesen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C017",
+    "D058-C021"
+   ],
+   "luecke": "Winkelintegration über die S^2, die Identität integral n^i n^j dOmega = 4 pi delta^{ij}/3 und die Substitution in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C024",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Gleichgewichtsfolge"
+   },
+   "zitat": "Die lokale Gleichgewichtsbedingung ergibt $u=6\\sigma/R$ und daher $E_r=2E_s$.",
+   "aussage": "Aus der lokalen Gleichgewichtsbedingung p = 2 sigma/R und der Strahlungsgleichung p = u/3 folgt u = 6 sigma/R und daraus E_r = 2·E_s.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mechanische Substitution zweier im Text vorliegender Beziehungen, vom Auditor nachgerechnet: E_r = u·V = (6 sigma/R)·(4 pi R^3/3) = 8 pi sigma R^2 = 2·(4 pi sigma R^2) = 2 E_s.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "u = 6 sigma/R kombiniert die etablierte Strahlungsgleichung p = u/3 mit dem Young-Laplace-Druck 2 sigma/R; Vergleichsgrößen: Photonengas-EOS und Laplace-Druck.",
+   "haengt_ab": [
+    "D058-C015",
+    "D058-C020",
+    "D058-C021"
+   ],
+   "luecke": "Die Verkettung p = u/3, p = 2 sigma/R, V, E_s als reelle Rechnung formalisieren; in Lean nicht vorhanden.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 28 (manuscript.tex): Die lokale Gleichgewichtsbedingung ergibt u=6 sigma/R und daher E_r=2 E_s — ergibt/daher ohne ausgeführte Schritte; beide Substitutionen stehen nur in beleg_mathematik des Auditors.",
+     "grund": "Der Status ist zu hoch: Z. 28 sagt wörtlich ergibt ... und daher — genau das Muster, das Leitfaden und Kurzanleitung als keine Herleitung benennen. Keine der beiden Substitutionen (u = 3p = 6 sigma/R; E_r = u V = 8 pi sigma R^2 = 2 E_s) ist im Text ausgeführt; die Prämissen (p = 2 sigma/R, p = u/3) sind zwar getragen beziehungsweise postuliert, aber die Rechnung selbst steht nur in der Nachrechnung des Auditors. Da die Aussage nicht an einer genannten, unbewiesenen Aussage hängt (die Prämissen sind bewiesen beziehungsweise Postulat), ist der korrigierte Status OPEN, nicht CONDITIONAL. Abdeckung NOT_FORMALIZED bleibt richtig."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D058-C025",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Spannungsauslöschung"
+   },
+   "zitat": "Die integrierten Spannungen heben sich exakt auf.",
+   "aussage": "Die integrierten Spannungen heben sich exakt auf: integral (T_r^{ij} + T_s^{ij}) d^3x = (E_r/3)·delta^{ij} - (2·E_s/3)·delta^{ij} = 0 unter E_r = 2 E_s (Laue-Kompensation im Membranmodell).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: die beiden Integralformeln (Z. 27; D058-C023 mitgetragen, D058-C022 nicht) und E_r = 2 E_s (Z. 28, daher ohne Schritte, D058-C024 nicht getragen); unter diesen genannten, teils unbewiesenen Angaben ist die Auslöschung reine Skalararithmetik — daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V22.stress_cancel",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist Er/3 - 2*Es/3 = 0 unter Er = 2*Es - den skalaren Koeffizienten-Auslöseschritt. Die Manuskriptaussage betrifft die integrierten Tensoranteile (E_r/3) delta^{ij} - (2 E_s/3) delta^{ij} = 0; die Integrale und die Herleitung von E_r = 2 E_s fehlen in Lean, daher nur ein Teil des Arguments."
+    }
+   ],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Genau die Laue-Bedingung: nach Laues Theorem (1911) tragen integrierte statische Spannungen nicht zur Ruhemasse eines abgeschlossenen Systems bei; Vergleichsgröße: Laue-Theorem.",
+   "haengt_ab": [
+    "D058-C022",
+    "D058-C023",
+    "D058-C024"
+   ],
+   "luecke": "Lean müsste die beiden Tensorintegrale und die Herleitung E_r = 2 E_s umfassen und daraus das Verschwinden des Gesamtintegrals führen; vorhanden ist nur die skalare Restrechnung.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 28 (manuscript.tex): Die integrierten Spannungen heben sich exakt auf. — Behauptung ohne Schritte unter den genannten, aber nicht ausgeführt getragenen Angaben integral T_r^ij d^3x = (E_r/3) delta^ij und E_r = 2 E_s.",
+     "grund": "Der Status ist zu hoch: Die Auslöschung ist eine blanke Behauptung (Z. 28, nicht einmal ein Verbindungswort) und hängt an den im Text genannten, aber (nach Korrektur von D058-C022 und D058-C024) nicht getragenen Angaben. Der richtige Status ist daher CONDITIONAL (genannte, teils unbewiesene Voraussetzungen), nicht PROVEN_ANALYTIC. Die Lean-Zuordnung stress_cancel als PART mit PARTIALLY_FORMALIZED bleibt richtig (skalare Restrechnung Er/3 - 2 Es/3 = 0)."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Unmittelbar aus D058-C022, D058-C023 und D058-C024; vom Auditor Schritt für Schritt nachgerechnet.",
+     "laut_gegenpruefung_bisher": "Unmittelbar aus D058-C022, D058-C023 und D058-C024; vom Auditor Schritt für Schritt nachgerechnet.",
+     "jetzt": "Bedingung: die beiden Integralformeln (Z. 27; D058-C023 mitgetragen, D058-C022 nicht) und E_r = 2 E_s (Z. 28, daher ohne Schritte, D058-C024 nicht getragen); unter diesen genannten, teils unbewiesenen Angaben ist die Auslöschung reine Skalararithmetik — daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 27-28 (manuscript.tex)",
+     "grund": "Der Status ist zu hoch: Die Auslöschung ist eine blanke Behauptung (Z. 28, nicht einmal ein Verbindungswort) und hängt an den im Text genannten, aber (nach Korrektur von D058-C022 und D058-C024) nicht getragenen Angaben. Der richtige Status ist daher CONDITIONAL (genannte, teils unbewiesene Voraussetzungen), nicht PROVEN_ANALYTIC. Die Lean-Zuordnung stress_cancel als PART mit PARTIALLY_FORMALIZED bleibt richtig (skalare Restrechnung Er/3 - 2 Es/3 = 0)."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V22.stress_cancel",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist Er/3 - 2*Es/3 = 0 unter Er = 2*Es - den skalaren Koeffizienten-Auslöseschritt. Die Manuskriptaussage betrifft die integrierten Tensoranteile (E_r/3) delta^{ij} - (2 E_s/3) delta^{ij} = 0; die Integrale und die Herleitung von E_r = 2 E_s fehlen in Lean, daher nur ein Teil des Arguments.",
+     "modul_id": "SSZ-V22/PhaseBinding",
+     "gruppe": "SSZ-V22",
+     "typ": "∀ (Er Es : ℝ), Er = 2 * Es → Er / 3 - 2 * Es / 3 = 0",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v22/PhaseBinding.lean",
+     "quelle_sha256": "e42fc7afbea007e25589a1bf66696a288eec999fe5050cd441469ebab722a234",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D058-C026",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Gesamtmasse"
+   },
+   "zitat": "Die Gesamtmasse ist $M=(E_r+E_s)/c^2$ bei Wiedereinsetzen von $c$;",
+   "aussage": "Die Gesamtmasse des Modells ist M = (E_r + E_s)/c^2 (bei Wiedereinsetzen von c; in den Einheiten des Modells c = 1).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Herleitung; für ein statisches System die Standardbeziehung zwischen Ruhemasse und Gesamtenergie, aber die zugehörigen Schritte (Systemruhemasse aus T^{00}) stehen nicht im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Masse-Energie-Äquivalenz für statische, lokalisierte Systeme (E_0 = M c^2, Systemruhemasse als integrales T^{00}); etablierte spezielle Relativitätstheorie; Vergleichsgröße: Systemruhemasse.",
+   "haengt_ab": [
+    "D058-C021",
+    "D058-C024"
+   ],
+   "luecke": "Relativistische Definition der Systemruhemasse aus dem integralen T^{00} in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C027",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Energieanteile"
+   },
+   "zitat": "der Strahlungsanteil beträgt zwei Drittel der gesamten Ruheenergie, der Membrananteil ein Drittel.",
+   "aussage": "Unter E_r = 2 E_s beträgt der Strahlungsanteil zwei Drittel der gesamten Ruheenergie und der Membrananteil ein Drittel; äquivalent E_r = (2/3)·(E_r + E_s), das heißt 3·E_r = 2·(E_r + E_s).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: E_r = 2 E_s (Z. 28, daher ohne ausgeführte Schritte; D058-C024, nicht getragen). Unter ihr sind die Anteile 2/3 und 1/3 reine reelle Arithmetik (äquivalent 3*E_r = 2*(E_r + E_s)); weil diese Bedingung im Manuskript nur genannt, aber nicht bewiesen wird, ist der Status CONDITIONAL, nicht PROVEN_ANALYTIC.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V22.energy_fraction",
+     "beziehung": "EXACT",
+     "erklaerung": "Das Manuskript behauptet bei E_r = 2 E_s den Anteil E_r = (2/3)(E_r + E_s). Der Lean-Satz beweist für alle reellen Er, Es mit Er = 2*Es die divisionsfreie Äquivalente 3*Er = 2*(Er + Es); beide Formulierungen sind über R äquivalente Umformungen derselben bedingten Identität, gleiche Stärke, keine abweichenden Objektdefinitionen (reine reelle Arithmetik). Nicht formalisiert ist lediglich die modellinterne Herleitung der Prämisse E_r = 2 E_s, die als eigene Aussage (D058-C024) geführt ist."
+    }
+   ],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C024"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 28 (manuscript.tex): der Strahlungsanteil beträgt zwei Drittel der gesamten Ruheenergie, der Membrananteil ein Drittel — keine ausgeführte Arithmetik im Text; Voraussetzung E_r = 2 E_s genannt (Z. 28), aber nicht bewiesen (nach Korrektur von D058-C024).",
+     "grund": "Der Status ist zu hoch: Der Anteilssatz (Z. 28) ist eine Behauptung ohne ausgeführte Arithmetik und gilt nur unter E_r = 2 E_s — einer im Manuskript genannten (Z. 28, daher), aber nach Korrektur von D058-C024 nicht ausgeführt bewiesenen Beziehung; das ist genau die Leitfaden-Definition von CONDITIONAL. Die EXACT-Zuordnung zu SSZ.V22.energy_fraction und FULLY_FORMALIZED bestätige ich dagegen: Der Lean-Satz (Typprotokoll: für alle reellen Er, Es gilt Er = 2*Es → 3*Er = 2*(Er + Es)) beweist dieselbe bedingte Identität in divisionsfreier, äquivalenter Form mit der Prämisse als Hypothese; es ist keine bloße Zahlengleichheit, und die modellinterne Herleitung der Prämisse ist als eigene Aussage D058-C024 geführt (dort nicht formalisiert). Die Vermutung, das Manuskript setze mehr voraus, trifft also zu, ändert aber die Beziehung nicht, weil genau diese Voraussetzung Hypothese des Lean-Satzes ist. FULLY_FORMALIZED ist bei CONDITIONAL zulässig und wird durch EXACT erzwungen. Status_physik UNTESTED bleibt richtig."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Unmittelbare Arithmetik aus D058-C024 (E_r = 2 E_s ergibt E_r + E_s = (3/2)·E_r), vom Auditor nachgerechnet; die mathematische Aussage ist die bedingte Identität.",
+     "laut_gegenpruefung_bisher": "Unmittelbare Arithmetik aus D058-C024 (E_r = 2 E_s ergibt E_r + E_s = (3/2)·E_r), vom Auditor nachgerechnet; die mathematische Aussage ist die bedingte Identität.",
+     "jetzt": "Bedingung: E_r = 2 E_s (Z. 28, daher ohne ausgeführte Schritte; D058-C024, nicht getragen). Unter ihr sind die Anteile 2/3 und 1/3 reine reelle Arithmetik (äquivalent 3*E_r = 2*(E_r + E_s)); weil diese Bedingung im Manuskript nur genannt, aber nicht bewiesen wird, ist der Status CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 28 (manuscript.tex)",
+     "grund": "Der Status ist zu hoch: Der Anteilssatz (Z. 28) ist eine Behauptung ohne ausgeführte Arithmetik und gilt nur unter E_r = 2 E_s — einer im Manuskript genannten (Z. 28, daher), aber nach Korrektur von D058-C024 nicht ausgeführt bewiesenen Beziehung; das ist genau die Leitfaden-Definition von CONDITIONAL. Die EXACT-Zuordnung zu SSZ.V22.energy_fraction und FULLY_FORMALIZED bestätige ich dagegen: Der Lean-Satz (Typprotokoll: für alle reellen Er, Es gilt Er = 2*Es → 3*Er = 2*(Er + Es)) beweist dieselbe bedingte Identität in divisionsfreier, äquivalenter Form mit der Prämisse als Hypothese; es ist keine bloße Zahlengleichheit, und die modellinterne Herleitung der Prämisse ist als eigene Aussage D058-C024 geführt (dort nicht formalisiert). Die Vermutung, das Manuskript setze mehr voraus, trifft also zu, ändert aber die Beziehung nicht, weil genau diese Voraussetzung Hypothese des Lean-Satzes ist. FULLY_FORMALIZED ist bei CONDITIONAL zulässig und wird durch EXACT erzwungen. Status_physik UNTESTED bleibt richtig."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V22.energy_fraction",
+     "beziehung": "EXACT",
+     "erklaerung": "Das Manuskript behauptet bei E_r = 2 E_s den Anteil E_r = (2/3)(E_r + E_s). Der Lean-Satz beweist für alle reellen Er, Es mit Er = 2*Es die divisionsfreie Äquivalente 3*Er = 2*(Er + Es); beide Formulierungen sind über R äquivalente Umformungen derselben bedingten Identität, gleiche Stärke, keine abweichenden Objektdefinitionen (reine reelle Arithmetik). Nicht formalisiert ist lediglich die modellinterne Herleitung der Prämisse E_r = 2 E_s, die als eigene Aussage (D058-C024) geführt ist.",
+     "modul_id": "SSZ-V22/PhaseBinding",
+     "gruppe": "SSZ-V22",
+     "typ": "∀ (Er Es : ℝ), Er = 2 * Es → 3 * Er = 2 * (Er + Es)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v22/PhaseBinding.lean",
+     "quelle_sha256": "e42fc7afbea007e25589a1bf66696a288eec999fe5050cd441469ebab722a234",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D058-C028",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Gültigkeitsbereich"
+   },
+   "zitat": "Diese Anteile gelten nur für dieses spezielle Membranmodell, nicht für beliebige Materie oder SSZ.",
+   "aussage": "Gültigkeitsbeschränkung: Die Anteile zwei Drittel zu ein Drittel gelten nur für dieses spezielle Membranmodell, nicht für beliebige Materie oder SSZ.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ausdrückliche Bereichsabgrenzung des Manuskripts; keine mathematische Herleitung nötig oder vorhanden.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C027"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C029",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Gesamtspur"
+   },
+   "zitat": "Die Gesamtspur ist nicht null: Die Strahlung ist spurfrei, die Membran trägt $T^\\mu{}_{\\mu}=-3\\sigma\\delta(r-R)$.",
+   "aussage": "Die Gesamtspur des Modells ist nicht null: die Strahlung ist spurfrei, die Membran trägt T^mu_mu = -3·sigma·delta(r-R) (damit ist die Spurfreiheitsvoraussetzung verletzt).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Rechnung; vom Auditor nachgerechnet: Strahlungsspur -u + 3p = 0 bei p = u/3; Membranspur -3·sigma·delta(r-R) mit der (im Manuskript nicht genannten) Signatur (-,+,+,+): -T^{00} + sum_i T^{ii} = -sigma·delta - 2·sigma·delta.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Spurfreiheit des Strahlungstensors (-u + 3p = 0 bei p = u/3) ist etabliert; die Membranspur entspricht dem Oberflächenspannungstensor einer dünnen Schale; Vergleichsgrößen: Strahlungstensorspur und Israel-Dünnschicht.",
+   "haengt_ab": [
+    "D058-C017"
+   ],
+   "luecke": "Tensorrechnung mit Distributionen, Spurbildung und Signaturkonvention in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C030",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, V21-Verhältnis"
+   },
+   "zitat": "Damit wird die Voraussetzung der V21-Virial-Barriere bewusst verlassen, nicht widerlegt.",
+   "aussage": "Verhältnisbestimmung zu V21: Mit dem nicht spurfreien Modell wird die Voraussetzung der V21-Virial-Barriere bewusst verlassen, aber nicht widerlegt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Verhältnisbestimmung zu einem anderen Manuskript; keine mathematische Herleitung in dieser Textgrundlage, V21 nicht Teil der Unterlagen.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C029"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Energiebedingung"
+   },
+   "zitat": "Beide Sektoren haben positive Energiedichte; die Membran erfüllt in ihrem lokalen Rahmen die dominante Energiebedingung mit tangentialem Druck $-\\sigma$ und normalem Druck null.",
+   "aussage": "Beide Sektoren haben positive Energiedichte; die Membran erfüllt in ihrem lokalen Rahmen die dominante Energiebedingung mit tangentialem Hauptdruck -sigma und normalem Hauptdruck null.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Prüfschritte; vom Auditor nachgerechnet: für rho = sigma > 0 und Hauptdrucke (-sigma, -sigma tangential, 0 normal) gilt rho >= 0 und rho + p_i >= 0 für alle Hauptdrucke (Randfall rho + p_tan = 0).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Dominante Energiebedingung (Typ I, Hawking-Ellis): rho >= 0 und rho + p_i >= 0 für alle Hauptdrucke; hier erfüllt, tangential im Randfall rho + p = 0; Vergleichsgröße: dominante Energiebedingung.",
+   "haengt_ab": [
+    "D058-C015",
+    "D058-C017"
+   ],
+   "luecke": "Energiebedingungen für den Schalentensor in Lean formalisieren; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C032",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 4, adiabatische Folge"
+   },
+   "zitat": "Für quasistatische, adiabatische Strahlung folgt aus $dE_r=-p\\,dV$ und $p=E_r/(3V)$: $E_r=A_r/R$ mit $A_r>0$.",
+   "aussage": "Unter quasistatischer, adiabatischer Zustandsänderung folgt aus dE_r = -p dV und p = E_r/(3V) die Radiusabhängigkeit E_r = A_r/R mit konstantem A_r > 0.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Die quasistatisch-adiabatische Zustandsannahme wird benannt, aber nicht bewiesen (physikalisches Postulat); zudem wird der Integrationsschritt dE/E = -dV/(3V), also E proportional V^{-1/3} proportional R^{-1}, nicht ausgeführt. Vom Auditor nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Adiabatisches Photonengas: E proportional V^{-1/3}, äquivalent zum Adiabatenexponent 4/3 der Strahlung; etablierte Thermodynamik der Strahlung; Vergleichsgröße: Adiabate des Strahlungsgases.",
+   "haengt_ab": [
+    "D058-C015"
+   ],
+   "luecke": "Lösung der Trennungsgleichung (E proportional V^{-1/3}) in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C033",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 4, effektive Energie (Definition)"
+   },
+   "zitat": "E(R)=A_r/R+B_sR^2,\\qquad B_s=4\\pi\\sigma>0.",
+   "aussage": "Definition der effektiven Energie E(R) = A_r/R + B_s·R^2 mit B_s = 4·pi·sigma > 0 (Damit ist die effektive Energie; eingerahmte Formel).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festsetzung des effektiven Energieansatzes, kein Beweis nötig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C021",
+    "D058-C032"
+   ],
+   "luecke": "E als reelle Funktion (mit A_r > 0, B_s > 0) in Lean definieren; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C034",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 4, kritischer Radius"
+   },
+   "zitat": "R_*=(A_r/(2B_s))^{1/3},\\qquad E''(R_*)=6B_s=24\\pi\\sigma",
+   "aussage": "Der einzige kritische Radius von E ist R_* = (A_r/(2·B_s))^{1/3}, und die Krümmung dort ist E''(R_*) = 6·B_s = 24·pi·sigma.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ergebnisse ohne ausgeführte Schritte behauptet (Nullstelle von E', zweimalige Differentiation); vom Auditor nachgerechnet: E'(R) = -A_r/R^2 + 2·B_s·R, Nullstelle genau bei R^3 = A_r/(2 B_s); E''(R) = 2·A_r/R^3 + 2·B_s, bei R_* also 4·B_s + 2·B_s = 6·B_s.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C033"
+   ],
+   "luecke": "Differentialrechnung an E in Lean (definieren, ableiten, eindeutige kritische Stelle, Krümmungswert); fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 4, globales Minimum"
+   },
+   "zitat": "Da $E\\to\\infty$ an beiden Enden und $E''(R)>0$, ist dies ein eindeutiges globales Minimum.",
+   "aussage": "Da E gegen unendlich geht an beiden Enden (R gegen 0 und R gegen unendlich) und E''(R) > 0 für R > 0, ist R_* das eindeutige globale Minimum von E.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die beiden tragenden Fakten werden im Satz benannt und sind mechanisch verifizierbar (E'' = 2·A_r/R^3 + 2·B_s > 0 für R > 0; E gegen unendlich an beiden Enden); strenge Konvexität plus Koerzitivität liefern das eindeutige globale Minimum. Ich habe die Schritte nachvollzogen; die Fakten selbst werden nicht hergeleitet, sondern als Begründung benannt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V22.radial_gap_nonneg",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist (x-1)^2*(x+2)/(3*x) >= 0 für x > 0; zusammen mit der Faktorisierungsidentität (D058-C037) ist das die Nichtnegativität von E/E_* - 1, also E(R) >= E(R_*), ein Teil der Minimalitätsbehauptung auf einem anderen Weg als dem Konvexitätsargument des Manuskripts. Die Eindeutigkeit des Minimums fehlt in Lean."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C033",
+    "D058-C034"
+   ],
+   "luecke": "Eindeutigkeit des globalen Minimums (Nullstellenanalyse oder strenge Konvexität) und das Koerzitivitätsargument müssten zusätzlich formalisiert werden.",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V22.radial_gap_nonneg",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist (x-1)^2*(x+2)/(3*x) >= 0 für x > 0; zusammen mit der Faktorisierungsidentität (D058-C037) ist das die Nichtnegativität von E/E_* - 1, also E(R) >= E(R_*), ein Teil der Minimalitätsbehauptung auf einem anderen Weg als dem Konvexitätsargument des Manuskripts. Die Eindeutigkeit des Minimums fehlt in Lean.",
+     "modul_id": "SSZ-V22/PhaseBinding",
+     "gruppe": "SSZ-V22",
+     "typ": "∀ (x : ℝ), 0 < x → 0 ≤ (x - 1) ^ 2 * (x + 2) / (3 * x)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v22/PhaseBinding.lean",
+     "quelle_sha256": "e42fc7afbea007e25589a1bf66696a288eec999fe5050cd441469ebab722a234",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C036",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 4, Normierungsidentität"
+   },
+   "zitat": "\\frac{E(R)}{E(R_*)}=\\frac{2/x+x^2}{3}",
+   "aussage": "In normierten Einheiten x = R/R_* gilt E(R)/E(R_*) = (2/x + x^2)/3.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Im Text als Identität ausgewiesen; mechanische Normierung (A_r = 2·B_s·R_*^3 einsetzen), vom Auditor nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C033",
+    "D058-C034"
+   ],
+   "luecke": "E, R_* definieren und die Normierungsrechnung als reelle Identität führen; fehlt.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 35-36 (manuscript.tex): In normierten Einheiten x=R/R_* gilt [E(R)/E(R_*) = (2/x + x^2)/3] — gilt mit nur ausgewiesener Identität, keine Umformungsschritte im Text.",
+     "grund": "Der Status ist zu hoch: Z. 35-36 präsentiert die Normierungsidentität als gilt mit Anzeige — es steht kein Normierungsschritt im Text (Einsetzen von R = x R_* und R_*^3 = A_r/(2 B_s) fehlt); die Rechnung existiert nur in der Nachrechnung des Auditors, die nach Leitfaden den Status nicht hebt. Die Prämissen sind ausgewiesene Definitionen (E-Formel Z. 32, R_* Z. 34), daher OPEN statt CONDITIONAL. Abdeckung NOT_FORMALIZED bleibt richtig."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D058-C037",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 4, Faktorisierungsidentität"
+   },
+   "zitat": "\\frac{E(R)}{E(R_*)}-1=\\frac{(x-1)^2(x+2)}{3x}",
+   "aussage": "Faktorisierungsidentität in normierten Einheiten: E(R)/E(R_*) - 1 = (x-1)^2·(x+2)/(3·x); zusammen mit der Normierungsidentität (D058-C036) als reine reelle Identität (2/x + x^2)/3 - 1 = (x-1)^2·(x+2)/(3·x) für alle x nicht null (im Manuskript x = R/R_* > 0).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: die Normierungsidentität E(R)/E(R_*) = (2/x + x^2)/3 (D058-C036, gleiche Anzeige Z. 36, nur ausgewiesen, nicht hergeleitet). Die Faktorisierung selbst ist reine Algebra ohne ausgeführte Umformung im Text (beide Seiten (x^3 - 3x + 2)/(3x)); Status daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V22.radial_gap",
+     "beziehung": "EXACT",
+     "erklaerung": "Der Lean-Satz beweist (2/x + x^2)/3 - 1 = (x-1)^2*(x+2)/(3*x) für alle reellen x ungleich null. Mit der Normierungsidentität (D058-C036, eigene Aussage) ist dies buchstabengetreu die behauptete Faktorisierung; das Manuskript benötigt nur x > 0, der Lean-Satz ist in der Voraussetzung allgemeiner, in Inhalt und Stärke identisch. Außer R und den Grundrechenarten sind keine Objekte beteiligt, deren Lean-Definitionen abweichen könnten."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C036"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 36 (manuscript.tex): Faktorisierungsidentität nur ausgewiesen, keine ausgeführte Umformung im Text; hängt an der genannten, aber nicht hergeleiteten Normierungsidentität D058-C036 (gleiche Anzeige Z. 36).",
+     "grund": "Der Status ist zu hoch: Die Faktorisierung ist nur als ausgewiesene Identität neben der Normierungsidentität gegeben (gleiche Anzeige, Z. 36); das Manuskript führt keine Umformung aus, und ohne die (nicht hergeleitete) Normierungsidentität D058-C036 ist die behauptete Gleichung über E/E_* gar nicht bewiesen — eine genannte, aber unbewiesene Voraussetzung, daher CONDITIONAL statt PROVEN_ANALYTIC. Die EXACT-Zuordnung zu SSZ.V22.radial_gap und FULLY_FORMALIZED bestätige ich dagegen: Der Lean-Satz beweist die reine Identität (2/x + x^2)/3 - 1 = (x-1)^2*(x+2)/(3*x) für alle reellen x ungleich null, also inhaltsgleich und in der Voraussetzung allgemeiner als das im Manuskript benötigte x > 0; die Normierung ist als eigene Aussage D058-C036 geführt (dort nicht formalisiert), keine Zahlengleichheit, keine abweichenden Objektdefinitionen. FULLY_FORMALIZED ist bei CONDITIONAL zulässig und wird durch EXACT erzwungen."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Im Text als Identität ausgewiesen; Ausmultiplizieren ergibt auf beiden Seiten (x^3 - 3x + 2)/(3x); vom Auditor Schritt für Schritt nachgerechnet.",
+     "laut_gegenpruefung_bisher": "Im Text als Identität ausgewiesen; Ausmultiplizieren ergibt auf beiden Seiten (x^3 - 3x + 2)/(3x); vom Auditor Schritt für Schritt nachgerechnet.",
+     "jetzt": "Bedingung: die Normierungsidentität E(R)/E(R_*) = (2/x + x^2)/3 (D058-C036, gleiche Anzeige Z. 36, nur ausgewiesen, nicht hergeleitet). Die Faktorisierung selbst ist reine Algebra ohne ausgeführte Umformung im Text (beide Seiten (x^3 - 3x + 2)/(3x)); Status daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "herkunft": "gegenpruefung/D058.json (Gegenprüfer, 2026-12-10T12:45:00Z)",
+     "quelle": "Z. 36 (manuscript.tex)",
+     "grund": "Der Status ist zu hoch: Die Faktorisierung ist nur als ausgewiesene Identität neben der Normierungsidentität gegeben (gleiche Anzeige, Z. 36); das Manuskript führt keine Umformung aus, und ohne die (nicht hergeleitete) Normierungsidentität D058-C036 ist die behauptete Gleichung über E/E_* gar nicht bewiesen — eine genannte, aber unbewiesene Voraussetzung, daher CONDITIONAL statt PROVEN_ANALYTIC. Die EXACT-Zuordnung zu SSZ.V22.radial_gap und FULLY_FORMALIZED bestätige ich dagegen: Der Lean-Satz beweist die reine Identität (2/x + x^2)/3 - 1 = (x-1)^2*(x+2)/(3*x) für alle reellen x ungleich null, also inhaltsgleich und in der Voraussetzung allgemeiner als das im Manuskript benötigte x > 0; die Normierung ist als eigene Aussage D058-C036 geführt (dort nicht formalisiert), keine Zahlengleichheit, keine abweichenden Objektdefinitionen. FULLY_FORMALIZED ist bei CONDITIONAL zulässig und wird durch EXACT erzwungen."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V22.radial_gap",
+     "beziehung": "EXACT",
+     "erklaerung": "Der Lean-Satz beweist (2/x + x^2)/3 - 1 = (x-1)^2*(x+2)/(3*x) für alle reellen x ungleich null. Mit der Normierungsidentität (D058-C036, eigene Aussage) ist dies buchstabengetreu die behauptete Faktorisierung; das Manuskript benötigt nur x > 0, der Lean-Satz ist in der Voraussetzung allgemeiner, in Inhalt und Stärke identisch. Außer R und den Grundrechenarten sind keine Objekte beteiligt, deren Lean-Definitionen abweichen könnten.",
+     "modul_id": "SSZ-V22/PhaseBinding",
+     "gruppe": "SSZ-V22",
+     "typ": "∀ (x : ℝ), x ≠ 0 → (2 / x + x ^ 2) / 3 - 1 = (x - 1) ^ 2 * (x + 2) / (3 * x)",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v22/PhaseBinding.lean",
+     "quelle_sha256": "e42fc7afbea007e25589a1bf66696a288eec999fe5050cd441469ebab722a234",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D058-C038",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 4, Hamiltonmodell (Definition)"
+   },
+   "zitat": "Als getrenntes effektives radiales Hamiltonmodell wähle $H_R=p_R^2/(2\\mu)+E(R)$, $\\mu>0$.",
+   "aussage": "Definition des separaten effektiven radialsen Hamiltonmodells H_R = p_R^2/(2·mu) + E(R) mit mu > 0; Kaveat des Manuskripts: Die Trägheit mu ist nicht aus dem vollständigen relativistischen Membran- und Strahlungsproblem hergeleitet.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festsetzung des effektiven Hamiltonians, kein Beweis nötig; die Nicht-Herleitung von mu steht ausdrücklich im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C033"
+   ],
+   "luecke": "Phasenraum (R, p_R), mu und H_R in Lean definieren; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C039",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 4, Stabilitätseigenschaften"
+   },
+   "zitat": "Es ist konservativ, alle endlichen Energieschalen sind radial beschränkt, und das Gleichgewicht ist Lyapunov-stabil.",
+   "aussage": "Für das Hamiltonmodell H_R gilt: es ist konservativ, alle endlichen Energieschalen sind radial beschränkt, und das Gleichgewicht R_* ist Lyapunov-stabil.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "In einem Satz behauptet; Einzelargumente (Erhaltung wegen Zeitunabhängigkeit, Beschränktheit der Niveaumengen wegen E gegen unendlich, H_R als Lyapunov-Funktion mit strengem Minimum) werden nicht ausgeführt. Vom Auditor als korrekt nachgerechnet, aber ohne Schritte im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C033",
+    "D058-C035",
+    "D058-C038"
+   ],
+   "luecke": "Konservierung von H_R, Beschränktheit der Niveaumengen (Koerzitivität von E) und Lyapunov-Stabilität in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C040",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 4, Linearisierung"
+   },
+   "zitat": "Linearisierung liefert $\\omega_R^2=24\\pi\\sigma/\\mu$.",
+   "aussage": "Linearisierung am Gleichgewicht liefert die radiale Eigenfrequenz omega_R^2 = 24·pi·sigma/mu.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Linearisierung liefert ohne ausgeführte Schritte; vom Auditor nachgerechnet: mu·qddot = -E'(R_*+q) ungefähr -E''(R_*)·q, also omega^2 = E''(R_*)/mu = 24·pi·sigma/mu.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C034",
+    "D058-C038"
+   ],
+   "luecke": "Linearisierung des Hamiltonsystems und Berechnung von omega_R^2 in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C041",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 4, Abgrenzung"
+   },
+   "zitat": "Das Hamiltonmodell beweist weder nichtlineare Stabilität beliebiger Formmoden noch die Existenz einer zeitabhängigen lokal erhaltenen relativistischen Lösung. Die statische Tensorlösung in Abschnitt 2 ist davon unabhängig.",
+   "aussage": "Abgrenzung: Das Hamiltonmodell beweist weder nichtlineare Stabilität beliebiger Formmoden noch die Existenz einer zeitabhängigen, lokal erhaltenen relativistischen Lösung; die statische Tensorlösung aus Abschnitt 2 ist davon unabhängig.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offenheitserklärung beziehungsweise Abgrenzung; die bezeichneten Beweise werden im Manuskript nicht unternommen.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C039"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C042",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 40,
+    "zeile_bis": 40,
+    "marke": "Abschnitt 5, Parameter nicht festgelegt"
+   },
+   "zitat": "Die Folge $R_n=R_0\\varphi^n$ aus dem ursprünglichen Core legt $A_r$, $\\sigma$ und $\\mu$ nicht fest.",
+   "aussage": "Die goldene Folge R_n = R_0·phi^n aus dem ursprünglichen Core legt die Modellparameter A_r, sigma und mu nicht fest.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte; unmittelbar plausibel, weil phi in den Bestimmungsformeln (D058-C033, D058-C034) nicht vorkommt; vom Auditor nachgerechnet, aber ohne Schritte im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C033",
+    "D058-C034"
+   ],
+   "luecke": "Nicht-Festgelegtsein als Aussage über die Parameterunabhängigkeit der Formeln formalisieren; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C043",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 40,
+    "zeile_bis": 40,
+    "marke": "Abschnitt 5, kein Gleichgewichtszyklus"
+   },
+   "zitat": "Für feste $A_r$ und $\\sigma$ gibt es nur einen Gleichgewichtsradius. Eine nichttriviale goldene Folge stationärer Radien ist daher unmöglich.",
+   "aussage": "Für feste A_r und sigma gibt es nur einen Gleichgewichtsradius; daher ist eine nichttriviale goldene Folge stationärer Radien (mit R_{n+1} = phi·R_n, phi nicht gleich 1) unmöglich.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Unmittelbare Folgerung aus der Eindeutigkeit des globalen Minimums beziehungsweise Gleichgewichtsradius (D058-C035): stationäre Radien müssen alle gleich R_* sein, eine Folge mit Faktor phi nicht gleich 1 kann daher nicht stationär sein; vom Auditor Schritt für Schritt nachvollzogen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C035"
+   ],
+   "luecke": "Eindeutigkeit des Gleichgewichtsradius und die Folgerung auf die Folge in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C044",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 40,
+    "zeile_bis": 40,
+    "marke": "Abschnitt 5, Skalierung von sigma"
+   },
+   "zitat": "Wenn $A_r$ fest bleibt, erfordert $R_{*,n+1}=\\varphi R_{*,n}$ vielmehr $\\sigma_{n+1}=\\varphi^{-3}\\sigma_n$.",
+   "aussage": "Wenn A_r fest bleibt, erfordert die Forderung R_{*,n+1} = phi·R_{*,n} die Skalierung sigma_{n+1} = phi^{-3}·sigma_n (und umgekehrt).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte; vom Auditor nachgerechnet: R_* = (A_r/(8·pi·sigma))^{1/3} ist proportional sigma^{-1/3}, also (R_{*,n+1}/R_{*,n})^3 = sigma_n/sigma_{n+1} = phi^3, das heißt sigma_{n+1} = phi^{-3}·sigma_n.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V22.equilibrium_scale",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist 2*(B/p^3)*(p*R)^3 = 2*B*R^3 für p ungleich null - die Kubik-Homogenität, die dem Skalierungsschritt sigma zu sigma/p^3 mit R_* zu p·R_* zugrunde liegt (mit B proportional A_r, p = phi). Die Formel R_* = (A_r/(2 B_s))^{1/3}, die Äquivalenz der Skalierungsbehauptung und der Folgenkontext fehlen; daher nur ein Schritt des Arguments."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C033",
+    "D058-C034"
+   ],
+   "luecke": "Lean müsste R_* mit seiner sigma-Abhängigkeit definieren und die Äquivalenz R_{*,n+1} = phi R_{*,n} genau dann sigma_{n+1} = phi^{-3} sigma_n beweisen.",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V22.equilibrium_scale",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist 2*(B/p^3)*(p*R)^3 = 2*B*R^3 für p ungleich null - die Kubik-Homogenität, die dem Skalierungsschritt sigma zu sigma/p^3 mit R_* zu p·R_* zugrunde liegt (mit B proportional A_r, p = phi). Die Formel R_* = (A_r/(2 B_s))^{1/3}, die Äquivalenz der Skalierungsbehauptung und der Folgenkontext fehlen; daher nur ein Schritt des Arguments.",
+     "modul_id": "SSZ-V22/PhaseBinding",
+     "gruppe": "SSZ-V22",
+     "typ": "∀ (B R p : ℝ), p ≠ 0 → 2 * (B / p ^ 3) * (p * R) ^ 3 = 2 * B * R ^ 3",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v22/PhaseBinding.lean",
+     "quelle_sha256": "e42fc7afbea007e25589a1bf66696a288eec999fe5050cd441469ebab722a234",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C045",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 40,
+    "zeile_bis": 40,
+    "marke": "Abschnitt 5, Energieskalierung"
+   },
+   "zitat": "Dann skaliert die Gleichgewichtsenergie mit $\\varphi^{-1}$;",
+   "aussage": "Unter dieser Parameterskalierung skaliert die Gleichgewichtsenergie mit phi^{-1}: E(R_*(sigma/phi^3)) = E(R_*(sigma))/phi.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte; vom Auditor nachgerechnet: A_r/(phi·R_*) + (B_s/phi^3)·(phi·R_*)^2 = (A_r/R_* + B_s·R_*^2)/phi.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C044"
+   ],
+   "luecke": "E(R_*) als Funktion von sigma und die Skalierungsidentität in Lean; fehlt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C046",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 40,
+    "zeile_bis": 40,
+    "marke": "Abschnitt 5, Einordnung"
+   },
+   "zitat": "dies beschreibt verschiedene Systeme oder einen externen Parameterwechsel, nicht ein isoliertes System mit konstantem Vierimpuls. Ohne unabhängige Dynamik wäre diese Skalierung eine Anpassung, keine Vorhersage.",
+   "aussage": "Einordnung: Die Skalierung beschreibt verschiedene Systeme oder einen externen Parameterwechsel, nicht ein isoliertes System mit konstantem Vierimpuls; ohne unabhängige Dynamik wäre die goldene Skalierung eine Anpassung, keine Vorhersage.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Methodische Einordnung ohne Herleitung; interpretative Bewertung der Skalierungsbeziehung, kein Beweisgegenstand.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C045"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C047",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 6, Vereinbarkeit"
+   },
+   "zitat": "Die Referenzlösung demonstriert die mathematische Vereinbarkeit von positiven Nullstrombeiträgen, bindenden Spannungen und stationärer Lokalisation. Sie setzt Raum, Rand, isotrope Strahlungszustände und Membranspannung voraus.",
+   "aussage": "Die Referenzlösung demonstriert die mathematische Vereinbarkeit von positiven Nullstrombeiträgen (Energiedichten), bindenden Spannungen und stationärer Lokalisation; sie setzt dabei Raum, Rand, isotrope Strahlungszustände und Membranspannung ausdrücklich voraus.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: Die Vereinbarkeitsdemonstration gilt innerhalb des Referenzmodells mit dessen Annahmen (D058-C015, D058-C017); die tragenden Sätze (D058-C020, D058-C031) tragen sie nur unter diesen Annahmen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C020",
+    "D058-C031"
+   ],
+   "luecke": "Das gesamte Modell samt Erhaltungs- und Bedingungsaussagen müsste formalisiert sein, um Vereinbarkeit als Satz zu führen.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C048",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 6, negative Feststellung"
+   },
+   "zitat": "Insbesondere folgt keine Spannung aus $N_0=4$, $h=f^2-g^2$ oder der Fibonacci-Rekursion.",
+   "aussage": "Negative Feststellung: Insbesondere folgt keine bindende Spannung aus N_0 = 4, aus h = f^2 - g^2 oder aus der Fibonacci-Rekursion.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Negative Aussage über Nicht-Herleitbarkeit; das Manuskript enthält weder eine solche Herleitung noch einen Unmöglichkeitsbeweis; als Feststellung des Manuskripts registriert, nicht als bewiesener Satz.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "luecke": "Nicht-Herleitbarkeit ist metatheoretisch; formal müsste das Axiomensystem beziehungsweise der Ableitungsbegriff fixiert werden, über den die Nicht-Herleitbarkeit ausgesagt wird.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C049",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 6, offene Punkte"
+   },
+   "zitat": "Die vollständige Lorentz-Kovarianz der lokalen dynamischen Wechselwirkung und ein mikroskopischer Mechanismus für Reflexion oder Impulsaustausch sind offen.",
+   "aussage": "Offene Punkte: Die vollständige Lorentz-Kovarianz der lokalen dynamischen Wechselwirkung und ein mikroskopischer Mechanismus für Reflexion oder Impulsaustausch sind offen (vom Manuskript ausdrücklich als offen erklärt).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vom Manuskript ausdrücklich als offen erklärt; keine Behandlung im Text.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C050",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 6, Abgrenzung Mikrophysik"
+   },
+   "zitat": "Die statische Kugel setzt keine tetraedrische Mikrophysik voraus und behauptet nicht, vier freie Strahlen würden eine Kugelwand gleichmäßig belasten.",
+   "aussage": "Abgrenzung: Die statische Kugellösung setzt keine tetraedrische Mikrophysik voraus und behauptet nicht, dass vier freie Strahlen eine Kugelwand gleichmäßig belasten.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Negierende Klarstellung des Manuskripts; methodische Abgrenzung ohne Beweisbedarf.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D058-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C051",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 53,
+    "zeile_bis": 53,
+    "marke": "Nächster Prüfstein"
+   },
+   "zitat": "Eine intrinsische Phasenwechselwirkung muss einen lokalen vollständigen Energie-Impuls-Tensor einschließlich negativer Spannungen liefern, ohne eine äußere Wand einzuführen.",
+   "aussage": "Nächster Prüfstein: Eine intrinsische Phasenwechselwirkung muss einen lokalen vollständigen Energie-Impuls-Tensor einschließlich negativer Spannungen liefern, ohne eine äußere Wand einzuführen; erst dann sind lokalisierte Lösungen, ihr Störungsspektrum und ein unabhängiger experimenteller Test zu untersuchen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als offene Anforderung formuliert; im Manuskript nicht unternommen.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D058-C052",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 55,
+    "zeile_bis": 55,
+    "marke": "Reproduktion und Quellenstatus"
+   },
+   "zitat": "Lean-Entwürfe prüfen nur elementare algebraische Teilidentitäten; kein Kernel- oder Nanoda-Replay. Die kontinuierlichen distributionellen Beweise stehen im Text.",
+   "aussage": "Selbstauskunft zum Formalisierungsstand: Die Lean-Entwürfe prüfen nur elementare algebraische Teilidentitäten; es gibt kein Kernel- oder Nanoda-Replay; die kontinuierlichen distributionellen Beweise stehen im Text.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vom Auditor anhand von PhaseBinding.lean verifiziert: sechs elementare algebraische Theoreme (radial_gap, radial_gap_nonneg, stress_cancel, energy_fraction, mode_energy_rate, equilibrium_scale), keine distributionellen oder dynamischen Aussagen. Anmerkung: Das strikte Replay-Protokoll dieses Audits führt dieselben sechs Sätze als Typprotokolleinträge; der Manuskripthpass bezieht sich auf den Stand des eigenen Repos ohne Replay.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 36,
+  "erfassungsregel": "Alle mathematisch substantiellen Aussagen im Fließtext (das Manuskript hat keine nummerierten Satz-Umgebungen): Klassifikations-, Äquivalenz-, Erhaltungs-, Minimum- und Skalierungsaussagen samt Korollaren, dazu alle Definitionen mathematischer Objekte, physikalische Annahmen, Interpretationen und offene Fragen.",
+  "begruendung": "Zeilenweiser Durchgang über alle 56 Zeilen der TeX-Quelle. Abschnitt 1 (Z. 13-17): 14 Einträge (Status-Absatz, vier Aussagen und zwei Definitionen zur Rückstellkraft, fünf Stabilitäts- und Selektionsaussagen, Fazit). Abschnitt 2 (Z. 19-23): 6 Einträge. Abschnitt 3 (Z. 26-29): 11 Einträge. Abschnitt 4 (Z. 31-37): 10 Einträge. Abschnitt 5 (Z. 40): 5 Einträge. Abschnitt 6 (Z. 42): 4 Einträge. Z. 53: 1 Eintrag; Z. 55: 1 Eintrag (Lean-Selbstauskunft). Zusammen 52 Einträge, davon 36 mit Satzart (CLAIM und COROLLARY; THEOREM/LEMMA/PROPOSITION kommen im Text nicht vor). Nicht gesondert erfasst: Titelkopf (Z. 9-12, reine Kopfdaten), die Zusammenfassungstabelle Z. 43-52 ( sieben Wiederholungen bereits erfasster Aussagen mit Statuswörtern, keine eigene mathematische Aussage), die Reproduktions- und Herkunftsangaben Z. 55 vor der Lean-Selbstauskunft (V21/V17-V20-Verweise, SymPy-Aufruf, Provenienzbehauptung ohne eigene mathematische Aussage). Die Notation n = x/r (Z. 22) ist in der Tensordefinition (D058-C017) enthalten."
+ },
+ "offene_fragen": [
+  "Das Manuskript erklärt (Z. 55) kein Kernel- oder Nanoda-Replay, während das strikte Replay-Protokoll des Audits dieselben sechs SSZ.V22-Sätze als geprüfte Typprotokolleinträge führt; vermutlich Stand des Repos versus Auditstand, vom Auditor nicht auflösbar.",
+  "Die Kernbehauptungen von Abschnitt 1 (Klassifikation D058-C003, Äquivalenz D058-C007) tragen das Fazit (D058-C011, D058-C014), werden aber im Manuskript selbst nicht bewiesen.",
+  "Die Vorzeichenkonvention der Metrik für die Spuraussage D058-C029 (-3·sigma·delta(r-R)) wird im Manuskript nicht genannt; die Nachrechnung stimmt mit Signatur (-,+,+,+).",
+  "Die Vektoren f, g, h (D058-C005, D058-C006) und die V21-Virial-Barriere (D058-C030) werden aus V18 beziehungsweise V21 übernommen, ohne lokale Definition; die Eigenwertbehauptung konnte nur unter der Annahme der üblichen Quadratur-/Alternanzstruktur nachgeprüft werden.",
+  "Sieben Einträge SSZ.V22.equilibrium_scale._simp_1_1 bis _simp_1_7 im Typprotokoll sind simp-erzeugte Hilfslemmas ohne Gegenstück im Manuskript und werden von keiner Aussage benannt."
+ ],
+ "lean_ohne_claim": [],
+ "lean_hilfslemmata": 7,
+ "text_geprueft": true,
+ "gegenpruefung": {
+  "gesamteurteil": "FEHLERHAFT",
+  "saetze_uebersehen": [],
+  "korrekturen": {
+   "D058-C020": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Z. 22-23: Somit gilt die lokale distributionelle Erhaltung genau bei [p=2 sigma/R] — Hinrichtung durch D058-C019 getragen, Rückrichtung (genau bei) ohne den im Text fehlenden Schritt (Nichttrivialität von n^j delta(r-R)); ein somit ohne ausgeführte Schritte ist nach Leitfaden keine Herleitung."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "die Nichttrivialität von n^j·delta(r-R) ist unmittelbar (Testfunktion 1 auf der Kugelschale)",
+     "berichtigt": "Hinrichtung trägt durch D058-C019; für die Rückrichtung ist der genannte Zeuge unbrauchbar (Testfunktion 1 liefert integral n^j dOmega = 0), korrekt ist z. B. psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0; da dieser Schritt nicht im Manuskript steht, Status OPEN statt PROVEN_ANALYTIC.",
+     "quelle": "Z. 22-23 (manuscript.tex); Nichttrivialitätsprobe an der Distribution n^j delta(r-R)"
+    }
+   ],
+   "D058-C022": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Z. 26-27 (manuscript.tex): Mit V=4 pi R^3/3 ... gilt E_r=uV und [Integralanzeige] — Ergebnisangabe ohne ausgeführte Schritte oder benannte Identität; die Begründung existiert nur in der Nachrechnung des Auditors."
+    }
+   ],
+   "D058-C024": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Z. 28 (manuscript.tex): Die lokale Gleichgewichtsbedingung ergibt u=6 sigma/R und daher E_r=2 E_s — ergibt/daher ohne ausgeführte Schritte; beide Substitutionen stehen nur in beleg_mathematik des Auditors."
+    }
+   ],
+   "D058-C025": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Z. 28 (manuscript.tex): Die integrierten Spannungen heben sich exakt auf. — Behauptung ohne Schritte unter den genannten, aber nicht ausgeführt getragenen Angaben integral T_r^ij d^3x = (E_r/3) delta^ij und E_r = 2 E_s."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Unmittelbar aus D058-C022, D058-C023 und D058-C024; vom Auditor Schritt für Schritt nachgerechnet.",
+     "berichtigt": "Bedingung: die beiden Integralformeln (Z. 27; D058-C023 mitgetragen, D058-C022 nicht) und E_r = 2 E_s (Z. 28, daher ohne Schritte, D058-C024 nicht getragen); unter diesen genannten, teils unbewiesenen Angaben ist die Auslöschung reine Skalararithmetik — daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "quelle": "Z. 27-28 (manuscript.tex)"
+    }
+   ],
+   "D058-C027": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Z. 28 (manuscript.tex): der Strahlungsanteil beträgt zwei Drittel der gesamten Ruheenergie, der Membrananteil ein Drittel — keine ausgeführte Arithmetik im Text; Voraussetzung E_r = 2 E_s genannt (Z. 28), aber nicht bewiesen (nach Korrektur von D058-C024)."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Unmittelbare Arithmetik aus D058-C024 (E_r = 2 E_s ergibt E_r + E_s = (3/2)·E_r), vom Auditor nachgerechnet; die mathematische Aussage ist die bedingte Identität.",
+     "berichtigt": "Bedingung: E_r = 2 E_s (Z. 28, daher ohne ausgeführte Schritte; D058-C024, nicht getragen). Unter ihr sind die Anteile 2/3 und 1/3 reine reelle Arithmetik (äquivalent 3*E_r = 2*(E_r + E_s)); weil diese Bedingung im Manuskript nur genannt, aber nicht bewiesen wird, ist der Status CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "quelle": "Z. 28 (manuscript.tex)"
+    }
+   ],
+   "D058-C036": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Z. 35-36 (manuscript.tex): In normierten Einheiten x=R/R_* gilt [E(R)/E(R_*) = (2/x + x^2)/3] — gilt mit nur ausgewiesener Identität, keine Umformungsschritte im Text."
+    }
+   ],
+   "D058-C037": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Z. 36 (manuscript.tex): Faktorisierungsidentität nur ausgewiesen, keine ausgeführte Umformung im Text; hängt an der genannten, aber nicht hergeleiteten Normierungsidentität D058-C036 (gleiche Anzeige Z. 36)."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Im Text als Identität ausgewiesen; Ausmultiplizieren ergibt auf beiden Seiten (x^3 - 3x + 2)/(3x); vom Auditor Schritt für Schritt nachgerechnet.",
+     "berichtigt": "Bedingung: die Normierungsidentität E(R)/E(R_*) = (2/x + x^2)/3 (D058-C036, gleiche Anzeige Z. 36, nur ausgewiesen, nicht hergeleitet). Die Faktorisierung selbst ist reine Algebra ohne ausgeführte Umformung im Text (beide Seiten (x^3 - 3x + 2)/(3x)); Status daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+     "quelle": "Z. 36 (manuscript.tex)"
+    }
+   ]
+  },
+  "offene_punkte": [
+   "Nach den Berichtigungen trägt das Manuskript von den zuvor elf als PROVEN_ANALYTIC geführten Aussagen nur noch vier als ausgeführte Herleitung: D058-C019 (zwei Zwischenidentitäten und Annullierungsmechanismus stehen in Z. 22), D058-C023 (entscheidende Winkelintegral-Identität benannt in Z. 28), D058-C035 (beide Prämissen im Begründungssatz benannt und getragen), D058-C043 (Prämisse ist die getragene Eindeutigkeit D058-C035, Schluss unmittelbar). Die sieben korrigierten Aussagen sind Ergebnisangaben mit ergibt/gilt/daher/beträgt beziehungsweise hängen an solchen; ihre Beweisschritte existieren nur in der Nachrechnung des Auditors, die nach Leitfaden den Status nicht heben darf.",
+   "Die beiden im Text benutzten, selbst unbewiesenen Hilfidentitäten part_i(delta^ij - n^i n^j) = -2 n^j/r (Z. 22) und integral n^i n^j dOmega = 4 pi delta^ij/3 (Z. 28) sind nicht als eigene Aussagen erfasst, sondern nur innerhalb D058-C019 beziehungsweise D058-C023 dokumentiert (Zitat, aussage, beleg mit Unbewiesenheitsvorbehalt). Das ist inhaltlich ausreichend, daher nicht als übersehene Sätze geführt.",
+   "Die sieben Einträge SSZ.V22.equilibrium_scale._simp_1_1 bis _simp_1_7 im Typprotokoll sind simp-erzeugte Nichtnullheits-Unterziele ohne Manuskriptgehalt; dass keine Aussage sie benennt, ist richtig.",
+   "D058-C044: die aussage ergänzt (und umgekehrt), das Manuskript sagt nur erfordert; mathematisch richtig, aber über den Textwortlaut hinaus. Status, Abdeckung und Lean-Zuordnung sind davon unberührt (siehe kommentar zu D058-C044).",
+   "Die Vermutung der offene_fragen zur Z. 55 (kein Kernel- oder Nanoda-Replay im Textstand versus Typprotokoll des Replays mit denselben sechs Sätzen) bestätigt sich an den Unterlagen; auflösbar ist sie nur durch die Koordination."
+  ],
+  "urteile": {
+   "D058-C001": "BESTAETIGT",
+   "D058-C002": "BESTAETIGT",
+   "D058-C003": "BESTAETIGT",
+   "D058-C004": "BESTAETIGT",
+   "D058-C005": "BESTAETIGT",
+   "D058-C006": "BESTAETIGT",
+   "D058-C007": "BESTAETIGT",
+   "D058-C008": "BESTAETIGT",
+   "D058-C009": "BESTAETIGT",
+   "D058-C010": "BESTAETIGT",
+   "D058-C011": "BESTAETIGT",
+   "D058-C012": "BESTAETIGT",
+   "D058-C013": "BESTAETIGT",
+   "D058-C014": "BESTAETIGT",
+   "D058-C015": "BESTAETIGT",
+   "D058-C016": "BESTAETIGT",
+   "D058-C017": "BESTAETIGT",
+   "D058-C018": "BESTAETIGT",
+   "D058-C019": "BESTAETIGT",
+   "D058-C020": "KORRIGIERT",
+   "D058-C021": "BESTAETIGT",
+   "D058-C022": "KORRIGIERT",
+   "D058-C023": "BESTAETIGT",
+   "D058-C024": "KORRIGIERT",
+   "D058-C025": "KORRIGIERT",
+   "D058-C026": "BESTAETIGT",
+   "D058-C027": "KORRIGIERT",
+   "D058-C028": "BESTAETIGT",
+   "D058-C029": "BESTAETIGT",
+   "D058-C030": "BESTAETIGT",
+   "D058-C031": "BESTAETIGT",
+   "D058-C032": "BESTAETIGT",
+   "D058-C033": "BESTAETIGT",
+   "D058-C034": "BESTAETIGT",
+   "D058-C035": "BESTAETIGT",
+   "D058-C036": "KORRIGIERT",
+   "D058-C037": "KORRIGIERT",
+   "D058-C038": "BESTAETIGT",
+   "D058-C039": "BESTAETIGT",
+   "D058-C040": "BESTAETIGT",
+   "D058-C041": "BESTAETIGT",
+   "D058-C042": "BESTAETIGT",
+   "D058-C043": "BESTAETIGT",
+   "D058-C044": "BESTAETIGT",
+   "D058-C045": "BESTAETIGT",
+   "D058-C046": "BESTAETIGT",
+   "D058-C047": "BESTAETIGT",
+   "D058-C048": "BESTAETIGT",
+   "D058-C049": "BESTAETIGT",
+   "D058-C050": "BESTAETIGT",
+   "D058-C051": "BESTAETIGT",
+   "D058-C052": "BESTAETIGT"
+  }
+ }
+}

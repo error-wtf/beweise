@@ -1,0 +1,953 @@
+{
+ "schema_version": 1,
+ "einheit": "D069",
+ "titel": "V18 – The Hidden Alternating Mode (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_V18/manuscript.tex",
+  "sha256": "e76e65fd57ea88825812e312f506a740961d5430c97b6ecf0eae7e1a3b2cd9fe"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T11:59:35Z",
+  "bemerkung": "Alle Formeln liegen als TeX-Quelle vor; ein PDF-Zugriff war zur Extraktion der Mathematik nicht erforderlich. Alle Identitaeten wurden vom Auditor eigenstaendig nachgerechnet; nach Leitfaden bleibt eine Behauptung ohne ausgefuehrte Manuskriptschritte OPEN."
+ },
+ "claims": [
+  {
+   "id": "D069-C001",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 11,
+    "zeile_bis": 11,
+    "marke": "Abstract, Satz 1"
+   },
+   "zitat": "Die dritte relative Mode des Vierzyklus ist eine quadratische Funktion der beiden Grundquadraturen.",
+   "aussage": "These des Manuskripts: Die dritte relative Mode des Vierzyklus (der Alternanzkoeffizient c, orthogonal zu Konstante und beiden Grundquadraturen f, g) ist eine quadratische Funktion der beiden Grundquadraturen; Abschnitt 3 praezisiert dies fuer ein Signal y = m + af + bg ohne linearen Alternanzanteil zum Alternanzkoeffizienten (a^2 - b^2)/2 des Quadratsignals.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die These wird ohne ausgefuehrte Herleitung aufgestellt; die tragende Rechnung in Abschnitt 3 (D069-C019) wird im Manuskript ebenfalls nicht Schritt fuer Schritt ausgefuehrt. Ich habe die Kerninstanz selbst nachgerechnet ((m+a)^2 - (m+b)^2 + (m-a)^2 - (m-b)^2)/4 = (a^2 - b^2)/2 und bestaetige sie; nach Leitfaden aendert mein eigenes Nachrechnen den Status nicht. Ohne ausgefuehrte Schritte: OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.nonlinear_detector",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die Identitaet ((m+a)^2 - (m+b)^2 + (m-a)^2 - (m-b)^2)/4 = (a^2 - b^2)/2 fuer alle reellen m, a, b, also den Kern der These in der Instanz des quadratischen Detektors. Die Objekte 'dritte relative Mode' bzw. Alternanzkoeffizient als Funktional auf Signalen sind in Lean nicht definiert, daher kein EXACT."
+    }
+   ],
+   "luecke": "Ein formaler Beweis muesste Signale (Fin 4 -> R), Zerlegung und Alternanzkoeffizient als Funktional definieren und zeigen, dass der Alternanzkoeffizient des Quadrats eines Signals ohne Alternanzanteil genau (a^2 - b^2)/2 betraegt; Lean liefert bisher nur die arithmetische Kernidentitaet.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": []
+  },
+  {
+   "id": "D069-C002",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Abschnitt 1, Satz 1"
+   },
+   "zitat": "Für $j=0,1,2,3$ seien $f_j=\\cos(j\\pi/2)$, $g_j=\\sin(j\\pi/2)$, $h_j=(-1)^j$.",
+   "aussage": "Definition der beiden Grundquadraturen f, g und des Alternanzvektors h als reelle Funktionen auf den vier Phasenlabels j = 0..3; ausgewertet: f = (1, 0, -1, 0), g = (0, 1, 0, -1), h = (1, -1, 1, -1).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Lean definiert f, g, h nirgends; die vier Labelwerte treten nur implizit als Vorzeichenmuster in den Theoremaussagen (z. B. SSZ.V18.detector_inverse) auf. Es fehlen Definitionen f, g, h : Fin 4 -> R.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": []
+  },
+  {
+   "id": "D069-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Abschnitt 1, Satz 2"
+   },
+   "zitat": "Dann gilt $h=f^2-g^2$, $fg=0$, $f^2+g^2=1$ punktweise.",
+   "aussage": "Punktweise (fuer jedes j = 0..3) gelten h_j = f_j^2 - g_j^2, f_j * g_j = 0 und f_j^2 + g_j^2 = 1 (Doppelwinkel-Struktur der vier Labelwerte).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne ausgefuehrte Schritte behauptet ('gilt'). Ich habe es durch Auswerten der vier Labelwerte verifiziert: f^2 - g^2 = (1, -1, 1, -1) = h; f*g = (0,0,0,0); f^2 + g^2 = (1,1,1,1). Mein eigenes Nachrechnen ist kein Manuskriptbeweis, daher OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.quadrature_identity",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die zugehoerige Normalisierungsidentitaet (x^2 + y^2 = 1) -> ((x^2 - y^2)^2 + (2xy)^2 = 1): der Doppelwinkel bleibt auf dem Einheitskreis. Die punktweisen Identitaeten selbst, insbesondere h = f^2 - g^2 und fg = 0 an den vier Labels, sind nicht formalisiert."
+    }
+   ],
+   "luecke": "Definition von f, g, h in Lean und Beweis der drei punktweisen Identitaeten an den vier Labels; die Doppelwinkel-Identitaet cos 2t = cos^2 t - sin^2 t fehlt in der Lean-Gruppe vollstaendig.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002"
+   ]
+  },
+  {
+   "id": "D069-C004",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Abschnitt 1, Satz 3 (Definitionsanteil)"
+   },
+   "zitat": "Mit dem gleichgewichteten Ereignisskalarprodukt $\\langle x,y\\rangle=\\frac14\\sum_j x_jy_j$",
+   "aussage": "Definition des gleichgewichteten Ereignisskalarprodukts auf den reellen Funktionen ueber vier Labels: <x, y> = (1/4) * Summe_j x_j y_j.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Keine Lean-Definition des Skalarprodukts; es fehlt eine Definition auf (Fin 4 -> R), auf die Orthogonalitaets- und Normaussagen (D069-C005) sowie die Kontrastrechnung (D069-C029) Bezug nehmen koennten.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002"
+   ]
+  },
+  {
+   "id": "D069-C005",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Abschnitt 1, Satz 3 (Aussagenteil)"
+   },
+   "zitat": "sind $1,f,g,h$ orthogonal, mit Normquadraten $1,1/2,1/2,1$",
+   "aussage": "Unter dem Skalarprodukt <x, y> = (1/4) Summe_j x_j y_j sind die vier Vektoren 1, f, g, h paarweise orthogonal mit Normquadraten <1,1> = 1, <f,f> = <g,g> = 1/2, <h,h> = 1.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne ausgefuehrte Rechnung behauptet. Ich habe alle sechs Skalarprodukte und vier Normen ausgewertet (alle Kreuzterme 0; Normquadrate 1, 1/2, 1/2, 1) und bestaetige die Aussage; das Manuskript fuehrt die Rechnung nicht aus, daher OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Definition des Skalarprodukts (D069-C004) und von f, g, h (D069-C002), dann Berechnung der sechs Skalarprodukte und vier Normen in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002",
+    "D069-C004"
+   ]
+  },
+  {
+   "id": "D069-C006",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Abschnitt 1, Satz 4"
+   },
+   "zitat": "Sie bilden eine Basis aller reellen Funktionen auf vier Labels.",
+   "aussage": "Die Menge {1, f, g, h} ist eine Basis des Raums aller reellen Funktionen auf vier Labels (isomorph R^4).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweisschritte behauptet; im Manuskript wird auf die Orthogonalitaet (D069-C005) verwiesen, ohne die Schlusskette auszufuehren. Ich habe sie ergaenzt: vier paarweise orthogonale Vektoren mit von Null verschiedenen Normen in R^4 sind linear unabhaengig und damit eine Basis. Fehlende Schritte im Manuskript: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Lineare Unabhängigkeit bzw. Basisargument fuer {1, f, g, h} in (Fin 4 -> R) formal beweisen; benoetigt D069-C002 und D069-C005.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C005"
+   ]
+  },
+  {
+   "id": "D069-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Abschnitt 1, Satz 5"
+   },
+   "zitat": "Die Zeilen von $V=(\\sqrt2 f,\\sqrt2 g,h)/\\sqrt3$ erfüllen $VV^T=\\frac43(I-\\mathbf1\\mathbf1^T/4)$.",
+   "aussage": "Manuskriptbehauptung (Zeile 13): Die Zeilen von V = (√2 f, √2 g, h)/√3 erfüllen VVᵀ = (4/3)(I − 11ᵀ/4). In der vom Wortlaut ('Die Zeilen von V') nahegelegten 3×4-Zeilen-Lesart ist die Gleichung nicht erfüllt: dort ist VVᵀ = (4/3)I₃ (Diagonale 4/3, Nebendiagonale 0). Die Identität gilt exakt, wenn V als 4×3-Matrix mit den Spalten √2 f, √2 g, h (jeweils /√3) gelesen wird; dann ist VVᵀ = (4/3)(I₄ − 1₄1₄ᵀ/4) mit Diagonale 1 und Nebendiagonale −1/3 — dieselbe Gram-Matrix wie in V17 (so auch in der Suite reference/check_v18.py, Zeilen 10–11).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne ausgeführte Rechnung behauptet. Korrekte Nachrechnung: 3×4-Zeilen-Lesart, euklidisch — Diagonale ‖√2 f/√3‖² = (2/3)·‖f‖² = (2/3)·2 = 4/3, ‖h/√3‖² = 4/3; alle Kreuzskalarprodukte 0; also VVᵀ = (4/3)I₃, nicht (4/3)(I₃ − 1₃1₃ᵀ/4). Die Auditor-Gleichung '(2/3)(1/2) = 1/3 = (4/3)(1 − 1/4)' ist arithmetisch falsch ((4/3)(3/4) = 1) und übersieht die Nebendiagonalen (0, nicht −1/3). Spalten-Lesart (V 4×3): (VVᵀ)_{jk} = (1/3)(2f_jf_k + 2g_jg_k + h_jh_k) gibt Diagonale 1 und Nebendiagonale −1/3, exakt (4/3)(I₄ − 1₄1₄ᵀ/4). Ohne ausgeführte Manuskriptschritte bleibt der Status OPEN; die wörtliche Zeilen-Lesart ist durch Nachrechnung widerlegt, die intendierte Spalten-Lesart ist wahr, aber unbewiesen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Matrizen/Vektoren 1, f, g, h in Lean definieren und die 3x4-Gram-Identitaet kernelgeprueft nachrechnen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002",
+    "D069-C004",
+    "D069-C005"
+   ],
+   "aenderungen": [
+    {
+     "feld": "aussage",
+     "bisher": "Fuer die 3x4-Matrix V mit Zeilen (Wurzel 2 / Wurzel 3) f, (Wurzel 2 / Wurzel 3) g, (1 / Wurzel 3) h gilt die Gram-Identitaet V V^T = (4/3)(I_3 - (1/4) 1_3 1_3^T); der normierte Kontrastraum hat damit dieselbe Gram-Matrix wie in V17 (Diagonale 1, Nebendiagonale -1/3).",
+     "laut_gegenpruefung_bisher": "Fuer die 3x4-Matrix V mit Zeilen (Wurzel 2 / Wurzel 3) f, (Wurzel 2 / Wurzel 3) g, (1 / Wurzel 3) h gilt die Gram-Identitaet V V^T = (4/3)(I_3 - (1/4) 1_3 1_3^T); der normierte Kontrastraum hat damit dieselbe Gram-Matrix wie in V17 (Diagonale 1, Nebendiagonale -1/3).",
+     "jetzt": "Manuskriptbehauptung (Zeile 13): Die Zeilen von V = (√2 f, √2 g, h)/√3 erfüllen VVᵀ = (4/3)(I − 11ᵀ/4). In der vom Wortlaut ('Die Zeilen von V') nahegelegten 3×4-Zeilen-Lesart ist die Gleichung nicht erfüllt: dort ist VVᵀ = (4/3)I₃ (Diagonale 4/3, Nebendiagonale 0). Die Identität gilt exakt, wenn V als 4×3-Matrix mit den Spalten √2 f, √2 g, h (jeweils /√3) gelesen wird; dann ist VVᵀ = (4/3)(I₄ − 1₄1₄ᵀ/4) mit Diagonale 1 und Nebendiagonale −1/3 — dieselbe Gram-Matrix wie in V17 (so auch in der Suite reference/check_v18.py, Zeilen 10–11).",
+     "herkunft": "gegenpruefung/D069.json (Gegenprüfer, 2026-12-10T12:25:00Z)",
+     "quelle": "Manuskript Zeile 13 und manuscript.pdf Seite 1; eigene Nachrechnung beider Gram-Matrizen; reference/check_v18.py Zeilen 9–11",
+     "grund": "Die Nachrechnung des Auditors enthält einen Arithmetikfehler und bestätigt eine in der gewählten Lesart falsche Gleichung. In der 3×4-Zeilen-Lesart (Zeilen √2f/√3, √2g/√3, h/√3, euklidisch) ist VVᵀ = (4/3)I₃: Diagonale (2/3)·‖f‖² = (2/3)·2 = 4/3, alle Nebendiagonalen 0 — nicht (4/3)(I₃−1₃1₃ᵀ/4) mit Diagonale 1 und Nebendiagonale −1/3. Die Gleichung '1/3 = (4/3)(1−1/4)' des belegs ist falsch: (4/3)(3/4) = 1. Die Identität gilt exakt für V als 4×3-Matrix mit Spalten √2f, √2g, h (jeweils /√3); dann ist VVᵀ = (4/3)(I₄−1₄1₄ᵀ/4) mit Diagonale 1 und Nebendiagonale −1/3, wie auch die zugehörige Suite reference/check_v18.py (hstack, assert V*V.T == 4*P/3 mit P = I₄−11ᵀ/4) bestätigt. Status OPEN bleibt zutreffend (ohne ausgeführte Manuskriptschritte; intendierte Spalten-Lesart unbewiesen, wörtliche Zeilen-Lesart widerlegt); Abdeckung NOT_FORMALIZED und leeres lean bleiben korrekt."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Ohne ausgefuehrte Rechnung behauptet. Ich habe nachgerechnet: Diagonale ||(Wurzel2/Wurzel3) f||^2 = (2/3)(1/2) = 1/3 = (4/3)(1 - 1/4); Nebendiagonale: alle Kreuzskalarprodukte 0, also VV^T_ij = 0 = (4/3)(0 - 1/4) = -1/3. Die Manuskriptschritte fehlen, daher OPEN.",
+     "laut_gegenpruefung_bisher": "'Ohne ausgefuehrte Rechnung behauptet. Ich habe nachgerechnet: Diagonale ||(Wurzel2/Wurzel3) f||^2 = (2/3)(1/2) = 1/3 = (4/3)(1 - 1/4); Nebendiagonale: alle Kreuzskalarprodukte 0, also VV^T_ij = 0 = (4/3)(0 - 1/4) = -1/3. Die Manuskriptschritte fehlen, daher OPEN.'",
+     "jetzt": "Ohne ausgeführte Rechnung behauptet. Korrekte Nachrechnung: 3×4-Zeilen-Lesart, euklidisch — Diagonale ‖√2 f/√3‖² = (2/3)·‖f‖² = (2/3)·2 = 4/3, ‖h/√3‖² = 4/3; alle Kreuzskalarprodukte 0; also VVᵀ = (4/3)I₃, nicht (4/3)(I₃ − 1₃1₃ᵀ/4). Die Auditor-Gleichung '(2/3)(1/2) = 1/3 = (4/3)(1 − 1/4)' ist arithmetisch falsch ((4/3)(3/4) = 1) und übersieht die Nebendiagonalen (0, nicht −1/3). Spalten-Lesart (V 4×3): (VVᵀ)_{jk} = (1/3)(2f_jf_k + 2g_jg_k + h_jh_k) gibt Diagonale 1 und Nebendiagonale −1/3, exakt (4/3)(I₄ − 1₄1₄ᵀ/4). Ohne ausgeführte Manuskriptschritte bleibt der Status OPEN; die wörtliche Zeilen-Lesart ist durch Nachrechnung widerlegt, die intendierte Spalten-Lesart ist wahr, aber unbewiesen.",
+     "herkunft": "gegenpruefung/D069.json (Gegenprüfer, 2026-12-10T12:25:00Z)",
+     "quelle": "Manuskript Zeile 13; eigene Nachrechnung; reference/check_v18.py Zeilen 9–11",
+     "grund": "Die Nachrechnung des Auditors enthält einen Arithmetikfehler und bestätigt eine in der gewählten Lesart falsche Gleichung. In der 3×4-Zeilen-Lesart (Zeilen √2f/√3, √2g/√3, h/√3, euklidisch) ist VVᵀ = (4/3)I₃: Diagonale (2/3)·‖f‖² = (2/3)·2 = 4/3, alle Nebendiagonalen 0 — nicht (4/3)(I₃−1₃1₃ᵀ/4) mit Diagonale 1 und Nebendiagonale −1/3. Die Gleichung '1/3 = (4/3)(1−1/4)' des belegs ist falsch: (4/3)(3/4) = 1. Die Identität gilt exakt für V als 4×3-Matrix mit Spalten √2f, √2g, h (jeweils /√3); dann ist VVᵀ = (4/3)(I₄−1₄1₄ᵀ/4) mit Diagonale 1 und Nebendiagonale −1/3, wie auch die zugehörige Suite reference/check_v18.py (hstack, assert V*V.T == 4*P/3 mit P = I₄−11ᵀ/4) bestätigt. Status OPEN bleibt zutreffend (ohne ausgeführte Manuskriptschritte; intendierte Spalten-Lesart unbewiesen, wörtliche Zeilen-Lesart widerlegt); Abdeckung NOT_FORMALIZED und leeres lean bleiben korrekt."
+    }
+   ]
+  },
+  {
+   "id": "D069-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 13,
+    "marke": "Abschnitt 1, Schlusssatz"
+   },
+   "zitat": "die Kurve $(\\cos\\theta,\\sin\\theta,\\cos2\\theta)$ hat intrinsisch nur einen Parameter; der lineare Spannraum ist nicht die physikalische Dimension.",
+   "aussage": "Fuer kontinuierliches theta gilt ebenfalls h = cos 2 theta; die Kurve (cos theta, sin theta, cos 2 theta) in R^3 hat intrinsisch nur einen Parameter (ist eindimensional), daher ist der lineare Spannraum von 1, f, g, h nicht die physikalische Dimension des Phasenparameters.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als Behauptung ohne Beweisschritte. Ich habe verifiziert: cos(2 * j*pi/2) = (-1)^j = h_j an den vier Labels; die Kurve ist injektiv in theta, weil die ersten beiden Koordinaten theta modulo 2pi bestimmen, also eindimensional. Das Manuskript fuehrt diese Schritte nicht aus, daher OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.quadrature_identity",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist nur die Normalisierungsidentitaet des Doppelwinkels ((x^2-y^2)^2 + (2xy)^2 = 1 unter x^2 + y^2 = 1), die zur Kurve konsistent ist; weder die Identitaet h = cos 2 theta noch die intrinsische Parameterzahl der Kurve ist formalisiert."
+    }
+   ],
+   "luecke": "Formale Definition der Kurve theta -> (cos theta, sin theta, cos 2 theta), Beweis der Injektivitaet bzw. Parameterzahl 1 und die Abgrenzung zum linearen Spannraum; Trigonometrie fehlt in der Lean-Gruppe vollstaendig.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002"
+   ]
+  },
+  {
+   "id": "D069-C009",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Hauptsatz (Zerlegung und Inversion)"
+   },
+   "zitat": "Sei $y_j$ eine reelle, phasenaufgelöste Observable. Dann existiert eindeutig",
+   "aussage": "Hauptsatz der Einheit: Fuer jede reelle, phasenaufgeloeste Observable y = (y_0, y_1, y_2, y_3) existiert genau eine Zerlegung y = m*1 + a*f + b*g + c*h mit den expliziten Koeffizienten m = (y_0+y_1+y_2+y_3)/4, a = (y_0-y_2)/2, b = (y_1-y_3)/2 und c = (y_0-y_1+y_2-y_3)/4 (Existenz und Eindeutigkeit).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Existenz und Eindeutigkeit werden behauptet; die Koeffizientenformeln werden nur angegeben. Weder die Rueckrechnung m*1 + a*f + b*g + c*h = y noch die Eindeutigkeit werden ausgefuehrt (Eindeutigkeit haette von den Basisbehauptungen D069-C005/C006 gefolgt). Ich habe die Rueckrechnung fuer alle vier Labels nachgerechnet, z. B. m + a + c = (y0+y1+y2+y3 + 2y0 - 2y2 + y0 - y1 + y2 - y3)/4 = y0; die Formeln sind korrekt. Ohne ausgefuehrte Schritte im Manuskript: OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.detector_inverse",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist c = (y_0 - y_1 + y_2 - y_3)/4 fuer die bereits zerlegte Schar y_j = m + a f_j + b g_j + c h_j (Vorzeichenmuster (m+a+c, m+b-c, m-a+c, m-b-c)) - die Konsistenz der c-Formel auf dieser Schar; nicht fuer beliebiges y und ohne Existenz- oder Eindeutigkeitsaussage."
+    },
+    {
+     "name": "SSZ.V18.first_quadrature",
+     "beziehung": "PART",
+     "erklaerung": "dieselbe Struktur fuer die a-Formel a = (y_0 - y_2)/2 auf der parametrisierten Schar."
+    },
+    {
+     "name": "SSZ.V18.second_quadrature",
+     "beziehung": "PART",
+     "erklaerung": "dieselbe Struktur fuer die b-Formel b = (y_1 - y_3)/2 auf der parametrisierten Schar."
+    },
+    {
+     "name": "SSZ.V18.mean_inverse",
+     "beziehung": "PART",
+     "erklaerung": "dieselbe Struktur fuer die Mittelwertformel m auf der parametrisierten Schar."
+    }
+   ],
+   "luecke": "Lean muesste y als beliebiges (Fin 4 -> R) nehmen, f, g, h definieren, die Rueckrechnung m*1 + a*f + b*g + c*h = y fuer alle y beweisen und die Eindeutigkeit (lineare Unabhängigkeit der Basis) herleiten; die vier Theoreme pruefen nur die Inversionsformeln auf der bereits zerlegten Schar.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002",
+    "D069-C006"
+   ]
+  },
+  {
+   "id": "D069-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Folgerung 1"
+   },
+   "zitat": "Somit ist $c=0$ genau dann, wenn $y$ im linearen Raum der Konstanten und Grundquadraturen liegt.",
+   "aussage": "Genau-dann-Aussage: c = 0 genau dann, wenn y im linearen Raum span{1, f, g} der Konstanten und Grundquadraturen liegt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit 'Somit' behauptet, ohne Schritte. Nachgerechnet: nach D069-C009 ist y = m*1 + a*f + b*g + c*h und c die h-Koordinate, also c = 0 genau dann, wenn y = m*1 + a*f + b*g in span{1, f, g} liegt. Fehlende Schritte: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Aequivalenz c(y) = 0 <-> y in span{1, f, g} in Lean; benoetigt die Zerlegung (D069-C009) fuer beliebige y und den Unterraum als span-Begriff.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C011",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Fehlergrenze"
+   },
+   "zitat": "Bei Fehlern $|\\delta y_j|\\leq\\epsilon$ gilt $|\\delta c|\\leq\\epsilon$, scharf.",
+   "aussage": "Fehlerfortpflanzung: Bei komponentenweisen Messfehlern |delta y_j| <= epsilon gilt fuer den Fehler des Alternanzkoeffizienten |delta c| <= epsilon; die Schranke ist scharf (bestmoeglich).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'gilt ..., scharf' ohne Herleitung. Nachgerechnet: delta c = (delta y_0 - delta y_1 + delta y_2 - delta y_3)/4, Dreiecksungleichung liefert <= epsilon; Schaerfe durch delta y = (epsilon, -epsilon, epsilon, -epsilon), das delta c = epsilon liefert. Manuskript ohne Schritte: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Fehlervektor delta y : Fin 4 -> R mit |delta y_j| <= epsilon; Beweis |(delta y_0 - delta y_1 + delta y_2 - delta y_3)/4| <= epsilon sowie ein Schärfebeispiel in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C012",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Varianzformel"
+   },
+   "zitat": "Bei Kovarianzmatrix $\\Sigma$ der Messfehler ist $\\operatorname{Var}(\\delta c)=h^T\\Sigma h/16$",
+   "aussage": "Bei Kovarianzmatrix Sigma der Messfehler gilt Var(delta c) = h^T Sigma h / 16 (delta c ist die lineare Form delta y -> h * delta y / 4).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Herleitung. Nachgerechnet: delta c = (1/4) h * delta y mit h = (1, -1, 1, -1); Var(w * delta y) = w^T Sigma w mit w = h/4 liefert h^T Sigma h / 16. Keine ausgefuehrten Schritte: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Kovarianzmatrizen und Varianz linearer Formen in Lean formalisieren; die Lean-Gruppe enthaelt dazu nichts.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002",
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C013",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Spezialfall unabhaengiger Fehler"
+   },
+   "zitat": "bei unabhängigen Fehlern gleicher Varianz $\\sigma^2$ ergibt sich $\\sigma^2/4$",
+   "aussage": "Fuer unabhaengige Messfehler gleicher Varianz sigma^2 gilt speziell Var(delta c) = sigma^2/4.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'ergibt sich' ohne Schritte. Nachgerechnet: h^T Sigma h = sigma^2 * Summe_j h_j^2 = 4 sigma^2, also Var(delta c) = 4 sigma^2 / 16 = sigma^2 / 4. Fehlende Schritte: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Instanziierung von D069-C012 mit Sigma = sigma^2 * Identitaet in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C012"
+   ]
+  },
+  {
+   "id": "D069-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Offset-Invarianz"
+   },
+   "zitat": "Gemeinsame additive Offsets fallen exakt heraus.",
+   "aussage": "Der Alternanzkoeffizient ist invariant unter Addition eines gemeinsamen additiven Offsets: c(y + k*1) = c(y) fuer alle reellen k.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Rechnung. Nachgerechnet: c(y + k*1) = c(y) + k(1 - 1 + 1 - 1)/4 = c(y). Ohne ausgefuehrte Schritte: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Offset-Invarianz des Funktionsals c in Lean beweisen; benoetigt die c-Formel fuer beliebige y (D069-C009).",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C015",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Shift-Eigenschaft"
+   },
+   "zitat": "Ein Phasenlabel-Shift um einen Schritt kehrt das Vorzeichen von $c$ um.",
+   "aussage": "Zyklische Verschiebung der Phasenlabels um einen Schritt bildet die Zerlegungskoeffizienten (m, a, b, c) auf (m, -b, a, -c) ab; insbesondere wechselt der Alternanzkoeffizient c das Vorzeichen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte. Nachgerechnet mit der Operatordefinition Ae_j = e_{j+1}, d. h. (Av)_j = v_{j-1 mod 4} (siehe D069-C017): A(m*1 + a*f + b*g + c*h) = m*1 + a*g + b*(-f) + c*(-h) = m*1 + (-b) f + a g + (-c) h. Ohne ausgefuehrte Schritte: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Verschiebungsoperator auf (Fin 4 -> R) definieren und die Transformation der Zerlegungskoeffizienten, insbesondere den Vorzeichenwechsel von c, beweisen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C016",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Identifizierbarkeit"
+   },
+   "zitat": "Ohne Phasenreferenz ist daher höchstens $|c|$ eindeutig.",
+   "aussage": "Identifizierbarkeit: Ohne externe Phasenreferenz (beobachtbar ist die Signalgestalt nicht in fester Labelreihenfolge) ist der Alternanzkoeffizient nur dem Betrage nach eindeutig; hoechstens |c| ist identifizierbar.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit 'daher' aus dem Vorzeichenwechsel (D069-C015) gefolgert, ohne ausgefuehrte Schritte. Inhaltlich nachvollzogen: das verschobene Signal hat dieselbe Wertemenge, aber c' = -c, ohne Referenz also nicht unterscheidbar. Da das Manuskript die Schritte nicht ausfuehrt: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formales Identifizierbarkeitsstatement: zu jedem y existiert ein Label-shifted y' mit denselben referenzlosen Messgroessen und c' = -c; benoetigt D069-C015 und einen Beobachtbarkeitsbegriff.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C015"
+   ]
+  },
+  {
+   "id": "D069-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Verschiebungsoperator"
+   },
+   "zitat": "Für den zyklischen Verschiebungsoperator $Ae_j=e_{j+1}$ gilt $Af=g$, $Ag=-f$, $Ah=-h$.",
+   "aussage": "Der zyklische Verschiebungsoperator A mit Ae_j = e_{j+1} (Indexarithmetik modulo 4, als Komponentenwirkung (Av)_j = v_{j-1}) wirkt auf der Basis als Af = g, Ag = -f, Ah = -h.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Rechnung. Nachgerechnet: f = (1, 0, -1, 0) -> (f_3, f_0, f_1, f_2) = (0, 1, 0, -1) = g; g -> (g_3, g_0, g_1, g_2) = (-1, 0, 1, 0) = -f; h -> (h_3, h_0, h_1, h_2) = (-1, 1, -1, 1) = -h. Anmerkung: mit der entgegengesetzten Komponentenkonvention (Av)_j = v_{j+1} waeren die Vorzeichen von f- und g-Anteil vertauscht; die Manuskriptkonvention Ae_j = e_{j+1} ist mit den angegebenen Vorzeichen vertraeglich. Keine Schritte im Manuskript: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Operator A auf (Fin 4 -> R) (Fin 4-Addition modulo 4) definieren und die drei Basiswirkungen kernelgeprueft beweisen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002"
+   ]
+  },
+  {
+   "id": "D069-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Satz 1"
+   },
+   "zitat": "Ein gewöhnliches Signal $y=m+af+bg$ hat $c=0$.",
+   "aussage": "Ein gewoehnliches Signal ohne Alternanzanteil y = m*1 + a*f + b*g hat Alternanzkoeffizienten c = 0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Rechnung. Nachgerechnet: ((m+a) - (m+b) + (m-a) - (m-b))/4 = 0. Ohne ausgefuehrte Schritte: OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Einsetzen der zweiparametrigen Schar in die c-Formel fuer beliebige y bzw. Ableitung aus dem Zerlegungssatz (D069-C009) in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Satz 2"
+   },
+   "zitat": "Sein Quadrat hat jedoch den Alternanzkoeffizienten $(a^2-b^2)/2$.",
+   "aussage": "Das komponentenweise Quadrat des Signals y = m*1 + a*f + b*g hat den Alternanzkoeffizienten (a^2 - b^2)/2; die dritte Mode entsteht hier als quadratische Funktion der beiden Grundquadraturen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Rechnung. Nachgerechnet: ((m+a)^2 - (m+b)^2 + (m-a)^2 - (m-b)^2)/4 = ((2m^2 + 2a^2) - (2m^2 + 2b^2))/4 = (a^2 - b^2)/2. Ohne ausgefuehrte Schritte: OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.nonlinear_detector",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist genau diese Kernidentitaet ((m+a)^2 - (m+b)^2 + (m-a)^2 - (m-b)^2)/4 = (a^2 - b^2)/2 fuer alle reellen m, a, b. Der Begriff Alternanzkoeffizient als Funktional auf dem Quadratsignal ist in Lean nicht definiert, daher kein EXACT."
+    }
+   ],
+   "luecke": "Definition des Detektorfunktionsals c und der komponentenweisen Potenz auf Signalen; dann folgt die Aussage aus dem allgemeinen Detektorsatz (D069-C009) bzw. direkt aus der Lean-Identitaet.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C018"
+   ]
+  },
+  {
+   "id": "D069-C020",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Gegenmodell 1"
+   },
+   "zitat": "Ein quadratischer Detektor kann somit eine Alternanz erzeugen, obwohl die Eingangsobservable keine solche lineare Komponente enthält.",
+   "aussage": "Gegenmodell: Ein quadratischer Detektor erzeugt aus einer Eingangsobservablen ohne linearen Alternanzanteil (c = 0) ein Signal mit Alternanzkoeffizienten (a^2 - b^2)/2, das fuer a^2 nicht gleich b^2 von Null verschieden ist; beobachtete Alternanz kann also ein Detektionsartefakt sein.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit 'somit' aus D069-C018/C019 zusammengefasste Behauptung ohne ausgefuehrte Schlusskette; die Kernidentitaet ist in Lean vorhanden (siehe D069-C019), das Gegenmodell als ganzes nicht. OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.nonlinear_detector",
+     "beziehung": "PART",
+     "erklaerung": "deckt die rechnerische Kernstufe (Entstehung von (a^2 - b^2)/2 aus dem Quadrat eines c-freien Signals); die gegenmodellhafte Schlussfolgerung (Detektion ist keine neue Physik) ist nicht formalisiert."
+    }
+   ],
+   "luecke": "Formale Formulierung des Gegenmodells: Signalklasse ohne Alternanz, quadratische Abbildung, Detektorfunktional und die Aussage c(y^2) ungleich 0 fuer a^2 ungleich b^2.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C018",
+    "D069-C019"
+   ]
+  },
+  {
+   "id": "D069-C021",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Gegenmodell 2"
+   },
+   "zitat": "Auch gewöhnliche zweite Harmonische oder nichtlineare Verstärkung sind Nullalternativen.",
+   "aussage": "Gewoehnliche zweite Harmonische und nichtlineare Verstaerkung sind weitere Nullalternativen: moegliche Erklaerungen fuer ein beobachtetes c ungleich 0 ohne neue Physik; im Manuskript wird keine der beiden Alternativklassen formal konstruiert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptung ohne Definition oder Konstruktion der Alternativen im Manuskript; weder die Signalklasse 'gewoehnliche zweite Harmonische' noch 'nichtlineare Verstaerkung' wird formal eingefuehrt. OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Definition beider Alternativklassen und Nachweis, dass sie c ungleich 0 erzeugen koennen, ohne dass die Alternanz eine unabhaengige Koordinate ist.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C020"
+   ]
+  },
+  {
+   "id": "D069-C022",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Schlussfolgerung"
+   },
+   "zitat": "Ein beobachtetes $c\\neq0$ allein belegt weder SSZ noch eine dritte physikalische Dimension.",
+   "aussage": "Methodische Schlussfolgerung: Ein beobachtetes c ungleich 0 allein belegt weder die SSZ-These noch eine dritte physikalische Dimension, weil Alternanz-erzeugende Alternativen (D069-C020, D069-C021) existieren.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretative Behauptung; sie stuetzt sich auf die Gegenmodelle D069-C020/C021, die im Manuskript nicht formal hergeleitet werden. Als logische Schlussregel nicht bewiesen: OPEN.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C020",
+    "D069-C021"
+   ]
+  },
+  {
+   "id": "D069-C023",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Fenstermittelung"
+   },
+   "zitat": "Bei gleichmäßig gemittelten $N$ aufeinanderfolgenden Ereignissen wird die Alternanz mit $N^{-1}\\sum_{j=0}^{N-1}(-1)^j$ multipliziert: bei geradem $N$ null, bei ungeradem $N$ Betrag $1/N$.",
+   "aussage": "Gleichmaessiges Mitteln ueber N aufeinanderfolgende, phasenfolge-treue Ereignisse multipliziert den Alternanzanteil mit N^(-1) * Summe_{j=0}^{N-1} (-1)^j; dieser Faktor ist 0 fuer gerades N und vom Betrag 1/N fuer ungerades N.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Herleitung. Nachgerechnet: der Alternanzanteil c * h_j traegt zum Fenstermittel c * (1/N) * Summe (-1)^j bei; die Summe ist 0 fuer gerades N (paarweise Aufhebung) und 1 fuer ungerades N. Die Schritte fehlen im Manuskript: OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.alternating_cancel",
+     "beziehung": "PART",
+     "erklaerung": "Paarweise Aufhebung (a + b) + (a - b) = 2a als elementarer Schritt der N = 2-Aufhebung; die allgemeine Paritaetssumme ueber N ist nicht formalisiert."
+    },
+    {
+     "name": "SSZ.V18.latency_sum",
+     "beziehung": "PART",
+     "erklaerung": "die N = 4-Instanz (m+c) + (m-c) + (m+c) + (m-c) = 4m zeigt die vollstaendige Aufhebung des Alternanzanteils im Fenstermittel fuer N = 4; allgemeines N fehlt."
+    }
+   ],
+   "luecke": "Allgemeine Fenstermittelung ueber N phasenzyklische Ereignisse formalisieren; geschlossene Form der Summe (-1)^j und Paritaetsfallunterscheidung in Lean.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C024",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Messanforderung"
+   },
+   "zitat": "Eine Messung braucht Phasenauflösung oder synchronisierte Demodulation.",
+   "aussage": "Messmethodische Folgerung aus der Fenstermittelung (D069-C023): Der Nachweis der Alternanz erfordert Phasenaufloesung oder synchronisierte Demodulation, sonst hebt das Fenstermittel den Effekt auf bzw. daempft ihn auf 1/N.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretative Folgerung ohne eigene mathematische Herleitung; stuetzt sich auf D069-C023. OPEN.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C023"
+   ]
+  },
+  {
+   "id": "D069-C025",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Metrologie"
+   },
+   "zitat": "Ohne unabhängig kalibrierte Ereignisdauer darf die Alternanz nicht als physikalische Frequenz in Hertz bezeichnet werden.",
+   "aussage": "Metrologische Einschraenkung: Ohne unabhaengig kalibrierte Ereignisdauer darf die Alternanz nicht als physikalische Frequenz in Hertz bezeichnet oder interpretiert werden.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Methodische Behauptung ohne benannte Vergleichsgroesse oder Herleitung im Manuskript. OPEN.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C023"
+   ]
+  },
+  {
+   "id": "D069-C026",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 4, Satz 1"
+   },
+   "zitat": "Für positive Latenzen $\\ell_j=m+af_j+bg_j+ch_j$ gilt $N_{\\rm eff}=4m$, $D=1/m$.",
+   "aussage": "Fuer positive Latenzen l_j = m + a f_j + b g_j + c h_j gilt N_eff = 4m (Gesamtzahl bzw. Summe der Latenzen) und D = 1/m (Uhrenrate als Kehrwert der mittleren Latenz). Anmerkung: D wird in diesem Manuskript nicht definiert (V17-Begriff); N_eff ist hier als Summe ueber die vier Latenzen zu lesen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "'gilt' ohne Rechnung. Nachgerechnet: Summe l_j = 4m + a*Summe f_j + b*Summe g_j + c*Summe h_j = 4m, da die Labelsummen von f, g, h alle 0 sind; D = 1/m als Rate aus dem Mittelwert. Die Schritte fehlen im Manuskript: OPEN. D bleibt ohne Definition in dieser Einheit (offener Punkt).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.latency_sum",
+     "beziehung": "WEAKER",
+     "erklaerung": "beweist die Summenidentitaet nur fuer die Spezialschar a = b = 0 (l_j = m + c h_j); der allgemeine Fall mit a, b fehlt, und D = 1/m ist nicht Gegenstand des Satzes."
+    },
+    {
+     "name": "SSZ.V18.alternating_cancel",
+     "beziehung": "PART",
+     "erklaerung": "die paarweise Aufhebung (m + c) + (m - c) = 2m ist der Elementarschritt hinter der Summenidentitaet."
+    }
+   ],
+   "luecke": "Summenidentitaet fuer die volle vierparametrige Schar (mit den Labelsummen 0 von f, g, h), Formalisierung von Positivitaet der Latenzen sowie Definition und Aussage D = 1/m.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002",
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C027",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 4, Satz 2"
+   },
+   "zitat": "Der Core-Skalar ist blind gegenüber $a,b,c$.",
+   "aussage": "Der Core-Skalar (Uhrenrate, gebildet aus den Gesamtsegmentzahlen) haengt nur von m ab; er ist blind gegenueber den Zerlegungskoeffizienten a, b, c.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Herleitung; inhaltlich die Summenaussage von D069-C026 (Rate haengt nur vom Mittelwert ab). Die allgemeine Begruendung fehlt im Manuskript: OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.latency_sum",
+     "beziehung": "WEAKER",
+     "erklaerung": "zeigt fuer die Spezialschar a = b = 0, dass die Summe (und damit der daraus gebildete Skalar) von c unabhaengig ist; die Unabhaengigkeit von a, b und der allgemeine Fall fehlen."
+    }
+   ],
+   "luecke": "Allgemeine Aussage: der aus den Latenzen gebildete Core-Skalar ist eine Funktion von m allein (invariant unter Aenderungen von a, b, c); formalisierbar nach Definition des Core-Skalars.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C026"
+   ]
+  },
+  {
+   "id": "D069-C028",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 4, Gegenmodell (Insbesondere-Satz)"
+   },
+   "zitat": "Insbesondere liefern $\\ell_j=m+ch_j$ mit $|c|<m$ dieselbe Uhrenrate wie $\\ell_j=m$, aber andere phasenaufgelöste Latenzen.",
+   "aussage": "Gegenmodell zur Kopplung: Die Latenzschar l_j = m + c h_j mit |c| < m (Positivitaet) hat dieselbe Uhrenrate wie die konstante Schar l_j = m (beide Summe 4m), aber unterschiedliche phasenaufgeloeste Latenzen fuer c ungleich 0; die Uhrenrate allein unterscheidet die Modelle nicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte. Nachgerechnet: Summe (m + c h_j) = 4m = Summe (m); die Vektoren (m+c, m-c, m+c, m-c) sind fuer c ungleich 0 von (m, m, m, m) verschieden. Manuskript ohne Schritte: OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.latency_sum",
+     "beziehung": "PART",
+     "erklaerung": "deckt genau die 'gleiche Uhrenrate'-Haelfte des Gegenmodells (Summe 4m unabhaengig von c) fuer diese Spezialschar; die Verschiedenheit der phasenaufgeloesten Latenzen und der Begriff Uhrenrate sind nicht formalisiert."
+    }
+   ],
+   "luecke": "Definition von Uhrenrate und phasenaufgeloesten Latenzen; Beweis beider Haelften (gleiche Summe, verschiedene Vektoren) unter der Positivitaetsbedingung |c| < m.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C026"
+   ]
+  },
+  {
+   "id": "D069-C029",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 4, bedingte Messgleichung"
+   },
+   "zitat": "Bei angenommener Referenzdauer $t_0$ pro Ereignis, $t_j=t_0\\ell_j$, wäre der Kontrast $\\sum h_jt_j/4=t_0c$.",
+   "aussage": "Bedingte Messgleichung: Unter der im Manuskript ausdruecklich angenommenen (nicht hergeleiteten) Voraussetzung t_j = t_0 * l_j mit Referenzdauer t_0 gilt der Kontrast Summe_j h_j t_j / 4 = t_0 * c. Das Manuskript kennzeichnet dies ausdruecklich als bedingte Messgleichung, nicht als aus dem Core hergeleitete Photon- oder Uhrendynamik.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: t_j = t_0 * l_j (im Manuskript genannt, nicht bewiesen). Unter ihr: Summe h_j t_j / 4 = t_0 * (1/4) * Summe h_j (m + a f_j + b g_j + c h_j) = t_0 (m*0 + a*0 + b*0 + c*4/4) = t_0 c, unter Verwendung der Orthogonalitaet (D069-C005) und Summe h_j^2 = 4. Ich habe dies nachgerechnet; das Manuskript fuehrt die Zwischenschritte nicht aus, und die Voraussetzung ist eine physikalische Annahme: CONDITIONAL.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der Messgleichung: Zeitvektor t = t_0 * l, Kontrastfunktional Summe h_j t_j / 4, Beweis der Identitaet aus der Orthogonalitaetsstruktur.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C002",
+    "D069-C005",
+    "D069-C009"
+   ]
+  },
+  {
+   "id": "D069-C030",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 4, Goldskalierung"
+   },
+   "zitat": "Die Goldskalierung $R_n=R_0\\varphi^n$ bleibt getrennt; sie legt $c$ nicht fest.",
+   "aussage": "Die Goldskalierung R_n = R_0 * phi^n bleibt von der Alternanzstruktur getrennt; sie legt den Alternanzkoeffizienten c nicht fest (c ist aus R_n nicht identifizierbar).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Argument: weder die behauptete Trennung wird formaliert noch die Nicht-Festlegung hergeleitet; innerhalb dieser Einheit ist nicht einmal formalisiert, wie R_n mit den Latenzen bzw. c zusammenhaengt. OPEN.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Trennungsaussage: das Latenzmodell mit c und die Goldskalierung sind unabhaengig; aus R_n = R_0 phi^n folgt kein Wert von c. Benoetigt Definitionen beider Modellteile und ihres Zusammenhangs.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": []
+  },
+  {
+   "id": "D069-C031",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 4, Vereinbarkeitsaussage"
+   },
+   "zitat": "Ein Modell mit $c=0$ und eines mit $c\\neq0$ sind mit denselben Gesamtsegmentzahlen vereinbar.",
+   "aussage": "Nicht-Identifizierbarkeit: Ein Modell mit c = 0 und eines mit c ungleich 0 sind mit denselben Gesamtsegmentzahlen (Summe der Latenzen) vereinbar; die Gesamtsegmentzahlen legen c nicht fest.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Schritte. Nachgerechnet: Summe l_j = 4m unabhaengig von c (fuer die h-Schar von D069-C028, von SSZ.V18.latency_sum gedeckt); damit sind (m, m, m, m) und (m+c, m-c, m+c, m-c) summenidentisch. Manuskript ohne Schritte: OPEN.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.latency_sum",
+     "beziehung": "PART",
+     "erklaerung": "deckt die tragende Summeninvarianz fuer die h-Schar; die allgemeine Aussage ueber beliebige (a, b, c)-Modelle und der Begriff Gesamtsegmentzahlen sind nicht formalisiert."
+    }
+   ],
+   "luecke": "Allgemeine Nicht-Identifizierbarkeit: zu jedem Modell ein Modell mit anderem c und gleicher Summe; benoetigt eine Definition der Gesamtsegmentzahlen.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C026"
+   ]
+  },
+  {
+   "id": "D069-C032",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 5, Falsifizierbarkeit"
+   },
+   "zitat": "Danach müsste SSZ den Wert oder die Skalierung von $c$ vor der Messung unabhängig vorhersagen. Ein Nullresultat widerlegt nur eine solche spezifizierte Vorhersage, nicht den gesamten Core.",
+   "aussage": "Falsifikationsrahmen: SSZ muesste vor der Messung unabhaengig den Wert oder die Skalierung von c vorhersagen; ein Nullresultat wuerde nur eine solche spezifizierte Vorhersage widerlegen, nicht den gesamten Core.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Methodische Rahmung ohne mathematische Herleitung; sie formuliert die Bedingung, unter der der Detektor (D069-C009, D069-C019) SSZ pruefbar machen wuerde. OPEN.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": []
+  },
+  {
+   "id": "D069-C033",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 33,
+    "marke": "Abschnitt 6, Satz 1"
+   },
+   "zitat": "Die Python/SymPy-Suite kontrolliert sieben Gruppen, darunter 200 rationale Detektorinversionen, 64 Fensterlängen und 100 positive Latenzgegenmodelle.",
+   "aussage": "Die Python/SymPy-Suite des Pakets kontrolliert sieben Prüfgruppen, darunter 200 rationale Detektorinversionen, 64 Fensterlaengen und 100 positive Latenzgegenmodelle (numerische Konsistenzkontrollen, keine formalen Beweise).",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerische Kontrolle durch eine externe SymPy-Suite; keine analytische Herleitung im Manuskript und keine Zertifizierung. Die mathematischen Inhalte (Inversions-, Summen-, Aufhebungsidentitaeten) sind als Aussagen separat erfasst (D069-C009, D069-C023, D069-C026).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V18.detector_inverse",
+     "beziehung": "STRONGER",
+     "erklaerung": "Lean beweist die c-Inversionsidentitaet fuer alle reellen m, a, b, c; die 200 rationalen Stichproben der Suite sind Spezialfaelle davon."
+    },
+    {
+     "name": "SSZ.V18.first_quadrature",
+     "beziehung": "STRONGER",
+     "erklaerung": "dito: die a-Formel gilt in Lean fuer alle reellen Parameter, nicht nur fuer rationale Stichproben."
+    },
+    {
+     "name": "SSZ.V18.second_quadrature",
+     "beziehung": "STRONGER",
+     "erklaerung": "dito: die b-Formel gilt in Lean fuer alle reellen Parameter."
+    },
+    {
+     "name": "SSZ.V18.mean_inverse",
+     "beziehung": "STRONGER",
+     "erklaerung": "dito: die Mittelwertformel gilt in Lean fuer alle reellen Parameter."
+    },
+    {
+     "name": "SSZ.V18.latency_sum",
+     "beziehung": "STRONGER",
+     "erklaerung": "deckt die Summenidentitaet der Latenzgegenmodellgruppe fuer alle reellen m, c; die 100 Instanzen mit Positivitaetsbedingung sind Spezialfaelle, die Identitaet gilt sogar ohne Positivitaet."
+    },
+    {
+     "name": "SSZ.V18.alternating_cancel",
+     "beziehung": "PART",
+     "erklaerung": "nur der Paar-Aufhebungsschritt; die fuer die 64 Fensterlaengen relevante allgemeine Paritaetssumme ist nicht formalisiert."
+    }
+   ],
+   "luecke": "Die Suite selbst (Ablauf, Gruppen, Kardinalitaeten) ist externe Software und nicht formalisiert; fuer die Fenstergruppe fehlt die allgemeine Paritaetsidentitaet der Summe (-1)^j; die Positivitaetsbedingungen der Latenzgegenmodelle sind nicht erfasst.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D069-C009",
+    "D069-C023",
+    "D069-C026"
+   ],
+   "aenderungen": [
+    {
+     "feld": "haengt_ab",
+     "bisher": [
+      "D069-C009"
+     ],
+     "laut_gegenpruefung_bisher": [
+      "D069-C009"
+     ],
+     "jetzt": [
+      "D069-C009",
+      "D069-C023",
+      "D069-C026"
+     ],
+     "herkunft": "gegenpruefung/D069.json (Gegenprüfer, 2026-12-10T12:25:00Z)",
+     "quelle": "Manuskript Zeile 33 (drei genannte Kontrollgruppen); beleg_mathematik des Claims nennt dieselben drei Aussagen; reference/check_v18.py Zeilen 19–24 (Inversionen), 30–32 (Fenster), 34–38 (Latenzgegenmodelle)",
+     "grund": "Zitat und alle Zahlen gegen die Suite geprüft: reference/check_v18.py enthält genau sieben Kontrollgruppen (results.txt: sieben PASS-Zeilen), 200 rationale Inversionen (Zeilen 19–24), 64 Fensterlängen (Zeilen 30–32), 100 positive Latenzgegenmodelle (Zeilen 34–38) — Zitat korrekt, NUMERICAL_ONLY korrekt. Die vier STRONGER-Zuordnungen sind haltbar: detector_inverse, first_quadrature, second_quadrature, mean_inverse gelten in Lean für alle reellen m,a,b,c, die Suite prüft nur 200 rationale Stichproben; latency_sum gilt für alle reellen m,c ohne Positivität, die Suite prüft 100 positive Instanzen — STRONGER zutreffend; alternating_cancel als PART zutreffend. Nur haengt_ab ist unvollständig: der beleg selbst nennt neben D069-C009 auch D069-C023 und D069-C026 als separat erfasste Inhalte der Suite."
+    }
+   ]
+  },
+  {
+   "id": "D069-C034",
+   "art": "OTHER",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 33,
+    "marke": "Abschnitt 6, Formalisierungsstand"
+   },
+   "zitat": "Acht Lean-Entwürfe prüfen algebraische Teilidentitäten; keine Kernel- oder Nanoda-Zertifizierung (Lean/Lake fehlen).",
+   "aussage": "Formalisierungsstand zum Manuskriptdatum: Acht Lean-Entwuerfe pruefen algebraische Teilidentitaeten; es liegt keine Kernel- oder Nanoda-Zertifizierung vor (Lean/Lake zur Manuskriptzeit nicht installiert).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Werkzeugstatus-Behauptung, kein mathematischer Satz. Ich habe den ersten Teil gegen das Repository verifiziert: forschung/ssz/phasemodelle/v18/AlternatingMode.lean enthaelt genau acht Theoreme, saemtlich algebraische Teilidentitaeten. Die fehlende Zertifizierung gilt fuer das Manuskriptdatum; das Typprotokoll des strikten Replays vom 10.12.2026 weist dieselben acht Saetze inzwischen als kernelgeprueft aus. Als Manuskriptaussage bleibt der Zertifizierungsanspruch hier offen registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": []
+  },
+  {
+   "id": "D069-C035",
+   "art": "OTHER",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 33,
+    "marke": "Abschnitt 6, Abgrenzung zur Originalarbeit"
+   },
+   "zitat": "Die Originalarbeit \\emph{Emergent Spatial Axes from Orthogonal Temporal Interference} benutzt quadratische Intensität zweier zeitartiger Parameter, nicht den hier definierten Vierphasen-Kontrast; die Verbindung ist eine mathematische Analogie.",
+   "aussage": "Abgrenzung: Die genannte Originalarbeit benutze quadratische Intensitaet zweier zeitartiger Parameter, nicht den hier definierten Vierphasen-Kontrast; die Verbindung beider Konstruktionen sei nur eine mathematische Analogie (keine Identitaet, keine Prioritaetsuebernahme).",
+   "status_mathematik": "UNKLAR",
+   "beleg_mathematik": "UNKLAR, weil die Behauptung den Inhalt eines anderen Manuskripts betrifft, das ich nach den Unabhaengigkeitsregeln dieses Audits nicht lesen darf; der hier definierte Vierphasen-Kontrast (D069-C029) ist hinreichend spezifiziert, die Gegenseite nicht ueberpruefbar. Die Abgrenzungsintention (nur Analogie) ist als solche registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": []
+  },
+  {
+   "id": "D069-C036",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 33,
+    "marke": "Abschnitt 6, offene Ziele"
+   },
+   "zitat": "Die fundamentalen Ziele CC-B01--CC-B09 bleiben offen.",
+   "aussage": "Die fundamentalen Ziele CC-B01 bis CC-B09 (in anderen Einheiten definiert) bleiben offen; hier nur als Offenheitsvermerk registriert, ohne eigene mathematische Spezifikation in dieser Einheit.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offenheitsvermerk bezueglich extern definierter Ziele, die in dieser Einheit nicht spezifiziert werden; kein Beweisanspruch.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": []
+  },
+  {
+   "id": "D069-C037",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 33,
+    "marke": "Abschnitt 6, naechster Schritt"
+   },
+   "zitat": "Nächster Schritt: unabhängige physikalische Auswahl eines Latenz- oder Resonanzgesetzes, das $c$ festlegt.",
+   "aussage": "Naechste Auswahlfrage (offen): Es fehlt eine unabhaengige physikalische Auswahl eines Latenz- oder Resonanzgesetzes, das den Alternanzkoeffizienten c festlegt; ohne sie ist c nicht vorhersagbar (siehe D069-C016, D069-C028, D069-C030, D069-C031).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als offene Frage bzw. naechste Auswahlfrage im Manuskript selbst ausgewiesen; kein Beweisanspruch.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": []
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 22,
+  "erfassungsregel": "Alle mathematisch substantiven Aussagen des Manuskripts in Textreihenfolge: Abstract-These, Definitionen, Behauptungen und Folgerungen der Abschnitte 1-4 einschliesslich Gegenmodelle, Fehlergrenzen und Identifizierbarkeitsaussagen, methodische Interpretationen mit Bezug auf die Mathematik, die Numerikangabe, der Formalisierungsstand, die Abgrenzung zur Originalarbeit und die offenen Punkte.",
+  "begruendung": "Manuskript vollstaendig gelesen (34 Zeilen TeX, alle Formeln als Quelltext, einschliesslich aller Abschnitte). Gezaehlt wurden die Eintraege mit Satzart THEOREM/LEMMA/COROLLARY/PROPOSITION/CLAIM: 22 Stueck (C001, C003, C005, C006, C007, C008, C009, C010, C011, C012, C013, C014, C015, C016, C017, C018, C019, C023, C026, C027, C029, C030). Nicht als eigene Eintraege erfasst, weil ohne eigenen mathematischen Gehalt: Abstract-Saetze 2-6 (Ankuendigung der Methoden, Kopplungsdisclaimer, V17-Vermerk, Freigabevermerk), die Randnotiz 'Keine Raumachsen wurden vorausgesetzt' (Abschnitt 1), die Einordnung 'Das ist eine bedingte Messgleichung...' (Abschnitt 4, in C029 enthalten), die Protokoll- und Kalibriersaetze des Abschnitts 5 einschliesslich 'Kein Experiment wurde durchgefuehrt' sowie 'Keine externe Prioritaetspruefung' (Abschnitt 6). Die zusammenfassende Abstract-Aussage ueber lineare Komponente versus Phasenparameter ist in C008 und C022 des Textkoerpers erfasst. Saemtliche acht Lean-Saetze der Gruppe SSZ-V18 sind je mindestens einer Aussage zugeordnet."
+ },
+ "offene_fragen": [
+  "D069-C037: Welches unabhaengige physikalische Gesetz (Latenz- oder Resonanzgesetz) legt c fest?",
+  "D069-C032: Kann SSZ Wert oder Skalierung von c vor der Messung unabhaengig vorhersagen?",
+  "D069-C036: Status der extern definierten Ziele CC-B01 bis CC-B09 (in dieser Einheit nicht spezifiziert).",
+  "D069-C026: Die Groesse D (Uhrenrate) wird im Manuskript verwendet, aber nirgends definiert - Definitionsluecke."
+ ]
+}

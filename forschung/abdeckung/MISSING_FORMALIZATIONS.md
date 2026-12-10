@@ -2,3 +2,765 @@
 
 Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisiert sind – mit der Lücke, die ein formaler Beweis schließen müsste. Die Nummern sind über alle Berichte hinweg dieselben.
 
+## D008 – V21 – Mass Resonance Binding (TeX) (28)
+
+- **D008-C004** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Für die Nullstrom-Realisierung gilt die Kette M²c⁴ = −c²P·P = E² − E_vec^T G E_vec = (8/3)∑_{i<j} E_iE_j mit E=∑E_i, P=∑p_i, G=4I/3−J/3, E_vec=(E_0,E_1,E_2,E_3)^T. Das Zitat gibt die erste Zeile der Anzeige (Zeile 19) wieder; die letzte Teilgleichung '=(8/3)∑_{i<j}E_iE_j' steht in Zeile 20.
+  - Lücke: Formalisierung der Nullbasis und von P=∑(E_i/c)k_i sowie ein kernelgeprüfter Beweis von −c²P·P = (8/3)∑_{i<j}E_iE_j; erst damit ist die volle Kette in gleicher Stärke abgedeckt.
+  - Lean-Bezug: `SSZV21.contrast_mass` (PART)
+- **D008-C006** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Äquivalenz: bei E>0 und nichtnegativen Gewichten ist M=0 genau dann, wenn genau eines der vier Gewichte positiv ist (alle übrigen null).
+  - Lücke: Kernelgeprüfte volle Äquivalenz für alle nichtnegativen Gewichte: aus (8/3)∑_{i<j}E_iE_j=0 folgt E_iE_j=0 für alle Paare, also höchstens ein positives Gewicht; Rückrichtung; alle Permutationen.
+  - Lean-Bezug: `SSZV21.pure_mass` (WEAKER); `SSZV21.mass_nonneg` (PART)
+- **D008-C007** (CLAIM, OPEN, NOT_FORMALIZED): Jede Mischung verschiedener Richtungen (mindestens zwei verschiedene Richtungen mit positiven Gewichten) besitzt einen zeitartigen Gesamtimpuls P, d. h. P·P<0.
+  - Lücke: P als Summe über die Basis, Prädikat der Zeitartigkeit P·P<0 und der Schluss von zwei positiven Gewichten auf ∑_{i<j}E_iE_j>0 fehlen in Lean.
+- **D008-C009** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Mit r_i=E_i/E und ∑r_i=1 gilt M²c⁴/E² = 1 − (4/3)∑_i(r_i−1/4)². Das Zitat gibt die Anzeige (Zeile 26) wieder, eingeleitet mit 'Mit r_i=E_i/E, ∑r_i=1 erhält man' (Zeile 24).
+  - Lücke: Normalisierung r_i=E_i/E mit ∑r_i=1 als Hypothese und kernelgeprüfte Herleitung von M²c⁴/E² = 1−(4/3)∑(r_i−1/4)² aus der Kernidentität.
+  - Lean-Bezug: `SSZV21.mass_max_identity` (WEAKER); `SSZV21.scale_mass` (PART)
+- **D008-C010** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Das Maximum von Mc² bei festem E ist E, erreicht genau (und nur) bei vier gleichen Gewichten E_i=E/4; zugrunde liegt die Identität aus C009.
+  - Lücke: Kernelgeprüfter Schluss: aus (4/3)∑(r_i−1/4)²≥0 auf M²c⁴≤E² und aus dem Gleichheitsfall auf alle r_i=1/4; Übergang von M²c⁴ zu Mc²=E bei M≥0.
+  - Lean-Bezug: `SSZV21.mass_max_identity` (PART); `SSZV21.equal_mass` (PART)
+- **D008-C011** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Bei vier gleichen Gewichten verschwindet der Gesamtimpuls im gewählten Referenzsystem (P=0).
+  - Lücke: Definition von P, Beweis von ∑n_i=0 aus den Basiseigenschaften und Schluss auf P=0 bei gleichen Gewichten fehlen.
+- **D008-C012** (INTERPRETATION, OPEN, NOT_FORMALIZED): Die relativen Gewichte r_i sind beobachterabhängig (rahmenabhängig); die Masse M ist invariant (rahmenunabhängig).
+  - Lücke: Formalisierung von Bezugssystemwechseln (Lorentztransformationen) auf den Gewichten und Nachweis der Invarianz von M bzw. der Abhängigkeit der r_i; die Lean-Gruppe enthält weder Bezugssysteme noch Transformationen.
+- **D008-C013** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Für E_i = m + a·f_i + b·g_i + d·h_i aus V18 mit f=(1,0,−1,0), g=(0,1,0,−1), h=(1,−1,1,−1) — also E=(m+a+d, m+b−d, m−a+d, m−b−d) — gilt M²c⁴ = 16m² − (8/3)(a²+b²) − (16/3)d². Das Zitat gibt die Anzeige (Zeile 30) wieder; der Ansatz steht in Zeile 28 ('Für E_i=… folgt').
+  - Lücke: Die Identifikation M²c⁴ = massSq (d. h. −c²P·P = Paarsumme) müsste formalisiert sein, damit der kernelgeprüfte Satz die Manuskriptaussage in gleicher Stärke trägt.
+  - Lean-Bezug: `SSZV21.mode_mass` (WEAKER)
+- **D008-C016** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Bei genau k gleich gewichteten aktiven Labels (übrige Gewichte null) gilt Mc²/E = √(4(k−1)/(3k)); Zusatz: dies ist keine quantisierte Massenskala.
+  - Lücke: Allgemeiner Beweis über k (Gleichverteilung auf k von vier Labels, Summe über die aktiven Paare) und der Wurzel-/Normierungsschritt zu Mc²/E.
+  - Lean-Bezug: `SSZV21.equal_mass` (PART)
+- **D008-C017** (COUNTERMODEL, CONDITIONAL, NOT_FORMALIZED): Gegenmodell: vier freie masselose Pakete mit gleichen Energien E_i=E/4 und Startpunkt x=0 bewegen sich im Minkowski-Raum gemäß x_i(t)=ct·n_i. Behauptete Eigenschaften: Gesamtimpuls bleibt null; invariante Masse bleibt E/c²; paarweise |x_i(t)−x_j(t)|=ct·√(8/3) für i≠j, t≥0 (Anzeige Zeile 37); das System zerstreut sich unbegrenzt (Zeile 39). Schluss des Manuskripts: positive invariante Masse allein erzeugt keine gebundene Materie.
+  - Lücke: Formalisierung des Minkowski-Raums, der Trajektorien x_i(t)=ct·n_i, der Abstandsberechnung und der invarianten Masse des Systems; die Lean-Gruppe enthält keine Raumzeitgrößen.
+- **D008-C018** (CLAIM, OPEN, NOT_FORMALIZED): Eine periodische Umbenennung der Labels ändert den Zerstreuungsbefund des Gegenmodells nicht.
+  - Lücke: Formale Definition der periodischen Umbenennung und Nachweis, dass Trajektoriengleichungen und Masse davon unberührt bleiben.
+- **D008-C019** (CLAIM, OPEN, NOT_FORMALIZED): Berufung auf ein Ergebnis von V20: bei unveränderten unabhängigen Nullrichtungen und konstantem Vierimpuls ist ein nichttrivialer Gewichtsaustausch ausgeschlossen; in diesem Manuskript nicht bewiesen.
+  - Lücke: Ausschlusssatz formalisieren: feste unabhängige Nullrichtungen und konstantes P ⟹ keine nichttrivialen Gewichtstransfers; Gegenstand des Vorgängermanuskripts V20.
+- **D008-C021** (THEOREM, CONDITIONAL, NOT_FORMALIZED): Zweifache partielle Integration der Erhaltungsgleichung ∂_μT^{μν}=0 liefert İ(t)=2∫x_iT^{i0}d³x und İİ(t)=2∫∑_iT^{ii}d³x (Anzeige Zeilen 43–44).
+  - Lücke: Integration über ℝ³, partielle Integration mit Randtermen unter Kompaktträger-/Abfallhypothesen, Herleitung beider Identitäten; die Lean-Gruppe enthält keine Analysemathematik.
+- **D008-C022** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Für einen reinen Nullstromtensor gilt die Spurfreiheit T^μ_μ=0, und daraus folgt ∑_iT^{ii}=T^{00} (bei Signatur (−,+,+,+), c=1).
+  - Lücke: Spurbegriff und die Komponentengleichung T^{00}=∑T^{ii} aus T^μ_μ=0 formal ableiten.
+- **D008-C023** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Unter der Voraussetzung konstanter positiver Gesamtenergie E gilt I(t)=I(0)+İ(0)t+E·t².
+  - Lücke: Zweimalige Integration der ODE İİ=2E mit den Anfangsbedingungen I(0), İ(0).
+- **D008-C024** (THEOREM, CONDITIONAL, NOT_FORMALIZED): Schlusssatz: eine dauerhaft räumlich begrenzte, positive, isolierte reine Strahlungskonfiguration ist in diesem flachen Referenzmodell unmöglich; ausdrückliche Abgrenzung: Virialargument, keine Aussage über selbstgravitierende Systeme oder gekrümmte Raumzeit.
+  - Lücke: Formalisierung von 'dauerhaft räumlich begrenzt', Beschränktheit von I(t) im begrenzten Fall und das Wachstumsargument gegen die quadratische Form unter den Virial-Hypothesen.
+- **D008-C025** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Für ein stationäres vollständiges System folgt aus ∂_iT^{ij}=0 durch Integration von ∂_i(x^kT^{ij}) die Laue-Bedingung ∫T^{kj}d³x=0.
+  - Lücke: Stationarität und Stützbedingung als Hypothesen, Integration mit Randterm, Herleitung der Laue-Bedingung.
+- **D008-C026** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Bei isotropen Strahlungsanteilen muss ein bindender Beitrag (aufgrund der Laue-Bedingung) ∫T^{ij}_bind d³x = −E_rad·δ^{ij}/3 liefern.
+  - Lücke: Herleitung von ∫T^{ij}_rad = E_rad·δ^{ij}/3 unter Isotropie sowie der Additionschluss aus der Laue-Bedingung.
+- **D008-C027** (CLAIM, OPEN, NOT_FORMALIZED): Die Energiedichte des bindenden Beitrags wird durch die vorstehenden Bedingungen nicht bestimmt.
+  - Lücke: Nicht-Eindeutigkeit durch Beispiel zweier bindender Spannungskonfigurationen mit gleicher ∫T^{ij}, aber verschiedener Energiedichte zeigen.
+- **D008-C029** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Gemeinsame Skalierung aller Energien mit λ>0 skaliert die Masse linear: M'=λM. (Die Permutationsinvarianz ist als C030 separat erfasst.)
+  - Lücke: Definition von M=√(massSq)/c² und kernelgeprüfter Schluss M(λE)=λ·M(E) für λ>0 und nichtnegative Gewichte.
+  - Lean-Bezug: `SSZV21.scale_mass` (WEAKER); `SSZV21.mass_nonneg` (PART)
+- **D008-C030** (CLAIM, OPEN, NOT_FORMALIZED): Eine Labelpermutation lässt M unverändert (Permutationsinvarianz der Masse).
+  - Lücke: Symmetrie von massSq (bzw. ∑_{i<j}E_iE_j) unter Permutationen aus S₄ in Lean beweisen; kein entsprechender Satz vorhanden.
+- **D008-C031** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Wird im bedingten FLRW-Modell von V20 der Ansatz E_i(n)=E_i(0)·φ^{−n} angenommen, folgt algebraisch M_n=M_0·φ^{−n} für den lokalen gemeinsamen Rahmen.
+  - Lücke: Instanziierung r=φ^{−n}, Definition des lokalen gemeinsamen Rahmens und Übergang von der Quadrat- zur Linearform.
+  - Lean-Bezug: `SSZV21.scale_mass` (PART)
+- **D008-C033** (CLAIM, OPEN, NOT_FORMALIZED): Ein geschlossenes System mit konstantem Vierimpuls kann nicht zugleich die nichttriviale Massenskalierung M_n=M_0·φ^{−n} besitzen.
+  - Lücke: Aus der Kettenidentität (C004) formal schließen: konstantes P ⟹ konstantes M ⟹ keine nichttriviale Skalierung.
+- **D008-C034** (CLAIM, OPEN, NOT_FORMALIZED): Die goldene Labelentwicklung (φ-Folge der Labels) legt die Energien E_i nicht eindeutig fest.
+  - Lücke: Abbildung Labelsequenz ⟼ Gewichte definieren und Nicht-Eindeutigkeit durch zwei verschiedene Realisierungen zeigen.
+- **D008-C036** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): H=(|q̇|²+ω²|q|²)/2 ist längs der Dynamik q̈=−ω²q erhalten.
+  - Lücke: Oszillator, Energiefunktional und Differentiation in Lean (mit Mathlib möglich, in der Gruppe nicht vorhanden) und Nachweis von Ḣ=0.
+- **D008-C037** (CLAIM, OPEN, NOT_FORMALIZED): Die drei relativen Moden (auf der Zwangsfläche ∑q_i=0) sind entartet (gleiche Frequenz ω) und stabil; der gemeinsame Modus (1,1,1,1) ist durch die Zwangsfläche ausgeschlossen.
+  - Lücke: Modenzerlegung des Zwangsraums, Frequenzvergleich und ein Stabilitätsbegriff (z. B. Lyapunov) formal.
+- **D008-C038** (CLAIM, OPEN, NOT_FORMALIZED): Die zyklische Permutation der Komponenten von q erhält H (Symmetrie des Spielzeugmodells).
+  - Lücke: Zyklische Permutation als lineare Abbildung und Invarianz von H formal.
+- **D008-C039** (CLAIM, OPEN, NOT_FORMALIZED): Andere zyklisch symmetrische Operatoren (an die Stelle von −ω²) können die Alternanzfrequenz von der Quadraturfrequenz trennen, d. h. Modenfamilien mit verschiedenen Frequenzen besitzen. Die Begriffe 'Alternanzfrequenz' und 'Quadraturfrequenz' werden in diesem Manuskript nicht definiert (Terminologie der Vorgängereinheiten).
+  - Lücke: Beispiel eines zyklisch symmetrischen Operators mit verschiedenen Eigenfrequenzen auf den Modenfamilien und Nachweis der Trennung.
+
+## D016 – V17 – Geometry from Phase Relations (TeX) (33)
+
+- **D016-C001** (CLAIM, OPEN, NOT_FORMALIZED): Hauptresultat des Nachtrags: Der gleich gewichtete Vierphasenzyklus über zentrierte Indikatorfunktionen liefert eine normierte Kovarianzmatrix G mit Rang drei und paarweisen Eintraegen -1/3; die Konstruktion setzt keinen physikalischen Raum voraus.
+  - Lücke: Lean muesste Ω, Zaehlmass, Indikatoren, Y_i, C und G definieren und Rang(G) = 3 sowie G_ij = -1/3 fuer i ungleich j als Matrixaussagen beweisen; vorliegend existieren nur skalare Bruchstuecke (C007, C008, C010).
+- **D016-C003** (CLAIM, OPEN, NOT_FORMALIZED): Für die Indikatorfunktionen X_i gelten: Summe ueber i von X_i ist 1; X_i X_j = 0 fuer i ungleich j; X_i^2 = X_i; E X_i = 1/4 (Erwartung unter dem gleichmaessigen Zaehlmass).
+  - Lücke: Beweis der vier Indikator-Identitaeten unter dem Zaehlmass in Lean: Summe X_i = 1, X_i X_j = 0 (i ungleich j), X_i^2 = X_i, E X_i = 1/4.
+- **D016-C007** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Für alle i, j in {0,1,2,3} gilt C_ij = E(Y_i Y_j) = (1/4)·Kronecker-delta_ij - 1/16; also Diagonale C_ii = 3/16 und Randwerte C_ij = -1/16 fuer i ungleich j.
+  - Lücke: Lean muesste die Erwartung unter dem Zaehlmass und Y_i als Objekte definieren und die volle Matrixidentitaet C_ij = (1/4)·delta_ij - 1/16 beweisen; die beiden Lean-Saetze sind nur skalare Teilrechnungen ohne Bezug zu Kovarianzobjekten.
+  - Lean-Bezug: `SSZ.V17.variance_quarter` (PART); `SSZ.V17.covariance_distinct` (PART)
+- **D016-C008** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Normierte Korrelationsmatrix G_ij = C_ij/(3/16) = (4/3)·delta_ij - 1/3; Diagonale 1, Paareintraege -1/3.
+  - Lücke: Lean muesste G als Matrix definieren und die Normierung aller Eintraege aus C beweisen; vorliegend nur der skalare Randwert (-1/16)/(3/16) = -1/3.
+  - Lean-Bezug: `SSZ.V17.normalized_distinct` (PART)
+- **D016-C009** (CLAIM, OPEN, NOT_FORMALIZED): Strukturaussage mit Definition: G = (4/3)·P, wobei P = I4 - (1/4)·11^T der orthogonale Projektor auf den Kontrastraum 1^perp = {v : Summe v_i = 0} ist.
+  - Lücke: Formalisierung von P = I4 - (1/4)·11^T als orthogonaler Projektor auf 1^perp und Beweis von G = (4/3)·P in Lean.
+- **D016-C010** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Folgerungen aus der Projektordarstellung: G·1 = 0; G^2 = (4/3)·G; Spektrum von G ist (0, 4/3, 4/3, 4/3).
+  - Lücke: Lean muesste G und P als Matrizen definieren und die drei Aussagen (Kernvektor 1, Idempotenz bis auf Faktor 4/3, volles Spektrum) als Matrix- und Spektralaussagen beweisen; vorliegend nur zwei skalare Bruchstuecke.
+  - Lean-Bezug: `SSZ.V17.centered_row_sum` (PART); `SSZ.V17.simplex_eigenvalue` (PART)
+- **D016-C011** (CLAIM, OPEN, NOT_FORMALIZED): Die vier normierten Funktionen Y_i/Wurzel(3/16) bilden im reellen L^2(Ω) einen regulaeren Simplex: Einheitsvektoren mit paarweisem innerem Produkt -1/3.
+  - Lücke: Formalisierung von L^2(Ω) und des Simplexbegriffs; Nachweis der Gram-Matrix mit Einheitsdiagonale und Paareintraegen -1/3 in Lean.
+- **D016-C014** (CLAIM, OPEN, NOT_FORMALIZED): Mit Y(n) = e_(j_n) - 1/4 gilt Y(n+k) = A^k·Y(n) fuer alle k (Verschiebung entspricht Iteration des Shifts).
+  - Lücke: Beweis von Y(n+k) = A^k·Y(n) aus j_n = n mod 4 in Lean (Definition von A und Y(n) als Objekte erforderlich).
+- **D016-C015** (CLAIM, OPEN, NOT_FORMALIZED): Für die Lag-Kovarianzmatrizen gilt C(k) = E[Y(n+k)·Y(n)^T] = A^k·C(0) und C(-k) = C(k)^T.
+  - Lücke: Beweis der beiden Matrixgleichungen C(k) = A^k·C(0) und C(-k) = C(k)^T ueber das Erwartungsmass in Lean.
+- **D016-C016** (CLAIM, OPEN, NOT_FORMALIZED): Die Lag-Matrix C(1) = A·C(0) ist nicht symmetrisch.
+  - Lücke: Matrixaussage: Negation von C(1) = C(1)^T fuer die konkreten Matrizen in Lean.
+- **D016-C017** (CLAIM, OPEN, NOT_FORMALIZED): Die Richtung (Orientation) der zyklischen Folge ist aus den beschrifteten (indizierten) Lag-Korrelationen erkennbar, obwohl C(0) unter allen Permutationen der Labels invariant ist.
+  - Lücke: Formalisierung der Permutationsinvarianz von C(0) und der Unterscheidbarkeit der gelagten Matrizen C(k) unter Permutationen in Lean.
+- **D016-C018** (CLAIM, OPEN, NOT_FORMALIZED): Die Restriktion des Shifts A auf den Kontrastraum 1^perp hat die Eigenwerte i, -i, -1 und damit Determinante -1.
+  - Lücke: Beweis der komplexen Eigenwerte i, -i, -1 von A auf 1^perp (Fourier-Moden der zyklischen Permutation) und der Determinante -1 in Lean.
+- **D016-C019** (CLAIM, OPEN, NOT_FORMALIZED): Die Restriktion von A auf den Kontrastraum ist keine gewoehnliche eigentliche 3D-Rotation (kein Element von SO(3)).
+  - Lücke: Formalisierung von SO(3) bzw. eigentlicher Rotation und Ausschluss der Restriktion von A in Lean.
+- **D016-C020** (CLAIM, OPEN, NOT_FORMALIZED): Die Vektoren f = (1,0,-1,0), g = (0,1,0,-1), h = (1,-1,1,-1) sind paarweise orthogonal und spannen den relativen (Kontrast-)Raum auf.
+  - Lücke: Nachweis der paarweisen Orthogonalitaet von f, g, h und der Aufspannung des Kontrastraums in Lean.
+- **D016-C023** (CLAIM, OPEN, NOT_FORMALIZED): Ausschlusssatz: Die blosse zyklische Symmetrie (Vierzyklus) waehlt die Simplexgeometrie nicht aus; es existieren zyklisch-symmetrische Gram-Matrizen, die kein regulaerer Simplex sind.
+  - Lücke: Formalisierung der Nicht-Eindeutigkeit: die Familie aus C024-C027 enthaelt vom Simplex verschiedene positiv semidefinite Mitglieder, also waehlt zyklische Symmetrie allein die Simplexgeometrie nicht.
+- **D016-C024** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Es gibt zentrierte zyklische Gram-Matrizen mit Diagonale 1, parametrisiert durch die erste Nebenbeziehung p und die Gegenbeziehung q = -1 - 2p (Zentrierung: Zeilensumme null).
+  - Lücke: Lean muesste die 4x4-zentrierte zyklische Gram-Matrixfamilie definieren (Diagonale 1, Nachbarbeziehung p, Gegenueber q) und die Zentrierungsbedingung als Zeilensummengleichheit beweisen; vorliegend nur die skalare Umformung.
+  - Lean-Bezug: `SSZ.V17.cyclic_centering` (PART)
+- **D016-C025** (CLAIM, OPEN, NOT_FORMALIZED): Die Eigenwerte der Familie aus C024 sind 0, 2+2p, 2+2p, -4p.
+  - Lücke: Formalisierung der zyklischen Gram-Matrixfamilie und Berechnung ihrer Eigenwerte 0, 2+2p, 2+2p, -4p in Lean.
+- **D016-C026** (CLAIM, OPEN, NOT_FORMALIZED): Die Familie aus C024 ist positiv semidefinit genau fuer -1 <= p <= 0.
+  - Lücke: Beweis der PSD-Aequivalenz -1 <= p <= 0 aus den Eigenwerten (Spektralkriterium oder direkte Quadratform) in Lean.
+- **D016-C027** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Spezialfaelle der Familie: p = 0 liefert Rang zwei (planare Viertelphase); p = -1 liefert Rang eins; p = -1/3 liefert den regulaeren Simplex.
+  - Lücke: Lean muesste die Raenge fuer die drei p-Werte aus den Eigenwerten beweisen (Spezialfallaussagen); vorliegend nur der skalare Schritt zum Wert -1/3 ohne Rang- oder Matrixaussage.
+  - Lean-Bezug: `SSZ.V17.equal_offdiag` (PART)
+- **D016-C028** (CLAIM, OPEN, NOT_FORMALIZED): Alle Matrizen der Familie aus C024 respektieren den Vierzyklus (sind zyklisch bzw. mit dem Shift vertauschbar).
+  - Lücke: Formalisierung der Zykluserhaltung (Vertauschbarkeit mit A bzw. Zirkulanteneigenschaft) der Familienmatrizen in Lean.
+- **D016-C030** (CLAIM, OPEN, NOT_FORMALIZED): Für beliebige positive Ereignisgewichte p_i mit Summe 1 gilt die Kovarianz der Indikatoren unter dem gewichteten Mass: C = diag(p) - p·p^T, also C_ij = delta_ij·p_i - p_i·p_j.
+  - Lücke: Formalisierung der gewichteten Kovarianz C = diag(p) - p·p^T fuer Indikatoren unter dem Messmass p in Lean.
+- **D016-C031** (CLAIM, OPEN, NOT_FORMALIZED): Für alle v in R^4 gilt die Quadratform v^T·C·v = Summe ueber i von p_i·(v_i - Summe ueber j von p_j·v_j)^2.
+  - Lücke: Beweis der Quadratform-Identitaet fuer alle v in R^4 in Lean.
+- **D016-C032** (CLAIM, OPEN, NOT_FORMALIZED): Der Kern von C besteht genau aus den konstanten Vektoren; der Rang bleibt drei.
+  - Lücke: Kern-Charakterisierung (genau die konstanten Vektoren bei p_i > 0) und Rang 3 als Lean-Satz.
+- **D016-C033** (CLAIM, OPEN, NOT_FORMALIZED): Die normierte Nebenbeziehung (normierte Korrelation fuer i ungleich j) der gewichteten Kovarianz lautet -Wurzel(p_i·p_j/[(1-p_i)(1-p_j)]) und ist im Allgemeinen ungleich -1/3.
+  - Lücke: Formalisierung der normierten Korrelation -Wurzel(p_i·p_j/[(1-p_i)(1-p_j)]) und eines konkreten Gewichtsbeispiels mit Abweichung von -1/3 in Lean.
+- **D016-C034** (CLAIM, OPEN, NOT_FORMALIZED): Bei fehlenden Phasen (einige p_i = 0) sinkt der Rang von C auf (Anzahl der positiven Gewichte) minus eins.
+  - Lücke: Rangaussage: Rang(C) = Anzahl positiver Gewichte - 1 bei teilweisem Fehlen von Phasen, in Lean.
+- **D016-C035** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Allgemeine Labelzahl: Fuer m gleich gewichtete exklusive Labels gilt G = m·(I_m - (1/m)·11^T)/(m-1) mit Rang m-1 (Verallgemeinerung des Vierphasenfalls).
+  - Lücke: Lean muesste die m-dimensionale Gram-Matrix definieren, die Gestalt m·(I_m - (1/m)·11^T)/(m-1) und Rang m-1 beweisen; vorliegend nur der skalare Schritt zum Paareintrag -1/(m-1).
+  - Lean-Bezug: `SSZ.V17.generic_simplex` (PART)
+- **D016-C038** (CLAIM, OPEN, NOT_FORMALIZED): Die Skalierung R_n = R_0·phi^n veraendert das Label j_n nicht; die Ereigniskovarianz bleibt ueber vollstaendige Zyklen unveraendert.
+  - Lücke: Formalisierung der Label-Unabhaengigkeit von R_n und der Zyklus-Invarianz der Ereigniskovarianz in Lean.
+- **D016-C039** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Bedingtes Gegenmodell: Wuerde man die Messdauer proportional zu R_n gewichten (explizit als neues, nicht aus SSZ abgeleitetes Modell markiert), ergaeben sich innerhalb eines vollstaendigen Zyklus die Gewichte p_i = phi^i / (Summe k=0..3 von phi^k), und die normierten Paarbeziehungen waeren nicht gleich (weder untereinander noch gleich -1/3).
+  - Lücke: Formalisierung des Dauer-Gewichtsmodells: Gewichte p_i = phi^i / (phi^0+phi^1+phi^2+phi^3), Einsetzen in die normierte Korrelation C033 und Nachweis der Abweichung von -1/3.
+- **D016-C042** (CLAIM, OPEN, NOT_FORMALIZED): Eine Gram-Faktorisierung von G liefert Einheitsvektoren (da Diagonale 1) in einem abstrakten dreidimensionalen Hilbertraum.
+  - Lücke: Gram-Faktorisierung als Lean-Satz: Existenz von Einheitsvektoren mit Gram-Matrix G in einem dreidimensionalen Raum.
+- **D016-C043** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Erst die zusaetzliche Identifikation des abstrakten Raums mit einem physikalischen lokalen Ruhespace und einer isotropen Messverteilung macht die V16-Kerne K_q(β) verfuegbar; die Bruecke ist Bedingung, nicht Resultat.
+  - Lücke: Formalisierung der Zusatzidentifikation (Ruhespace, isotrope Messverteilung) als Bedingung und des Uebergangs zu den Kernen K_q(β).
+- **D016-C044** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Unter der bedingten Bruecke (C043) gilt fuer verschiedene Labels die Paarbeziehung q = -1/3 und die Kernentwicklung C_q(β) = -β^2/9 + O(β^4).
+  - Lücke: Lean muesste die Bruecke, die Kerne K_q(β) und die Taylorentwicklung formalisieren und die Entwicklung bis zur Ordnung beta^4 beweisen; vorliegend nur der skalare Schritt zum Wert -1/3.
+  - Lean-Bezug: `SSZ.V17.equal_offdiag` (PART)
+- **D016-C046** (CLAIM, OPEN, NOT_FORMALIZED): Die Indikator-Kovarianz dieses Manuskripts und die V16-Dopplerkovarianz sind verschiedene Groessen.
+  - Lücke: Definition beider Groessen in Lean und Beweis ihrer Verschiedenheit (unterschiedliche Definitionsbereiche bzw. Gestalt).
+- **D016-C049** (CLAIM, OPEN, NOT_FORMALIZED): Der zeitgerichtete Lag-Operator A ist keine Lorentztransformation.
+  - Lücke: Formalisierung der Lorentzgruppe (Metrik-Erhaltung auf dem Minkowski-Raum) und Ausschluss von A durch direkte Matrixpruefung in Lean.
+
+## D025 – V16 – Geometry through Correlation (TeX) (37)
+
+- **D025-C001** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Zusammenfassung, Sätze 1-2: Für feste relative Richtungen ist die Inversion des Kernwertes auf das Skalarprodukt exakt, streng monoton und quantitativ stabil; die vollständige Parameterkurve bestimmt sogar das Verteilungsgesetz zufälliger relativer Winkel.
+  - Lücke: K_q als Sphärenintegral definieren, dann Bijektion/Schranken (zu C020) und Reihen-/Momentenargument (zu C029) formalisieren.
+- **D025-C002** (CLAIM, OPEN, NOT_FORMALIZED): Zusammenfassung, Satz 3: Eine exakte Fluktuationsformel für gemeinsam zufällig orientierte Tetraeder unterscheidet mikroskopisch geordnete Ensembles von unabhängigen isotropen Richtungen (Var F_R beginnt bei (4/315)b⁶, Var F des Vergleichsensembles bei b²/12).
+  - Lücke: F_R, Varianz und beide Ensembles samt asymptotischer Entwicklung mit Restglied formalisieren.
+- **D025-C003** (CLAIM, OPEN, NOT_FORMALIZED): Zusammenfassung, Satz 4: Die Dimension ist innerhalb der isotropen Modellfamilie identifizierbar (führende Koeffizienten), aber nicht aus einer einzelnen Projektion ohne Modellannahmen.
+  - Lücke: Identifizierbarkeit innerhalb der Familie und das Nichtidentifizierbarkeits-Gegenmodell formalisieren.
+- **D025-C007** (CLAIM, OPEN, NOT_FORMALIZED): Behaupteter Wert: I(b) = E X_i = artanh(b)/b für |b|<1, stetig ergänzt mit I(0)=1.
+  - Lücke: Erwartungswert über S², die Reihenentwicklung und den Grenzwert bei b=0 formalisieren.
+- **D025-C010** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Hilfsidentität: Für positive A,B gilt 1/(AB) = ∫_0^1 [uA+(1−u)B]^{-2} du, angeblich durch direkte Integration, auch für den Grenzfall A=B.
+  - Lücke: Die Integralidentität (Stammfunktion der rationalen Funktion, Grenzfall A=B) in Lean beweisen.
+  - Lean-Bezug: `CarmenCore.V16.reciprocal_difference` (PART)
+- **D025-C011** (CLAIM, OPEN, NOT_FORMALIZED): Hilfsidentität: Mit w = u n_i + (1−u) n_j gilt |w|² = 1 − 2(1−q)u(1−u).
+  - Lücke: w und |w|² definieren und die quadratische Identität beweisen (Lean führt nur die kombinierte Größe denom).
+- **D025-C012** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Isotropes Integral: E_e[(1−b e·w)^{-2}] = (1−b²|w|²)^{-1} für gleichmäßig verteiltes e ∈ S² (drei Dimensionen).
+  - Lücke: Verteilung der Projektion e·w, das Integral und den Grenzfall |w|=1 formalisieren.
+  - Lean-Bezug: `CarmenCore.V16.denom` (DEFINITION_ONLY)
+- **D025-C013** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Integraldarstellung: K_q(b) = ∫_0^1 du/(1−b²+2b²(1−q)u(1−u)) für |b|<1 und q∈[−1,1], aus den drei benannten Hilfsidentitäten mittels Fubini.
+  - Lücke: K_q als Sphärenmittel definieren, Fubini anwenden und die Integralgleichung beweisen.
+  - Lean-Bezug: `CarmenCore.V16.denom` (DEFINITION_ONLY)
+- **D025-C014** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Geschlossene Form: Mit a = b²(1−q)/2, A = 1−b²+a und der Substitution v = 2u−1 gilt K_q = ∫_0^1 dv/(A−av²) = artanh(√(a/A))/√(aA).
+  - Lücke: Substitution und Bewertung des Standardintegrals in Lean ausführen (artanh, Wurzel).
+- **D025-C015** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Sonderfälle der geschlossenen Form: für a=0 ist K_q = 1/A; insbesondere K_{-1} = I und K_1 = G := (1−b²)^{-1}; für q = −1/3 ist a = 2b²/3 und A = 1−b²/3; die stetige Fortsetzung bei b=0 ist 1.
+  - Lücke: Die Einsetzungen und den Grenzwert in Lean ausführen.
+- **D025-C016** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Reihenentwicklung: Mit D = 1−b²+2b²(1−q)u(1−u) gilt 1−b² ≤ D ≤ 1; gleichmäßige Konvergenz auf |b| ≤ r < 1 erlaubt gliedweise Integration der geometrischen Reihe: K_q = 1 + ((2+q)/3)b² + ((7+6q+2q²)/15)b⁴ + O(b⁶); C_q = (q/3)b² + ((−2+18q+6q²)/45)b⁴ + O(b⁶).
+  - Lücke: Geometrische Reihe, gleichmäßige Konvergenz, gliedweise Integration und die Koeffizientenintegrale formalisieren.
+  - Lean-Bezug: `CarmenCore.V16.denom` (DEFINITION_ONLY); `CarmenCore.V16.denom_lower` (PART); `CarmenCore.V16.second_covariance` (PART); `CarmenCore.V16.fourth_covariance` (PART)
+- **D025-C017** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Rückgewinnung des Skalarprodukts aus der kleinen-b-Asymptotik: q = 3·lim_{b→0} C_q/b².
+  - Lücke: Die Folgerung aus der Reihenentwicklung in Lean ausführen.
+- **D025-C018** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Orthogonale feste Richtungen (q = 0): C_0 = −2b⁴/45 + O(b⁶), also nicht identisch null.
+  - Lücke: Spezialisierung der Reihe auf q=0 und die Schlussfolgerung formalisieren.
+  - Lean-Bezug: `CarmenCore.V16.fourth_orthogonal` (PART)
+- **D025-C019** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Für unabhängig gleichmäßig gezogene Richtungen gilt E X_iX_j = I² exakt, durch bedingte Unabhängigkeit bei festem e.
+  - Lücke: Bedingte Unabhängigkeit und den Schluss in Lean (Maßtheorie) formalisieren.
+- **D025-C020** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Satz (endliche Inversion): Für festes 0<|b|<1 ist q ↦ K_q(b) eine Bijektion von [−1,1] auf [I,G]; durch Differentiation unter dem Integral gilt ∂_qK_q = ∫_0^1 2b²u(1−u)/D² du mit den Schranken b²/3 ≤ ∂_qK_q ≤ b²/(3(1−b²)²).
+  - Lücke: K_q als Integral definieren, Differentiation unter dem Integral, Monotonie, Bijektion und die Schranken in Lean beweisen.
+  - Lean-Bezug: `CarmenCore.V16.denom_positive` (PART); `CarmenCore.V16.denom_strict` (PART); `CarmenCore.V16.kernel_pair_difference` (PART); `CarmenCore.V16.denom_lower` (PART)
+- **D025-C021** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Quantitative Stabilität (Mittelwertsatz): |q_1−q_2| ≤ 3|K_1−K_2|/b² für zwei zulässige Kernwerte bei gleichem b.
+  - Lücke: Die Anwendung des Mittelwertsatzes auf die Kernfunktion formalisieren.
+  - Lean-Bezug: `CarmenCore.V16.kernel_pair_difference` (PART); `CarmenCore.V16.denom_difference` (PART)
+- **D025-C022** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Dieselbe Schranke gilt für C bei identischem b: |C(q_1)−C(q_2)| ≤ 3|K_1−K_2|/b².
+  - Lücke: C_q in Lean definieren und die Folgerung ausführen.
+- **D025-C024** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Globale Winkelschranke: |θ_1−θ_2| ≤ π√(|q_1−q_2|/2), hergeleitet aus |cosθ_1−cosθ_2| ≥ 1−cos|θ_1−θ_2| und der Sinus-Sehnenschranke.
+  - Lücke: Die trigonometrischen Ungleichungen und den Schluss in Lean beweisen.
+- **D025-C027** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Nichtidentifizierbarkeit aus einem Einzelwert: Ein einzelner Kernwert bestimmt ρ im Allgemeinen nicht; ein innerer Kernwert ist eine konvexe Mischung der beiden Randwerte.
+  - Lücke: Die zwei Maße und den übereinstimmenden Mischwert formal konstruieren.
+- **D025-C029** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Satz (Verteilungsidentifikation): Die vollständige Kurve K̄(b) in einer Umgebung von null bestimmt ρ eindeutig. Argument im Text: K_q = Σ_{k≥0} z^k P_k(q) mit z = b², P_k(q) = ∫_0^1(1−h+hq)^k du, h = 2u(1−u); P_k ist ein Polynom vom Grad k mit positivem Leitkoeffizienten ∫_0^1 h^k du = 2^k(k!)²/(2k+1)!; aus den Taylor-Koeffizienten entstehen rekursiv alle Momente ∫q^k dρ; Gleichheit aller Momente impliziert über Polynome (Weierstraß) und stetige Funktionen die Maßgleichheit.
+  - Lücke: Reihe, Polynome P_k, dreieckige Momentenextraktion und das Weierstraß-Argument in Lean formalisieren.
+- **D025-C031** (CLAIM, OPEN, NOT_FORMALIZED): Ausschlusssatz: Paarverteilungen bestimmen nicht die vollständige gemeinsame Mehrpunktverteilung.
+  - Lücke: Ein explizites Gegenbeispiel (paarweise gleiche Randmaße, verschiedene gemeinsame Verteilung) konstruieren und formalisieren.
+- **D025-C033** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: E F_R = I.
+  - Lücke: Haar-Symmetrie und den Erwartungswert formalisieren.
+- **D025-C034** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Varianzformel: Var F_R = (G + 3K_{-1/3})/4 − I², aus vier Diagonal- und zwölf Nebendiagonaltermen (alle Paare des regulären Tetraeders haben q = −1/3).
+  - Lücke: F_R, die Varianzzerlegung und die Tetraeder-Paarwerte formalisieren.
+- **D025-C036** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Alternative Route zum Term sechster Ordnung: das führende richtungsabhängige Moment ist 2xyz/√3, und E x²y²z² = 1/105; das ergibt den Term sechster Ordnung.
+  - Lücke: Tetraeder-Tensor, führendes Moment und das sechste Moment der Gleichverteilung formalisieren.
+  - Lean-Bezug: `CarmenCore.V16.tetra_variance_sixth` (PART)
+- **D025-C037** (CLAIM, OPEN, NOT_FORMALIZED): Vergleichsensemble: vier unabhängig isotrope Richtungen haben Var F = (G−I²)/4; bereits der Term zweiter Ordnung ist b²/12.
+  - Lücke: Vergleichsensemble, Unabhängigkeit und die führende Ordnung formalisieren.
+- **D025-C040** (CLAIM, OPEN, NOT_FORMALIZED): Gram-Kriterium: Genau dann existieren reelle Einheitsvektoren mit den Beziehungen q_ij, wenn G positiv semidefinit ist.
+  - Lücke: Das Gram-Kriterium in Lean beweisen (Konstruktion der Vektoren bzw. der PSD-Aussage).
+- **D025-C041** (CLAIM, OPEN, NOT_FORMALIZED): Faktorisierung und Dimension: Spektralzerlegung liefert G = N^T N; die minimale lineare Einbettungsdimension ist der Rang von G.
+  - Lücke: Spektralfaktorisierung und Rangminimalität in Lean beweisen.
+- **D025-C042** (CLAIM, OPEN, NOT_FORMALIZED): Eindeutigkeit: Zwei Realisierungen desselben Gram-Systems sind bis auf orthogonale Transformation auf ihrem Spann äquivalent; Spiegelung bleibt ununterscheidbar.
+  - Lücke: Die Eindeutigkeit bis auf die orthogonale Gruppe formal beweisen.
+- **D025-C043** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Reguläres Tetraeder: G = (4/3)I₄ − (1/3)11ᵀ mit Spektrum (0, 4/3, 4/3, 4/3).
+  - Lücke: Aufbau der Matrix, Spektralsatz und die volle Spektralgleichung formalisieren.
+  - Lean-Bezug: `CarmenCore.V16.tetra_gram_row` (PART); `CarmenCore.V16.tetra_gram_action` (PART)
+- **D025-C044** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Fehlerfortpflanzung: Bei verrauschten feste-Winkel-Messungen mit Fehler ε pro Kernwert gilt |δq_ij| ≤ 3ε/b² nach Projektion auf den zulässigen Kernbereich.
+  - Lücke: Die Projektion auf den Kernbereich und die Ungleichung formalisieren.
+- **D025-C045** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Matrixfehler: Bei vier Richtungen ergibt die Zeilensummenschranke ‖δG‖₂ ≤ 9ε/b².
+  - Lücke: Zeilensummen- und Normabschätzung in Lean (Matrixnormen) beweisen.
+- **D025-C047** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Allgemeine Dimension: Für isotrope Richtungen auf S^{d−1} gilt I_d(b) = Σ_{k≥0} b^{2k}(2k−1)!!/[d(d+2)···(d+2k−2)]; leere Produkte sind eins. Herleitung: für d ≥ 2 aus dem Beta-Integral der Projektion mit Dichte proportional zu (1−x²)^{(d−3)/2}, für d = 1 direkt.
+  - Lücke: Projektionsdichte, Beta-Momente und die Reihe in Lean formalisieren.
+- **D025-C048** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Führende Terme: I_d = 1 + b²/d + O(b⁴) und C_q^{(d)} = q·b²/d + O(b⁴), durch isotrope zweite Momente.
+  - Lücke: Die zweiten Momente und die Ordnung-b²-Rechnung formalisieren.
+- **D025-C050** (COUNTERMODEL, OPEN, NOT_FORMALIZED): Gegenmodellbehauptung: Eine andere, anisotrope Verteilung in höherer Dimension kann dieselbe eindimensionale Projektion erzeugen.
+  - Lücke: Ein explizites anisotropes Gegenmodell mit gleicher Projektionsstatistik konstruieren und formalisieren.
+- **D025-C053** (CLAIM, OPEN, NOT_FORMALIZED): Relationale Invarianz: Skalarprodukt und normiertes isotropes Maß auf der Ruhesphäre bleiben erhalten; damit sind K_q und C_q bei gemeinsam transformiertem Beobachter und Messapparat relational invariant.
+  - Lücke: Die Lorentzwirkung auf Ruhesphäre und Maß sowie die Invarianz von K_q und C_q formal beweisen.
+- **D025-C055** (CLAIM, OPEN, NOT_FORMALIZED): Die erweiterte Gruppenwirkung ist invertierbar, soweit der vollständige Paar- oder Mehrpunktzustand mitgeführt wird.
+  - Lücke: Die Wirkung der Lorentzgruppe auf Zustandsräumen und deren Invertierbarkeit formalisieren.
+- **D025-C056** (CLAIM, OPEN, NOT_FORMALIZED): Ausschlusssatz: Die paarweisen Kerne allein speichern weder Chiralität noch allgemeine Mehrpunktkorrelationen.
+  - Lücke: Die Spiegelungsinvarianz von q-basierten Kernen und die Mehrpunkt-Aussage formal beweisen.
+
+## D058 – V22 – Resonance Confinement Phase Dynamics (TeX) (33)
+
+- **D058-C003** (CLAIM, OPEN, NOT_FORMALIZED): Klassifikation: Jede reelle symmetrische 4x4-Matrix K, die mit der zyklischen Permutation A kommutiert, ist eine symmetrische zirkulante Matrix der Form K = circ(a,b,d,b) mit drei freien reellen Parametern a, b, d.
+  - Lücke: Formalisierung: Permutationsmatrix A, zirkulante Matrizen, Nachweis, dass Kommutation mit A genau die Zirkulanten ergibt, und dass Symmetrie b = d erzwingt; in Lean nicht vorhanden.
+- **D058-C004** (CLAIM, OPEN, NOT_FORMALIZED): Für K = circ(a,b,d,b) ist die Bedingung K·1 = 0 (Spurfreiheit im Einsvektor) der linearen Bedingung a + 2b + d = 0 äquivalent; das Manuskript behauptet die Implikation K·1 = 0 ergibt a+2b+d = 0.
+  - Lücke: Matrix-Vektor-Rechnung an der zirkulanten Form in Lean; fehlt.
+- **D058-C005** (CLAIM, OPEN, NOT_FORMALIZED): Auf den Quadraturvektoren f, g aus V18 wirkt K = circ(a,b,d,b) mit dem Eigenwert a-d; auf der Alternanz h mit dem Eigenwert a-2b+d.
+  - Lücke: Definitionen von f, g, h (aus V18) und Eigenwertnachweis für zirkulante Matrizen in Lean; fehlt.
+- **D058-C007** (CLAIM, OPEN, NOT_FORMALIZED): Äquivalenz: Die Familie der reellen symmetrischen Matrizen mit A-Kommutation und K·1 = 0 ist genau die Familie K = alpha·P_fg + delta·P_h mit freien reellen alpha, delta (alpha = a-d, delta = a-2b+d); die Zuordnung der Parameter ist bijektiv.
+  - Lücke: Zirkulantenparametrisierung, beide Projektoren und die Bijektivität der Parameterzuordnung in Lean; fehlt.
+- **D058-C008** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Für die Bewegungsgleichung qddot = -Kq auf P R^4 und die Energie H = (|qdot|^2 + q^T K q)/2 gilt Hdot = 0 (Energieerhaltung).
+  - Lücke: Lean müsste q, qdot in R^4 (bzw. auf P R^4), ein symmetrisches K mit K·1 = 0 und H definieren und Hdot = qdot^T (qddot + Kq) = 0 für alle Lösungen von qddot = -Kq beweisen.
+  - Lean-Bezug: `SSZ.V22.mode_energy_rate` (PART)
+- **D058-C009** (CLAIM, OPEN, NOT_FORMALIZED): Strikte positive Definitheit der Rückstellkraft (alpha > 0, delta > 0) liefert beschränkte Oszillationen der Lösungen von qddot = -Kq.
+  - Lücke: Definitheit von alpha P_fg + delta P_h auf P R^4, Energieabschätzung und Beschränktheit der Lösungen in Lean; fehlt.
+- **D058-C010** (CLAIM, OPEN, NOT_FORMALIZED): Negative Eigenwerte von K liefern exponentiell wachsende (instabile) Lösungen; Nullmoden (Eigenwert null) erlauben linear wachsende Lösungen.
+  - Lücke: Lösungsformen der linearen ODE für negative Eigenwerte und Nullmoden in Lean; fehlt.
+- **D058-C011** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Hauptbehauptung von Abschnitt 1: Der zyklische Phasenzyklus (bedingungsgemäße A-Kommutation) legt weder die Vorzeichen noch die Werte der Rückstellparameter alpha, delta und damit weder Stabilitätstyp noch Frequenzen fest.
+  - Lücke: Klassifikation und Parametrisierung müssten formalisiert sein; dann wäre die Nichtfestgelegtheit von Vorzeichen und Frequenzen als Aussage über die freien Parameter beweisbar.
+- **D058-C012** (CLAIM, OPEN, NOT_FORMALIZED): Volle Permutationssymmetrie (Kommutation mit der vollen S_4 statt nur mit A) erzwingt alpha = delta, legt aber deren Wert nicht fest.
+  - Lücke: Zentralisator der vollen Permutationsgruppe und die Folgerung alpha = delta in Lean; fehlt.
+- **D058-C013** (CLAIM, OPEN, NOT_FORMALIZED): Auch die mit der goldenen Zahl skalierte Folge phi·A wählt keinen der Rückstelloperatoren aus (keine Selektion durch die goldene Skalierung der Zyklusgruppe).
+  - Lücke: Äquivalenz von A-Kommutation und phi·A-Kommutation in Lean; fehlt.
+- **D058-C014** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Fazit: Ein konservativer Rückstelloperator (Symmetrie beziehungsweise alpha, delta > 0) ist ein zusätzliches Dynamikpostulat, das nicht aus dem Zyklus folgt; interne Modenstabilität und räumliche Bindung sind begrifflich verschiedene Dinge.
+  - Lücke: Wie D058-C011; die conceptuelle Trennung wäre zusätzlich als formale Unterscheidung zweier Stabilitätsbegriffe zu präzisieren.
+- **D058-C018** (CLAIM, OPEN, NOT_FORMALIZED): Die Distribution delta(r-R) integriert gegen d^3x zu 4·pi·R^2 (Flächennormierung der radialen Delta-Distribution).
+  - Lücke: Integration der radialen Delta-Distribution über R^3 in Lean; fehlt.
+- **D058-C019** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Im statischen Fall gilt die distributionelle Identität part_i T^{ij} = (-p + 2·sigma/R)·n^j·delta(r-R); Begründung über part_i(delta^{ij} - n^i n^j) = -2 n^j/r und darüber, dass der Tangentialprojektor die radiale Ableitung der Delta-Distribution annulliert.
+  - Lücke: Distributionen, sphärische Geometrie und die Produktregel für Heaviside und Flächen-Delta in Lean; alles fehlt.
+- **D058-C020** (COROLLARY, OPEN, NOT_FORMALIZED): Korollar: Lokale distributionelle Erhaltung (part_i T^{ij} = 0) gilt genau bei p = 2·sigma/R (hin und zurück; der Wert steht in der eingerahmten Formel der Folgzeile).
+  - Lücke: Wie D058-C019; zusätzlich die Äquivalenzumkehr (aus Erhaltung folgt der Druckwert) als Aussage über Nulldistributionen.
+- **D058-C022** (CLAIM, OPEN, NOT_FORMALIZED): Das Volumenintegral des Strahlungsanteils des Spannungstensors ist integral T_r^{ij} d^3x = (E_r/3)·delta^{ij}.
+  - Lücke: Tensorintegration über das Heaviside-Gebiet in Lean; fehlt.
+- **D058-C023** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Das Volumenintegral des Membrananteils ist integral T_s^{ij} d^3x = -(2·E_s/3)·delta^{ij}; das Manuskript führt dies auf die Winkelintegral-Identität integral n^i n^j dOmega = 4·pi·delta^{ij}/3 zurück.
+  - Lücke: Winkelintegration über die S^2, die Identität integral n^i n^j dOmega = 4 pi delta^{ij}/3 und die Substitution in Lean; fehlt.
+- **D058-C024** (COROLLARY, OPEN, NOT_FORMALIZED): Aus der lokalen Gleichgewichtsbedingung p = 2 sigma/R und der Strahlungsgleichung p = u/3 folgt u = 6 sigma/R und daraus E_r = 2·E_s.
+  - Lücke: Die Verkettung p = u/3, p = 2 sigma/R, V, E_s als reelle Rechnung formalisieren; in Lean nicht vorhanden.
+- **D058-C025** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Die integrierten Spannungen heben sich exakt auf: integral (T_r^{ij} + T_s^{ij}) d^3x = (E_r/3)·delta^{ij} - (2·E_s/3)·delta^{ij} = 0 unter E_r = 2 E_s (Laue-Kompensation im Membranmodell).
+  - Lücke: Lean müsste die beiden Tensorintegrale und die Herleitung E_r = 2 E_s umfassen und daraus das Verschwinden des Gesamtintegrals führen; vorhanden ist nur die skalare Restrechnung.
+  - Lean-Bezug: `SSZ.V22.stress_cancel` (PART)
+- **D058-C026** (CLAIM, OPEN, NOT_FORMALIZED): Die Gesamtmasse des Modells ist M = (E_r + E_s)/c^2 (bei Wiedereinsetzen von c; in den Einheiten des Modells c = 1).
+  - Lücke: Relativistische Definition der Systemruhemasse aus dem integralen T^{00} in Lean; fehlt.
+- **D058-C029** (CLAIM, OPEN, NOT_FORMALIZED): Die Gesamtspur des Modells ist nicht null: die Strahlung ist spurfrei, die Membran trägt T^mu_mu = -3·sigma·delta(r-R) (damit ist die Spurfreiheitsvoraussetzung verletzt).
+  - Lücke: Tensorrechnung mit Distributionen, Spurbildung und Signaturkonvention in Lean; fehlt.
+- **D058-C031** (CLAIM, OPEN, NOT_FORMALIZED): Beide Sektoren haben positive Energiedichte; die Membran erfüllt in ihrem lokalen Rahmen die dominante Energiebedingung mit tangentialem Hauptdruck -sigma und normalem Hauptdruck null.
+  - Lücke: Energiebedingungen für den Schalentensor in Lean formalisieren; fehlt.
+- **D058-C032** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Unter quasistatischer, adiabatischer Zustandsänderung folgt aus dE_r = -p dV und p = E_r/(3V) die Radiusabhängigkeit E_r = A_r/R mit konstantem A_r > 0.
+  - Lücke: Lösung der Trennungsgleichung (E proportional V^{-1/3}) in Lean; fehlt.
+- **D058-C034** (CLAIM, OPEN, NOT_FORMALIZED): Der einzige kritische Radius von E ist R_* = (A_r/(2·B_s))^{1/3}, und die Krümmung dort ist E''(R_*) = 6·B_s = 24·pi·sigma.
+  - Lücke: Differentialrechnung an E in Lean (definieren, ableiten, eindeutige kritische Stelle, Krümmungswert); fehlt.
+- **D058-C035** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Da E gegen unendlich geht an beiden Enden (R gegen 0 und R gegen unendlich) und E''(R) > 0 für R > 0, ist R_* das eindeutige globale Minimum von E.
+  - Lücke: Eindeutigkeit des globalen Minimums (Nullstellenanalyse oder strenge Konvexität) und das Koerzitivitätsargument müssten zusätzlich formalisiert werden.
+  - Lean-Bezug: `SSZ.V22.radial_gap_nonneg` (PART)
+- **D058-C036** (CLAIM, OPEN, NOT_FORMALIZED): In normierten Einheiten x = R/R_* gilt E(R)/E(R_*) = (2/x + x^2)/3.
+  - Lücke: E, R_* definieren und die Normierungsrechnung als reelle Identität führen; fehlt.
+- **D058-C039** (CLAIM, OPEN, NOT_FORMALIZED): Für das Hamiltonmodell H_R gilt: es ist konservativ, alle endlichen Energieschalen sind radial beschränkt, und das Gleichgewicht R_* ist Lyapunov-stabil.
+  - Lücke: Konservierung von H_R, Beschränktheit der Niveaumengen (Koerzitivität von E) und Lyapunov-Stabilität in Lean; fehlt.
+- **D058-C040** (CLAIM, OPEN, NOT_FORMALIZED): Linearisierung am Gleichgewicht liefert die radiale Eigenfrequenz omega_R^2 = 24·pi·sigma/mu.
+  - Lücke: Linearisierung des Hamiltonsystems und Berechnung von omega_R^2 in Lean; fehlt.
+- **D058-C042** (CLAIM, OPEN, NOT_FORMALIZED): Die goldene Folge R_n = R_0·phi^n aus dem ursprünglichen Core legt die Modellparameter A_r, sigma und mu nicht fest.
+  - Lücke: Nicht-Festgelegtsein als Aussage über die Parameterunabhängigkeit der Formeln formalisieren; fehlt.
+- **D058-C043** (COROLLARY, PROVEN_ANALYTIC, NOT_FORMALIZED): Für feste A_r und sigma gibt es nur einen Gleichgewichtsradius; daher ist eine nichttriviale goldene Folge stationärer Radien (mit R_{n+1} = phi·R_n, phi nicht gleich 1) unmöglich.
+  - Lücke: Eindeutigkeit des Gleichgewichtsradius und die Folgerung auf die Folge in Lean; fehlt.
+- **D058-C044** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Wenn A_r fest bleibt, erfordert die Forderung R_{*,n+1} = phi·R_{*,n} die Skalierung sigma_{n+1} = phi^{-3}·sigma_n (und umgekehrt).
+  - Lücke: Lean müsste R_* mit seiner sigma-Abhängigkeit definieren und die Äquivalenz R_{*,n+1} = phi R_{*,n} genau dann sigma_{n+1} = phi^{-3} sigma_n beweisen.
+  - Lean-Bezug: `SSZ.V22.equilibrium_scale` (PART)
+- **D058-C045** (CLAIM, OPEN, NOT_FORMALIZED): Unter dieser Parameterskalierung skaliert die Gleichgewichtsenergie mit phi^{-1}: E(R_*(sigma/phi^3)) = E(R_*(sigma))/phi.
+  - Lücke: E(R_*) als Funktion von sigma und die Skalierungsidentität in Lean; fehlt.
+- **D058-C047** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Die Referenzlösung demonstriert die mathematische Vereinbarkeit von positiven Nullstrombeiträgen (Energiedichten), bindenden Spannungen und stationärer Lokalisation; sie setzt dabei Raum, Rand, isotrope Strahlungszustände und Membranspannung ausdrücklich voraus.
+  - Lücke: Das gesamte Modell samt Erhaltungs- und Bedingungsaussagen müsste formalisiert sein, um Vereinbarkeit als Satz zu führen.
+- **D058-C048** (CLAIM, OPEN, NOT_FORMALIZED): Negative Feststellung: Insbesondere folgt keine bindende Spannung aus N_0 = 4, aus h = f^2 - g^2 oder aus der Fibonacci-Rekursion.
+  - Lücke: Nicht-Herleitbarkeit ist metatheoretisch; formal müsste das Axiomensystem beziehungsweise der Ableitungsbegriff fixiert werden, über den die Nicht-Herleitbarkeit ausgesagt wird.
+
+## D059 – V19 – Phase Correlations Stress Energy (TeX) (36)
+
+- **D059-C001** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Die normierte Indikatorkovarianz des Vierzyklus besitzt drei positive relative Moden (entsprechend dem Spektrum von G auf dem Kontrastraum: dreimal 4/3; die gemeinsame Mode 1 traegt keinen positiven relativen Modus).
+  - Lücke: Spektralrechnung formalisieren: 4x4-Matrizen J, P0, P, G in Lean, Eigenwerte auf span(1) und 1-perp; die Lean-Gruppe SSZ-V19 enthaelt nur Skalaridentitaeten.
+- **D059-C002** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Die Erweiterung von G unter Erhaltung der Geometrie (Einschraenkung auf 1-perp gleich G) und der Nullheit aller vier Basislabels (L_ii = 0) ist eindeutig und ergibt die Lorentzform L = G - J = (4/3)(I - J).
+  - Lücke: Lean muesste symmetrische 4x4-Matrizen, die Blockzerlegung H = 1 b^T + b 1^T und die Diagonalbedingung formalisieren, um die Eindeutigkeit als ganzen Satz zu tragen.
+  - Lean-Bezug: `SSZ.V19.full_extension_diagonal` (PART); `SSZ.V19.relative_entry` (PART)
+- **D059-C003** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Ein gleich gewichtetes Nullstrommodell (vier gleich energetisch gewichtete Nullstroeme) reproduziert den isotropen Strahlungstensor diag(u,u/3,u/3,u/3); die hoeheren Richtungsmomente bleiben von kontinuierlicher Isotropie unterscheidbar.
+  - Lücke: Nullstrommodell (Spalten von B als Nullvektoren), Tensoridentitaet und Momentensummen in Lean formalisieren.
+  - Lean-Bezug: `SSZ.V19.third_norm` (WEAKER); `SSZ.V19.fourth_norm` (WEAKER)
+- **D059-C006** (LEMMA, OPEN, NOT_FORMALIZED): Lemma: Fuer H = L-G folgt aus PHP = 0 die Gestalt H = 1 b^T + b 1^T fuer ein b in E.
+  - Lücke: Blockzerlegungslemma fuer symmetrische Matrizen mit PHP=0 in Lean formalisieren.
+- **D059-C007** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Unter dem Ansatz (D059-C005) erzwingt die Nullbedingung L_ii = 0 fuer alle i die Diagonalgleichung 1+2b_i = 0, also b = -1/2 komponentenweise; damit ist die Nullerweiterung eindeutig (sogar ohne vorgegebene Entkopplung) und L = G - J = (4/3)(I - J) (Anzeige in der naechsten Zeile).
+  - Lücke: Matrizen P, G, H in Lean, Nachweis L_ii = 1+2b_i, Vektorabschluss b=-1/2 -> L=(4/3)(I-J) und Eindeutigkeit.
+  - Lean-Bezug: `SSZ.V19.full_extension_diagonal` (PART); `SSZ.V19.relative_entry` (PART)
+- **D059-C008** (CLAIM, OPEN, NOT_FORMALIZED): Das Spektrum von L ist (-4, 4/3, 4/3, 4/3): eine negative Richtung und dreimal 4/3 auf dem Kontrastraum.
+  - Lücke: Eigenwertbestimmung von (4/3)(I-J) in Lean (Verifikation auf 1 und 1-perp oder Eigentheorie).
+- **D059-C009** (CLAIM, OPEN, NOT_FORMALIZED): Die negative Mode (Eigenwert -4) ist die gemeinsame Mode 1, d.h. L1 = -4*1.
+  - Lücke: Auswertung von L auf 1 in Lean.
+- **D059-C010** (CLAIM, OPEN, NOT_FORMALIZED): Es gilt L^{-1} = 3I/4 - J/4 und det L = -256/27.
+  - Lücke: Matrixinverse und Determinante von (4/3)(I-J) in Lean berechnen.
+- **D059-C011** (COUNTERMODEL, OPEN, PARTIALLY_FORMALIZED): Gegenmodell: Ohne Nullbedingung ist die Schar L_a = G + a P0 fuer a>0 positiv definit, fuer a=0 entartet und fuer a<0 lorentzsch; die Zyklusgeometrie allein erzwingt weder Lorentzsignatur noch Nullheit.
+  - Lücke: Eigenwertanalyse der Schar L_a in Lean; Klassifikation nach a.
+  - Lean-Bezug: `SSZ.V19.null_coefficient` (PART)
+- **D059-C012** (CLAIM, OPEN, NOT_FORMALIZED): Die Nullheit der Basislabels ist nicht aus dem Zyklus beweisbar; sie bleibt eine zusaetzliche Forderung (offenes Problem).
+  - Lücke: Zyklusdynamik, Nullbedingung und deren Nicht-Ableitbarkeit formalisieren.
+- **D059-C013** (CLAIM, OPEN, NOT_FORMALIZED): Fuer m >= 2 exklusive gleichgewichtete Labels liefert dieselbe Konstruktion L = m(I-J)/(m-1) mit Signatur (1, m-1) (genau eine negative Richtung).
+  - Lücke: Allgemeindimensionale Konstruktion und Signaturbestimmung in Lean.
+- **D059-C016** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Mit eta = diag(-1,1,1,1) gilt B^T eta B = L und B B^T = diag(4, 4/3, 4/3, 4/3).
+  - Lücke: B, eta, L als Matrizen in Lean definieren und beide Matrixprodukte vollstaendig nachrechnen.
+  - Lean-Bezug: `SSZ.V19.null_off_diagonal` (WEAKER)
+- **D059-C017** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Die Spalten k_i = (1, n_i) von B sind linear unabhaengige zukunftsgerichtete Nullvektoren (k_i^0 = 1 > 0, Minkowski-Norm k_i . k_i = 0 in der gewaehlten Zeitorientierung).
+  - Lücke: Nullvektoreigenschaft und lineare Unabhaengigkeit der vier Spalten in Lean.
+- **D059-C018** (CLAIM, OPEN, NOT_FORMALIZED): Es gilt Summe n_i = 0 und n_i . n_j = -1/3 fuer i ungleich j (Tetraederrelationen der vier Richtungen).
+  - Lücke: Diskrete Punktprodukte der vier Vektoren in Lean.
+- **D059-C019** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Fuer alle Labelkoeffizienten x in R^4 gilt x^T L x = 4( Summe x_i^2 - (Summe x_i)^2 )/3.
+  - Lücke: Quadratische Form (Komponentensummen) in Lean ausformulieren.
+- **D059-C020** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Sind alle x_i >= 0, so ist x^T L x <= 0, und strikt negativ genau bei mindestens zwei positiven Komponenten; der positive Labelkegel ist damit nur ein Teil des Zukunftskegels.
+  - Lücke: Summation ueber alle Paare und Extremalklassifikation (mindestens zwei positive Komponenten) in Lean.
+  - Lean-Bezug: `SSZ.V19.pair_cone` (WEAKER)
+- **D059-C022** (CLAIM, OPEN, NOT_FORMALIZED): Der Vierzyklus (Permutation) permutiert die Nullbasis und erhaelt L, hat aber Determinante -1 und ist daher kein Element der eigentlich orthochronen Lorentzgruppe; seine Einschraenkung auf den Kontrastraum enthaelt die Alternanz (Alternanzvektor als Eigenvektor zum Eigenwert -1).
+  - Lücke: Permutationswirkung, Invarianz von L, Determinante und Alternanz-Eigenvektor in Lean.
+- **D059-C023** (CLAIM, OPEN, NOT_FORMALIZED): Kontinuierliche Boosts sind keine Labelpermutationen (die Zyklus-/Permutationsgruppe ist diskret, die Boostmenge kontinuierlich).
+  - Lücke: Disjunktheit von Boostgruppe und Permutationsgruppe in Lean formalisieren.
+- **D059-C024** (CLAIM, OPEN, NOT_FORMALIZED): Fuer Lorentztransformationen Lambda erhaelt B^{-1} Lambda B die Form L; die gewoehnliche Lorentzgruppe ist in Labelkoordinaten darstellbar, aber nicht aus der Zyklusdynamik erzeugt.
+  - Lücke: Konjugationsargument in Lean (benoetigt B, eta, L als Matrizen).
+- **D059-C026** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Unter der Realisierungsbedingung gilt T^{mu nu} = (u/4) Summe_i k_i^mu k_i^nu = (u/4) B B^T = diag(u, u/3, u/3, u/3).
+  - Lücke: Tensoraufbau aus den Nullspalten von B und die Diagonalform in Lean.
+- **D059-C028** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Der Strahlungstensor ist spurfrei: T^mu_mu = -u + 3P = 0.
+  - Lücke: Gemischten Tensorzug und dessen Auswertung fuer diag(u,u/3,u/3,u/3) in Lean.
+  - Lean-Bezug: `SSZ.V19.trace_radiation` (PART)
+- **D059-C030** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Fuer beliebige Energiedichten (Gewichte) w_i >= 0 ist T = B diag(w_i) B^T weiterhin spurfrei.
+  - Lücke: Spur von B diag(w) B^T unter Nullspalten in Lean.
+- **D059-C031** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Der raeumliche Fluss Summe_i w_i n_i verschwindet genau bei gleichen Gewichten; Begruendung im Text: der Kern der Richtungsmatrix enthaelt nur 1 (span(1)).
+  - Lücke: Kern der 3x4-Richtungsmatrix und Aequivalenz 'Fluss null genau fuer gleiche Gewichte' in Lean.
+- **D059-C033** (CLAIM, OPEN, NOT_FORMALIZED): Die Zuordnung der Gewichte zu Energie ist nicht aus N_eff abgeleitet (offene Verpflichtung).
+  - Lücke: Eine Ableitung der Energiezuordnung aus N_eff (falls moeglich) formalisieren.
+- **D059-C034** (CLAIM, CONDITIONAL, NOT_FORMALIZED): In den orthonormalen V18-Kontrastkoordinaten lauten die vier Richtungen n_i: (+-sqrt(2/3), 0, 1/sqrt(3)) und (0, +-sqrt(2/3), -1/sqrt(3)).
+  - Lücke: Koordinatendarstellung der vier Richtungen im Kontrastraum in Lean.
+- **D059-C035** (CLAIM, OPEN, NOT_FORMALIZED): Fuer jede Einheitsrichtung e = (x,y,z) gilt (1/4) Summe_i (e . n_i)^3 = z(x^2 - y^2)/sqrt(3).
+  - Lücke: Kubische Momentensumme ueber die vier Richtungen in Lean.
+- **D059-C036** (CLAIM, OPEN, NOT_FORMALIZED): In gedrehten Standard-Tetraederkoordinaten lautet das kubische Moment 2xyz/sqrt(3); die isotrope Kugel hat dieses Moment null (verschwindender ungerader Momentmittelwert).
+  - Lücke: Koordinatendrehung und Kugelmittelwert des kubischen Moments in Lean.
+- **D059-C038** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Die Normquadrate der Abweichungen haben die Werte A_3 = 2/9 und A_4 = 8/135; die Definitionen werden laut Text aus V15 uebernommen ('wie in V15').
+  - Lücke: Definitionen von A_3/A_4 (aus V15) und die Momentensummen in Lean formalisieren.
+  - Lean-Bezug: `SSZ.V19.third_norm` (WEAKER); `SSZ.V19.fourth_norm` (WEAKER)
+- **D059-C042** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Aktiver Boost in x-Richtung: T'^{00} = gamma^2 (u + beta^2 P), T'^{01} = gamma^2 beta (u + P), T'^{11} = gamma^2 (P + beta^2 u), transversale Druecke unveraendert.
+  - Lücke: Lorentztransformation des Tensors und alle Komponenten in Lean.
+  - Lean-Bezug: `SSZ.V19.boost_flux` (PART)
+- **D059-C044** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Fuer ein homogenes bewegtes Strahlungsvolumen V' = V/gamma ergibt sich der Strahlungsanteil des Impulses p_x = (4/3) E gamma beta / c mit E = uV.
+  - Lücke: Volumenkontraktion, Energie- und Impulsauswertung in Lean formalisieren.
+  - Lean-Bezug: `SSZ.V19.enthalpy` (PREREQUISITE_ONLY)
+- **D059-C046** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Laue-Theorem: Fuer einen stationaeren, lokal erhaltenen und hinreichend lokalisierten Gesamttensor in flacher Raumzeit gilt partielle_k T^{kj} = 0, und Integration von partielle_k (x^i T^{kj}) bei verschwindendem Randterm ergibt Integral T^{ij} d^3x = 0.
+  - Lücke: Integralsatz (Mathlib) und die Identitaet partielle_k (x^i T^{kj}) = T^{ij} in Lean.
+- **D059-C047** (CLAIM, OPEN, NOT_FORMALIZED): Die integrierten Gesamtenergie- und Impulskomponenten transformieren als Vierervektor; im Ruhesystem ohne Gesamtimpuls folgt p'_x = gamma beta E_ges / c.
+  - Lücke: Transformation der integrierten Groessen in Lean.
+- **D059-C050** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Fuer das Nullstrommodell T^{mu nu} = Summe_i w_i k_i^mu k_i^nu gilt bei vorgegebener Verbindung: Ableitung_mu T^{mu nu} = Summe_i [ k_i^nu Ableitung_mu (w_i k_i^mu) + w_i k_i^mu Ableitung_mu k_i^nu ].
+  - Lücke: Kovariante Ableitung und Summation in Lean (Mathlib-Differentialgeometrie).
+- **D059-C051** (CLAIM, OPEN, NOT_FORMALIZED): Affin geodaetische Stroeme mit einzeln erhaltenem Strom (Ableitung_mu (w_i k_i^mu) = 0 und Ableitung_mu k_i^nu = 0) sind hinreichend fuer Erhaltung, aber nicht notwendig.
+  - Lücke: Hinreichendkeitsbeweis und ein Gegenbeispiel zur Notwendigkeit in Lean.
+- **D059-C053** (CLAIM, OPEN, NOT_FORMALIZED): Variiert u bei festem Ruhesystem raeumlich oder zeitlich, so ist partielle_mu T^{mu nu} = (partielle_t u, Grad u / 3) und im Allgemeinen nicht null.
+  - Lücke: Divergenz des diagonalen Tensors mit ortsabhaengigem u in Lean.
+- **D059-C056** (CLAIM, OPEN, NOT_FORMALIZED): Negative Behauptung: Die goldene Skalierung R_n = R_0 phi^n bestimmt weder die Nullheit noch die Energiegewichte noch die V18-Alternanzamplitude.
+  - Lücke: Nicht-Ableitbarkeit (Unabhaengigkeit der goldenen Skalierung von den drei Groessen) formalisieren.
+
+## D061 – V24 – Discrete Phase Resonance (TeX) (29)
+
+- **D061-C001** (CLAIM, OPEN, NOT_FORMALIZED): Die vier zeitlichen Abtastpunkte z_j = i^j (j=0,1,2,3) bilden die Menge {1, i, -1, -i} und werden unter der Abbildung z -> iz zyklisch permutiert (i*z_j = z_{j+1}, Indizes modulo 4); die Abtastung ist mit der Vierteldrehung vertraeglich.
+  - Lücke: Die endliche Menge der vierten Einheitswurzeln und die Permutationseigenschaft der Multiplikation mit i waeren zu formalisieren; kein Lean-Bezug vorhanden.
+- **D061-C002** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Monom-Selektionsregel: Fuer ein reell-analytisches Potential in z, zbar ist ein Monom z^p zbar^q genau dann invariant unter der C4-Drehung z -> iz (zbar -> -i zbar), wenn p - q kongruent 0 modulo 4.
+  - Lücke: Die Selektionsregel waere allgemein fuer Monome z^p zbar^q als iff (Notwendigkeit und Hinreichung) zu formalisieren; Lean enthaelt nur einen Invarianz-Instanzsatz fuer den quartischen Term.
+  - Lean-Bezug: `SSZ.V24.quarter_invariance` (WEAKER)
+- **D061-C003** (CLAIM, OPEN, NOT_FORMALIZED): Kontinuierliche U(1)-Invarianz eines Monoms z^p zbar^q verlangt p = q; dieselbe Selektion gilt koeffizientenweise fuer die Potenzreihe des Potentials (Eindeutigkeit der Potenzreihenentwicklung).
+  - Lücke: U(1)-Wirkung auf Monome und der Koeffizientenschluss ueber die Eindeutigkeit der Potenzreihe waeren zu formalisieren.
+- **D061-C004** (CLAIM, OPEN, NOT_FORMALIZED): Der erste (niedrigste) nichtisotrope Term eines C4-invarianten, nicht U(1)-invarianten reell-analytischen Potentials hat Gesamtgrad vier; allgemein sind Real- und Imaginaerteil von z^4 als anisotrope Terme erlaubt (C4-invariant nach der Selektionsregel, nicht U(1)-invariant).
+  - Lücke: Das Minimalitaetsargument ueber die Selektionsregel (keine anisotropen Monome vom Grad < 4) waere zu formalisieren; kein Lean-Bezug.
+- **D061-C007** (LEMMA, OPEN, NOT_FORMALIZED): Fuer s = |Psi|^2 >= 0 gilt |Re(Psi^4)| <= s^2 (denn |Psi^4| = |Psi|^4 = s^2 und |Re w| <= |w|).
+  - Lücke: Komplexe Zahlen als Felddatentyp, Betrag und Realteil sowie |Psi^4| = s^2 waeren zu formalisieren; in Lean nicht vorhanden.
+- **D061-C008** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Positivitaetssatz: Fuer m,g > 0 und lambda* = lambda + |epsilon| < 2m*sqrt(g) gilt U_epsilon(Psi) >= s*[g(s - lambda*/(2g))^2 + m^2 - lambda*^2/(4g)] >= 0 fuer alle Psi; das Potential ist nichtnegativ.
+  - Lücke: Die Abschaetzung |Re Psi^4| <= s^2, die Substitution lambda* = lambda + |epsilon|, die Klammerabschaetzung und der Positivitaetsschluss waeren zusaetzlich zu formalisieren; die Feldvariable Psi existiert in Lean nicht.
+  - Lean-Bezug: `SSZ.V24.complete_square` (PART)
+- **D061-C009** (COROLLARY, OPEN, NOT_FORMALIZED): Unter den Hypothesen des Positivitaetssatzes ist das Vakuum eindeutig bei s = 0: U_epsilon >= 0 mit U_epsilon(0) = 0, und U_epsilon > 0 fuer alle s > 0, denn die Klammer ist >= m^2 - lambda*^2/(4g) > 0.
+  - Lücke: Die Eindeutigkeit des Minimums (strikte Positivitaet fuer s > 0) waere aus der Anzeige zu formalisieren.
+- **D061-C010** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Vierteldrehung (C4) erzeugt keine automatische kontinuierliche Symmetrie: Ein C4-invariantes Potential muss nicht U(1)-invariant sein.
+  - Lücke: Die allgemeine Aussage ueber Potentialklassen (Existenz eines C4-invarianten, nicht U(1)-invarianten Potentials genuegt) waere zu formalisieren; Lean enthaelt ein Instanzbeispiel fuer einen Term.
+  - Lean-Bezug: `SSZ.V24.noncontinuous_example` (WEAKER)
+- **D061-C013** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Divergenzsatz: Fuer Loesungen der Feldgleichung zum Potential U_epsilon (mit dem Strom der Definition) gilt partielle_mu j^mu = -4 epsilon F^4 sin 4 th.
+  - Lücke: Feld, Strom, Euler-Lagrange-Ableitung und die volle Divergenzidentitaet waeren zu formalisieren; Lean deckt nur den Winkelableitungsschritt am quartischen Term ab.
+  - Lean-Bezug: `SSZ.V24.angular_source` (PART)
+- **D061-C014** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Fuer hinreichend abfallende glatte Loesungen ist Q = Integral j^0 d^3x wohldefiniert, und Q_punkt = -4 epsilon Integral Im(Psi^4) d^3x (Im Psi^4 = F^4 sin4th).
+  - Lücke: Existenz-/Regularitaetsklasse, Integraldefinition von Q und die Integration der Divergenz waeren zu formalisieren.
+- **D061-C016** (CLAIM, CONDITIONAL, NOT_FORMALIZED): E bleibt auf Loesungen erhalten - infolge der Zeittranslationssymmetrie des Modells, nicht infolge der C4-Symmetrie.
+  - Lücke: Noether-Satz bzw. die direkte dE/dt-Rechnung auf Loesungen waere zu formalisieren.
+- **D061-C017** (LEMMA, OPEN, PARTIALLY_FORMALIZED): Fuer s > 0 gilt U_epsilon/s^2 >= m^2/s - lambda* + g s >= d = 2m*sqrt(g) - lambda* > 0 (letzteres unter lambda* < 2m*sqrt(g)).
+  - Lücke: Der erste Kettenschritt (ueber die Abschaetzung an Re Psi^4) und der Positivitaetsschluss unter lambda* < 2m*sqrt(g) waeren zusaetzlich zu formalisieren.
+  - Lean-Bezug: `SSZ.V24.quartic_control` (PART)
+- **D061-C018** (THEOREM, CONDITIONAL, NOT_FORMALIZED): Ladungsschranke: Unter Existenz und Energieerhaltung einer hinreichend regulaeren Loesung gilt |Q(t) - Q(0)| <= (4|epsilon|E/d)|t|. Laut Manuskript garantiert die Schranke keine Langzeitbindung, sondern kontrollierte Ladungsänderung fuer feste endliche Zeitfenster und kleine Anisotropie.
+  - Lücke: Loesungsobjekt mit Existenz- und Erhaltungshypothese, die drei fehlenden Abschaetzungsschritte und die Zeitintegration waeren zu formalisieren.
+- **D061-C019** (THEOREM, OPEN, NOT_FORMALIZED): Vierphasenmittel: Fuer alle ganzen l gilt (1/4) Summe_{j=0}^3 e^{i l (th + j pi/2)} = e^{i l th}, falls 4 l teilt, und 0 sonst. Damit ueberlebt nur die vierte Harmonische das vollstaendige Vierphasenmittel, und das diskrete Mittel kann nicht als Herleitung einer kontinuierlichen U(1)-Symmetrie dienen.
+  - Lücke: Die endliche geometrische Summe ueber i^l mit Fallunterscheidung 4|l waere zu formalisieren.
+- **D061-C020** (CLAIM, OPEN, NOT_FORMALIZED): Kontinuierliche Winkelmittelung (Integration ueber th) entfernt alle nichtkonstanten Harmonischen; sie ist ein anderes Verfahren als das Vierphasenmittel.
+  - Lücke: Das kontinuierliche Integral ueber die Drehgruppe und die Orthogonalitaet der Charaktere waeren zu formalisieren.
+- **D061-C021** (CLAIM, OPEN, NOT_FORMALIZED): Eine zusaetzliche Rotationssymmetrie um einen irrationalen Winkelanteil erzwang bei stetigem Potential volle U(1)-Invarianz, weil die von der Drehung erzeugte Untergruppe in U(1) dicht ist.
+  - Lücke: Das Dichtheitsargument (irrationale Drehung erzeugt dichte Untergruppe von U(1)) und die Fortpflanzung auf stetige Funktionen waeren zu formalisieren.
+- **D061-C022** (CLAIM, OPEN, NOT_FORMALIZED): Aus der goldenen Skalierung phi als Amplitudenfaktor folgt keine solche Rotationssymmetrie: eine reine Amplitudenskalierung ist keine Drehung und erzeugt keine kontinuierliche Symmetrie.
+  - Lücke: Die Abgrenzung Skalierung gegen Drehung als Aussage ueber Symmetriegruppen waere zu formalisieren.
+- **D061-C023** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Unter Psi -> a Psi mit a = phi^n skalieren beide quartischen Terme von U_epsilon (epsilon Re Psi^4 und lambda s^2 mit s = |Psi|^2) mit demselben Faktor a^4; das relative Kopplungsverhaeltnis |epsilon|/lambda bleibt unveraendert.
+  - Lücke: Die Skalierung von s^2 und die Folgerung fuer das Kopplungsverhaeltnis waeren zusaetzlich zu formalisieren.
+  - Lean-Bezug: `SSZ.V24.harmonic_scaling` (PART)
+- **D061-C024** (CLAIM, OPEN, NOT_FORMALIZED): Gegenueber dem quadratischen Term ist die Anisotropie bei kleinen Amplituden relativ schwach (Groessenordnung |epsilon| s / m^2), waechst aber bei grosser Amplitude relativ dazu.
+  - Lücke: Die Verhaeltnisabschaetzung und ihre Monotonie in s waeren zu formalisieren.
+- **D061-C028** (CLAIM, OPEN, NOT_FORMALIZED): Der Hamiltonian des Rotors ist H_rot = N th_punkt^2 + epsilon B_4 cos 4th (Legendre-Transformierte von L_rot, Anzeige Zeile 40); er ist laengs der Rotorbewegung konstant, und es gilt Q = -2N th_punkt.
+  - Lücke: Legendre-Transformation, Erhaltungssatz und Ladungsformel im Rotor waeren zu formalisieren.
+- **D061-C029** (CLAIM, OPEN, NOT_FORMALIZED): Fuer H_rot > |epsilon| B_4 ist th_punkt von null getrennt und sein Vorzeichen bleibt erhalten; bei niedrigerer Energie sind gefangene Winkelbewegungen (Librationen) moeglich.
+  - Lücke: Die Phasenraumanalyse des eindimensionalen Pendels waere zu formalisieren.
+- **D061-C030** (THEOREM, OPEN, NOT_FORMALIZED): Entlang der rotierenden Rotorloesung gilt 4N(H_rot - |epsilon|B_4) <= Q^2 <= 4N(H_rot + |epsilon|B_4); laut Manuskript eine exakte Aussage innerhalb des reduzierten Rotors, keine Stabilitaetsaussage ueber das volle Feld.
+  - Lücke: Die Verkettung Q^2 = 4N(H_rot - epsilon B_4 cos4th) und die Betragsabschaetzung waeren zu formalisieren.
+- **D061-C031** (CLAIM, OPEN, NOT_FORMALIZED): Die Winkelgleichung des Rotors lautet 2N th_punktpunkt = 4 epsilon B_4 sin 4th; ihr Vorzeichen stimmt mit der V23-Stromkonvention ueberein.
+  - Lücke: Die Euler-Lagrange-Ableitung fuer L_rot waere zu formalisieren.
+- **D061-C032** (CLAIM, OPEN, NOT_FORMALIZED): Fuer die ungestoerte gleichfoermige Rotation th = -omega t liefert die Integration der Ladungsquelle mit festgehaltenem Profil in erster Ordnung DeltaQ_frozen(t) = (epsilon B_4/omega)(1 - cos 4 omega t). Laut Manuskript die eingefrorene Quellantwort, nicht vollstaendige Stoerungstheorie: Profile, Frequenzen und Strahlungsverluste koennen sich veraendern; nichtlineare Resonanzen koennen die Naehrung zerstoeren.
+  - Lücke: Das Einsetzen der Rotation in die Quellgleichung und die trigonometrische Integration waeren zu formalisieren.
+- **D061-C033** (CLAIM, OPEN, NOT_FORMALIZED): Ausschlusssatz: Eine nichttriviale exakt gleichfoermige Rotation bei festgehaltenem Profil F ist fuer epsilon*omega ungleich 0 keine Loesung der vollen Feldgleichung.
+  - Lücke: Die r-weise Projektion der Feldgleichung und der Widerspruchsschluss waeren zu formalisieren.
+- **D061-C034** (CLAIM, OPEN, NOT_FORMALIZED): Die C4-Symmetrie erlaubt zeitabhaengige, lokalisierte Transienten (Existenz-/Konsistenzbehauptung).
+  - Lücke: Existenz einer nichttrivialen zeitabhaengigen Loesung der Feldgleichung waere zu konstruieren (lokaler Existenzsatz oder explizite Konstruktion); fehlt vollstaendig.
+- **D061-C040** (CLAIM, OPEN, NOT_FORMALIZED): Der Kernproxy summiert die diskrete, in der Variablen v = r Psi transformierte Energie bis r = 20; die physikalische Teilenergie (Kugel vom Radius R) unterscheidet sich davon um den Randterm -4 pi |v(R)|^2/R zueglich Diskretisierungsfehlern; auf dem Gesamtgebiet verschwindet der Randterm.
+  - Lücke: Teilvolumen-Energie, transformierte Energie und die Randterm-Identitaet waeren zu formalisieren.
+- **D061-C043** (CLAIM, OPEN, NOT_FORMALIZED): Der freie Ladungsvergleich E < mQ aus V23 ist bei gebrochener U(1) kein Erhaltungsschutz mehr.
+  - Lücke: Der V23-Vergleich E < mQ waere zusammen mit seiner Abhaengigkeit von der Ladungserhaltung zu formalisieren.
+- **D061-C045** (CLAIM, OPEN, NOT_FORMALIZED): Die endliche Randbedingung ist keine physikalische Membran; ein Ruecklauf vom Aussenrand in die Kernregion ist im betrachteten Zeitfenster fuer den Kontinuums-Wellenkegel ausgeschlossen; numerische Ausbreitung und Anfangstail sind separat zu beachten.
+  - Lücke: Die endliche Ausbreitungsgeschwindigkeit (charakteristischer Kegel) der radialen Gleichung waere zu formalisieren.
+
+## D069 – V18 – The Hidden Alternating Mode (TeX) (26)
+
+- **D069-C001** (CLAIM, OPEN, PARTIALLY_FORMALIZED): These des Manuskripts: Die dritte relative Mode des Vierzyklus (der Alternanzkoeffizient c, orthogonal zu Konstante und beiden Grundquadraturen f, g) ist eine quadratische Funktion der beiden Grundquadraturen; Abschnitt 3 praezisiert dies fuer ein Signal y = m + af + bg ohne linearen Alternanzanteil zum Alternanzkoeffizienten (a^2 - b^2)/2 des Quadratsignals.
+  - Lücke: Ein formaler Beweis muesste Signale (Fin 4 -> R), Zerlegung und Alternanzkoeffizient als Funktional definieren und zeigen, dass der Alternanzkoeffizient des Quadrats eines Signals ohne Alternanzanteil genau (a^2 - b^2)/2 betraegt; Lean liefert bisher nur die arithmetische Kernidentitaet.
+  - Lean-Bezug: `SSZ.V18.nonlinear_detector` (PART)
+- **D069-C003** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Punktweise (fuer jedes j = 0..3) gelten h_j = f_j^2 - g_j^2, f_j * g_j = 0 und f_j^2 + g_j^2 = 1 (Doppelwinkel-Struktur der vier Labelwerte).
+  - Lücke: Definition von f, g, h in Lean und Beweis der drei punktweisen Identitaeten an den vier Labels; die Doppelwinkel-Identitaet cos 2t = cos^2 t - sin^2 t fehlt in der Lean-Gruppe vollstaendig.
+  - Lean-Bezug: `SSZ.V18.quadrature_identity` (PART)
+- **D069-C005** (CLAIM, OPEN, NOT_FORMALIZED): Unter dem Skalarprodukt <x, y> = (1/4) Summe_j x_j y_j sind die vier Vektoren 1, f, g, h paarweise orthogonal mit Normquadraten <1,1> = 1, <f,f> = <g,g> = 1/2, <h,h> = 1.
+  - Lücke: Formale Definition des Skalarprodukts (D069-C004) und von f, g, h (D069-C002), dann Berechnung der sechs Skalarprodukte und vier Normen in Lean.
+- **D069-C006** (CLAIM, OPEN, NOT_FORMALIZED): Die Menge {1, f, g, h} ist eine Basis des Raums aller reellen Funktionen auf vier Labels (isomorph R^4).
+  - Lücke: Lineare Unabhängigkeit bzw. Basisargument fuer {1, f, g, h} in (Fin 4 -> R) formal beweisen; benoetigt D069-C002 und D069-C005.
+- **D069-C007** (CLAIM, OPEN, NOT_FORMALIZED): Manuskriptbehauptung (Zeile 13): Die Zeilen von V = (√2 f, √2 g, h)/√3 erfüllen VVᵀ = (4/3)(I − 11ᵀ/4). In der vom Wortlaut ('Die Zeilen von V') nahegelegten 3×4-Zeilen-Lesart ist die Gleichung nicht erfüllt: dort ist VVᵀ = (4/3)I₃ (Diagonale 4/3, Nebendiagonale 0). Die Identität gilt exakt, wenn V als 4×3-Matrix mit den Spalten √2 f, √2 g, h (jeweils /√3) gelesen wird; dann ist VVᵀ = (4/3)(I₄ − 1₄1₄ᵀ/4) mit Diagonale 1 und Nebendiagonale −1/3 — dieselbe Gram-Matrix wie in V17 (so auch in der Suite reference/check_v18.py, Zeilen 10–11).
+  - Lücke: Matrizen/Vektoren 1, f, g, h in Lean definieren und die 3x4-Gram-Identitaet kernelgeprueft nachrechnen.
+- **D069-C008** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Fuer kontinuierliches theta gilt ebenfalls h = cos 2 theta; die Kurve (cos theta, sin theta, cos 2 theta) in R^3 hat intrinsisch nur einen Parameter (ist eindimensional), daher ist der lineare Spannraum von 1, f, g, h nicht die physikalische Dimension des Phasenparameters.
+  - Lücke: Formale Definition der Kurve theta -> (cos theta, sin theta, cos 2 theta), Beweis der Injektivitaet bzw. Parameterzahl 1 und die Abgrenzung zum linearen Spannraum; Trigonometrie fehlt in der Lean-Gruppe vollstaendig.
+  - Lean-Bezug: `SSZ.V18.quadrature_identity` (PART)
+- **D069-C009** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Hauptsatz der Einheit: Fuer jede reelle, phasenaufgeloeste Observable y = (y_0, y_1, y_2, y_3) existiert genau eine Zerlegung y = m*1 + a*f + b*g + c*h mit den expliziten Koeffizienten m = (y_0+y_1+y_2+y_3)/4, a = (y_0-y_2)/2, b = (y_1-y_3)/2 und c = (y_0-y_1+y_2-y_3)/4 (Existenz und Eindeutigkeit).
+  - Lücke: Lean muesste y als beliebiges (Fin 4 -> R) nehmen, f, g, h definieren, die Rueckrechnung m*1 + a*f + b*g + c*h = y fuer alle y beweisen und die Eindeutigkeit (lineare Unabhängigkeit der Basis) herleiten; die vier Theoreme pruefen nur die Inversionsformeln auf der bereits zerlegten Schar.
+  - Lean-Bezug: `SSZ.V18.detector_inverse` (PART); `SSZ.V18.first_quadrature` (PART); `SSZ.V18.second_quadrature` (PART); `SSZ.V18.mean_inverse` (PART)
+- **D069-C010** (CLAIM, OPEN, NOT_FORMALIZED): Genau-dann-Aussage: c = 0 genau dann, wenn y im linearen Raum span{1, f, g} der Konstanten und Grundquadraturen liegt.
+  - Lücke: Aequivalenz c(y) = 0 <-> y in span{1, f, g} in Lean; benoetigt die Zerlegung (D069-C009) fuer beliebige y und den Unterraum als span-Begriff.
+- **D069-C011** (CLAIM, OPEN, NOT_FORMALIZED): Fehlerfortpflanzung: Bei komponentenweisen Messfehlern |delta y_j| <= epsilon gilt fuer den Fehler des Alternanzkoeffizienten |delta c| <= epsilon; die Schranke ist scharf (bestmoeglich).
+  - Lücke: Fehlervektor delta y : Fin 4 -> R mit |delta y_j| <= epsilon; Beweis |(delta y_0 - delta y_1 + delta y_2 - delta y_3)/4| <= epsilon sowie ein Schärfebeispiel in Lean.
+- **D069-C012** (CLAIM, OPEN, NOT_FORMALIZED): Bei Kovarianzmatrix Sigma der Messfehler gilt Var(delta c) = h^T Sigma h / 16 (delta c ist die lineare Form delta y -> h * delta y / 4).
+  - Lücke: Kovarianzmatrizen und Varianz linearer Formen in Lean formalisieren; die Lean-Gruppe enthaelt dazu nichts.
+- **D069-C013** (COROLLARY, OPEN, NOT_FORMALIZED): Fuer unabhaengige Messfehler gleicher Varianz sigma^2 gilt speziell Var(delta c) = sigma^2/4.
+  - Lücke: Instanziierung von D069-C012 mit Sigma = sigma^2 * Identitaet in Lean.
+- **D069-C014** (CLAIM, OPEN, NOT_FORMALIZED): Der Alternanzkoeffizient ist invariant unter Addition eines gemeinsamen additiven Offsets: c(y + k*1) = c(y) fuer alle reellen k.
+  - Lücke: Offset-Invarianz des Funktionsals c in Lean beweisen; benoetigt die c-Formel fuer beliebige y (D069-C009).
+- **D069-C015** (CLAIM, OPEN, NOT_FORMALIZED): Zyklische Verschiebung der Phasenlabels um einen Schritt bildet die Zerlegungskoeffizienten (m, a, b, c) auf (m, -b, a, -c) ab; insbesondere wechselt der Alternanzkoeffizient c das Vorzeichen.
+  - Lücke: Verschiebungsoperator auf (Fin 4 -> R) definieren und die Transformation der Zerlegungskoeffizienten, insbesondere den Vorzeichenwechsel von c, beweisen.
+- **D069-C016** (CLAIM, OPEN, NOT_FORMALIZED): Identifizierbarkeit: Ohne externe Phasenreferenz (beobachtbar ist die Signalgestalt nicht in fester Labelreihenfolge) ist der Alternanzkoeffizient nur dem Betrage nach eindeutig; hoechstens |c| ist identifizierbar.
+  - Lücke: Formales Identifizierbarkeitsstatement: zu jedem y existiert ein Label-shifted y' mit denselben referenzlosen Messgroessen und c' = -c; benoetigt D069-C015 und einen Beobachtbarkeitsbegriff.
+- **D069-C017** (CLAIM, OPEN, NOT_FORMALIZED): Der zyklische Verschiebungsoperator A mit Ae_j = e_{j+1} (Indexarithmetik modulo 4, als Komponentenwirkung (Av)_j = v_{j-1}) wirkt auf der Basis als Af = g, Ag = -f, Ah = -h.
+  - Lücke: Operator A auf (Fin 4 -> R) (Fin 4-Addition modulo 4) definieren und die drei Basiswirkungen kernelgeprueft beweisen.
+- **D069-C018** (CLAIM, OPEN, NOT_FORMALIZED): Ein gewoehnliches Signal ohne Alternanzanteil y = m*1 + a*f + b*g hat Alternanzkoeffizienten c = 0.
+  - Lücke: Einsetzen der zweiparametrigen Schar in die c-Formel fuer beliebige y bzw. Ableitung aus dem Zerlegungssatz (D069-C009) in Lean.
+- **D069-C019** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Das komponentenweise Quadrat des Signals y = m*1 + a*f + b*g hat den Alternanzkoeffizienten (a^2 - b^2)/2; die dritte Mode entsteht hier als quadratische Funktion der beiden Grundquadraturen.
+  - Lücke: Definition des Detektorfunktionsals c und der komponentenweisen Potenz auf Signalen; dann folgt die Aussage aus dem allgemeinen Detektorsatz (D069-C009) bzw. direkt aus der Lean-Identitaet.
+  - Lean-Bezug: `SSZ.V18.nonlinear_detector` (PART)
+- **D069-C020** (COUNTERMODEL, OPEN, PARTIALLY_FORMALIZED): Gegenmodell: Ein quadratischer Detektor erzeugt aus einer Eingangsobservablen ohne linearen Alternanzanteil (c = 0) ein Signal mit Alternanzkoeffizienten (a^2 - b^2)/2, das fuer a^2 nicht gleich b^2 von Null verschieden ist; beobachtete Alternanz kann also ein Detektionsartefakt sein.
+  - Lücke: Formale Formulierung des Gegenmodells: Signalklasse ohne Alternanz, quadratische Abbildung, Detektorfunktional und die Aussage c(y^2) ungleich 0 fuer a^2 ungleich b^2.
+  - Lean-Bezug: `SSZ.V18.nonlinear_detector` (PART)
+- **D069-C021** (COUNTERMODEL, OPEN, NOT_FORMALIZED): Gewoehnliche zweite Harmonische und nichtlineare Verstaerkung sind weitere Nullalternativen: moegliche Erklaerungen fuer ein beobachtetes c ungleich 0 ohne neue Physik; im Manuskript wird keine der beiden Alternativklassen formal konstruiert.
+  - Lücke: Formale Definition beider Alternativklassen und Nachweis, dass sie c ungleich 0 erzeugen koennen, ohne dass die Alternanz eine unabhaengige Koordinate ist.
+- **D069-C023** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Gleichmaessiges Mitteln ueber N aufeinanderfolgende, phasenfolge-treue Ereignisse multipliziert den Alternanzanteil mit N^(-1) * Summe_{j=0}^{N-1} (-1)^j; dieser Faktor ist 0 fuer gerades N und vom Betrag 1/N fuer ungerades N.
+  - Lücke: Allgemeine Fenstermittelung ueber N phasenzyklische Ereignisse formalisieren; geschlossene Form der Summe (-1)^j und Paritaetsfallunterscheidung in Lean.
+  - Lean-Bezug: `SSZ.V18.alternating_cancel` (PART); `SSZ.V18.latency_sum` (PART)
+- **D069-C026** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Fuer positive Latenzen l_j = m + a f_j + b g_j + c h_j gilt N_eff = 4m (Gesamtzahl bzw. Summe der Latenzen) und D = 1/m (Uhrenrate als Kehrwert der mittleren Latenz). Anmerkung: D wird in diesem Manuskript nicht definiert (V17-Begriff); N_eff ist hier als Summe ueber die vier Latenzen zu lesen.
+  - Lücke: Summenidentitaet fuer die volle vierparametrige Schar (mit den Labelsummen 0 von f, g, h), Formalisierung von Positivitaet der Latenzen sowie Definition und Aussage D = 1/m.
+  - Lean-Bezug: `SSZ.V18.latency_sum` (WEAKER); `SSZ.V18.alternating_cancel` (PART)
+- **D069-C027** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der Core-Skalar (Uhrenrate, gebildet aus den Gesamtsegmentzahlen) haengt nur von m ab; er ist blind gegenueber den Zerlegungskoeffizienten a, b, c.
+  - Lücke: Allgemeine Aussage: der aus den Latenzen gebildete Core-Skalar ist eine Funktion von m allein (invariant unter Aenderungen von a, b, c); formalisierbar nach Definition des Core-Skalars.
+  - Lean-Bezug: `SSZ.V18.latency_sum` (WEAKER)
+- **D069-C028** (COUNTERMODEL, OPEN, PARTIALLY_FORMALIZED): Gegenmodell zur Kopplung: Die Latenzschar l_j = m + c h_j mit |c| < m (Positivitaet) hat dieselbe Uhrenrate wie die konstante Schar l_j = m (beide Summe 4m), aber unterschiedliche phasenaufgeloeste Latenzen fuer c ungleich 0; die Uhrenrate allein unterscheidet die Modelle nicht.
+  - Lücke: Definition von Uhrenrate und phasenaufgeloesten Latenzen; Beweis beider Haelften (gleiche Summe, verschiedene Vektoren) unter der Positivitaetsbedingung |c| < m.
+  - Lean-Bezug: `SSZ.V18.latency_sum` (PART)
+- **D069-C029** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Bedingte Messgleichung: Unter der im Manuskript ausdruecklich angenommenen (nicht hergeleiteten) Voraussetzung t_j = t_0 * l_j mit Referenzdauer t_0 gilt der Kontrast Summe_j h_j t_j / 4 = t_0 * c. Das Manuskript kennzeichnet dies ausdruecklich als bedingte Messgleichung, nicht als aus dem Core hergeleitete Photon- oder Uhrendynamik.
+  - Lücke: Formalisierung der Messgleichung: Zeitvektor t = t_0 * l, Kontrastfunktional Summe h_j t_j / 4, Beweis der Identitaet aus der Orthogonalitaetsstruktur.
+- **D069-C030** (CLAIM, OPEN, NOT_FORMALIZED): Die Goldskalierung R_n = R_0 * phi^n bleibt von der Alternanzstruktur getrennt; sie legt den Alternanzkoeffizienten c nicht fest (c ist aus R_n nicht identifizierbar).
+  - Lücke: Formale Trennungsaussage: das Latenzmodell mit c und die Goldskalierung sind unabhaengig; aus R_n = R_0 phi^n folgt kein Wert von c. Benoetigt Definitionen beider Modellteile und ihres Zusammenhangs.
+- **D069-C031** (COUNTERMODEL, OPEN, PARTIALLY_FORMALIZED): Nicht-Identifizierbarkeit: Ein Modell mit c = 0 und eines mit c ungleich 0 sind mit denselben Gesamtsegmentzahlen (Summe der Latenzen) vereinbar; die Gesamtsegmentzahlen legen c nicht fest.
+  - Lücke: Allgemeine Nicht-Identifizierbarkeit: zu jedem Modell ein Modell mit anderem c und gleicher Summe; benoetigt eine Definition der Gesamtsegmentzahlen.
+  - Lean-Bezug: `SSZ.V18.latency_sum` (PART)
+
+## D074 – V20 – Causal Phase Geometry Conservation (TeX) (31)
+
+- **D074-C003** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Fuer alle x in R^4 mit x_i>=0 gilt 0<=x^TGx=(4/3)Summe x_i^2-(1/3)s^2<=s^2 (untere und obere Kontrastschranke samt Mitteldarstellung).
+  - Lücke: Matrizen G,J definieren; die untere Schranke ueber s^2<=4*Summe x_i^2 (Cauchy-Schwarz) beweisen; die ganze Kette fuer x^TGx als Satz ueber Vektoren aussprechen, nicht nur ueber vier Skalare.
+  - Lean-Bezug: `SSZV20.positive_contrast` (PART)
+- **D074-C004** (THEOREM, OPEN, NOT_FORMALIZED): Gleichheitsfaelle der Schranken fuer x_i>=0: untere Schranke (x^TGx=0) genau bei gleichen Anteilen (x_0=...=x_3); obere Schranke (x^TGx=s^2) genau bei hoechstens einem nichtverschwindenden Anteil.
+  - Lücke: Gleichheitsfallanalyse formalisieren: oberer Fall aus Summe_{i<j}x_ix_j=0, unterer Fall aus Cauchy-Schwarz-Gleichheit; Quantoren ueber Gleichheitsfaelle sind in der Lean-Gruppe nicht vorhanden.
+- **D074-C006** (COROLLARY, OPEN, NOT_FORMALIZED): Fuer s=1 betraegt der Kontrastmaximalwert von x^TGx auf dem positiven Labelbereich genau 1.
+  - Lücke: Optimierungsaussage ueber {x_i>=0, s=1} (sup=1 mit Erreichung) formalisieren; die Lean-Gruppe enthaelt weder die Normalisierung s=1 noch ein sup/maximum.
+- **D074-C008** (THEOREM, OPEN, NOT_FORMALIZED): Q_alpha<=0 auf dem positiven Labelkegel {x_i>=0} genau dann, wenn alpha>=1.
+  - Lücke: Quantoren ueber den Kegel {x_i>=0} und ueber alpha: (fuer alle x im Kegel Q_alpha<=0) genau dann wenn alpha>=1; benoetigt C003 und die reine-Label-Auswertung; in der Lean-Gruppe nicht vorhanden.
+- **D074-C009** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Zusaetzliche Saettigungsforderung Q_alpha=0 auf reinen Labels (nur eine Komponente ungleich 0) waehlt alpha=1 als einzigen Wert.
+  - Lücke: Saettigungspraedikat auf reinen Labels definieren und die Eindeutigkeit alpha=1 unter Nichtpositivitaet plus Saettigung als Satz aussprechen; Lean hat nur den trivialen Schluss und die reine-Label-Instanz.
+  - Lean-Bezug: `SSZV20.sharp_selector` (PART); `SSZV20.pure_null` (PART)
+- **D074-C012** (THEOREM, OPEN, NOT_FORMALIZED): Das Spektrum von L ist -4 (auf der 1-Richtung) und 4/3 (dreifach, auf dem Komplement).
+  - Lücke: Spektralaussage ueber die Matrix L=(4/3)(I-J); Eigenwertbegriff der Mathlib vorhanden, aber kein Satz in der Gruppe.
+- **D074-C018** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der positive Labelkegel {x_i>=0} ist echte Teilmenge des vollen Zukunftskegels {s>=|r|}.
+  - Lücke: Kegelobjekte und die Inklusionsaussage (echte Teilmenge) formalisieren; Lean liefert nur die zugrundeliegende Ungleichung.
+  - Lean-Bezug: `SSZV20.positive_contrast` (WEAKER)
+- **D074-C020** (CLAIM, OPEN, NOT_FORMALIZED): Geometrie der Querschnitte bei s=1: der positive Labelquerschnitt ist ein Tetraeder (Standard-Simplex), der volle Zukunftsquerschnitt eine Kugel.
+  - Lücke: Querschnitte als Mengen definieren und ihre geometrische Gestalt (Simplex/Kugel) formalisieren; keine Geometrieobjekte in der Lean-Gruppe.
+- **D074-C022** (CLAIM, OPEN, NOT_FORMALIZED): Der V19-Zyklus A erhaelt L, aber det A=-1 (Orientierung umkehrend).
+  - Lücke: A als Objekt definieren (aus V19 uebernehmen oder hier definieren); ohne Definition nicht formalisierbar.
+- **D074-C023** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Fuer die goldene Entfaltung U=phi*A gilt U^T L U = phi^2 * L und U^4 = phi^4 * I.
+  - Lücke: Matrixversion: U=phi*A, U^T L U = phi^2 L und U^4=phi^4*I mit L=(4/3)(I-J); Lean hat nur die Skalarfaktorisierung, Matrizen U und L fehlen.
+  - Lean-Bezug: `SSZV20.conformal_scale` (PART)
+- **D074-C024** (COROLLARY, CONDITIONAL, PARTIALLY_FORMALIZED): Folgerung: U erhaelt Nullheit und Kegel, nicht aber das normierte Intervall (s=1-Querschnitt).
+  - Lücke: Erhaltung von Nullheit und Kegel unter U als Matrixsatz; Intervall-Nichterhaltung als Gegenbeispiel (Skalierung phi nicht gleich +/-1).
+  - Lean-Bezug: `SSZV20.conformal_scale` (PART)
+- **D074-C026** (THEOREM, OPEN, NOT_FORMALIZED): Die Skalierung allein waehlt alpha nicht: A^T(G-alpha*J)A = G-alpha*J fuer jedes alpha.
+  - Lücke: Invarianz A^T(G-alpha*J)A=G-alpha*J fuer quantifiziertes alpha; benoetigt die hier nicht genannten V19-Eigenschaften von A (Erhaltung von G und J einzeln).
+- **D074-C029** (LEMMA, PROVEN_ANALYTIC, NOT_FORMALIZED): Produktregel-Zerlegung: nabla_mu T^{mu nu} = Summe_i k_i^nu D_i + Summe_i w_i a_i^nu mit D_i=nabla_mu(w_i k_i^mu) und a_i^nu=k_i^mu nabla_mu k_i^nu.
+  - Lücke: Kovariante Ableitung auf Lorentzmannigfaltigkeit, Tensorfelder und Produktregel in Lean; erhebliche fehlende Infrastruktur (keine Geometrie in der Gruppe).
+- **D074-C030** (THEOREM, OPEN, NOT_FORMALIZED): Sind alle a_i=0 (affin geodaetische Stroeme), dann gilt nabla T=0 genau dann, wenn jedes D_i=0; Begruendung: die Spaltenmatrix K=(k_0,...,k_3) ist invertierbar.
+  - Lücke: Aequivalenz ueber Tensorfelder und invertierbare Spaltenmatrix K; benoetigt die Infrastruktur von C028/C029.
+- **D074-C031** (THEOREM, OPEN, NOT_FORMALIZED): Bei nichtverschwindenden Beschleunigungen ist D=-(K^{-1})Summe_i w_i a_i notwendig und hinreichend fuer nabla T=0.
+  - Lücke: Lineare Aufloesung mit K^{-1} auf Tensorstufe; benoetigt C028/C029-Infrastruktur.
+- **D074-C034** (THEOREM, OPEN, PARTIALLY_FORMALIZED): No-Go: Vierimpulserhaltung (Delta p=0) erzwingt bei festem Nullrahmen Delta w=0.
+  - Lücke: No-Go als Satz: Delta p=0 und Delta p=K Delta w implizieren Delta w=0 mit konkret invertierbarem K (Matrix der Nullfelder); Lean liefert nur den abstrakten Injektivitaetsschluss.
+  - Lean-Bezug: `SSZV20.fixed_basis_no_exchange` (PART)
+- **D074-C035** (CLAIM, OPEN, NOT_FORMALIZED): Eine zyklische Permutation ungleicher Gewichte konserviert die Gewichtssumme, im Allgemeinen aber nicht den Impuls.
+  - Lücke: Permutationsargument ueber Gewichte und Impulssummen mit Linearunabhaengigkeit formalisieren.
+- **D074-C036** (CLAIM, OPEN, NOT_FORMALIZED): Bei vier gleichgewichteten (tetraedrischen) Richtungen gilt Summe n_i=0; umgekehrt impliziert Summe w_i n_i=0 gleiche Gewichte.
+  - Lücke: Tetraederrichtungen n_i als konkrete Vektoren definieren; Kern-Aussage Summe w_i n_i=0 genau bei gleichen Gewichten formalisieren.
+- **D074-C040** (CLAIM, OPEN, NOT_FORMALIZED): Kleine Aenderungen um strikt positive Gewichte bleiben positiv (Offenheit des positiven Orthanten).
+  - Lücke: Offenheit des positiven Orthants in Lean (trivial, aber als Aussage auszusprechen).
+- **D074-C042** (THEOREM, OPEN, NOT_FORMALIZED): In Minkowski-Koordinaten (c=1) mit konstanten Richtungen k_i=(1,n_i) lautet die freie Transportgleichung (D_i=0) partiell: partial_t w_i + n_i * grad w_i = 0.
+  - Lücke: Transportgleichung in Minkowski-Koordinaten; benoetigt partielle Ableitungen/Divergenz in Lean, in der Gruppe nicht vorhanden.
+- **D074-C043** (THEOREM, OPEN, NOT_FORMALIZED): Die allgemeine freie Loesung der Transportgleichung ist w_i(t,r)=w_i(0,r-t*n_i).
+  - Lücke: Charakteristikenloesung und ihre Allgemeinheit (Eindeutigkeit) formalisieren.
+- **D074-C044** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Bleiben alle vier Gewichte ueberall und jederzeit gleich u/4, so folgt aus der Invertierbarkeit von K sogar partial_t u=0 und grad u=0.
+  - Lücke: Die vier Gleichungen partial_t u + n_i * grad u = 0 als lineares System mit invertierbarem K aussprechen; Lean liefert nur den abstrakten Kuerzungsschluss.
+  - Lean-Bezug: `SSZV20.fixed_basis_no_exchange` (PART)
+- **D074-C047** (THEOREM, OPEN, NOT_FORMALIZED): Mit theta=nabla_mu V^mu, a^nu=V^mu nabla_mu V^nu, h^{mu nu}=g^{mu nu}+V^mu V^nu sind die Projektionen von nabla T=0 fuer den isotropen Spannungstensor: V^mu partial_mu u + (4/3)u theta = 0 und 4u a^nu = -h^{nu mu} partial_mu u (Energie- und Euler-Gleichung des Strahlungsfluids).
+  - Lücke: Projektionsrechnung (Divergenz von T, Projektionen mit V und h) in Tensoralgebra; fehlende Infrastruktur.
+- **D074-C051** (THEOREM, OPEN, NOT_FORMALIZED): Die festen tetraedrischen Einheitsrichtungen geben affine Nullfelder k_i=(a^{-1},a^{-2}n_i) mit nabla_{k_i} k_i=0 in der FLRW-Geometrie.
+  - Lücke: Christoffelsymbole und kovariante Ableitung in FLRW in Lean; die Kompensationsrechnung mit symmetrischem Faktor vorrechnen.
+- **D074-C052** (THEOREM, OPEN, NOT_FORMALIZED): Fuer homogene Gewichte w_i=C_i a^{-2} gilt nabla_mu(w_i k_i^mu)=a^{-3} partial_t(a^3 w_i / a)=0, also D_i=0.
+  - Lücke: Divergenzformel in FLRW mit sqrt|g|=a^3 und Homogenitaetsvoraussetzung in Lean; fehlende Geometrie-Infrastruktur.
+- **D074-C053** (COROLLARY, OPEN, NOT_FORMALIZED): Gleiche C_i=u_0/4 liefern die physikalische Energiedichte u=u_0 a^{-4} und P=u/3.
+  - Lücke: u als T^{00}-Auswertung und p=u/3 aus der isotropen Form in Lean; Tensorinfrastruktur fehlt.
+- **D074-C054** (COROLLARY, CONDITIONAL, NOT_FORMALIZED): Insgesamt ist dies ein explizites Vierstrommodell mit nabla T=0 in einer vorgegebenen expandierenden Geometrie.
+  - Lücke: Gesamtkette nabla T = Summe k_i D_i + Summe w_i a_i = 0 unter D_i=0 und a_i=0 in Lean; benoetigt die Tensorinfrastruktur.
+- **D074-C056** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Unter der zusaetzlichen (bedingten) Identifikation a(t_n)=R_n/R_0=phi^n gilt u_{n+1}/u_n=phi^{-4}, E_{n+1}/E_n=phi^{-1} mit E_n=u_n V_0 a(t_n)^3.
+  - Lücke: Bedingte Aussage mit Hypothese a_{n+1}=phi*a_n und Definition E_n=u_n V_0 a(t_n)^3 als Satz in Lean; Lean hat nur den Skalarschritt.
+  - Lean-Bezug: `SSZV20.radiation_step` (PART)
+- **D074-C057** (COROLLARY, CONDITIONAL, PARTIALLY_FORMALIZED): Ein vollstaendiger Phasenzyklus (vier Schritte) liefert u_{n+4}/u_n=phi^{-16}.
+  - Lücke: Vierfache Iteration des Skalarschritts zu phi^{-16} plus Zyklusrahmen in Lean; keine Iteration in der Gruppe.
+  - Lean-Bezug: `SSZV20.radiation_step` (PART)
+- **D074-C060** (COUNTERMODEL, OPEN, NOT_FORMALIZED): Gegenmodell: Derselbe Vierzyklus und dieselbe goldene Labelskalierung sind mit konstanter Energiedichte in einem flachen stationaeren Referenzraum kombinierbar; ohne physikalische Identifikation legt die goldene Folge keine Energieentwicklung fest (Nicht-Eindeutigkeit der Energieentwicklung).
+  - Lücke: Konstruktion des Gegenmodells explizit aufbauen (stationaere Geometrie, konstante Gewichte, unveraenderte Zyklus-Dynamik) und die Nicht-Eindeutigkeit als Satz formalisieren.
+- **D074-C064** (CLAIM, OPEN, NOT_FORMALIZED): Für die räumlich flache FLRW-Metrik ds² = −dt² + a(t)² d r² sind die Christoffelsymbole Γ⁰_jk = a·ȧ·δ_jk und Γʲ_0k = ȧ·δʲ_k/a; sie heben in ∇_{k_i} k_i für k_i = (a⁻¹, a⁻² n_i) die Zeitableitungen exakt auf. Die Aussage trägt die Geodätenbehauptung D074-C051.
+  - Lücke: Keine Geometrie (Metrik, Christoffelsymbole, kovariante Ableitung) in der Lean-Gruppe SSZ-V20.
+
+## D077 – V15 – Kapitel Momententransport (TeX) (34)
+
+- **D077-C001** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Rekapitulation des V14-Stands: Die Karte der kollinearen Boostparameter (Cayley-/Smith-Chart-Karte) ist bijektiv, sofern das Vorzeichen erhalten bleibt.
+  - Lücke: Eine einzige Lean-Aussage ueber die Bijektivitaet der V14-Karte als solche (inkl. Vorzeichenbedingung und Bereichsangabe) existiert nicht; die Bijektivitaet ergibt sich erst aus der Kombination beider Richtungen.
+  - Lean-Bezug: `CarmenCore.chart_inverse_ratio` (WEAKER); `CarmenCore.chart_ratio_inverse` (WEAKER); `CarmenCore.chart_measured_inverse` (WEAKER)
+- **D077-C003** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Zielbehauptung des Kapitels: Es existiert eine konsistente (gruppenkompatible) und invertierbare Transformation zusaetzlicher Richtungsinformation in drei Raumdimensionen, einschliesslich nichtkollinearer Boosts und Wigner-Rotation.
+  - Lücke: Das Massniveau (T_L auf Sphaerenmaessen, L in SO+(1,3), dreidimensionale kanonische Boosts) ist in Lean nicht definiert; Lean belegt nur endliche gewichtete Transporte und die Gruppenalgebra.
+  - Lean-Bezug: `CarmenCore.v15_weighted_roundtrip` (WEAKER); `CarmenCore.v15_label_roundtrip` (WEAKER); `CarmenCore.v15_weighted_mass` (WEAKER); `CarmenCore.v15_cocycle` (STRONGER)
+- **D077-C008** (CLAIM, OPEN, PARTIALLY_FORMALIZED): In Lichtkegelkoordinaten x±=x0±x wirkt die kollineare Boostmatrix als Skalierung x+'=r^{-1}x+, x-'=r x-, und das Produkt x+x- (das Minkowski-Intervall) bleibt erhalten.
+  - Lücke: Die Hyperbelparametrisierung g=cosh eta, s=sinh eta mit r=e^eta sowie die vollstaendige Reduktion der Matrix auf die r-Skalierung sind als eine Aussage nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.v15_boost_null` (PART); `CarmenCore.v15_boost_factors` (PART); `CarmenCore.v15_scale_interval` (PART); `CarmenCore.v15_null_interval` (PART); `CarmenCore.v15Null.eq_1` (NOTATION_ONLY); `CarmenCore.v15Scale.eq_1` (NOTATION_ONLY)
+- **D077-C011** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Wegen R=e^{2eta} und beta=(R-1)/(R+1) ist die Cayley-Karte auf dem reellen Durchmesser des Smith-Charts exakt (beta und R entsprechen sich ueber eta bijektiv).
+  - Lücke: Die gebuendelte Aussage ueber die "Cayley-Karte auf dem reellen Durchmesser des Smith-Charts" (einschliesslich ihrer Deutung) ist als Ganzes nicht formalisiert; Lean liefert die algebraischen Bausteine.
+  - Lean-Bezug: `CarmenCore.chart_eta_exp_ratio` (PART); `CarmenCore.chart_inverse_ratio` (PART); `CarmenCore.chart_ratio_inverse` (PART); `CarmenCore.chartRatio.eq_1` (PART); `CarmenCore.chartInverse` (PART)
+- **D077-C013** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Aus der geraden Funktion I allein folgt nur |beta|; das Vorzeichen von beta ist aus I nicht rekonstruierbar.
+  - Lücke: Die positive Richtung (|beta| ist aus I auf [0,1) rekonstruierbar, etwa via Monotonie) ist nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.chart_isotropic_noninjective` (WEAKER); `CarmenCore.chart_isotropic_reverse` (PART); `CarmenCore.chart_even_noninjective` (PART)
+- **D077-C016** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Parametrisierung: z=g*beta, g=cosh(eta0), eta0=|beta|*I(|beta|); bei beta=0 ist B=I4; der inverse Boost ist der passive Boost mit derselben Geschwindigkeit; die Einheitsrichtung beta-hat bestimmt zusammen mit der Rapiditaet den Boost vollstaendig (Injektivitaet der Parametrisierung).
+  - Lücke: Die Injektivitaet der Parametrisierung (Einheitsrichtung plus Rapiditaet bestimmen B vollstaendig) und B=I4 bei beta=0 im 4D-Setting sind nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.v15_boost_inverse` (WEAKER); `CarmenCore.chart_beta_isotropic` (PART); `CarmenCore.chart_isotropic_noninjective` (WEAKER)
+- **D077-C017** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Lorentzeigenschaft: Fuer u=(g,z) mit g>0 und g^2-z^2=1 gilt B(u)^T J4 B(u)=J4, det B=1, B e0=u und B^{-1}=J4 B^T J4; der Boost ist invertierbar und liegt in SO+(1,3).
+  - Lücke: Die 4x4-Matrix, det B=1, B e0=u und die Zugehoerigkeit zu SO+(1,3) sind nicht formalisiert; Lean deckt nur die 1+1-Schnitte.
+  - Lean-Bezug: `CarmenCore.v15_boost_interval` (PART); `CarmenCore.v15_boost_inverse` (PART); `CarmenCore.v15_boost_factors` (PART)
+- **D077-C019** (CLAIM, OPEN, PARTIALLY_FORMALIZED): W(L,u) fixiert e0 (W(L,u) e0 = e0) und hat daher die Blockform diag(1,Q) mit Q in SO(3). Argument: erste Spalte e0; Orthogonalitaet liefert die erste Zeile; der Restblock ist orthogonal mit Determinante eins.
+  - Lücke: W, die Blockzerlegung diag(1,Q) und die Herleitung der Blockform fehlen in Lean.
+  - Lean-Bezug: `CarmenCore.v15_rotation_norm` (PART); `CarmenCore.v15_rotation_inverse` (PART)
+- **D077-C020** (CLAIM, OPEN, NOT_FORMALIZED): Die kanonische Restrotation ist die Wigner-Rotation fuer zeitartige Referenzvektoren (ohne masselose Little Group); die algebraische Definition stimmt mit der ueblichen Konstruktion ueber Standardboosts ueberein.
+  - Lücke: Die Standardboost-Konstruktion ist nicht formalisiert; eine Lean-Aequivalenz zwischen W(L,u) und der Konstruktion ueber Standardboosts fehlt.
+- **D077-C021** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Kokyklusgesetz W(L2,L1u) W(L1,u) = W(L2L1,u), hergeleitet durch Einfuegen von B(L1u) B(L1u)^{-1}.
+  - Lücke: W(L,u) und die Instanziierung des abstrakten Gesetzes im Lorentzgruppen-Kontext fehlen; mit ihnen waere das Kokyklusgesetz exakt formalisiert.
+  - Lean-Bezug: `CarmenCore.v15_cocycle` (STRONGER)
+- **D077-C026** (CLAIM, OPEN, PARTIALLY_FORMALIZED): L bildet S_u bijektiv auf S_{Lu} ab, und fuer jede messbare integrierbare Testfunktion f gilt das Bildmassgesetz: Integral ueber S_{Lu} von f d(L_*mu) = Integral ueber S_u von f(Ln) dmu.
+  - Lücke: Borelmasse auf S_u, Bildmasse und Integration ueber die Sphaere fehlen in Lean.
+  - Lean-Bezug: `CarmenCore.v15_weighted_pullback` (WEAKER); `CarmenCore.v15_weighted_mass` (WEAKER)
+- **D077-C027** (CLAIM, OPEN, PARTIALLY_FORMALIZED): T_{L2} T_{L1} = T_{L2L1} und T_L^{-1} = T_{L^{-1}}; angegebene Beweisbasis: Assoziativitaet der Komposition und Bijektivitaet von L.
+  - Lücke: T_L als Objekt sowie sein Kompositions- und Inversionsgesetz auf Massniveau sind nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.v15_weighted_roundtrip` (WEAKER); `CarmenCore.v15_label_roundtrip` (PART); `CarmenCore.v15_weighted_mass` (WEAKER)
+- **D077-C028** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Ein beschriftetes endliches Profil {(w_j, n_j)} wird labelgetreu transportiert (n'_j = L n_j, w'_j = w_j). Bei unbeschrifteten Massen sind vor dem Transport verworfene Labels nicht rekonstruierbar; der Transport erhaelt das eingespeiste Profil, erzeugt aber keine verlorenen Korrelationen neu.
+  - Lücke: Der Nicht-Rekonstruierbarkeitssatz fuer unbeschriftete Masze (etwa als Nichtexistenz eines linken Inversen auf Maszen) ist nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.v15_label_roundtrip` (WEAKER); `CarmenCore.v15_weighted_roundtrip` (WEAKER); `CarmenCore.v15_weighted_mass` (WEAKER)
+- **D077-C029** (CLAIM, OPEN, NOT_FORMALIZED): In kanonischen Restkoordinaten n = B(u)(0, xi), |xi|=1, gilt B(Lu)^{-1} L n = W(L,u)(0,xi) = (0, Q(L,u) xi): die Wigner-Rotation wirkt auf das Restkomponentenbild der Profilrichtung.
+  - Lücke: B(u), W, Q(L,u) und die Restkoordinaten-Zerlegung der Sphaerenrichtung fehlen in Lean.
+- **D077-C032** (CLAIM, OPEN, NOT_FORMALIZED): Momententransport: M'_k = L^{otimes k} M_k und Mbar'_k = Q(L,u)^{otimes k} Mbar_k (ueberstrichene Tensoren = kanonische Restkomponenten); Beweisbasis: Bildmassgesetz und Linearitaet von L^{otimes k}; die Transformation ist durch L^{-1} bzw. Q^T umkehrbar; die Komponenten sind nicht invariant, sondern kovariant; die vollen Kontraktionen mit der Minkowski-Metrik bleiben invariant.
+  - Lücke: Momententensoren, die Kronecker-Potenz L^{otimes k} und deren Transport fehlen in Lean vollstaendig.
+- **D077-C034** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die geometrische Reihe konvergiert fuer |t|<1 gleichmaessig in n; insbesondere ist I_mu relational invariant: I_{L_*mu}(t, Le) = I_mu(t,e).
+  - Lücke: I_mu als Integral-/Reihenfunktion auf Sphaerenmassen fehlt in Lean; nur das endliche Analogon der relationalen Invarianz ist formalisiert.
+  - Lean-Bezug: `CarmenCore.v15_weighted_invariant` (WEAKER)
+- **D077-C036** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Isotroper Fall: I_{sigma_u}(t,e) = artanh(t)/t = I(t), unabhaengig von e; da L zwischen den Ruhesphaeren eine Isometrie ist, gilt L_* sigma_u = sigma_{Lu}.
+  - Lücke: Das Integral ueber das uniforme Sphaerenmass sigma_u und die Vertraeglichkeit L_*sigma_u = sigma_{Lu} sind nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.chartIsotropic` (PART); `CarmenCore.chart_isotropic_zero` (PART)
+- **D077-C037** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Abweichung Delta I_mu(t,e) = I_mu(t,e) - I(t) bleibt bei gemeinsamer Transformation von Profil und Messrichtung invariant; im isotropen Spezialfall verschwindet sie identisch; die Projektion des zusaetzlichen Zustands auf die gewoehlichen Raumzeitvariablen ist der Standardboost.
+  - Lücke: Delta I als Objekt fehlt in Lean; die Invarianz ist nur im endlichen Analogon belegt.
+  - Lean-Bezug: `CarmenCore.v15_weighted_invariant` (WEAKER)
+- **D077-C038** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Eindeutigkeit: Kennt man I_mu(t,e) fuer alle t aus einer Umgebung von 0 und alle e in S_u, so ist das Profil mu eindeutig bestimmt. Beweiskette: Taylorentwicklung liefert die homogenen Momentenpolynome M_k[e^{otimes k}]; Polarisation bestimmt jeden symmetrischen Tensor M_k; damit sind die Integrale aller Polynome bekannt; Polynome sind nach Stone-Weierstraesz dicht in den stetigen Funktionen auf der kompakten Sphaere; gleiche Integrale gegen alle stetigen Funktionen ergeben Massgleichheit.
+  - Lücke: Masze auf S_u, Erzeugendenfunktion, Taylorentwicklung, Polarisation und das Stone-Weierstraesz-Argument fehlen in Lean.
+- **D077-C040** (COUNTERMODEL, PROVEN_ANALYTIC, NOT_FORMALIZED): Gegenbeispiel: Die Dichten (1 +- epsilon*P_{m+1}(x))/2 auf [-1,1] (0<epsilon<1, P_{m+1} Legendre-Polynom) sind verschiedene Wahrscheinlichkeitsdichten mit gleichen Momenten bis Ordnung m; das Moment der Ordnung m+1 unterscheidet sie. Folgerungen: Ein endliches Momentenregister garantiert ohne Zusatzannahmen keine vollstaendige Informationserhaltung; das Einzelrichtungsmass erfasst keine gemeinsame Verteilung korrelierter Richtungen (dafuer waere ein Bildmass auf einem Produktraum noetig).
+  - Lücke: Legendre-Polynome und das Momentenpaar fehlen in Lean; keine formale Gegenbeispiel-Konstruktion.
+- **D077-C042** (CLAIM, OPEN, NOT_FORMALIZED): Die Ruhenorm ist Lorentz-invariant bei gemeinsamer Transformation, weil alle Tensorfaktoren im positiven Ruhespace liegen und L dessen Skalarprodukt erhaelt.
+  - Lücke: Die Tensor-Norm auf dem Ruhespace und deren Invarianz fehlen in Lean.
+- **D077-C043** (CLAIM, OPEN, NOT_FORMALIZED): Identitaet: ||M_k||^2 = Doppelintegral ueber (n·m)^k mit zwei unabhaengigen, nach mu verteilten Stichproben n und m.
+  - Lücke: Die Doppelintegral-Identitaet fuer Momentennormen fehlt in Lean.
+- **D077-C044** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Geschlossene Formel: A_kNorm = Doppelintegral (n·m)^k dmu dmu minus 0 (k ungerade) bzw. 1/(k+1) (k gerade). Begruendung im Text: der isotrope Tensor verschwindet fuer ungerades k; fuer gerades k ist <M_k, M_k^iso> = ||M_k^iso||^2 = 1/(k+1), weil die gleichmaessig isotrope Projektion uniform auf [-1,1] verteilt ist. Gueltig fuer positive normierte Gewichte und ganze Momente.
+  - Lücke: Die Formel samt Herleitung fehlt in Lean (weder Doppelintegrale noch der isotrope Referenztensor sind formalisiert).
+- **D077-C046** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Zahlen A_3=2/9 und A_4=8/135 bleiben unter jedem gemeinsamen Lorentztransport von Beobachter und vier Richtungen erhalten; sie unterscheiden ein einzelnes Tetraeder vom isotropen Mass trotz gleichen zweiten Moments; sie sind keine vollstaendigen Invarianten (verschiedene Profile koennen dieselben Normen haben).
+  - Lücke: Die Invarianz von A_kNorm und die Existenz verschiedener Profile mit gleichen Normen fehlen in Lean.
+  - Lean-Bezug: `CarmenCore.v15_weighted_invariant` (WEAKER)
+- **D077-C049** (CLAIM, OPEN, NOT_FORMALIZED): Eigenschaften: |A_L(n)| = 1; die Abbildung (omega, n) nach (omega d_L(n), A_L(n)); Kompositionsgesetze A_{L2L1} = A_{L2} nach A_{L1} und d_{L2L1}(n) = d_{L1}(n) d_{L2}(A_{L1} n); Begruendung: Homogenitaet der linearen Transformation.
+  - Lücke: d_L und A_L als Objekte sowie die Kompositionsidentitaeten fehlen in Lean.
+- **D077-C051** (CLAIM, OPEN, NOT_FORMALIZED): Beim passiven x-Boost gilt d = g(1 - beta n_x) und die Querformel n'_perp = n_perp / [g(1 - beta n_x)] (die x-Formel ist in C050 erfasst).
+  - Lücke: d und die Querkomponenten-Formel fehlen in Lean (nur die x-Abbildung existiert).
+- **D077-C052** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Formeln sind die klassische relativistische Aberration; die Moebius-Karte aus V14 tritt damit auch bei der Richtungsabbildung auf.
+  - Lücke: Die Bruecke zur etablierten Aberrationskonstruktion ist keine formale Aussage; nur die Abbildung selbst ist in Lean.
+  - Lean-Bezug: `CarmenCore.v15Aberration` (PART); `CarmenCore.v15_aberration_inverse` (PART)
+- **D077-C053** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der Bildmasstransport auf der Sphaere bleibt bijektiv; bei festgehaltenem Koordinatenbeobachter wird ein urspruenglich isotropes Profil im Allgemeinen anisotrop.
+  - Lücke: Die Bijektivitaet des Bildmasstransports auf Sphaerenmassen und die Anisotropiebehauptung fehlen in Lean.
+  - Lean-Bezug: `CarmenCore.v15_weighted_roundtrip` (WEAKER); `CarmenCore.v15_label_roundtrip` (WEAKER)
+- **D077-C054** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Fuer ein Winkelmass mit Dichte bezueglich des Raumwinkels gilt dOmega' = dOmega / d^2, weil d n'_x/d n_x = (1-beta^2)/(1-beta n_x)^2; folglich transformiert die normierte Zaehldichte mit dem Faktor d^2; Energie- oder Intensitaetsgewichte benoetigen andere, explizit definierte Faktoren.
+  - Lücke: Raumwinkeldichten und die Jacobi-Determinante auf S^2 sind nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.v15_aberration_square` (PART)
+- **D077-C056** (CLAIM, OPEN, NOT_FORMALIZED): Fuer den reinen Richtungszustand genuegt das Bildmass; seine endlichen Momentenkomponenten mischen sich unter Aberration wegen der Nenner im Allgemeinen ueber alle Ordnungen.
+  - Lücke: Momentenkomponenten unter A_L als Objekte fehlen in Lean; die Mischungsaussage ist nicht formalisiert.
+- **D077-C057** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Ausschlusssatz: Ersetzt man eta durch eine stetige Funktion h(eta) und fordert fuer dieselben kollinearen Geschwindigkeiten dieselbe Kompositionsregel, so gilt h(eta1+eta2) = h(eta1)+h(eta2) (Injektivitaet der Hyperbelparametrisierung), stetige Cauchy-Gleichung liefert h(eta) = a*eta, und mit h'(0)=1 folgt a=1. Eine Ersetzung eta nach beta*I_mu(beta,e) liefert daher im Allgemeinen nicht dieselbe Boostgruppe.
+  - Lücke: Cauchy-Gleichung und die Eindeutigkeit der Rapiditaetsparametrisierung sind nicht formalisiert.
+- **D077-C059** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Zusammenfassung: V15 liefert eine bedingte mathematische Erweiterung der Zustandsbeschreibung mit vollstaendiger Invertierbarkeit, Gruppenkomposition, Wigner-Rotation, Erhaltung des Minkowski-Intervalls, kovariantem Momententransport und isotropem Spezialfall.
+  - Lücke: Die Gesamtaussage ist kein einzelnes formales Objekt; die Einzelstuecke sind teils nur diskret oder im 1+1-Schnitt formalisiert (siehe Einzelclaims).
+  - Lean-Bezug: `CarmenCore.v15_cocycle` (PART); `CarmenCore.v15_boost_interval` (PART); `CarmenCore.v15_boost_inverse` (PART); `CarmenCore.v15_weighted_roundtrip` (WEAKER); `CarmenCore.v15_weighted_invariant` (WEAKER)
+- **D077-C064** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung ueber das Lean-Modul MomentTransport.lean: es enthaelt die algebraischen Beweisglieder, endliche gewichtete Transporte, das abstrakte Kokyklusgesetz und die Anisotropiezahlen.
+  - Lücke: Die Aufzaehlung ist keine einzelne formale Aussage; Lean beweist die genannten Saetze, nicht die Metabehauptung.
+  - Lean-Bezug: `CarmenCore.v15_boost_interval` (PART); `CarmenCore.v15_boost_comp` (PART); `CarmenCore.v15_boost_inverse` (PART); `CarmenCore.v15_boost_null` (PART); `CarmenCore.v15_scale_interval` (PART); `CarmenCore.v15_weighted_pullback` (PART); `CarmenCore.v15_weighted_roundtrip` (PART); `CarmenCore.v15_weighted_mass` (PART); `CarmenCore.v15_weighted_invariant` (PART); `CarmenCore.v15_cocycle` (PART); `CarmenCore.v15_tetra_third_norm` (PART); `CarmenCore.v15_tetra_fourth_norm` (PART)
+- **D077-C065** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die kontinuierlichen Mass- und Tensorbeweise sind im Kapitel analytisch ausgeschrieben, aber noch nicht vollstaendig in Lean implementiert.
+  - Lücke: Fehlende Objekte: Borelmasse auf S_u, Bildmasse, Momententensoren M_k, Erzeugendenfunktion I_mu, Stone-Weierstraesz-Argument.
+
+## D079 – V23 – Intrinsic Phase Binding (TeX) (33)
+
+- **D079-C006** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Aus lambda^2<4gm^2 (Gl. (2)) folgt omega_0^2 = m^2 - lambda^2/(4g) > 0.
+  - Lücke: Aus lambda^2 < 4 g m^2 und g>0 die Positivitaet m^2 - lambda^2/(4g) > 0 in Lean ableiten (trivial, aber in der Gruppe nicht vorhanden).
+- **D079-C007** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Das Potential ist nichtnegativ, U>=0, und verschwindet auf dem Zustandsbereich s=|Psi|^2>=0 nur bei s=0.
+  - Lücke: omega_0^2>0 einsetzen und die Charakterisierung {s>=0 : U(s)=0}={0} aus der angezeigten Zerlegung in Lean beweisen; potential_lower liefert nur die untere Schranke s*b <= U(s).
+  - Lean-Bezug: `SSZ.V23.potential_lower` (PART)
+- **D079-C008** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Das Minimum von U(s)/s ueber s>0 liegt bei s=lambda/(2g) und hat den Wert omega_0^2; dieser ist strikt kleiner als m^2.
+  - Lücke: Lage des Minimums (s=lambda/(2g)), Erreichen der Schranke dort und omega_0^2 < m^2 in Lean; potential_lower deckt nur die untere Schranke.
+  - Lean-Bezug: `SSZ.V23.potential_lower` (PART)
+- **D079-C009** (CLAIM, OPEN, NOT_FORMALIZED): Die Feldgleichung des Modells ist die Euler-Lagrange-Gleichung Box Psi - U'(s) Psi = 0.
+  - Lücke: Variationsableitung (Euler-Lagrange fuer L aus C003) formalisieren; benoetigt Feldraeume und Ableitungen nach Feldern.
+- **D079-C011** (CLAIM, OPEN, NOT_FORMALIZED): Auf Loesungen der Feldgleichung gilt die lokale Erhaltung d_mu T^{mu nu} = 0.
+  - Lücke: On-shell-Erhaltung d_mu T^{mu nu}=0 unter (3) in Lean beweisen; benoetigt die Objekte aus C009/C010 und Indexrechnung.
+- **D079-C012** (CLAIM, OPEN, NOT_FORMALIZED): Die globale U(1)-Symmetrie liefert den Strom j^mu = -i(Psi* d^mu Psi - Psi d^mu Psi*), und auf Loesungen gilt d_mu j^mu = 0 (klassischer Noether-Strom, nicht notwendig elektromagnetisch).
+  - Lücke: Strom j^mu definieren und d_mu j^mu = 0 auf Loesungen in Lean beweisen.
+- **D079-C015** (CLAIM, OPEN, NOT_FORMALIZED): Fuer den Ansatz Psi = e^{-i omega t} F(r), r=|x|, F>=0 folgt die radiale Feldgleichung F'' + (2/r) F' = (m^2-omega^2) F - 2 lambda F^3 + 3 g F^5 mit F'(0)=0, F(inf)=0.
+  - Lücke: Ansatz-Klasse (e^{-i omega t} mal radiales Profil) und die ODE-Herleitung aus (3) formalisieren; benoetigt radiale Ableitungen und Box.
+- **D079-C017** (CLAIM, OPEN, NOT_FORMALIZED): Fuer den Ansatz gelten Q=2 omega N, A=omega^2 N, E=A+B+C und E_Q[F]=Q^2/(4N)+B+C.
+  - Lücke: Ladungsintegral Q=Integral j^0 und Energie E=Integral T^{00} in Lean definieren und die drei Identitaeten nachrechnen.
+- **D079-C018** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung (berufend auf Literatur): Eine lokalisierte positive Q-Ball-Loesung existiert im Frequenzfenster omega_0 < omega < m; der bekannte Q-Ball-Existenzsatz bzw. die uebliche radiale Konstruktion gelte fuer diese Potentialklasse.
+  - Lücke: Existenzsatz (Loesung der radialen Randwertaufgabe im Fenster omega_0<omega<m) als formaler Satz; benoetigt ODE-Theorie, die im Replay fehlt.
+- **D079-C019** (CLAIM, OPEN, NOT_FORMALIZED): Die obere Fensterschranke omega<m garantiert exponentiellen linearen Aussenabfall e^{-sqrt(m^2-omega^2) r}/r; die untere Schranke omega>omega_0 erlaubt ein negatives effektives Potential U - omega^2 F^2.
+  - Lücke: Linearisierungs-Asymptotik e^{-kr}/r und die Vorzeichenbewertung von U-omega^2 F^2 an s=lambda/(2g) in Lean fuehren.
+- **D079-C020** (CLAIM, OPEN, NOT_FORMALIZED): Fuer stationaere Loesungen gilt eine Virialidentitaet; bei omega<=omega_0 schliesst sie eine nichttriviale Loesung aus (Virial-Barriere).
+  - Lücke: Virialidentitaet plus Ausschlusskette (B=0 => F konstant => trivial) in Lean; benoetigt die Umgebung aus C016 und C023.
+- **D079-C021** (CLAIM, OPEN, NOT_FORMALIZED): Derrick-Ausschluss: Fuer ein zeitunabhaengiges Feld ohne Ladung ist die Energie unter der Dilatation F_x(r)=F(r/x) gleich xB+x^3 C mit Ableitung B+3C>0 bei x=1 fuer nichttriviale lokalisierte Profile; ein statischer kanonischer Skalar mit U>=0 kann auf diese Weise nicht gebunden sein (Rotation und Ladung sind die entscheidenden zusaetzlichen Freiheitsgrade).
+  - Lücke: Dilatationsfamilie F_x, Skalierungsintegrale B_x=xB, C_x=x^3 C und der Derrick-Schluss in Lean.
+- **D079-C022** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Unter der Dilatation F_x gilt N_x=x^3 N, und die feste-Q-Energie entlang der Variationsfamilie ist exakt E_Q[F_x] = A x^{-3} + B x + C x^3.
+  - Lücke: Feste-Q-Familie E_Q[F_x]=A x^{-3}+B x+C x^3 in Lean; benoetigt N_x=x^3 N als Integrationssatz ueber die Skalierung.
+- **D079-C023** (CLAIM, OPEN, NOT_FORMALIZED): Virialidentitaet: An einer stationaeren Loesung gilt -3A + B + 3C = 0.
+  - Lücke: Variationsschluss (Loesung = kritischer Punkt von E_Q entlang F_x) formalisieren; benoetigt Loesungsbegriff und Integrale.
+- **D079-C024** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Die zweite Ableitung von E_Q[F_x] bei x=1 ist 12A+6C>0; die Funktion ist fuer x>0 strikt konvex.
+  - Lücke: Differentiation E''(x)=12A x^{-5}+6 C x und strikte Konvexitaet fuer alle x>0 in Lean; dilation_curvature deckt nur den Positivitaetsschritt 12a+6c>0.
+  - Lean-Bezug: `SSZ.V23.dilation_curvature` (PART)
+- **D079-C025** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Der stationaere Radius ist innerhalb der Dilatationsfamilie ein striktes globales Minimum; dies beweist keine Stabilitaet gegen alle Feldstoerungen oder Fragmentierung.
+  - Lücke: Aus C023 und C024 das globale Minimum der Familie in Lean ableiten.
+- **D079-C026** (CLAIM, OPEN, NOT_FORMALIZED): Fuer radiale Profile gilt T^{0i}=0 und T^{00} = omega^2 F^2 + F'^2 + U.
+  - Lücke: Tensor-Komponenten des Ansatzes in Lean aus einer formalen Version von (4) berechnen; benoetigt die Objekte aus C010/C015.
+- **D079-C027** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Hauptdruecke radialer Profile: p_r = omega^2 F^2 + F'^2 - U, p_t = omega^2 F^2 - F'^2 - U, mittlerer Druck p = (p_r+2p_t)/3 = omega^2 F^2 - U - F'^2/3.
+  - Lücke: Druckformeln (5),(6) aus einer formalen Tensordefinition ableiten; stress_difference deckt nur die Differenz p_r - p_t = 2 F'^2.
+  - Lean-Bezug: `SSZ.V23.stress_difference` (PART)
+- **D079-C028** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die radiale Gleichung liefert exakt die Gleichgewichtsbedingung p_r' + 2(p_r - p_t)/r = 0.
+  - Lücke: Ableitung p_r' = -4F'^2/r aus der radialen Gleichung und Zusammensetzen mit p_r - p_t = 2F'^2 in Lean; stress_difference deckt nur den zweiten Bestandteil.
+  - Lean-Bezug: `SSZ.V23.stress_difference` (PART)
+- **D079-C029** (CLAIM, OPEN, NOT_FORMALIZED): Im Aussenbereich F ~ e^{-k r}/r mit k = sqrt(m^2-omega^2) > 0 ist der mittlere Druck p < 0 fuer hinreichend grosse r.
+  - Lücke: Asymptotische Vorzeichenanalyse von p fuer F ~ e^{-kr}/r in Lean (Landau-Notation bzw. explizite eps-Schranken noetig).
+- **D079-C030** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die Virialidentitaet -3A+B+3C=0 ist gleichbedeutend mit Integral p = 0 (ueber R^3).
+  - Lücke: Rueckrichtung (Integral p = 0 => Virialidentitaet) und die Identifikation Integral p = A - C - B/3 in Lean; virial_pressure deckt nur die Vorwaertsrichtung.
+  - Lean-Bezug: `SSZ.V23.virial_pressure` (PART)
+- **D079-C031** (CLAIM, OPEN, NOT_FORMALIZED): Aus Integral p = 0 folgt durch Kugelsymmetrie Integral T^{ij} = 0 (Laue-Kompensation der Bindungsspannungen).
+  - Lücke: Winkelintegration Integral T^{ij} = delta^{ij} Integral p in Lean (Kugelsymmetrie-Argument).
+- **D079-C033** (CLAIM, OPEN, NOT_FORMALIZED): Der Energie-Impuls-Tensor ist nicht spurfrei; V21 wird dadurch nicht widerlegt.
+  - Lücke: Spur T^mu_mu = 2 omega^2 F^2 - 2F'^2 - 4U und die Nichtverschwindensaussage in Lean.
+- **D079-C039** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Analytische Energieschranke: Aus U >= omega_0^2 F^2 folgt E_Q >= Q^2/(4N) + omega_0^2 N >= omega_0 |Q|.
+  - Lücke: Integration C >= omega_0^2 N aus der punktweisen Abschaetzung und Kombination beider Ungleichungen zu E_Q >= omega_0|Q| in Lean; fixed_charge_lower deckt die zweite Ungleichung, potential_lower die punktweise Stufe.
+  - Lean-Bezug: `SSZ.V23.fixed_charge_lower` (PART); `SSZ.V23.potential_lower` (PART); `SSZ.V23.charge_lower_identity` (PREREQUISITE_ONLY)
+- **D079-C040** (CLAIM, OPEN, NOT_FORMALIZED): Fuer grosse Ladungen sind Profile mit fast konstantem F^2 = lambda/(2g) in einem grossen Ball mit glattem Uebergang zum Vakuum zulaessige Testfunktionen; Volumenbeitraege skalieren wie R^3, Uebergangskosten wie R^2.
+  - Lücke: Testfamilie konstruieren und Volumen-/Wandabschaetzungen mit Konstanten in Lean; benoetigt Integrationstheorie.
+- **D079-C041** (CLAIM, OPEN, NOT_FORMALIZED): Mit Q = 2 omega_0 N naehert sich E_Q/Q von oben gegen omega_0 < m; das belegt unabhaengig von der numerischen Loesung die Existenz energetisch guenstiger Testkonfigurationen fuer hinreichend grosse Ladung und ersetzt keinen vollstaendigen Minimierer- oder Stabilitaetsbeweis.
+  - Lücke: Konvergenz E_Q/Q -> omega_0 entlang der Familie in Lean; benoetigt die Abschaetzungen aus C040.
+- **D079-C043** (CLAIM, OPEN, NOT_FORMALIZED): Aus diskreter C4-Symmetrie folgt keine kontinuierliche U(1)-Symmetrie und daher keine Noether-Ladung dieses Typs.
+  - Lücke: Symmetriegruppen (C4 gegen U(1)) und der Strombegriff in Lean; die Nicht-Folgerung als Gegenbeispiel-Satz formulieren.
+- **D079-C045** (CLAIM, OPEN, NOT_FORMALIZED): Unter der Bedingung lambda + |epsilon| < 2 m sqrt(g) bleibt U_epsilon positiv ausserhalb des Vakuums.
+  - Lücke: Ungleichungskette |Re Psi^4| <= s^2 und Diskriminantenbedingung in Lean.
+- **D079-C046** (CLAIM, OPEN, NOT_FORMALIZED): Auf Loesungen gilt d_mu j^mu = Part_theta U_epsilon = -4 epsilon F^4 sin 4 theta; damit ist der Strom im Allgemeinen nicht erhalten.
+  - Lücke: Stromdivergenz auf Loesungen fuer U_epsilon in Lean; benoetigt die Umgebung aus C012.
+- **D079-C047** (CLAIM, OPEN, NOT_FORMALIZED): Eine exakt gleichfoermige Rotation theta = -omega t bei stationaerem nichtverschwindendem F erfuellt die Winkelgleichung fuer epsilon*omega != 0 nicht.
+  - Lücke: Winkel-Euler-Lagrange-Gleichung und der Ausschluss theta = -omega t in Lean.
+- **D079-C048** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Der Vierzyklus allein garantiert nicht die stabilisierende Ladung oder das Q-Ball-Modell.
+  - Lücke: Kombiniertes Gegenbeispiel-Argument (C044 bis C047) als Satz in Lean.
+- **D079-C049** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Eine Dilatation x = phi bei unveraenderten Q, m, lambda, g ist keine neue Gleichgewichtsloesung derselben Profilfamilie, weil die Energie entlang der Familie strikt konvex ist.
+  - Lücke: Kombination aus C023 und C024 fuer x=phi in Lean.
+- **D079-C054** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Für Ψ = F e^{iθ} (F ≥ 0, θ reell) ist der zusätzliche Term des Gegenmodells ε·Re(Ψ⁴) gleich ε·F⁴·cos(4θ); die Identität ist Eingang der Stromdivergenzrechnung D079-C046.
+  - Lücke: Kein Lean-Satz zu komplexer Potenz oder zum Term cos(4θ).
+

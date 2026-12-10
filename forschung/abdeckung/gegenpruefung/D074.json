@@ -1,0 +1,492 @@
+{
+ "einheit": "D074",
+ "pruefer": {
+  "roll": "Gegenprüfer",
+  "arbeitszeit": "2026-12-10T14:00:00Z"
+ },
+ "gesamteurteil": "FEHLERHAFT",
+ "urteil": {
+  "D074-C001": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle (Zeile 15) und Art INTERPRETATION stimmen. Aber die Aussage ist eine reine Abgrenzungs- und Geltungsbereichsbehauptung: Es wird nichts über die Physik gesetzt oder angenommen, sie ist also keine physikalische Annahme. Für Satzart INTERPRETATION ist status_mathematik NOT_APPLICABLE vorgesehen; PHYSICAL_POSTULATE (physikalische Annahme) trifft nicht zu. Abdeckung NOT_APPLICABLE bleibt richtig.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 15; Leitfaden Mathematischer Status: PHYSICAL_POSTULATE = physikalische Annahme; NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C002": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C003": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C004": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C005": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat (denn-Klausel), Fundstelle und Art stimmen; die EXACT-Zuordnung bestätige ich selbst: SSZV20.contrast_identity mit -3/4 multipliziert ergibt exakt die Manuskriptidentität s^2 - Summe x_i^2 = 2 Summe_{i<j} x_i x_j; unbedingte Identität über R, dieselben Objekte (s=a+b+c+d, Paarprodukte) stehen im Lean-Satz wörtlich. Aber der mathematische Status ist zu günstig: Das Manuskript stellt die Identität in einer denn-Klausel ohne jeden Herleitungsschritt hin. Eine hingesetzte Gleichung ohne ausgeführte Schritte ist nach Leitfaden keine Herleitung - genau so bewertet der Auditor selbst C003 (hingesetzte Doppelungleichung ohne Schritte ist nicht PROVEN_ANALYTIC); dieselbe Messlatte ist hier anzulegen. Dass der Prüfer die binomische Entwicklung nachgerechnet hat, gehört in den Beleg und hebt den Status nicht. OPEN. Die Abdeckung FULLY_FORMALIZED bleibt zulässig, weil die Achsen getrennt sind: Lean beweist die Aussage exakt und schließt damit eine Lücke des Manuskripts.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 19; Leitfaden: Ein folgt/daher/denn ohne ausgeführte Schritte ist keine Herleitung; eine Behauptung ohne Beweis ist nie PROVEN_ANALYTIC"
+    }
+   ]
+  },
+  "D074-C006": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C007": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C008": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C009": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C010": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art stimmen; die EXACT-Zuordnung bestätige ich: Mit den Manuskriptdefinitionen (Zeile 19: Q_alpha = x^T G x - alpha s^2; Zeile 18: x^T G x = (4/3) Summe x_i^2 - (1/3) s^2) ist Q_1 genau die linke Seite von SSZV20.contrast_identity, nämlich (4/3)(a^2+b^2+c^2+d^2) - (4/3)(a+b+c+d)^2; die behauptete Gleichung Q_1 = -(8/3) Summe_{i<j} x_i x_j ist inhaltlich derselbe, gleich starke, unbedingte Identitätssatz. Keine versteckten Annahmen - nur Definitionsentfaltung aus dem Manuskriptmaterial selbst, nachgerechnet. Aber der Status ist zu günstig: Das Manuskript schreibt nur daher und das Endergebnis; die Kette (Definition Q_1, Mitteldarstellung Zeile 18, Identität C005) wird nirgends ausgeführt. Rein mechanisches Folgen aus Angegebenem ist nach Leitfaden keine Herleitung, und die eigene Nachrechnung des Prüfers hebt den Status nicht. OPEN; die Abdeckung FULLY_FORMALIZED bleibt (das Werkzeug erlaubt OPEN mit exaktem, kernelgeprüftem Satz ausdrücklich: Lean schließt die Lücke des Manuskripts).",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 20; Leitfaden: daher ohne ausgeführte Schritte ist keine Herleitung; Achsen sind getrennt, FULLY_FORMALIZED bei OPEN zulässig"
+    }
+   ]
+  },
+  "D074-C011": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C012": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C013": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzungsaussage (scharfe algebraische Schranke, keine Kausalitätsableitung) ohne Annahmecharakter; NOT_APPLICABLE ist der zutreffende Status.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 21; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION, PHYSICAL_POSTULATE nur für physikalische Annahmen"
+    }
+   ]
+  },
+  "D074-C014": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C015": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Anders als die übrigen Abgrenzungssätze behält diese Aussage den Status PHYSICAL_POSTULATE zu Recht: Die Sättigungsforderung wird im Manuskript als zusätzliches, nicht hergeleitetes Auswahlprinzip des Modells gesetzt (echte Annahme des Frameworks), nicht nur gedeutet oder abgegrenzt."
+  },
+  "D074-C016": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C017": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C018": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C019": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C020": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C021": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar. Aber die negative Strukturbehauptung (kontinuierliche Lorentzsymmetrie ist keine Folge der vier Labels) nimmt nichts an und postuliert nichts; sie ist eine Abgrenzung ohne Annahmecharakter. PHYSICAL_POSTULATE ist damit verfehlt; NOT_APPLICABLE ist zulässig und zutreffend. status_physik UNTESTED bleibt richtig.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 23; Leitfaden: PHYSICAL_POSTULATE = physikalische Annahme, hier liegt keine vor"
+    }
+   ]
+  },
+  "D074-C022": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art CLAIM stimmen; A ist in diesem Manuskript tatsächlich nicht definiert (V19-Objekt). Aber UNKLAR ist der falsche Status: Der mathematische Status fragt, ob das Manuskript beweist, und das ist hier entscheidbar - die Behauptung (A erhält L, det A = -1) wird ohne jeden Beweis hingestellt, wie der Beleg des Auditors selbst konstatiert (Das Manuskript führt keinen Beweis). Ohne Beweis behauptet ist nach Leitfaden OPEN; die fehlende Nachprüfbarkeit ohne die V19-Definition ist ein Belegumstand, kein Statusgrund. Konsistent damit führt der Auditor C026 für denselben Sachverhalt bereits als OPEN.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "UNKLAR",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 24; Leitfaden: OPEN = ohne Beweis behauptet; Beleg des Auditors: Das Manuskript führt keinen Beweis"
+    }
+   ]
+  },
+  "D074-C023": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C024": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C025": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar (klassifizierende Einordnung). Aber die Einordnung setzt keine physikalische Annahme; NOT_APPLICABLE ist der zutreffende Status.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 24; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C026": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "OPEN ist richtig und REFUTED nicht begründet: Die Gleichung A^T(G-alpha J)A = G-alpha J für jedes alpha widerspricht nichts, was das Manuskript sagt (für alpha=1 impliziert sie sogar das behauptete A erhält L; mit det A = -1 ist sie verträglich, etwa für eine orthogonale Permutation mit A 1 = 1). Sie ist aber ohne jede Herleitung hingestellt, und die benötigten Einzelpremissen A^T G A = G und A^T J A = J nennt das Manuskript nicht (nur A erhält L, Zeile 24). Aus dem Manuskript heraus lässt sich die Aussage weder verifizieren (A bleibt undefiniert) noch widerlegen; der Beweisstand ist jedoch entscheidbar: nicht bewiesen. Damit ist OPEN der korrekte Status, nicht UNKLAR und nicht REFUTED."
+  },
+  "D074-C027": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (weder Dauer noch Lichtgeschwindigkeit folgen daraus) ohne Annahmecharakter; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 24; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C028": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C029": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "PROVEN_ANALYTIC halte ich hier - anders als bei C005, C010, C030, C031, C034, C042, C044, C052 - für richtig: Die Anzeige enthält die Produktregel-Anwendung vollständig termweise; die beiden Summanden Summe k_i^nu D_i und Summe w_i a_i^nu sind genau die beiden Leibniz-Faktoren von nabla_mu(w_i k_i^mu k_i^nu), und D_i, a_i^nu sind im selben Atemzug definiert. Es fehlt kein substantieller Schritt; bei den anderen Stellen steht dagegen nur das Endergebnis einer nicht geschriebenen Kette."
+  },
+  "D074-C030": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art stimmen. Der Status ist zu günstig: Das Manuskript nennt nur die Behauptung und den Grund (da die Spaltenmatrix K invertierbar ist). Die Reduktion der Zerlegung C029 auf nabla T = K D, der Schluss invertierbar impliziert trivialen Kern und die Umkehrrichtung werden nicht ausgeführt. Ein zitierter Grund ohne ausgeführte Schritte ist nach Leitfaden keine Herleitung; die Nachrechnung des Prüfers hebt den Status nicht. Die nötige Prämisse (K invertierbar) folgt zwar aus der im Setup (C028) geforderten linearen Unabhängigkeit, wird aber selbst nicht hergeleitet; das Fehlende sind Beweisschritte, keine ungenannten Voraussetzungen - daher OPEN, nicht CONDITIONAL.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 28; Leitfaden: da-Grund ohne ausgeführte Schritte ist keine Herleitung"
+    }
+   ]
+  },
+  "D074-C031": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Das Manuskript stellt nur das Endergebnis hin (die Bedingungsformel mit K^{-1}); die Auflösung des linearen Systems K D + Summe w_i a_i = 0 (aus der Zerlegung C029) zu D = -K^{-1} Summe w_i a_i wird nicht ausgeführt. Notwendigkeit und Hinreichung stehen als Behauptung da. OPEN statt PROVEN_ANALYTIC.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 28; Leitfaden: Behauptung ohne ausgeführte Schritte ist OPEN"
+    }
+   ]
+  },
+  "D074-C032": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (keine Bewegungsgleichung für die k_i) ohne Annahmecharakter; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 28; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C033": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C034": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Der Schluss Delta p = 0 und Delta p = K Delta w geben K Delta w = 0, also Delta w = 0 erfordert die Injektivität von K - sie wird in Zeile 29 weder genannt noch verwendet (erst der Beleg des Auditors ergänzt sie aus C028), und keiner dieser Schritte steht im Manuskript. Vierimpulserhaltung erzwingt Delta w = 0 ist ohne ausgeführte Schritte behauptet. Die PART-Zuordnung zu SSZV20.fixed_basis_no_exchange (abstrakter Injektivitätsschluss) ist richtig und bleibt; PARTIALLY_FORMALIZED bleibt bei OPEN zulässig.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 29; Leitfaden: Behauptung ohne ausgeführte Schritte; Kürzungsschritt wird im Manuskript nicht geführt"
+    }
+   ]
+  },
+  "D074-C035": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C036": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C037": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar. Aber die zusammenfassende Abgrenzung des No-Go-Bereichs ist eine Deutung des vorangehenden Ergebnisses, keine physikalische Annahme; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 29; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C038": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C039": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C040": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C041": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (nur algebraische Zulässigkeit, keine Reaktionsrate) ohne Annahmecharakter; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 29; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C042": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art stimmen. Status zu günstig: ergibt sich ist genau der Leitfaden-Fall. Die Entfaltung von D_i in flachen Koordinaten (D_i = partial_mu(w_i k_i^mu) = partial_t w_i + partial_j(w_i n_i^j)) und das Herausziehen des konstanten n_i werden nicht ausgeführt; nur die Transportgleichung steht da. OPEN statt PROVEN_ANALYTIC.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 31; Leitfaden: ergibt sich ohne ausgeführte Schritte ist keine Herleitung"
+    }
+   ]
+  },
+  "D074-C043": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C044": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Das Manuskript nennt nur die Prämisse (folgt aus der Invertierbarkeit von K). Die vier aus w_i = u/4 und der Transportgleichung entstehenden Gleichungen partial_t u + n_i·grad u = 0 als Zeilen der invertierbaren Matrix und der Kürzungsschluss auf (partial_t u, grad u) = 0 werden nicht dargestellt. OPEN statt PROVEN_ANALYTIC; die PART-Zuordnung zu SSZV20.fixed_basis_no_exchange bleibt richtig, PARTIALLY_FORMALIZED bleibt bei OPEN zulässig.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 31; Leitfaden: folgt aus ... ohne ausgeführte Schritte ist keine Herleitung"
+    }
+   ]
+  },
+  "D074-C045": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Deutung des vorangehenden Theorems (C044), keine Annahme; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 31; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C046": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C047": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C048": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Einordnung in die Literatur und Geltungsbereichsaussage (Sie folgen aus dem angenommenen Erhaltungsgesetz, nicht allein aus dem Vierzyklus) - beides ist Abgrenzung/Deutung, keine physikalische Annahme; NOT_APPLICABLE zutreffend. status_physik CONSISTENT mit benannter Vergleichsgröße ([1]) bleibt richtig.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 34; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C049": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Negative Abgrenzungsaussage ohne Annahmecharakter; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 34; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C050": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C051": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C052": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Die angezeigte Kette enthält zwei nicht ausgeführte Behauptungen. Erstens setzt nabla_mu(w_i k_i^mu) = a^{-3} partial_t(a^3 w_i/a) die FLRW-Divergenzformel mit sqrt|g| = a^3 samt Fortfallen der Raumterme voraus; weder die Formel noch ihre Anwendung auf k_i = (a^{-1}, a^{-2} n_i) steht im Manuskript. Zweitens verlangt das abschließende = 0 die Substitution w_i = C_i a^{-2} (a^3 w_i/a = C_i, zeitlich konstant), die nicht gezeigt wird. Die eigene Schritt-für-Schritt-Nachrechnung des Prüfers ersetzt nach Leitfaden keine Herleitung im Manuskript. OPEN statt PROVEN_ANALYTIC.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "OPEN",
+     "quelle": "Zeile 38; Leitfaden: angezeigte Gleichungskette ohne Herleitung der Gleichheiten ist keine ausgeführte Herleitung"
+    }
+   ]
+  },
+  "D074-C053": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C054": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "CONDITIONAL bleibt richtig: nabla T = 0 braucht D_i = 0 (C052) und a_i = 0 (C051); beide sind im Manuskript genannt, aber nicht bewiesen. Zu beachten: Mein Urteil zu C052 stuft dessen Kette als OPEN ein; die Belegformulierung analytisch getragen ist damit überholt, ändert am Status von C054 aber nichts, weil beide Prämissen genannt und unbewiesen bleiben."
+  },
+  "D074-C055": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (löst nicht automatisch die Einstein-Gleichungen) ohne Annahmecharakter; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 38; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C056": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C057": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C058": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Einordnungs- und Abgrenzungsaussage (Standard-Strahlungsskalierung unter neuer bedingter Identifikation, keine unabhängige Vorhersage) ohne Annahmecharakter; NOT_APPLICABLE zutreffend. status_physik CONSISTENT bleibt richtig.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 41; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C059": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Physikalische Deutungsaussage (Druckarbeit, kovariante Erhaltung) - sie deutet das Ergebnis, nimmt aber nichts als Annahme; NOT_APPLICABLE zutreffend. status_physik CONSISTENT mit benannter Vergleichsgröße bleibt richtig.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 41; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C060": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": ""
+  },
+  "D074-C061": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Verweisartige Abgrenzung zu V18 ohne Annahmecharakter; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 42; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C062": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Abgrenzungs- und Geltungsbereichsaussage ohne Annahmecharakter; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 44; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C063": {
+   "entscheidung": "KORRIGIERT",
+   "kommentar": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar (Anforderungsliste statt Frage). Aber die offene Verpflichtung postuliert nichts über die Physik; NOT_APPLICABLE zutreffend.",
+   "korrektur": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "berichtigt": "NOT_APPLICABLE",
+     "quelle": "Zeile 44; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION"
+    }
+   ]
+  },
+  "D074-C064": {
+   "entscheidung": "BESTAETIGT",
+   "kommentar": "Nachtrag der Koordination: Die Aussage steht im Vorschlag der Gegenprüfung (saetze_uebersehen, Zeile 38) mit Art CLAIM, Status OPEN und Abdeckung NOT_FORMALIZED genauso; der Eintrag wurde nach diesem Vorschlag von der Koordination angelegt, Zitat und Nachrechnung von ZCode geprüft."
+  }
+ },
+ "saetze_uebersehen": [
+  {
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 5, Christoffelsymbole"
+   },
+   "zitat": "Denn $\\Gamma^0_{jk}=a\\dot a\\delta_{jk}$ und $\\Gamma^j_{0k}=\\dot a\\delta^j_k/a$ heben die Zeitableitungen exakt auf.",
+   "vorschlag": "Art CLAIM (begründende Behauptung im Fließtext mit eigenem mathematischem Gehalt, wie die denn-Klausel in Abschnitt 1 als C005 eigens erfasst). Aussage: Die Christoffelsymbole der räumlich flachen FLRW-Metrik sind Gamma^0_{jk} = a·ȧ·delta_{jk} und Gamma^j_{0k} = ȧ·delta^j_k/a, und sie heben in nabla_{k_i} k_i die Zeitableitungen exakt auf (das trägt die Geodätenbehauptung C051). Status OPEN: Weder die Berechnung der Symbole aus der Metrik noch die Kompensationsrechnung (mit dem symmetrischen Faktor 2 in Gamma^j_{mu nu} k^mu k^nu) wird im Manuskript ausgeführt; Abdeckung NOT_FORMALIZED (keine Geometrie-Infrastruktur in der Lean-Gruppe)."
+  }
+ ],
+ "offene_punkte": [
+  "EXACT-Zuordnungen C005/C010 über SSZV20.contrast_identity bestätigt: mit -3/4 multipliziert ist der Lean-Satz wörtlich die Manuskriptidentität (C005); für C010 identifiziert sich Q_1 über die Manuskriptdefinitionen (Zeile 17-19) genau mit der linken Seite des Lean-Satzes - gleich stark, inhaltlich gleich, keine versteckten Annahmen, nur Definitionsentfaltung. Das Objekt Q_1 selbst existiert in Lean nicht; die Identifikation ist im Beleg dokumentiert und nachgerechnet.",
+  "C026 ist aus dem Manuskript heraus nicht widerlegbar (A bleibt undefiniert; die behauptete Invarianz widerspricht nichts Gesagtem) - OPEN bleibt richtig, REFUTED wäre unbegründet. Aus denselben Gründen wurde C022 von UNKLAR auf OPEN korrigiert: Der Beweisstand (kein Beweis im Manuskript) ist entscheidbar, auch wenn die Wahrheit der V19-Referenz hier nicht geprüft werden kann.",
+  "Von den 18 PHYSICAL_POSTULATE-Einträgen behalte ich nur C015 (Sättigung als zusätzliches Auswahlprinzip - echte gesetzte Annahme) und C050 (FLRW-Metrik, art PHYSICAL_ASSUMPTION) bei; die 17 übrigen sind Abgrenzungs-, Einordnungs- und Deutungsaussagen und erhalten status_mathematik NOT_APPLICABLE (bei art INTERPRETATION zulässig).",
+  "C014, C019, C038, C039 wurden als NUMERICAL_ONLY belassen: Die Aussagen betreffen je genau einen konkreten Fall (endlich viele Fälle), der Beleg des Auditors ist transparent über die fehlende vorgeführte Rechnung; eine Korrektur zu OPEN wäre eine Abwägung zwischen benachbarten nicht-bewiesenen Statuswerten, nicht ein klarer Fehler.",
+  "Die Korrektur von C052 (OPEN) schwächt die Belegformulierung von C054 (analytisch getragen); der CONDITIONAL-Status von C054 bleibt davon unberührt. saetze_gezaehlt = 31 (17 THEOREM, 3 LEMMA, 5 COROLLARY, 6 CLAIM) selbst nachgezählt und bestätigt."
+ ]
+}

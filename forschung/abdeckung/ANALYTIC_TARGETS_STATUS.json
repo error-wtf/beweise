@@ -1,0 +1,295 @@
+{
+ "stand_vom": "2026-12-10T13:27:09Z",
+ "replay": "belege/replay-20261210",
+ "zahlen": {
+  "ziele": 9,
+  "formal_geschlossen": 0
+ },
+ "ziele": [
+  {
+   "id": "T01",
+   "name": "FlatThresholdTarget",
+   "zertifikat": "flat_threshold_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 13,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Es gibt eine kritische Ladung Qc > 0 und einen Infimumszeugen e des flachen Funktionals für jede Ladung Q: für Q ≤ Qc ist e(Q) = m·Q, für Q > Qc liegt es streng darunter; unterhalb der Schwelle gibt es keinen Minimierer, ab der Schwelle (einschließlich des kritischen Punkts) einen.",
+   "dossier": "Abschnitte 1, 2, 4, 5, 6, 7",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 143,
+   "zieltyp_quelltext": "def FlatThresholdTarget (p : Parameters) : Prop :=\n  ∃ Qc > 0, ∃ e : ℝ → ℝ,\n    (∀ Q > 0, SSZPaper.InfimumWitness (flatFunctional p Q) (e Q)) ∧\n    (∀ Q, 0 < Q → Q ≤ Qc → e Q=p.m*Q) ∧\n    (∀ Q, Qc < Q → e Q<p.m*Q) ∧\n    (∀ Q, 0 < Q → Q < Qc →\n      ¬ ∃ f, SSZPaper.GlobalMinimum (flatFunctional p Q) f) ∧\n    (∀ Q, Qc ≤ Q → ∃ f, SSZPaper.GlobalMinimum (flatFunctional p Q) f)",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:13:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T02",
+   "name": "UnboundedGravityCollapseTarget",
+   "zertifikat": "unbounded_gravity_collapse_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 15,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Für das Gravitationsfunktional (ohne Deckel) ist für jede Ladung Q > 0 die Null Infimumszeuge, und es existiert kein Minimierer: Kollaps.",
+   "dossier": "Abschnitte 1, 3",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 152,
+   "zieltyp_quelltext": "def UnboundedGravityCollapseTarget (p : Parameters) : Prop :=\n  ∀ Q > 0,\n    SSZPaper.InfimumWitness (gravityFunctional p Q) 0 ∧\n      ¬ ∃ u, SSZPaper.GlobalMinimum (gravityFunctional p Q) u",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:15:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T03",
+   "name": "CappedGravityExistenceTarget",
+   "zertifikat": "capped_gravity_existence_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 16,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Mit Deckel cap > 0 gibt es für jede Ladung Q > 0 einen Infimum e zwischen m*·exp(−cap)·Q und m·Q und dazu einen Minimierer.",
+   "dossier": "Abschnitte 1, 2, 4, 5, 6",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 157,
+   "zieltyp_quelltext": "def CappedGravityExistenceTarget (p : Parameters) : Prop :=\n  ∀ cap > 0, ∀ Q > 0, ∃ e : ℝ,\n    SSZPaper.InfimumWitness (capFunctional p cap Q) e ∧\n    mstar p*Real.exp (-cap)*Q ≤ e ∧ e < p.m*Q ∧\n    ∃ u, SSZPaper.GlobalMinimum (capFunctional p cap Q) u",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:16:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T04",
+   "name": "FlatCompactnessTarget",
+   "zertifikat": "flat_compactness_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 14,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Für das flache Funktional trägt jede Minimierungsfolge zu e < m·Q eine Teilfolge, die nach Verschiebung gegen einen Minimierer konvergiert (Abstand im H¹-Sinn).",
+   "dossier": "Abschnitte 1, 4, 5, 6",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 197,
+   "zieltyp_quelltext": "def FlatCompactnessTarget (p : Parameters) : Prop :=\n  ∀ Q > 0, ∀ e < p.m*Q, ∀ seq : ℕ → FlatDomain p,\n    MinimizingSequence (flatFunctional p Q) e seq →\n    ∃ (f : FlatDomain p) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (flatFunctional p Q) f ∧\n      Filter.Tendsto\n        (fun n => matterDistanceSq (seq (index n)).1 f.1 (shift n))\n        Filter.atTop (nhds 0)",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:14:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T05",
+   "name": "CapCompactnessTarget",
+   "zertifikat": "cap_compactness_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 17,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Für das gedeckelte Funktional trägt jede Minimierungsfolge eine Teilfolge, die nach Verschiebung gegen einen Minimierer konvergiert (Materie und Feld).",
+   "dossier": "Abschnitte 4, 5, 6",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 206,
+   "zieltyp_quelltext": "def CapCompactnessTarget (p : Parameters) : Prop :=\n  ∀ cap > 0, ∀ Q > 0, ∀ e : ℝ, ∀ seq : ℕ → CapDomain p cap,\n    MinimizingSequence (capFunctional p cap Q) e seq →\n    ∃ (u : CapDomain p cap) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (capFunctional p cap Q) u ∧\n      Filter.Tendsto (fun n =>\n        matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) +\n        fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n))\n        Filter.atTop (nhds 0)",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:17:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T06",
+   "name": "QuarticPositiveInfimumTarget",
+   "zertifikat": "quartic_positive_infimum_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 18,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Für das quartische (quartisch regularisierte) Funktional ist das Infimum für jede Ladung Q > 0 positiv.",
+   "dossier": "Abschnitte 1, 8",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 163,
+   "zieltyp_quelltext": "def QuarticPositiveInfimumTarget (p : Parameters) : Prop :=\n  ∀ Q > 0, ∃ e > 0,\n    SSZPaper.InfimumWitness (quarticFunctional p Q) e",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:18:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T07",
+   "name": "QuarticSmallChargeTarget",
+   "zertifikat": "quartic_small_charge_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 19,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Für hinreichend kleine Ladung ist das Infimum des quartischen Funktionals positiv, liegt unter m·Q und wird angenommen.",
+   "dossier": "Abschnitte 1, 2, 4, 5, 6, 8",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 167,
+   "zieltyp_quelltext": "def QuarticSmallChargeTarget (p : Parameters) : Prop :=\n  ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 →\n    ∃ e, SSZPaper.InfimumWitness (quarticFunctional p Q) e ∧\n    0 < e ∧ e < p.m*Q ∧\n    ∃ u, SSZPaper.GlobalMinimum (quarticFunctional p Q) u",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:19:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T08",
+   "name": "QuarticCompactnessTarget",
+   "zertifikat": "quartic_compactness_closed",
+   "modul": "SSZAnalyticTargets",
+   "tor": {
+    "id": "SSZ-GM/SSZExactClosureGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZExactClosureGate.lean",
+    "zeile": 20,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Für hinreichend kleine Ladung trägt jede Minimierungsfolge des quartischen Funktionals eine Teilfolge, die nach Verschiebung gegen einen Minimierer konvergiert, auch gleichmäßig im Feld.",
+   "dossier": "Abschnitte 4, 5, 6, 8",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zeile": 216,
+   "zieltyp_quelltext": "def QuarticCompactnessTarget (p : Parameters) : Prop :=\n  ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 → ∀ e : ℝ,\n    ∀ seq : ℕ → QuarticDomain p,\n    MinimizingSequence (quarticFunctional p Q) e seq →\n    ∃ (u : QuarticDomain p) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (quarticFunctional p Q) u ∧\n      Filter.Tendsto (fun n =>\n        matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) +\n        fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n) +\n        fieldDistanceFourth (seq (index n)).1.2 u.1.2 (shift n))\n        Filter.atTop (nhds 0) ∧\n      FieldUniformConvergence (fun n => (seq (index n)).1.2) u.1.2 shift",
+   "quelle_sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_sha256_laut_quittung": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZExactClosureGate.lean:20:8: error"
+   ],
+   "verifikation": "NONE"
+  },
+  {
+   "id": "T09",
+   "name": "FinitePlateauTarget",
+   "zertifikat": "finite_plateau_closed",
+   "modul": "SSZQuarticPlateau",
+   "tor": {
+    "id": "SSZ-GM/SSZPlateauGate",
+    "pfad": "forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean",
+    "zeile": 17,
+    "status": "OFFEN_ERWARTET_ROT",
+    "grund": "Zusatztor der Prüfung vom 10.12.2026, nicht Teil des ursprünglichen Entwurfs. Es fordert mit `#check` die Konstante `finite_plateau_closed` mit dem Zieltyp `∀ p : Parameters, FinitePlateauTarget p` aus `SSZQuarticPlateau.lean`, ohne zusätzliche Prämissen. Das Gesamtmanuskript führt diese Zielproposition seit V5 als neuntes Ziel neben den acht ursprünglichen; ein Beweisdossier gibt es dafür nicht, und das Zertifikat existiert nicht. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "inhalt": "Es gibt eine Plateauenergie E* > 0 und eine Ladung Q* > E*/m sowie einen Infimumszeugen e des quartischen Funktionals: unterhalb Q* liegt e unter E* (mit Minimierer), ab Q* ist e konstant E*, oberhalb eines weiteren Schwellwerts gibt es keinen Minimierer.",
+   "dossier": null,
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Kein Beweisdossier. Die Quelldatei selbst sagt: „Additional target, not a proof or an axiom. Does not replace the original eight analytic targets.“",
+   "abdeckung": "NOT_FORMALIZED",
+   "status_physik": "UNTESTED",
+   "bemerkung": "Seit V5 im Gesamtmanuskript als neunte Zielproposition; bis zum 10.12.2026 in keinem Tor erfasst.",
+   "datei": "forschung/ssz/gesamtmanuskript/SSZQuarticPlateau.lean",
+   "zeile": 210,
+   "zieltyp_quelltext": "def FinitePlateauTarget (p : Parameters) : Prop :=\n  ∃ EStar > 0, ∃ QStar > 0, ∃ e : ℝ → ℝ,\n    (∀ Q > 0, InfimumWitness (quarticFunctional p Q) (e Q)) ∧\n    (EStar / p.m < QStar) ∧\n    (∀ Q, 0 < Q → Q < QStar →\n      e Q < EStar ∧ ∃ u, GlobalMinimum (quarticFunctional p Q) u) ∧\n    (∀ Q, QStar ≤ Q → e Q = EStar) ∧\n    (∀ Q, QStar < Q → ¬ ∃ u, GlobalMinimum (quarticFunctional p Q) u)",
+   "quelle_sha256": "88baa4ab740f6c721b1fcc434c34a569bed2703e7dce7a059210665e7df61e8d",
+   "quelle_sha256_laut_quittung": "88baa4ab740f6c721b1fcc434c34a569bed2703e7dce7a059210665e7df61e8d",
+   "quelle_stimmt_mit_quittung": true,
+   "zertifikat_fehlt_beleg": [
+    "SSZPlateauGate.lean:17:8: error"
+   ],
+   "verifikation": "NONE"
+  }
+ ],
+ "ohne_formale_zieldefinition": [
+  {
+   "name": "kritischer Endpunkttyp",
+   "beleg": "forschung/ssz/gesamtmanuskript/hintergrund/FORMALISIERUNGSREGISTER.md: „Zusätzlich offen“"
+  },
+  {
+   "name": "fundamentale Traversal",
+   "beleg": "dort"
+  },
+  {
+   "name": "kovariante Gravitation",
+   "beleg": "dort"
+  }
+ ],
+ "grenze": "NONE heißt: Das Tor verlangt das Zertifikat, das Torprotokoll zeigt, dass die Konstante nicht existiert. NOT_FORMALIZED bezieht sich auf die Zielproposition selbst. Welche Beweisschritte des Dossiers in Lean vorliegen, ist gesondert je Ziel zu prüfen (Einzeldossiers)."
+}

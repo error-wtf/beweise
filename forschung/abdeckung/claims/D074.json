@@ -1,0 +1,1579 @@
+{
+ "schema_version": 1,
+ "einheit": "D074",
+ "titel": "V20 – Causal Phase Geometry Conservation (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_V20/manuscript.tex",
+  "sha256": "f1d53bc795222e92437ddc19724c9f226ea13e032e5e0499b67e9aeb82b07297"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T11:45:00Z",
+  "bemerkung": "Manuskript (50 Zeilen TeX) vollstaendig gelesen, alle Nachrechnungen eigenstaendig durchgefuehrt; Lean-Quelltext CausalPhase.lean und Typliste SSZ-V20 vollstaendig gelesen."
+ },
+ "claims": [
+  {
+   "id": "D074-C001",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "Zusammenfassung"
+   },
+   "zitat": "Weder physikalische Kausalität noch Raumzeit, Verbindung, Energie oder Gravitation werden aus dem ursprünglichen Zyklus allein hergeleitet.",
+   "aussage": "Abgrenzung der Einheit: V20 behandelt die offenen V19-Bedingungen (Nullheit, Erhaltung); Kontrastschranke mit Sättigung selektiert die V19-Lorentzform; Erhaltungssatz fuer vier unabhaengige Nullstroeme und Austausch-No-Go begrenzen Dynamiken; bedingte konforme Referenzrealisierung verbindet goldene Skalierung mit Strahlungsverduennung; ausdruecklich wird erklaert, dass weder physikalische Kausalitaet noch Raumzeit, Verbindung, Energie oder Gravitation aus dem Zyklus allein hergeleitet werden.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungs- und Geltungsbereichsbehauptung, kein mathematischer Lehrsatz; die positiven Inhalte der Zusammenfassung sind in den Abschnitts-Claims vollstaendig erfasst.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 15; Leitfaden Mathematischer Status: PHYSICAL_POSTULATE = physikalische Annahme; NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat, Fundstelle (Zeile 15) und Art INTERPRETATION stimmen. Aber die Aussage ist eine reine Abgrenzungs- und Geltungsbereichsbehauptung: Es wird nichts über die Physik gesetzt oder angenommen, sie ist also keine physikalische Annahme. Für Satzart INTERPRETATION ist status_mathematik NOT_APPLICABLE vorgesehen; PHYSICAL_POSTULATE (physikalische Annahme) trifft nicht zu. Abdeckung NOT_APPLICABLE bleibt richtig."
+    }
+   ]
+  },
+  {
+   "id": "D074-C002",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 17,
+    "zeile_bis": 17,
+    "marke": "Abschnitt 1, Satz 1"
+   },
+   "zitat": "Sei $E=\\mathbb R^4$, $J=\\one\\one^T$, $G=4I/3-J/3$ wie in V17--V19. Für $x_i\\ge0$ setze $s=\\sum_i x_i$.",
+   "aussage": "Definitionen: E=R^4; J=11^T (Spaltenvektor 1 mal sein Transponiertes); G=(4/3)I-(1/3)J wie in V17-V19; fuer x_i>=0 setze s=Summe der x_i.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definiert Objekte; kein Beweis noetig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "G und J als 4x4-Matrizen mit rationalen Eintraegen in Lean definieren; s als Summe; kein Lean-Objekt dieser Gruppe existiert."
+  },
+  {
+   "id": "D074-C003",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 18,
+    "zeile_bis": 18,
+    "marke": "Abschnitt 1, Doppelungleichung"
+   },
+   "zitat": "0\\le x^TGx=\\frac43\\sum_i x_i^2-\\frac13s^2\\le s^2.",
+   "aussage": "Fuer alle x in R^4 mit x_i>=0 gilt 0<=x^TGx=(4/3)Summe x_i^2-(1/3)s^2<=s^2 (untere und obere Kontrastschranke samt Mitteldarstellung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die obere Schranke folgt mechanisch aus der Identitaet in Zeile 19 (x^TGx=s^2-(8/3)Summe_{i<j}x_ix_j<=s^2 fuer x_i>=0; nachgerechnet). Fuer die untere Schranke 0<=x^TGx enthaelt das Manuskript keine Herleitung; sie benoetigt s^2<=4*Summe x_i^2 (Cauchy-Schwarz), das nicht einmal benannt wird. Ich habe beide Seiten nachgerechnet (beide gelten), aber eine hingesetzte Doppelungleichung ohne ausgefuehrte Schritte ist nach Leitfaden nicht PROVEN_ANALYTIC.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.positive_contrast",
+     "beziehung": "PART",
+     "erklaerung": "positive_contrast beweist a^2+b^2+c^2+d^2<=(a+b+c+d)^2 fuer nichtnegative reelle Zahlen; mit der im Manuskript angegebenen Mitteldarstellung ist das genau die obere Schranke x^TGx<=s^2. Die untere Schranke 0<=x^TGx und die Mittelgleichheit fehlen in Lean; der Lean-Satz deckt nur einen Bestandteil der Doppelungleichung."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Matrizen G,J definieren; die untere Schranke ueber s^2<=4*Summe x_i^2 (Cauchy-Schwarz) beweisen; die ganze Kette fuer x^TGx als Satz ueber Vektoren aussprechen, nicht nur ueber vier Skalare.",
+   "haengt_ab": [
+    "D074-C002"
+   ]
+  },
+  {
+   "id": "D074-C004",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Gleichheitsfaelle"
+   },
+   "zitat": "Die untere Schranke ist Gleichheit genau bei gleichen Anteilen; die obere genau bei höchstens einem nichtverschwindenden Anteil",
+   "aussage": "Gleichheitsfaelle der Schranken fuer x_i>=0: untere Schranke (x^TGx=0) genau bei gleichen Anteilen (x_0=...=x_3); obere Schranke (x^TGx=s^2) genau bei hoechstens einem nichtverschwindenden Anteil.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der obere Gleichheitsfall folgt aus der Identitaet C005 (Summe_{i<j}x_ix_j=0 genau wenn hoechstens eine Komponente ungleich 0, fuer x_i>=0; nachgerechnet). Der untere Gleichheitsfall benoetigt die Gleichheitsbedingung von s^2<=4*Summe x_i^2 (Cauchy-Schwarz-Gleichheit bei gleichen Anteilen), die das Manuskript weder benennt noch ausfuehrt. Nachgerechnet: beide Charakterisierungen sind wahr; die Herleitung ist im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Gleichheitsfallanalyse formalisieren: oberer Fall aus Summe_{i<j}x_ix_j=0, unterer Fall aus Cauchy-Schwarz-Gleichheit; Quantoren ueber Gleichheitsfaelle sind in der Lean-Gruppe nicht vorhanden.",
+   "haengt_ab": [
+    "D074-C003",
+    "D074-C005"
+   ]
+  },
+  {
+   "id": "D074-C005",
+   "art": "LEMMA",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Identität (denn-Satz)"
+   },
+   "zitat": "denn $s^2-\\sum x_i^2=2\\sum_{i<j}x_ix_j$",
+   "aussage": "Algebraische Identitaet s^2-Summe_i x_i^2=2*Summe_{i<j}x_ix_j (als Begruendung der Gleichheitsfaelle angegeben).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Identitaet ist die binomische Entwicklung s^2=(Summe x_i)^2=Summe x_i^2+2*Summe_{i<j}x_ix_j; alle Groessen sind benannt, die Umformung ist vollstaendig nachvollziehbar und nachgerechnet (gueltig fuer alle reellen x_i).",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.contrast_identity",
+     "beziehung": "EXACT",
+     "erklaerung": "Der Lean-Satz (4/3)*(a^2+b^2+c^2+d^2)-(4/3)*(a+b+c+d)^2=-(8/3)*(ab+ac+ad+bc+bd+cd) ist mit -3/4 multipliziert und umgeformt exakt die Manuskriptidentitaet s^2-Summe x_i^2=2*Summe_{i<j}x_ix_j; gleiche Staerke (unbedingte Identitaet ueber R), gleicher Inhalt, dieselben Objekte (s=a+b+c+d, Paarsumme). Kernel-geprueft im strikten Replay."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 19; Leitfaden: Ein folgt/daher/denn ohne ausgeführte Schritte ist keine Herleitung; eine Behauptung ohne Beweis ist nie PROVEN_ANALYTIC",
+     "grund": "Zitat (denn-Klausel), Fundstelle und Art stimmen; die EXACT-Zuordnung bestätige ich selbst: SSZV20.contrast_identity mit -3/4 multipliziert ergibt exakt die Manuskriptidentität s^2 - Summe x_i^2 = 2 Summe_{i<j} x_i x_j; unbedingte Identität über R, dieselben Objekte (s=a+b+c+d, Paarprodukte) stehen im Lean-Satz wörtlich. Aber der mathematische Status ist zu günstig: Das Manuskript stellt die Identität in einer denn-Klausel ohne jeden Herleitungsschritt hin. Eine hingesetzte Gleichung ohne ausgeführte Schritte ist nach Leitfaden keine Herleitung - genau so bewertet der Auditor selbst C003 (hingesetzte Doppelungleichung ohne Schritte ist nicht PROVEN_ANALYTIC); dieselbe Messlatte ist hier anzulegen. Dass der Prüfer die binomische Entwicklung nachgerechnet hat, gehört in den Beleg und hebt den Status nicht. OPEN. Die Abdeckung FULLY_FORMALIZED bleibt zulässig, weil die Achsen getrennt sind: Lean beweist die Aussage exakt und schließt damit eine Lücke des Manuskripts."
+    }
+   ]
+  },
+  {
+   "id": "D074-C006",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Kontrastmaximum"
+   },
+   "zitat": "Für $s=1$ ist der Kontrastmaximalwert eins.",
+   "aussage": "Fuer s=1 betraegt der Kontrastmaximalwert von x^TGx auf dem positiven Labelbereich genau 1.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Maximalwert <=1 folgt aus der oberen Schranke (C003), die Erreichung bei reinem Label (x^TGx=s^2=1) wird nicht ausgefuehrt, sondern nur ueber den oberen Gleichheitsfall (C004) nahegelegt. Nachgerechnet: gilt; keine ausgefuehrten Schritte im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Optimierungsaussage ueber {x_i>=0, s=1} (sup=1 mit Erreichung) formalisieren; die Lean-Gruppe enthaelt weder die Normalisierung s=1 noch ein sup/maximum.",
+   "haengt_ab": [
+    "D074-C003",
+    "D074-C004"
+   ]
+  },
+  {
+   "id": "D074-C007",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Definition Q_alpha"
+   },
+   "zitat": "Definiere $Q_\\alpha=x^TGx-\\alpha s^2$.",
+   "aussage": "Definition Q_alpha := x^TGx - alpha*s^2 (Familie der Kontrastfunktionale).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definiert ein Objekt; kein Beweis noetig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Q_alpha als Funktion x ↦ x^TGx-alpha*s^2 in Lean definieren; Objekte G,J,s fehlen."
+  },
+  {
+   "id": "D074-C008",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Selektionsaequivalenz"
+   },
+   "zitat": "Nichtpositivität auf dem positiven Labelkegel gilt genau für $\\alpha\\ge1$",
+   "aussage": "Q_alpha<=0 auf dem positiven Labelkegel {x_i>=0} genau dann, wenn alpha>=1.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Hinrichtung (alpha>=1 impliziert Q_alpha<=0) folgt mechanisch aus der oberen Schranke C003. Rueckrichtung (alpha<1 impliziert Q_alpha>0 auf dem Kegel) erfordert die Auswertung an einem reinen Label (Q_alpha(e_i)=1-alpha), die im Manuskript nicht ausgefuehrt wird. Nachgerechnet: wahr; keine ausgefuehrten Schritte.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Quantoren ueber den Kegel {x_i>=0} und ueber alpha: (fuer alle x im Kegel Q_alpha<=0) genau dann wenn alpha>=1; benoetigt C003 und die reine-Label-Auswertung; in der Lean-Gruppe nicht vorhanden.",
+   "haengt_ab": [
+    "D074-C003"
+   ]
+  },
+  {
+   "id": "D074-C009",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 19,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 1, Sättigungsselektion"
+   },
+   "zitat": "zusätzlich Sättigung auf reinen Labels wählt $\\alpha=1$ eindeutig",
+   "aussage": "Zusaetzliche Saettigungsforderung Q_alpha=0 auf reinen Labels (nur eine Komponente ungleich 0) waehlt alpha=1 als einzigen Wert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Q_alpha(pures Label)=(1-alpha)s^2, also alpha=1 - diese Auswertung wird im Manuskript nicht geschrieben; die Eindeutigkeit unter der Nichtpositivitaetsbedingung haengt zudem an der in C008 als unbelegt eingestuften Aequivalenz. Nachgerechnet: wahr.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.sharp_selector",
+     "beziehung": "PART",
+     "erklaerung": "sharp_selector beweist nur den trivialen Schluss (1-alpha=0) impliziert alpha=1 - den Kern der Saettigungsbedingung; die Auswertung der Saettigung auf reinen Labels und die Eindeutigkeitsaussage im Kegelkontext fehlen."
+    },
+    {
+     "name": "SSZV20.pure_null",
+     "beziehung": "PART",
+     "erklaerung": "pure_null ((4/3)a^2-(4/3)a^2=0) ist die entfaltete Instanz Q_1=0 auf einem reinen Label (Summe x_i^2=s^2=a^2) und belegt den Saettigungswert, nicht den Auswahlsatz."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Saettigungspraedikat auf reinen Labels definieren und die Eindeutigkeit alpha=1 unter Nichtpositivitaet plus Saettigung als Satz aussprechen; Lean hat nur den trivialen Schluss und die reine-Label-Instanz.",
+   "haengt_ab": [
+    "D074-C007",
+    "D074-C008"
+   ]
+  },
+  {
+   "id": "D074-C010",
+   "art": "LEMMA",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 1, Q_1-Identität"
+   },
+   "zitat": "Q_1=-\\frac83\\sum_{i<j}x_ix_j",
+   "aussage": "Fuer den ausgewaehlten Wert alpha=1 gilt Q_1=-(8/3)*Summe_{i<j}x_ix_j.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Q_1 ist als x^TGx-s^2 definiert (Zeile 19) und x^TGx=(4/3)Summe x_i^2-(1/3)s^2 steht in Zeile 18; mit der Identitaet C005 ergibt die Substitution Q_1=(4/3)(Summe x_i^2-s^2)=-(8/3)Summe_{i<j}x_ix_j. Rein algebraische Umformung aus angegebenem Material, nachgerechnet.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.contrast_identity",
+     "beziehung": "EXACT",
+     "erklaerung": "Mit Q_1=x^TGx-s^2 (Manuskriptdefinition) und x^TGx=(4/3)Summe x_i^2-(1/3)s^2 (Zeile 18) ist Q_1=(4/3)Summe x_i^2-(4/3)s^2 - genau die linke Seite des Lean-Satzes; die behauptete Gleichung Q_1=-(8/3)Summe_{i<j}x_ix_j ist inhaltlich derselbe, gleich starke Satz (gueltig fuer alle reellen Komponenten, also mindestens so stark wie die Manuskriptfassung). Kernel-geprueft."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D074-C005",
+    "D074-C007"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 20; Leitfaden: daher ohne ausgeführte Schritte ist keine Herleitung; Achsen sind getrennt, FULLY_FORMALIZED bei OPEN zulässig",
+     "grund": "Zitat, Fundstelle und Art stimmen; die EXACT-Zuordnung bestätige ich: Mit den Manuskriptdefinitionen (Zeile 19: Q_alpha = x^T G x - alpha s^2; Zeile 18: x^T G x = (4/3) Summe x_i^2 - (1/3) s^2) ist Q_1 genau die linke Seite von SSZV20.contrast_identity, nämlich (4/3)(a^2+b^2+c^2+d^2) - (4/3)(a+b+c+d)^2; die behauptete Gleichung Q_1 = -(8/3) Summe_{i<j} x_i x_j ist inhaltlich derselbe, gleich starke, unbedingte Identitätssatz. Keine versteckten Annahmen - nur Definitionsentfaltung aus dem Manuskriptmaterial selbst, nachgerechnet. Aber der Status ist zu günstig: Das Manuskript schreibt nur daher und das Endergebnis; die Kette (Definition Q_1, Mitteldarstellung Zeile 18, Identität C005) wird nirgends ausgeführt. Rein mechanisches Folgen aus Angegebenem ist nach Leitfaden keine Herleitung, und die eigene Nachrechnung des Prüfers hebt den Status nicht. OPEN; die Abdeckung FULLY_FORMALIZED bleibt (das Werkzeug erlaubt OPEN mit exaktem, kernelgeprüftem Satz ausdrücklich: Lean schließt die Lücke des Manuskripts)."
+    }
+   ]
+  },
+  {
+   "id": "D074-C011",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 1, L-Definition"
+   },
+   "zitat": "L=G-J=\\frac43(I-J).\\]",
+   "aussage": "Definition des L-Operators: L:=G-J=(4/3)(I-J).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definiert ein Objekt; die Umformung G-J=(4/3)I-(4/3)J ist trivial.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "L=(4/3)(I-J) als Matrixdefinition in Lean; G,J fehlen."
+  },
+  {
+   "id": "D074-C012",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 1, Spektrum von L"
+   },
+   "zitat": "Die Eigenwerte sind $-4,4/3,4/3,4/3$.",
+   "aussage": "Das Spektrum von L ist -4 (auf der 1-Richtung) und 4/3 (dreifach, auf dem Komplement).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Keine Herleitung im Manuskript; die Spektralrechnung (L=(4/3)(I-J), J=11^T hat Eigenwerte 4,0,0,0) ist nicht ausgefuehrt. Nachgerechnet: die Werte sind korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Spektralaussage ueber die Matrix L=(4/3)(I-J); Eigenwertbegriff der Mathlib vorhanden, aber kein Satz in der Gruppe.",
+   "haengt_ab": [
+    "D074-C011"
+   ]
+  },
+  {
+   "id": "D074-C013",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 1, Abgrenzung"
+   },
+   "zitat": "Das ist eine scharfe algebraische Schranke, keine physikalische Kausalitätsableitung.",
+   "aussage": "Abgrenzung: Die Resultate von Abschnitt 1 sind eine scharfe algebraische Schranke, keine physikalische Kausalitaetsableitung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 21; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION, PHYSICAL_POSTULATE nur für physikalische Annahmen",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzungsaussage (scharfe algebraische Schranke, keine Kausalitätsableitung) ohne Annahmecharakter; NOT_APPLICABLE ist der zutreffende Status."
+    }
+   ]
+  },
+  {
+   "id": "D074-C014",
+   "art": "EXAMPLE",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 1, Beispiel alpha=2"
+   },
+   "zitat": "Insbesondere wäre $\\alpha=2$ ebenfalls nichtpositiv auf dem Labelkegel, ohne Nullheit der Labels.",
+   "aussage": "Beispiel zur Eindeutigkeit: alpha=2 waere ebenfalls nichtpositiv auf dem Labelkegel, gibt aber keine Nullheit der Labels (reine Labels sind fuer alpha=2 nicht null).",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Konkrete Parameterinstanz ohne vorgefuehrte Rechnung. Nachgerechnet: Q_2(pures Label)=1-2=-1 ungleich 0, Nichtpositivitaet auf dem Kegel folgt aus C008; alpha=2 liefert also keine Nullheit. Korrekt, aber Einzelinstanz ohne ausgefuehrte Schritte.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Instanz alpha=2: Nichtpositivitaet auf dem Kegel und Q_2(pures Label)=-1 als konkrete rechnerische Aussagen.",
+   "haengt_ab": [
+    "D074-C008",
+    "D074-C009"
+   ]
+  },
+  {
+   "id": "D074-C015",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 1, Auswahlprinzip"
+   },
+   "zitat": "Die Sättigung ist ein zusätzliches Auswahlprinzip.",
+   "aussage": "Die Saettigungsforderung ist ein zusaetzliches (von der Schranke unabhaengiges) Auswahlprinzip.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Methodische Einordnung, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D074-C016",
+   "art": "NOTATION",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 2, B-Zerlegung"
+   },
+   "zitat": "Mit der V19-Matrix $B$ schreibe $Bx=(s,r)$, $|r|^2=x^TGx$.",
+   "aussage": "Notation: Mit der V19-Matrix B schreibe Bx=(s,r) mit |r|^2=x^TGx (Zerlegung in Skalar- und Raumanteil); B selbst wird hier nicht definiert.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Festlegung der Schreibweise; B ist ein V19-Objekt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D074-C017",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 2, Zukunftskegel"
+   },
+   "zitat": "Der volle Zukunftskegel ist $s\\ge|r|$",
+   "aussage": "Definition des vollen Zukunftskegels: {x : s>=|r|}.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definiert ein Objekt; kein Beweis noetig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Kegel als Mengen in Lean definieren (s>=|r| mit |r|^2=x^TGx); Objekte B,s,r fehlen."
+  },
+  {
+   "id": "D074-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 2, Kegelinklusion"
+   },
+   "zitat": "der positive Labelkegel ist nur ein Teil davon",
+   "aussage": "Der positive Labelkegel {x_i>=0} ist echte Teilmenge des vollen Zukunftskegels {s>=|r|}.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Inklusion folgt definitorisch aus der oberen Schranke C003 (s>=|r| genau wenn s^2>=|r|^2=x^TGx fuer s>=0, da x_i>=0); dieser Schritt wird nicht ausgefuehrt. Echtheit liefert das Gegenbeispiel C019. Nachgerechnet: wahr.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.positive_contrast",
+     "beziehung": "WEAKER",
+     "erklaerung": "Der Lean-Satz beweist die Kernungleichung Summe x_i^2<=s^2, aus der nach Entfalten der Manuskriptdefinitionen (|r|^2=x^TGx=(4/3)Summe x_i^2-(1/3)s^2) die Inklusion folgt; Kegel, B-Zerlegung und |r| kommen in Lean nicht vor, die geometrische Aussage selbst wird nicht beweist - daher nur eine schwaechere Folgerung."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Kegelobjekte und die Inklusionsaussage (echte Teilmenge) formalisieren; Lean liefert nur die zugrundeliegende Ungleichung.",
+   "haengt_ab": [
+    "D074-C003",
+    "D074-C017"
+   ]
+  },
+  {
+   "id": "D074-C019",
+   "art": "EXAMPLE",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 2, Beispielvektor"
+   },
+   "zitat": "Beispielsweise $x=(1,1,1,-1/4)$ erfüllt $s>0$, $Q_1<0$, liegt aber außerhalb des Labelkegels.",
+   "aussage": "Beispiel: x=(1,1,1,-1/4) erfuellt s>0 und Q_1<0, liegt aber ausserhalb des Labelkegels (negative Komponente).",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Konkrete Instanz ohne vorgefuehrte Rechnung. Nachgerechnet: s=11/4>0, Q_1=-(8/3)*9/4=-6<0, x_4=-1/4<0 ausserhalb des positiven Kegels. Korrekt, aber Einzelinstanz.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Konkrete Vektorinstanz mit rationaler Arithmetik (s=11/4, Q_1=-6) in Lean nachrechnen."
+  },
+  {
+   "id": "D074-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 2, Querschnittsgeometrie"
+   },
+   "zitat": "Bei $s=1$ ist der positive Labelquerschnitt ein Tetraeder, der volle Zukunftsquerschnitt eine Kugel.",
+   "aussage": "Geometrie der Querschnitte bei s=1: der positive Labelquerschnitt ist ein Tetraeder (Standard-Simplex), der volle Zukunftsquerschnitt eine Kugel.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Beide Querschnittsformen werden nur behauptet; {x_i>=0, Summe x_i=1} ist der Standard-Simplex (Tetraeder) und {s=1, |r|<=1} die Einheitskugel in r-Koordinaten - nachgerechnet, aber im Manuskript ohne Schritte.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Querschnitte als Mengen definieren und ihre geometrische Gestalt (Simplex/Kugel) formalisieren; keine Geometrieobjekte in der Lean-Gruppe."
+  },
+  {
+   "id": "D074-C021",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 2, Lorentzsymmetrie"
+   },
+   "zitat": "Eine kontinuierliche Lorentzsymmetrie ist keine Folge der vier erlaubten Labels.",
+   "aussage": "Eine kontinuierliche Lorentzsymmetrie ist keine Folge der vier erlaubten Labels (die Labelstruktur ist diskret).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Negative Struktur-/Abgrenzungsaussage ohne Herleitung im Manuskript; keine Vergleichsgroesse benannt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 23; Leitfaden: PHYSICAL_POSTULATE = physikalische Annahme, hier liegt keine vor",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar. Aber die negative Strukturbehauptung (kontinuierliche Lorentzsymmetrie ist keine Folge der vier Labels) nimmt nichts an und postuliert nichts; sie ist eine Abgrenzung ohne Annahmecharakter. PHYSICAL_POSTULATE ist damit verfehlt; NOT_APPLICABLE ist zulässig und zutreffend. status_physik UNTESTED bleibt richtig."
+    }
+   ]
+  },
+  {
+   "id": "D074-C022",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 2, Zyklus A"
+   },
+   "zitat": "Der Zyklus $A$ erhält $L$, aber $\\det A=-1$.",
+   "aussage": "Der V19-Zyklus A erhaelt L, aber det A=-1 (Orientierung umkehrend).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Der Zyklus A wird in diesem Manuskript nicht definiert (V19-Objekt); die Behauptung A erhaelt L sowie det A=-1 koennen hier ohne die V19-Definition weder Schritt fuer Schritt nachvollzogen noch widerlegt werden. Das Manuskript fuehrt keinen Beweis.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "A als Objekt definieren (aus V19 uebernehmen oder hier definieren); ohne Definition nicht formalisierbar.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "UNKLAR",
+     "laut_gegenpruefung_bisher": "UNKLAR",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 24; Leitfaden: OPEN = ohne Beweis behauptet; Beleg des Auditors: Das Manuskript führt keinen Beweis",
+     "grund": "Zitat, Fundstelle und Art CLAIM stimmen; A ist in diesem Manuskript tatsächlich nicht definiert (V19-Objekt). Aber UNKLAR ist der falsche Status: Der mathematische Status fragt, ob das Manuskript beweist, und das ist hier entscheidbar - die Behauptung (A erhält L, det A = -1) wird ohne jeden Beweis hingestellt, wie der Beleg des Auditors selbst konstatiert (Das Manuskript führt keinen Beweis). Ohne Beweis behauptet ist nach Leitfaden OPEN; die fehlende Nachprüfbarkeit ohne die V19-Definition ist ein Belegumstand, kein Statusgrund. Konsistent damit führt der Auditor C026 für denselben Sachverhalt bereits als OPEN."
+    }
+   ]
+  },
+  {
+   "id": "D074-C023",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 2, goldene Entfaltung"
+   },
+   "zitat": "Für die goldene Entfaltung $U=\\ph A$ gilt $U^TLU=\\ph^2L$ und $U^4=\\ph^4 I$.",
+   "aussage": "Fuer die goldene Entfaltung U=phi*A gilt U^T L U = phi^2 * L und U^4 = phi^4 * I.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Unter den V19-Eigenschaften A^T L A = L (im Manuskript behauptet: Der Zyklus A erhaelt L, C022) folgt U^T L U = phi^2 * A^T L A = phi^2 * L; U^4=phi^4*I benoetigt zusaetzlich A^4=I, das in diesem Manuskript nicht genannt wird. Beide Praemissen werden hier nicht bewiesen; bedingte Aussage.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.conformal_scale",
+     "beziehung": "PART",
+     "erklaerung": "conformal_scale (r^2*q-r^2*s^2=r^2*(q-s^2)) ist der Skalarschritt der Konformitaet (Q(rx)=r^2*Q(x)), der der Formel U^T L U = phi^2 L zugrunde liegt; Matrizen U,L, der goldene Schnitt phi und U^4=phi^4*I fehlen in Lean."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Matrixversion: U=phi*A, U^T L U = phi^2 L und U^4=phi^4*I mit L=(4/3)(I-J); Lean hat nur die Skalarfaktorisierung, Matrizen U und L fehlen.",
+   "haengt_ab": [
+    "D074-C022"
+   ]
+  },
+  {
+   "id": "D074-C024",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 2, Erhaltung unter U"
+   },
+   "zitat": "Somit bleiben Nullheit und Kegel erhalten, nicht aber das normierte Intervall.",
+   "aussage": "Folgerung: U erhaelt Nullheit und Kegel, nicht aber das normierte Intervall (s=1-Querschnitt).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Folgt nur, wenn C023 gilt (U^T L U = phi^2 L erhaelt Nullbereich und Kegel); das normierte Intervall wird wegen phi nicht gleich +/-1 nicht erhalten (nachgerechnet). Die Bedingung (Eigenschaften von U/A) ist im Manuskript genannt, aber nicht bewiesen.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.conformal_scale",
+     "beziehung": "PART",
+     "erklaerung": "Der Skalarsatz belegt nur den Faktorisierungsschritt, der einer Erhaltungsaussage ueber Matrizen zugrunde laege; die Erhaltung selbst und die Intervall-Nichterhaltung fehlen."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Erhaltung von Nullheit und Kegel unter U als Matrixsatz; Intervall-Nichterhaltung als Gegenbeispiel (Skalierung phi nicht gleich +/-1).",
+   "haengt_ab": [
+    "D074-C023"
+   ]
+  },
+  {
+   "id": "D074-C025",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 2, Einordnung von U"
+   },
+   "zitat": "$U$ ist eine konforme Labelabbildung, kein Lorentzboost.",
+   "aussage": "Einordnung: U ist eine konforme Labelabbildung, kein Lorentzboost.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Klassifizierende Einordnung, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 24; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar (klassifizierende Einordnung). Aber die Einordnung setzt keine physikalische Annahme; NOT_APPLICABLE ist der zutreffende Status."
+    }
+   ]
+  },
+  {
+   "id": "D074-C026",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 2, alpha-Unabhaengigkeit"
+   },
+   "zitat": "Die Skalierung allein wählt $\\alpha$ nicht: $A^T(G-\\alpha J)A=G-\\alpha J$ für jedes $\\alpha$.",
+   "aussage": "Die Skalierung allein waehlt alpha nicht: A^T(G-alpha*J)A = G-alpha*J fuer jedes alpha.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Fuer die For-each-alpha-Invarianz braeuchte es A^T G A = G und A^T J A = J einzeln; im Manuskript wird nur A erhaelt L behauptet, was allein nicht ausreicht (nachgerechnet: A^T(G-alpha J)A = A^T G A - alpha A^T J A). Die nötigen Voraussetzungen sind in diesem Manuskript nicht einmal genannt (V19-Objekt); keine Herleitung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Invarianz A^T(G-alpha*J)A=G-alpha*J fuer quantifiziertes alpha; benoetigt die hier nicht genannten V19-Eigenschaften von A (Erhaltung von G und J einzeln)."
+  },
+  {
+   "id": "D074-C027",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 2, Abgrenzung Dauer/c"
+   },
+   "zitat": "Weder physikalische Dauer noch Lichtgeschwindigkeit folgen daraus.",
+   "aussage": "Abgrenzung: Weder physikalische Dauer noch Lichtgeschwindigkeit folgen aus der goldenen Skalierung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 24; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (weder Dauer noch Lichtgeschwindigkeit folgen daraus) ohne Annahmecharakter; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C028",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Setup und T-Definition"
+   },
+   "zitat": "In einer \\emph{vorgegebenen} Lorentzgeometrie seien $k_i$ vier linear unabhängige zukünftige Nullvektorfelder und $w_i\\ge0$. Definiere $T^{\\mu\\nu}=\\sum_i w_i k_i^\\mu k_i^\\nu$.",
+   "aussage": "Setup und Definition: In vorgegebener Lorentzgeometrie seien k_i (i=0..3) vier linear unabhaengige zukuenftige Nullvektorfelder, w_i>=0; T^{mu nu} := Summe_i w_i k_i^mu k_i^nu.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definiert den Spannungstensor; Setup mit Voraussetzungen (lineare Unabhaengigkeit, Zukunftslage), die nicht beweisbeduerftig angemahnt, sondern gefordert werden.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "T als Tensor ueber Vektorfeldern bzw. als Matrixausdruck definieren; die Lean-Gruppe hat keine Feldtheorie-Objekte (Vektorfelder, Metrik, Nullfelder)."
+  },
+  {
+   "id": "D074-C029",
+   "art": "LEMMA",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 3, Produktregel-Zerlegung"
+   },
+   "zitat": "\\nabla_\\mu T^{\\mu\\nu}=\\sum_i k_i^\\nu D_i+\\sum_i w_i a_i^\\nu,\\quad D_i=\\nabla_\\mu(w_i k_i^\\mu),\\quad a_i^\\nu=k_i^\\mu\\nabla_\\mu k_i^\\nu.",
+   "aussage": "Produktregel-Zerlegung: nabla_mu T^{mu nu} = Summe_i k_i^nu D_i + Summe_i w_i a_i^nu mit D_i=nabla_mu(w_i k_i^mu) und a_i^nu=k_i^mu nabla_mu k_i^nu.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die Zerlegung ist vollstaendig angegeben und termweise genau die Leibniz-Regel nabla_mu(w_i k_i^mu k_i^nu) = [nabla_mu(w_i k_i^mu)] k_i^nu + w_i k_i^mu nabla_mu k_i^nu; Schritt fuer Schritt nachvollzogen und nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Kovariante Ableitung auf Lorentzmannigfaltigkeit, Tensorfelder und Produktregel in Lean; erhebliche fehlende Infrastruktur (keine Geometrie in der Gruppe).",
+   "haengt_ab": [
+    "D074-C028"
+   ]
+  },
+  {
+   "id": "D074-C030",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Erhaltungsaequivalenz"
+   },
+   "zitat": "Sind alle $a_i=0$ (affin geodätische Ströme), dann ist $\\nabla T=0$ \\emph{genau dann}, wenn jedes $D_i=0$, da die Spaltenmatrix $K=(k_0,\\ldots,k_3)$ invertierbar ist.",
+   "aussage": "Sind alle a_i=0 (affin geodaetische Stroeme), dann gilt nabla T=0 genau dann, wenn jedes D_i=0; Begruendung: die Spaltenmatrix K=(k_0,...,k_3) ist invertierbar.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Mit a_i=0 reduziert sich die angegebene Zerlegung (C029) zu nabla_mu T^{mu nu}=Summe k_i^nu D_i; nabla T=0 ist die Vektorgleichheit K*D=0, und aus der im Setup (C028) geforderten linearen Unabhaengigkeit der vier k_i folgt K invertierbar, also D=0; die Umkehrrichtung ist trivial. Alle Schritte benannt und nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Aequivalenz ueber Tensorfelder und invertierbare Spaltenmatrix K; benoetigt die Infrastruktur von C028/C029.",
+   "haengt_ab": [
+    "D074-C029"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 28; Leitfaden: da-Grund ohne ausgeführte Schritte ist keine Herleitung",
+     "grund": "Zitat, Fundstelle und Art stimmen. Der Status ist zu günstig: Das Manuskript nennt nur die Behauptung und den Grund (da die Spaltenmatrix K invertierbar ist). Die Reduktion der Zerlegung C029 auf nabla T = K D, der Schluss invertierbar impliziert trivialen Kern und die Umkehrrichtung werden nicht ausgeführt. Ein zitierter Grund ohne ausgeführte Schritte ist nach Leitfaden keine Herleitung; die Nachrechnung des Prüfers hebt den Status nicht. Die nötige Prämisse (K invertierbar) folgt zwar aus der im Setup (C028) geforderten linearen Unabhängigkeit, wird aber selbst nicht hergeleitet; das Fehlende sind Beweisschritte, keine ungenannten Voraussetzungen - daher OPEN, nicht CONDITIONAL."
+    }
+   ]
+  },
+  {
+   "id": "D074-C031",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Bedingung bei Beschleunigung"
+   },
+   "zitat": "Bei nichtverschwindenden Beschleunigungen lautet die notwendige und hinreichende Bedingung $D=-K^{-1}\\sum_i w_i a_i$.",
+   "aussage": "Bei nichtverschwindenden Beschleunigungen ist D=-(K^{-1})Summe_i w_i a_i notwendig und hinreichend fuer nabla T=0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Aus der Zerlegung C029 ist nabla T=0 aequivalent zu K*D + Summe w_i a_i = 0; Aufloesen des linearen Systems mit invertierbarem K (aus der linearen Unabhaengigkeit, C028) liefert D=-(K^{-1})Summe w_i a_i. Notwendigkeit und Hinreichung nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Lineare Aufloesung mit K^{-1} auf Tensorstufe; benoetigt C028/C029-Infrastruktur.",
+   "haengt_ab": [
+    "D074-C029",
+    "D074-C030"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 28; Leitfaden: Behauptung ohne ausgeführte Schritte ist OPEN",
+     "grund": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Das Manuskript stellt nur das Endergebnis hin (die Bedingungsformel mit K^{-1}); die Auflösung des linearen Systems K D + Summe w_i a_i = 0 (aus der Zerlegung C029) zu D = -K^{-1} Summe w_i a_i wird nicht ausgeführt. Notwendigkeit und Hinreichung stehen als Behauptung da. OPEN statt PROVEN_ANALYTIC."
+    }
+   ]
+  },
+  {
+   "id": "D074-C032",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 3, Abgrenzung"
+   },
+   "zitat": "Diese ist keine Bewegungsgleichung für die $k_i$.",
+   "aussage": "Abgrenzung: Die Bedingung D=-(K^{-1})Summe w_i a_i ist keine Bewegungsgleichung fuer die k_i.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 28; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (keine Bewegungsgleichung für die k_i) ohne Annahmecharakter; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C033",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Austauschmodell"
+   },
+   "zitat": "Für einen punktlokalen Austausch bei festem Nullrahmen gilt $\\Delta p=K\\Delta w$.",
+   "aussage": "Modelldefinition: punktlokaler Austausch bei festem Nullrahmen mit Delta p = K Delta w.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definiert das Austauschmodell (Impuls als K*w, Austausch als Gewichtsvektor-Aenderung); kein Beweis noetig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Austauschmodell (Delta p, Delta w, fester Nullrahmen, Matrix K) als Objekte definieren."
+  },
+  {
+   "id": "D074-C034",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Austausch-No-Go"
+   },
+   "zitat": "Vierimpulserhaltung erzwingt $\\Delta w=0$.",
+   "aussage": "No-Go: Vierimpulserhaltung (Delta p=0) erzwingt bei festem Nullrahmen Delta w=0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Delta p=0 und Delta p=K Delta w geben K Delta w=0; K ist als Matrix linear unabhaengiger Spalten (C028) invertierbar, also Delta w=0. Kurz, aber vollstaendig benannt und nachgerechnet.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.fixed_basis_no_exchange",
+     "beziehung": "PART",
+     "erklaerung": "Der Lean-Satz ist der abstrakte Injektivitaetsschluss (K x = K y impliziert x = y) - genau der Kuerzungsschritt des No-Gos; Vierimpuls, Nullrahmen-Matrix und Erhaltungspraemissen fehlen in Lean."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "No-Go als Satz: Delta p=0 und Delta p=K Delta w implizieren Delta w=0 mit konkret invertierbarem K (Matrix der Nullfelder); Lean liefert nur den abstrakten Injektivitaetsschluss.",
+   "haengt_ab": [
+    "D074-C033"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 29; Leitfaden: Behauptung ohne ausgeführte Schritte; Kürzungsschritt wird im Manuskript nicht geführt",
+     "grund": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Der Schluss Delta p = 0 und Delta p = K Delta w geben K Delta w = 0, also Delta w = 0 erfordert die Injektivität von K - sie wird in Zeile 29 weder genannt noch verwendet (erst der Beleg des Auditors ergänzt sie aus C028), und keiner dieser Schritte steht im Manuskript. Vierimpulserhaltung erzwingt Delta w = 0 ist ohne ausgeführte Schritte behauptet. Die PART-Zuordnung zu SSZV20.fixed_basis_no_exchange (abstrakter Injektivitätsschluss) ist richtig und bleibt; PARTIALLY_FORMALIZED bleibt bei OPEN zulässig."
+    }
+   ]
+  },
+  {
+   "id": "D074-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, zyklische Permutation"
+   },
+   "zitat": "Eine zyklische Permutation ungleicher Gewichte konserviert zwar die Summe, im Allgemeinen aber nicht den Impuls.",
+   "aussage": "Eine zyklische Permutation ungleicher Gewichte konserviert die Gewichtssumme, im Allgemeinen aber nicht den Impuls.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptung ohne Rechenweg oder Beispiel; der Summenanteil ist trivial (Permutation), der Impulsanteil (im Allgemeinen nicht) wird nicht ausgefuehrt. Nachgerechnet: zyklische Permutation erhaelt Summe w_i k_i nur bei gleichen Gewichten (Linearunabhaengigkeit).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Permutationsargument ueber Gewichte und Impulssummen mit Linearunabhaengigkeit formalisieren."
+  },
+  {
+   "id": "D074-C036",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Tetraederrelation"
+   },
+   "zitat": "Bei vier gleichgewichteten Richtungen gilt $\\sum n_i=0$; umgekehrt impliziert $\\sum w_i n_i=0$ gleiche Gewichte.",
+   "aussage": "Bei vier gleichgewichteten (tetraedrischen) Richtungen gilt Summe n_i=0; umgekehrt impliziert Summe w_i n_i=0 gleiche Gewichte.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Summe n_i=0 (Tetraedereigenschaft, V19-Objekt) und die Umkehrung (Kern der Richtungen ist span{(1,1,1,1)}) werden ohne Herleitung behauptet; die Umkehrung gilt so nur fuer Tetraederrichtungen (Rang 3 des Richtungsstapels), was nicht ausgefuehrt wird. Nachgerechnet: wahr fuer Tetraederichtung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Tetraederrichtungen n_i als konkrete Vektoren definieren; Kern-Aussage Summe w_i n_i=0 genau bei gleichen Gewichten formalisieren."
+  },
+  {
+   "id": "D074-C037",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Austauschvoraussetzungen"
+   },
+   "zitat": "Nichttrivialer Austausch erfordert zusätzliche Richtungen, Änderung der Richtungen oder einen expliziten weiteren Impulsträger.",
+   "aussage": "Nichttrivialer Austausch erfordert zusaetzliche Richtungen, Aenderung der Richtungen oder einen expliziten weiteren Impulstraeger.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Zusammenfassende Abgrenzung des No-Go-Bereichs, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 29; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar. Aber die zusammenfassende Abgrenzung des No-Go-Bereichs ist eine Deutung des vorangehenden Ergebnisses, keine physikalische Annahme; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C038",
+   "art": "EXAMPLE",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, fünfter Strom"
+   },
+   "zitat": "Beispiel mit einem fünften Strom: Wähle $k_5=(1,-n_0)$; dann $k_5=-(1/2)k_0+(1/2)(k_1+k_2+k_3)$.",
+   "aussage": "Beispiel (fuenfter Strom): k_5=(1,-n_0) genuegt der Zerlegung k_5=-(1/2)k_0+(1/2)(k_1+k_2+k_3).",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Konkrete Instanz ohne vorgefuehrte Rechnung. Nachgerechnet: -(1/2)k_0+(1/2)(k_1+k_2+k_3)=(1,(1/2)(Summe n_i - n_0))=(1,-(1/2)n_0)=k_5 wegen Summe n_i=0 (C036). Die Instanz ist korrekt; eine allgemeine Aussage ist es nicht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Konkrete Vektorrechnung mit rationalen Koordinaten (Instanz) in Lean nachrechnen; benoetigt die Tetraederrichtungen.",
+   "haengt_ab": [
+    "D074-C036"
+   ]
+  },
+  {
+   "id": "D074-C039",
+   "art": "EXAMPLE",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Kernvektor"
+   },
+   "zitat": "Der Austauschvektor $(1,-1,-1,-1,2)$ liegt im Kern der erweiterten Spaltenmatrix.",
+   "aussage": "Der Austauschvektor (1,-1,-1,-1,2) liegt im Kern der erweiterten Spaltenmatrix (k_0,...,k_3,k_5).",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Konkrete Kernmitgliedschaft ohne Rechnung. Nachgerechnet: die Kombination (1/2)k_0-(1/2)(k_1+k_2+k_3)+k_5=0 ist das Doppelte des Vektors (1,-1,-1,-1,2) und folgt aus C038. Korrekt; Einzelinstanz.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Kernmitgliedschaft einer konkreten 5-Vektor-Kombination in Lean nachrechnen.",
+   "haengt_ab": [
+    "D074-C038"
+   ]
+  },
+  {
+   "id": "D074-C040",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Positivitaet"
+   },
+   "zitat": "Kleine Änderungen um strikt positive Gewichte bleiben positiv.",
+   "aussage": "Kleine Aenderungen um strikt positive Gewichte bleiben positiv (Offenheit des positiven Orthanten).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Triviale Offenheitsaussage ohne Ausfuehrung; nachgerechnet: wahr (positiver Orthant ist offen).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Offenheit des positiven Orthants in Lean (trivial, aber als Aussage auszusprechen)."
+  },
+  {
+   "id": "D074-C041",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 29,
+    "zeile_bis": 29,
+    "marke": "Abschnitt 3, Abgrenzung Reaktionsrate"
+   },
+   "zitat": "Dies beweist nur algebraische Zulässigkeit, keine Reaktionsrate.",
+   "aussage": "Abgrenzung: Der Beispielmechanismus beweist nur algebraische Zulaessigkeit, keine Reaktionsrate.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 29; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (nur algebraische Zulässigkeit, keine Reaktionsrate) ohne Annahmecharakter; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C042",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 4, Transportgleichung"
+   },
+   "zitat": "In Minkowski-Koordinaten ($c=1$) mit konstanten Richtungen $k_i=(1,n_i)$ ergibt sich $\\partial_t w_i+n_i\\cdot\\nabla w_i=0$.",
+   "aussage": "In Minkowski-Koordinaten (c=1) mit konstanten Richtungen k_i=(1,n_i) lautet die freie Transportgleichung (D_i=0) partiell: partial_t w_i + n_i * grad w_i = 0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "In flachen Koordinaten ist D_i=nabla_mu(w_i k_i^mu)=partial_mu(w_i k_i^mu)=partial_t w_i+partial_j(w_i n_i^j); mit konstantem n_i nach der Produktregel partial_t w_i + n_i * grad w_i. Mechanische Substitution aus C029/C028, nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Transportgleichung in Minkowski-Koordinaten; benoetigt partielle Ableitungen/Divergenz in Lean, in der Gruppe nicht vorhanden.",
+   "haengt_ab": [
+    "D074-C029"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 31; Leitfaden: ergibt sich ohne ausgeführte Schritte ist keine Herleitung",
+     "grund": "Zitat, Fundstelle und Art stimmen. Status zu günstig: ergibt sich ist genau der Leitfaden-Fall. Die Entfaltung von D_i in flachen Koordinaten (D_i = partial_mu(w_i k_i^mu) = partial_t w_i + partial_j(w_i n_i^j)) und das Herausziehen des konstanten n_i werden nicht ausgeführt; nur die Transportgleichung steht da. OPEN statt PROVEN_ANALYTIC."
+    }
+   ]
+  },
+  {
+   "id": "D074-C043",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 4, allgemeine Lösung"
+   },
+   "zitat": "Die allgemeine freie Lösung lautet $w_i(t,r)=w_i(0,r-tn_i)$.",
+   "aussage": "Die allgemeine freie Loesung der Transportgleichung ist w_i(t,r)=w_i(0,r-t*n_i).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Behauptung der allgemeinen Loesung (Charakteristikenmethode) wird nicht hergeleitet; weder das Einsetzen noch die Eindeutigkeit bzw. Allgemeinheit werden gezeigt. Nachgerechnet: die Formel loest die Gleichung; die Allgemeinheitsbehauptung bleibt im Manuskript unbegruendet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Charakteristikenloesung und ihre Allgemeinheit (Eindeutigkeit) formalisieren."
+  },
+  {
+   "id": "D074-C044",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 4, statische Dichte"
+   },
+   "zitat": "Wenn alle vier Gewichte überall und jederzeit gleich $u/4$ bleiben, folgt aus der Invertierbarkeit von $K$ sogar $\\partial_t u=0$ und $\\nabla u=0$.",
+   "aussage": "Bleiben alle vier Gewichte ueberall und jederzeit gleich u/4, so folgt aus der Invertierbarkeit von K sogar partial_t u=0 und grad u=0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "w_i=u/4 in die Transportgleichung C042 eingesetzt gibt partial_t u + n_i * grad u = 0 fuer i=0..3, d.h. (1,n_i)·(partial_t u, grad u)=0; vier linear unabhaengige Zeilen (Invertierbarkeit von K, C028) erzwingen (partial_t u, grad u)=0. Alle Schritte benannt und nachgerechnet.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.fixed_basis_no_exchange",
+     "beziehung": "PART",
+     "erklaerung": "Der abstrakte Injektivitaetsschluss entspricht dem Kuerzungsschritt vier unabhaengige Gleichungen erzwingen die triviale Loesung; die Transportgleichung, die Vektornotation und u fehlen in Lean."
+    }
+   ],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Die vier Gleichungen partial_t u + n_i * grad u = 0 als lineares System mit invertierbarem K aussprechen; Lean liefert nur den abstrakten Kuerzungsschluss.",
+   "haengt_ab": [
+    "D074-C042"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 31; Leitfaden: folgt aus ... ohne ausgeführte Schritte ist keine Herleitung",
+     "grund": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Das Manuskript nennt nur die Prämisse (folgt aus der Invertierbarkeit von K). Die vier aus w_i = u/4 und der Transportgleichung entstehenden Gleichungen partial_t u + n_i·grad u = 0 als Zeilen der invertierbaren Matrix und der Kürzungsschluss auf (partial_t u, grad u) = 0 werden nicht dargestellt. OPEN statt PROVEN_ANALYTIC; die PART-Zuordnung zu SSZV20.fixed_basis_no_exchange bleibt richtig, PARTIALLY_FORMALIZED bleibt bei OPEN zulässig."
+    }
+   ]
+  },
+  {
+   "id": "D074-C045",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 4, Deutung"
+   },
+   "zitat": "Räumlich veränderliche gemeinsame Energiedichte ist bei festem Ruhesystem also kein freies erhaltenes Modell.",
+   "aussage": "Deutung: Raeumlich veraenderliche gemeinsame Energiedichte ist bei festem Ruhesystem kein freies erhaltenes Modell.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutung des vorangehenden Theorems (C044), kein eigener Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D074-C044"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 31; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Deutung des vorangehenden Theorems (C044), keine Annahme; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C046",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 4, isotrope Schliessung"
+   },
+   "zitat": "Bei dynamischem normiertem Beobachter $V$ ergibt das isotrope zweite Moment aus V19 $T^{\\mu\\nu}=\\frac43uV^\\mu V^\\nu+\\frac13ug^{\\mu\\nu}$.",
+   "aussage": "Definition: Fuer dynamischen normierten Beobachter V wird das isotrope zweite Moment aus V19 angesetzt, T^{mu nu}=(4/3)u V^mu V^nu + (1/3)u g^{mu nu}.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definiert den Fluidansatz (V19-Referenz); kein Beweis noetig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Tensordefinition des isotropen Moments mit Metrik g und Beobachterfeld V; keine Tensorinfrastruktur in der Lean-Gruppe."
+  },
+  {
+   "id": "D074-C047",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 33,
+    "marke": "Abschnitt 4, Projektionen"
+   },
+   "zitat": "V^\\mu\\partial_\\mu u+\\frac43u\\theta=0,\\qquad 4u a^\\nu=-h^{\\nu\\mu}\\partial_\\mu u.",
+   "aussage": "Mit theta=nabla_mu V^mu, a^nu=V^mu nabla_mu V^nu, h^{mu nu}=g^{mu nu}+V^mu V^nu sind die Projektionen von nabla T=0 fuer den isotropen Spannungstensor: V^mu partial_mu u + (4/3)u theta = 0 und 4u a^nu = -h^{nu mu} partial_mu u (Energie- und Euler-Gleichung des Strahlungsfluids).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Projektionsrechnung (Divergenz von T, Projektion mit V_nu und h^{nu mu}) wird nicht ausgefuehrt; nur das Ergebnis steht da und wird als bekannt zitiert. Nachgerechnet (Standardrechnung): beide Gleichungen sind die korrekten Projektionen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Projektionsrechnung (Divergenz von T, Projektionen mit V und h) in Tensoralgebra; fehlende Infrastruktur.",
+   "haengt_ab": [
+    "D074-C046"
+   ]
+  },
+  {
+   "id": "D074-C048",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 4, Einordnung"
+   },
+   "zitat": "Dies sind die bekannten Strahlungsfluidgleichungen [1]. Sie folgen aus dem angenommenen Erhaltungsgesetz, nicht allein aus dem Vierzyklus.",
+   "aussage": "Einordnung: Die Projektionsgleichungen sind die bekannten Strahlungsfluidgleichungen [1]; sie folgen aus dem angenommenen Erhaltungsgesetz, nicht allein aus dem Vierzyklus.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Einordnung und Geltungsbereich, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: die in [1] (D. Tong, General Relativity, Kap. 4.5.4/4.6) dargestellten Strahlungsfluidgleichungen der etablierten allgemeinen Relativitaetstheorie; Energiegleichung und Euler-Gleichung fuer p=u/3 stimmen in Form und Inhalt mit C047 ueberein.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 34; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Einordnung in die Literatur und Geltungsbereichsaussage (Sie folgen aus dem angenommenen Erhaltungsgesetz, nicht allein aus dem Vierzyklus) - beides ist Abgrenzung/Deutung, keine physikalische Annahme; NOT_APPLICABLE zutreffend. status_physik CONSISTENT mit benannter Vergleichsgröße ([1]) bleibt richtig."
+    }
+   ]
+  },
+  {
+   "id": "D074-C049",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 4, Grenze des Fluidmodells"
+   },
+   "zitat": "Das Fluidmodell garantiert nicht, dass vier einzelne geodätische Ströme die isotrope Schließung dynamisch erhalten.",
+   "aussage": "Das Fluidmodell garantiert nicht, dass vier einzelne geodaetische Stroeme die isotrope Schliessung dynamisch erhalten.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Negative Abgrenzungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 34; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Negative Abgrenzungsaussage ohne Annahmecharakter; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C050",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 5, FLRW-Annahme"
+   },
+   "zitat": "Setze zusätzlich eine räumlich flache FLRW-Metrik $ds^2=-dt^2+a(t)^2d\\mathbf r^2$ voraus, $a(t)>0$.",
+   "aussage": "Physikalische Annahme: Eine raeumlich flache FLRW-Metrik ds^2=-dt^2+a(t)^2 d r^2 mit a(t)>0 wird zusaetzlich vorausgesetzt.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Explizite physikalische Voraussetzung (kein mathematischer Satz); sie wird gesetzt, nicht hergeleitet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "luecke": "FLRW-Metrik als Objekt in Lean definieren; keine Geometrie in der Gruppe.",
+   "beleg_physik": "Vergleichsgroesse: das flache FLRW-Standardmodell der Kosmologie (ds^2=-dt^2+a^2 d r^2) ist genau die in Standardreferenzen ([1] Tong GR, [2] Modern cosmology) verwendete Referenzgeometrie; die Annahme ist dort Standard."
+  },
+  {
+   "id": "D074-C051",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 5, affine Nullfelder"
+   },
+   "zitat": "k_i=(a^{-1},a^{-2}n_i),\\quad \\nabla_{k_i}k_i=0.",
+   "aussage": "Die festen tetraedrischen Einheitsrichtungen geben affine Nullfelder k_i=(a^{-1},a^{-2}n_i) mit nabla_{k_i} k_i=0 in der FLRW-Geometrie.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Christoffelsymbole (Gamma^0_{jk}=a*adot*delta_jk, Gamma^j_{0k}=(adot/a)delta^j_k, Zeile 38) sind angegeben, aber die behauptete exakte Kompensation (heben die Zeitableitungen exakt auf) wird nicht vorgerechnet; die raeumliche Komponente erfordert den symmetrischen Faktor 2 in Gamma^j_{mu nu}k^mu k^nu. Nachgerechnet: (nabla_k k)^0=-(a^-3)adot+(a^-3)adot=0, (nabla_k k)^j=-2(a^-4)adot n^j+2(a^-4)adot n^j=0 - die Behauptung ist wahr, die Ausfuehrung fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Christoffelsymbole und kovariante Ableitung in FLRW in Lean; die Kompensationsrechnung mit symmetrischem Faktor vorrechnen.",
+   "haengt_ab": [
+    "D074-C050",
+    "D074-C064"
+   ],
+   "aenderungen": [
+    {
+     "feld": "haengt_ab",
+     "bisher": [
+      "D074-C050"
+     ],
+     "laut_gegenpruefung_bisher": null,
+     "jetzt": [
+      "D074-C050",
+      "D074-C064"
+     ],
+     "herkunft": "Koordination (ZCode)",
+     "quelle": "gegenpruefung/D074.json, saetze_uebersehen",
+     "grund": "Die Geodätenbehauptung wird im Manuskript durch den Christoffel-Satz von Zeile 38 begründet; der ist selbst unbewiesen."
+    }
+   ]
+  },
+  {
+   "id": "D074-C052",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 5, Divergenz Null"
+   },
+   "zitat": "Für homogene Gewichte $w_i=C_i a^{-2}$ gilt $\\nabla_\\mu(w_i k_i^\\mu)=a^{-3}\\partial_t(a^3w_i/a)=0$.",
+   "aussage": "Fuer homogene Gewichte w_i=C_i a^{-2} gilt nabla_mu(w_i k_i^mu)=a^{-3} partial_t(a^3 w_i / a)=0, also D_i=0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die angegebene Kette enthaelt den entscheidenden Zwischenschritt: nabla_mu(w_i k_i^mu)=a^{-3} partial_t(a^3 w_i/a) ist genau die FLRW-Divergenz mit sqrt|g|=a^3 und V^0=w/a (raeumliche Terme wegen Homogenitaet und konstanter n_i weggefallen); mit w_i=C_i a^{-2} ist a^3 w_i/a = a^2 w_i = C_i zeitlich konstant, also 0. Schritt fuer Schritt nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Divergenzformel in FLRW mit sqrt|g|=a^3 und Homogenitaetsvoraussetzung in Lean; fehlende Geometrie-Infrastruktur.",
+   "haengt_ab": [
+    "D074-C051"
+   ],
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "laut_gegenpruefung_bisher": "PROVEN_ANALYTIC",
+     "jetzt": "OPEN",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 38; Leitfaden: angezeigte Gleichungskette ohne Herleitung der Gleichheiten ist keine ausgeführte Herleitung",
+     "grund": "Zitat, Fundstelle und Art stimmen. Status zu günstig: Die angezeigte Kette enthält zwei nicht ausgeführte Behauptungen. Erstens setzt nabla_mu(w_i k_i^mu) = a^{-3} partial_t(a^3 w_i/a) die FLRW-Divergenzformel mit sqrt|g| = a^3 samt Fortfallen der Raumterme voraus; weder die Formel noch ihre Anwendung auf k_i = (a^{-1}, a^{-2} n_i) steht im Manuskript. Zweitens verlangt das abschließende = 0 die Substitution w_i = C_i a^{-2} (a^3 w_i/a = C_i, zeitlich konstant), die nicht gezeigt wird. Die eigene Schritt-für-Schritt-Nachrechnung des Prüfers ersetzt nach Leitfaden keine Herleitung im Manuskript. OPEN statt PROVEN_ANALYTIC."
+    }
+   ]
+  },
+  {
+   "id": "D074-C053",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 5, Energiedichte"
+   },
+   "zitat": "Gleiche $C_i=u_0/4$ liefern die physikalische Energiedichte $u=u_0a^{-4}$ und $P=u/3$.",
+   "aussage": "Gleiche C_i=u_0/4 liefern die physikalische Energiedichte u=u_0 a^{-4} und P=u/3.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "u=u_0 a^{-4} erfordert die Identifikation u=T^{00}=Summe w_i (k_i^0)^2 (nicht ausgefuehrt), P=u/3 beruht auf der isotropen Schliessung (C046); beide Schritte werden nicht vorgerechnet. Nachgerechnet: Summe (u_0/4)a^{-2}*(a^{-1})^2=u_0 a^{-4}.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "luecke": "u als T^{00}-Auswertung und p=u/3 aus der isotropen Form in Lean; Tensorinfrastruktur fehlt.",
+   "beleg_physik": "Vergleichsgroesse: Strahlungsskalierung rho ∝ a^{-4} und p=rho/3 im etablierten FLRW-Strahlungsfluid der Standardkosmologie ([1],[2]); die behaupteten Groessen stimmen damit ueberein.",
+   "haengt_ab": [
+    "D074-C052",
+    "D074-C046"
+   ]
+  },
+  {
+   "id": "D074-C054",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 5, Vierstrommodell"
+   },
+   "zitat": "Damit ist dies ein explizites Vierstrommodell mit $\\nabla T=0$ in einer vorgegebenen expandierenden Geometrie.",
+   "aussage": "Insgesamt ist dies ein explizites Vierstrommodell mit nabla T=0 in einer vorgegebenen expandierenden Geometrie.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "nabla T=0 folgt aus der Zerlegung C029 nur, wenn D_i=0 (C052, analytisch getragen) und a_i=0 (C051, im Manuskript nur behauptet mit nicht ausgefuehrter Kompensation). Solange die affine Eigenschaft im Manuskript unbelegt bleibt, ist die Modellaussage bedingt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "luecke": "Gesamtkette nabla T = Summe k_i D_i + Summe w_i a_i = 0 unter D_i=0 und a_i=0 in Lean; benoetigt die Tensorinfrastruktur.",
+   "haengt_ab": [
+    "D074-C051",
+    "D074-C052"
+   ]
+  },
+  {
+   "id": "D074-C055",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 5, Einstein-Gleichungen"
+   },
+   "zitat": "Es löst nicht automatisch die Einstein-Gleichungen.",
+   "aussage": "Abgrenzung: Das Vierstrommodell loest nicht automatisch die Einstein-Gleichungen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 38; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Reine Abgrenzung (löst nicht automatisch die Einstein-Gleichungen) ohne Annahmecharakter; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C056",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 39,
+    "zeile_bis": 40,
+    "marke": "Abschnitt 5, goldene Verhältnisse"
+   },
+   "zitat": "u_{n+1}/u_n=\\ph^{-4},\\quad E_{n+1}/E_n=\\ph^{-1},\\quad E_n=u_n V_0a(t_n)^3.",
+   "aussage": "Unter der zusaetzlichen (bedingten) Identifikation a(t_n)=R_n/R_0=phi^n gilt u_{n+1}/u_n=phi^{-4}, E_{n+1}/E_n=phi^{-1} mit E_n=u_n V_0 a(t_n)^3.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Gilt nur unter der im Manuskript ausdruecklich gesetzten, nicht bewiesenen Identifikation a(t_n)=phi^n (und dem Dichteverlauf aus C053). Die Verhaeltnisrechnung selbst ist elementar und nachgerechnet: u_{n+1}/u_n=(a_{n+1}/a_n)^{-4}=phi^{-4}; E_n=u_0 V_0 a_n^{-1}, also E_{n+1}/E_n=phi^{-1}.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.radiation_step",
+     "beziehung": "PART",
+     "erklaerung": "radiation_step (1/(phi*a)^4 = (1/phi^4)*(1/a^4)) ist exakt der Skalierungsschritt von a_{n+1}=phi*a_n zu u_{n+1}=phi^{-4}u_n; die bedingte Identifikation, die Definition E_n=u_n V_0 a_n^3 und die Verhaeltnisformulierung fehlen in Lean."
+    }
+   ],
+   "status_physik": "CONSISTENT",
+   "luecke": "Bedingte Aussage mit Hypothese a_{n+1}=phi*a_n und Definition E_n=u_n V_0 a(t_n)^3 als Satz in Lean; Lean hat nur den Skalarschritt.",
+   "beleg_physik": "Vergleichsgroesse: Standard-Strahlungsskalierung rho ∝ a^{-4}; mit a_{n+1}/a_n=phi folgt das Verhaeltnis phi^{-4}, identisch mit dem etablierten Gesetz - das Manuskript selbst nennt das Ergebnis Standard-Strahlungsskalierung.",
+   "haengt_ab": [
+    "D074-C053"
+   ]
+  },
+  {
+   "id": "D074-C057",
+   "art": "COROLLARY",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 5, Phasenzyklus"
+   },
+   "zitat": "Ein vollständiger Phasenzyklus liefert $u_{n+4}/u_n=\\ph^{-16}$.",
+   "aussage": "Ein vollstaendiger Phasenzyklus (vier Schritte) liefert u_{n+4}/u_n=phi^{-16}.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt durch dieselbe goldene Identifikation wie C056; der Schritt ist die vierfache Wiederholung von phi^{-4} zu phi^{-16} (nachgerechnet), gestuetzt auf die unbewiesene Identifikation.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZV20.radiation_step",
+     "beziehung": "PART",
+     "erklaerung": "Der Lean-Satz liefert nur den Einzelschritt (phi*a)^{-4}=phi^{-4}a^{-4}; die vierfache Zusammensetzung zu phi^{-16} und der Phasenzyklus-Rahmen sind nicht formalisiert."
+    }
+   ],
+   "status_physik": "CONSISTENT",
+   "luecke": "Vierfache Iteration des Skalarschritts zu phi^{-16} plus Zyklusrahmen in Lean; keine Iteration in der Gruppe.",
+   "beleg_physik": "Vergleichsgroesse: Standard-Strahlungsskalierung rho ∝ a^{-4}; phi^{-16}=(a_{n+4}/a_n)^{-4} ist genau die vierfach komponierte etablierte Skalierung.",
+   "haengt_ab": [
+    "D074-C056"
+   ]
+  },
+  {
+   "id": "D074-C058",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 5, Einordnung Skalierung"
+   },
+   "zitat": "Das ist die Standard-Strahlungsskalierung [1,2] unter einer neuen bedingten Identifikation, keine unabhängige SSZ-Vorhersage.",
+   "aussage": "Einordnung: Das Ergebnis ist die Standard-Strahlungsskalierung [1,2] unter einer neuen bedingten Identifikation, keine unabhaengige SSZ-Vorhersage; ein abstraktes R_n ist noch kein kosmologischer Skalenfaktor.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Einordnungs- und Abgrenzungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: etablierte Strahlungsskalierung ([1] Tong GR Kap. 4.5.4/4.6, [2] Modern cosmology); das Manuskript behauptet nur Uebereinstimmung unter neuer Identifikation, keine Abweichung.",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 41; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Einordnungs- und Abgrenzungsaussage (Standard-Strahlungsskalierung unter neuer bedingter Identifikation, keine unabhängige Vorhersage) ohne Annahmecharakter; NOT_APPLICABLE zutreffend. status_physik CONSISTENT bleibt richtig."
+    }
+   ]
+  },
+  {
+   "id": "D074-C059",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 5, Druckarbeit"
+   },
+   "zitat": "Die Energie eines mitbewegten Volumens nimmt durch Druckarbeit ab; dies verletzt die lokale kovariante Erhaltung nicht.",
+   "aussage": "Die Energie eines mitbewegten Volumens nimmt durch Druckarbeit ab; dies verletzt die lokale kovariante Erhaltung nicht.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Physikalische Deutungsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: FLRW-Strahlungsfluid der etablierten Kosmologie: E=u V_0 a^3 ∝ a^{-1} bei rho ∝ a^{-4}, Abnahme via p=u/3 (Druckarbeit), vertraeglich mit nabla_mu T^{mu nu}=0 ([1],[2]).",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 41; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Physikalische Deutungsaussage (Druckarbeit, kovariante Erhaltung) - sie deutet das Ergebnis, nimmt aber nichts als Annahme; NOT_APPLICABLE zutreffend. status_physik CONSISTENT mit benannter Vergleichsgröße bleibt richtig."
+    }
+   ]
+  },
+  {
+   "id": "D074-C060",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 5, Gegenmodell"
+   },
+   "zitat": "Gegenmodell: derselbe Vierzyklus und dieselbe goldene Labelskalierung können mit konstanter Energiedichte in einem flachen stationären Referenzraum kombiniert werden. Ohne physikalische Identifikation legt die goldene Folge keine Energieentwicklung fest.",
+   "aussage": "Gegenmodell: Derselbe Vierzyklus und dieselbe goldene Labelskalierung sind mit konstanter Energiedichte in einem flachen stationaeren Referenzraum kombinierbar; ohne physikalische Identifikation legt die goldene Folge keine Energieentwicklung fest (Nicht-Eindeutigkeit der Energieentwicklung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Existenzbehauptung des Gegenmodells ohne ausgefuehrte Konstruktion. Nachgerechnet: in Minkowski (a=const) mit konstanten homogenen Gewichten gelten D_i=0 und a_i=0, also nabla T=0 bei konstanter Dichte, waehrend derselbe diskrete Zyklus und dieselbe Skalierung auf den Labels wirken - das Gegenmodell ist konstruierbar, aber im Manuskript nicht aufgebaut.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "luecke": "Konstruktion des Gegenmodells explizit aufbauen (stationaere Geometrie, konstante Gewichte, unveraenderte Zyklus-Dynamik) und die Nicht-Eindeutigkeit als Satz formalisieren."
+  },
+  {
+   "id": "D074-C061",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 5, V18-Amplitude"
+   },
+   "zitat": "Ebenso ist die V18-Alternanzamplitude nicht bestimmt.",
+   "aussage": "Abgrenzung: Ebenso ist die V18-Alternanzamplitude nicht bestimmt.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Verweisartige Abgrenzung zu V18, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 42; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Verweisartige Abgrenzung zu V18 ohne Annahmecharakter; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C062",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 44,
+    "zeile_bis": 44,
+    "marke": "Abschnitt 6, Abgrenzungen"
+   },
+   "zitat": "Die scharfe Schranke motiviert die Nullheit, begründet aber keine physikalische Signalgeschwindigkeit. Die Erhaltungsäquivalenz begrenzt die Dynamik, erzeugt jedoch keine Verbindung oder Energie-Normierung.",
+   "aussage": "Abgrenzung: Die scharfe Schranke motiviert die Nullheit, begruendet aber keine physikalische Signalgeschwindigkeit; die Erhaltungsaequivalenz begrenzt die Dynamik, erzeugt jedoch keine Verbindung oder Energie-Normierung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzungs- und Geltungsbereichsaussage, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 44; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION richtig. Abgrenzungs- und Geltungsbereichsaussage ohne Annahmecharakter; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "id": "D074-C063",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 44,
+    "zeile_bis": 44,
+    "marke": "Abschnitt 6, offene Verpflichtung"
+   },
+   "zitat": "Die Referenzlösung setzt die Metrik und affine Geodäten voraus; für SSZ muss ein eigenständiges Transportgesetz aus Phase und Segmentierung folgen.",
+   "aussage": "Offene Verpflichtung: Die Referenzloesung setzt Metrik und affine Geodaeten voraus; fuer SSZ muss ein eigenstaendiges Transportgesetz aus Phase und Segmentierung folgen; ein experimenteller Vergleich braeuchte unabhaengige Kalibrierung, eine vorab definierte Kopplung an Messsignale und eine von Standardphysik unterscheidbare Prognose.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Offene Verpflichtung/Anforderungsliste, kein mathematischer Lehrsatz.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PHYSICAL_POSTULATE",
+     "laut_gegenpruefung_bisher": "PHYSICAL_POSTULATE",
+     "jetzt": "NOT_APPLICABLE",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "Zeile 44; Leitfaden: NOT_APPLICABLE zulässig bei INTERPRETATION",
+     "grund": "Zitat und Fundstelle stimmen; Art INTERPRETATION vertretbar (Anforderungsliste statt Frage). Aber die offene Verpflichtung postuliert nichts über die Physik; NOT_APPLICABLE zutreffend."
+    }
+   ]
+  },
+  {
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 5, Christoffelsymbole"
+   },
+   "zitat": "Denn $\\Gamma^0_{jk}=a\\dot a\\delta_{jk}$ und $\\Gamma^j_{0k}=\\dot a\\delta^j_k/a$ heben die Zeitableitungen exakt auf.",
+   "aussage": "Für die räumlich flache FLRW-Metrik ds² = −dt² + a(t)² d r² sind die Christoffelsymbole Γ⁰_jk = a·ȧ·δ_jk und Γʲ_0k = ȧ·δʲ_k/a; sie heben in ∇_{k_i} k_i für k_i = (a⁻¹, a⁻² n_i) die Zeitableitungen exakt auf. Die Aussage trägt die Geodätenbehauptung D074-C051.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Das Manuskript nennt die Symbole und das Ergebnis, führt aber weder die Berechnung der Symbole aus der Metrik noch die Kompensationsrechnung vor („heben … exakt auf“). Von ZCode nachgerechnet: mit k⁰ = a⁻¹, kʲ = a⁻² n_iʲ, konstantem Einheitsvektor n_i ist die Zeitkomponente von ∇_k k gleich k⁰∂₀k⁰ + Γ⁰_jk kʲkᵏ = −ȧ a⁻³ + ȧ a⁻³ = 0 und die räumliche gleich k⁰∂₀kʲ + 2Γʲ_0k k⁰kᵏ = −2ȧ a⁻⁴ n_iʲ + 2ȧ a⁻⁴ n_iʲ = 0; Γʲ_kl kᵏkˡ = 0. Die Behauptung trifft zu, das Manuskript beweist sie nicht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "luecke": "Keine Geometrie (Metrik, Christoffelsymbole, kovariante Ableitung) in der Lean-Gruppe SSZ-V20.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D074-C050"
+   ],
+   "lean": [],
+   "id": "D074-C064",
+   "aenderungen": [
+    {
+     "feld": "neu angelegt",
+     "bisher": null,
+     "jetzt": "D074-C064",
+     "herkunft": "gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)",
+     "quelle": "{\"zeile_von\": 38, \"zeile_bis\": 38, \"marke\": \"Abschnitt 5, Christoffelsymbole\"}",
+     "grund": "von der Gegenprüfung als übersehen gemeldet"
+    }
+   ]
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 32,
+  "erfassungsregel": "Alle Definitionen, Saetze/Lemmas/Korollare, Fliesstextbehauptungen mit mathematischem Gehalt, Gegenmodelle, Beispiele, Abgrenzungen und physikalischen Annahmen des 50-Zeilen-TeX in Manuskriptreihenfolge; nicht erfasst: Titelkopf, Autorenzeile, Quellenverzeichnis sowie die Verwaltungsangabe Pruefstatus (Zeile 45), die keinen mathematischen Gehalt hat.",
+  "begruendung": "Das Manuskript wurde Zeile fuer Zeile (50 Zeilen inkl. aller Formeln) gelesen; 63 Eintraege in Manuskriptreihenfolge, lueckenlos nummeriert D074-C001 bis D074-C063. Satzarten: 17 THEOREM, 3 LEMMA, 5 COROLLARY, 6 CLAIM = 31 saetze_gezaehlt. Die Zusammenfassung (Zeile 15) wird als Abgrenzungsbehauptung C001 gefuehrt; ihre positiven Inhalte sind vollstaendig in den Abschnitts-Claims enthalten. Alle Schraegsatzaussagen mit mathematischem Gehalt sind als eigene Eintraege erfasst (inklusive der als Beispiele getarnten Instanzen C014, C019, C038, C039). Nachtrag der Koordination: 1 übersehene Aussage(n) aus der Gegenprüfung (gegenpruefung/D074.json (Gegenprüfer, 2026-12-10T14:00:00Z)) als neue Einträge angehängt."
+ },
+ "offene_fragen": [
+  "Der V19-Zyklus A und die Matrix B werden in V20 verwendet, aber nicht definiert; C022 (A erhaelt L, det A=-1) konnte daher nur als UNKLAR registriert werden. Eine Definitionsaufnahme aus V19 wuerde den Status klaeren.",
+  "C051 (affine Nullfelder): Die exakte Kompensation der Zeitableitungen wird behauptet, nicht vorgerechnet; der symmetrische Faktor 2 in Gamma^j_{mu nu} k^mu k^nu ist der kritische, im Manuskript uebergangene Schritt.",
+  "C003 (untere Schranke 0<=x^TGx) und der untere Gleichheitsfall in C004 benoetigen Cauchy-Schwarz (s^2<=4*Summe x_i^2), das im Manuskript weder benannt noch verwendet wird.",
+  "Die Aussage in Zeile 45 (Pruefstatus, Lean-Entwuerfe ohne Kernelzertifikat) ist eine Verwaltungsangabe ohne mathematischen Gehalt und wurde bewusst nicht als Claim erfasst."
+ ]
+}

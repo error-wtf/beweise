@@ -7,9 +7,9 @@ RH- und SSZ-Abfragen betreffen die aufgeführten Deklarationen. Ein Build ohne p
 | Einordnung anhand vorhandener Belege | Dateipfade |
 |---|---:|
 | Kein passender Lauf im erfassten Satz | 171 |
-| Mindestens ein passender Lauf | 260 |
-| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | 235 |
-| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | 4 |
+| Mindestens ein passender Lauf | 263 |
+| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | 236 |
+| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | 6 |
 
 Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spiegel, die separat lesbare ZIP-Variante und die Dateien des strikten Replays ([Prüfstand](../forschung/PRUEFSTAND.md)). Für diese Dateien ist der strikte Replay der maßgebliche Beleg; die älteren Läufe bleiben als Historie sichtbar. Sie zählt **Pfade**, nicht unabhängige Theoreme.
 
@@ -314,6 +314,9 @@ Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spi
 | [eigen/ssz/traversal/traversal_kernel_20261106/lean/TraversalKernel.lean](../eigen/ssz/traversal/traversal_kernel_20261106/lean/TraversalKernel.lean) | [Modulseite](../docs/module/ssz__traversal__traversal_kernel_20261106__lean__TraversalKernel.md) | Kein passender Prüfbeleg |
 | [eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/DynamicTraversal.lean](../eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/DynamicTraversal.lean) | [Modulseite](../docs/module/ssz__traversal__traversal_kernel_v1_20261106__lean__DynamicTraversal.md) | Kein passender Prüfbeleg |
 | [eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/NegativeControl.lean](../eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/NegativeControl.lean) | [Modulseite](../docs/module/ssz__traversal__traversal_kernel_v1_20261106__lean__NegativeControl.md) | Kein passender Prüfbeleg |
+| [forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Geschwaecht.lean](../forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Geschwaecht.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/Tor-Kontrollen__TorKontrolle_Falsch_Geschwaecht.compile.log): Tor: muss scheitern und scheitert (offene Verpflichtung, kein Beweis) |
+| [forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Praemisse.lean](../forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Praemisse.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/Tor-Kontrollen__TorKontrolle_Falsch_Praemisse.compile.log): Tor: muss scheitern und scheitert (offene Verpflichtung, kein Beweis) |
+| [forschung/abdeckung/tor-kontrollen/TorKontrolle_Gueltig_Spielzeug.lean](../forschung/abdeckung/tor-kontrollen/TorKontrolle_Gueltig_Spielzeug.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/Tor-Kontrollen__TorKontrolle_Gueltig_Spielzeug.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean](../forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_E067B2A3Derivative.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/mathverify-korrektur/Mathverify/E067RH_Volterra.lean](../forschung/mathverify-korrektur/Mathverify/E067RH_Volterra.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_E067RH_Volterra.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/mathverify-korrektur/Mathverify/E067_LEAN_B_Reduction.lean](../forschung/mathverify-korrektur/Mathverify/E067_LEAN_B_Reduction.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_E067_LEAN_B_Reduction.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |

@@ -107,6 +107,44 @@ class ResearchRegisterTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'listed Lean file outside'):
                 reg.verify_coverage(self.liste, self.receipt, base)
 
+    def test_proof_attempt_logs_are_bound_to_their_sources(self):
+        """Beweisversuche: Das Protokoll eines Versuchs muss zum Stand seiner Datei passen und jedes erfolgreich
+        übersetzte Mitmodul desselben Ordners mit seinem Stand nennen; ein älteres Protokoll ist kein Beleg."""
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / reg.VERSUCHE / 'T99'
+            d.mkdir(parents=True)
+            (d / 'A.lean').write_text('theorem a : True := by trivial\n', encoding='utf-8')
+            (d / 'B.lean').write_text('import T99.A\ntheorem b : True := by trivial\n', encoding='utf-8')
+            pfade = {reg.VERSUCHE + 'T99/A.lean': 0, reg.VERSUCHE + 'T99/B.lean': 0}
+
+            def protokoll(name, zeilen):
+                (d / f'{name}.compile.log').write_text('\n'.join(zeilen) + '\n', encoding='utf-8')
+
+            def stand(name):
+                return reg.sha((d / f'{name}.lean').read_bytes())
+
+            protokoll('A', [f'QUELLE {stand("A")}', 'ENDE 0'])
+            self.assertEqual(reg.beweisversuche(tmp), {**pfade, reg.VERSUCHE + 'T99/B.lean': None})
+            protokoll('B', [f'QUELLE {stand("B")}', f'MITMODUL A {stand("A")}', 'ENDE 0'])
+            with self.assertRaisesRegex(SystemExit, 'does not reflect sibling module B'):
+                reg.beweisversuche(tmp)                                    # A ist älter als der Bau von B
+            protokoll('A', [f'QUELLE {stand("A")}', f'MITMODUL B {stand("B")}', 'ENDE 0'])
+            self.assertEqual(reg.beweisversuche(tmp), pfade)
+            protokoll('B', [f'QUELLE {stand("B")}', 'ENDE 0'])              # A ist übersetzt, aber nicht genannt
+            with self.assertRaisesRegex(SystemExit, 'does not reflect sibling module A'):
+                reg.beweisversuche(tmp)
+            protokoll('B', [f'QUELLE {stand("B")}', f'MITMODUL A {stand("A")}', 'ENDE 0'])
+            protokoll('A', ['ENDE 0'])                                     # ohne Quellangabe
+            with self.assertRaisesRegex(SystemExit, 'does not match the source'):
+                reg.beweisversuche(tmp)
+            protokoll('A', [f'QUELLE {stand("A")}', f'MITMODUL B {stand("B")}', 'ENDE 0'])
+            (d / 'A.lean').write_text('-- geaendert\ntheorem a : True := by trivial\n', encoding='utf-8')
+            with self.assertRaisesRegex(SystemExit, 'does not match the source'):
+                reg.beweisversuche(tmp)
+            protokoll('A', [f'QUELLE {stand("A")}', f'MITMODUL B {stand("B")}', 'ENDE 0'])   # A neu, B noch alt
+            with self.assertRaisesRegex(SystemExit, 'does not reflect sibling module A'):
+                reg.beweisversuche(tmp)
+
     def test_tampered_evidence_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

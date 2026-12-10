@@ -1,0 +1,1146 @@
+{
+ "schema_version": 1,
+ "einheit": "D016",
+ "titel": "V17 – Geometry from Phase Relations (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_V17/manuscript.tex",
+  "sha256": "bea692c5856cd9b9ad5e662ed6f953f509ba7a94bbf3d8a2417e72554ce8a9f4"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T11:38:26Z",
+  "bemerkung": "Manuskript vollstaendig gelesen (TeX-Quelle und PDF). Das Manuskript fuehrt keine Herleitungsschritte aus; alle Ergebnisbehauptungen stehen als Assertionen ('folgt', 'Damit', 'Daher', 'Dann gelten', 'gilt'), daher kein Eintrag mit PROVEN_ANALYTIC. Eigene Nachrechnungen des Auditors sind je Eintrag in beleg_mathematik vermerkt; sie betreffen die Richtigkeit, nicht den Beweisstand des Manuskripts."
+ },
+ "claims": [
+  {
+   "id": "D016-C001",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Zusammenfassung, Saetze 1-2"
+   },
+   "zitat": "Ein gleich gewichteter Vierphasenzyklus liefert über zentrierte Indikatorfunktionen eine normierte Kovarianzmatrix mit Rang drei und paarweisen Einträgen $-1/3$. Die Konstruktion setzt keinen physikalischen Raum voraus.",
+   "aussage": "Hauptresultat des Nachtrags: Der gleich gewichtete Vierphasenzyklus über zentrierte Indikatorfunktionen liefert eine normierte Kovarianzmatrix G mit Rang drei und paarweisen Eintraegen -1/3; die Konstruktion setzt keinen physikalischen Raum voraus.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne eigene Herleitung behauptet (Zusammenfassung); auch die Traegerstellen des Koerpers (C007, C008, C010) bringen nur 'folgt' ohne ausgefuehrte Schritte, daher kein Beweis im Manuskript. Auditor-Nachrechnung: G = (4/3)(I4 - J/4) hat Eigenwerte (0, 4/3, 4/3, 4/3), also Rang 3, und Paareintraege -1/3 - zutreffend.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Lean muesste Ω, Zaehlmass, Indikatoren, Y_i, C und G definieren und Rang(G) = 3 sowie G_ij = -1/3 fuer i ungleich j als Matrixaussagen beweisen; vorliegend existieren nur skalare Bruchstuecke (C007, C008, C010).",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C007",
+    "D016-C008",
+    "D016-C010"
+   ]
+  },
+  {
+   "id": "D016-C002",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 18,
+    "zeile_bis": 18,
+    "marke": "Abschnitt 1, Saetze 1-3"
+   },
+   "zitat": "Sei $j_n=n\\bmod 4$. Auf dem endlichen Ereignisensemble $\\Omega=\\{0,1,2,3\\}$ verwenden wir das gleichmäßige Zählmaß. Definiere $X_i(j)=\\mathbf{1}_{j=i}$.",
+   "aussage": "Definitionen: Phasenlabel j_n = n mod 4; endliches Ereignisensemble Ω = {0,1,2,3} mit gleichmaessigem Zaehlmass; Indikatorfunktionen X_i(j) = 1 fuer j = i, sonst 0, fuer i in Ω.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, kein Beweisbedarf.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Ω, das gleichmaessige Zaehlmass und die Indikatorfunktionen X_i existieren im Lean-Quelltext der Gruppe SSZ-V17 nicht; sie muessten zunaechst als Objekte definiert werden.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 18,
+    "zeile_bis": 18,
+    "marke": "Abschnitt 1, Satz 4"
+   },
+   "zitat": "Dann gelten $\\sum_i X_i=1$, $X_iX_j=0$ für $i\\ne j$, $X_i^2=X_i$ und $E X_i=1/4$.",
+   "aussage": "Für die Indikatorfunktionen X_i gelten: Summe ueber i von X_i ist 1; X_i X_j = 0 fuer i ungleich j; X_i^2 = X_i; E X_i = 1/4 (Erwartung unter dem gleichmaessigen Zaehlmass).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet ('Dann gelten' ohne Herleitung); Auditor-Nachrechnung: alle vier Identitaeten folgen durch punktweise Auswertung auf Ω = {0,1,2,3} - zutreffend, aber die Rechenschritte stehen nicht im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Beweis der vier Indikator-Identitaeten unter dem Zaehlmass in Lean: Summe X_i = 1, X_i X_j = 0 (i ungleich j), X_i^2 = X_i, E X_i = 1/4.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C002"
+   ]
+  },
+  {
+   "id": "D016-C004",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 18,
+    "zeile_bis": 18,
+    "marke": "Abschnitt 1, Satz 5"
+   },
+   "zitat": "Gleichgewichtung nach Ereignissen ist nicht notwendig Gleichgewichtung nach physikalischer Dauer.",
+   "aussage": "Methodische Abgrenzung: Das gleichmaessige Zaehlmass nach Ereignissen ist nicht notwendig eine Gleichgewichtung nach physikalischer Dauer.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Konzeptionelle Behauptung ohne Begruendung im Manuskript; keine praezise mathematische Formulierung (Welche Dauer, welches Mass?).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Vergleichsgroesse 'physikalische Dauer' wird nur benannt, nicht modelliert; keine Mess- oder Referenzgrundlage im Manuskript."
+  },
+  {
+   "id": "D016-C005",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 18,
+    "zeile_bis": 18,
+    "marke": "Abschnitt 1, Satz 6"
+   },
+   "zitat": "Wir wählen die gewöhnliche Kovarianz als Referenzobservable, nicht als bereits hergeleitetes SSZ-Messgesetz.",
+   "aussage": "Modellsetzung: Die gewoehnliche Kovarianz wird als Referenzobservable gewaehlt; sie ist kein bereits hergeleitetes SSZ-Messgesetz.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Explizite Setzung ('Wir wählen'), kein Beweisobjekt; wird vom Manuskript selbst als Referenzwahl gekennzeichnet.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Kein Vergleich mit einer etablierten Observable oder Messgroesse benannt; reine Referenzsetzung."
+  },
+  {
+   "id": "D016-C006",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Einleitungssatz"
+   },
+   "zitat": "Mit $Y_i=X_i-1/4$ folgt",
+   "aussage": "Definition der zentrierten Indikatorvariablen Y_i = X_i - 1/4 auf Ω (i = 0,1,2,3).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, kein Beweisbedarf.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Y_i = X_i - 1/4 als Abbildung Ω nach R existiert im Lean-Quelltext nicht und muesste definiert werden.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C002"
+   ]
+  },
+  {
+   "id": "D016-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Formel (C)"
+   },
+   "zitat": "C_{ij}=E(Y_iY_j)=\\tfrac14\\delta_{ij}-\\tfrac1{16}",
+   "aussage": "Für alle i, j in {0,1,2,3} gilt C_ij = E(Y_i Y_j) = (1/4)·Kronecker-delta_ij - 1/16; also Diagonale C_ii = 3/16 und Randwerte C_ij = -1/16 fuer i ungleich j.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet ('folgt' ohne ausgefuehrte Schritte); Auditor-Nachrechnung: E[Y_i Y_j] = delta_ij·(1/4) - (1/4)(1/4) - (1/4)(1/4) + 1/16 = (1/4)·delta_ij - 1/16 - zutreffend.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V17.variance_quarter",
+     "beziehung": "PART",
+     "erklaerung": "Lean bestätigt nur die skalare Diagonalrechnung 1/4 - (1/4)^2 = 3/16 in Q, also den Zahlenwert C_ii; die Verbindung zur Kovarianz E(Y_i Y_i) der im Manuskript definierten Groessen fehlt im Lean-Satz voellig."
+    },
+    {
+     "name": "SSZ.V17.covariance_distinct",
+     "beziehung": "PART",
+     "erklaerung": "Lean bestätigt nur die skalare Randrechnung -(1/4)·(1/4) = -1/16, also den Zahlenwert C_ij fuer i ungleich j; Ω, X_i, Y_i und die Erwartung kommen im Lean-Satz nicht vor."
+    }
+   ],
+   "luecke": "Lean muesste die Erwartung unter dem Zaehlmass und Y_i als Objekte definieren und die volle Matrixidentitaet C_ij = (1/4)·delta_ij - 1/16 beweisen; die beiden Lean-Saetze sind nur skalare Teilrechnungen ohne Bezug zu Kovarianzobjekten.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C002",
+    "D016-C003",
+    "D016-C006"
+   ]
+  },
+  {
+   "id": "D016-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 21,
+    "zeile_bis": 21,
+    "marke": "Abschnitt 2, Formel (G)"
+   },
+   "zitat": "G_{ij}=\\frac{C_{ij}}{3/16}=\\tfrac43\\delta_{ij}-\\tfrac13",
+   "aussage": "Normierte Korrelationsmatrix G_ij = C_ij/(3/16) = (4/3)·delta_ij - 1/3; Diagonale 1, Paareintraege -1/3.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet ('folgt'); inhaltlich nur die Division der C007-Formel durch 3/16 - elementar richtig, aber im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V17.normalized_distinct",
+     "beziehung": "PART",
+     "erklaerung": "Lean bestätigt nur den skalaren Normierungswert (-1/16)/(3/16) = -1/3, also den Paareintrag; die Matrix G und ihre Normierung aus C fehlen im Lean-Satz."
+    }
+   ],
+   "luecke": "Lean muesste G als Matrix definieren und die Normierung aller Eintraege aus C beweisen; vorliegend nur der skalare Randwert (-1/16)/(3/16) = -1/3.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C006",
+    "D016-C007"
+   ]
+  },
+  {
+   "id": "D016-C009",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 2, Satz 1"
+   },
+   "zitat": "$G=\\frac43P$, wobei $P=I_4-\\one\\one^T/4$ der orthogonale Projektor auf den Kontrastraum $\\one^\\perp$ ist.",
+   "aussage": "Strukturaussage mit Definition: G = (4/3)·P, wobei P = I4 - (1/4)·11^T der orthogonale Projektor auf den Kontrastraum 1^perp = {v : Summe v_i = 0} ist.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: (4/3)·delta_ij - 1/3 = (4/3)(delta_ij - 1/4) - zutreffend; die Projektor- und Orthogonalitaetseigenschaft von P werden im Manuskript nicht gezeigt (Standardwissen, nicht hergeleitet).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung von P = I4 - (1/4)·11^T als orthogonaler Projektor auf 1^perp und Beweis von G = (4/3)·P in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C008"
+   ]
+  },
+  {
+   "id": "D016-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 2, Satz 2"
+   },
+   "zitat": "Damit $G\\one=0$, $G^2=\\frac43G$, $\\operatorname{spec}G=(0,4/3,4/3,4/3)$.",
+   "aussage": "Folgerungen aus der Projektordarstellung: G·1 = 0; G^2 = (4/3)·G; Spektrum von G ist (0, 4/3, 4/3, 4/3).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet ('Damit'); folgt zwar elementar aus G = (4/3)·P mit P·1 = 0 und P^2 = P, aber diese Projektoreigenschaften und ihre Anwendung sind im Manuskript nicht ausgefuehrt; Auditor bestätigt alle drei Aussagen.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V17.centered_row_sum",
+     "beziehung": "PART",
+     "erklaerung": "Lean bestätigt nur die skalare Zeilensumme 1 + 3·(-1/3) = 0, d. h. den numerischen Inhalt von G·1 = 0 fuer eine Zeile mit Diagonale 1 und drei Paareintraegen -1/3; die Matrixaussage G·1 = 0 als solche ist im Lean-Satz nicht formalisiert."
+    },
+    {
+     "name": "SSZ.V17.simplex_eigenvalue",
+     "beziehung": "PART",
+     "erklaerung": "Lean bestätigt die Komponentenrechnung (G·u)_1 = 4x/3 fuer u = (x,y,z,w) mit x+y+z+w = 0 - den Schritt zum Eigenwert 4/3 auf dem Kontrastraum; die Spektralaussage spec G = (0,4/3,4/3,4/3) als Ganzes fehlt."
+    }
+   ],
+   "luecke": "Lean muesste G und P als Matrizen definieren und die drei Aussagen (Kernvektor 1, Idempotenz bis auf Faktor 4/3, volles Spektrum) als Matrix- und Spektralaussagen beweisen; vorliegend nur zwei skalare Bruchstuecke.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C009"
+   ]
+  },
+  {
+   "id": "D016-C011",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 2, Satz 3"
+   },
+   "zitat": "Die Funktionen $Y_i/\\sqrt{3/16}$ bilden im reellen $L^2(\\Omega)$ einen regulären Simplex.",
+   "aussage": "Die vier normierten Funktionen Y_i/Wurzel(3/16) bilden im reellen L^2(Ω) einen regulaeren Simplex: Einheitsvektoren mit paarweisem innerem Produkt -1/3.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: das normierte innere Produkt ist G_ij, also Normen 1 und Paarprodukte -1/3 - zutreffend; der Begriff 'regulärer Simplex' wird im Manuskript nicht definiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung von L^2(Ω) und des Simplexbegriffs; Nachweis der Gram-Matrix mit Einheitsdiagonale und Paareintraegen -1/3 in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C007",
+    "D016-C008"
+   ]
+  },
+  {
+   "id": "D016-C012",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 2, Saetze 4-6"
+   },
+   "zitat": "Es wurde keine räumliche Richtungsmenge vorausgesetzt. Die Hilbertraumstruktur stammt jedoch aus dem gewählten statistischen Skalarprodukt. Ein physikalischer Raum folgt daraus nicht.",
+   "aussage": "Abgrenzung: Es wurde keine raeumliche Richtungsmenge vorausgesetzt; die Hilbertraumstruktur stammt aus dem gewaehlten statistischen Skalarprodukt; ein physikalischer Raum folgt daraus nicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretative Abgrenzungsaussage ohne Beweisobjekt; der negative Schluss ('kein physikalischer Raum folgt') wird nicht argumentiert, sondern festgestellt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C011"
+   ]
+  },
+  {
+   "id": "D016-C013",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Definition A"
+   },
+   "zitat": "Sei $A e_i=e_{i+1\\bmod4}$.",
+   "aussage": "Definition des zyklischen Shifts A: Basisvektor e_i wird auf e_(i+1 mod 4) abgebildet.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, kein Beweisbedarf.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die zyklische Permutation A auf R^4 existiert im Lean-Quelltext nicht und muesste definiert werden.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Satz 1"
+   },
+   "zitat": "Für $Y(n)=e_{j_n}-\\one/4$ gilt $Y(n+k)=A^kY(n)$.",
+   "aussage": "Mit Y(n) = e_(j_n) - 1/4 gilt Y(n+k) = A^k·Y(n) fuer alle k (Verschiebung entspricht Iteration des Shifts).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet ('gilt'); elementar aus j_(n+k) = j_n + k mod 4 - vom Auditor als zutreffend nachgerechnet, Schritt im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Beweis von Y(n+k) = A^k·Y(n) aus j_n = n mod 4 in Lean (Definition von A und Y(n) als Objekte erforderlich).",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C002",
+    "D016-C013"
+   ]
+  },
+  {
+   "id": "D016-C015",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 25,
+    "zeile_bis": 25,
+    "marke": "Abschnitt 3, Formel (Lag)"
+   },
+   "zitat": "C(k)=E[Y(n+k)Y(n)^T]=A^kC(0),\\qquad C(-k)=C(k)^T.",
+   "aussage": "Für die Lag-Kovarianzmatrizen gilt C(k) = E[Y(n+k)·Y(n)^T] = A^k·C(0) und C(-k) = C(k)^T.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet ('Daher'); Auditor-Nachrechnung: Linearitaet der Erwartung mit Y(n+k) = A^k·Y(n) bzw. Indexwechsel m = n - k - zutreffend; Schritte stehen nicht im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Beweis der beiden Matrixgleichungen C(k) = A^k·C(0) und C(-k) = C(k)^T ueber das Erwartungsmass in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C013",
+    "D016-C014"
+   ]
+  },
+  {
+   "id": "D016-C016",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Satz 2"
+   },
+   "zitat": "$C(1)$ ist nicht symmetrisch.",
+   "aussage": "Die Lag-Matrix C(1) = A·C(0) ist nicht symmetrisch.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: (A·C(0))^T = C(0)·A^T, und A^T ist der Rueckwaerts-Shift, so dass A·C(0) ungleich C(0)·A^T - zutreffend; Beweis fehlt im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Matrixaussage: Negation von C(1) = C(1)^T fuer die konkreten Matrizen in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C015"
+   ]
+  },
+  {
+   "id": "D016-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Satz 3"
+   },
+   "zitat": "Die Richtung der zyklischen Folge ist aus den beschrifteten Lag-Korrelationen erkennbar, obwohl $C(0)$ unter allen Permutationen invariant ist.",
+   "aussage": "Die Richtung (Orientation) der zyklischen Folge ist aus den beschrifteten (indizierten) Lag-Korrelationen erkennbar, obwohl C(0) unter allen Permutationen der Labels invariant ist.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Qualitative Behauptung ohne praezise mathematische Formulierung (etwa Injektivitaet k -> C(k)) und ohne Beweis; Teilbehauptung 'C(0) invariant unter allen Permutationen' vom Auditor nachgerechnet: P·((1/4)I - (1/16)J)·P^T = C(0), da J = 11^T permutationsinvariant - zutreffend.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der Permutationsinvarianz von C(0) und der Unterscheidbarkeit der gelagten Matrizen C(k) unter Permutationen in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C015",
+    "D016-C016"
+   ]
+  },
+  {
+   "id": "D016-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Satz 4"
+   },
+   "zitat": "Auf dem Kontrastraum hat $A$ die Eigenwerte $i,-i,-1$, also Determinante $-1$.",
+   "aussage": "Die Restriktion des Shifts A auf den Kontrastraum 1^perp hat die Eigenwerte i, -i, -1 und damit Determinante -1.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: A hat auf R^4 die Fourier-Eigenwerte 1, i, -i, -1; auf 1^perp entfaellt der Eigenwert 1, und i·(-i)·(-1) = -1 - zutreffend; die Eigenvektorrechnung fehlt im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Beweis der komplexen Eigenwerte i, -i, -1 von A auf 1^perp (Fourier-Moden der zyklischen Permutation) und der Determinante -1 in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C013"
+   ]
+  },
+  {
+   "id": "D016-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Satz 5"
+   },
+   "zitat": "Dies ist keine gewöhnliche eigentliche 3D-Rotation.",
+   "aussage": "Die Restriktion von A auf den Kontrastraum ist keine gewoehnliche eigentliche 3D-Rotation (kein Element von SO(3)).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; gestuetzt nur auf die ebenfalls unbewiesene Determinantenaussage C018 (eigentliche Rotationen haben Determinante +1); der Begriff wird nicht formal eingefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung von SO(3) bzw. eigentlicher Rotation und Ausschluss der Restriktion von A in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C018"
+   ]
+  },
+  {
+   "id": "D016-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Satz 6"
+   },
+   "zitat": "Zwei reelle Quadraturen $f=(1,0,-1,0)$, $g=(0,1,0,-1)$ und die Alternanz $h=(1,-1,1,-1)$ sind orthogonal und spannen den relativen Raum.",
+   "aussage": "Die Vektoren f = (1,0,-1,0), g = (0,1,0,-1), h = (1,-1,1,-1) sind paarweise orthogonal und spannen den relativen (Kontrast-)Raum auf.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: alle Skalarprodukte verschwinden, alle drei Vektoren liegen in 1^perp, drei linear unabhaengige Vektoren im Dreidimensionalen spannen auf - zutreffend.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Nachweis der paarweisen Orthogonalitaet von f, g, h und der Aufspannung des Kontrastraums in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C013"
+   ]
+  },
+  {
+   "id": "D016-C021",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Satz 7"
+   },
+   "zitat": "Eine reine sinusförmige Phasenmessung erfasst nur $f,g$; die dritte Mode verlangt Zugang zu $h$.",
+   "aussage": "Messdeutung: Eine rein sinusfoermige Phasenmessung erfasst nur die Quadraturen f und g; die dritte Mode (Alternanz h) verlangt eigenen Messzugang.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretative Messaussage ohne formalen Gehalt und ohne Beweis im Manuskript.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Kein Messmodell und keine Vergleichsgroesse benannt; reine Deutung der Moden.",
+   "haengt_ab": [
+    "D016-C020"
+   ]
+  },
+  {
+   "id": "D016-C022",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 3, Satz 8"
+   },
+   "zitat": "Kein neuer Zeitparameter wird abgeleitet.",
+   "aussage": "Abgrenzung: Aus der Konstruktion wird kein neuer Zeitparameter abgeleitet.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Abgrenzungsfeststellung ohne Beweisobjekt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C023",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Satz 1"
+   },
+   "zitat": "Die bloße zyklische Symmetrie wählt die Simplexgeometrie nicht aus.",
+   "aussage": "Ausschlusssatz: Die blosse zyklische Symmetrie (Vierzyklus) waehlt die Simplexgeometrie nicht aus; es existieren zyklisch-symmetrische Gram-Matrizen, die kein regulaerer Simplex sind.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; gestuetzt auf die Gegenmodellfamilie C024-C027, deren Eigenschaften (Eigenwerte, PSD-Bereich, Raenge) im Manuskript ebenfalls nur behauptet werden.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der Nicht-Eindeutigkeit: die Familie aus C024-C027 enthaelt vom Simplex verschiedene positiv semidefinite Mitglieder, also waehlt zyklische Symmetrie allein die Simplexgeometrie nicht.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C024",
+    "D016-C025",
+    "D016-C026",
+    "D016-C027",
+    "D016-C028"
+   ],
+   "aenderungen": [
+    {
+     "feld": "haengt_ab",
+     "bisher": [
+      "D016-C024",
+      "D016-C025",
+      "D016-C026",
+      "D016-C027"
+     ],
+     "jetzt": [
+      "D016-C024",
+      "D016-C025",
+      "D016-C026",
+      "D016-C027",
+      "D016-C028"
+     ],
+     "herkunft": "gegenpruefung/D016.json (Gegenprüfer, 2026-12-10)",
+     "quelle": "offener Punkt des Gegenprüfers: C028 („Alle diese Matrizen respektieren den Vierzyklus\") wird für die Ausschlusslogik mitgebraucht",
+     "grund": "Ergänzung des optionalen Abhängigkeitsfelds; keine Änderung von Status oder Abdeckung."
+    }
+   ]
+  },
+  {
+   "id": "D016-C024",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Satz 2"
+   },
+   "zitat": "Eine zentrierte zyklische Gram-Matrix mit Diagonale eins kann die erste Nebenbeziehung $p$ und die Gegenbeziehung $q=-1-2p$ besitzen.",
+   "aussage": "Es gibt zentrierte zyklische Gram-Matrizen mit Diagonale 1, parametrisiert durch die erste Nebenbeziehung p und die Gegenbeziehung q = -1 - 2p (Zentrierung: Zeilensumme null).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; weder Existenzkonstruktion noch die Zentrierungsbedingung (Zeilensumme 1 + 2p + q = 0) werden hergeleitet.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V17.cyclic_centering",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist die reine Skalarumformung 1 + 2p + q = 0 -> q = -1 - 2p ueber R; die zentrierte zyklische Gram-Matrix, ihre Gestalt und ihre Zeilensumme sind im Lean-Satz nicht formalisiert."
+    }
+   ],
+   "luecke": "Lean muesste die 4x4-zentrierte zyklische Gram-Matrixfamilie definieren (Diagonale 1, Nachbarbeziehung p, Gegenueber q) und die Zentrierungsbedingung als Zeilensummengleichheit beweisen; vorliegend nur die skalare Umformung.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C013"
+   ]
+  },
+  {
+   "id": "D016-C025",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Satz 3"
+   },
+   "zitat": "Ihre Eigenwerte sind $0,2+2p,2+2p,-4p$.",
+   "aussage": "Die Eigenwerte der Familie aus C024 sind 0, 2+2p, 2+2p, -4p.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung mit zirkulanten Eigenwerten (lambda_k = 1 + 2p·cos(k·pi/2) + q·cos(k·pi)) unter q = -1-2p ergibt genau diese vier Werte - zutreffend; die Herleitung fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der zyklischen Gram-Matrixfamilie und Berechnung ihrer Eigenwerte 0, 2+2p, 2+2p, -4p in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C024"
+   ]
+  },
+  {
+   "id": "D016-C026",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Satz 4"
+   },
+   "zitat": "Sie ist positiv semidefinit genau für $-1\\le p\\le0$.",
+   "aussage": "Die Familie aus C024 ist positiv semidefinit genau fuer -1 <= p <= 0.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; folgt aus C025 via Eigenwertkriterium (2+2p >= 0 und -4p >= 0), dieser Schluss wird im Manuskript nicht ausgefuehrt; Auditor bestätigt die Aequivalenz.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Beweis der PSD-Aequivalenz -1 <= p <= 0 aus den Eigenwerten (Spektralkriterium oder direkte Quadratform) in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C025"
+   ]
+  },
+  {
+   "id": "D016-C027",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Satz 5"
+   },
+   "zitat": "Für $p=0$ hat sie Rang zwei (planare Viertelphase), für $p=-1$ Rang eins, und für $p=-1/3$ ist sie der reguläre Simplex.",
+   "aussage": "Spezialfaelle der Familie: p = 0 liefert Rang zwei (planare Viertelphase); p = -1 liefert Rang eins; p = -1/3 liefert den regulaeren Simplex.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung aus C025: fuer p = 0 Eigenwerte (0, 2, 2, 0), fuer p = -1 (0, 0, 0, 4), fuer p = -1/3 (0, 4/3, 4/3, 4/3) - Raenge und Simplexfall zutreffend.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V17.equal_offdiag",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist den skalaren Schritt 1 + 3q = 0 -> q = -1/3, der im Fall gleicher Neben- und Gegenbeziehung (p = q) den Simplexwert -1/3 liefert; die Rangaussagen und die Matrixfamilie fehlen im Lean-Satz."
+    }
+   ],
+   "luecke": "Lean muesste die Raenge fuer die drei p-Werte aus den Eigenwerten beweisen (Spezialfallaussagen); vorliegend nur der skalare Schritt zum Wert -1/3 ohne Rang- oder Matrixaussage.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C025"
+   ]
+  },
+  {
+   "id": "D016-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Satz 6"
+   },
+   "zitat": "Alle diese Matrizen respektieren den Vierzyklus.",
+   "aussage": "Alle Matrizen der Familie aus C024 respektieren den Vierzyklus (sind zyklisch bzw. mit dem Shift vertauschbar).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Konstruktionsmerkmal, das im Manuskript nicht ausgefuehrt wird.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der Zykluserhaltung (Vertauschbarkeit mit A bzw. Zirkulanteneigenschaft) der Familienmatrizen in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C024"
+   ]
+  },
+  {
+   "id": "D016-C029",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Satz 7"
+   },
+   "zitat": "Das Indikatormodell selektiert einen speziellen Korrelationsbegriff, nicht sämtliche möglichen Observablen.",
+   "aussage": "Das Indikatormodell selektiert einen speziellen Korrelationsbegriff, nicht saemtliche moeglichen Observablen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretative Abgrenzungsaussage ohne Beweisobjekt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C023"
+   ]
+  },
+  {
+   "id": "D016-C030",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 4, Abs. 2, Satz 1"
+   },
+   "zitat": "Für beliebige positive Ereignisgewichte $p_i$ mit Summe eins gilt $C=\\operatorname{diag}(p)-pp^T$.",
+   "aussage": "Für beliebige positive Ereignisgewichte p_i mit Summe 1 gilt die Kovarianz der Indikatoren unter dem gewichteten Mass: C = diag(p) - p·p^T, also C_ij = delta_ij·p_i - p_i·p_j.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: E_p[Y_i Y_j] = delta_ij·p_i - p_i·p_j - zutreffend.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der gewichteten Kovarianz C = diag(p) - p·p^T fuer Indikatoren unter dem Messmass p in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C002"
+   ]
+  },
+  {
+   "id": "D016-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 4, Abs. 2, Satz 2"
+   },
+   "zitat": "Für $v\\in\\mathbb R^4$ ist $v^TCv=\\sum_i p_i(v_i-\\sum_j p_jv_j)^2$.",
+   "aussage": "Für alle v in R^4 gilt die Quadratform v^T·C·v = Summe ueber i von p_i·(v_i - Summe ueber j von p_j·v_j)^2.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: Summe p_i·v_i^2 - (Summe p_i·v_i)^2 = Summe p_i·(v_i - v_quer)^2 mit v_quer = Summe p_j·v_j - zutreffend.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Beweis der Quadratform-Identitaet fuer alle v in R^4 in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C030"
+   ]
+  },
+  {
+   "id": "D016-C032",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 4, Abs. 2, Satz 3"
+   },
+   "zitat": "Der Kern besteht genau aus konstanten Vektoren; der Rang bleibt drei.",
+   "aussage": "Der Kern von C besteht genau aus den konstanten Vektoren; der Rang bleibt drei.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet, im Manuskript aber durch die angegebene Quadratform (C031) gestuetzt; der Schluss (Summe nichtnegativer Terme verschwindet genau dann, wenn jeder verschwindet; p_i > 0 erzwingt v_i = v_quer) wird nicht ausgefuehrt; Auditor bestätigt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Kern-Charakterisierung (genau die konstanten Vektoren bei p_i > 0) und Rang 3 als Lean-Satz.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C031"
+   ]
+  },
+  {
+   "id": "D016-C033",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 4, Abs. 2, Satz 4"
+   },
+   "zitat": "Die normierte Nebenbeziehung lautet $-\\sqrt{p_ip_j/[(1-p_i)(1-p_j)]}$ und ist im Allgemeinen nicht $-1/3$.",
+   "aussage": "Die normierte Nebenbeziehung (normierte Korrelation fuer i ungleich j) der gewichteten Kovarianz lautet -Wurzel(p_i·p_j/[(1-p_i)(1-p_j)]) und ist im Allgemeinen ungleich -1/3.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: C_ij/Wurzel(C_ii·C_jj) = -p_i·p_j/Wurzel(p_i(1-p_i)·p_j(1-p_j)) - zutreffend; 'im Allgemeinen nicht -1/3' wird durch kein konkretes Beispiel belegt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der normierten Korrelation -Wurzel(p_i·p_j/[(1-p_i)(1-p_j)]) und eines konkreten Gewichtsbeispiels mit Abweichung von -1/3 in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C030"
+   ]
+  },
+  {
+   "id": "D016-C034",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 4, Abs. 2, Satz 5"
+   },
+   "zitat": "Bei fehlenden Phasen sinkt der Rang auf Anzahl der positiven Gewichte minus eins.",
+   "aussage": "Bei fehlenden Phasen (einige p_i = 0) sinkt der Rang von C auf (Anzahl der positiven Gewichte) minus eins.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: auf dem Traeger der positiven Gewichte ist C die dortige gewichtete Kovarianz mit Kern = Konstanten, zusaetzlich Kernvektoren auf den Null-Traeger - zutreffend.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Rangaussage: Rang(C) = Anzahl positiver Gewichte - 1 bei teilweisem Fehlen von Phasen, in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C030"
+   ]
+  },
+  {
+   "id": "D016-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 4, Abs. 2, Satz 6"
+   },
+   "zitat": "Für $m$ gleich gewichtete exklusive Labels erhält man allgemein $G=m(I_m-\\one\\one^T/m)/(m-1)$ mit Rang $m-1$.",
+   "aussage": "Allgemeine Labelzahl: Fuer m gleich gewichtete exklusive Labels gilt G = m·(I_m - (1/m)·11^T)/(m-1) mit Rang m-1 (Verallgemeinerung des Vierphasenfalls).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Auditor-Nachrechnung: C_ij = (1/m)·delta_ij - 1/m^2, Varianz (m-1)/m^2, Normierung ergibt genau die angegebene Gestalt mit Rang m-1 - zutreffend.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V17.generic_simplex",
+     "beziehung": "PART",
+     "erklaerung": "Lean beweist den skalaren Schritt 1 + (m-1)·q = 0 -> q = -1/(m-1) unter m > 1; die allgemeine m-Label-Gram-Matrix, ihre Gestalt m(I_m - 11^T/m)/(m-1) und der Rang m-1 fehlen im Lean-Satz."
+    }
+   ],
+   "luecke": "Lean muesste die m-dimensionale Gram-Matrix definieren, die Gestalt m·(I_m - (1/m)·11^T)/(m-1) und Rang m-1 beweisen; vorliegend nur der skalare Schritt zum Paareintrag -1/(m-1).",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C008"
+   ]
+  },
+  {
+   "id": "D016-C036",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 4, Abs. 2, Satz 7"
+   },
+   "zitat": "Die Vierzahl wird nicht hergeleitet.",
+   "aussage": "Die Vierzahl (vier Phasen) wird nicht hergeleitet; sie ist Input der Konstruktion.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Abgrenzungsfeststellung; kein Beweisobjekt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C037",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 5, Satz 1"
+   },
+   "zitat": "Der Core setzt $R_n=R_0\\varphi^n$.",
+   "aussage": "Strukturannahme des SSZ-Core: goldene Skalierung R_n = R_0·phi^n (phi = goldener Schnitt).",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Explizite Setzung ('Der Core setzt'); vom Manuskript an anderer Stelle ausdruecklich als getrennte Strukturannahme gekennzeichnet.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Die goldene Skalierung wird als Annahme gefuehrt; kein Vergleich mit Messgroessen oder einem etablierten Referenzmodell im Manuskript."
+  },
+  {
+   "id": "D016-C038",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 5, Saetze 2-3"
+   },
+   "zitat": "Diese Skalierung verändert das Label $j_n$ nicht. Die Ereigniskovarianz bleibt über vollständige Zyklen unverändert.",
+   "aussage": "Die Skalierung R_n = R_0·phi^n veraendert das Label j_n nicht; die Ereigniskovarianz bleibt ueber vollstaendige Zyklen unveraendert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; inhaltlich: die Kovarianz haengt nur von den Labels ab, die von R_n unabhaengig sind - plausibel, aber der Schritt wird nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der Label-Unabhaengigkeit von R_n und der Zyklus-Invarianz der Ereigniskovarianz in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C037",
+    "D016-C002"
+   ]
+  },
+  {
+   "id": "D016-C039",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 5, Satz 4"
+   },
+   "zitat": "Würde dagegen eine Messdauer proportional zu $R_n$ gewichtet (neues, nicht aus SSZ abgeleitetes Modell), ergäbe sich $p_i=\\varphi^i/\\sum_{k=0}^3\\varphi^k$ innerhalb eines vollständigen Zyklus; die normierten Paarbeziehungen wären nicht gleich.",
+   "aussage": "Bedingtes Gegenmodell: Wuerde man die Messdauer proportional zu R_n gewichten (explizit als neues, nicht aus SSZ abgeleitetes Modell markiert), ergaeben sich innerhalb eines vollstaendigen Zyklus die Gewichte p_i = phi^i / (Summe k=0..3 von phi^k), und die normierten Paarbeziehungen waeren nicht gleich (weder untereinander noch gleich -1/3).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: das vom Manuskript selbst als neu und nicht aus SSZ abgeleitet markierte Dauer-Gewichtungsmodell; die Gewichtsformel und die Ungleichheit der Paarbeziehungen werden nicht hergeleitet (letztere waere ueber C033 zu fuehren); Auditor bestätigt, dass ungleiche Gewichte ueber C033 ungleiche normierte Korrelationen liefern.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung des Dauer-Gewichtsmodells: Gewichte p_i = phi^i / (phi^0+phi^1+phi^2+phi^3), Einsetzen in die normierte Korrelation C033 und Nachweis der Abweichung von -1/3.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Hypothetisches Modell ohne Messbezug; vom Manuskript selbst als nicht aus SSZ abgeleitet markiert.",
+   "haengt_ab": [
+    "D016-C033",
+    "D016-C037"
+   ]
+  },
+  {
+   "id": "D016-C040",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 5, Satz 5"
+   },
+   "zitat": "Das illustriert, warum physikalische Zeit und Ereignisindex nicht identifiziert werden dürfen.",
+   "aussage": "Deutung: Physikalische Zeit und Ereignisindex duerfen nicht identifiziert werden; das Dauer-Gewichtsmodell illustriert den Unterschied.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretative Folgerung ohne Beweisobjekt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C039"
+   ]
+  },
+  {
+   "id": "D016-C041",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 32,
+    "marke": "Abschnitt 5, Satz 6"
+   },
+   "zitat": "Die goldene Entfaltung ist weder für den Rangbeweis notwendig noch durch ihn erklärt.",
+   "aussage": "Die goldene Entfaltung ist weder fuer den Rangbeweis notwendig noch durch ihn erklaert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Abgrenzungsfeststellung ueber den Beweisstatus, die selbst nicht bewiesen wird.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C037"
+   ]
+  },
+  {
+   "id": "D016-C042",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 1"
+   },
+   "zitat": "Eine Gram-Faktorisierung liefert Einheitsvektoren in einem abstrakten dreidimensionalen Hilbertraum.",
+   "aussage": "Eine Gram-Faktorisierung von G liefert Einheitsvektoren (da Diagonale 1) in einem abstrakten dreidimensionalen Hilbertraum.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; Standardfolge aus symmetrischer positiv definiter Matrix mit Einheitsdiagonale, im Manuskript nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Gram-Faktorisierung als Lean-Satz: Existenz von Einheitsvektoren mit Gram-Matrix G in einem dreidimensionalen Raum.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C009"
+   ]
+  },
+  {
+   "id": "D016-C043",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 2"
+   },
+   "zitat": "Erst eine zusätzliche Identifikation dieses Raums mit einem physikalischen lokalen Ruhespace und einer isotropen Messverteilung erlaubt die V16-Kerne $K_q(\\beta)$.",
+   "aussage": "Erst die zusaetzliche Identifikation des abstrakten Raums mit einem physikalischen lokalen Ruhespace und einer isotropen Messverteilung macht die V16-Kerne K_q(β) verfuegbar; die Bruecke ist Bedingung, nicht Resultat.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung (zusaetzliche Identifikation mit Ruhespace und isotroper Messverteilung) wird benannt, aber nicht bewiesen; die V16-Kerne liegen ausserhalb dieser Einheit und wurden aus Unabhaengigkeitsgruenden nicht gelesen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der Zusatzidentifikation (Ruhespace, isotrope Messverteilung) als Bedingung und des Uebergangs zu den Kernen K_q(β).",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Die verlangte Identifikation wird an kein Referenzmodell und keine Messgroesse gekoppelt; vom Manuskript selbst nur als Bedingung benannt.",
+   "haengt_ab": [
+    "D016-C042"
+   ]
+  },
+  {
+   "id": "D016-C044",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 3"
+   },
+   "zitat": "Unter dieser bedingten Brücke gilt für verschiedene Labels $q=-1/3$ und $C_q(\\beta)=-\\beta^2/9+O(\\beta^4)$.",
+   "aussage": "Unter der bedingten Bruecke (C043) gilt fuer verschiedene Labels die Paarbeziehung q = -1/3 und die Kernentwicklung C_q(β) = -β^2/9 + O(β^4).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: die unbewiesene Bruecke C043; die Entwicklung C_q(β) = -β^2/9 + O(β^4) beruft sich auf V16 (ausserhalb dieser Einheit, aus Unabhaengigkeitsgruenden nicht gelesen) und wird hier nicht hergeleitet; der Zahlenwert q = -1/3 traefe sonst auf C008 zurueck.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V17.equal_offdiag",
+     "beziehung": "PART",
+     "erklaerung": "Lean liefert nur den skalaren Schritt 1 + 3q = 0 -> q = -1/3 zur Zahl q = -1/3; die bedingte Bruecke, die Kerne K_q(β) und die Entwicklung C_q(β) = -β^2/9 + O(β^4) sind im Lean-Satz nicht formalisiert."
+    }
+   ],
+   "luecke": "Lean muesste die Bruecke, die Kerne K_q(β) und die Taylorentwicklung formalisieren und die Entwicklung bis zur Ordnung beta^4 beweisen; vorliegend nur der skalare Schritt zum Wert -1/3.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Modellinterne Groesse unter Bedingung; kein Vergleich mit Messgroessen (Manuskript: 'keine neue physikalische Vorhersage').",
+   "haengt_ab": [
+    "D016-C043",
+    "D016-C008"
+   ]
+  },
+  {
+   "id": "D016-C045",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 4"
+   },
+   "zitat": "Diese Gleichung ist keine neue physikalische Vorhersage.",
+   "aussage": "Die Gleichung C_q(β) = -β^2/9 + O(β^4) ist keine neue physikalische Vorhersage.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Abgrenzungsfeststellung des Manuskripts.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D016-C044"
+   ]
+  },
+  {
+   "id": "D016-C046",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 5"
+   },
+   "zitat": "Die Indikator-Kovarianz und die V16-Dopplerkovarianz sind verschiedene Größen.",
+   "aussage": "Die Indikator-Kovarianz dieses Manuskripts und die V16-Dopplerkovarianz sind verschiedene Groessen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Unterscheidungsbehauptung ohne Beweis; die V16-Groesse liegt ausserhalb dieser Einheit (nicht gelesen), eine gemeinsame Formalisierung existiert nicht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Definition beider Groessen in Lean und Beweis ihrer Verschiedenheit (unterschiedliche Definitionsbereiche bzw. Gestalt).",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C047",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 6"
+   },
+   "zitat": "Eine Kopplung an reale Photonen, Uhren, Materie und ein Transportgesetz fehlt.",
+   "aussage": "Eine Kopplung der Konstruktion an reale Photonen, Uhren, Materie und ein Transportgesetz fehlt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Abgrenzungsfeststellung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C048",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 7"
+   },
+   "zitat": "Auch Chiralität, Raumzeitmetrik, Kausalität und Gravitation werden nicht durch die statische Gram-Matrix bestimmt.",
+   "aussage": "Chiralitaet, Raumzeitmetrik, Kausalitaet und Gravitation werden nicht durch die statische Gram-Matrix bestimmt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Abgrenzungsfeststellung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C049",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 34,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Satz 8"
+   },
+   "zitat": "Der zeitgerichtete Lag-Operator ist keine Lorentztransformation.",
+   "aussage": "Der zeitgerichtete Lag-Operator A ist keine Lorentztransformation.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; im Manuskript nur ueber die ebenfalls unbewiesene Determinantenaussage C018 gestuetzt; Auditor-Pruefung an der Definition: Lorentztransformationen erhalten die Minkowski-Metrik auf Raumzeitvektoren, A ist eine zyklische Permutation auf dem Labelraum - Aussage korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der Lorentzgruppe (Metrik-Erhaltung auf dem Minkowski-Raum) und Ausschluss von A durch direkte Matrixpruefung in Lean.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Lorentztransformationen der speziellen Relativitaetstheorie als die Minkowski-Metrik erhaltende Abbildungen. A wirkt auf einem Vier-Label-Raum, nicht auf Raumzeitvektoren, und erhaelt keine Minkowski-Metrik; die Behauptung, A sei keine Lorentztransformation, ist mit der SRT vertraeglich.",
+   "haengt_ab": [
+    "D016-C018"
+   ]
+  },
+  {
+   "id": "D016-C050",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 7, Satz 1"
+   },
+   "zitat": "Die unabhängige SymPy-Suite kontrolliert sechs Gruppen: exakte Kovarianz und Spektrum, vier Lag-Matrizen, zyklische Gegenmodelle, 100 rationale nichtuniforme Gewichtsbeispiele, 19 Zyklusgrößen und Fourier-Zerlegung. Alle bestanden.",
+   "aussage": "Eine unabhaengige SymPy-Suite kontrolliert sechs Gruppen (exakte Kovarianz und Spektrum, vier Lag-Matrizen, zyklische Gegenmodelle, 100 rationale nichtuniforme Gewichtsbeispiele, 19 Zyklusgroessen, Fourier-Zerlegung); alle Tests bestanden.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Computer-Algebra-Kontrolle, kein analytischer Beweis; die Suite ist nicht Teil der Auditunterlagen, die Bestehensbehauptung wird uebernommen und deckt hoechstens endlich viele Faelle bzw. symbolische Einzelidentitaeten.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Beweise der sechs Kontrollgruppen als Lean-Saetze statt Computer-Algebra-Tests.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C051",
+   "art": "OTHER",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 7, Satz 2"
+   },
+   "zitat": "Acht Lean-Beweisentwürfe betreffen algebraische Teilidentitäten; keine vollständige formale Hilbertraumtheorie.",
+   "aussage": "Acht Lean-Beweisentwuerfe betreffen algebraische Teilidentitaeten; eine vollstaendige formale Hilbertraumtheorie existiert nicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Selbstauskunft ohne Beweis; vom Auditor am Lean-Quelltext der Gruppe SSZ-V17 nachgeprueft: genau 8 Saetze, ausschliesslich skalare Identitaeten bzw. Implikationen ueber Q bzw. R (norm_num, linarith, nlinarith), keine Matrix-, Mass- oder Hilbertraumobjekte - Feststellung zutreffend.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C052",
+   "art": "OTHER",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 7, Satz 3"
+   },
+   "zitat": "Lean/Lake fehlen lokal; kein Kernel- oder Nanoda-Replay.",
+   "aussage": "Zum Zeitpunkt des Manuskripts (9. Dezember 2026): Lean/Lake fehlen lokal; kein Kernel- oder Nanoda-Replay.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Selbstauskunft des Manuskripts; ob und inwiefern der Replay-Beleg vom 10. Dezember 2026 dies veraendert, belegt ausschliesslich das Werkzeug aus Quittung und Typprotokoll, nicht der Auditor.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C053",
+   "art": "OTHER",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 7, Saetze 4-5"
+   },
+   "zitat": "Keine externe Neuheitsprüfung, keine Messdaten. Alle fundamentalen Verpflichtungen CC-B01--CC-B09 bleiben offen.",
+   "aussage": "Keine externe Neuheitspruefung, keine Messdaten; alle fundamentalen Verpflichtungen CC-B01 bis CC-B09 bleiben offen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Selbstauskunft; die Verpflichtungen CC-B01 bis CC-B09 sind in dieser Einheit nicht definiert und bleiben gemaess Manuskript als offen registriert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D016-C054",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 36,
+    "marke": "Abschnitt 7, Schlussfrage"
+   },
+   "zitat": "Die nächste Frage ist, ob reale strukturelle Übergänge die gewählte Indikator-Korrelation physikalisch selektieren und die dritte Alternanzmode messbar machen.",
+   "aussage": "Offene Auswahlfrage: Selektieren reale strukturelle Uebergaenge die gewaehlte Indikator-Korrelation physikalisch, und laesst sich die dritte Alternanzmode (h) messbar machen?",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Explizit als offene Frage formuliert.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Offene physikalische Frage ohne Vergleichsgroesse.",
+   "haengt_ab": [
+    "D016-C021",
+    "D016-C023"
+   ]
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 33,
+  "erfassungsregel": "Jede mathematisch substantielle Behauptung im Fliesstext als CLAIM; Definitionen als DEFINITION; physikalische Setzungen als PHYSICAL_ASSUMPTION; Abgrenzungen und Deutungen als INTERPRETATION; die SymPy-Kontrolle als NUMERICS; Formalisierungs- und Verifikations-Selbstauskuenfte als OTHER; die Schlussfrage als QUESTION. Das Manuskript enthaelt keine nummerierten Satz-Umgebungen (theorem/lemma/korollar/proposition).",
+  "begruendung": "Gezaehlt wurden alle Eintraege mit art in THEOREM/LEMMA/COROLLARY/PROPOSITION/CLAIM: 33 CLAIM-Eintraege (C001, C003, C007, C008, C009, C010, C011, C014, C015, C016, C017, C018, C019, C020, C023, C024, C025, C026, C027, C028, C030, C031, C032, C033, C034, C035, C038, C039, C042, C043, C044, C046, C049). Alle 39 Zeilen der Textgrundlage wurden gelesen; Abschnitt 'Interne Grundlagen' (Zeile 38) enthaelt nur Verweise auf andere Manuskripte und eine Provenienzfeststellung ohne eigene mathematische Aussage und wird gemaess Leitfaden nicht erfasst. Die Zusammenfassung (Zeile 16) ist als C001 erfasst; ihre uebrigen Saetze sind Abgrenzungen, die an den Koerperstellen (C012, C017, C023, C037, C040) in voller Praezision erfasst sind. Jede Zeile der Abschnitte 1-7 wurde Satz fuer Satz auf mathematischen Inhalt geprueft; nichts wurde ausgelassen."
+ },
+ "offene_fragen": [
+  "Die Herleitung von C_q(β) = -β^2/9 + O(β^4) (C044) beruft sich auf V16, das fuer dieses Audit aus Unabhaengigkeitsgruenden nicht gelesen wurde; die Entwicklung konnte daher nur als bedingte, hier unbewiesene Behauptung registriert werden.",
+  "Die Aussage von C017 ('Richtung ... erkennbar') ist informell; eine praezise mathematische Formulierung (etwa Injektivitaet von k -> C(k) modulo Zyklus) steht im Manuskript nicht.",
+  "Das Manuskript behauptet (C052), Lean/Lake seien lokal nicht installiert und es gebe kein Kernel- oder Nanoda-Replay (Stand 9. Dezember 2026); ob der vorliegende Replay-Beleg dies aendert, belegt das Werkzeug aus Quittung und Typprotokoll und ist nicht Gegenstand der Auditor-Angaben."
+ ]
+}

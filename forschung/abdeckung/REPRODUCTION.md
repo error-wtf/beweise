@@ -1,0 +1,101 @@
+# Reproduktion
+
+Stand: 10. Dezember 2026. Diese Seite hält fest, was an diesem Tag tatsächlich gelaufen ist, mit welchen Befehlen es
+sich wiederholen lässt und was sich nur auf diesem Rechner wiederholen lässt. Die allgemeine Anleitung steht in
+[docs/REPRODUZIEREN.md](../../docs/REPRODUZIEREN.md); diese Seite ergänzt sie um den Arbeitsstand der Prüfung
+(Inventur, Abdeckungsaudit, Einzeldossiers). Nicht gelaufene Läufe stehen nicht in den Tabellen.
+
+## Umgebung
+
+| Was | Wert | Beleg |
+|---|---|---|
+| Toolchain | Lean 4.35.0-rc4 (Commit `c29b6dd`), `lean`, `leanexport`, `nanoda_bin` mit festgehaltenen SHA-256 | [TOOLCHAIN_LOCKS.md](TOOLCHAIN_LOCKS.md) |
+| Bibliotheken | neun Pakete auf gepinnten Git-Revisionen (Mathlib `2da3ab0a` …), gebaute Oleans unter `/home/error/math-verify/.lake/packages` | [TOOLCHAIN_LOCKS.md](TOOLCHAIN_LOCKS.md), `forschung/module.json` |
+| Arbeitsweise | kein Lake, kein Netz; der Replay liest die Bibliothekscaches nur | `forschung/replay.py` |
+| Rechner | 16 Kerne, 62 GB Arbeitsspeicher; Replay mit `--jobs 6` | – |
+
+## Strikter Replay
+
+```sh
+cd /home/error/Dokumente/beweise
+python3 -IB forschung/replay.py \
+  --bin /home/error/.elan/toolchains/leanprover--lean4---v4.35.0-rc4/bin \
+  --packages /home/error/math-verify/.lake/packages \
+  --out /home/error/.local/share/lean-pruefung/scratch/replay-voll-N --jobs 6 \
+  --belegverzeichnis belege/replay-20261210
+```
+
+Je Modul, in Abhängigkeitsreihenfolge: Quelle bytegenau kopieren und mit `-DwarningAsError=true` kompilieren,
+jedes Theorem mit elaboriertem Typ und Axiombasis lesen, öffentliche Theoreme mit Nanoda nachrechnen. Vorab drei
+Negativkontrollen (eingeschmuggeltes Axiom, `sorry`, Nanoda-Ablehnung). Ausgaben im Zielverzeichnis: `quittung.json`,
+`nanoda.json`, `logs/`, `typen/`, `sonden/`, `bau/`, `export/`.
+
+**Übernehmen der Belege:** `quittung.json` nach `forschung/belege/`, `logs/` und `typen/` nach
+`forschung/belege/replay-20261210/`. Danach die Werkzeuge ohne `--check` neu laufen lassen (siehe unten), damit
+Register, Belegindex und Berichte zur neuen Quittung passen.
+
+**Dauer:** Lauf 9 brauchte 26 Minuten 23 Sekunden (11:37:24 Uhr bis 12:03:47 Uhr UTC) bei unverändertem Bestand,
+Lauf 11 (mit den drei Torkontrollen) 26 Minuten 28 Sekunden (13:00:41 Uhr bis 13:27:09 Uhr UTC).
+
+Mit `--liste ENTWURF.json` lässt sich eine Modulliste außerhalb des Repos probeweise laufen lassen (zusammen mit `--nur GRUPPE`).
+Eine Quittung aus einem Entwurfslauf ist kein Beleg; Belege sind nur Läufe gegen `forschung/module.json`.
+
+## Läufe am 10. Dezember 2026
+
+| Lauf | Anlass | Ergebnis |
+|---|---|---|
+| 1 | Erster Replay aller Gruppen | 113 Dateien, 14 Gruppen, 108 Module, 1903 Theoreme (950 im Quelltext), 1880 Nanoda, 1 Tor, 1 Ausnahme |
+| 2 | Eigene Quellsätze aufgenommen (`eigen/riemann/replay/src`, Portal V2, vier verwandte Beweise) | 17 Gruppen, 175 Module, 2586 Theoreme (1258 im Quelltext), 2444 Nanoda |
+| 3 | Sammeldateien der Fassungen v1 bis v11 | 18 Gruppen, 185 Module, 191 Dateien |
+| 4 | Zusatztor für das neunte Ziel (`SSZPlateauGate`) | 2 Tore; Zahlen wie Lauf 3 |
+| 5–8 | Wiederholungen desselben Bestands am selben Tag | Zahlen wie Lauf 4; die Quittungen sind jeweils durch die spätere ersetzt, die Anlässe der Einzelläufe sind nicht mehr belegt |
+| 9 | Korrigiertes Zusatztor (`open SSZPaper.Analytic`); nach der Berechtigungsreparatur | Zahlen wie Lauf 4; das Tor scheitert nur noch am fehlenden Zertifikat |
+| 10 | Gruppe `Tor-Kontrollen` (Kontrollen der Torform); `replay.py` mit `--liste` | 18 Gruppen, 185 Module, 2586 Theoreme (1258 im Quelltext), 2444 Nanoda, Basis 4, Tore 4; 12:30:36 bis 12:55:17 UTC (24 min 41 s). Quittung verworfen: Der Schlüssel für den Hash der Modulliste war in `replay.py` falsch geschrieben (`modelliste_sha256`, eigene Änderung vom selben Tag); Register-, Verifikations- und Toolchain-Werkzeug lehnten die Quittung ab |
+| 11 | Korrigierter Schlüssel `modulliste_sha256`; sonst derselbe Bestand | Zahlen wie Lauf 10; 13:00:41 bis 13:27:09 UTC (26 min 28 s); alle 194 Modulzeilen inhaltsgleich mit Lauf 10 (`tools/compare_receipt.py`: nur die zwei erwarteten Abweichungen Schlüsselname und Hash des Replay-Werkzeugs) |
+
+Die Läufe 1 bis 4 sind in [CHANGELOG.md](../../CHANGELOG.md) und [docs/ARBEITSSTAND.md](../../docs/ARBEITSSTAND.md)
+beschrieben. Nur die Quittung des letzten Laufs liegt im Repo ([belege/quittung.json](belege/quittung.json)); die
+früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine aufbewahrte Quittung.
+
+## Was sich nur auf diesem Rechner wiederholen lässt
+
+- **Quellen außerhalb des Repos.** Inventur ([COMPLETE_SOURCE_INVENTORY.md](COMPLETE_SOURCE_INVENTORY.md)),
+  Fassungsabgleich (`tools/verify_versions.py`), Textgrundlagen der Manuskripte (pdftotext im Arbeitsbereich) und
+  damit der ganze Abdeckungsaudit (`tools/check_coverage.py`) lesen unter `/home/error/Dokumente/…`. In einem frischen
+  Klon prüft `verify_versions.py --check` nur die Repo-Seite; `check_coverage.py --check` prüft Zitate nur, wenn die
+  Textgrundlage vorhanden ist.
+- **Bestände, die nobody lesen kann.** Zwei Ordner unter `/home/error/physics` und Teile von `/mnt/data` sind für
+  `error` unlesbar ([BERECHTIGUNGEN.md](../../docs/BERECHTIGUNGEN.md)); sie sind nicht untersucht.
+- **Bauausgaben.** Die Beweisversuche der Einzeldossiers (`dossiers/beweisversuche/`) und die Kontrollen der Torform
+  werden gegen die Bauausgaben eines abgeschlossenen Replays kompiliert; das geht nur nach einem Lauf auf demselben
+  Rechner. Jeder Beweisversuch führt sein Protokoll `<Modul>.compile.log` mit dem Hash der übersetzten Datei (`QUELLE`),
+  den Ständen der mitgebauten Mitmodule (`MITMODUL`) und dem Endecode (`ENDE`); `build_research_register.py --check`
+  weist Protokolle ab, die nicht zum Stand der Dateien passen.
+
+## Prüfungen und ihre Wiederholung
+
+| Prüfung | Befehl | Was sie zeigt |
+|---|---|---|
+| Release-Tor | `python3 -IB tools/check_release.py` | Berechtigungs-Vorprüfung, Manifest, 21 Teilprüfungen; zurzeit rot wegen der Vorprüfung (zwei Ordner unter `physics`) |
+| Einheiten des Archivs | `python3 -IB -m unittest discover -s tests` | Gegenproben der Werkzeuge (Register, Abdeckung, Schema, Verifikationsbericht, Rechte-Skript) |
+| Strikter Replay aus frischem Klon | siehe [docs/REPRODUZIEREN.md](../../docs/REPRODUZIEREN.md) | `compare_receipt.py` vergleicht die neue Quittung mit der archivierten |
+| Inventur | `python3 -IB tools/build_source_inventory.py --check` | Vollständige Quelleninventur, unverändert |
+| Abdeckung | `python3 -IB tools/check_coverage.py --check` | Jede Aussage gegen Textgrundlage und Typprotokoll |
+| Verifikation und Zählung | `python3 -IB tools/build_verification.py --check` | Kernel- und Nanoda-Status je Deklaration; Zählungen |
+| Ziele | (in `build_verification.py`) | Status der neun analytischen Ziele aus den Torprotokollen |
+| Pfade ohne strengen Beleg | `python3 -IB tools/classify_unverified.py --check` | 434 Pfade: 236 streng, 198 nicht (darunter vier absichtlich rote Tore) |
+| Originalarbeiten | `python3 -IB tools/register_originals.py --check` | 21 genannte Titel, 24 Dateien |
+| Toolchain | `python3 -IB tools/build_toolchain_locks.py --check` | Hashes und Revisionen gegen Quittung und Rechner |
+| Korrekturen | `python3 -IB tools/build_correction_register.py --check` | Korrekturen aus drei Quellen mit Belegen |
+| Replay aus frischem Klon (CI) | GitHub-Aktion `lean-replay.yml` | zuletzt belegt auf Commit `173745e` (113 Dateien, 17 min 50 s); für den heutigen Stand nicht gelaufen, weil nichts gepusht wurde |
+
+## Nicht ausgeführt
+
+- Kein Push, kein CI-Lauf für den Stand vom Nachmittag.
+- Kein Replay aus einem frischen Klon für den Bestand ab dem fünften Lauf; der letzte belegte frische Klon ist der
+  Commit `173745e` (113 Dateien).
+- Kein Replay der 194 übrigen Lean-Pfade ohne strengen Beleg (198 abzüglich der vier absichtlich roten Tore; Entwurf der
+  Modullisterweiterung in Arbeit).
+- Kein numerischer Reproduktionslauf aus dieser Seite; dazu [NUMERICAL_REPRODUCTION_REPORT.md](NUMERICAL_REPRODUCTION_REPORT.md)
+  (in Arbeit).
+- Keine zweite Rechte-Reparatur für `/home/error/physics`; kein Zugriff auf `/mnt/data`.

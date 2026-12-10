@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "forschung/abdeckung/CLAIM_SCHEMA.json",
+  "title": "Semantischer Abdeckungsaudit: Auditdatei, Gegenprüfungsdatei, Coverage-Zeile",
+  "description": "Aufbau und Wertebereiche der drei Dateiformen des Abdeckungsaudits (AUDIT_LEITFADEN.md). Dieses Schema prüft nur die Struktur. Die inhaltliche Validierung leistet tools/check_coverage.py: Zitat Wort für Wort in der Textgrundlage und im Zeilenbereich, jede Lean-Angabe im Typprotokoll des strikten Replays, Verifikationsstatus aus dem Replay-Beleg und nie aus einer Angabe des Auditors, Widerspruchsfreiheit von mathematischem Status, Abdeckung und Lean-Bezug, Zählung in vollstaendigkeit, vollständige Urteile der Gegenprüfung. Die Wertebereiche hier müssen mit den Mengen im Werkzeug übereinstimmen; das prüft tests/test_claim_schema.py.",
+  "$defs": {
+    "art": {"type": "string", "enum": ["DEFINITION", "THEOREM", "LEMMA", "COROLLARY", "PROPOSITION", "CLAIM", "COUNTERMODEL", "CONJECTURE", "QUESTION", "PHYSICAL_ASSUMPTION", "INTERPRETATION", "NUMERICS", "NOTATION", "EXAMPLE", "OTHER"]},
+    "statusMathematik": {"type": "string", "enum": ["PROVEN_ANALYTIC", "OPEN", "REFUTED", "CONDITIONAL", "NUMERICAL_ONLY", "PHYSICAL_POSTULATE", "DEFINITION", "UNKLAR", "NOT_APPLICABLE"]},
+    "abdeckung": {"type": "string", "enum": ["FULLY_FORMALIZED", "PARTIALLY_FORMALIZED", "NOT_FORMALIZED", "NOT_APPLICABLE"]},
+    "beziehung": {"type": "string", "enum": ["EXACT", "PART", "WEAKER", "STRONGER", "DEFINITION_ONLY", "PREREQUISITE_ONLY", "NOTATION_ONLY", "DIFFERENT"]},
+    "statusPhysik": {"type": "string", "enum": ["REFERENCE_MODEL", "CONSISTENT", "TENSION", "CONTRADICTION", "UNTESTED", "NOT_APPLICABLE"]},
+    "entscheidung": {"type": "string", "enum": ["BESTAETIGT", "KORRIGIERT", "WIDERSPRUCHEN"]},
+    "einheit": {"type": "string", "pattern": "^D\\d{3}$"},
+    "claimId": {"type": "string", "pattern": "^D\\d{3}-C\\d{3}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fundstelle": {
+      "type": "object",
+      "required": ["zeile_von", "zeile_bis"],
+      "properties": {
+        "zeile_von": {"type": "integer", "minimum": 1},
+        "zeile_bis": {"type": "integer", "minimum": 1},
+        "marke": {"type": "string"}
+      }
+    },
+    "lean": {
+      "type": "object",
+      "required": ["name", "beziehung", "erklaerung"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "modul": {"type": "string"},
+        "beziehung": {"$ref": "#/$defs/beziehung"},
+        "erklaerung": {"type": "string", "minLength": 1}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["id", "art", "fundstelle", "zitat", "aussage", "status_mathematik", "abdeckung", "lean", "status_physik"],
+      "properties": {
+        "id": {"$ref": "#/$defs/claimId"},
+        "art": {"$ref": "#/$defs/art"},
+        "fundstelle": {"$ref": "#/$defs/fundstelle"},
+        "seite": {"type": "integer", "minimum": 1},
+        "gleichung": {"type": "string", "minLength": 1},
+        "zitat": {"type": "string", "minLength": 20, "maxLength": 600},
+        "aussage": {"type": "string", "minLength": 1},
+        "voraussetzungen": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "status_mathematik": {"$ref": "#/$defs/statusMathematik"},
+        "beleg_mathematik": {"type": "string"},
+        "abdeckung": {"$ref": "#/$defs/abdeckung"},
+        "lean": {"type": "array", "items": {"$ref": "#/$defs/lean"}},
+        "luecke": {"type": "string"},
+        "status_physik": {"$ref": "#/$defs/statusPhysik"},
+        "beleg_physik": {"type": "string"},
+        "haengt_ab": {"type": "array", "items": {"$ref": "#/$defs/claimId"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"abdeckung": {"enum": ["PARTIALLY_FORMALIZED", "NOT_FORMALIZED"]}}},
+         "then": {"required": ["luecke"], "properties": {"luecke": {"type": "string", "minLength": 1}}}},
+        {"if": {"properties": {"status_mathematik": {"enum": ["PROVEN_ANALYTIC", "REFUTED", "CONDITIONAL"]}}},
+         "then": {"required": ["beleg_mathematik"], "properties": {"beleg_mathematik": {"type": "string", "minLength": 1}}}}
+      ]
+    },
+    "auditdatei": {
+      "type": "object",
+      "required": ["schema_version", "einheit", "titel", "quelle", "auditor", "claims", "vollstaendigkeit"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "einheit": {"$ref": "#/$defs/einheit"},
+        "titel": {"type": "string"},
+        "quelle": {
+          "type": "object",
+          "required": ["text", "sha256"],
+          "properties": {"text": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}}
+        },
+        "auditor": {
+          "type": "object",
+          "required": ["roll"],
+          "properties": {"roll": {"const": "Auditor"}, "arbeitszeit": {"type": "string"}, "bemerkung": {"type": "string"}}
+        },
+        "claims": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/claim"}},
+        "vollstaendigkeit": {
+          "type": "object",
+          "required": ["saetze_gezaehlt", "erfassungsregel", "begruendung"],
+          "properties": {
+            "saetze_gezaehlt": {"type": "integer", "minimum": 0},
+            "erfassungsregel": {"type": "string"},
+            "begruendung": {"type": "string", "minLength": 1}
+          }
+        },
+        "offene_fragen": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "gegenpruefungsdatei": {
+      "type": "object",
+      "required": ["einheit", "pruefer", "gesamteurteil", "urteil"],
+      "properties": {
+        "einheit": {"$ref": "#/$defs/einheit"},
+        "pruefer": {
+          "type": "object",
+          "required": ["roll"],
+          "properties": {"roll": {"const": "Gegenprüfer"}, "arbeitszeit": {"type": "string"}}
+        },
+        "gesamteurteil": {"type": "string", "enum": ["VOLLSTAENDIG", "LUECKENHAFT", "FEHLERHAFT"]},
+        "urteil": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["entscheidung", "kommentar"],
+            "properties": {
+              "entscheidung": {"$ref": "#/$defs/entscheidung"},
+              "kommentar": {"type": "string"},
+              "korrektur": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["feld", "berichtigt", "quelle"],
+                  "properties": {"feld": {"type": "string", "minLength": 1}, "bisher": {}, "berichtigt": {}, "quelle": {"type": "string", "minLength": 1}}
+                }
+              }
+            }
+          }
+        },
+        "saetze_uebersehen": {"type": "array"},
+        "offene_punkte": {"type": "array"}
+      }
+    },
+    "coverageZeile": {
+      "type": "object",
+      "required": ["claim_id", "source_id", "source_sha256", "archive_chain", "version", "page", "section", "equation", "original_statement", "assumptions", "domains", "claim_kind", "dependencies", "lean_module", "lean_name", "elaborated_type", "semantic_equivalence_evidence", "differences", "proof_status", "lean_status", "nanoda_status", "physical_status", "reviewer", "evidence_paths", "blockers"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/claimId"},
+        "source_id": {"$ref": "#/$defs/einheit"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "archive_chain": {"type": "array", "items": {"type": "string"}},
+        "version": {"type": ["string", "null"]},
+        "page": {"type": ["integer", "null"]},
+        "section": {"type": ["string", "null"]},
+        "equation": {"type": ["string", "null"]},
+        "original_statement": {"type": "string"},
+        "assumptions": {"type": ["array", "null"], "items": {"type": "string"}},
+        "domains": {"type": "array", "items": {"type": "string"}},
+        "claim_kind": {"$ref": "#/$defs/art"},
+        "dependencies": {"type": "array", "items": {"$ref": "#/$defs/claimId"}},
+        "lean_module": {"type": ["string", "null"]},
+        "lean_name": {"type": ["string", "null"]},
+        "elaborated_type": {"type": ["string", "null"]},
+        "semantic_equivalence_evidence": {"type": "array", "items": {"type": "string"}},
+        "differences": {"type": "array", "items": {"type": "string"}},
+        "proof_status": {"$ref": "#/$defs/statusMathematik"},
+        "lean_status": {"type": "string", "enum": ["LEAN_OK", "TEIL_LEAN_OK", "LEAN_MIT_AXIOMEN", "NONE"]},
+        "nanoda_status": {"type": "string", "enum": ["NANODA_OK", "TEIL_NANODA_OK", "NICHT_GEPRUEFT", "NONE"]},
+        "physical_status": {"$ref": "#/$defs/statusPhysik"},
+        "reviewer": {
+          "type": "object",
+          "properties": {"auditor": {"type": ["string", "null"]}, "gegenpruefung": {"type": ["string", "null"]}}
+        },
+        "evidence_paths": {"type": "array", "items": {"type": "string"}},
+        "blockers": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/auditdatei"},
+    {"$ref": "#/$defs/gegenpruefungsdatei"},
+    {"$ref": "#/$defs/coverageZeile"}
+  ]
+}

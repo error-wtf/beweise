@@ -1,0 +1,1968 @@
+{
+ "schema_version": 1,
+ "einheit": "D059",
+ "titel": "V19 – Phase Correlations Stress Energy (TeX)",
+ "quelle": {
+  "text": "/home/error/Dokumente/SSZ_V19/manuscript.tex",
+  "sha256": "cd534c9e4634afd31e7dc46875045c02cc3b29824e00016d5e7d87f213639695"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T11:42:18Z",
+  "bemerkung": "Konventionen: einzeilige elementare Auswertungen im Fließtext gelten als getragen (PROVEN_ANALYTIC); mehrschrittige Berechnungen, deren Ausführung fehlt, als OPEN; Aussagen auf benannter, aber hier unbewiesener Grundlage (V15-V18) oder auf der Realisierungsbedingung des Abschnitts 3 als CONDITIONAL."
+ },
+ "claims": [
+  {
+   "id": "D059-C001",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 11,
+    "zeile_bis": 11,
+    "marke": "Zusammenfassung, Satz 1"
+   },
+   "zitat": "Die normierte Indikatorkovarianz des Vierzyklus besitzt drei positive relative Moden.",
+   "aussage": "Die normierte Indikatorkovarianz des Vierzyklus besitzt drei positive relative Moden (entsprechend dem Spektrum von G auf dem Kontrastraum: dreimal 4/3; die gemeinsame Mode 1 traegt keinen positiven relativen Modus).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Stuetzt sich im Text auf die benannte, hier nicht bewiesene Grundlage V17/V18 (Zeile 13: 'Aus V17 folgt G...', 'V18 liefert die orthogonalen Kontraste...'); V19 leitet das Spektrum selbst nur an (D059-C008). Bedingung: Gueltigkeit der V17/V18-Grundlage.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Spektralrechnung formalisieren: 4x4-Matrizen J, P0, P, G in Lean, Eigenwerte auf span(1) und 1-perp; die Lean-Gruppe SSZ-V19 enthaelt nur Skalaridentitaeten.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C002",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 11,
+    "zeile_bis": 11,
+    "marke": "Zusammenfassung, Satz 2"
+   },
+   "zitat": "Eine Erweiterung unter Erhaltung dieser Geometrie und Nullheit aller vier Basislabels selektiert eindeutig eine Lorentzform.",
+   "aussage": "Die Erweiterung von G unter Erhaltung der Geometrie (Einschraenkung auf 1-perp gleich G) und der Nullheit aller vier Basislabels (L_ii = 0) ist eindeutig und ergibt die Lorentzform L = G - J = (4/3)(I - J).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Das Argument des Abschnitts 1 trägt nur unter der Blockzerlegung H=1b^T+b1^T aus PHP=0 (D059-C006, im Text nicht ausgeführt, dort Status OPEN); die übrigen Schritte (Diagonalgleichung, b=-1/2, L=G-J) stehen im Text bzw. sind elementare Buchführung. Bedingung: Gültigkeit der Blockzerlegung – vom Gegenprüfter nachgerechnet und korrekt, ändert aber den Status nicht.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.full_extension_diagonal",
+     "beziehung": "PART",
+     "erklaerung": "Beweist nur den skalaren Aufloesungsschritt 1+2b=0 -> b=-1/2; der Vektor-/Matrixschluss auf L=G-J und die Eindeutigkeit fehlen in Lean."
+    },
+    {
+     "name": "SSZ.V19.relative_entry",
+     "beziehung": "PART",
+     "erklaerung": "Liefert die Konstante 1 = 4/3 - 1/3 = G_ii der Diagonalgleichung; die Matrixrechnung selbst fehlt."
+    }
+   ],
+   "luecke": "Lean muesste symmetrische 4x4-Matrizen, die Blockzerlegung H = 1 b^T + b 1^T und die Diagonalbedingung formalisieren, um die Eindeutigkeit als ganzen Satz zu tragen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D059.json (Gegenprüfer, 2026-12-10T12:16:31Z)",
+     "quelle": "Zeile 14: 'Aus $PHP=0$ folgt $H=\\one b^T+b\\one^T$' – tragender Schritt nur behauptet, ohne ausgeführte Schritte; im Audit selbst D059-C006 als OPEN registriert; Leitfaden-Abschnitt 'Mathematischer Status'",
+     "grund": "Zitat wörtlich, Fundstelle korrekt; beide Lean-Verweise stehen exakt so im Typprotokoll (full_extension_diagonal: ∀b, 1+2b=0 → b=-1/2; relative_entry: 4/3-1/3=1) und PART ist zutreffend. Berichtigt wird nur der mathematische Status: das Tragen des Arguments hängt an der Blockzerlegung H = 1b^T + b1^T aus PHP=0 (Zeile 14), die nur behauptet wird und im Audit selbst als D059-C006 mit Status OPEN geführt wird. Nach Leitfaden ('CONDITIONAL, wenn sie von einer anderen unbewiesenen Aussage abhängt') ist die Zusammenfassungsaussage bedingt, nicht analytisch getragen."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Zusammenfassung des in Abschnitt 1 getragenen Arguments (D059-C007): Blockansatz, Diagonalgleichung 1+2b_i=0, b=-1/2, damit L=G-J; die entscheidenden Schritte stehen im Text.",
+     "jetzt": "Das Argument des Abschnitts 1 trägt nur unter der Blockzerlegung H=1b^T+b1^T aus PHP=0 (D059-C006, im Text nicht ausgeführt, dort Status OPEN); die übrigen Schritte (Diagonalgleichung, b=-1/2, L=G-J) stehen im Text bzw. sind elementare Buchführung. Bedingung: Gültigkeit der Blockzerlegung – vom Gegenprüfter nachgerechnet und korrekt, ändert aber den Status nicht.",
+     "herkunft": "gegenpruefung/D059.json (Gegenprüfer, 2026-12-10T12:16:31Z)",
+     "quelle": "Zeile 14",
+     "grund": "Zitat wörtlich, Fundstelle korrekt; beide Lean-Verweise stehen exakt so im Typprotokoll (full_extension_diagonal: ∀b, 1+2b=0 → b=-1/2; relative_entry: 4/3-1/3=1) und PART ist zutreffend. Berichtigt wird nur der mathematische Status: das Tragen des Arguments hängt an der Blockzerlegung H = 1b^T + b1^T aus PHP=0 (Zeile 14), die nur behauptet wird und im Audit selbst als D059-C006 mit Status OPEN geführt wird. Nach Leitfaden ('CONDITIONAL, wenn sie von einer anderen unbewiesenen Aussage abhängt') ist die Zusammenfassungsaussage bedingt, nicht analytisch getragen."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.full_extension_diagonal",
+     "beziehung": "PART",
+     "erklaerung": "Beweist nur den skalaren Aufloesungsschritt 1+2b=0 -> b=-1/2; der Vektor-/Matrixschluss auf L=G-J und die Eindeutigkeit fehlen in Lean.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (b : ℝ), 1 + 2 * b = 0 → b = -1 / 2",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "SSZ.V19.relative_entry",
+     "beziehung": "PART",
+     "erklaerung": "Liefert die Konstante 1 = 4/3 - 1/3 = G_ii der Diagonalgleichung; die Matrixrechnung selbst fehlt.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "4 / 3 - 1 / 3 = 1",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D059-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 11,
+    "zeile_bis": 11,
+    "marke": "Zusammenfassung, Satz 3"
+   },
+   "zitat": "Ein gleich gewichtetes Nullstrommodell reproduziert den isotropen Strahlungstensor; dessen höhere Momente bleiben von kontinuierlicher Isotropie unterscheidbar.",
+   "aussage": "Ein gleich gewichtetes Nullstrommodell (vier gleich energetisch gewichtete Nullstroeme) reproduziert den isotropen Strahlungstensor diag(u,u/3,u/3,u/3); die hoeheren Richtungsmomente bleiben von kontinuierlicher Isotropie unterscheidbar.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf die im Text genannte, nicht bewiesene Realisierungsbedingung (Abschnitt 3, D059-C025) und die dort nur behauptete Matrixidentitaet (D059-C016); der Momentunterschied stuetzt sich auf Abschnitt 4 (A_3=2/9 nur aus V15 uebernommen, kubisches Moment nur behauptet, D059-C035/-C038).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.third_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit (1/4)(1+3*(-1/3)^3)=2/9: verifiziert einen Momentwert, der die Unterscheidbarkeit traegt; nicht die Modellidentifikation selbst."
+    },
+    {
+     "name": "SSZ.V19.fourth_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit zum Wert 8/135; keine Aussage ueber den Strahlungstensor oder die Modellbildung."
+    }
+   ],
+   "luecke": "Nullstrommodell (Spalten von B als Nullvektoren), Tensoridentitaet und Momentensummen in Lean formalisieren.",
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgroesse: isotrope Strahlung (Photonengas, perfektes Fluid p=u/3). Zweites Moment stimmt exakt; das kubische Richtungsmoment (A_3=2/9 ungleich 0) unterscheidet das Vierstrahlmodell von kontinuierlicher Isotropie - das Manuskript weist die Abweichung selbst aus.",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.third_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit (1/4)(1+3*(-1/3)^3)=2/9: verifiziert einen Momentwert, der die Unterscheidbarkeit traegt; nicht die Modellidentifikation selbst.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "1 / 4 + 3 / 4 * (-1 / 3) ^ 3 = 2 / 9",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "SSZ.V19.fourth_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit zum Wert 8/135; keine Aussage ueber den Strahlungstensor oder die Modellbildung.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "1 / 4 + 3 / 4 * (-1 / 3) ^ 4 - 1 / 5 = 8 / 135",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C004",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 11,
+    "zeile_bis": 11,
+    "marke": "Zusammenfassung, Saetze 4-5"
+   },
+   "zitat": "Die Nullbedingung, physikalische Identifikation, Energie-Normierung und Dynamik sind zusätzliche Voraussetzungen. Kein Nachweis emergenter physikalischer Raumzeit, keine neue Gravitationstheorie.",
+   "aussage": "Klassifizierung: Nullbedingung, physikalische Identifikation, Energie-Normierung und Dynamik sind zusaetzliche (nicht abgeleitete) Voraussetzungen; das Manuskript beansprucht keinen Nachweis emergenter Raumzeit und keine neue Gravitationstheorie.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Metaaussage; die Einzelstuecke sind im Manuskript selbst als Postulat bzw. offen ausgewiesen (D059-C012, -C014, -C025, -C033, Abschnitt 6).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C005",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 14,
+    "marke": "Abschnitt 1, Definitionen"
+   },
+   "zitat": "Sei $E=\\mathbb R^4$ der formale Labelraum, $P_0=\\J/4$, $P=I-P_0$, $G=4P/3$. Aus V17 folgt $G$ aus exklusiven gleich gewichteten Indikatoren. V18 liefert die orthogonalen Kontraste $f=(1,0,-1,0)$, $g=(0,1,0,-1)$ und $h=(1,-1,1,-1)$. Sei $L$ symmetrisch und seine Einschränkung auf $\\one^\\perp$ gleich $G$. Setze $H=L-G$.",
+   "aussage": "Definitionen: formaler Labelraum E=R^4; P0 = J/4, P = I-P0, G = 4P/3 (Herkunft laut Text: V17, exklusive gleich gewichtete Indikatoren); orthogonale Kontraste f=(1,0,-1,0), g=(0,1,0,-1), h=(1,-1,1,-1) laut V18; Ansatz: L symmetrisch mit L|_{1-perp} = G; H = L-G.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Objekte E, J, P0, P, G, f, g, h, L, H als Definitionen in Lean anlegen; im strikten Replay (Modul SSZ-V19/PhaseStress) existiert keine dieser Definitionen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C006",
+   "art": "LEMMA",
+   "fundstelle": {
+    "zeile_von": 14,
+    "zeile_bis": 14,
+    "marke": "Abschnitt 1, Hilfsaussage"
+   },
+   "zitat": "Aus $PHP=0$ folgt $H=\\one b^T+b\\one^T$ für ein $b\\in E$ (Blockzerlegung in gemeinsame Mode und Kontrastraum).",
+   "aussage": "Lemma: Fuer H = L-G folgt aus PHP = 0 die Gestalt H = 1 b^T + b 1^T fuer ein b in E.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet; als Methode wird nur 'Blockzerlegung in gemeinsame Mode und Kontrastraum' genannt. Auditor-Rekonstruktion: In der Zerlegung E = span(1) + 1-perp hat die symmetrische Matrix H wegen PHP=0 verschwindenden unteren rechten Block, also H = [[alpha, w^T],[w, 0]] = alpha 11^T + 1 w^T + w 1^T mit geeignetem b. Korrekt, aber nicht im Text ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Blockzerlegungslemma fuer symmetrische Matrizen mit PHP=0 in Lean formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C007",
+   "art": "THEOREM",
+   "fundstelle": {
+    "zeile_von": 14,
+    "zeile_bis": 14,
+    "marke": "Abschnitt 1, Hauptresultat"
+   },
+   "zitat": "Fordert man $L_{ii}=0$ für alle $i$, so gilt $1+2b_i=0$, also $b=-\\one/2$. Damit eindeutig, sogar ohne vorgegebene Entkopplung,",
+   "aussage": "Unter dem Ansatz (D059-C005) erzwingt die Nullbedingung L_ii = 0 fuer alle i die Diagonalgleichung 1+2b_i = 0, also b = -1/2 komponentenweise; damit ist die Nullerweiterung eindeutig (sogar ohne vorgegebene Entkopplung) und L = G - J = (4/3)(I - J) (Anzeige in der naechsten Zeile).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Getragen sind nur die Schritte ab der Blockzerlegung: Diagonalgleichung (mit ergänzter elementarer Auswertung G_ii=1), b=-1/2, Einsetzen in H, Formel L=G-J=(4/3)(I-J). Die Blockzerlegung selbst (D059-C006) ist im Text nicht ausgeführt und im Audit als OPEN geführt; die Eindeutigkeit hängt vollständig an ihr. Bedingung: Gültigkeit der Blockzerlegung (vom Gegenprüfter nachgerechnet und korrekt).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.full_extension_diagonal",
+     "beziehung": "PART",
+     "erklaerung": "Beweist exakt den skalaren Schritt 1+2b=0 -> b=-1/2; die Schritte L_ii = 1+2b_i, der Vektorabschluss und die Formel L=(4/3)(I-J) fehlen in Lean."
+    },
+    {
+     "name": "SSZ.V19.relative_entry",
+     "beziehung": "PART",
+     "erklaerung": "Deckt den Skalarwert 1 = 4/3 - 1/3 = G_ii, der in die Diagonalgleichung eingeht; der Matrixkontext fehlt."
+    }
+   ],
+   "luecke": "Matrizen P, G, H in Lean, Nachweis L_ii = 1+2b_i, Vektorabschluss b=-1/2 -> L=(4/3)(I-J) und Eindeutigkeit.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "aenderungen": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "jetzt": "CONDITIONAL",
+     "herkunft": "gegenpruefung/D059.json (Gegenprüfer, 2026-12-10T12:16:31Z)",
+     "quelle": "Zeile 14: 'Aus $PHP=0$ folgt $H=\\one b^T+b\\one^T$' – erste Stufe des Beweises ohne ausgeführte Schritte; D059-C006 als OPEN registriert; Leitfaden: 'CONDITIONAL, wenn sie von einer anderen unbewiesenen Aussage abhängt'",
+     "grund": "Zitat wörtlich (endet korrekt am Komma vor der Anzeige), Fundstelle korrekt; die Lean-Verweise stimmen mit dem Typprotokoll und PART ist zutreffend. Berichtigt wird der mathematische Status: Der Text führt Diagonalgleichung, b=-1/2 und die Formel zwar an, aber der Schluss L_ii=0 → 1+2b_i=0 und die behauptete Eindeutigkeit hängen an der nur behaupteten Blockzerlegung H=1b^T+b1^T (D059-C006, im selben Audit OPEN). Die Nachrechnung des Gegenprüfers bestätigt zwar alles (G_ii=1, Einsetzen von b=-1/2), ändert den Status aber nicht; der Leitfaden ordnet Abhängigkeit von einer unbewiesenen Aussage CONDITIONAL zu."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Die Schritte stehen im Text ('so gilt 1+2b_i=0, also b=-1/2. Damit eindeutig ...' plus nachfolgende Formel). Vom Auditor ergaenzt: G_ii = 4/3 - 1/3 = 1 (direkte Auswertung der definierten G) und Einsetzen von b=-1/2 in H; elementare Buchfuehrung. Das Argument traegt.",
+     "jetzt": "Getragen sind nur die Schritte ab der Blockzerlegung: Diagonalgleichung (mit ergänzter elementarer Auswertung G_ii=1), b=-1/2, Einsetzen in H, Formel L=G-J=(4/3)(I-J). Die Blockzerlegung selbst (D059-C006) ist im Text nicht ausgeführt und im Audit als OPEN geführt; die Eindeutigkeit hängt vollständig an ihr. Bedingung: Gültigkeit der Blockzerlegung (vom Gegenprüfter nachgerechnet und korrekt).",
+     "herkunft": "gegenpruefung/D059.json (Gegenprüfer, 2026-12-10T12:16:31Z)",
+     "quelle": "Zeile 14",
+     "grund": "Zitat wörtlich (endet korrekt am Komma vor der Anzeige), Fundstelle korrekt; die Lean-Verweise stimmen mit dem Typprotokoll und PART ist zutreffend. Berichtigt wird der mathematische Status: Der Text führt Diagonalgleichung, b=-1/2 und die Formel zwar an, aber der Schluss L_ii=0 → 1+2b_i=0 und die behauptete Eindeutigkeit hängen an der nur behaupteten Blockzerlegung H=1b^T+b1^T (D059-C006, im selben Audit OPEN). Die Nachrechnung des Gegenprüfers bestätigt zwar alles (G_ii=1, Einsetzen von b=-1/2), ändert den Status aber nicht; der Leitfaden ordnet Abhängigkeit von einer unbewiesenen Aussage CONDITIONAL zu."
+    }
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.full_extension_diagonal",
+     "beziehung": "PART",
+     "erklaerung": "Beweist exakt den skalaren Schritt 1+2b=0 -> b=-1/2; die Schritte L_ii = 1+2b_i, der Vektorabschluss und die Formel L=(4/3)(I-J) fehlen in Lean.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (b : ℝ), 1 + 2 * b = 0 → b = -1 / 2",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "SSZ.V19.relative_entry",
+     "beziehung": "PART",
+     "erklaerung": "Deckt den Skalarwert 1 = 4/3 - 1/3 = G_ii, der in die Diagonalgleichung eingeht; der Matrixkontext fehlt.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "4 / 3 - 1 / 3 = 1",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "KORRIGIERT"
+  },
+  {
+   "id": "D059-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 15,
+    "zeile_bis": 15,
+    "marke": "Abschnitt 1, Formel Spektrum"
+   },
+   "zitat": "\\operatorname{spec} L=(-4,4/3,4/3,4/3).",
+   "aussage": "Das Spektrum von L ist (-4, 4/3, 4/3, 4/3): eine negative Richtung und dreimal 4/3 auf dem Kontrastraum.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur als Wert angegeben; keine Herleitung im Text. Auditor nachgerechnet: J hat Eigenwert 4 auf span(1) und 0 auf 1-perp, also (4/3)(I-J) die Werte -4 bzw. 4/3. Korrekt, aber ohne Beweis behauptet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Eigenwertbestimmung von (4/3)(I-J) in Lean (Verifikation auf 1 und 1-perp oder Eigentheorie).",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C009",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Modenidentifikation"
+   },
+   "zitat": "Die negative Mode ist die gemeinsame Mode.",
+   "aussage": "Die negative Mode (Eigenwert -4) ist die gemeinsame Mode 1, d.h. L1 = -4*1.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Behauptet ohne Ausfuehrung; die Identifikation beruht auf dem unbelegten Spektrum (D059-C008). Elementar richtig: L1 = (4/3)(I-J)1 = (4/3)(1-4)1 = -4*1.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Auswertung von L auf 1 in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Inverse und Determinante"
+   },
+   "zitat": "$L^{-1}=3I/4-\\J/4$, $\\det L=-256/27$.",
+   "aussage": "Es gilt L^{-1} = 3I/4 - J/4 und det L = -256/27.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur Werte, keine Rechnung im Text. Auditor: (I-J)^{-1} = I - J/3 (Sherman-Morrison mit J^2 = 4J), also L^{-1} = (3/4)(I - J/3) = 3I/4 - J/4; det(I-J) = -3, det L = (4/3)^4 * (-3) = -256/27. Korrekt, aber ohne Beweis behauptet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Matrixinverse und Determinante von (4/3)(I-J) in Lean berechnen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C011",
+   "art": "COUNTERMODEL",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Gegenmodell"
+   },
+   "zitat": "Ohne Nullbedingung ist etwa $L_a=G+aP_0$ für $a>0$ positiv definit, für $a=0$ entartet und für $a<0$ lorentzsch.",
+   "aussage": "Gegenmodell: Ohne Nullbedingung ist die Schar L_a = G + a P0 fuer a>0 positiv definit, fuer a=0 entartet und fuer a<0 lorentzsch; die Zyklusgeometrie allein erzwingt weder Lorentzsignatur noch Nullheit.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Gegenmodell ohne Ausfuehrung im Text. Auditor: L_a hat Eigenwert a auf span(1) (da P1=0, P0*1=1) und 4/3 auf 1-perp; damit die behauptete Klassifikation. Korrekt, aber nicht hergeleitet.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.null_coefficient",
+     "beziehung": "PART",
+     "erklaerung": "Beweist 1 + a/4 = 0 -> a = -4, d.h. welches Mitglied der Schar null-diagonal ist (L_{-4} = L) - ein impliziter Schritt des Arguments; die Vorzeichenklassifikation nach a fehlt."
+    }
+   ],
+   "luecke": "Eigenwertanalyse der Schar L_a in Lean; Klassifikation nach a.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.null_coefficient",
+     "beziehung": "PART",
+     "erklaerung": "Beweist 1 + a/4 = 0 -> a = -4, d.h. welches Mitglied der Schar null-diagonal ist (L_{-4} = L) - ein impliziter Schritt des Arguments; die Vorzeichenklassifikation nach a fehlt.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (a : ℝ), 1 + a / 4 = 0 → a = -4",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C012",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Statusangabe"
+   },
+   "zitat": "Nullheit ist nicht aus dem Zyklus bewiesen.",
+   "aussage": "Die Nullheit der Basislabels ist nicht aus dem Zyklus beweisbar; sie bleibt eine zusaetzliche Forderung (offenes Problem).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vom Manuskript ausdruecklich als nicht bewiesen ausgewiesen; gestuetzt durch das Gegenmodell D059-C011. Offen bleibt insbesondere ein Formalisierungsnachweis der Nicht-Ableitbarkeit.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Zyklusdynamik, Nullbedingung und deren Nicht-Ableitbarkeit formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C013",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Verallgemeinerung"
+   },
+   "zitat": "Allgemein für $m\\ge2$ exklusive gleichgewichtete Labels ergibt dieselbe Konstruktion $L=m(I-J)/(m-1)$ mit Signatur $(1,m-1)$ (eine negative Richtung).",
+   "aussage": "Fuer m >= 2 exklusive gleichgewichtete Labels liefert dieselbe Konstruktion L = m(I-J)/(m-1) mit Signatur (1, m-1) (genau eine negative Richtung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Uebertragung wird nur behauptet ('dieselbe Konstruktion'); keine Rechnung fuer allgemeines m im Text. Auditor: Blocklemma (D059-C006) und Diagonalgleichung gelten in jeder Dimension (G_ii = m/(m-1)*(1-1/m) = 1); Werte auf 1 bzw. 1-perp: -m/(m-1) bzw. m/(m-1). Korrekt, aber nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Allgemeindimensionale Konstruktion und Signaturbestimmung in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C014",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 16,
+    "marke": "Abschnitt 1, Postulat"
+   },
+   "zitat": "Die Vierzahl bleibt Postulat.",
+   "aussage": "Die Vierzahl (Wahl des Vierzyklus) bleibt Postulat; sie wird nicht abgeleitet.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "Keine Vergleichsgroesse im Manuskript; die fundamentale Labelzahl hat keinen Bezug zu etablierter Physik.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C015",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 18,
+    "zeile_bis": 18,
+    "marke": "Abschnitt 2, Definition"
+   },
+   "zitat": "Definiere $B$ durch die Zeilen $\\one^T,\\sqrt{2/3}f^T,\\sqrt{2/3}g^T,h^T/\\sqrt3$.",
+   "aussage": "B ist die 4x4-Matrix mit den Zeilen 1^T, sqrt(2/3) f^T, sqrt(2/3) g^T, h^T/sqrt(3).",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Matrix B (Zeilen aus 1, f, g, h mit den Normalisierungen) als Definition in Lean anlegen; im strikten Replay (Modul SSZ-V19/PhaseStress) existiert sie nicht.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C016",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 18,
+    "zeile_bis": 19,
+    "marke": "Abschnitt 2, Matrixidentitaeten"
+   },
+   "zitat": "Dann mit $\\eta=\\operatorname{diag}(-1,1,1,1)$ \\[ B^T\\eta B=L,\\qquad BB^T=\\operatorname{diag}(4,4/3,4/3,4/3). \\]",
+   "aussage": "Mit eta = diag(-1,1,1,1) gilt B^T eta B = L und B B^T = diag(4, 4/3, 4/3, 4/3).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf die aus V18 uebernommenen, hier nicht bewiesenen Eigenschaften der Kontraste (Orthogonalitaet, |f|^2 = |g|^2 = 2, |h|^2 = 4, |1|^2 = 4 - im Text nur 'V18 liefert die orthogonalen Kontraste'). Unter ihnen sind beide Identitaeten direkte Multiplikation; diese fuehrt der Text nicht aus. Auditor: nachgerechnet (Spaltennormen -1+2/3+1/3=0; Zeilenprodukte 4, 4/3, 4/3, 4/3; Kreuzterme 0) - korrekt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.null_off_diagonal",
+     "beziehung": "WEAKER",
+     "erklaerung": "Prueft die Koeffizientengleichheit -1/3 - 1 = -4/3, die einem Nichtdiagonaleintrag von B^T eta B = L entspricht; Instanz statt der Matrixidentitaet."
+    }
+   ],
+   "luecke": "B, eta, L als Matrizen in Lean definieren und beide Matrixprodukte vollstaendig nachrechnen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C015"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.null_off_diagonal",
+     "beziehung": "WEAKER",
+     "erklaerung": "Prueft die Koeffizientengleichheit -1/3 - 1 = -4/3, die einem Nichtdiagonaleintrag von B^T eta B = L entspricht; Instanz statt der Matrixidentitaet.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "-1 / 3 - 1 = -4 / 3",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Nullspalten"
+   },
+   "zitat": "Die Spalten $k_i=(1,n_i)$ sind unabhängige zukünftige Nullvektoren in dieser gewählten Zeitorientierung.",
+   "aussage": "Die Spalten k_i = (1, n_i) von B sind linear unabhaengige zukunftsgerichtete Nullvektoren (k_i^0 = 1 > 0, Minkowski-Norm k_i . k_i = 0 in der gewaehlten Zeitorientierung).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf die V18-Normalisierungen bzw. die Matrixidentitaeten (D059-C016). Unter ihnen: k_i.k_i = -1 + (2/3) f_i^2 + (2/3) g_i^2 + (1/3) h_i^2 = 0 (Auditor nachgerechnet); Unabhaengigkeit folgt aus det(B B^T) ungleich 0. Nicht im Text ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Nullvektoreigenschaft und lineare Unabhaengigkeit der vier Spalten in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Tetraederrelationen"
+   },
+   "zitat": "$\\sum n_i=0$, $n_i\\cdot n_j=-1/3$ für $i\\ne j$.",
+   "aussage": "Es gilt Summe n_i = 0 und n_i . n_j = -1/3 fuer i ungleich j (Tetraederrelationen der vier Richtungen).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur angegeben; die Punktprodukte der vier expliziten Richtungen werden im Text nicht ausgefuehrt. Auditor: mit n_1 = (sqrt(2/3), 0, 1/sqrt(3)) usw. direkt verifiziert - korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Diskrete Punktprodukte der vier Vektoren in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Quadratform"
+   },
+   "zitat": "Für beliebige Labelkoeffizienten $x$ ist $x^TLx=4(\\sum x_i^2-(\\sum x_i)^2)/3$.",
+   "aussage": "Fuer alle Labelkoeffizienten x in R^4 gilt x^T L x = 4( Summe x_i^2 - (Summe x_i)^2 )/3.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Einzeilige Umformung der im Text etablierten Form L = (4/3)(I - J) (D059-C007) mit J = 11^T (Praeambel-Makro): x^T J x = (Summe x_i)^2. Elementar und im Text als Gleichung ausgewiesen; traegt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Quadratische Form (Komponentensummen) in Lean ausformulieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C007"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Kegelaussage"
+   },
+   "zitat": "Sind alle $x_i\\ge0$, ist dies nichtpositiv, strikt negativ bei mindestens zwei positiven Komponenten.",
+   "aussage": "Sind alle x_i >= 0, so ist x^T L x <= 0, und strikt negativ genau bei mindestens zwei positiven Komponenten; der positive Labelkegel ist damit nur ein Teil des Zukunftskegels.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Beweis behauptet. Auditor: (Summe x)^2 = Summe x^2 + 2*Summe_{i<j} x_i x_j >= Summe x^2 fuer x >= 0, strikt, sobald zwei Komponenten positiv sind. Korrekt, nicht im Text ausgefuehrt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.pair_cone",
+     "beziehung": "WEAKER",
+     "erklaerung": "Beweist den Zwei-Variablen-Kern x^2 + y^2 <= (x+y)^2 fuer x,y >= 0; Spezialfall bzw. Grundungleichung - fehlen: Quantifikation ueber Vierkomponentenvektoren und die strikte Klassifikation."
+    }
+   ],
+   "luecke": "Summation ueber alle Paare und Extremalklassifikation (mindestens zwei positive Komponenten) in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C019"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.pair_cone",
+     "beziehung": "WEAKER",
+     "erklaerung": "Beweist den Zwei-Variablen-Kern x^2 + y^2 <= (x+y)^2 fuer x,y >= 0; Spezialfall bzw. Grundungleichung - fehlen: Quantifikation ueber Vierkomponentenvektoren und die strikte Klassifikation.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → x ^ 2 + y ^ 2 - (x + y) ^ 2 ≤ 0",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C021",
+   "art": "EXAMPLE",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Beispiel"
+   },
+   "zitat": "Der positive Labelkegel ist nur ein Teil des Zukunftskegels; z.B. $(1,1,1,-1/4)$ ist zeitartig und zukünftig, aber nicht positiv im Labelkegel.",
+   "aussage": "Beispiel: x = (1,1,1,-1/4) ist zeitartig und zukuenftig, liegt aber nicht im positiven Labelkegel - der Labelkegel ist echt im Zukunftskegel enthalten.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Konkreter Einzelfall. Auditor: x^T L x = (4/3)(3 + 1/16 - (11/4)^2) = (4/3)(-9/2) = -6 < 0 (zeitartig bzgl. der Metrik B^T eta B = L); 'nicht positiv' wegen x_4 = -1/4 < 0. Die Zukunftsgerichtetheit wird nur behauptet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Konkrete Auswertung von x^T L x fuer den Vektor (1,1,1,-1/4) in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C022",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Zyklusgruppe"
+   },
+   "zitat": "Der Zyklus permutiert die Nullbasis und erhält $L$, hat aber Determinante $-1$: kein Element der eigentlich orthochronen Lorentzgruppe; seine Einschränkung auf den Kontrastraum enthält die Alternanz.",
+   "aussage": "Der Vierzyklus (Permutation) permutiert die Nullbasis und erhaelt L, hat aber Determinante -1 und ist daher kein Element der eigentlich orthochronen Lorentzgruppe; seine Einschraenkung auf den Kontrastraum enthaelt die Alternanz (Alternanzvektor als Eigenvektor zum Eigenwert -1).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet. Auditor: Pi^T L Pi = L fuer die Zykluspermutation Pi (I und J sind permutationsinvariant); det Pi = -1 (ungerade Permutation der Laenge 4); (Pi h)_i = h_{i-1} = -h_i fuer h = (1,-1,1,-1). Korrekt, nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Permutationswirkung, Invarianz von L, Determinante und Alternanz-Eigenvektor in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C023",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Diskontinuitaet"
+   },
+   "zitat": "Kontinuierliche Boosts sind keine Labelpermutationen.",
+   "aussage": "Kontinuierliche Boosts sind keine Labelpermutationen (die Zyklus-/Permutationsgruppe ist diskret, die Boostmenge kontinuierlich).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Begruefung; unmittelbar richtig (Permutationsmatrizen bilden eine endliche diskrete Menge, Boosts eine kontinuierliche, davon verschiedene Menge).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Disjunktheit von Boostgruppe und Permutationsgruppe in Lean formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C024",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 20,
+    "zeile_bis": 20,
+    "marke": "Abschnitt 2, Darstellung"
+   },
+   "zitat": "$B^{-1}\\Lambda B$ erhält $L$ für Lorentztransformationen $\\Lambda$; damit ist die gewöhnliche Gruppe in Labelkoordinaten darstellbar, nicht aus der Zyklusdynamik erzeugt.",
+   "aussage": "Fuer Lorentztransformationen Lambda erhaelt B^{-1} Lambda B die Form L; die gewoehnliche Lorentzgruppe ist in Labelkoordinaten darstellbar, aber nicht aus der Zyklusdynamik erzeugt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Ausfuehrung. Auditor: aus B^T eta B = L folgt (B^{-1} Lambda B)^T L (B^{-1} Lambda B) = B^T Lambda^T eta Lambda B = B^T eta B = L; korrekt, einzeilig, aber nicht im Text gefuehrt; beruht auf D059-C016.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Konjugationsargument in Lean (benoetigt B, eta, L als Matrizen).",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C025",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 22,
+    "marke": "Abschnitt 3, Modellannahme"
+   },
+   "zitat": "Setze $c=1$, $u>0$ Energiedichte, nicht Uhrenrate. Werden die vier Richtungen als gleichzeitig betrachtete oder geeignet gemittelte, gleich energetisch gewichtete Nullströme realisiert, dann",
+   "aussage": "Modellannahme: c = 1; u > 0 ist Energiedichte (nicht Uhrenrate); die vier Richtungen werden als gleichzeitig betrachtete oder geeignet gemittelte, gleich energetisch gewichtete Nullstroeme realisiert - nur unter dieser Bedingung wird der Strahlungstensor abgeleitet.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgroesse: isotrope Strahlung (Photonengas, perfektes Fluid mit p = u/3). Vier diskrete gleichgewichtete Stroeme stimmen nur im zweiten Moment mit kontinuierlicher Isotropie ueberein; das Manuskript selbst weist hoehere Momente als unterscheidbar aus (Abschnitt 4).",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C026",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 23,
+    "zeile_bis": 23,
+    "marke": "Abschnitt 3, Strahlungstensor"
+   },
+   "zitat": "\\[ T^{\\mu\\nu}=\\frac u4\\sum_i k_i^\\mu k_i^\\nu=\\frac u4 BB^T=\\operatorname{diag}(u,u/3,u/3,u/3). \\]",
+   "aussage": "Unter der Realisierungsbedingung gilt T^{mu nu} = (u/4) Summe_i k_i^mu k_i^nu = (u/4) B B^T = diag(u, u/3, u/3, u/3).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf D059-C025 (Realisierung als gleich gewichtete Nullstroeme) und D059-C016 (B B^T = diag(4,4/3,4/3,4/3)); die Gleichungskette wird nur angezeigt, nicht ausgefuehrt. Auditor: Summe_i k_i k_i^T = B B^T (Spalten von B), Skalierung elementar - korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Tensoraufbau aus den Nullspalten von B und die Diagonalform in Lean.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: isotroper Strahlungstensor der SRT (perfektes Fluid mit p = u/3, T = diag(u,u/3,u/3,u/3) im Ruhesystem). Das Resultat stimmt im zweiten Moment exakt mit diesem Referenzmodell ueberein.",
+   "haengt_ab": [
+    "D059-C025",
+    "D059-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C027",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Druck und Enthalpie"
+   },
+   "zitat": "$P=u/3$, $w=u+P=4u/3$",
+   "aussage": "Mit der Strahlungsdruckbeziehung P = u/3 ist die Enthalpiebeziehung w = u + P = 4u/3; mathematischer Kern: die reelle Identität u + u/3 = 4u/3.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die Auswertung steht als Gleichung im Text ('w = u+P = 4u/3'); elementare Addition. Gilt unter der bedingten Diagonalform (D059-C026, ueber haengt_ab ausgewiesen).",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.enthalpy",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean beweist fuer alle reellen u die Identitaet u + u/3 = 4u/3; nach Substitution von P = u/3 ist das der gesamte mathematische Gehalt der Manuskriptgleichung w = u+P = 4u/3. Gleiche Staerke (allgemeine Identitaet, keine konkrete Zahlengleichheit), gleicher Inhalt, reine Real-Arithmetik."
+    }
+   ],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: relativistisches Strahlungsfluid - Enthalpiedichte h = rho + p = 4 rho/3 fuer p = rho/3 ist Standardresultat der relativistischen Hydrodynamik (das Manuskript zitiert Andersson-Comer).",
+   "haengt_ab": [
+    "D059-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.enthalpy",
+     "beziehung": "EXACT",
+     "erklaerung": "Lean beweist fuer alle reellen u die Identitaet u + u/3 = 4u/3; nach Substitution von P = u/3 ist das der gesamte mathematische Gehalt der Manuskriptgleichung w = u+P = 4u/3. Gleiche Staerke (allgemeine Identitaet, keine konkrete Zahlengleichheit), gleicher Inhalt, reine Real-Arithmetik.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (u : ℝ), u + u / 3 = 4 * u / 3",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "LEAN_OK",
+   "nanoda": "NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Spurfreiheit"
+   },
+   "zitat": "$T^\\mu{}_{\\mu}=-u+3P=0$.",
+   "aussage": "Der Strahlungstensor ist spurfrei: T^mu_mu = -u + 3P = 0.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die Auswertung steht im Text ('-u + 3P = 0'); mit P = u/3 elementar. Die Bedingtheit der Diagonalform ist ueber haengt_ab (D059-C026) ausgewiesen.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.trace_radiation",
+     "beziehung": "PART",
+     "erklaerung": "Beweist die Schlussauswertung -u + 3*(u/3) = 0; fehlen in Lean: die Identifikation der gemischten Tensorspur mit -u + 3P und die Diagonalform des Tensors."
+    }
+   ],
+   "luecke": "Gemischten Tensorzug und dessen Auswertung fuer diag(u,u/3,u/3,u/3) in Lean.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: klassische elektromagnetische Strahlung - der Maxwell-Energiespannungstensor ist spurfrei (T^mu_mu = 0); Standardresultat der Feldtheorie.",
+   "haengt_ab": [
+    "D059-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.trace_radiation",
+     "beziehung": "PART",
+     "erklaerung": "Beweist die Schlussauswertung -u + 3*(u/3) = 0; fehlen in Lean: die Identifikation der gemischten Tensorspur mit -u + 3P und die Diagonalform des Tensors.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (u : ℝ), -u + 3 * (u / 3) = 0",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C029",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Einschränkung"
+   },
+   "zitat": "Das zweite Moment ist identisch mit der isotropen Kugel, nicht das vollständige Profil.",
+   "aussage": "Nur das zweite Moment des Vierstrahlmodells ist mit der isotropen Kugel identisch; das vollstaendige Strahlungsprofil ist es nicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Deutende Zusammenfassung; gestuetzt durch Abschnitt 4 (D059-C035, -C036, -C038).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgroesse: kontinuierlich isotrope Strahlung (Photonengas). Die Abweichung in hoeheren Momenten ist vom Manuskript selbst benannt.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C030",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, beliebige Gewichte"
+   },
+   "zitat": "Für beliebige Energiedichten $w_i\\ge0$ ist $T=B\\operatorname{diag}(w_i)B^T$ weiterhin spurfrei.",
+   "aussage": "Fuer beliebige Energiedichten (Gewichte) w_i >= 0 ist T = B diag(w_i) B^T weiterhin spurfrei.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf die Nullspalten-Eigenschaft (D059-C016/C017): tr(T) = Summe_i w_i (k_i . k_i) = 0. Die Rechnung steht nicht im Text; Auditor nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Spur von B diag(w) B^T unter Nullspalten in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C017"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, räumlicher Fluss"
+   },
+   "zitat": "Der räumliche Fluss $\\sum w_i n_i$ verschwindet genau bei gleichen Gewichten, da der Kern der Richtungsmatrix nur $\\one$ enthält.",
+   "aussage": "Der raeumliche Fluss Summe_i w_i n_i verschwindet genau bei gleichen Gewichten; Begruendung im Text: der Kern der Richtungsmatrix enthaelt nur 1 (span(1)).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf die Tetraederrelationen (D059-C018): Kern N = span(1) folgt aus Summe n_i = 0 und Rang 3 (N N^T hat Eigenwerte -4 bzw. 4/3, invertierbar). Der Kernbefund wird nur behauptet; Auditor nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Kern der 3x4-Richtungsmatrix und Aequivalenz 'Fluss null genau fuer gleiche Gewichte' in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C018"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C032",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, Vorbehalt"
+   },
+   "zitat": "Exklusive Ereignisse sind keine gleichzeitig vorhandenen Ströme; eine zeitliche Mittelung benötigt physikalische Kalibrierung.",
+   "aussage": "Vorbehalt: Exklusive Ereignisse sind keine gleichzeitig vorhandenen Stroeme; eine zeitliche Mittelung benoetigt physikalische Kalibrierung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Methodischer Vorbehalt ohne eigene mathematische Aussage; er begrenzt die Gueltigkeit der Annahme D059-C025.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C033",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 24,
+    "marke": "Abschnitt 3, offene Energiezuordnung"
+   },
+   "zitat": "Die Zuordnung zu Energie ist nicht aus $N_{\\rm eff}$ abgeleitet.",
+   "aussage": "Die Zuordnung der Gewichte zu Energie ist nicht aus N_eff abgeleitet (offene Verpflichtung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vom Manuskript ausdruecklich als nicht abgeleitet ausgewiesen; offenes Problem.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Eine Ableitung der Energiezuordnung aus N_eff (falls moeglich) formalisieren.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C034",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 26,
+    "marke": "Abschnitt 4, Koordinaten"
+   },
+   "zitat": "In den orthonormalen V18-Kontrastkoordinaten sind die vier Richtungen $(\\pm\\sqrt{2/3},0,1/\\sqrt3)$ und $(0,\\pm\\sqrt{2/3},-1/\\sqrt3)$.",
+   "aussage": "In den orthonormalen V18-Kontrastkoordinaten lauten die vier Richtungen n_i: (+-sqrt(2/3), 0, 1/sqrt(3)) und (0, +-sqrt(2/3), -1/sqrt(3)).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf den V18-Kontrastraum als Koordinatenrahmen (im Text nur benannt). Konsistenz mit den Spalten von B (D059-C016/C017) vom Auditor nachgerechnet.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Koordinatendarstellung der vier Richtungen im Kontrastraum in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C016"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 27,
+    "marke": "Abschnitt 4, Momentformel"
+   },
+   "zitat": "Für eine Einheitsrichtung $e=(x,y,z)$ gilt \\[ \\frac14\\sum_i(e\\cdot n_i)^3=\\frac{z(x^2-y^2)}{\\sqrt3}. \\]",
+   "aussage": "Fuer jede Einheitsrichtung e = (x,y,z) gilt (1/4) Summe_i (e . n_i)^3 = z(x^2 - y^2)/sqrt(3).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur angezeigt; die viernige kubische Summation wird nicht ausgefuehrt. Auditor: mit n_i aus D059-C034 und a = sqrt(2/3), c = 1/sqrt(3) ergibt (ax+cz)^3 + (ay-cz)^3 + (-ax+cz)^3 + (-ay-cz)^3 = 6 a^2 c z (x^2 - y^2), nach Division durch 4 z(x^2-y^2)/sqrt(3) - korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Kubische Momentensumme ueber die vier Richtungen in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C034"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C036",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Tetraederkoordinaten"
+   },
+   "zitat": "In gedrehten Standard-Tetraederkoordinaten ist dies $2xyz/\\sqrt3$. Die isotrope Kugel hat dieses Moment null.",
+   "aussage": "In gedrehten Standard-Tetraederkoordinaten lautet das kubische Moment 2xyz/sqrt(3); die isotrope Kugel hat dieses Moment null (verschwindender ungerader Momentmittelwert).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Beide Angaben ohne Herleitung. Auditor: Drehung um 45 Grad in der x-y-Ebene liefert x'^2 - y'^2 = 2 x' y'; die Kugelsymmetrie erzwight den verschwindenden Mittelwert des ungeraden Moments. Korrekt, nicht ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Koordinatendrehung und Kugelmittelwert des kubischen Moments in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C035"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C037",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Deutung"
+   },
+   "zitat": "Die alternierende Mode tritt somit in einem kubischen Richtungsmoment auf.",
+   "aussage": "Deutung: Die alternierende Mode (h) tritt in einem kubischen Richtungsmoment auf.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Interpretation der Momentformel (D059-C035/C036); keine eigenstaendige mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C038",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Momentwerte"
+   },
+   "zitat": "Die Normquadrate der Abweichungen sind $A_3=2/9$, $A_4=8/135$ wie in V15.",
+   "aussage": "Die Normquadrate der Abweichungen haben die Werte A_3 = 2/9 und A_4 = 8/135; die Definitionen werden laut Text aus V15 uebernommen ('wie in V15').",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt auf die in V19 nicht gegebenen Definitionen von A_3 und A_4 aus V15; die Zahlen werden nur angegeben. Auditor-Deutung als diskrete Momente in Richtung n_1: (1/4) Summe (n_1.n_i)^3 = (1/4)(1 + 3(-1/3)^3) = 2/9 und (1/4) Summe (n_1.n_i)^4 - 1/5 = (1/4)(1 + 3/81) - 1/5 = 8/135 - beide korrekt (vgl. Lean).",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.third_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit (1/4)(1+3(-1/3)^3) = 2/9: prueft den Wert unter der erst zu formalisierenden Deutung von A_3; die Definition von A_3 fehlt in Lean und im Manuskripttext."
+    },
+    {
+     "name": "SSZ.V19.fourth_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit (1/4)(1+3(1/81)) - 1/5 = 8/135: Abweichung des diskreten vierten Moments vom isotropen Wert 1/5; die Definition von A_4 fehlt."
+    }
+   ],
+   "luecke": "Definitionen von A_3/A_4 (aus V15) und die Momentensummen in Lean formalisieren.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.third_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit (1/4)(1+3(-1/3)^3) = 2/9: prueft den Wert unter der erst zu formalisierenden Deutung von A_3; die Definition von A_3 fehlt in Lean und im Manuskripttext.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "1 / 4 + 3 / 4 * (-1 / 3) ^ 3 = 2 / 9",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    },
+    {
+     "name": "SSZ.V19.fourth_norm",
+     "beziehung": "WEAKER",
+     "erklaerung": "Zahlengleichheit (1/4)(1+3(1/81)) - 1/5 = 8/135: Abweichung des diskreten vierten Moments vom isotropen Wert 1/5; die Definition von A_4 fehlt.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "1 / 4 + 3 / 4 * (-1 / 3) ^ 4 - 1 / 5 = 8 / 135",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C039",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Grenze"
+   },
+   "zitat": "Der Energie-Impuls-Tensor allein kann diese Unterschiede nicht erfassen.",
+   "aussage": "Der Energie-Impuls-Tensor (Rang 2) allein kann diese Momentunterschiede nicht erfassen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Qualitative Grenzaussage; mathematischer Hintergrund ist die Momentformel (D059-C035).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Momentenhierarchie des Strahlungstransports - Richtungsinformation jenseits des zweiten Moments lebt in Tensorrangen > 2 (Eddington-Faktoren, Momentmodelle hoeherer Ordnung); mit dieser etablierten Sicht vertraeglich.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C040",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Vorbehalt V16"
+   },
+   "zitat": "V16-Korrelationen und Fluktuationen benötigen weiterhin eine festgelegte Messkopplung.",
+   "aussage": "V16-Korrelationen und Fluktuationen benoetigen weiterhin eine festgelegte Messkopplung (Anforderung, Verweis auf V16).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Anforderungsangabe mit Verweis auf V16; keine eigenstaendige mathematische Aussage in V19.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C041",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 28,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 4, Vorbehalt V18"
+   },
+   "zitat": "V18s $h=f^2-g^2$ und der Latenzkontrast sind nicht automatisch ein physikalisches Strahlungsmoment.",
+   "aussage": "V18s h = f^2 - g^2 und der Latenzkontrast sind nicht automatisch ein physikalisches Strahlungsmoment.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Vorbehalt; h = f^2 - g^2 = (1,-1,1,-1) stimmt komponentenweise mit dem Kontrast aus Abschnitt 1 ueberein (Auditor geprueft). 'Latenzkontrast' wird in V19 nicht definiert - Inhalt bleibt unbestimmt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C042",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 5, Boostkomponenten"
+   },
+   "zitat": "Für einen aktiven Boost in $x$-Richtung erhält man $T'^{00}=\\gamma^2(u+\\beta^2 P)$, $T'^{01}=\\gamma^2\\beta(u+P)$, $T'^{11}=\\gamma^2(P+\\beta^2u)$ und unveränderte transversale Drücke.",
+   "aussage": "Aktiver Boost in x-Richtung: T'^{00} = gamma^2 (u + beta^2 P), T'^{01} = gamma^2 beta (u + P), T'^{11} = gamma^2 (P + beta^2 u), transversale Druecke unveraendert.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur Resultate ('erhaelt man'); die Lorentzkontraktion wird nicht ausgefuehrt. Auditor: aus T'^{mu nu} = Lambda^mu_alpha Lambda^nu_beta T^{alpha beta} mit der diagonalen Strahlungsform (D059-C026) folgen genau diese Ausdruecke - korrekt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.boost_flux",
+     "beziehung": "PART",
+     "erklaerung": "Vereinfacht nur die Flusskomponente gamma^2 beta (u + u/3) = (4/3) u gamma^2 beta; die Boosttransformation selbst und die uebrigen Komponenten fehlen."
+    }
+   ],
+   "luecke": "Lorentztransformation des Tensors und alle Komponenten in Lean.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: Lorentztransformation des symmetrischen Energiespannungstensors der SRT; die angegebenen Komponenten sind der Standardfall fuer das Strahlungsfluid.",
+   "haengt_ab": [
+    "D059-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.boost_flux",
+     "beziehung": "PART",
+     "erklaerung": "Vereinfacht nur die Flusskomponente gamma^2 beta (u + u/3) = (4/3) u gamma^2 beta; die Boosttransformation selbst und die uebrigen Komponenten fehlen.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (u γ β : ℝ), γ ^ 2 * β * (u + u / 3) = 4 / 3 * u * γ ^ 2 * β",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C043",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 5, Konvention"
+   },
+   "zitat": "Mit $c$ wieder eingesetzt ist die Impulsdichte $T'^{01}/c$.",
+   "aussage": "Konvention: Mit wieder eingesetztem c ist die Impulsdichte T'^{01}/c.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Einheiten-/Groessenkonvention, keine mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Standardkonvention der SRT, Impulsdichte = T^{0i}/c bei explizitem c (relativistische Kontinuumsmechanik).",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C044",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 5, Strahlungsanteil"
+   },
+   "zitat": "Für ein homogenes bewegtes Strahlungsvolumen $V'=V/\\gamma$ ergibt sich der Strahlungsanteil $p_x=(4/3)E\\gamma\\beta/c$, $E=uV$.",
+   "aussage": "Fuer ein homogenes bewegtes Strahlungsvolumen V' = V/gamma ergibt sich der Strahlungsanteil des Impulses p_x = (4/3) E gamma beta / c mit E = uV.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur Resultat ('ergibt sich'); Schritte (Volumenkontraktion, T'^{01}, w = 4u/3) nicht ausgefuehrt. Auditor: p_x V' = T'^{01} V'/c = gamma beta (u+P) V / c = (4/3) E gamma beta / c - korrekt.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.V19.enthalpy",
+     "beziehung": "PREREQUISITE_ONLY",
+     "erklaerung": "Die im Manuskript verwendete Vorstufe u + P = 4u/3 ist als allgemeine Identitaet kernelgeprueft; Volumenkontraktion und Impulsauswertung fehlen."
+    }
+   ],
+   "luecke": "Volumenkontraktion, Energie- und Impulsauswertung in Lean formalisieren.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Hasenoehrl-Strahlungsdynamik / Laue-Theorem - der 4/3-Koeffizient fuer blosse Strahlungsvolumina ist der etablierte Befund; das Manuskript grenzt selbst gegen den Gesamtimpuls ab (Giulini 2018 zitiert).",
+   "haengt_ab": [
+    "D059-C042",
+    "D059-C027"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [
+    {
+     "name": "SSZ.V19.enthalpy",
+     "beziehung": "PREREQUISITE_ONLY",
+     "erklaerung": "Die im Manuskript verwendete Vorstufe u + P = 4u/3 ist als allgemeine Identitaet kernelgeprueft; Volumenkontraktion und Impulsauswertung fehlen.",
+     "modul_id": "SSZ-V19/PhaseStress",
+     "gruppe": "SSZ-V19",
+     "typ": "∀ (u : ℝ), u + u / 3 = 4 * u / 3",
+     "axiome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "fremde_axiome": [],
+     "modul_status": "STRENG_NANODA",
+     "quelldatei": "forschung/ssz/phasemodelle/v19/PhaseStress.lean",
+     "quelle_sha256": "dbe77f8355832ff1a6d642ad7f6673d3b28d6886dcd132409690e365e50e91d4",
+     "kernel": "LEAN_OK",
+     "nanoda": "NANODA_OK"
+    }
+   ],
+   "verifikation": "TEIL_LEAN_OK",
+   "nanoda": "TEIL_NANODA_OK",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C045",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 30,
+    "zeile_bis": 30,
+    "marke": "Abschnitt 5, Abgrenzung"
+   },
+   "zitat": "Das ist nicht der Gesamtimpuls eines abgeschlossenen Behälters.",
+   "aussage": "Abgrenzung: p_x ist nicht der Gesamtimpuls eines abgeschlossenen Behaelters.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Physikalische Abgrenzung; traegt im Kontext des Laue-Theorems (D059-C046).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: Laue-Theorem (Giulini, arXiv:1808.09320, im Manuskript zitiert) - Gesamtimpulse abgeschlossener stationaerer Systeme transformieren als Vierervektor; blosse Strahlungsanteile nicht.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C046",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 5, Laue"
+   },
+   "zitat": "Für einen stationären, lokal erhaltenen und hinreichend lokalisierten Gesamttensor in flacher Raumzeit gilt $\\partial_k T^{kj}=0$. Integration von $\\partial_k(x^iT^{kj})$ bei verschwindendem Randterm ergibt $\\int T^{ij}d^3x=0$ (Laue).",
+   "aussage": "Laue-Theorem: Fuer einen stationaeren, lokal erhaltenen und hinreichend lokalisierten Gesamttensor in flacher Raumzeit gilt partielle_k T^{kj} = 0, und Integration von partielle_k (x^i T^{kj}) bei verschwindendem Randterm ergibt Integral T^{ij} d^3x = 0.",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Beweisskizze im Text: genannte Integrationsidentitaet plus verschwindender Randterm. Vom Auditor ergaenzt: partielle_k (x^i T^{kj}) = delta^{ik} T^{kj} + x^i partielle_k T^{kj} = T^{ij}; mit Gauss folgt die Behauptung. Traegt; zudem etabliertes Theorem (Laue), im Manuskript mit Giulini zitiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Integralsatz (Mathlib) und die Identitaet partielle_k (x^i T^{kj}) = T^{ij} in Lean.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: Laue-Theorem (1911) in der von Giulini (arXiv:1808.09320) besprochenen Form - Integral T^{ij} d^3x = 0 fuer abgeschlossene stationaere Systeme; genau verwirklicht.",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C047",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 5, Vierervektor"
+   },
+   "zitat": "Dann transformieren die integrierten Gesamtenergie- und Impulskomponenten als Vierervektor; im Ruhesystem ohne Gesamtimpuls ergibt sich $p'_x=\\gamma\\beta E_{\\rm ges}/c$.",
+   "aussage": "Die integrierten Gesamtenergie- und Impulskomponenten transformieren als Vierervektor; im Ruhesystem ohne Gesamtimpuls folgt p'_x = gamma beta E_ges / c.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet ('Dann transformieren ...'); der Uebergang vom lokalen Tensor zum integrierten Vierervektor wird nicht ausgefuehrt. Auditor: Standardkorollar des Laue-Theorems; korrekt unter den genannten Bedingungen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Transformation der integrierten Groessen in Lean.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgroesse: Vierervektor-Transformation von Gesamtenergie und -impuls abgeschlossener Systeme (Laue; Giulini). Die Formel p' = gamma beta E/c stimmt mit dem etablierten Resultat ueberein.",
+   "haengt_ab": [
+    "D059-C046"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C048",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 5, Spannungen"
+   },
+   "zitat": "Bindende Spannungen und deren Energie dürfen nicht ignoriert werden.",
+   "aussage": "Methodische Forderung: Bindende Spannungen und deren Energie duerfen nicht ignoriert werden.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Anforderung im Kontext von D059-C046/C047; keine eigenstaendige mathematische Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgroesse: 4/3-Problem und Laue-Korrektur - Spannungsbeitraege sind in der etablierten Literatur essentiell (Giulini).",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C049",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 31,
+    "zeile_bis": 31,
+    "marke": "Abschnitt 5, Reichweite"
+   },
+   "zitat": "Diese Rechnung ist keine historische Rekonstruktion sämtlicher Hasenöhrl-Experimente. Sie illustriert die Bedeutung vollständiger Systeminformation, nicht einen Informationsverlust des Lorentzboosts.",
+   "aussage": "Reichweitenangabe: Die Rechnung ist keine historische Rekonstruktion saemtlicher Hasenoehrl-Experimente; sie illustriert die Bedeutung vollstaendiger Systeminformation, nicht einen Informationsverlust des Lorentzboosts.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Reichweiten-/Deutungsangabe ohne eigene mathematische Behauptung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C050",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 33,
+    "zeile_bis": 34,
+    "marke": "Abschnitt 6, Modell und Produktregel"
+   },
+   "zitat": "Für ein Nullstrommodell $T^{\\mu\\nu}=\\sum_i w_i k_i^\\mu k_i^\\nu$ gilt bei vorgegebener Verbindung \\[ \\nabla_\\mu T^{\\mu\\nu}=\\sum_i[k_i^\\nu\\nabla_\\mu(w_i k_i^\\mu)+w_i k_i^\\mu\\nabla_\\mu k_i^\\nu]. \\]",
+   "aussage": "Fuer das Nullstrommodell T^{mu nu} = Summe_i w_i k_i^mu k_i^nu gilt bei vorgegebener Verbindung: Ableitung_mu T^{mu nu} = Summe_i [ k_i^nu Ableitung_mu (w_i k_i^mu) + w_i k_i^mu Ableitung_mu k_i^nu ].",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Die angezeigte Zerlegung ist die Produktregel (Leibniz) fuer kovariante Ableitungen, angewandt auf jeden Summanden; vollstaendig elementar und im Text als Gleichung ausgewiesen. Auditor: Schritt fuer Schritt nachvollzogen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Kovariante Ableitung und Summation in Lean (Mathlib-Differentialgeometrie).",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C051",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 6, hinreichend/nicht notwendig"
+   },
+   "zitat": "Affin geodätische Ströme mit einzeln erhaltenem Strom sind hinreichend, nicht notwendig.",
+   "aussage": "Affin geodaetische Stroeme mit einzeln erhaltenem Strom (Ableitung_mu (w_i k_i^mu) = 0 und Ableitung_mu k_i^nu = 0) sind hinreichend fuer Erhaltung, aber nicht notwendig.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Hinreichend: unmittelbare Folge der angezeigten Zerlegung (D059-C050), beide Terme verschwinden. 'Nicht notwendig' wird ohne Beispiel oder Argument behauptet (Ausloeschung der Terme waere moeglich); plausibel, aber nicht belegt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Hinreichendkeitsbeweis und ein Gegenbeispiel zur Notwendigkeit in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C050"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C052",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 6, Referenzfall"
+   },
+   "zitat": "Ein konstantes Nullprofil in Minkowski-Raum ist ein trivialer erhaltener Referenzfall.",
+   "aussage": "Ein konstantes Nullprofil im Minkowski-Raum ist ein trivialer erhaltener Referenzfall.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Triviale Beobachtung (Ableitung einer konstanten Groesse verschwindet) als Referenzfall-Benennung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C053",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 6, Nichterhaltung"
+   },
+   "zitat": "Variiert $u$ bei festem Ruhesystem räumlich oder zeitlich, so ist $\\partial_\\mu T^{\\mu\\nu}=(\\partial_t u,\\nabla u/3)$ im Allgemeinen nicht null.",
+   "aussage": "Variiert u bei festem Ruhesystem raeumlich oder zeitlich, so ist partielle_mu T^{mu nu} = (partielle_t u, Grad u / 3) und im Allgemeinen nicht null.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Resultat ohne Ausfuehrung. Auditor: aus T = diag(u, u/3, u/3, u/3): partielle_mu T^{mu 0} = partielle_t u, partielle_mu T^{mu j} = partielle_j (u/3) - korrekt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Divergenz des diagonalen Tensors mit ortsabhaengigem u in Lean.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D059-C026"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C054",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 6, Schlussfolgerung"
+   },
+   "zitat": "Daher erzeugt die algebraische Konstruktion keine Erhaltungsgleichung.",
+   "aussage": "Schlussfolgerung: Die algebraische Konstruktion erzeugt keine Erhaltungsgleichung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Deutende Schlussfolgerung aus D059-C053; die mathematische Substanz ist dort erfasst.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C055",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 6, Anforderung"
+   },
+   "zitat": "Ein physikalisches Gesetz muss Energie, Phase, Transport, Materie und ggf. Bindung aus dem Core koppeln.",
+   "aussage": "Anforderung: Ein physikalisches Gesetz muss Energie, Phase, Transport, Materie und ggf. Bindung aus dem Core koppeln.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Programmatische Anforderung, keine mathematische Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C056",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 6, goldene Skalierung"
+   },
+   "zitat": "Die goldene Skalierung $R_n=R_0\\varphi^n$ bestimmt weder Nullheit noch Energiegewichte noch die V18-Alternanzamplitude.",
+   "aussage": "Negative Behauptung: Die goldene Skalierung R_n = R_0 phi^n bestimmt weder die Nullheit noch die Energiegewichte noch die V18-Alternanzamplitude.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Negative Behauptung ohne vollstaendige Begruendung; Teilstuetzen im Text: Nullheit als Postulat (D059-C012), Gewichte nicht aus N_eff (D059-C033), Alternanzamplitude aus V15 uebernommen (D059-C038). Fuer 'bestimmt weder ... noch' fehlen Gegenbeispiel- bzw. Nichtableitbarkeitsargumente.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Nicht-Ableitbarkeit (Unabhaengigkeit der goldenen Skalierung von den drei Groessen) formalisieren.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C057",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 35,
+    "marke": "Abschnitt 6, Gesamtstatus"
+   },
+   "zitat": "Alle fundamentalen Verpflichtungen bleiben offen.",
+   "aussage": "Gesamtstatusangabe: Alle fundamentalen Verpflichtungen (Nullheit, Energiezuordnung, Dynamik) bleiben offen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Zusammenfassende Statusangabe des Manuskripts, konsistent mit D059-C012/-C033/-C053/-C056.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C058",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 7, SymPy"
+   },
+   "zitat": "Die beigefügte SymPy-Suite kontrolliert exakte Matrix-, Momenten-, Boost- und Gegenmodellidentitäten sowie rationale Gewichte.",
+   "aussage": "Behauptung: Die beigefuegte SymPy-Suite kontrolliert exakte Matrix-, Momenten-, Boost- und Gegenmodellidentitaeten sowie rationale Gewichte.",
+   "status_mathematik": "UNKLAR",
+   "beleg_mathematik": "Die Suite ist nicht Bestandteil des Manuskripttextes und dem Audit nicht zugaenglich; die Behauptung ist aus dem Text allein weder bestätigbar noch widerlegbar.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C059",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 7, Lean-Status"
+   },
+   "zitat": "Lean-Entwürfe sind algebraische Teilbeweise ohne Kernelzertifikat; Lean/Lake und Nanoda stehen nicht zur Verfügung.",
+   "aussage": "Werkzeugstand-Angabe: Die Lean-Entwuerfe sind algebraische Teilbeweise ohne Kernelzertifikat; Lean/Lake und Nanoda standen (zur Entstehungszeit) nicht zur Verfuegung.",
+   "status_mathematik": "UNKLAR",
+   "beleg_mathematik": "Werkzeugstand-Angabe, aus dem Text allein nicht pruefbar. (Auditkontext: das strikte Replay 2026-12-10 weist das Modul SSZ-V19/PhaseStress als STRENG_NANODA mit 10 Saetzen aus; das ergaenzt den Textstand, ohne ihn zu aendern.)",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D059-C060",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 37,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 7, Reichweite"
+   },
+   "zitat": "Keine externe Prioritätsprüfung oder empirische Bestätigung.",
+   "aussage": "Reichweitenangabe: Es liegen keine externe Prioritaetspruefung und keine empirische Bestaetigung vor.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Reichweitenangabe des Manuskripts; keine mathematische Aussage, aber fuer den Physikstatus zentrale Selbstauskunft.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 38,
+  "erfassungsregel": "Erfasst wurden in Textreihenfolge: alle angezeigten Formeln und behaupteten Identitäten, alle Definitionen, Annahmen und Postulate, Gegenmodelle, Beispiele, Vorbehalte, offene Probleme sowie Status- und Metaangaben mit mathematischem oder physikalischem Bezug. Nicht erfasst: Abschnittsüberschriften, die Quellenangaben (Zeile 39) und die rein verwaltungstechnischen Sätze der Zeile 37 ('V18 und V17 werden unverändert archiviert.', 'V19 ist ein Vorschlag, kein genehmigter Core.') ohne mathematischen Gehalt.",
+  "begruendung": "60 Einträge insgesamt; davon 38 mit Satzart (THEOREM: D059-C007, LEMMA: D059-C006, CLAIM: 36), 2 DEFINITION, 16 INTERPRETATION, 2 PHYSICAL_ASSUMPTION, 1 COUNTERMODEL, 1 EXAMPLE. Das Manuskript enthält keine nummerierten Satz-Umgebungen; alle Ergebnisse stehen als Behauptungen im Fließtext bzw. als Anzeigen, daher tragen sie die Art CLAIM. Vollständigkeit: jede Zeile 6-37 wurde Satz für Satz geprüft; jede angezeigte Formel, jede kausale Behauptung ('folgt', 'ergibt sich', 'gilt'), jede Bedingung, jeder Vorbehalt und jede Statusangabe hat einen Eintrag. Doppelungen zwischen Zusammenfassung und Abschnitten sind bewusst als eigene Einträge (C001-C004) geführt, weil Fundstellen und Stärke sich unterscheiden."
+ },
+ "offene_fragen": [
+  "Die Definitionen von A_3 und A_4 stehen nur in V15 ('wie in V15'); innerhalb von V19 sind die Werte 2/9 und 8/135 ohne eine im Text gegebene Definition nicht aus dem Manuskript nachprüfbar (D059-C038).",
+  "Spektrum, Inverse und Determinante von L (D059-C008, -C010) sind nur als Werte angegeben; eine Herleitung fehlt im Text.",
+  "Die 'beigefügte SymPy-Suite' ist nicht Bestandteil des Textes; ihre Kontrollen sind für das Audit nicht zugänglich (D059-C058).",
+  "'Latenzkontrast' (Zeile 28) wird in V19 nicht definiert; die Aussage D059-C041 bleibt inhaltlich unbestimmt.",
+  "Die Nicht-Notwendigkeit geodätischer Ströme (D059-C051) wird behauptet, ohne Beispiel oder Argument."
+ ],
+ "lean_ohne_claim": [],
+ "lean_hilfslemmata": 0,
+ "text_geprueft": true,
+ "gegenpruefung": {
+  "gesamteurteil": "FEHLERHAFT",
+  "saetze_uebersehen": [],
+  "korrekturen": {
+   "D059-C002": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 14: 'Aus $PHP=0$ folgt $H=\\one b^T+b\\one^T$' – tragender Schritt nur behauptet, ohne ausgeführte Schritte; im Audit selbst D059-C006 als OPEN registriert; Leitfaden-Abschnitt 'Mathematischer Status'"
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Zusammenfassung des in Abschnitt 1 getragenen Arguments (D059-C007): Blockansatz, Diagonalgleichung 1+2b_i=0, b=-1/2, damit L=G-J; die entscheidenden Schritte stehen im Text.",
+     "berichtigt": "Das Argument des Abschnitts 1 trägt nur unter der Blockzerlegung H=1b^T+b1^T aus PHP=0 (D059-C006, im Text nicht ausgeführt, dort Status OPEN); die übrigen Schritte (Diagonalgleichung, b=-1/2, L=G-J) stehen im Text bzw. sind elementare Buchführung. Bedingung: Gültigkeit der Blockzerlegung – vom Gegenprüfter nachgerechnet und korrekt, ändert aber den Status nicht.",
+     "quelle": "Zeile 14"
+    }
+   ],
+   "D059-C007": [
+    {
+     "feld": "status_mathematik",
+     "bisher": "PROVEN_ANALYTIC",
+     "berichtigt": "CONDITIONAL",
+     "quelle": "Zeile 14: 'Aus $PHP=0$ folgt $H=\\one b^T+b\\one^T$' – erste Stufe des Beweises ohne ausgeführte Schritte; D059-C006 als OPEN registriert; Leitfaden: 'CONDITIONAL, wenn sie von einer anderen unbewiesenen Aussage abhängt'"
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Die Schritte stehen im Text ('so gilt 1+2b_i=0, also b=-1/2. Damit eindeutig ...' plus nachfolgende Formel). Vom Auditor ergaenzt: G_ii = 4/3 - 1/3 = 1 (direkte Auswertung der definierten G) und Einsetzen von b=-1/2 in H; elementare Buchfuehrung. Das Argument traegt.",
+     "berichtigt": "Getragen sind nur die Schritte ab der Blockzerlegung: Diagonalgleichung (mit ergänzter elementarer Auswertung G_ii=1), b=-1/2, Einsetzen in H, Formel L=G-J=(4/3)(I-J). Die Blockzerlegung selbst (D059-C006) ist im Text nicht ausgeführt und im Audit als OPEN geführt; die Eindeutigkeit hängt vollständig an ihr. Bedingung: Gültigkeit der Blockzerlegung (vom Gegenprüfter nachgerechnet und korrekt).",
+     "quelle": "Zeile 14"
+    }
+   ]
+  },
+  "offene_punkte": [
+   "Reihenfolgeabweichungen: In Zeile 16 steht die Aussage zu L^{-1}/det L vor 'Die negative Mode ist die gemeinsame Mode', die Auditdatei führt aber C009 vor C010; in Zeile 28 steht 'Die alternierende Mode …' vor 'In gedrehten Standard-Tetraederkoordinaten …', geführt aber C036 vor C037. Beide Paare sind je in sich korrekt erfasst; die Leitfadenregel 'in der Reihenfolge des Manuskripts' ist jedoch verletzt. Wegen stabiler Nummerierung ist keine Umbenummerierung möglich – zur Kenntnis der Koordination.",
+   "D059-C016: Die Gleichsetzung B^TηB = L benutzt außer den V18-Eigenschaften auch die Form L=(4/3)(I-J) aus D059-C007; der optionale Eintrag haengt_ab könnte D059-C007 zusätzlich nennen. Am Status CONDITIONAL ändert das nichts.",
+   "Konvention des Auditors ('einzeilige elementare Auswertungen … PROVEN_ANALYTIC'): Die Gegenprüfung hält sie dort für vertretbar, wo die verborgenen Schritte rein mechanisch sind und nichts Strukturelles verdecken (C019, C027, C028, C046, C050; Bedingtheiten über haengt_ab erfasst). Bei einem strukturellen Lemma (C006) wurde dagegen zu gunsten von C002/C007 zu großzügig bewertet und dort auf CONDITIONAL korrigiert.",
+   "Die Strahlungszustandsgleichung P=u/3 (Zeile 24) ist als physikalische Eingabe in D059-C027 mitgeführt (Zitat, status_physik REFERENCE_MODEL); eine eigene PHYSICAL_ASSUMPTION-Zeile wäre möglich gewesen, aber es fehlt kein Satz mit eigenem mathematischem Gehalt.",
+   "Vollständigkeit: Die Gegenprüfung hat die Zeilen 11-37 Satz für Satz gegen die 60 Einträge geprüft und keine fehlende Aussage gefunden. Die beiden verwaltungstechnischen Sätze der Zeile 37 ('V18 und V17 werden unverändert archiviert.', 'V19 ist ein Vorschlag, kein genehmigter Core.') und die Quellenzeile 39 tragen keinen mathematischen Gehalt; ihr Ausschluss ist nach Leitfaden nachvollziehbar. saetze_uebersehen ist daher leer.",
+   "Gesamturteil FEHLERHAFT begründet sich allein aus den beiden korrigierten Statusangaben (D059-C002, D059-C007): Das Hauptresultat von Abschnitt 1 wurde als analytisch getragen ausgewiesen, obwohl sein tragendes Blockzerlegungs-Lemma im Manuskript ohne Ausführung behauptet und im selben Audit als OPEN registriert ist; alle übrigen 58 Aussagen (Zitate, Fundstellen, Arten, Abdeckungen, Lean-Zuordnungen einschließlich der EXACT-Zuordnung D059-C027) wurden bestätigt."
+  ],
+  "urteile": {
+   "D059-C001": "BESTAETIGT",
+   "D059-C002": "KORRIGIERT",
+   "D059-C003": "BESTAETIGT",
+   "D059-C004": "BESTAETIGT",
+   "D059-C005": "BESTAETIGT",
+   "D059-C006": "BESTAETIGT",
+   "D059-C007": "KORRIGIERT",
+   "D059-C008": "BESTAETIGT",
+   "D059-C009": "BESTAETIGT",
+   "D059-C010": "BESTAETIGT",
+   "D059-C011": "BESTAETIGT",
+   "D059-C012": "BESTAETIGT",
+   "D059-C013": "BESTAETIGT",
+   "D059-C014": "BESTAETIGT",
+   "D059-C015": "BESTAETIGT",
+   "D059-C016": "BESTAETIGT",
+   "D059-C017": "BESTAETIGT",
+   "D059-C018": "BESTAETIGT",
+   "D059-C019": "BESTAETIGT",
+   "D059-C020": "BESTAETIGT",
+   "D059-C021": "BESTAETIGT",
+   "D059-C022": "BESTAETIGT",
+   "D059-C023": "BESTAETIGT",
+   "D059-C024": "BESTAETIGT",
+   "D059-C025": "BESTAETIGT",
+   "D059-C026": "BESTAETIGT",
+   "D059-C027": "BESTAETIGT",
+   "D059-C028": "BESTAETIGT",
+   "D059-C029": "BESTAETIGT",
+   "D059-C030": "BESTAETIGT",
+   "D059-C031": "BESTAETIGT",
+   "D059-C032": "BESTAETIGT",
+   "D059-C033": "BESTAETIGT",
+   "D059-C034": "BESTAETIGT",
+   "D059-C035": "BESTAETIGT",
+   "D059-C036": "BESTAETIGT",
+   "D059-C037": "BESTAETIGT",
+   "D059-C038": "BESTAETIGT",
+   "D059-C039": "BESTAETIGT",
+   "D059-C040": "BESTAETIGT",
+   "D059-C041": "BESTAETIGT",
+   "D059-C042": "BESTAETIGT",
+   "D059-C043": "BESTAETIGT",
+   "D059-C044": "BESTAETIGT",
+   "D059-C045": "BESTAETIGT",
+   "D059-C046": "BESTAETIGT",
+   "D059-C047": "BESTAETIGT",
+   "D059-C048": "BESTAETIGT",
+   "D059-C049": "BESTAETIGT",
+   "D059-C050": "BESTAETIGT",
+   "D059-C051": "BESTAETIGT",
+   "D059-C052": "BESTAETIGT",
+   "D059-C053": "BESTAETIGT",
+   "D059-C054": "BESTAETIGT",
+   "D059-C055": "BESTAETIGT",
+   "D059-C056": "BESTAETIGT",
+   "D059-C057": "BESTAETIGT",
+   "D059-C058": "BESTAETIGT",
+   "D059-C059": "BESTAETIGT",
+   "D059-C060": "BESTAETIGT"
+  }
+ }
+}

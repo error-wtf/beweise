@@ -112,7 +112,9 @@ def main():
             ('verify_ssz_related.py',),('build_ssz_related_index.py','--check'),
             ('build_research_register.py','--check'),
             ('compare_statements.py','--check'),
-            ('verify_versions.py','--check'),('build_source_inventory.py','--check'),('check_coverage.py','--check'),
+            ('verify_versions.py','--check'),('build_source_inventory.py','--check'),('check_coverage.py','--check'),('build_verification.py','--check'),
+            ('classify_unverified.py','--check'),('register_originals.py','--check'),('build_toolchain_locks.py','--check'),
+            ('build_correction_register.py','--check'),
             ('verify_archive.py',*(['--local-history'] if args.local_history else [])))
     for script,*options in checks:
         sp.run([sys.executable,'-IB',str(ROOT/'tools'/script),*options],cwd=ROOT,check=True)

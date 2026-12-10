@@ -20,7 +20,7 @@ wissenschaftliche Intuition sind zu bewahren.
 | Rolle | Wer | Aufgabe | Schreibt |
 |---|---|---|---|
 | Auditor | ein frischer, eigenständiger Arbeiter je Einheit | liest Manuskript und Beweise vollständig, erfasst jede Aussage, ordnet Lean-Sätze zu | `forschung/abdeckung/claims/<EINHEIT>.json` |
-| Gegenprüfer | ein anderer frischer Arbeiter, kennt nur die Auditdatei | prüft jede Aussage nach, sucht übersehene Sätze, beurteilt jede Zuordnung neu | `forschung/abdeckung/gegenpruefung/<EINHEIT>.json` |
+| Gegenprüfer | ein anderer frischer Arbeiter | prüft jede Aussage nach, sucht übersehene Sätze, beurteilt jede Zuordnung selbst; verändert die Auditdatei nicht | `forschung/abdeckung/gegenpruefung/<EINHEIT>.json` |
 | Werkzeug | `tools/check_coverage.py` | löst jede Lean-Angabe im Typprotokoll des strikten Replays auf, belegt die Verifikation, erzwingt widerspruchsfreie Angaben, erzeugt die Berichte | `forschung/abdeckung/geprueft/` und die Berichte |
 
 Der Auditor und der Gegenprüfer dürfen einander Ergebnisse nicht abschreiben. Der Gegenprüfer bildet sein Urteil
@@ -74,6 +74,12 @@ Je Aussage ein Eintrag in `claims`, in der Reihenfolge des Manuskripts, mit fort
 | `status_physik` | `REFERENCE_MODEL`, `CONSISTENT`, `TENSION`, `CONTRADICTION`, `UNTESTED`, `NOT_APPLICABLE` |
 | `beleg_physik` | bei jedem Status außer `NOT_APPLICABLE` und `UNTESTED`: Vergleich mit der etablierten Physik, mit Bezugsgröße |
 | `haengt_ab` | Liste von Aussagenummern derselben Einheit, auf denen die Aussage aufbaut (optional) |
+| `seite` | Seitenzahl im Dokument bei PDF-Grundlagen (optional, ganze Zahl) |
+| `gleichung` | Nummer oder kurze Wiedergabe der Gleichung, falls die Aussage eine ist (optional) |
+| `voraussetzungen` | Liste der Voraussetzungen der Aussage, einzeln (optional; die Angabe dient der Coverage-Zeile und ersetzt nicht `aussage`) |
+
+Aufbau und Wertebereiche sind zusätzlich in [CLAIM_SCHEMA.json](CLAIM_SCHEMA.json) festgehalten (JSON Schema 2020-12 für
+Auditdatei, Gegenprüfungsdatei und Coverage-Zeile); `tests/test_claim_schema.py` gleicht die Wertebereiche mit dem Werkzeug ab.
 
 ### Mathematischer Status (unabhängig von Lean)
 
@@ -87,15 +93,53 @@ Je Aussage ein Eintrag in `claims`, in der Reihenfolge des Manuskripts, mit fort
 | `PHYSICAL_POSTULATE` | physikalische Annahme, kein mathematischer Satz |
 | `DEFINITION` | definiert ein Objekt, bedarf keines Beweises |
 | `UNKLAR` | der Auditor konnte es nach ehrlicher Prüfung nicht entscheiden; Grund in `beleg_mathematik` |
+| `NOT_APPLICABLE` | keine mathematische Aussage, die eines Beweises fähig ist; nur zulässig bei `INTERPRETATION`, `NOTATION`, `QUESTION`, `PHYSICAL_ASSUMPTION` |
 
 `PROVEN_ANALYTIC` bezieht sich auf die Tragfähigkeit des Arguments im Manuskript, nicht auf die formale
-Verifikation. Ob die Aussage außerdem formal bewiesen ist, zeigt allein die Abdeckung.
+Verifikation. Ein „folgt“, „damit“, „daher“ oder „gilt“ ohne ausgeführte Schritte ist keine Herleitung: Die Aussage
+ist dann nicht `PROVEN_ANALYTIC`, sondern `OPEN` (oder `CONDITIONAL`, wenn sie von einer anderen unbewiesenen Aussage
+abhängt). Ob der Auditor die Behauptung für sich als zutreffend nachgerechnet hat, gehört in `beleg_mathematik` und
+ändert den Status nicht. Ob die Aussage außerdem formal bewiesen ist, zeigt allein die Abdeckung.
+
+**Erfahrung aus den Gegenprüfungen vom 10.12.2026 (V19, V20, V22, V23, V24).** Die Auditoren dieser fünf Einheiten führten
+39 Aussagen als `PROVEN_ANALYTIC` (V19: 7, V20: 9, V22: 11, V23: 10, V24: 2); die Gegenprüfer stuften 24 davon zurück (17 auf `OPEN`, 7 auf `CONDITIONAL`).
+In V20 führte der Auditor außerdem 17 Abgrenzungs- und Deutungssätze als `PHYSICAL_POSTULATE`; sie sind `NOT_APPLICABLE`. In V20 und V23
+fanden die Gegenprüfer Aussagen mit eigenem mathematischem Gehalt, die kein Eintrag erfasste (in V20 ein „denn“-Satz, in V23 eine
+Identität und eine Tabellenbeobachtung). Typische
+Muster, die keine Herleitung sind:
+- Eine Ergebnisgleichung steht im Text, die Substitutionen oder Zwischenschritte aber nur in der Nachrechnung des
+  Auditors („ergibt … und daher“).
+- „Somit genau bei“ nach einer Rechnung, die nur die Hinrichtung trägt; die Rückrichtung braucht einen nicht
+  genannten Schritt.
+- Eine Abschätzung mit einer Ungleichung, die das Manuskript nirgends nennt (zum Beispiel arithmetisch-geometrisches
+  Mittel).
+- Eine Herleitung, die auf einer anderen Aussage desselben Manuskripts steht, die dort nur behauptet ist
+  (dann `CONDITIONAL` für die abhängige Aussage).
+- Ein begründender Nebensatz („denn …“, „denn … heben … exakt auf“) mit eigenem mathematischen Gehalt ist eine eigene Aussage und
+  kein Anhang des Satzes, den er begründet.
+Keine Herleitung ist auch eine Abgrenzung: Einordnungs- und Deutungssätze sind `NOT_APPLICABLE`, nicht `PHYSICAL_POSTULATE`;
+`PHYSICAL_POSTULATE` bleibt für Annahmen, die das Modell setzen (Metrik, Sättigungsprinzip).
+Eine Aussage ist nur dann `PROVEN_ANALYTIC`, wenn jeder Schritt im Manuskript steht oder eine unmittelbare
+Buchführung ist (Einsetzen, Zusammenfassen, Umstellen). Rechne zur Probe umgekehrt: Welchen Schritt müsste ein
+Lesender selbst finden? Findet er einen, ist die Aussage nicht bewiesen.
+
+**Die Achsen sind getrennt.** Der mathematische Status sagt, ob das *Manuskript* beweist; die Abdeckung sagt, ob *Lean*
+beweist. Eine im Manuskript nur behauptete Aussage (`OPEN`), für die ein exakter, kernelgeprüfter Lean-Satz existiert,
+ist daher `FULLY_FORMALIZED` – die formale Beweisführung schließt dann eine Lücke des Manuskripts. Der Auditor darf den
+mathematischen Status nicht anheben, um die Abdeckung zu rechtfertigen, und nicht senken, um eine exakte Zuordnung zu
+vermeiden. Die Berichte zählen die Fälle „nur in Lean bewiesen“ gesondert aus.
 
 ### Beziehung zwischen Manuskriptaussage und Lean-Satz
 
 Der zitierte Name muss vollständig sein und genau so im Typprotokoll des strikten Replays stehen
 (`forschung/belege/replay-20261210/typen/`, lesbar aufbereitet je Gruppe im Arbeitsbereich unter `lean/typen/`).
 Der Auditor liest den Lean-Quelltext (`forschung/ssz/…`) und die dortigen Definitionen, nicht nur den Typ.
+
+Definitionen (`def`, `structure`, `abbrev`, `class`, `inductive`, `instance`) stehen nicht im Typprotokoll, das nur
+Theoreme führt. Sie sind gleichwohl zitierbar: mit ihrem vollständigen Namen (Namensraum plus Name, aus dem Quelltext
+abzulesen). Das Werkzeug belegt sie über die strikt kompilierte Quelldatei (Zeile und Hash); Nanoda ist auf sie nicht
+anwendbar. Für eine Aussage mit `art` `DEFINITION` heißt `EXACT`: Lean definiert dasselbe Objekt auf dieselbe Weise;
+weicht die Definition ab, ist die Beziehung `DIFFERENT` mit Angabe der Abweichung.
 
 | Wert | Bedeutung |
 |---|---|
@@ -115,10 +159,10 @@ Ist unklar, ob die Lean-Objekte die Manuskriptobjekte sind, ist die Beziehung ni
 
 | Wert | Regel |
 |---|---|
-| `FULLY_FORMALIZED` | mindestens ein `EXACT`-Satz, der kernelgeprüft ist. Das Werkzeug prüft das nach. |
+| `FULLY_FORMALIZED` | mindestens ein `EXACT`-Satz, der kernelgeprüft ist. Das Werkzeug prüft das nach. Zulässig bei `PROVEN_ANALYTIC`, `DEFINITION`, `OPEN`, `CONDITIONAL` und `NUMERICAL_ONLY`; nicht bei `REFUTED`, `UNKLAR`, `PHYSICAL_POSTULATE`, `NOT_APPLICABLE`. Eine `EXACT`-Zuordnung mit kernelgeprüftem Satz erzwingt diesen Wert. |
 | `PARTIALLY_FORMALIZED` | Lean-Bezug vorhanden, aber kein `EXACT`. `luecke` ist Pflicht. |
 | `NOT_FORMALIZED` | kein Lean-Bezug. `luecke` ist Pflicht. |
-| `NOT_APPLICABLE` | keine mathematische Aussage, die eines Beweises fähig ist (Interpretation, physikalische Erzählung, Frage, Notation). |
+| `NOT_APPLICABLE` | keine mathematische Aussage, die eines Beweises fähig ist (Interpretation, physikalische Erzählung, Frage, Notation). Für `DEFINITION` nicht zulässig: Eine Definition ist formalisierbar, sobald ihre Objekte in Lean definiert sind (`FULLY_FORMALIZED`), andernfalls `NOT_FORMALIZED` (mit der Lücke, welche Objekte fehlen). |
 
 ### Physikalischer Status
 
@@ -138,7 +182,9 @@ Physik ohne benannte Vergleichsgröße.
 - In `vollstaendigkeit` angeben, wie gezählt wurde und warum keine Aussage fehlt. `saetze_gezaehlt` muss der Zahl der
   Einträge mit Satzart (`THEOREM`, `LEMMA`, `COROLLARY`, `PROPOSITION`, `CLAIM`) entsprechen.
 - Keine privaten Dateien öffnen; nur die Textgrundlage, die Lean-Quellen und Quellen im Repo `beweise` verwenden.
-- Vor dem Ende: `python3 -IB tools/check_coverage.py <EINHEIT>` muss `COVERAGE_OK` melden.
+- Vor dem Ende: `cd /home/error/Dokumente/beweise && python3 -IB tools/check_coverage.py <EINHEIT>` muss
+  `COVERAGE_OK` melden. Dieser Aufruf schreibt nur die geprüfte Fassung `forschung/abdeckung/geprueft/<EINHEIT>.json`;
+  die Gesamtberichte erzeugt der Koordinator aus allen Einheiten.
 
 ## Pflichten des Gegenprüfers
 
@@ -155,14 +201,20 @@ Physik ohne benannte Vergleichsgröße.
 }
 ```
 
+- Der Gegenprüfer **verändert die Auditdatei nicht**. Seine Erkenntnisse stehen allein in der Gegenprüfungsdatei;
+    Berichtigungen trägt die Koordination in die Auditdatei ein, mit Herkunft. So bleibt nachvollziehbar, wer was
+    geändert hat.
 - `entscheidung` je Aussage: `BESTAETIGT` (Zitat, Fundstelle, Art, mathematischer Status, Abdeckung und jede
-  Lean-Zuordnung sind beim eigenen Nachlesen bestätigt), `KORRIGIERT` (der Gegenprüfer hat die Angabe in der
-  Auditdatei berichtigt und nennt die Änderung und die Stelle) oder `WIDERSPRUCHEN` (kann eine Angabe nicht
-  bestätigen und nicht eindeutig korrigieren; der Grund steht im Kommentar).
-- `saetze_uebersehen`: Aussagen des Manuskripts ohne Eintrag, jeweils mit Fundstelle und Zitat. Gefundene Lücken
-  werden als neue Aussagen mit fortlaufender Nummer in die Auditdatei eingetragen.
+  Lean-Zuordnung sind beim eigenen Nachlesen bestätigt), `KORRIGIERT` (eine Angabe ist zu berichtigen; Feld
+  `korrektur`: Liste von `{"feld": "abdeckung", "bisher": "…", "berichtigt": "…", "quelle": "…stelle"}`) oder
+  `WIDERSPRUCHEN` (kann eine Angabe nicht bestätigen und nicht eindeutig berichtigen; Grund im `kommentar`).
+- `saetze_uebersehen`: Aussagen des Manuskripts ohne Eintrag, jeweils mit `fundstelle`, `zitat` und einem Vorschlag
+  (`vorschlag`: Art, Aussage, Status). Die Koordination trägt sie mit fortlaufender Nummer nach.
 - `gesamteurteil`: `VOLLSTAENDIG` (keine Lücke, keine Unstimmigkeit), `LUECKENHAFT`, `FEHLERHAFT`.
-- Jede `EXACT`-Zuordnung selbstständig am Lean-Quelltext und an den Definitionen nachprüfen.
+- Jede `EXACT`-Zuordnung selbstständig am Lean-Quelltext und an den Definitionen nachprüfen; jede als bewiesen
+  (`PROVEN_ANALYTIC`) geführte Aussage am Beweis im Manuskript.
+- Vor dem Ende: `cd /home/error/Dokumente/beweise && python3 -IB tools/check_coverage.py --check <EINHEIT>` muss
+  `COVERAGE_OK` melden.
 
 ## Was das Werkzeug prüft
 
@@ -172,3 +224,13 @@ Replays; Widerspruchsfreiheit von Abdeckung und Lean-Angaben; Zählung in `volls
 Gegenprüfung. Die Verifikationsachse (`LEAN_OK`, `NANODA_OK`) belegt das Werkzeug aus Quittung und Typprotokoll; der
 Auditor kann sie nicht beeinflussen. Dazu zählt das Werkzeug je Einheit die Lean-Sätze ihrer Gruppen, die von keiner
 Aussage genannt werden (`lean_ohne_claim`).
+
+## Coverage-Zeile
+
+Jede Zeile von `MANUSCRIPT_PROOF_COVERAGE.json` ist eine Coverage-Zeile mit der Feldliste des Auftrags: `claim_id`,
+`source_id`, `source_sha256`, `archive_chain`, `version`, `page`, `section`, `equation`, `original_statement`,
+`assumptions`, `domains`, `claim_kind`, `dependencies`, `lean_module`, `lean_name`, `elaborated_type`,
+`semantic_equivalence_evidence`, `differences`, `proof_status`, `lean_status`, `nanoda_status`, `physical_status`,
+`reviewer`, `evidence_paths`, `blockers`. Das Werkzeug leitet sie aus der geprüften Aussage, der Einheitentabelle und dem
+Replay-Beleg her. `lean_module`, `lean_name` und `elaborated_type` nennen den stärksten zugeordneten Satz (EXACT vor
+STRONGER), die übrigen Zuordnungen stehen in `lean`. Ein `null` heißt: nicht angegeben oder nicht vorhanden.

@@ -1,0 +1,306 @@
+{
+  "einheit": "D058",
+  "pruefer": {
+    "roll": "Gegenprüfer",
+    "arbeitszeit": "2026-12-10T12:45:00Z"
+  },
+  "gesamteurteil": "FEHLERHAFT",
+  "urteil": {
+    "D058-C001": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C002": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C003": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "Klassifikation circ(a,b,d,b) selbst nachgerechnet: Kommutant des 4-Zyklus = zirkulante Matrizen, Symmetrie erzwingt c1 = c3; Nachrechnung des Auditors bestätigt; Status OPEN (Behauptung ohne Schritte in Z. 15) zutreffend."
+    },
+    "D058-C004": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C005": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "Eigenwerte an der Zirkulantenstruktur unabhängig nachgerechnet (k=1: a-d zum Eigenvektor (1,i,-1,-i); k=2: a-2b+d zu (1,-1,1,-1)); f, g, h bleiben aus V18 übernommen, der Vorbehalt im beleg ist berechtigt."
+    },
+    "D058-C006": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C007": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C008": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "Lean-Zuordnung geprüft: SSZ.V22.mode_energy_rate (Typprotokoll: ∀ q v k : ℝ, v*(-k*q) + k*q*v = 0) ist tatsächlich nur der skalare Kreuzterm-Abbruch; PART und PARTIALLY_FORMALIZED zutreffend."
+    },
+    "D058-C009": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C010": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C011": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C012": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C013": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C014": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C015": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C016": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C017": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C018": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C019": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "PROVEN_ANALYTIC bestätigt: beide tragenden Zwischenschritte stehen wörtlich in Z. 22 (part_i(delta^ij - n^i n^j) = -2 n^j/r; Annullierung der radialen Delta-Ableitung durch den Tangentialprojektor); die Produktregel-Montage (-p n^j delta(r-R) aus dem Heaviside-Term, +2 sigma n^j/r delta(r-R) aus der Projektor-Divergenz, verschwindender Term P_t^ij part_i delta) ist mechanisch und unabhängig nachgerechnet."
+    },
+    "D058-C020": {
+      "entscheidung": "KORRIGIERT",
+      "kommentar": "Der Status ist zu hoch: Das Manuskript leitet nur die Hinrichtung (p = 2 sigma/R liefert Erhaltung, getragen durch die ausgeführte Identität D058-C019). Die Rückrichtung von genau bei (Erhaltung nur bei p = 2 sigma/R) braucht die Nichttrivialität von n^j delta(r-R), die im Manuskript nicht genannt wird; ein damit-Schluss ohne diesen Schritt ist nach Leitfaden keine Herleitung. Zudem ist der Zeuge im beleg falsch: Die Testfunktion 1 auf der Kugelschale liefert für die Komponente n^j den Wert R^2 * integral n^j dOmega = 0, belegt die Nichttrivialität also gerade nicht; korrekt ist zum Beispiel psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0. Abdeckung NOT_FORMALIZED und fehlender Lean-Bezug bleiben richtig.",
+      "korrektur": [
+        {
+          "feld": "status_mathematik",
+          "bisher": "PROVEN_ANALYTIC",
+          "berichtigt": "OPEN",
+          "quelle": "Z. 22-23: Somit gilt die lokale distributionelle Erhaltung genau bei [p=2 sigma/R] — Hinrichtung durch D058-C019 getragen, Rückrichtung (genau bei) ohne den im Text fehlenden Schritt (Nichttrivialität von n^j delta(r-R)); ein somit ohne ausgeführte Schritte ist nach Leitfaden keine Herleitung."
+        },
+        {
+          "feld": "beleg_mathematik",
+          "bisher": "die Nichttrivialität von n^j·delta(r-R) ist unmittelbar (Testfunktion 1 auf der Kugelschale)",
+          "berichtigt": "Hinrichtung trägt durch D058-C019; für die Rückrichtung ist der genannte Zeuge unbrauchbar (Testfunktion 1 liefert integral n^j dOmega = 0), korrekt ist z. B. psi = n^j mit <n^j delta(r-R), psi> = (4 pi/3) R^2 ungleich 0; da dieser Schritt nicht im Manuskript steht, Status OPEN statt PROVEN_ANALYTIC.",
+          "quelle": "Z. 22-23 (manuscript.tex); Nichttrivialitätsprobe an der Distribution n^j delta(r-R)"
+        }
+      ]
+    },
+    "D058-C021": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C022": {
+      "entscheidung": "KORRIGIERT",
+      "kommentar": "Der Status ist zu hoch: Das Manuskript stellt die erste Integralgleichung in Z. 26-27 als bloßes Ergebnis dar (gilt ... und) — ohne jeden Zwischenschritt oder Grund; anders als die zweite Gleichung (Z. 28: folgt aus der Winkelintegral-Identität) nennt der Text für die erste überhaupt nichts. Die Substitutionskette p*V = (u/3)*V = (E_r/3)*delta^ij steht nur in der Nachrechnung des Auditors; nach Leitfaden gehört diese in beleg_mathematik und hebt den Status nicht. Abdeckung NOT_FORMALIZED bleibt richtig.",
+      "korrektur": [
+        {
+          "feld": "status_mathematik",
+          "bisher": "PROVEN_ANALYTIC",
+          "berichtigt": "OPEN",
+          "quelle": "Z. 26-27 (manuscript.tex): Mit V=4 pi R^3/3 ... gilt E_r=uV und [Integralanzeige] — Ergebnisangabe ohne ausgeführte Schritte oder benannte Identität; die Begründung existiert nur in der Nachrechnung des Auditors."
+        }
+      ]
+    },
+    "D058-C023": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "PROVEN_ANALYTIC bestätigt: die entscheidende Reduktionsidentität steht im Text (Z. 28: Die zweite Gleichung folgt aus integral n^i n^j dOmega = 4 pi delta^ij/3); die Restsubstitution -sigma R^2 (4 pi - 4 pi/3) delta^ij = -(2 E_s/3) delta^ij mit E_s = 4 pi sigma R^2 aus Z. 26 ist mechanisch und unabhängig nachgerechnet; dass die Winkelintegral-Identität selbst unbewiesen bleibt, weist der beleg offen aus."
+    },
+    "D058-C024": {
+      "entscheidung": "KORRIGIERT",
+      "kommentar": "Der Status ist zu hoch: Z. 28 sagt wörtlich ergibt ... und daher — genau das Muster, das Leitfaden und Kurzanleitung als keine Herleitung benennen. Keine der beiden Substitutionen (u = 3p = 6 sigma/R; E_r = u V = 8 pi sigma R^2 = 2 E_s) ist im Text ausgeführt; die Prämissen (p = 2 sigma/R, p = u/3) sind zwar getragen beziehungsweise postuliert, aber die Rechnung selbst steht nur in der Nachrechnung des Auditors. Da die Aussage nicht an einer genannten, unbewiesenen Aussage hängt (die Prämissen sind bewiesen beziehungsweise Postulat), ist der korrigierte Status OPEN, nicht CONDITIONAL. Abdeckung NOT_FORMALIZED bleibt richtig.",
+      "korrektur": [
+        {
+          "feld": "status_mathematik",
+          "bisher": "PROVEN_ANALYTIC",
+          "berichtigt": "OPEN",
+          "quelle": "Z. 28 (manuscript.tex): Die lokale Gleichgewichtsbedingung ergibt u=6 sigma/R und daher E_r=2 E_s — ergibt/daher ohne ausgeführte Schritte; beide Substitutionen stehen nur in beleg_mathematik des Auditors."
+        }
+      ]
+    },
+    "D058-C025": {
+      "entscheidung": "KORRIGIERT",
+      "kommentar": "Der Status ist zu hoch: Die Auslöschung ist eine blanke Behauptung (Z. 28, nicht einmal ein Verbindungswort) und hängt an den im Text genannten, aber (nach Korrektur von D058-C022 und D058-C024) nicht getragenen Angaben. Der richtige Status ist daher CONDITIONAL (genannte, teils unbewiesene Voraussetzungen), nicht PROVEN_ANALYTIC. Die Lean-Zuordnung stress_cancel als PART mit PARTIALLY_FORMALIZED bleibt richtig (skalare Restrechnung Er/3 - 2 Es/3 = 0).",
+      "korrektur": [
+        {
+          "feld": "status_mathematik",
+          "bisher": "PROVEN_ANALYTIC",
+          "berichtigt": "CONDITIONAL",
+          "quelle": "Z. 28 (manuscript.tex): Die integrierten Spannungen heben sich exakt auf. — Behauptung ohne Schritte unter den genannten, aber nicht ausgeführt getragenen Angaben integral T_r^ij d^3x = (E_r/3) delta^ij und E_r = 2 E_s."
+        },
+        {
+          "feld": "beleg_mathematik",
+          "bisher": "Unmittelbar aus D058-C022, D058-C023 und D058-C024; vom Auditor Schritt für Schritt nachgerechnet.",
+          "berichtigt": "Bedingung: die beiden Integralformeln (Z. 27; D058-C023 mitgetragen, D058-C022 nicht) und E_r = 2 E_s (Z. 28, daher ohne Schritte, D058-C024 nicht getragen); unter diesen genannten, teils unbewiesenen Angaben ist die Auslöschung reine Skalararithmetik — daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+          "quelle": "Z. 27-28 (manuscript.tex)"
+        }
+      ]
+    },
+    "D058-C026": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C027": {
+      "entscheidung": "KORRIGIERT",
+      "kommentar": "Der Status ist zu hoch: Der Anteilssatz (Z. 28) ist eine Behauptung ohne ausgeführte Arithmetik und gilt nur unter E_r = 2 E_s — einer im Manuskript genannten (Z. 28, daher), aber nach Korrektur von D058-C024 nicht ausgeführt bewiesenen Beziehung; das ist genau die Leitfaden-Definition von CONDITIONAL. Die EXACT-Zuordnung zu SSZ.V22.energy_fraction und FULLY_FORMALIZED bestätige ich dagegen: Der Lean-Satz (Typprotokoll: für alle reellen Er, Es gilt Er = 2*Es → 3*Er = 2*(Er + Es)) beweist dieselbe bedingte Identität in divisionsfreier, äquivalenter Form mit der Prämisse als Hypothese; es ist keine bloße Zahlengleichheit, und die modellinterne Herleitung der Prämisse ist als eigene Aussage D058-C024 geführt (dort nicht formalisiert). Die Vermutung, das Manuskript setze mehr voraus, trifft also zu, ändert aber die Beziehung nicht, weil genau diese Voraussetzung Hypothese des Lean-Satzes ist. FULLY_FORMALIZED ist bei CONDITIONAL zulässig und wird durch EXACT erzwungen. Status_physik UNTESTED bleibt richtig.",
+      "korrektur": [
+        {
+          "feld": "status_mathematik",
+          "bisher": "PROVEN_ANALYTIC",
+          "berichtigt": "CONDITIONAL",
+          "quelle": "Z. 28 (manuscript.tex): der Strahlungsanteil beträgt zwei Drittel der gesamten Ruheenergie, der Membrananteil ein Drittel — keine ausgeführte Arithmetik im Text; Voraussetzung E_r = 2 E_s genannt (Z. 28), aber nicht bewiesen (nach Korrektur von D058-C024)."
+        },
+        {
+          "feld": "beleg_mathematik",
+          "bisher": "Unmittelbare Arithmetik aus D058-C024 (E_r = 2 E_s ergibt E_r + E_s = (3/2)·E_r), vom Auditor nachgerechnet; die mathematische Aussage ist die bedingte Identität.",
+          "berichtigt": "Bedingung: E_r = 2 E_s (Z. 28, daher ohne ausgeführte Schritte; D058-C024, nicht getragen). Unter ihr sind die Anteile 2/3 und 1/3 reine reelle Arithmetik (äquivalent 3*E_r = 2*(E_r + E_s)); weil diese Bedingung im Manuskript nur genannt, aber nicht bewiesen wird, ist der Status CONDITIONAL, nicht PROVEN_ANALYTIC.",
+          "quelle": "Z. 28 (manuscript.tex)"
+        }
+      ]
+    },
+    "D058-C028": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C029": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "Spurrechnung unabhängig nachgerechnet: Strahlung -u + 3p = 0 bei p = u/3; Membran -sigma delta - 2 sigma delta = -3 sigma delta(r-R); der Vorbehalt der im Manuskript ungenannten Signaturkonvention ist berechtigt."
+    },
+    "D058-C030": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C031": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C032": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C033": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C034": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "Nachrechnung bestätigt: E' = -A_r/R^2 + 2 B_s R, Nullstelle genau bei R^3 = A_r/(2 B_s); E'' = 2 A_r/R^3 + 2 B_s, bei R_* also 6 B_s = 24 pi sigma; Status OPEN (Ergebnisse ohne Schritte in Z. 33-34) zutreffend."
+    },
+    "D058-C035": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "PROVEN_ANALYTIC bestätigt: der Satz nennt beide Prämissen selbst — E gegen unendlich an beiden Enden (unmittelbar aus der eingerahmten Formel E(R) = A_r/R + B_s R^2, Z. 32, mit A_r, B_s > 0) und E''(R) > 0 (am Minimum als 6 B_s in Z. 34 ausgewiesen; die allgemeine Krümmung 2 A_r/R^3 + 2 B_s > 0 hat der Auditor nachgerechnet und sie ist mechanisch) — und der Schluss Koerzitivität plus strenge Konvexität liefert eindeutiges globales Minimum ist der im Satz ausgeführte eine Schritt. Im Gegensatz zu den korrigierten Fällen stehen hier die tragenden Gründe im Text, nicht nur das Ergebnis."
+    },
+    "D058-C036": {
+      "entscheidung": "KORRIGIERT",
+      "kommentar": "Der Status ist zu hoch: Z. 35-36 präsentiert die Normierungsidentität als gilt mit Anzeige — es steht kein Normierungsschritt im Text (Einsetzen von R = x R_* und R_*^3 = A_r/(2 B_s) fehlt); die Rechnung existiert nur in der Nachrechnung des Auditors, die nach Leitfaden den Status nicht hebt. Die Prämissen sind ausgewiesene Definitionen (E-Formel Z. 32, R_* Z. 34), daher OPEN statt CONDITIONAL. Abdeckung NOT_FORMALIZED bleibt richtig.",
+      "korrektur": [
+        {
+          "feld": "status_mathematik",
+          "bisher": "PROVEN_ANALYTIC",
+          "berichtigt": "OPEN",
+          "quelle": "Z. 35-36 (manuscript.tex): In normierten Einheiten x=R/R_* gilt [E(R)/E(R_*) = (2/x + x^2)/3] — gilt mit nur ausgewiesener Identität, keine Umformungsschritte im Text."
+        }
+      ]
+    },
+    "D058-C037": {
+      "entscheidung": "KORRIGIERT",
+      "kommentar": "Der Status ist zu hoch: Die Faktorisierung ist nur als ausgewiesene Identität neben der Normierungsidentität gegeben (gleiche Anzeige, Z. 36); das Manuskript führt keine Umformung aus, und ohne die (nicht hergeleitete) Normierungsidentität D058-C036 ist die behauptete Gleichung über E/E_* gar nicht bewiesen — eine genannte, aber unbewiesene Voraussetzung, daher CONDITIONAL statt PROVEN_ANALYTIC. Die EXACT-Zuordnung zu SSZ.V22.radial_gap und FULLY_FORMALIZED bestätige ich dagegen: Der Lean-Satz beweist die reine Identität (2/x + x^2)/3 - 1 = (x-1)^2*(x+2)/(3*x) für alle reellen x ungleich null, also inhaltsgleich und in der Voraussetzung allgemeiner als das im Manuskript benötigte x > 0; die Normierung ist als eigene Aussage D058-C036 geführt (dort nicht formalisiert), keine Zahlengleichheit, keine abweichenden Objektdefinitionen. FULLY_FORMALIZED ist bei CONDITIONAL zulässig und wird durch EXACT erzwungen.",
+      "korrektur": [
+        {
+          "feld": "status_mathematik",
+          "bisher": "PROVEN_ANALYTIC",
+          "berichtigt": "CONDITIONAL",
+          "quelle": "Z. 36 (manuscript.tex): Faktorisierungsidentität nur ausgewiesen, keine ausgeführte Umformung im Text; hängt an der genannten, aber nicht hergeleiteten Normierungsidentität D058-C036 (gleiche Anzeige Z. 36)."
+        },
+        {
+          "feld": "beleg_mathematik",
+          "bisher": "Im Text als Identität ausgewiesen; Ausmultiplizieren ergibt auf beiden Seiten (x^3 - 3x + 2)/(3x); vom Auditor Schritt für Schritt nachgerechnet.",
+          "berichtigt": "Bedingung: die Normierungsidentität E(R)/E(R_*) = (2/x + x^2)/3 (D058-C036, gleiche Anzeige Z. 36, nur ausgewiesen, nicht hergeleitet). Die Faktorisierung selbst ist reine Algebra ohne ausgeführte Umformung im Text (beide Seiten (x^3 - 3x + 2)/(3x)); Status daher CONDITIONAL, nicht PROVEN_ANALYTIC.",
+          "quelle": "Z. 36 (manuscript.tex)"
+        }
+      ]
+    },
+    "D058-C038": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C039": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C040": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C041": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C042": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C043": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "PROVEN_ANALYTIC bestätigt: die Prämisse (nur ein Gleichgewichtsradius bei festen A_r und sigma) ist die getragene Eindeutigkeitsaussage D058-C035 und steht unmittelbar davor (Z. 40); der Schluss — eine nichttriviale goldene Folge stationärer Radien enthielte mit R_n und R_{n+1} = phi R_n zwei verschiedene stationäre Radien — ist der unmittelbare, im Satz selbst gezogene Schritt (daher)."
+    },
+    "D058-C044": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "Status OPEN (erfordert ohne Schritte), Abdeckung PARTIALLY_FORMALIZED und die PART-Zuordnung zu SSZ.V22.equilibrium_scale (2*(B/p^3)*(p*R)^3 = 2*B*R^3) sind am Typprotokoll und Quelltext bestätigt. Anmerkung, nicht statusrelevant: die aussage ergänzt (und umgekehrt); das Manuskript sagt nur erfordert (eine Richtung). Die Umkehrung ist mathematisch richtig (R_* proportional sigma^(-1/3) bei festem A_r), geht aber über den Textwortlaut hinaus."
+    },
+    "D058-C045": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C046": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C047": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C048": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C049": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C050": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C051": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": ""
+    },
+    "D058-C052": {
+      "entscheidung": "BESTAETIGT",
+      "kommentar": "An PhaseBinding.lean verifiziert: genau sechs Theoreme (radial_gap, radial_gap_nonneg, stress_cancel, energy_fraction, mode_energy_rate, equilibrium_scale), ausschließlich elementare reelle Algebra; der Hinweis auf die sieben _simp-Einträge des Typprotokolls in offene_fragen ist zutreffend."
+    }
+  },
+  "saetze_uebersehen": [],
+  "offene_punkte": [
+    "Nach den Berichtigungen trägt das Manuskript von den zuvor elf als PROVEN_ANALYTIC geführten Aussagen nur noch vier als ausgeführte Herleitung: D058-C019 (zwei Zwischenidentitäten und Annullierungsmechanismus stehen in Z. 22), D058-C023 (entscheidende Winkelintegral-Identität benannt in Z. 28), D058-C035 (beide Prämissen im Begründungssatz benannt und getragen), D058-C043 (Prämisse ist die getragene Eindeutigkeit D058-C035, Schluss unmittelbar). Die sieben korrigierten Aussagen sind Ergebnisangaben mit ergibt/gilt/daher/beträgt beziehungsweise hängen an solchen; ihre Beweisschritte existieren nur in der Nachrechnung des Auditors, die nach Leitfaden den Status nicht heben darf.",
+    "Die beiden im Text benutzten, selbst unbewiesenen Hilfidentitäten part_i(delta^ij - n^i n^j) = -2 n^j/r (Z. 22) und integral n^i n^j dOmega = 4 pi delta^ij/3 (Z. 28) sind nicht als eigene Aussagen erfasst, sondern nur innerhalb D058-C019 beziehungsweise D058-C023 dokumentiert (Zitat, aussage, beleg mit Unbewiesenheitsvorbehalt). Das ist inhaltlich ausreichend, daher nicht als übersehene Sätze geführt.",
+    "Die sieben Einträge SSZ.V22.equilibrium_scale._simp_1_1 bis _simp_1_7 im Typprotokoll sind simp-erzeugte Nichtnullheits-Unterziele ohne Manuskriptgehalt; dass keine Aussage sie benennt, ist richtig.",
+    "D058-C044: die aussage ergänzt (und umgekehrt), das Manuskript sagt nur erfordert; mathematisch richtig, aber über den Textwortlaut hinaus. Status, Abdeckung und Lean-Zuordnung sind davon unberührt (siehe kommentar zu D058-C044).",
+    "Die Vermutung der offene_fragen zur Z. 55 (kein Kernel- oder Nanoda-Replay im Textstand versus Typprotokoll des Replays mit denselben sechs Sätzen) bestätigt sich an den Unterlagen; auflösbar ist sie nur durch die Koordination."
+  ]
+}

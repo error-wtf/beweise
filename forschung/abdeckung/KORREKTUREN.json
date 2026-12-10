@@ -1,0 +1,116 @@
+{
+ "stand": "2026-12-10",
+ "hinweis": "Von ZCode gepflegte Eingabe für das Korrekturregister: Korrekturen, die nicht bereits in module.json (Lean-Quellkorrekturen) oder in den Auditdateien (`aenderungen`) stehen. Das Werkzeug `tools/build_correction_register.py` ergänzt diese automatischen Teile, prüft die Belege und schreibt das Register. Originale (Manuskripte, PDFs, historische ZIP-Archive) bleiben unverändert; Manuskriptkorrekturen sind daher Vorschläge an eine künftige Fassung.",
+ "eintraege": [
+  {
+   "id": "KORR-M-001",
+   "art": "MANUSKRIPT",
+   "status": "VORGESCHLAGEN_ORIGINAL_UNVERAENDERT",
+   "datum": "2026-12-10",
+   "gegenstand": "V18 (D069), Zeile 13: Gram-Identität der Matrix V",
+   "vorher": "„Die Zeilen von V = (√2 f, √2 g, h)/√3 erfüllen VVᵀ = (4/3)(I − 11ᵀ/4)“",
+   "nachher": "In der wörtlichen 3×4-Zeilen-Lesart ist VVᵀ = (4/3)I₃ (Diagonale 4/3, Nebendiagonale 0); die behauptete Identität gilt nur, wenn V als 4×3-Matrix mit den Spalten √2 f, √2 g, h (je /√3) gelesen wird. Vorschlag: „Die Spalten von V“. Die intendierte Aussage ist richtig (so auch die Suite reference/check_v18.py), wörtlich ist die Zeile falsch.",
+   "belege": [
+    "forschung/abdeckung/gegenpruefung/D069.json",
+    "forschung/abdeckung/claims/D069.json"
+   ]
+  },
+  {
+   "id": "KORR-D-001",
+   "art": "DOKUMENTATION",
+   "status": "ZEITLICH_UEBERHOLT",
+   "datum": "2026-12-10",
+   "gegenstand": "Prüfstandsangaben in V18 (Zeile 33), V19 (Zeile 37), V21 (Zeile 68), V22 (Zeile 55)",
+   "vorher": "„keine Kernel- oder Nanoda-Zertifizierung (Lean/Lake fehlen)“; „ohne Kernelzertifikat; Lean/Lake und Nanoda stehen nicht zur Verfügung“; „Lean-Entwürfe sind nicht kernelzertifiziert; Lean/Lake und Nanoda stehen nicht zur Verfügung“; „kein Kernel- oder Nanoda-Replay“",
+   "nachher": "Seit dem strikten Replay vom 10.12.2026 sind die Lean-Sätze dieser Fassungen kernelgeprüft und – soweit öffentlich – mit Nanoda nachgerechnet (im Quelltext deklarierte Sätze: V18 8, V19 10, V21 7, V22 6; hinzu kommen automatisch erzeugte Hilfssätze). Das ändert nichts am Abdeckungsbefund: es bleiben elementare Teilidentitäten ohne die Objekte des Manuskripts.",
+   "belege": [
+    "forschung/abdeckung/claims/D069.json",
+    "forschung/abdeckung/claims/D059.json",
+    "forschung/abdeckung/claims/D008.json",
+    "forschung/abdeckung/claims/D058.json",
+    "forschung/abdeckung/NANODA_VERIFICATION.md"
+   ]
+  },
+  {
+   "id": "KORR-W-001",
+   "art": "WERKZEUG",
+   "status": "UMGESETZT",
+   "datum": "2026-12-10",
+   "gegenstand": "Zusatztor forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean",
+   "vorher": "Erste Fassung: `Parameters` löste im Namensraum `SSZPaper.Plateau` nicht auf; das Tor war wegen eines Auflösungsfehlers rot (falsches Rot).",
+   "nachher": "`open SSZPaper.Analytic` ergänzt, wie in SSZQuarticPlateau.lean. Der neunte Replay zeigt das Scheitern nur noch am fehlenden Zertifikat `finite_plateau_closed`.",
+   "belege": [
+    "forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean",
+    "forschung/belege/replay-20261210/logs/SSZ-GM__SSZPlateauGate.compile.log"
+   ]
+  },
+  {
+   "id": "KORR-W-002",
+   "art": "WERKZEUG",
+   "status": "UMGESETZT",
+   "datum": "2026-12-10",
+   "gegenstand": "Berechtigungs-Vorprüfung tools/fix_research_permissions.sh --preflight",
+   "vorher": "Zählte für `error` zugängliche Einträge fremder Eigentümer als Probleme; nach einer korrekten Reparatur blieb sie rot.",
+   "nachher": "Getrennte Ausgaben: Probleme (unlesbar oder nicht betretbar, Ende 1) und Hinweise (fremder Eigentümer, zugänglich). Prüfung mit 22 Gegenproben.",
+   "belege": [
+    "tools/fix_research_permissions.sh",
+    "docs/BERECHTIGUNGEN.md",
+    "tests/fix_research_permissions_pruefung.sh"
+   ]
+  },
+  {
+   "id": "KORR-W-003",
+   "art": "WERKZEUG",
+   "status": "UMGESETZT",
+   "datum": "2026-12-10",
+   "gegenstand": "Regeln von tools/check_coverage.py und Leitfaden",
+   "vorher": "„Im Manuskript unbelegt (OPEN)“ und „in Lean exakt bewiesen (EXACT)“ schlossen einander aus; für Deutungs- und Abgrenzungssätze gab es keinen passenden mathematischen Status.",
+   "nachher": "Die Achsen sind getrennt: OPEN, CONDITIONAL und NUMERICAL_ONLY mit EXACT sind FULLY_FORMALIZED (Lean schließt eine Lücke des Manuskripts); NOT_APPLICABLE als mathematischer Status bei INTERPRETATION, NOTATION, QUESTION, PHYSICAL_ASSUMPTION. Anlass: Berichte der Auditoren von V20 und des Gegenprüfers von V17.",
+   "belege": [
+    "tools/check_coverage.py",
+    "forschung/abdeckung/AUDIT_LEITFADEN.md",
+    "tests/test_check_coverage.py",
+    "forschung/abdeckung/audit/DECISIONS.md"
+   ]
+  },
+  {
+   "id": "KORR-P-001",
+   "art": "PRUEFSTAND",
+   "status": "UMGESETZT",
+   "datum": "2026-12-10",
+   "gegenstand": "Eigene Angabe: „Geometric Correction-Series Derivation of the Sagnac Effect“ als fehlend gemeldet",
+   "vorher": "Als nicht auffindbar im Journal geführt (INV-08, BL-06).",
+   "nachher": "Der Titel ist die vorhandene Datei Sagnac.pdf (gedruckt: „A Geometric Correction-Series Derivation of the Sagnac Return-Time Difference“). Alle 21 genannten Titel sind gefunden.",
+   "belege": [
+    "forschung/abdeckung/ORIGINALPAPIER_REGISTER.md",
+    "forschung/abdeckung/audit/BLOCKERS.md"
+   ]
+  },
+  {
+   "id": "KORR-P-002",
+   "art": "PRUEFSTAND",
+   "status": "UMGESETZT",
+   "datum": "2026-12-10",
+   "gegenstand": "Eigene Angabe: Zahl der Pfade ohne strengen Beleg und mit nur älteren Belegen",
+   "vorher": "„171 Pfade ohne Laufbeleg“ und „zwölf nur ältere Belege“ (docs/ARBEITSSTAND.md, Stand nach dem zweiten Replay; auf die 299 eigenen Dateien unter eigen/ bezogen).",
+   "nachher": "Gemessen am Belegindex nach Replay 10 (10.12.2026, 12:55 UTC): 434 indizierte Pfade; 236 mit strengem Beleg, 198 ohne. Von den 198 haben 175 keinen erfassten Beleg (davon 171 im Register der eigenen Dateien; die übrigen vier sind die absichtlich roten Tore) und 23 nur ältere Läufe vom 2. und 3.12.2026 (davon 13 im Register). Unter den 175 befinden sich 100 Dateien mit eigenen Sätzen (549 Sätze). Eine frühere Messung am selben Tag (12:12 UTC: 431, 235, 196; 171 ohne Beleg, 25 nur ältere Läufe) ist durch diese Neumessung ersetzt: seither sind drei Torkontrollen hinzugekommen, und der absichtlich rote Status eines Tors gilt nicht als Beleg.",
+   "belege": [
+    "forschung/abdeckung/PFADE_OHNE_STRENGEN_BELEG.md",
+    "forschung/abdeckung/audit/QUEUE.jsonl"
+   ]
+  },
+  {
+   "id": "KORR-P-003",
+   "art": "PRUEFSTAND",
+   "status": "UMGESETZT",
+   "datum": "2026-12-10",
+   "gegenstand": "Einordnung der großen Lean-Archive in der Quelleninventur",
+   "vorher": "Als Bau-Snapshots gedeutet und nur gezählt.",
+   "nachher": "Messung am Archivindex: eigene und fremde Sammlungen (LEAN_RESEARCH_COMPLETE: 182 790 Inhalte aus alpoge-lean-rh, 25 291 aus physics; LEAN_FLACH: 428 Inhalte, 232 im Repo). Die Festlegung wurde zurückgenommen und die Inventur entsprechend geändert.",
+   "belege": [
+    "forschung/abdeckung/COMPLETE_SOURCE_INVENTORY.md",
+    "forschung/abdeckung/audit/DECISIONS.md"
+   ]
+  }
+ ]
+}

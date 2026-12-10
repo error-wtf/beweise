@@ -12,6 +12,8 @@ set_option autoImplicit false
 
 namespace SSZPaper.Plateau
 
+open SSZPaper.Analytic -- wie in SSZQuarticPlateau.lean: `Parameters` ist SSZPaper.Analytic.Parameters
+
 #check (finite_plateau_closed : ∀ p : Parameters, FinitePlateauTarget p)
 
 end SSZPaper.Plateau

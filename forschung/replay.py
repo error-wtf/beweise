@@ -2,6 +2,7 @@
 """Strikter Replay der in forschung/module.json gefuehrten Lean-Module: Compile, Volldiagnose, Nanoda.
 
     python3 -IB forschung/replay.py --bin TOOLCHAIN/bin --packages PROJEKT/.lake/packages --out NEUES_VERZEICHNIS
+        [--jobs N] [--nur GRUPPE …] [--liste ENTWURF.json] [--belegverzeichnis belege/replay-JJJJMMTT]
 
 Je Modul, in Abhaengigkeitsreihenfolge:
   1. Quelle bytegenau nach --out kopieren und mit -DwarningAsError=true kompilieren; ein .olean muss entstehen.
@@ -178,8 +179,10 @@ def main():
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--nur', action='append', default=[], metavar='GRUPPE', help='diese Gruppe mit ihren Importen')
     parser.add_argument('--belegverzeichnis', default=None, metavar='belege/replay-JJJJMMTT', help='wird in der Quittung als Ablageort der Rohbelege vermerkt')
+    parser.add_argument('--liste', type=Path, default=LISTE, metavar='DATEI',
+                        help='abweichende Modulliste, etwa ein Entwurf außerhalb des Repos (Voreinstellung forschung/module.json)')
     args = parser.parse_args()
-    data = json.loads(LISTE.read_text(encoding='utf-8'))
+    data = json.loads(args.liste.read_text(encoding='utf-8'))
     erlaubt = set(data['axiome'])
     tools, out, packages = args.bin.resolve(), args.out.resolve(), args.packages.resolve()
     for name in ('lean', 'leanexport', 'nanoda_bin'):
@@ -421,7 +424,7 @@ def main():
                 'begonnen_utc': begonnen, 'beendet_utc': utc(), 'bibliothek_revisionen': pins,
                 'werkzeug_sha256': {n: sha((tools / n).read_bytes()) for n in ('lean', 'leanexport', 'nanoda_bin')},
                 'mathlib_olean_sha256': {str(lib / 'Mathlib.olean'): sha((lib / 'Mathlib.olean').read_bytes()) for lib in libs if (lib / 'Mathlib.olean').is_file()},
-                'negativkontrollen': kontrollen, 'umfang': sorted(args.nur) or 'alle', 'modulliste_sha256': sha(LISTE.read_bytes()),
+                'negativkontrollen': kontrollen, 'umfang': sorted(args.nur) or 'alle', 'modulliste_sha256': sha(args.liste.read_bytes()),
                 'replay_sha256': sha((ROOT / 'forschung/replay.py').read_bytes()),
                 'kontrolllogs_sha256': {p.name: sha(p.read_bytes()) for p in sorted((out / 'logs').glob('Kontrolle_*.log'))},
                 'belegverzeichnis': args.belegverzeichnis,

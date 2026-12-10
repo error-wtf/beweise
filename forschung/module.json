@@ -690,6 +690,31 @@
    "tore": [],
    "ausgenommen": {},
    "korrekturen": []
+  },
+  {
+   "id": "Tor-Kontrollen",
+   "titel": "Kontrollen der Torform: ein Zertifikat mit Zusatzprämisse und ein abgeschwächtes Zertifikat müssen an der Anforderung des Tors scheitern; ein gültiges Spielzeugziel besteht dieselbe Anforderung (Positivkontrolle, nicht gezählt; ersetzt keines der neun analytischen Ziele)",
+   "quellen": [
+    {
+     "wurzel": "forschung/abdeckung/tor-kontrollen"
+    }
+   ],
+   "module": [
+    {
+     "modul": "TorKontrolle_Gueltig_Spielzeug",
+     "rolle": "basis"
+    }
+   ],
+   "tore": [
+    "TorKontrolle_Falsch_Praemisse",
+    "TorKontrolle_Falsch_Geschwaecht"
+   ],
+   "ausgenommen": {},
+   "tore_grund": {
+    "TorKontrolle_Falsch_Praemisse": "Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` und `finite_plateau_closed` mit der Zusatzprämisse `(h : False)`; die Anforderung `#check (… : ∀ p : Parameters, …)` muss daran scheitern (type mismatch). Ein Zertifikat mit Zusatzprämisse ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.",
+    "TorKontrolle_Falsch_Geschwaecht": "Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` als Disjunktion mit `True` (trivial beweisbar); die Anforderung `#check (flat_threshold_closed : ∀ p : Parameters, FlatThresholdTarget p)` muss daran scheitern. Eine abgeschwächte Aussage ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "korrekturen": []
   }
  ]
 }
