@@ -1,0 +1,36 @@
+# Replay aus einem frischen Klon von GitHub – 10.12.2026
+# Protokollauszug der Sitzung (Handtranskript der Terminalausgaben, nicht maschinell geprüft).
+# Die Befehle sind im Einzelnen wiederholbar; docs/REPRODUZIEREN.md beschreibt den Ablauf.
+
+git clone --branch research/prime-inversion-traversal --single-branch https://github.com/error-wtf/beweise.git
+Klon-HEAD 173745e | Dateien 3454
+
+python3 -IB tools/check_release.py
+ValueError: manifest coverage mismatch: missing=[] extra=['forschung/belege/frischklon-20261210.log']
+
+python3 -IB -m unittest discover -s tests
+OK
+
+python3 -IB forschung/replay.py --bin <toolchain>/bin --packages <mathlib-projekt>/.lake/packages --out <außerhalb des Klons> --jobs 6 --belegverzeichnis belege/replay-20261210
+NEGATIVKONTROLLEN {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}
+REPLAY ABGESCHLOSSEN {"gruppen": 14, "module": 108, "deklarationen": 576, "theoreme": 1903, "nanoda": 1880, "quelldatei_saetze": 950, "basis": 3, "tore": 1} fehlgeschlagen: []
+rc=0
+RECEIPT_MATCH 14 groups; 108 modules; 1903 theorems (1880 Nanoda); 576 interface declarations; 113 rows identical in content
+
+# Toolchain und Werkzeuge des Laufs:
+# lean: Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)
+# lean: bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38
+# leanexport: c7c33370e238b31a7eb763c9c3f42f17677112d2c3e443a9155432480d791375
+# nanoda_bin: cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5
+# begonnen: 2026-12-10T04:59:03Z | beendet: 2026-12-10T05:06:08Z
+
+# Strikter Replay in der GitHub-Aktion, Commit 173745e (GitHub-hosted Runner; Toolchain und Lake-Cache frisch geholt)
+# https://github.com/error-wtf/beweise/actions/runs/48476006203
+Lauf: Strikter Lean- und Nanoda-Replay | success | 2026-12-10T04:58:47Z -> 2026-12-10T05:16:37Z
+    4. success   Toolchain und gepinnte Bibliotheksoleans holen (Lake-Cache)  (04:58:55 – 05:00:35)
+    5. success   Strikter Replay aller Gruppen  (05:00:35 – 05:16:33)
+    6. success   Neue Quittung gegen die archivierte vergleichen
+    7. success   Quittung des Laufs aufheben
+
+# Statisches Release-Tor in der GitHub-Aktion, Commit 173745e: success
+# https://github.com/error-wtf/beweise/actions/runs/48476006108
