@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 17 Gruppen, 2600 diagnostizierte Theoreme, davon 14 in der Basisabhängigkeit (nicht in der Quittung gezählt: 2586 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 18 Gruppen, 2600 diagnostizierte Theoreme, davon 14 in der Basisabhängigkeit (nicht in der Quittung gezählt: 2586 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -1449,6 +1449,11 @@ Stand des Laufs: 17 Gruppen, 2600 diagnostizierte Theoreme, davon 14 in der Basi
 | `CarmenCore.wavelength_substitution._simp_1_5` | `CarmenCore.Traversal` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
 | `CarmenCore.wavelength_substitution._simp_1_6` | `CarmenCore.Traversal` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
 | `CarmenCore.wavelength_substitution._simp_1_7` | `CarmenCore.Traversal` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+
+## SSZ-Fassungen – SSZ: Sammeldateien der älteren Fassungen (Importlisten über den Modulen des Gesamtmanuskripts, ohne eigene Sätze)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
 
 ## SSZ-GM – SSZ: Gesamtmanuskript V1-V12 (algebraische und strukturelle Saetze)
 
