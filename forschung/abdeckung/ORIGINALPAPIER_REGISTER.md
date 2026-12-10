@@ -45,13 +45,13 @@ Dieses Register ist eine Bestandsaufnahme. Es sagt nichts darüber, ob eine Arbe
 
 ## Fundorte, Dubletten und Auditstand
 
-24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 3, Gegenprüfungen für 1 der 24 Einheiten vor.
+24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 3, Gegenprüfungen für 3 der 24 Einheiten vor.
 
 | Einheit | Datei | SHA-256 | Weitere Fundorte | Auditdatei | Gegenprüfung |
 |---|---|---|---|---|---|
-| D033 | `/home/error/Dokumente/Sagnac.pdf` | `4fff9413eb6d90031606edb09d604d5b70235d1a30334920e957ac8d6a65ac3d` | 99 | ja | nein |
+| D033 | `/home/error/Dokumente/Sagnac.pdf` | `4fff9413eb6d90031606edb09d604d5b70235d1a30334920e957ac8d6a65ac3d` | 99 | ja | ja |
 | D035 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-ANewPerspectiveonLightGravityandBlackHoles.pdf` | `2d338ee08f9df4b60294cd21eb3843f19ead10e4557c7e2ace515ee2d2d7f34f` | 98 | nein | nein |
-| D036 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/EmergentSpatialAxesfromOrthogonalTemporalInterference.pdf` | `e8faa14069ba2bab7b09601d1e90d7e0139fcc257e1520be3c8f224a89459340` | 98 | ja | nein |
+| D036 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/EmergentSpatialAxesfromOrthogonalTemporalInterference.pdf` | `e8faa14069ba2bab7b09601d1e90d7e0139fcc257e1520be3c8f224a89459340` | 98 | ja | ja |
 | D037 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandtheDarkStarProblem.pdf` | `e1663758bb5c56b4ab27c73a73a00df04725e7b3357c71fbc838dc21a8d3dc49` | 98 | nein | nein |
 | D038 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/RadialScalingGaugeinQuantumMechanics.pdf` | `c262a21c2d236c33df92c49d0a8e03583f909d06918f86071ccd4d328cae27f2` | 98 | nein | nein |
 | D040 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/RadialScalingGaugeforMaxwellFields.pdf` | `21a649e338385dd65356bf190f79df41b87d6bf95e47031513cfab68077dea65` | 98 | nein | nein |
