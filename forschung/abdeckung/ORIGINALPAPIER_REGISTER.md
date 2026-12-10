@@ -45,7 +45,7 @@ Dieses Register ist eine Bestandsaufnahme. Es sagt nichts darüber, ob eine Arbe
 
 ## Fundorte, Dubletten und Auditstand
 
-24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 5, Gegenprüfungen für 5 der 24 Einheiten vor.
+24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 7, Gegenprüfungen für 7 der 24 Einheiten vor.
 
 | Einheit | Datei | SHA-256 | Weitere Fundorte | Auditdatei | Gegenprüfung |
 |---|---|---|---|---|---|
@@ -57,13 +57,13 @@ Dieses Register ist eine Bestandsaufnahme. Es sagt nichts darüber, ob eine Arbe
 | D040 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/RadialScalingGaugeforMaxwellFields.pdf` | `21a649e338385dd65356bf190f79df41b87d6bf95e47031513cfab68077dea65` | 98 | nein | nein |
 | D041 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-GeometricResolutionoftheLorentzIndeterminacyatv0.pdf` | `bf3218368d0d37747a1143a594a26c8b0869cbd3e0ffd8e9350170572411081b` | 98 | ja | ja |
 | D042 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-InfallingMatterandRadiowaves.pdf` | `9d392644b8e5858063d99358eb64efb209efa007f3648041385acee95b22039f` | 98 | nein | nein |
-| D043 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/ATransformation-BasedDefinitionofLocalLorentzInvarianceandItsConnectiontoFrameDragging.pdf` | `80347071ab0efd1ce3857c3ded9d0fc692e79a60ba6ec43deaec7924e3b0bbe6` | 98 | nein | nein |
+| D043 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/ATransformation-BasedDefinitionofLocalLorentzInvarianceandItsConnectiontoFrameDragging.pdf` | `80347071ab0efd1ce3857c3ded9d0fc692e79a60ba6ec43deaec7924e3b0bbe6` | 98 | ja | ja |
 | D044 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-AFrequency-BasedFrameworkforGravityLightandBlackHoles.pdf` | `7c3641a615ee75f1c58f55bd096201c4171a20362889e53ceb6a16761330f55c` | 98 | nein | nein |
 | D045 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/AdditiveDecompositionoftheObservedLight-TravelTime.pdf` | `21c7e65d8208f2ee954aa5af707f7edf414d5d771a07773e9483ef84acda6e0c` | 98 | ja | ja |
 | D046 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandPi.pdf` | `438ac19b72ef457d93261392aba70c30d6ec19adbdd966541591cc94dc92c5a0` | 98 | nein | nein |
 | D047 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/ANo-GoTheoremforIn-FlightPhotonRetuninginGravitationalRedshift.pdf` | `ebe38a1bdb6df2c6dbd6baaa9b7d6057c2ba1b6ba0d054bb0890c34c72bfb2a7` | 98 | nein | nein |
 | D048 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandtheNaturalBoundaryofBlackHoles-ImplicationsfortheCosmicCensorshipConjecture.pdf` | `f0af3e91ad0e076470670cc41c6589b6520246354e72eb0e044f14502b5a83f3` | 98 | nein | nein |
-| D049 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/DualVelocitiesinSegmentedSpacetime-EscapeFallandGravitationalRedshift.pdf` | `bd6c5f68b107c36f744540aaa3816d24590bf2b1e85b22884212592718897e6f` | 98 | nein | nein |
+| D049 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/DualVelocitiesinSegmentedSpacetime-EscapeFallandGravitationalRedshift.pdf` | `bd6c5f68b107c36f744540aaa3816d24590bf2b1e85b22884212592718897e6f` | 98 | ja | ja |
 | D052 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/Segment-BasedGroupVelocity.pdf` | `37d07a5d215849d858041c20f198060b58b7506342c3e323c34c07afddbf62ae` | 98 | nein | nein |
 | D053 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandtheOriginofMolecularZonesinExpandingNebulae.pdf` | `ad2e558a49909525fd9f2189f93a54d5901af5c0a78632fc0dafa92ed89e7bb5` | 98 | nein | nein |
 | D054 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/Frequency-BasedCurvatureDetectionviaDynamicComparisons.pdf` | `b2f3d11afcdc3f06b4d3ef317a80718eb32f3a319d4beddd55b6a71ee700d04d` | 195 | nein | nein |

@@ -12,7 +12,9 @@
 
 Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
 
-Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`CheckRichardsonErrorBound`](../../eigen/ssz-verwandt/transport-fehler/38f06f733e2e/CheckRichardsonErrorBound.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-TransportFehler__CheckRichardsonErrorBound.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-TransportFehler__CheckRichardsonErrorBound.json) |
 
 ## Fachliche Einordnung
 

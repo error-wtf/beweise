@@ -12,7 +12,9 @@
 
 Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
 
-Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 26 Theorem-Einträge | [`ClosureEvaluatorSoundness`](../../eigen/ssz/ergaenzungen/abschluss/309415bfd2d1/ClosureEvaluatorSoundness.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Abschluss__ClosureEvaluatorSoundness.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Abschluss__ClosureEvaluatorSoundness.json) |
 
 ## Fachliche Einordnung
 

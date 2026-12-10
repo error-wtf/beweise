@@ -12,7 +12,9 @@
 
 Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
 
-Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Strichter Replay 10.12. | `AUSGENOMMEN` | [`cbd6b8712c4e.CheckSSZProfileDisambiguation`](../../eigen/ssz/ergaenzungen/profile-qnm/cbd6b8712c4e/CheckSSZProfileDisambiguation.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

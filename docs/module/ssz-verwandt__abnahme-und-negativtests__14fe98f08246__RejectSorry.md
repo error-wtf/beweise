@@ -12,7 +12,9 @@
 
 Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
 
-Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Strichter Replay 10.12. | `OFFEN_ERWARTET_ROT` | [`RejectSorry`](../../eigen/ssz-verwandt/abnahme-und-negativtests/14fe98f08246/RejectSorry.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-AbnahmeNegativ__RejectSorry.compile.log) |
 
 ## Fachliche Einordnung
 

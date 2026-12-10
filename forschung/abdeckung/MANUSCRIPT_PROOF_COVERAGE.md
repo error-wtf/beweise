@@ -1,46 +1,46 @@
 # Abdeckung der Manuskriptaussagen durch formale Beweise
 
-Erzeugt von `tools/check_coverage.py`; Replay-Beleg `belege/replay-20261210` (2586 Theoreme in 185 Modulen).
+Erzeugt von `tools/check_coverage.py`; Replay-Beleg `belege/replay-20261210` (3165 Theoreme in 267 Modulen).
 
-Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze (1433 in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.
+Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze (1475 in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.
 
 Abdeckungsgrade: FULLY_FORMALIZED (ein kernelgeprüfter Lean-Satz von gleicher Stärke und gleichem Inhalt), PARTIALLY_FORMALIZED (nur Teil, Spezialfall, schwächere Folgerung, Voraussetzung, Definition oder Notation), NOT_FORMALIZED (kein Bezug), NOT_APPLICABLE (keine mathematische Aussage, die eines Beweises fähig ist).
 
 ## Gesamtzahl
 
-1368 Aussagen in 21 geprüften Einheiten.
+1442 Aussagen in 23 geprüften Einheiten.
 
-**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 86. Hiervon vollständig formalisiert: 40; teilweise: 24; nicht: 22.**
-Alle Aussagen: vollständig 153, teilweise 209, nicht 598, nicht anwendbar 408. Darunter 110 Definitionen: vollständig 23, teilweise 10, nicht 77.
+**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 91. Hiervon vollständig formalisiert: 40; teilweise: 24; nicht: 27.**
+Alle Aussagen: vollständig 153, teilweise 210, nicht 647, nicht anwendbar 432. Darunter 119 Definitionen: vollständig 23, teilweise 11, nicht 85.
 
 **Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 90 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
 
 | Mathematischer Status | Abdeckung | Anzahl |
 |---|---|---:|
 | CONDITIONAL | FULLY_FORMALIZED | 16 |
-| CONDITIONAL | NOT_FORMALIZED | 93 |
+| CONDITIONAL | NOT_FORMALIZED | 99 |
 | CONDITIONAL | PARTIALLY_FORMALIZED | 35 |
 | DEFINITION | FULLY_FORMALIZED | 23 |
 | DEFINITION | NOT_APPLICABLE | 3 |
-| DEFINITION | NOT_FORMALIZED | 78 |
-| DEFINITION | PARTIALLY_FORMALIZED | 10 |
-| NOT_APPLICABLE | NOT_APPLICABLE | 300 |
+| DEFINITION | NOT_FORMALIZED | 86 |
+| DEFINITION | PARTIALLY_FORMALIZED | 11 |
+| NOT_APPLICABLE | NOT_APPLICABLE | 322 |
 | NUMERICAL_ONLY | NOT_APPLICABLE | 2 |
-| NUMERICAL_ONLY | NOT_FORMALIZED | 44 |
+| NUMERICAL_ONLY | NOT_FORMALIZED | 45 |
 | NUMERICAL_ONLY | PARTIALLY_FORMALIZED | 10 |
 | OPEN | FULLY_FORMALIZED | 74 |
 | OPEN | NOT_APPLICABLE | 71 |
-| OPEN | NOT_FORMALIZED | 345 |
+| OPEN | NOT_FORMALIZED | 373 |
 | OPEN | PARTIALLY_FORMALIZED | 127 |
-| PHYSICAL_POSTULATE | NOT_APPLICABLE | 28 |
+| PHYSICAL_POSTULATE | NOT_APPLICABLE | 30 |
 | PHYSICAL_POSTULATE | NOT_FORMALIZED | 7 |
 | PHYSICAL_POSTULATE | PARTIALLY_FORMALIZED | 2 |
 | PROVEN_ANALYTIC | FULLY_FORMALIZED | 40 |
-| PROVEN_ANALYTIC | NOT_FORMALIZED | 23 |
+| PROVEN_ANALYTIC | NOT_FORMALIZED | 28 |
 | PROVEN_ANALYTIC | PARTIALLY_FORMALIZED | 25 |
 | REFUTED | NOT_FORMALIZED | 6 |
 | UNKLAR | NOT_APPLICABLE | 4 |
-| UNKLAR | NOT_FORMALIZED | 2 |
+| UNKLAR | NOT_FORMALIZED | 3 |
 
 ## Einheiten
 
@@ -56,7 +56,9 @@ Alle Aussagen: vollständig 153, teilweise 209, nicht 598, nicht anwendbar 408. 
 | D036 | Original: Emergent Spatial Axes from Orthogonal Temporal Interference | 32 | 8 | 0 | 0 | 12 | 20 | FEHLERHAFT: 1 berichtigt (noch nicht eingetragen) |
 | D037 | Original: Segmented Spacetime and the Dark Star Problem | 31 | 23 | 0 | 0 | 23 | 8 | LUECKENHAFT: 1 berichtigt (noch nicht eingetragen), 3 übersehen |
 | D041 | Original: Geometric Resolution of the Lorentz Indeterminacy at v=0 | 33 | 18 | 0 | 3 | 18 | 12 | LUECKENHAFT: 0 berichtigt (eingetragen), 1 übersehen |
+| D043 | Original: Local Lorentz Invariance and Frame Dragging | 39 | 20 | 0 | 1 | 24 | 14 | LUECKENHAFT: 1 berichtigt (noch nicht eingetragen), 1 übersehen |
 | D045 | Original: Additive Decomposition of the Observed Light-Travel Time | 26 | 5 | 0 | 0 | 11 | 15 | VOLLSTAENDIG |
+| D049 | Original: Dual Velocities in Segmented Spacetime | 35 | 20 | 0 | 0 | 25 | 10 | FEHLERHAFT: 2 berichtigt (noch nicht eingetragen) |
 | D058 | V22 – Resonance Confinement Phase Dynamics (TeX) | 52 | 36 | 2 | 4 | 36 | 10 | FEHLERHAFT: 7 berichtigt (eingetragen) |
 | D059 | V19 – Phase Correlations Stress Energy (TeX) | 60 | 38 | 1 | 10 | 29 | 20 | FEHLERHAFT: 2 berichtigt (eingetragen) |
 | D061 | V24 – Discrete Phase Resonance (TeX) | 49 | 30 | 0 | 7 | 34 | 8 | FEHLERHAFT: 1 berichtigt (eingetragen) |
@@ -78,7 +80,9 @@ Vom Werkzeug gezählt: Sätze der Lean-Gruppen einer Einheit, die von keiner Aus
 - D036: 19 – `acoustic_angle`, `flrw_quadratic_pullback`, `normalization`, `proper_hubble`, `strictMono_time`, `wrong_angle_factor`, `closed_chain`, `indistinguishable`, `eq_1`, `open_chain`, `eq_1`, `flat_measure_chain` …
 - D037: 19 – `acoustic_angle`, `flrw_quadratic_pullback`, `normalization`, `proper_hubble`, `strictMono_time`, `wrong_angle_factor`, `closed_chain`, `indistinguishable`, `eq_1`, `open_chain`, `eq_1`, `flat_measure_chain` …
 - D041: 17 – `acoustic_angle`, `flrw_quadratic_pullback`, `normalization`, `proper_hubble`, `strictMono_time`, `wrong_angle_factor`, `closed_chain`, `indistinguishable`, `eq_1`, `open_chain`, `eq_1`, `flat_measure_chain` …
+- D043: 18 – `acoustic_angle`, `flrw_quadratic_pullback`, `normalization`, `proper_hubble`, `strictMono_time`, `wrong_angle_factor`, `closed_chain`, `indistinguishable`, `eq_1`, `open_chain`, `eq_1`, `flat_measure_chain` …
 - D045: 19 – `acoustic_angle`, `flrw_quadratic_pullback`, `normalization`, `proper_hubble`, `strictMono_time`, `wrong_angle_factor`, `closed_chain`, `indistinguishable`, `eq_1`, `open_chain`, `eq_1`, `flat_measure_chain` …
+- D049: 19 – `acoustic_angle`, `flrw_quadratic_pullback`, `normalization`, `proper_hubble`, `strictMono_time`, `wrong_angle_factor`, `closed_chain`, `indistinguishable`, `eq_1`, `open_chain`, `eq_1`, `flat_measure_chain` …
 - D075: 138 – `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `chart_beta_isotropic`, `chart_beta_isotropic_derivative`, `chart_coeff_inverse`, `chart_coeff_roundtrip`, `chart_directed_minus` …
 - D076: 58 – `eq_1`, `eq_1`, `eq_1`, `chart_eta_reverse`, `chart_eta_zero`, `chart_even_reverse`, `chart_odd_reverse`, `chart_pair_inverse`, `eq_1`, `eq_1`, `clock_rate_decreases`, `eq_1` …
 - D077: 203 – `eq_1`, `arbitrary_cycle`, `eq_1`, `centered_chart`, `centered_chart_injective`, `centered_chart_surjective`, `eq_1`, `eq_1`, `chart_beta_isotropic_derivative`, `chart_coeff_inverse`, `chart_coeff_roundtrip`, `chart_directed_minus` …

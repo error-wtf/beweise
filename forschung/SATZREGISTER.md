@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 19 Gruppen, 2601 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 2586 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 35 Gruppen, 3180 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 3165 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -978,6 +978,143 @@ Stand des Laufs: 19 Gruppen, 2601 diagnostizierte Theoreme, davon 15 in der Basi
 | `volterra_difference_identity` | `VolterraCore` | `∀ {θ : ℝ → ℂ} {α : ℂ}, MeasureTheory.Integrable (fun y => Complex.exp (Complex.I * α * ↑y) * θ y) MeasureTheory.volume → ∀ (x : ℝ), volterraUminus θ α x - volterraUplus θ α x = Complex.exp (-Complex.I * α * ↑x) * ∫ (y : ℝ), Complex.exp (Complex.I * α * ↑y) * θ y` | propext, Classical.choice, Quot.sound |
 | `volterra_states_equal_at_zero` | `VolterraCore` | `∀ {θ : ℝ → ℂ} {α : ℂ}, MeasureTheory.Integrable (fun y => Complex.exp (Complex.I * α * ↑y) * θ y) MeasureTheory.volume → ∫ (y : ℝ), Complex.exp (Complex.I * α * ↑y) * θ y = 0 → ∀ (x : ℝ), volterraUminus θ α x = volterraUplus θ α x` | propext, Classical.choice, Quot.sound |
 
+## RH-LeanBruecke – RIEMANN: Brücke zum Forschungsrepo (Volterra-Quelle und -Abgleich); die LyapunovEntries-Vorlage ist KORREKTURBEDÜRFTIG (Linter-Fehler, der im Mathverify-Korrektur-Overlay nachgebessert ist)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `VolterraSourceControl.gaussian._proof_1` | `VolterraSourceControl` | `(3 + 1).AtLeastTwo` | propext |
+| `VolterraSourceControl.gaussian_reflect` | `VolterraSourceControl` | `∀ (a x : ℝ), VolterraSourceControl.gaussian a (-x) = VolterraSourceControl.gaussian (-a) x` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.off_axis_zero` | `VolterraSourceControl` | `∃ z, 0 < z.im ∧ z.im < 1 / 2 ∧ VolterraSourceControl.transform z = 0` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.off_axis_zero_at` | `VolterraSourceControl` | `VolterraSourceControl.transform (↑Real.pi + Complex.I / 4) = 0` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.source.eq_1` | `VolterraSourceControl` | `∀ (x : ℝ), VolterraSourceControl.source x = VolterraSourceControl.weight * VolterraSourceControl.gaussian 0 x + (VolterraSourceControl.gaussian 1 x + VolterraSourceControl.gaussian (-1) x)` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.source_even` | `VolterraSourceControl` | `∀ (x : ℝ), VolterraSourceControl.source (-x) = VolterraSourceControl.source x` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.source_positive` | `VolterraSourceControl` | `∀ (x : ℝ), 0 < VolterraSourceControl.source x` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.term.eq_1` | `VolterraSourceControl` | `∀ (z : ℂ) (a x : ℝ), VolterraSourceControl.term z a x = Complex.exp (Complex.I * z * ↑x) * ↑(VolterraSourceControl.gaussian a x)` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.transform_formula` | `VolterraSourceControl` | `∀ (z : ℂ), VolterraSourceControl.transform z = (↑Real.pi / (1 / 4)) ^ (1 / 2) * Complex.exp (-z ^ 2) * (↑VolterraSourceControl.weight + Complex.exp (Complex.I * z) + Complex.exp (-(Complex.I * z)))` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.weighted_integrable` | `VolterraSourceControl` | `∀ (z : ℂ), MeasureTheory.Integrable (fun x => Complex.exp (Complex.I * z * ↑x) * ↑(VolterraSourceControl.source x)) MeasureTheory.volume` | propext, Classical.choice, Quot.sound |
+| `_private.VolterraSourceControl.0.VolterraSourceControl.split_integrand` | `VolterraSourceControl` | `∀ (z : ℂ) (x : ℝ), Complex.exp (Complex.I * z * ↑x) * ↑(VolterraSourceControl.source x) = ↑VolterraSourceControl.weight * VolterraSourceControl.term z 0 x + (VolterraSourceControl.term z 1 x + VolterraSourceControl.term z (-1) x)` | propext, Classical.choice, Quot.sound |
+| `_private.VolterraSourceControl.0.VolterraSourceControl.term_integrable` | `VolterraSourceControl` | `∀ (z : ℂ) (a : ℝ), MeasureTheory.Integrable (VolterraSourceControl.term z a) MeasureTheory.volume` | propext, Classical.choice, Quot.sound |
+| `_private.VolterraSourceControl.0.VolterraSourceControl.term_integral` | `VolterraSourceControl` | `∀ (z : ℂ) (a : ℝ), ∫ (x : ℝ), VolterraSourceControl.term z a x = (↑Real.pi / (1 / 4)) ^ (1 / 2) * Complex.exp (-z ^ 2) * Complex.exp (Complex.I * z * ↑a)` | propext, Classical.choice, Quot.sound |
+| `_private.VolterraSourceControl.0.VolterraSourceControl.term_quadratic` | `VolterraSourceControl` | `∀ (z : ℂ) (a x : ℝ), VolterraSourceControl.term z a x = Complex.exp (-1 / 4 * ↑x ^ 2 + (↑a / 2 + Complex.I * z) * ↑x - ↑a ^ 2 / 4)` | propext, Classical.choice, Quot.sound |
+| `VolterraSourceControl.matched_at_off_axis_zero` | `VolterraSourceMatching` | `∀ (x : ℝ), volterraUminus (fun y => ↑(VolterraSourceControl.source y)) (↑Real.pi + Complex.I / 4) x = volterraUplus (fun y => ↑(VolterraSourceControl.source y)) (↑Real.pi + Complex.I / 4) x` | propext, Classical.choice, Quot.sound |
+
+## SSZ-AbnahmeNegativ – SSZ-Bezug: Abnahme- und Negativtests des Axiom-Polizei-Systems (Audit-Namensraum)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `Audit.forbidden_blocks` | `AxiomPolicySoundness` | `∀ {x : Name} {ds : List Name}, x ∈ ds → Audit.allowed x = false → ∀ (b : Bool), Audit.policy b ds = false` | propext, Quot.sound |
+| `Audit.Outcome.designatedRed.sizeOf_spec` | `ExpectedFailureSemantics` | `sizeOf Audit.Outcome.designatedRed = 1` | – |
+| `Audit.Outcome.green.sizeOf_spec` | `ExpectedFailureSemantics` | `sizeOf Audit.Outcome.green = 1` | – |
+| `Audit.Outcome.missing.sizeOf_spec` | `ExpectedFailureSemantics` | `sizeOf Audit.Outcome.missing = 1` | – |
+| `Audit.Outcome.ofNat_ctorIdx` | `ExpectedFailureSemantics` | `∀ (x : Audit.Outcome), Audit.Outcome.ofNat x.ctorIdx = x` | – |
+| `Audit.Outcome.otherFailure.sizeOf_spec` | `ExpectedFailureSemantics` | `sizeOf Audit.Outcome.otherFailure = 1` | – |
+| `Audit.expected_failure_accepted` | `ExpectedFailureSemantics` | `Audit.matchOutcome true Audit.Outcome.designatedRed = true` | – |
+| `Audit.instDecidableEqOutcome._proof_1` | `ExpectedFailureSemantics` | `∀ (x y : Audit.Outcome), x.ctorIdx = y.ctorIdx → x = y` | – |
+| `Audit.instDecidableEqOutcome._proof_2` | `ExpectedFailureSemantics` | `∀ (x y : Audit.Outcome), ¬x.ctorIdx = y.ctorIdx → x = y → False` | – |
+| `Audit.unexpected_green_rejected` | `ExpectedFailureSemantics` | `Audit.matchOutcome true Audit.Outcome.green = false` | – |
+| `Audit.unrelated_failure_rejected` | `ExpectedFailureSemantics` | `Audit.matchOutcome true Audit.Outcome.otherFailure = false` | – |
+| `Audit.detection_has_witness` | `MutationTestSoundness` | `∀ {α : Type} (f m : α → Bool) (xs : List α), Audit.detects f m xs = true → ∃ x, x ∈ xs ∧ f x ≠ m x` | propext, Quot.sound |
+| `Audit.detects.eq_1` | `MutationTestSoundness` | `∀ {α : Type} (f mutant : α → Bool) (cases : List α), Audit.detects f mutant cases = cases.any fun x => f x != mutant x` | – |
+| `Audit.Inputs.mk.inj` | `ReleaseAuthorizationSoundness` | `∀ {verdict : Audit.Verdict} {deps : List Name} {build : Bool} {refLock actualLock : Audit.Lock} {required : List Nat} {received : Nat → Option Bool} {author : Bool} {verdict_1 : Audit.Verdict} {deps_1 : List Name} {build_1 : Bool} {refLock_1 actualLock_1 : Audit.Lock} {required_1 : List Nat} {received_1 : Nat → Option Bool} {author_1 : Bool}, { verdict := verdict, deps := deps, build := build, refLock := refLock, actualLock := actualLock, required := required, received := received, author := author } = { verdict := verdict_1, deps := deps_1, build := build_1, refLock := refLock_1, actualLock := actualLock_1, required := required_1, received := received_1, author := author_1 } → verdict = verdict_1 ∧ deps = deps_1 ∧ build = build_1 ∧ refLock = refLock_1 ∧ actualLock = actualLock_1 ∧ required = required_1 ∧ received = received_1 ∧ author = author_1` | – |
+| `Audit.Inputs.mk.injEq` | `ReleaseAuthorizationSoundness` | `∀ (verdict : Audit.Verdict) (deps : List Name) (build : Bool) (refLock actualLock : Audit.Lock) (required : List Nat) (received : Nat → Option Bool) (author : Bool) (verdict_1 : Audit.Verdict) (deps_1 : List Name) (build_1 : Bool) (refLock_1 actualLock_1 : Audit.Lock) (required_1 : List Nat) (received_1 : Nat → Option Bool) (author_1 : Bool), ({ verdict := verdict, deps := deps, build := build, refLock := refLock, actualLock := actualLock, required := required, received := received, author := author } = { verdict := verdict_1, deps := deps_1, build := build_1, refLock := refLock_1, actualLock := actualLock_1, required := required_1, received := received_1, author := author_1 }) = (verdict = verdict_1 ∧ deps = deps_1 ∧ build = build_1 ∧ refLock = refLock_1 ∧ actualLock = actualLock_1 ∧ required = required_1 ∧ received = received_1 ∧ author = author_1)` | propext |
+| `Audit.Inputs.mk.sizeOf_spec` | `ReleaseAuthorizationSoundness` | `∀ (verdict : Audit.Verdict) (deps : List Name) (build : Bool) (refLock actualLock : Audit.Lock) (required : List Nat) (received : Nat → Option Bool) (author : Bool), sizeOf { verdict := verdict, deps := deps, build := build, refLock := refLock, actualLock := actualLock, required := required, received := received, author := author } = 1 + sizeOf verdict + sizeOf deps + sizeOf build + sizeOf refLock + sizeOf actualLock + sizeOf required + sizeOf author` | – |
+| `Audit.authorize.eq_1` | `ReleaseAuthorizationSoundness` | `∀ (i : Audit.Inputs), Audit.authorize i = (i.author && Audit.replay i.verdict && decide (i.verdict.theoremState = Audit.Claim.proved) && Audit.policy i.build i.deps && Audit.bound i.refLock i.actualLock && Audit.checks i)` | – |
+| `Audit.checks.eq_1` | `ReleaseAuthorizationSoundness` | `∀ (i : Audit.Inputs), Audit.checks i = (!i.required.isEmpty && i.required.all fun n => i.received n == some true)` | – |
+| `Audit.empty_never_passes` | `ReleaseAuthorizationSoundness` | `∀ (i : Audit.Inputs), i.required = [] → Audit.authorize i = false` | propext |
+| `Audit.missing_blocks` | `ReleaseAuthorizationSoundness` | `∀ (i : Audit.Inputs) {n : Nat}, n ∈ i.required → i.received n = none → Audit.authorize i = false` | propext, Quot.sound |
+| `Audit.release_implies_binding` | `ReleaseAuthorizationSoundness` | `∀ {i : Audit.Inputs}, Audit.authorize i = true → i.refLock = i.actualLock` | propext |
+| `Audit.Claim.ofNat_ctorIdx` | `ScientificVerdictSeparation` | `∀ (x : Audit.Claim), Audit.Claim.ofNat x.ctorIdx = x` | – |
+| `Audit.Claim.proved.sizeOf_spec` | `ScientificVerdictSeparation` | `sizeOf Audit.Claim.proved = 1` | – |
+| `Audit.Claim.refuted.sizeOf_spec` | `ScientificVerdictSeparation` | `sizeOf Audit.Claim.refuted = 1` | – |
+| `Audit.Claim.unresolved.sizeOf_spec` | `ScientificVerdictSeparation` | `sizeOf Audit.Claim.unresolved = 1` | – |
+| `Audit.Verdict.mk.inj` | `ScientificVerdictSeparation` | `∀ {red : Bool} {observation : Audit.Outcome} {theoremState : Audit.Claim} {red_1 : Bool} {observation_1 : Audit.Outcome} {theoremState_1 : Audit.Claim}, { red := red, observation := observation, theoremState := theoremState } = { red := red_1, observation := observation_1, theoremState := theoremState_1 } → red = red_1 ∧ observation = observation_1 ∧ theoremState = theoremState_1` | – |
+| `Audit.Verdict.mk.injEq` | `ScientificVerdictSeparation` | `∀ (red : Bool) (observation : Audit.Outcome) (theoremState : Audit.Claim) (red_1 : Bool) (observation_1 : Audit.Outcome) (theoremState_1 : Audit.Claim), ({ red := red, observation := observation, theoremState := theoremState } = { red := red_1, observation := observation_1, theoremState := theoremState_1 }) = (red = red_1 ∧ observation = observation_1 ∧ theoremState = theoremState_1)` | propext |
+| `Audit.Verdict.mk.sizeOf_spec` | `ScientificVerdictSeparation` | `∀ (red : Bool) (observation : Audit.Outcome) (theoremState : Audit.Claim), sizeOf { red := red, observation := observation, theoremState := theoremState } = 1 + sizeOf red + sizeOf observation + sizeOf theoremState` | – |
+| `Audit.instDecidableEqClaim._proof_1` | `ScientificVerdictSeparation` | `∀ (x y : Audit.Claim), x.ctorIdx = y.ctorIdx → x = y` | – |
+| `Audit.instDecidableEqClaim._proof_2` | `ScientificVerdictSeparation` | `∀ (x y : Audit.Claim), ¬x.ctorIdx = y.ctorIdx → x = y → False` | – |
+| `Audit.successful_refutation` | `ScientificVerdictSeparation` | `∃ v, Audit.replay v = true ∧ v.theoremState = Audit.Claim.refuted` | – |
+| `Audit.Lock.mk.inj` | `SourceArtifactBinding` | `∀ {commit model operator artifact commit_1 model_1 operator_1 artifact_1 : String}, { commit := commit, model := model, operator := operator, artifact := artifact } = { commit := commit_1, model := model_1, operator := operator_1, artifact := artifact_1 } → commit = commit_1 ∧ model = model_1 ∧ operator = operator_1 ∧ artifact = artifact_1` | – |
+| `Audit.Lock.mk.injEq` | `SourceArtifactBinding` | `∀ (commit model operator artifact commit_1 model_1 operator_1 artifact_1 : String), ({ commit := commit, model := model, operator := operator, artifact := artifact } = { commit := commit_1, model := model_1, operator := operator_1, artifact := artifact_1 }) = (commit = commit_1 ∧ model = model_1 ∧ operator = operator_1 ∧ artifact = artifact_1)` | propext |
+| `Audit.Lock.mk.sizeOf_spec` | `SourceArtifactBinding` | `∀ (commit model operator artifact : String), sizeOf { commit := commit, model := model, operator := operator, artifact := artifact } = 1 + sizeOf commit + sizeOf model + sizeOf operator + sizeOf artifact` | – |
+| `Audit.bound_same` | `SourceArtifactBinding` | `∀ {r a : Audit.Lock}, Audit.bound r a = true → r = a` | propext |
+| `Audit.instDecidableEqLock.decEq._proof_1` | `SourceArtifactBinding` | `∀ (a a_1 a_2 a_3 : String), { commit := a, model := a_1, operator := a_2, artifact := a_3 } = { commit := a, model := a_1, operator := a_2, artifact := a_3 }` | – |
+| `Audit.instDecidableEqLock.decEq._proof_2` | `SourceArtifactBinding` | `∀ (a a_1 a_2 a_3 b : String), ¬a_3 = b → { commit := a, model := a_1, operator := a_2, artifact := a_3 } = { commit := a, model := a_1, operator := a_2, artifact := b } → False` | – |
+| `Audit.instDecidableEqLock.decEq._proof_3` | `SourceArtifactBinding` | `∀ (a a_1 a_2 a_3 b b_1 : String), ¬a_2 = b → { commit := a, model := a_1, operator := a_2, artifact := a_3 } = { commit := a, model := a_1, operator := b, artifact := b_1 } → False` | – |
+| `Audit.instDecidableEqLock.decEq._proof_4` | `SourceArtifactBinding` | `∀ (a a_1 a_2 a_3 b b_1 b_2 : String), ¬a_1 = b → { commit := a, model := a_1, operator := a_2, artifact := a_3 } = { commit := a, model := b, operator := b_1, artifact := b_2 } → False` | – |
+| `Audit.instDecidableEqLock.decEq._proof_5` | `SourceArtifactBinding` | `∀ (a a_1 a_2 a_3 b b_1 b_2 b_3 : String), ¬a = b → { commit := a, model := a_1, operator := a_2, artifact := a_3 } = { commit := b, model := b_1, operator := b_2, artifact := b_3 } → False` | – |
+| `Audit.hash_match_not_truth` | `VerificationTrustBoundary` | `∀ {α β : Type} (hash : α → β) (e : α), ¬∀ (Q : Prop), hash e = hash e → Q` | – |
+
+## SSZ-Abschluss – SSZ-Ergänzung: Abschluss (Closure-Evaluator-Soundness, Closure-Evidence, rekursive Operatoren)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `GRes.mk.inj` | `ClosureEvaluatorSoundness` | `∀ {status : GStatus} {treeState : Option Nat} {status_1 : GStatus} {treeState_1 : Option Nat}, { status := status, treeState := treeState } = { status := status_1, treeState := treeState_1 } → status = status_1 ∧ treeState = treeState_1` | – |
+| `GRes.mk.injEq` | `ClosureEvaluatorSoundness` | `∀ (status : GStatus) (treeState : Option Nat) (status_1 : GStatus) (treeState_1 : Option Nat), ({ status := status, treeState := treeState } = { status := status_1, treeState := treeState_1 }) = (status = status_1 ∧ treeState = treeState_1)` | propext |
+| `GRes.mk.sizeOf_spec` | `ClosureEvaluatorSoundness` | `∀ (status : GStatus) (treeState : Option Nat), sizeOf { status := status, treeState := treeState } = 1 + sizeOf status + sizeOf treeState` | – |
+| `GStatus.fail.sizeOf_spec` | `ClosureEvaluatorSoundness` | `sizeOf GStatus.fail = 1` | – |
+| `GStatus.pass.sizeOf_spec` | `ClosureEvaluatorSoundness` | `sizeOf GStatus.pass = 1` | – |
+| `GStatus.unknown.sizeOf_spec` | `ClosureEvaluatorSoundness` | `sizeOf GStatus.unknown = 1` | – |
+| `_private.ClosureEvaluatorSoundness.0.depBlocked.match_1.eq_1` | `ClosureEvaluatorSoundness` | `∀ (motive : Option GRes → Sort u_1) (h_1 : Unit → motive none) (h_2 : (dr : GRes) → motive (some dr)), (match none with \| none => h_1 () \| some dr => h_2 dr) = h_1 ()` | – |
+| `_private.ClosureEvaluatorSoundness.0.depBlocked.match_1.eq_2` | `ClosureEvaluatorSoundness` | `∀ (motive : Option GRes → Sort u_1) (dr : GRes) (h_1 : Unit → motive none) (h_2 : (dr : GRes) → motive (some dr)), (match some dr with \| none => h_1 () \| some dr => h_2 dr) = h_2 dr` | – |
+| `_private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_1` | `ClosureEvaluatorSoundness` | `∀ (motive : GStatus → Option Nat → Nat → Sort u_1) (t tree : Nat) (h_1 : (t tree : Nat) → motive GStatus.pass (some t) tree) (h_2 : (x : Nat) → motive GStatus.pass none x) (h_3 : (x : Option Nat) → (x_1 : Nat) → motive GStatus.fail x x_1) (h_4 : (x : Option Nat) → (x_1 : Nat) → motive GStatus.unknown x x_1), (match GStatus.pass, some t, tree with \| GStatus.pass, some t, tree => h_1 t tree \| GStatus.pass, none, x => h_2 x \| GStatus.fail, x, x_1 => h_3 x x_1 \| GStatus.unknown, x, x_1 => h_4 x x_1) = h_1 t tree` | – |
+| `_private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_2` | `ClosureEvaluatorSoundness` | `∀ (motive : GStatus → Option Nat → Nat → Sort u_1) (x : Nat) (h_1 : (t tree : Nat) → motive GStatus.pass (some t) tree) (h_2 : (x : Nat) → motive GStatus.pass none x) (h_3 : (x : Option Nat) → (x_1 : Nat) → motive GStatus.fail x x_1) (h_4 : (x : Option Nat) → (x_1 : Nat) → motive GStatus.unknown x x_1), (match GStatus.pass, none, x with \| GStatus.pass, some t, tree => h_1 t tree \| GStatus.pass, none, x => h_2 x \| GStatus.fail, x, x_1 => h_3 x x_1 \| GStatus.unknown, x, x_1 => h_4 x x_1) = h_2 x` | – |
+| `_private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_3` | `ClosureEvaluatorSoundness` | `∀ (motive : GStatus → Option Nat → Nat → Sort u_1) (x : Option Nat) (x_1 : Nat) (h_1 : (t tree : Nat) → motive GStatus.pass (some t) tree) (h_2 : (x : Nat) → motive GStatus.pass none x) (h_3 : (x : Option Nat) → (x_2 : Nat) → motive GStatus.fail x x_2) (h_4 : (x : Option Nat) → (x_2 : Nat) → motive GStatus.unknown x x_2), (match GStatus.fail, x, x_1 with \| GStatus.pass, some t, tree => h_1 t tree \| GStatus.pass, none, x => h_2 x \| GStatus.fail, x, x_2 => h_3 x x_2 \| GStatus.unknown, x, x_2 => h_4 x x_2) = h_3 x x_1` | – |
+| `_private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_4` | `ClosureEvaluatorSoundness` | `∀ (motive : GStatus → Option Nat → Nat → Sort u_1) (x : Option Nat) (x_1 : Nat) (h_1 : (t tree : Nat) → motive GStatus.pass (some t) tree) (h_2 : (x : Nat) → motive GStatus.pass none x) (h_3 : (x : Option Nat) → (x_2 : Nat) → motive GStatus.fail x x_2) (h_4 : (x : Option Nat) → (x_2 : Nat) → motive GStatus.unknown x x_2), (match GStatus.unknown, x, x_1 with \| GStatus.pass, some t, tree => h_1 t tree \| GStatus.pass, none, x => h_2 x \| GStatus.fail, x, x_2 => h_3 x x_2 \| GStatus.unknown, x, x_2 => h_4 x x_2) = h_4 x x_1` | – |
+| `closurePass.eq_1` | `ClosureEvaluatorSoundness` | `∀ (declared : String → Bool) (ids : List String) (deps : String → List String) (results : String → Option GRes) (tree : Nat), closurePass declared ids deps results tree = (ids.all declared && ids.all fun g => !gateVerdict declared deps results tree g)` | – |
+| `closure_pass_implies_genuine` | `ClosureEvaluatorSoundness` | `∀ {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat} {g : String} {ids : List String}, closurePass declared ids deps results tree = true → g ∈ ids → ∃ t, results g = some { status := GStatus.pass, treeState := some t } ∧ t = tree` | propext, Classical.choice, Quot.sound |
+| `depBlocked.eq_1` | `ClosureEvaluatorSoundness` | `∀ (declared : String → Bool) (deps : String → List String) (results : String → Option GRes) (tree : Nat) (g : String), depBlocked declared deps results tree g = (deps g).any fun d => !declared d \|\| match results d with \| none => true \| some dr => gateBlocked dr.status dr.treeState tree` | – |
+| `dep_fail_blocks` | `ClosureEvaluatorSoundness` | `∀ {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat} {g d : String}, results g = some { status := GStatus.pass, treeState := some tree } → deps g = [d] → declared d = true → results d = some { status := GStatus.fail, treeState := none } → gateVerdict declared deps results tree g = true` | propext, Quot.sound |
+| `gateBlocked.eq_1` | `ClosureEvaluatorSoundness` | `∀ (x t : Nat), gateBlocked GStatus.pass (some t) x = (t != x)` | – |
+| `gateBlocked.eq_2` | `ClosureEvaluatorSoundness` | `∀ (x : Nat), gateBlocked GStatus.pass none x = true` | – |
+| `gateBlocked.eq_3` | `ClosureEvaluatorSoundness` | `∀ (x : Option Nat) (x_1 : Nat), gateBlocked GStatus.fail x x_1 = true` | – |
+| `gateBlocked.eq_4` | `ClosureEvaluatorSoundness` | `∀ (x : Option Nat) (x_1 : Nat), gateBlocked GStatus.unknown x x_1 = true` | – |
+| `gateVerdict.eq_1` | `ClosureEvaluatorSoundness` | `∀ (declared : String → Bool) (deps : String → List String) (results : String → Option GRes) (tree : Nat) (g : String), gateVerdict declared deps results tree g = match results g with \| none => true \| some r => gateBlocked r.status r.treeState tree \|\| depBlocked declared deps results tree g` | – |
+| `missing_result_blocks` | `ClosureEvaluatorSoundness` | `∀ {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat} {g : String}, results g = none → gateVerdict declared deps results tree g = true` | propext |
+| `missing_result_breaks_closure` | `ClosureEvaluatorSoundness` | `∀ {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat} {g : String} {ids : List String}, results g = none → g ∈ ids → closurePass declared ids deps results tree = true → False` | propext, Quot.sound |
+| `stale_evidence_blocks` | `ClosureEvaluatorSoundness` | `∀ {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {g : String}, results g = some { status := GStatus.pass, treeState := some 5 } → gateVerdict declared deps results 7 g = true` | propext |
+| `undeclared_dep_blocks` | `ClosureEvaluatorSoundness` | `∀ {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {g d : String}, results g = some { status := GStatus.pass, treeState := some 5 } → deps g = [d] → declared d = false → results d = none → gateVerdict declared deps results 5 g = true` | propext, Quot.sound |
+| `unknown_blocks` | `ClosureEvaluatorSoundness` | `∀ {declared : String → Bool} {deps : String → List String} {results : String → Option GRes} {tree : Nat} {g : String} {ts : Option Nat}, results g = some { status := GStatus.unknown, treeState := ts } → gateVerdict declared deps results tree g = true` | propext |
+| `ClosureEvidence.nodeReady.eq_1` | `ClosureEvidence` | `∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool), ClosureEvidence.nodeReady summary tests deps result prior = ((summary && !tests.isEmpty && tests.all fun key => result key == some true) && deps.all prior)` | – |
+| `ClosureEvidence.ready_iff` | `ClosureEvidence` | `∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool), ClosureEvidence.nodeReady summary tests deps result prior = true ↔ summary = true ∧ tests ≠ [] ∧ (∀ (key : α), key ∈ tests → result key = some true) ∧ ∀ (key : α), key ∈ deps → prior key = true` | propext, Quot.sound |
+| `ClosureEvidence.ready_iff._simp_1_2` | `ClosureEvidence` | `∀ {α : Type u_1} {p : α → Bool} {l : List α}, (l.all p = true) = ∀ (x : α), x ∈ l → p x = true` | propext, Quot.sound |
+| `ClosureEvidence.ready_iff._simp_1_3` | `ClosureEvidence` | `∀ {a b c : Prop}, ((a ∧ b) ∧ c) = (a ∧ b ∧ c)` | propext |
+| `ClosureEvidence.reject_failed_dependency` | `ClosureEvidence` | `∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool) {key : α}, key ∈ deps → prior key = false → ClosureEvidence.nodeReady summary tests deps result prior = false` | propext, Quot.sound |
+| `ClosureEvidence.reject_missing_test` | `ClosureEvidence` | `∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool) {key : α}, key ∈ tests → result key = none → ClosureEvidence.nodeReady summary tests deps result prior = false` | propext, Quot.sound |
+| `RecursiveOperatorClosure.affine_closure_tendsto` | `RecursiveOperatorClosure` | `∀ (a b x₀ : ℝ), \|a\| < 1 → Filter.Tendsto (fun n => (fun x => a * x + b)^[n] x₀) Filter.atTop (nhds (b / (1 - a)))` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.affine_fixedPoint_eq` | `RecursiveOperatorClosure` | `∀ (a b : ℝ) (h : \|a\| < 1), ContractingWith.fixedPoint (fun x => a * x + b) ⋯ = b / (1 - a)` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.affine_isFixedPt` | `RecursiveOperatorClosure` | `∀ (a b : ℝ), \|a\| < 1 → Function.IsFixedPt (fun x => a * x + b) (b / (1 - a))` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.affine_isFixedPt._simp_1_1` | `RecursiveOperatorClosure` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `RecursiveOperatorClosure.affine_isFixedPt._simp_1_2` | `RecursiveOperatorClosure` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `RecursiveOperatorClosure.affine_isFixedPt._simp_1_3` | `RecursiveOperatorClosure` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `RecursiveOperatorClosure.affine_isFixedPt._simp_1_4` | `RecursiveOperatorClosure` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `RecursiveOperatorClosure.affine_isFixedPt._simp_1_5` | `RecursiveOperatorClosure` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `RecursiveOperatorClosure.affine_isFixedPt._simp_1_6` | `RecursiveOperatorClosure` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.affine_isFixedPt._simp_1_7` | `RecursiveOperatorClosure` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `RecursiveOperatorClosure.contractingWith_affine` | `RecursiveOperatorClosure` | `∀ (a b : ℝ), \|a\| < 1 → ContractingWith ⟨\|a\|, ⋯⟩ fun x => a * x + b` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.counterexample_without_strictness` | `RecursiveOperatorClosure` | `(LipschitzWith 1 fun x => x + 1) ∧ ¬∃ x, Function.IsFixedPt (fun x => x + 1) x` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.normalized_closure_fixedPoint` | `RecursiveOperatorClosure` | `∀ (sigma beta : ℝ) (habs : \|sigma\| = 1) (hbeta : 0 ≤ beta) (hlt : beta < 1), ContractingWith.fixedPoint (fun x => sigma * beta * x + 1) ⋯ = 1 / (1 - sigma * beta)` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.normalized_closure_tendsto` | `RecursiveOperatorClosure` | `∀ (sigma beta : ℝ), \|sigma\| = 1 → 0 ≤ beta → beta < 1 → Filter.Tendsto (fun n => (fun x => sigma * beta * x + 1)^[n] 0) Filter.atTop (nhds (1 / (1 - sigma * beta)))` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.residual_bound` | `RecursiveOperatorClosure` | `∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α}, ContractingWith K f → ∀ (x : α) (n : ℕ), dist (f^[n] x) (f^[n + 1] x) ≤ dist x (f x) * ↑K ^ n` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.solver_existence_unique` | `RecursiveOperatorClosure` | `∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [Nonempty α] [CompleteSpace α], ContractingWith K f → ∃! x, Function.IsFixedPt f x` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.solver_tendsto` | `RecursiveOperatorClosure` | `∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [inst_1 : Nonempty α] [inst_2 : CompleteSpace α] (hf : ContractingWith K f) (x : α), Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds (ContractingWith.fixedPoint f hf))` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.truncation_bound` | `RecursiveOperatorClosure` | `∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [inst_1 : Nonempty α] [inst_2 : CompleteSpace α] (hf : ContractingWith K f) (x : α) (n : ℕ), dist (f^[n] x) (ContractingWith.fixedPoint f hf) ≤ dist x (f x) * ↑K ^ n / (1 - ↑K)` | propext, Classical.choice, Quot.sound |
+| `RecursiveOperatorClosure.truncation_step_contracts` | `RecursiveOperatorClosure` | `∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [inst_1 : Nonempty α] [inst_2 : CompleteSpace α] (hf : ContractingWith K f) (x : α) (n : ℕ), dist (f^[n + 1] x) (ContractingWith.fixedPoint f hf) ≤ ↑K * dist (f^[n] x) (ContractingWith.fixedPoint f hf)` | propext, Classical.choice, Quot.sound |
+
+## SSZ-ArbeitsFassungen – SSZ-Ergänzung: Arbeitsfassungen (Gegenbeispiele, Rayleigh-Deckel, Positive/Negative-Schranke); Negative.lean ist Tor (Negativprobe: `P22 0 2 3 4 = 0` darf nicht beweisbar sein)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `RayleighCoverBounds.lower_of_cover` | `RayleighCoverBounds` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {G : Finset E} {b L h : ℝ}, (∃ w, ‖w‖ = 1) → 0 ≤ L → (∀ g ∈ G, ‖g‖ = 1) → (∀ (w : E), ‖w‖ = 1 → ∃ g ∈ G, dist w g ≤ h) → (∀ (w g : E), ‖w‖ = 1 → ‖g‖ = 1 → \|inner ℝ w (A w) - inner ℝ g (A g)\| ≤ L * dist w g) → (∀ g ∈ G, b ≤ inner ℝ g (A g)) → b - L * h ≤ ContinuousSpectralCertificate.rayleighMin A` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.anisotropic._proof_1` | `SSZCounterexamples` | `(3 + 1).AtLeastTwo` | propext |
+| `SSZCounterexamples.anisotropic.eq_1` | `SSZCounterexamples` | `∀ (w kr ka kb : ℝ), SSZCounterexamples.anisotropic w kr ka kb = w ^ 2 - kr ^ 2 - 4 * ka ^ 2 - kb ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.coupledForm.eq_1` | `SSZCounterexamples` | `∀ (x y : ℝ), SSZCounterexamples.coupledForm x y = (x + y) ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.diagonal_is_not_dof_count` | `SSZCounterexamples` | `(∀ (x y t : ℝ), SSZCounterexamples.coupledForm (x + t) (y - t) = SSZCounterexamples.coupledForm x y) ∧ SSZCounterexamples.coupledForm 0 1 ≠ SSZCounterexamples.coupledForm 0 0` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.kinetic.eq_1` | `SSZCounterexamples` | `∀ (x y : ℝ), SSZCounterexamples.kinetic x y = x * x + 4 * x * y + y * y` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.metric.eq_1` | `SSZCounterexamples` | `∀ (w kr ka kb : ℝ), SSZCounterexamples.metric w kr ka kb = w ^ 2 - kr ^ 2 - ka ^ 2 - kb ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.positive_diagonal_indefinite` | `SSZCounterexamples` | `0 < SSZCounterexamples.kinetic 1 0 ∧ 0 < SSZCounterexamples.kinetic 0 1 ∧ SSZCounterexamples.kinetic 1 (-1) < 0` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.radial_not_full_cone` | `SSZCounterexamples` | `(∀ (w kr : ℝ), SSZCounterexamples.anisotropic w kr 0 0 = SSZCounterexamples.metric w kr 0 0) ∧ SSZCounterexamples.metric 1 0 1 0 = 0 ∧ SSZCounterexamples.anisotropic 1 0 1 0 ≠ 0` | propext, Classical.choice, Quot.sound |
+| `SSZCounterexamples.real_root_defective` | `SSZCounterexamples` | `(∀ (l : ℝ), (1 - l) ^ 2 = 0 ↔ l = 1) ∧ ∀ (l x y : ℝ), (x, y) ≠ (0, 0) → x + y = l * x → y = l * y → l = 1 ∧ y = 0` | propext, Classical.choice, Quot.sound |
+
 ## SSZ-Core – SSZ: Carmen Core 0.4 (zeitlich-phasenbezogener Kern)
 
 | Satz | Modul | Elaborierter Typ | Axiome |
@@ -1449,6 +1586,103 @@ Stand des Laufs: 19 Gruppen, 2601 diagnostizierte Theoreme, davon 15 in der Basi
 | `CarmenCore.wavelength_substitution._simp_1_5` | `CarmenCore.Traversal` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
 | `CarmenCore.wavelength_substitution._simp_1_6` | `CarmenCore.Traversal` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
 | `CarmenCore.wavelength_substitution._simp_1_7` | `CarmenCore.Traversal` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+
+## SSZ-Einzelbezug – SSZ-Bezug: Abschluss-Referenz und -Prüfstücke, Segmentenergie, Radial-Deckel-Zertifikat, Diskreter Laplace-Operator (Fassung ffe7067a3a1f; die byte-verschiedene Zweitfassung 0db6382a76b1 ist in SSZ-Traversalsegmente als Ausnahme dokumentiert)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `Ref.Genuine.brecOn` | `ClosureReference` | `∀ {rs : List Ref.Row} {motive : (a : Nat) → Ref.Genuine rs a → Prop} {a : Nat} (t : Ref.Genuine rs a), (∀ (a : Nat) (t : Ref.Genuine rs a), Ref.Genuine.below t → motive a t) → motive a t` | propext |
+| `Ref.empty_blocks` | `ClosureReference` | `Ref.pass [] = false` | propext |
+| `Ref.missing_blocks` | `ClosureReference` | `Ref.blocked [(true, [1]), (true, [2])] = [0, 1]` | propext |
+| `Ref.self_cycle_blocks` | `ClosureReference` | `Ref.blocked [(true, [0])] = [0]` | propext |
+| `Ref.step_sound` | `ClosureReference` | `∀ (rs : List Ref.Row) (n i : Nat), i ∈ Ref.steps rs n → Ref.Genuine rs i` | propext, Quot.sound |
+| `Ref.step_sound._simp_1_4` | `ClosureReference` | `∀ {α : Type u_1} {p : α → Bool} {as : List α} {x : α}, (x ∈ List.filter p as) = (x ∈ as ∧ p x = true)` | propext |
+| `Ref.step_sound._simp_1_5` | `ClosureReference` | `∀ {m n : Nat}, (m ∈ List.range n) = (m < n)` | propext, Quot.sound |
+| `Ref.step_sound._simp_1_6` | `ClosureReference` | `∀ {α : Type u_1} {p : α → Bool} {l : List α}, (l.all p = true) = ∀ (x : α), x ∈ l → p x = true` | propext, Quot.sound |
+| `Ref.step_sound._simp_1_7` | `ClosureReference` | `∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a : α} {as : List α}, (as.contains a = true) = (a ∈ as)` | propext |
+| `Ref.steps.eq_1` | `ClosureReference` | `∀ (rs : List Ref.Row), Ref.steps rs 0 = []` | propext |
+| `Ref.steps.eq_2` | `ClosureReference` | `∀ (rs : List Ref.Row) (n : Nat), Ref.steps rs n.succ = List.filter (fun i => have row := rs[i]!; row.fst && row.snd.all fun j => (Ref.steps rs n).contains j) (List.range rs.length)` | propext |
+| `Ref.steps.eq_def` | `ClosureReference` | `∀ (rs : List Ref.Row) (x : Nat), Ref.steps rs x = match x with \| 0 => [] \| n.succ => have prev := Ref.steps rs n; List.filter (fun i => have row := rs[i]!; row.fst && row.snd.all fun j => prev.contains j) (List.range rs.length)` | propext |
+| `_private.ClosureReference.0.Ref.steps.match_1.eq_1` | `ClosureReference` | `∀ (motive : Nat → Sort u_1) (h_1 : Unit → motive 0) (h_2 : (n : Nat) → motive n.succ), (match 0 with \| 0 => h_1 () \| n.succ => h_2 n) = h_1 ()` | – |
+| `_private.ClosureReference.0.Ref.steps.match_1.eq_2` | `ClosureReference` | `∀ (motive : Nat → Sort u_1) (n : Nat) (h_1 : Unit → motive 0) (h_2 : (n : Nat) → motive n.succ), (match n.succ with \| 0 => h_1 () \| n.succ => h_2 n) = h_2 n` | – |
+| `DiscreteLaplacianExact.baseline_scalars_hold` | `DiscreteLaplacianExact` | `∀ (k : ℝ), 4 - 2 * Real.cos k = 0 → Real.cos k ≥ 2 ∧ Real.cos k ≠ 2` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.constant_mode_contrast_baseline` | `DiscreteLaplacianExact` | `2 - 2 * Real.cos 0 = 0 ∧ 4 - 2 * Real.cos 0 = 2` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.cyclicDelta.congr_simp` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u u_1 : Fin n → ℝ), u = u_1 → ∀ (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.cyclicDelta hn u i = DiscreteLaplacianExact.cyclicDelta hn u_1 i_1` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.cyclicDelta.eq_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n), DiscreteLaplacianExact.cyclicDelta hn u i = u (DiscreteLaplacianExact.next hn i) - u i` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.cyclic_poisson_source_neutral` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) {c κ : ℝ} {u q : Fin n → ℝ}, κ ≠ 0 → (∀ (i : Fin n), c * c * DiscreteLaplacianExact.secondDiff hn u i + κ * q i = 0) → ∑ i, q i = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.delta_all_eq` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (d : Fin n → ℝ), (∀ (i : Fin n), d i = d (DiscreteLaplacianExact.prev hn i)) → ∀ (i j : Fin n), d i = d j` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.delta_all_eq._proof_1_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬0 < ↑i → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.delta_all_eq._proof_1_2` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬↑i - 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.delta_all_eq._proof_1_3` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (k : ℕ) (i : Fin n), ↑i = k + 1 → ∀ (hlt : ↑i - 1 < n), ↑⟨↑i - 1, hlt⟩ = ↑i - 1 → ¬↑⟨↑i - 1, hlt⟩ = k → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.dirichletRow._proof_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), ↑i ≠ 0 ∧ ↑i + 1 ≠ n → ↑i < n → ¬↑i + 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.dirichletRow._proof_2` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), ↑i < n → ¬↑i - 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.dirichletRow._proof_3` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), ¬(↑i = 0 ∨ ↑i + 1 = n) → ↑i < n → ↑i + 1 < n` | propext, Quot.sound |
+| `DiscreteLaplacianExact.dirichletRow._proof_4` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i - 1 < n` | propext, Quot.sound |
+| `DiscreteLaplacianExact.dirichlet_const_mode_row` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (c : ℝ) (i : Fin n), ↑i = 0 ∨ ↑i + 1 = n → DiscreteLaplacianExact.dirichletRow (fun x => c) i = c` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.dirichlet_kernel_no_constants` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (c : ℝ), (∀ (i : Fin n), DiscreteLaplacianExact.dirichletRow (fun x => c) i = 0) → c = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.laplace_symbol_at_zero` | `DiscreteLaplacianExact` | `2 - 2 * Real.cos 0 = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.msd2_f1_family` | `DiscreteLaplacianExact` | `∀ (c0 cx cy cd : ℝ), c0 + 2 * cx + 2 * cy + 4 * cd = 0 → 2 * cx + 4 * cd = 2 * cy + 4 * cd → cy = cx ∧ c0 = -4 * cd - 4 * cy ∧ c0 + 2 * cx + 2 * cy + 4 * cd = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.msd2_family_const_mode` | `DiscreteLaplacianExact` | `∀ (c0 cx cy cd c : ℝ), cy = cx → c0 = -4 * cd - 4 * cy → c0 * c + 2 * (cx * c) + 2 * (cy * c) + 4 * (cd * c) = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.msd2_s1a_zero` | `DiscreteLaplacianExact` | `∀ (c0 cx cy cd : ℝ), c0 * 0 + cx * 1 + cx * -1 + cy * 0 + cy * 0 + cd * 1 + cd * -1 + cd * -1 + cd * 1 = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.msd2_s1b_zero` | `DiscreteLaplacianExact` | `∀ (c0 cx cy cd : ℝ), c0 * 0 + cx * 0 + cx * 0 + cy * 1 + cy * -1 + cd * 1 + cd * -1 + cd * 1 + cd * -1 = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.msd2_s2ab_zero` | `DiscreteLaplacianExact` | `∀ (cd : ℝ), cd * (1 * 1) + cd * (-1 * 1) + cd * (1 * -1) + cd * (-1 * -1) = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.next._proof_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), (↑i + 1) % n < n` | – |
+| `DiscreteLaplacianExact.next.congr_simp` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.next hn i = DiscreteLaplacianExact.next hn i_1` | – |
+| `DiscreteLaplacianExact.next_prev` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i : Fin n), DiscreteLaplacianExact.next hn (DiscreteLaplacianExact.prev hn i) = i` | propext, Quot.sound |
+| `DiscreteLaplacianExact.next_prev._proof_1_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ¬n - 1 + 1 = n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.next_prev._proof_1_2` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), ↑i > 0 → ¬↑i - 1 + 1 = ↑i → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.next_val_lt` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i + 1 < n → ↑(DiscreteLaplacianExact.next hn i) = ↑i + 1` | propext |
+| `DiscreteLaplacianExact.next_val_wrap` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i + 1 = n → ↑(DiscreteLaplacianExact.next hn i) = 0` | propext |
+| `DiscreteLaplacianExact.prev._proof_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), (↑i + n - 1) % n < n` | – |
+| `DiscreteLaplacianExact.prev.congr_simp` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.prev hn i = DiscreteLaplacianExact.prev hn i_1` | – |
+| `DiscreteLaplacianExact.prev_next` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i : Fin n), DiscreteLaplacianExact.prev hn (DiscreteLaplacianExact.next hn i) = i` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_next._proof_1_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ↑i + 1 < n → ¬↑i + 1 + n - 1 = ↑i + n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_next._proof_1_2` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ¬↑i + 1 = n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_next._proof_1_3` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ¬↑i = n - 1 → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_next._proof_1_4` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ↑i = n - 1 → ¬n - 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_val_lt` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i : Fin n), 0 < ↑i → ↑(DiscreteLaplacianExact.prev hn i) = ↑i - 1` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_val_lt._proof_1_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), 0 < ↑i → ¬↑i + n - 1 = ↑i - 1 + n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_val_lt._proof_1_2` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (i : Fin n), 0 < ↑i → ↑i + n - 1 = ↑i - 1 + n → ¬↑i - 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_val_wrap` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i = 0 → ↑(DiscreteLaplacianExact.prev hn i) = n - 1` | propext, Quot.sound |
+| `DiscreteLaplacianExact.prev_val_wrap._proof_1_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ¬n - 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff._proof_1` | `DiscreteLaplacianExact` | `(1 + 1).AtLeastTwo` | propext |
+| `DiscreteLaplacianExact.secondDiff.eq_1` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n), DiscreteLaplacianExact.secondDiff hn u i = u (DiscreteLaplacianExact.next hn i) - 2 * u i + u (DiscreteLaplacianExact.prev hn i)` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_const` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (c : ℝ) (i : Fin n), DiscreteLaplacianExact.secondDiff hn (fun x => c) i = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_eq_delta` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n), DiscreteLaplacianExact.secondDiff hn u i = DiscreteLaplacianExact.cyclicDelta hn u i - DiscreteLaplacianExact.cyclicDelta hn u (DiscreteLaplacianExact.prev hn i)` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_zero_const` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), (∀ (i : Fin n), DiscreteLaplacianExact.secondDiff hn u i = 0) → ∀ (i j : Fin n), u i = u j` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_zero_const._proof_1_2` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬0 < ↑i → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_zero_const._proof_1_3` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬↑i - 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_zero_const._proof_1_4` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ∀ (k : ℕ) (i : Fin n), ↑i = k + 1 → ∀ (hlt : ↑i - 1 < n), ↑⟨↑i - 1, hlt⟩ = ↑i - 1 → ¬↑⟨↑i - 1, hlt⟩ = k → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_zero_const._proof_1_5` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ¬n - 1 < n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_zero_const._proof_1_6` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → ¬(n - 1).succ = n → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.secondDiff_zero_const._proof_1_7` | `DiscreteLaplacianExact` | `∀ {n : ℕ}, 0 < n → n = 0 → False` | propext, Quot.sound |
+| `DiscreteLaplacianExact.stencil_annihilates_const_iff` | `DiscreteLaplacianExact` | `∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ], 0 < n → ∀ (offs : κ → Fin n) (w : κ → ℝ), ∑ j, w j = 0 ↔ ∀ (c : ℝ) (_i : Fin n), ∑ j, w j * (fun x => c) (offs j) = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.stencil_const_mode_value` | `DiscreteLaplacianExact` | `∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ] (offs : κ → Fin n) (w : κ → ℝ) (c : ℝ), ∑ j, w j * (fun x => c) (offs j) = c * ∑ j, w j` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.sum_next` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, u (DiscreteLaplacianExact.next hn i) = ∑ i, u i` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.sum_prev` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, u (DiscreteLaplacianExact.prev hn i) = ∑ i, u i` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.sum_secondDiff` | `DiscreteLaplacianExact` | `∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, DiscreteLaplacianExact.secondDiff hn u i = 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.symbol_eq_zero_iff` | `DiscreteLaplacianExact` | `∀ (k : ℝ), 2 - 2 * Real.cos k = 0 ↔ ∃ m, ↑m * (2 * Real.pi) = k` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.symbol_nonneg` | `DiscreteLaplacianExact` | `∀ (k : ℝ), 0 ≤ 2 - 2 * Real.cos k` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.walk_gap_at_zero` | `DiscreteLaplacianExact` | `∀ (theta eps : ℝ), theta ≠ 0 → eps ≠ 0 → theta / eps ≠ 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.wrong_symbol_ne_zero` | `DiscreteLaplacianExact` | `∀ (k : ℝ), 4 - 2 * Real.cos k ≠ 0` | propext, Classical.choice, Quot.sound |
+| `DiscreteLaplacianExact.wrong_symbol_strictly_positive` | `DiscreteLaplacianExact` | `∀ (k : ℝ), 2 ≤ 4 - 2 * Real.cos k` | propext, Classical.choice, Quot.sound |
+| `SegmentedEnergyExact.geometric_midpoint_sum` | `SegmentedEnergyExact` | `∀ (a q : ℝ), 0 < a → 1 < q → ∀ (N : ℕ), 0 < N → ∀ (x : ℝ), x ^ (2 * N) = q → ∑ k ∈ Finset.range N, 1 / (a * x ^ (2 * k + 1)) = 1 / a * (x⁻¹ * (1 - q⁻¹) / (1 - (x ^ 2)⁻¹))` | propext, Classical.choice, Quot.sound |
+| `SegmentedEnergyExact.geometric_midpoint_sum._simp_1_1` | `SegmentedEnergyExact` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SegmentedEnergyExact.geometric_midpoint_sum._simp_1_2` | `SegmentedEnergyExact` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SegmentedEnergyExact.geometric_midpoint_sum._simp_1_3` | `SegmentedEnergyExact` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SegmentedEnergyExact.geometric_midpoint_sum._simp_1_4` | `SegmentedEnergyExact` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SegmentedEnergyExact.geometric_midpoint_sum._simp_1_5` | `SegmentedEnergyExact` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SegmentedEnergyExact.geometric_midpoint_sum._simp_1_6` | `SegmentedEnergyExact` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SegmentedEnergyExact.geometric_midpoint_sum._simp_1_7` | `SegmentedEnergyExact` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SegmentedEnergyExact.sum_range_geom` | `SegmentedEnergyExact` | `∀ (r : ℝ) (n : ℕ), r ≠ 1 → ∑ k ∈ Finset.range n, r ^ k = (1 - r ^ n) / (1 - r)` | propext, Classical.choice, Quot.sound |
+| `SegmentedEnergyExact.telescoping_potential` | `SegmentedEnergyExact` | `∀ (c : ℕ → ℝ), (∀ (k : ℕ), c k ≠ 0) → ∀ (N : ℕ), ∑ k ∈ Finset.range N, (1 / c k - 1 / c (k + 1)) = 1 / c 0 - 1 / c N` | propext, Classical.choice, Quot.sound |
+| `SegmentedEnergyExact.telescoping_potential._simp_1_1` | `SegmentedEnergyExact` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SegmentedEnergyExact.telescoping_potential._simp_1_2` | `SegmentedEnergyExact` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SegmentedEnergyExact.telescoping_potential._simp_1_3` | `SegmentedEnergyExact` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SegmentedEnergyExact.telescoping_potential._simp_1_4` | `SegmentedEnergyExact` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SegmentedEnergyExact.telescoping_potential._simp_1_5` | `SegmentedEnergyExact` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SegmentedEnergyExact.telescoping_potential._simp_1_6` | `SegmentedEnergyExact` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SegmentedEnergyExact.telescoping_potential._simp_1_7` | `SegmentedEnergyExact` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
 
 ## SSZ-Fassungen – SSZ: Sammeldateien der älteren Fassungen (Importlisten über den Modulen des Gesamtmanuskripts, ohne eigene Sätze)
 
@@ -2054,6 +2288,299 @@ Stand des Laufs: 19 Gruppen, 2601 diagnostizierte Theoreme, davon 15 in der Basi
 | `SSZPaper.walk_mass_shell._simp_1_7` | `SSZWalkDynamics` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
 | `SSZPaper.walk_sine_identity` | `SSZWalkDynamics` | `∀ (C s cq sq ce se : ℝ), C ^ 2 + s ^ 2 = 1 → cq ^ 2 + sq ^ 2 = 1 → ce ^ 2 + se ^ 2 = 1 → ce = C * cq → se ^ 2 = s ^ 2 + C ^ 2 * sq ^ 2` | propext, Classical.choice, Quot.sound |
 
+## SSZ-Identifizierbarkeit – SSZ-Ergänzung: Identifizierbarkeit (rank2-Kern, dn-Abschluss, Ketten, Nein-Sätze, Sonden); dn_closure und chain_v2 sind KORREKTURBEDÜRFTIG (Linter/Mathlib-Drift), die drei Derivativ-Sonden probe1–probe3 scheitern an Mathlib-Drift; die abhängigen Prüfstücke folgen
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `bigD._proof_1` | `chain_v1` | `(1 + 1).AtLeastTwo` | propext |
+| `bigD_deriv_u` | `chain_v1` | `∀ (u r : ℝ), r ≠ 0 → 0 < u / r → HasDerivAt (fun t => bigD t r) (-Real.exp (-u / r) / (r * (2 - Real.exp (-u / r)) ^ 2)) u` | propext, Classical.choice, Quot.sound |
+| `bigD_deriv_u._simp_1_1` | `chain_v1` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `bigD_deriv_u._simp_1_2` | `chain_v1` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `bigD_deriv_u._simp_1_3` | `chain_v1` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `bigD_deriv_u._simp_1_4` | `chain_v1` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `bigD_deriv_u._simp_1_5` | `chain_v1` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `bigD_deriv_u._simp_1_6` | `chain_v1` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `bigD_deriv_u._simp_1_7` | `chain_v1` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `bigN_deriv_w` | `chain_v1` | `∀ (w r : ℝ), HasDerivAt (fun t => bigN t r) (r * Real.exp (-w * r)) w` | propext, Classical.choice, Quot.sound |
+| `SSZ.column_proportional` | `nogo_rank1` | `∀ {r φ : ℝ} (g : ℝ → ℝ), DifferentiableAt ℝ g (r * φ) → r * deriv (fun r' => g (r' * φ)) r = φ * deriv (fun φ' => g (r * φ')) φ` | propext, Classical.choice, Quot.sound |
+| `SSZ.d_only_degenerate` | `nogo_rank1` | `∀ (r φ : ℝ), 2 - Real.exp (-(r * φ)) ≠ 0 → HasFDerivAt (fun p => 1 / (2 - Real.exp (-(p.1 * p.2)))) (deriv (fun u => 1 / (2 - Real.exp (-u))) (r * φ) • SSZ.prodCovector r φ) (r, φ)` | propext, Classical.choice, Quot.sound |
+| `SSZ.hasFDerivAt_prod` | `nogo_rank1` | `∀ (r φ : ℝ), HasFDerivAt (fun p => p.1 * p.2) (SSZ.prodCovector r φ) (r, φ)` | propext, Classical.choice, Quot.sound |
+| `SSZ.nogo_rank1` | `nogo_rank1` | `∀ {ι : Type u_1} {r φ : ℝ} (g : ι → ℝ → ℝ), (∀ (i : ι), DifferentiableAt ℝ (g i) (r * φ)) → ∀ (i : ι), HasFDerivAt (fun p => g i (p.1 * p.2)) (deriv (g i) (r * φ) • SSZ.prodCovector r φ) (r, φ)` | propext, Classical.choice, Quot.sound |
+| `SSZ.prodCovector._proof_1` | `nogo_rank1` | `ContinuousAdd ℝ` | propext, Classical.choice, Quot.sound |
+| `SSZ.prodCovector._proof_2` | `nogo_rank1` | `SMulCommClass ℝ ℝ ℝ` | propext, Classical.choice, Quot.sound |
+| `SSZ.prodCovector._proof_3` | `nogo_rank1` | `ContinuousConstSMul ℝ ℝ` | propext, Classical.choice, Quot.sound |
+| `SSZ.prodCovector.eq_1` | `nogo_rank1` | `∀ (r φ : ℝ), SSZ.prodCovector r φ = φ • ContinuousLinearMap.fst ℝ ℝ ℝ + r • ContinuousLinearMap.snd ℝ ℝ ℝ` | propext, Classical.choice, Quot.sound |
+| `fderiv_div_direct` | `rank2_main` | `∀ (r φ : ℝ), r ≠ 0 → HasFDerivAt (fun p => p.2 * p.1⁻¹) (wCovector r φ) (r, φ)` | propext, Classical.choice, Quot.sound |
+| `fderiv_div_direct._simp_1_1` | `rank2_main` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `fderiv_div_direct._simp_1_2` | `rank2_main` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `fderiv_div_direct._simp_1_3` | `rank2_main` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `fderiv_div_direct._simp_1_4` | `rank2_main` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `fderiv_div_direct._simp_1_5` | `rank2_main` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `fderiv_div_direct._simp_1_6` | `rank2_main` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `fderiv_div_direct._simp_1_7` | `rank2_main` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `fderiv_prod` | `rank2_main` | `∀ (r φ : ℝ), HasFDerivAt (fun p => p.2 * p.1) (prodCovector r φ) (r, φ)` | propext, Classical.choice, Quot.sound |
+| `kernels_apply` | `rank2_main` | `∀ (r φ : ℝ), r ≠ 0 → φ ≠ 0 → ∀ (a b : ℝ), φ * a + r * b = 0 → -(φ / (r * r) * a) + r⁻¹ * b = 0 → a = 0 ∧ b = 0` | propext, Classical.choice, Quot.sound |
+| `kernels_apply._simp_1_1` | `rank2_main` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `kernels_apply._simp_1_2` | `rank2_main` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `kernels_apply._simp_1_3` | `rank2_main` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `kernels_apply._simp_1_4` | `rank2_main` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `kernels_apply._simp_1_5` | `rank2_main` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `kernels_apply._simp_1_6` | `rank2_main` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `kernels_apply._simp_1_7` | `rank2_main` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `prodCovector._proof_1` | `rank2_main` | `ContinuousAdd ℝ` | propext, Classical.choice, Quot.sound |
+| `prodCovector._proof_2` | `rank2_main` | `SMulCommClass ℝ ℝ ℝ` | propext, Classical.choice, Quot.sound |
+| `prodCovector._proof_3` | `rank2_main` | `ContinuousConstSMul ℝ ℝ` | propext, Classical.choice, Quot.sound |
+| `prodCovector.eq_1` | `rank2_main` | `∀ (r φ : ℝ), prodCovector r φ = φ • ContinuousLinearMap.fst ℝ ℝ ℝ + r • ContinuousLinearMap.snd ℝ ℝ ℝ` | propext, Classical.choice, Quot.sound |
+| `rank2_main` | `rank2_main` | `∀ (r φ : ℝ), r ≠ 0 → φ ≠ 0 → Function.Injective ⇑(fderiv ℝ (fun p => (p.2 * p.1, p.2 * p.1⁻¹)) (r, φ))` | propext, Classical.choice, Quot.sound |
+| `wCovector.eq_1` | `rank2_main` | `∀ (r φ : ℝ), wCovector r φ = -(φ / (r * r)) • ContinuousLinearMap.fst ℝ ℝ ℝ + r⁻¹ • ContinuousLinearMap.snd ℝ ℝ ℝ` | propext, Classical.choice, Quot.sound |
+
+## SSZ-NachtragMason – SSZ: datierte Mason-Nachträge (E067-Algebra, Zertifikat, Resolvente v2, Loop/Neumann, Gate v2)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `_private.CheckMasonResolventRefined.0.nilpotentExample.eq_1` | `CheckMasonResolventRefined` | `nilpotentExample✝ = !![0, 2; 0, 0]` | propext, Quot.sound |
+| `_private.CheckMasonResolventRefined.0.nilpotentExample_square` | `CheckMasonResolventRefined` | `nilpotentExample✝ ^ (1 + 1) = 0` | propext, Classical.choice, Quot.sound |
+| `E067MasonAlgebra.action_stationarity_iff` | `E067MasonAlgebra` | `∀ (b v w r₁ r₂ x₁ x₂ : ℝ), ((∀ (t : ℝ), E067MasonAlgebra.quadratic b v w r₁ r₂ (x₁ + t) x₂ - E067MasonAlgebra.quadratic b v w r₁ r₂ x₁ x₂ = b * t ^ 2) ∧ ∀ (t : ℝ), E067MasonAlgebra.quadratic b v w r₁ r₂ x₁ (x₂ + t) - E067MasonAlgebra.quadratic b v w r₁ r₂ x₁ x₂ = w * t ^ 2) ↔ E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂` | propext, Classical.choice, Quot.sound |
+| `E067MasonAlgebra.characteristic_transfer` | `E067MasonAlgebra` | `∀ (D : Matrix (Fin 2) (Fin 2) ℝ) [inst : Invertible D] (B : Matrix (Fin 2) (Fin 3) ℝ) (C : Matrix (Fin 3) (Fin 2) ℝ) (A K : Matrix (Fin 3) (Fin 3) ℝ) (ν fh : ℝ), D.det ≠ 0 → K.det ≠ 0 → A - C * ⅟D * B = ν ^ 2 • K - fh • K → ((Matrix.fromBlocks D B C A).det = 0 ↔ ν ^ 2 = fh)` | propext, Classical.choice, Quot.sound |
+| `E067MasonAlgebra.delta._proof_1` | `E067MasonAlgebra` | `(3 + 1).AtLeastTwo` | propext |
+| `E067MasonAlgebra.direct_solve_iff` | `E067MasonAlgebra` | `∀ (b v w r₁ r₂ x₁ x₂ : ℝ), E067MasonAlgebra.delta b v w ≠ 0 → (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ ↔ x₁ = (2 * w * r₁ - v * r₂) / E067MasonAlgebra.delta b v w ∧ x₂ = (2 * b * r₂ - v * r₁) / E067MasonAlgebra.delta b v w)` | propext, Classical.choice, Quot.sound |
+| `E067MasonAlgebra.equations._proof_1` | `E067MasonAlgebra` | `(1 + 1).AtLeastTwo` | propext |
+| `E067MasonAlgebra.feedback_solve_iff` | `E067MasonAlgebra` | `∀ (b v w r₁ r₂ x₁ x₂ : ℝ), b ≠ 0 → w ≠ 0 → E067MasonAlgebra.delta b v w ≠ 0 → (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ ↔ x₁ = E067MasonAlgebra.mason₁ b v w r₁ r₂ ∧ x₂ = E067MasonAlgebra.mason₂ b v w r₁ r₂)` | propext, Classical.choice, Quot.sound |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.characteristic_transfer._simp_1_1` | `E067MasonAlgebra` | `∀ {G : Type u_3} [inst : AddGroup G] {a b : G}, (a - b = 0) = (a = b)` | propext |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.feedback_solve_iff._simp_1_1` | `E067MasonAlgebra` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.feedback_solve_iff._simp_1_2` | `E067MasonAlgebra` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.feedback_solve_iff._simp_1_3` | `E067MasonAlgebra` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.feedback_solve_iff._simp_1_4` | `E067MasonAlgebra` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.feedback_solve_iff._simp_1_5` | `E067MasonAlgebra` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.feedback_solve_iff._simp_1_6` | `E067MasonAlgebra` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `_private.E067MasonAlgebra.0.E067MasonAlgebra.feedback_solve_iff._simp_1_7` | `E067MasonAlgebra` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `E067P5ActionBlock.e1._proof_1` | `E067P5ActionBlock` | `(1 + 1).AtLeastTwo` | propext |
+| `E067P5ActionBlock.neutral_stationary_iff` | `E067P5ActionBlock` | `∀ (L b1 v10 v1 vDot j H1 A1 : ℝ), L ≠ 0 → b1 ≠ 0 → v10 ≠ 0 → (E067P5ActionBlock.e1 L b1 0 j H1 A1 = 0 ∧ E067P5ActionBlock.e2 L v10 0 v1 0 vDot 0 H1 A1 = 0 ↔ H1 = -j / (L * (2 * b1)) ∧ A1 = -(v1 * vDot) / (L * v10))` | propext, Classical.choice, Quot.sound |
+| `E067P5ActionBlock.stationary_iff` | `E067P5ActionBlock` | `∀ (L b1 v10 v11 v1 v6 vDot hDot j H1 A1 : ℝ), L ≠ 0 → (E067P5ActionBlock.e1 L b1 v11 j H1 A1 = 0 ∧ E067P5ActionBlock.e2 L v10 v11 v1 v6 vDot hDot H1 A1 = 0 ↔ E067MasonAlgebra.equations b1 v11 v10 (-j / L) (-(2 * v1 / L) * vDot + v6 / 2 * hDot) H1 A1)` | propext, Classical.choice, Quot.sound |
+| `E067P5ActionBlock.unique_stationary` | `E067P5ActionBlock` | `∀ (L b1 v10 v11 v1 v6 vDot hDot j : ℝ), L ≠ 0 → E067MasonAlgebra.delta b1 v11 v10 ≠ 0 → ∃! x, E067P5ActionBlock.e1 L b1 v11 j x.1 x.2 = 0 ∧ E067P5ActionBlock.e2 L v10 v11 v1 v6 vDot hDot x.1 x.2 = 0` | propext, Classical.choice, Quot.sound |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.neutral_stationary_iff._simp_1_1` | `E067P5ActionBlock` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.neutral_stationary_iff._simp_1_2` | `E067P5ActionBlock` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.neutral_stationary_iff._simp_1_3` | `E067P5ActionBlock` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.neutral_stationary_iff._simp_1_4` | `E067P5ActionBlock` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.neutral_stationary_iff._simp_1_5` | `E067P5ActionBlock` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.neutral_stationary_iff._simp_1_6` | `E067P5ActionBlock` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.neutral_stationary_iff._simp_1_7` | `E067P5ActionBlock` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `_private.E067P5ActionBlock.0.E067P5ActionBlock.stationary_iff._simp_1_1` | `E067P5ActionBlock` | `∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a b : M₀}, (a * b = 0) = (a = 0 ∨ b = 0)` | propext |
+| `MasonFinite.adjugate_two_sided` | `MasonFinite` | `∀ {R : Type u_1} {n : Type u_2} [inst : CommRing R] [inst_1 : Fintype n] [inst_2 : DecidableEq n] (A : Matrix n n R), A * A.adjugate = A.det • 1 ∧ A.adjugate * A = A.det • 1` | propext, Classical.choice, Quot.sound |
+| `MasonFinite.nilpotent_two_sided` | `MasonFinite` | `∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (K : Matrix n n ℝ) (N : ℕ), K ^ (N + 1) = 0 → (1 - K) * ∑ k ∈ Finset.range (N + 1), K ^ k = 1 ∧ (∑ k ∈ Finset.range (N + 1), K ^ k) * (1 - K) = 1` | propext, Classical.choice, Quot.sound |
+| `MasonFinite.quotient_example` | `MasonFinite` | `10 / 15 = 2 / 3` | propext, Classical.choice, Quot.sound |
+| `Equiv.ofBijective.eq_1` | `MasonGeneral.Loop` | `∀ {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f), Equiv.ofBijective f hf = { toFun := f, invFun := Function.surjInv ⋯, left_inv := ⋯, right_inv := ⋯ }` | Classical.choice |
+| `Mason.cast_negOneUnit_pow` | `MasonGeneral.Loop` | `∀ {R : Type u_1} [inst : CommRing R] (j : ℕ), ↑↑((-1) ^ j) = (-1) ^ j` | propext, Quot.sound |
+| `Mason.det_one_sub_eq_loop_sum` | `MasonGeneral.Loop` | `∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] (A : Matrix (Fin n) (Fin n) R), (1 - A).det = ∑ l, Mason.loopSign l * Mason.loopWeight A l` | propext, Classical.choice, Quot.sound |
+| `Mason.det_one_sub_eq_loop_sum._proof_1_1` | `MasonGeneral.Loop` | `∀ {n : ℕ} (σ : Equiv.Perm (Fin n)) (T : Finset (Fin n)), ¬σ.support.card + σ.cycleType.card + (T.card + σ.support.card) = T.card + σ.cycleType.card + (σ.support.card + σ.support.card) → False` | propext, Classical.choice, Quot.sound |
+| `Mason.det_one_sub_eq_loop_sum._proof_1_2` | `MasonGeneral.Loop` | `∀ {n : ℕ} (σ : Equiv.Perm (Fin n)), ¬σ.support.card + σ.support.card = 2 * σ.support.card → False` | propext, Classical.choice, Quot.sound |
+| `Mason.det_one_sub_eq_sum_marked` | `MasonGeneral.Loop` | `∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] (A : Matrix (Fin n) (Fin n) R), (1 - A).det = ∑ mp, (↑↑(Equiv.Perm.sign (↑mp).1) * (-1) ^ ((↑mp).2.card + (↑mp).1.support.card) * ∏ i ∈ (↑mp).2, A i i) * ∏ x, A ((↑mp).1 ↑x) ↑x` | propext, Classical.choice, Quot.sound |
+| `Mason.det_one_sub_eq_sum_marked._simp_1_1` | `MasonGeneral.Loop` | `∀ {α : Type u_1} [inst : DecidableEq α] {s t : Finset α} {a : α}, (a ∈ s ∪ t) = (a ∈ s ∨ a ∈ t)` | propext, Classical.choice, Quot.sound |
+| `Mason.det_one_sub_eq_sum_marked._simp_1_2` | `MasonGeneral.Loop` | `∀ {α : Type u_1} {s : Finset α} [inst : Fintype α] [inst_1 : DecidableEq α] {a : α}, (a ∈ sᶜ) = (a ∉ s)` | propext, Classical.choice, Quot.sound |
+| `Mason.det_one_sub_eq_sum_marked._simp_1_3` | `MasonGeneral.Loop` | `∀ {α : Type u_1} [inst : Fintype α] (x : α), (x ∈ Finset.univ) = True` | propext, Classical.choice, Quot.sound |
+| `Mason.loopSign.eq_1` | `MasonGeneral.Loop` | `∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] (l : Mason.LoopIdx n), Mason.loopSign l = (-1) ^ ((↑l).1.card + (↑l).2.cycleType.card)` | propext, Classical.choice, Quot.sound |
+| `Mason.loopWeight.eq_1` | `MasonGeneral.Loop` | `∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] (A : Matrix (Fin n) (Fin n) R) (l : Mason.LoopIdx n), Mason.loopWeight A l = (∏ i ∈ (↑l).1, A i i) * ∏ x, A ((↑l).2 ↑x) ↑x` | propext, Classical.choice, Quot.sound |
+| `Mason.mason_two_loop_sum` | `MasonGeneral.Loop` | `∀ {R : Type u_1} [inst : CommRing R] (a b c d : R), ∑ l, Mason.loopSign l * Mason.loopWeight (Matrix.of !![a, b; c, d]) l = 1 - (a + d + b * c) + a * d` | propext, Classical.choice, Quot.sound |
+| `Mason.prod_one_sub_eq_sum_powerset` | `MasonGeneral.Loop` | `∀ {R : Type u_1} [inst : CommRing R] {ι : Type u_2} [DecidableEq ι] (f : ι → R) (s : Finset ι), ∏ i ∈ s, (1 - f i) = ∑ t ∈ s.powerset, (-1) ^ t.card * ∏ i ∈ t, f i` | propext, Classical.choice, Quot.sound |
+| `Mason.sign_eq_neg_one_pow_add` | `MasonGeneral.Loop` | `∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (σ : Equiv.Perm α), Equiv.Perm.sign σ = (-1) ^ (σ.support.card + σ.cycleType.card)` | propext, Classical.choice, Quot.sound |
+| `Mason.toLoops._proof_1` | `MasonGeneral.Loop` | `∀ {n : ℕ} (mp : Mason.Marked n), Disjoint ((↑mp).2, (↑mp).1).1 ((↑mp).2, (↑mp).1).2.support` | propext, Classical.choice, Quot.sound |
+| `Mason.toLoops.eq_1` | `MasonGeneral.Loop` | `∀ {n : ℕ} (mp : Mason.Marked n), Mason.toLoops mp = ⟨((↑mp).2, (↑mp).1), ⋯⟩` | propext, Classical.choice, Quot.sound |
+| `Mason.toLoops_bijective` | `MasonGeneral.Loop` | `∀ {n : ℕ}, Function.Bijective Mason.toLoops` | propext, Classical.choice, Quot.sound |
+| `Mason.toLoops_injective` | `MasonGeneral.Loop` | `∀ {n : ℕ}, Function.Injective Mason.toLoops` | propext, Classical.choice, Quot.sound |
+| `Mason.toLoops_surjective` | `MasonGeneral.Loop` | `∀ {n : ℕ}, Function.Surjective Mason.toLoops` | propext, Classical.choice, Quot.sound |
+| `mason_geom_sum` | `MasonResolvent` | `∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (K : Matrix n n ℝ) (N : ℕ), (1 - K) * ∑ k ∈ Finset.range (N + 1), K ^ k = 1 - K ^ (N + 1)` | propext, Classical.choice, Quot.sound |
+| `mason_geom_sum._abel_1_1` | `MasonResolvent` | `∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (K : Matrix n n ℝ) (N : ℕ), 1 - K ^ (N + 1) + (K ^ (N + 1) - K ^ (N + 2)) = 1 - K ^ (N + 1 + 1)` | propext, Classical.choice, Quot.sound |
+| `mason_instance_two_thirds` | `MasonResolvent` | `15 • !![5; 1] = !![5, -5; 2, 1] * !![10; -5]` | propext, Classical.choice, Quot.sound |
+| `mason_nilpotent_inverse` | `MasonResolvent` | `∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (K : Matrix n n ℝ) (N : ℕ), K ^ (N + 1) = 0 → (1 - K) * ∑ k ∈ Finset.range (N + 1), K ^ k = 1` | propext, Classical.choice, Quot.sound |
+| `mason_two_kernel` | `MasonResolvent` | `∀ (a b c d f₁ f₂ : ℝ), (a * d - b * c) • !![f₁; f₂] = !![a, b; c, d] * !![d * f₁ - b * f₂; a * f₂ - c * f₁]` | propext, Classical.choice, Quot.sound |
+| `ssz_block_kernel` | `MasonResolvent` | `∀ (b v w R₁ R₂ : ℝ), (4 * b * w - v * v) • !![R₁; R₂] = !![2 * b, v; v, 2 * w] * !![2 * w * R₁ - v * R₂; 2 * b * R₂ - v * R₁]` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.finiteSum.congr_simp` | `MasonResolventRefined` | `∀ {R : Type u_1} {n : Type u_2} [inst : Ring R] [inst_1 : Fintype n] {inst_2 : DecidableEq n} [inst_3 : DecidableEq n] (K K_1 : Matrix n n R), K = K_1 → ∀ (N N_1 : ℕ), N = N_1 → ∀ (a a_1 : n), a = a_1 → ∀ (a_2 a_3 : n), a_2 = a_3 → MasonResolventRefined.finiteSum K N a a_2 = MasonResolventRefined.finiteSum K_1 N_1 a_1 a_3` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.mason_instance_two_thirds_exact` | `MasonResolventRefined` | `∀ (X : Matrix (Fin 2) (Fin 1) ℝ), MasonResolventRefined.sampleMatrix * X = MasonResolventRefined.sampleRhs → X 0 0 = 10 / 15 ∧ X 0 0 = 2 / 3 ∧ X 1 0 = -(1 / 3)` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.mason_instance_unique_response` | `MasonResolventRefined` | `∃! X, MasonResolventRefined.sampleMatrix * X = MasonResolventRefined.sampleRhs` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.mason_nilpotent_inverse_two_sided` | `MasonResolventRefined` | `∀ {R : Type u_1} {n : Type u_2} [inst : Ring R] [inst_1 : Fintype n] [inst_2 : DecidableEq n] (K : Matrix n n R) (N : ℕ), K ^ (N + 1) = 0 → (1 - K) * MasonResolventRefined.finiteSum K N = 1 ∧ MasonResolventRefined.finiteSum K N * (1 - K) = 1` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.mason_nilpotent_solve_iff` | `MasonResolventRefined` | `∀ {R : Type u_1} {n : Type u_2} {m : Type u_3} [inst : Ring R] [inst_1 : Fintype n] [inst_2 : DecidableEq n] (K : Matrix n n R) (N : ℕ), K ^ (N + 1) = 0 → ∀ (X B : Matrix n m R), (1 - K) * X = B ↔ X = MasonResolventRefined.finiteSum K N * B` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.mason_nilpotent_sum_independent` | `MasonResolventRefined` | `∀ {R : Type u_1} {n : Type u_2} [inst : Ring R] [inst_1 : Fintype n] [inst_2 : DecidableEq n] (K : Matrix n n R) (N M : ℕ), K ^ (N + 1) = 0 → K ^ (M + 1) = 0 → MasonResolventRefined.finiteSum K N = MasonResolventRefined.finiteSum K M` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.sampleMatrix._proof_1` | `MasonResolventRefined` | `(4 + 1).AtLeastTwo` | propext |
+| `MasonResolventRefined.sampleMatrix._proof_2` | `MasonResolventRefined` | `(1 + 1).AtLeastTwo` | propext |
+| `MasonResolventRefined.sampleMatrix.eq_1` | `MasonResolventRefined` | `MasonResolventRefined.sampleMatrix = !![5, -5; 2, 1]` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.sampleResponse._proof_1` | `MasonResolventRefined` | `(9 + 1).AtLeastTwo` | propext |
+| `MasonResolventRefined.sampleResponse.eq_1` | `MasonResolventRefined` | `MasonResolventRefined.sampleResponse = MasonResolventRefined.sampleMatrix.det⁻¹ • !![10; -5]` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.sample_det` | `MasonResolventRefined` | `MasonResolventRefined.sampleMatrix.det = 15` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.sample_solution_iff` | `MasonResolventRefined` | `∀ (X : Matrix (Fin 2) (Fin 1) ℝ), MasonResolventRefined.sampleMatrix * X = MasonResolventRefined.sampleRhs ↔ X = MasonResolventRefined.sampleResponse` | propext, Classical.choice, Quot.sound |
+| `MasonResolventRefined.sample_solution_iff._simp_1_1` | `MasonResolventRefined` | `∀ {l : Type u_1} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [inst : NonUnitalSemiring α] [inst_1 : Fintype m] [inst_2 : Fintype n] (L : Matrix l m α) (M : Matrix m n α) (N : Matrix n o α), L * (M * N) = L * M * N` | propext, Classical.choice, Quot.sound |
+| `_private.MasonResolventRefined.0.MasonResolventRefined.sample_response_solves` | `MasonResolventRefined` | `MasonResolventRefined.sampleMatrix * MasonResolventRefined.sampleResponse = MasonResolventRefined.sampleRhs` | propext, Classical.choice, Quot.sound |
+| `E067MasonAlgebra.delta.eq_1` | `MasonSingular` | `∀ (b v w : ℝ), E067MasonAlgebra.delta b v w = 4 * b * w - v ^ 2` | propext, Classical.choice, Quot.sound |
+| `E067MasonAlgebra.equations.eq_1` | `MasonSingular` | `∀ (b v w r₁ r₂ x₁ x₂ : ℝ), E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ = (2 * b * x₁ + v * x₂ = r₁ ∧ v * x₁ + 2 * w * x₂ = r₂)` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.block._proof_1` | `MasonSingular` | `(1 + 1).AtLeastTwo` | propext |
+| `MasonSingular.block.eq_1` | `MasonSingular` | `∀ (b v w : ℝ), MasonSingular.block b v w = !![2 * b, v; v, 2 * w]` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.block_det` | `MasonSingular` | `∀ (b v w : ℝ), (MasonSingular.block b v w).det = E067MasonAlgebra.delta b v w` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.rank_one_singular` | `MasonSingular` | `∀ (b v w : ℝ), E067MasonAlgebra.delta b v w = 0 → b ≠ 0 ∨ w ≠ 0 → (MasonSingular.block b v w).rank = 1` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.rank_zero_block` | `MasonSingular` | `(MasonSingular.block 0 0 0).rank = 0` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.residual_amplification` | `MasonSingular` | `∀ (ε ρ : ℝ), ε ≠ 0 → E067MasonAlgebra.equations 1 (2 - ε) 1 ρ (-ρ) (ρ / ε) (-(ρ / ε))` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.residual_component_bound` | `MasonSingular` | `∀ (b v w r₁ r₂ x₁ x₂ : ℝ), E067MasonAlgebra.delta b v w ≠ 0 → E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ → \|x₁\| ≤ (\|2 * w\| * \|r₁\| + \|v\| * \|r₂\|) / \|E067MasonAlgebra.delta b v w\| ∧ \|x₂\| ≤ (\|2 * b\| * \|r₂\| + \|v\| * \|r₁\|) / \|E067MasonAlgebra.delta b v w\|` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.singular_pivot_left` | `MasonSingular` | `∀ (b v w r₁ r₂ x₁ x₂ : ℝ), b ≠ 0 → E067MasonAlgebra.delta b v w = 0 → (E067MasonAlgebra.equations b v w r₁ r₂ x₁ x₂ ↔ 2 * b * r₂ = v * r₁ ∧ x₁ = (r₁ - v * x₂) / (2 * b))` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.singular_pivot_right` | `MasonSingular` | `∀ (v w r₁ r₂ x₁ x₂ : ℝ), w ≠ 0 → E067MasonAlgebra.delta 0 v w = 0 → (E067MasonAlgebra.equations 0 v w r₁ r₂ x₁ x₂ ↔ r₁ = 0 ∧ x₂ = r₂ / (2 * w))` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.singular_zero_iff` | `MasonSingular` | `∀ (r₁ r₂ x₁ x₂ : ℝ), E067MasonAlgebra.equations 0 0 0 r₁ r₂ x₁ x₂ ↔ r₁ = 0 ∧ r₂ = 0` | propext, Classical.choice, Quot.sound |
+| `MasonSingular.unique_solution` | `MasonSingular` | `∀ (b v w r₁ r₂ : ℝ), E067MasonAlgebra.delta b v w ≠ 0 → ∃! x, E067MasonAlgebra.equations b v w r₁ r₂ x.1 x.2` | propext, Classical.choice, Quot.sound |
+| `_private.MasonSingular.0.MasonSingular.offDiag_eq_zero` | `MasonSingular` | `∀ (v w : ℝ), E067MasonAlgebra.delta 0 v w = 0 → v = 0` | propext, Classical.choice, Quot.sound |
+| `_private.MasonSingular.0.MasonSingular.rank_lower_of_entry` | `MasonSingular` | `∀ (A : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin 2), A i j ≠ 0 → 1 ≤ A.rank` | propext, Classical.choice, Quot.sound |
+| `_private.MasonSingular.0.MasonSingular.rank_outer_le` | `MasonSingular` | `∀ (U : Matrix (Fin 2) (Fin 1) ℝ) (V : Matrix (Fin 1) (Fin 2) ℝ), (U * V).rank ≤ 1` | propext, Classical.choice, Quot.sound |
+| `_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_1` | `MasonSingular` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_2` | `MasonSingular` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_3` | `MasonSingular` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_4` | `MasonSingular` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_5` | `MasonSingular` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_6` | `MasonSingular` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `_private.MasonSingular.0.MasonSingular.residual_amplification._simp_1_7` | `MasonSingular` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `_private.MasonSingular.0.MasonSingular.residual_component_bound._simp_1_1` | `MasonSingular` | `∀ {G : Type u_1} [inst : SubNegMonoid G] (a b : G), a + -b = a - b` | – |
+| `_private.MasonSingular.0.MasonSingular.singular_zero_iff._simp_1_2` | `MasonSingular` | `∀ {α : Sort u_1} {a b : α}, (a = b) = (b = a)` | propext |
+| `Neumann.hasSum_neumann` | `Neumann.Basic` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] {a : R}, ‖a‖ < 1 → HasSum (fun n => a ^ n) (Ring.inverse (1 - a))` | propext, Classical.choice, Quot.sound |
+| `Neumann.isUnit_one_sub_neumann` | `Neumann.Basic` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] {a : R}, ‖a‖ < 1 → IsUnit (1 - a)` | propext, Classical.choice, Quot.sound |
+| `Neumann.matrixCompleteSpaceFin2` | `Neumann.Basic` | `CompleteSpace (Matrix (Fin 2) (Fin 2) ℝ)` | propext, Classical.choice, Quot.sound |
+| `Neumann.matrixNorm_submultiplicative` | `Neumann.Basic` | `∀ (A B : Matrix (Fin 2) (Fin 2) ℝ), ‖A * B‖ ≤ ‖A‖ * ‖B‖` | propext, Classical.choice, Quot.sound |
+| `Neumann.mul_one_sub_tsum_neumann` | `Neumann.Basic` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] {a : R}, ‖a‖ < 1 → (1 - a) * ∑' (n : ℕ), a ^ n = 1` | propext, Classical.choice, Quot.sound |
+| `Neumann.neumannMatrix._proof_1` | `Neumann.Basic` | `(3 + 1).AtLeastTwo` | propext |
+| `Neumann.neumannMatrix_hasSum` | `Neumann.Basic` | `HasSum (fun n => Neumann.neumannMatrix ^ n) (Ring.inverse (1 - Neumann.neumannMatrix))` | propext, Classical.choice, Quot.sound |
+| `Neumann.neumannMatrix_left` | `Neumann.Basic` | `(1 - Neumann.neumannMatrix) * ∑' (n : ℕ), Neumann.neumannMatrix ^ n = 1` | propext, Classical.choice, Quot.sound |
+| `Neumann.neumannMatrix_norm_eq_opNorm` | `Neumann.Basic` | `‖Neumann.neumannMatrix‖ = ‖Matrix.toEuclideanCLM Neumann.neumannMatrix‖` | propext, Classical.choice, Quot.sound |
+| `Neumann.neumannMatrix_pow_ne_zero` | `Neumann.Basic` | `∀ (n : ℕ), Neumann.neumannMatrix ^ n ≠ 0` | propext, Classical.choice, Quot.sound |
+| `Neumann.neumannMatrix_right` | `Neumann.Basic` | `(∑' (n : ℕ), Neumann.neumannMatrix ^ n) * (1 - Neumann.neumannMatrix) = 1` | propext, Classical.choice, Quot.sound |
+| `Neumann.neumann_series` | `Neumann.Basic` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] {a : R}, ‖a‖ < 1 → HasSum (fun n => a ^ n) (Ring.inverse (1 - a)) ∧ (1 - a) * ∑' (n : ℕ), a ^ n = 1 ∧ (∑' (n : ℕ), a ^ n) * (1 - a) = 1` | propext, Classical.choice, Quot.sound |
+| `Neumann.norm_neumannMatrix_lt_one` | `Neumann.Basic` | `‖Neumann.neumannMatrix‖ < 1` | propext, Classical.choice, Quot.sound |
+| `Neumann.real_half_hasSum` | `Neumann.Basic` | `HasSum (fun n => (1 / 2) ^ n) 2` | propext, Classical.choice, Quot.sound |
+| `Neumann.real_half_pow_ne_zero` | `Neumann.Basic` | `∀ (n : ℕ), (1 / 2) ^ n ≠ 0` | propext, Classical.choice, Quot.sound |
+| `Neumann.real_half_tsum` | `Neumann.Basic` | `∑' (n : ℕ), (1 / 2) ^ n = 2` | propext, Classical.choice, Quot.sound |
+| `Neumann.tsum_neumann` | `Neumann.Basic` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] {a : R}, ‖a‖ < 1 → ∑' (n : ℕ), a ^ n = Ring.inverse (1 - a)` | propext, Classical.choice, Quot.sound |
+| `Neumann.tsum_neumann_mul_one_sub` | `Neumann.Basic` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] {a : R}, ‖a‖ < 1 → (∑' (n : ℕ), a ^ n) * (1 - a) = 1` | propext, Classical.choice, Quot.sound |
+
+## SSZ-NachtragSagnac – SSZ: datierter Sagnac/E067-Nachtrag (Reduktionsfassungen, historische Originale, Kinematik); SpectralDiagnostics, Sylvester3x3 und original.E067_LEAN_B_Reduction sind KORREKTURBEDÜRFTIG
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `E067LeanB.P22._proof_1` | `E067_LEAN_B_Reduction_v2` | `(3 + 1).AtLeastTwo` | propext |
+| `E067LeanB.P22_vanishes` | `E067_LEAN_B_Reduction_v2` | `∀ (a3 a4 f ell : ℝ), a3 ≠ 0 → f ≠ 0 → ell ≠ 0 → a4 ≠ 0 → E067LeanB.P22 a3 a4 f ell = 0` | propext, Classical.choice, Quot.sound |
+| `E067LeanB.b1._proof_1` | `E067_LEAN_B_Reduction_v2` | `(1 + 1).AtLeastTwo` | propext |
+| `E067LeanB.luminal_instance` | `E067_LEAN_B_Reduction_v2` | `∀ (K : Matrix (Fin 3) (Fin 3) ℝ) (fh : ℝ), K.det ≠ 0 → K⁻¹ * fh • K = fh • 1` | propext, Classical.choice, Quot.sound |
+| `SagnacKinematics.coordinate_delay` | `Sagnac_Emitter_Receiver_Kinematics` | `∀ {L c v tp tm : ℝ}, 0 < L → -c < v → v < c → SagnacKinematics.FirstReturn L (c - v) tp → SagnacKinematics.FirstReturn L (c + v) tm → tp - tm = 2 * L * v / (c ^ 2 - v ^ 2)` | propext, Classical.choice, Quot.sound |
+| `SagnacKinematics.detector_delay` | `Sagnac_Emitter_Receiver_Kinematics` | `∀ {L c v tp tm : ℝ}, 0 < L → -c < v → v < c → SagnacKinematics.FirstReturn L (c - v) tp → SagnacKinematics.FirstReturn L (c + v) tm → SagnacKinematics.detectorFactor c v * (tp - tm) = SagnacKinematics.detectorFactor c v * (2 * L * v / (c ^ 2 - v ^ 2))` | propext, Classical.choice, Quot.sound |
+| `SagnacKinematics.first_return` | `Sagnac_Emitter_Receiver_Kinematics` | `∀ {L speed : ℝ}, 0 < L → 0 < speed → SagnacKinematics.FirstReturn L speed (L / speed)` | propext, Classical.choice, Quot.sound |
+| `SagnacKinematics.first_return._proof_1_1` | `Sagnac_Emitter_Receiver_Kinematics` | `∀ (n : ℤ), 0 < n → ¬1 ≤ n → False` | propext, Quot.sound |
+| `SagnacKinematics.first_return_eq` | `Sagnac_Emitter_Receiver_Kinematics` | `∀ {L speed t : ℝ}, 0 < L → 0 < speed → SagnacKinematics.FirstReturn L speed t → t = L / speed` | propext, Classical.choice, Quot.sound |
+| `SagnacKinematics.first_returns` | `Sagnac_Emitter_Receiver_Kinematics` | `∀ {L c v : ℝ}, 0 < L → -c < v → v < c → SagnacKinematics.FirstReturn L (c - v) (L / (c - v)) ∧ SagnacKinematics.FirstReturn L (c + v) (L / (c + v))` | propext, Classical.choice, Quot.sound |
+| `SagnacKinematics.tangent_ray_not_on_ring` | `Sagnac_Emitter_Receiver_Kinematics` | `∀ {c t : ℝ}, 0 < c → 0 < t → ∀ (R : ℝ), R ^ 2 + (c * t) ^ 2 ≠ R ^ 2` | propext, Classical.choice, Quot.sound |
+
+## SSZ-Operatoren – SSZ-Ergänzung: Operator-Bausteine (spektral, kinetisch, Schur, Reduktion) mit Prüfstücken; SSZNonlinearDecoupling und E067A2KonformBedingt sind KORREKTURBEDÜRFTIG (unsolved goals), E067_LEAN_B_Reduction und seine Prüfstücke sind seit der Härtung des Replays (Abfragen in Kommentaren zählen nicht) als Modul geführt
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `ConstraintConditioning.inverse_perturbation` | `ConstraintConditioning` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] (u : Rˣ) (e : R), ‖↑u⁻¹ * e‖ < 1 → ∃ v, ↑v = ↑u + e ∧ ‖↑v⁻¹ - ↑u⁻¹‖ ≤ ‖↑u⁻¹ * e‖ * ‖↑u⁻¹‖ / (1 - ‖↑u⁻¹ * e‖)` | propext, Classical.choice, Quot.sound |
+| `ConstraintConditioning.inverse_perturbation._abel_1_1` | `ConstraintConditioning` | `∀ {R : Type u_1} [inst : NormedRing R] (u v : Rˣ), ↑v⁻¹ = ↑u⁻¹ + (↑v⁻¹ - ↑u⁻¹)` | propext, Classical.choice, Quot.sound |
+| `ConstraintConditioning.inverse_perturbation._abel_1_2` | `ConstraintConditioning` | `∀ {R : Type u_1} [inst : NormedRing R] (u : Rˣ) (e : R) (v : Rˣ), ↑v⁻¹ - ↑u⁻¹ = ↑u⁻¹ + (↑v⁻¹ - ↑u⁻¹) + ↑u⁻¹ * e * (↑u⁻¹ + (↑v⁻¹ - ↑u⁻¹)) - ↑u⁻¹ - ↑u⁻¹ * e * (↑u⁻¹ + (↑v⁻¹ - ↑u⁻¹))` | propext, Classical.choice, Quot.sound |
+| `ConstraintConditioning.inverse_perturbation_product` | `ConstraintConditioning` | `∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R] (u : Rˣ) (e : R), ‖↑u⁻¹‖ * ‖e‖ < 1 → ∃ v, ↑v = ↑u + e ∧ ‖↑v⁻¹ - ↑u⁻¹‖ ≤ ‖↑u⁻¹‖ ^ 2 * ‖e‖ / (1 - ‖↑u⁻¹‖ * ‖e‖)` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.A2._proof_1` | `ContinuousSpectralCertificate` | `IsScalarTower ℝ ℝ (WithLp 2 (Fin 2 → ℝ))` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.A2._proof_2` | `ContinuousSpectralCertificate` | `ContinuousSMul ℝ (EuclideanSpace ℝ (Fin 2))` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.A2._proof_3` | `ContinuousSpectralCertificate` | `NeZero (1 + 1)` | propext |
+| `ContinuousSpectralCertificate.A2.eq_1` | `ContinuousSpectralCertificate` | `ContinuousSpectralCertificate.A2 = ContinuousLinearMap.smulRight (EuclideanSpace.proj 1) (EuclideanSpace.single 1 1)` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.A2_apply` | `ContinuousSpectralCertificate` | `∀ (u : EuclideanSpace ℝ (Fin 2)), ContinuousSpectralCertificate.A2 u = u.ofLp 1 • EuclideanSpace.single 1 1` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.A2_apply_e0` | `ContinuousSpectralCertificate` | `ContinuousSpectralCertificate.A2 (EuclideanSpace.single 0 1) = 0 • EuclideanSpace.single 0 1` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.A2_rayleighAssumption` | `ContinuousSpectralCertificate` | `ContinuousSpectralCertificate.RayleighAssumption ContinuousSpectralCertificate.A2 0` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.RayleighAssumption.eigvec` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : E →L[ℝ] E} {μ : ℝ}, ContinuousSpectralCertificate.RayleighAssumption A μ → ∃ v, v ≠ 0 ∧ A v = μ • v` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.RayleighAssumption.lower` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : E →L[ℝ] E} {μ : ℝ}, ContinuousSpectralCertificate.RayleighAssumption A μ → ∀ (u : E), μ * ‖u‖ ^ 2 ≤ inner ℝ u (A u)` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.bddBelow_coe` | `ContinuousSpectralCertificate` | `∀ (Q : Finset ℝ), BddBelow ↑Q` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.gridCert.eq_1` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) (G : Finset E), ContinuousSpectralCertificate.gridCert A G = sInf ↑(Finset.image (fun u => inner ℝ u (A u)) G)` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.gridCert_A2_pos` | `ContinuousSpectralCertificate` | `∀ {G : Finset (EuclideanSpace ℝ (Fin 2))}, G.Nonempty → (∀ u ∈ G, u.ofLp 1 ≠ 0) → 0 < ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 G` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.gridCert_le` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {G : Finset E} {u : E}, u ∈ G → ContinuousSpectralCertificate.gridCert A G ≤ inner ℝ u (A u)` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.le_rayleighMin_of_forall` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {c : ℝ}, (∀ (u : E), c * ‖u‖ ^ 2 ≤ inner ℝ u (A u)) → (∃ w, ‖w‖ = 1) → c ≤ ContinuousSpectralCertificate.rayleighMin A` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.lipGate` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {G : Finset E} {L h : ℝ}, 0 ≤ L → (∀ u ∈ G, ‖u‖ = 1) → (∀ (w : E), ‖w‖ = 1 → ∃ g ∈ G, dist w g ≤ h) → (∀ (w₁ w₂ : E), ‖w₁‖ = 1 → ‖w₂‖ = 1 → \|inner ℝ w₁ (A w₁) - inner ℝ w₂ (A w₂)\| ≤ L * dist w₁ w₂) → (∃ v, ‖v‖ = 1 ∧ ContinuousSpectralCertificate.rayleighMin A = inner ℝ v (A v)) → ContinuousSpectralCertificate.rayleighMin A ≥ ContinuousSpectralCertificate.gridCert A G - L * h` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.negativeProbe` | `ContinuousSpectralCertificate` | `∀ {G : Finset (EuclideanSpace ℝ (Fin 2))}, G.Nonempty → (∀ u ∈ G, u.ofLp 1 ≠ 0) → 0 < ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 G ∧ ¬ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2 ≥ ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 G` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.negativeProbeExplicit` | `ContinuousSpectralCertificate` | `0 < ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 {EuclideanSpace.single 1 1} ∧ ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2 = 0 ∧ ¬ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2 ≥ ContinuousSpectralCertificate.gridCert ContinuousSpectralCertificate.A2 {EuclideanSpace.single 1 1}` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.norm_ne_zero_of_ne_zero` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] {u : E}, u ≠ 0 → ‖u‖ ≠ 0` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.norm_single_one` | `ContinuousSpectralCertificate` | `∀ (i : Fin 2), ‖EuclideanSpace.single i 1‖ = 1` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.norm_smul_inv_self` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {u : E}, u ≠ 0 → ‖‖u‖⁻¹ • u‖ = 1` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.quadForm_A2` | `ContinuousSpectralCertificate` | `∀ (u : EuclideanSpace ℝ (Fin 2)), inner ℝ u (ContinuousSpectralCertificate.A2 u) = u.ofLp 1 ^ 2` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.quadForm_smul` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) (t : ℝ) (u : E), inner ℝ (t • u) (A (t • u)) = t * t * inner ℝ u (A u)` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_A2_eq_zero` | `ContinuousSpectralCertificate` | `ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2 = 0` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_bddBelow` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E), BddBelow ((fun u => inner ℝ u (A u)) '' {u \| ‖u‖ = 1})` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_eq_of_rayleighAssumption` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {μ : ℝ}, ContinuousSpectralCertificate.RayleighAssumption A μ → (∃ w, ‖w‖ = 1) → ContinuousSpectralCertificate.rayleighMin A = μ` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_ge_iff` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) (c : ℝ), (∃ w, ‖w‖ = 1) → (c ≤ ContinuousSpectralCertificate.rayleighMin A ↔ ∀ (u : E), c * ‖u‖ ^ 2 ≤ inner ℝ u (A u))` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_le` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {u : E}, ‖u‖ = 1 → ContinuousSpectralCertificate.rayleighMin A ≤ inner ℝ u (A u)` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_le_gridCert` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {G : Finset E}, G.Nonempty → (∀ u ∈ G, ‖u‖ = 1) → ContinuousSpectralCertificate.rayleighMin A ≤ ContinuousSpectralCertificate.gridCert A G` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) (μ : ℝ), (∃ v, v ≠ 0 ∧ A v = μ • v) → ContinuousSpectralCertificate.rayleighMin A ≤ μ` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_1` | `ContinuousSpectralCertificate` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_2` | `ContinuousSpectralCertificate` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_3` | `ContinuousSpectralCertificate` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_4` | `ContinuousSpectralCertificate` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_5` | `ContinuousSpectralCertificate` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_6` | `ContinuousSpectralCertificate` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_le_of_eigenvalue._simp_1_7` | `ContinuousSpectralCertificate` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient` | `ContinuousSpectralCertificate` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (A : E →L[ℝ] E) {u : E}, u ≠ 0 → ContinuousSpectralCertificate.rayleighMin A ≤ inner ℝ u (A u) / ‖u‖ ^ 2` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_1` | `ContinuousSpectralCertificate` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_2` | `ContinuousSpectralCertificate` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_3` | `ContinuousSpectralCertificate` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_4` | `ContinuousSpectralCertificate` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_5` | `ContinuousSpectralCertificate` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_6` | `ContinuousSpectralCertificate` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.rayleighMin_le_quotient._simp_1_7` | `ContinuousSpectralCertificate` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `ContinuousSpectralCertificate.single11_apply` | `ContinuousSpectralCertificate` | `(EuclideanSpace.single 1 1).ofLp 1 = 1` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.single_one_ne_zero` | `ContinuousSpectralCertificate` | `∀ (i : Fin 2), EuclideanSpace.single i 1 ≠ 0` | propext, Classical.choice, Quot.sound |
+| `ContinuousSpectralCertificate.weylInsufficient` | `ContinuousSpectralCertificate` | `∃ v, v ≠ 0 ∧ ContinuousSpectralCertificate.A2 v = 1 • v ∧ ContinuousSpectralCertificate.rayleighMin ContinuousSpectralCertificate.A2 < 1` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.G._proof_1` | `DynamicSchurEquivalence` | `(1 + 1).AtLeastTwo` | propext |
+| `DynamicSchurEquivalence.G.eq_1` | `DynamicSchurEquivalence` | `DynamicSchurEquivalence.G = !![2, 1; 1, 2]` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.K.eq_1` | `DynamicSchurEquivalence` | `DynamicSchurEquivalence.K = 1` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.hiddenPencil.eq_1` | `DynamicSchurEquivalence` | `∀ (t : ℝ), DynamicSchurEquivalence.hiddenPencil t = !![t - 1, 0; 0, t - 2]` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.matrix_pencil_schur` | `DynamicSchurEquivalence` | `∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype m] [inst_1 : DecidableEq m] [inst_2 : Fintype n] [inst_3 : DecidableEq n] [inst_4 : Field 𝕜] (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜) (D : Matrix n n 𝕜), D.det ≠ 0 → (Matrix.fromBlocks A B C D).det = D.det * (DynamicSchurEquivalence.reduced A B C D).det` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.pencil.eq_1` | `DynamicSchurEquivalence` | `∀ (t : ℝ), DynamicSchurEquivalence.pencil t = t • DynamicSchurEquivalence.K - DynamicSchurEquivalence.G` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.pencil_det` | `DynamicSchurEquivalence` | `∀ (t : ℝ), (DynamicSchurEquivalence.pencil t).det = (t - 1) * (t - 3)` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.pivot.eq_1` | `DynamicSchurEquivalence` | `∀ (t : ℝ), DynamicSchurEquivalence.pivot t = DynamicSchurEquivalence.pencil t 1 1` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.reconstruct_iff` | `DynamicSchurEquivalence` | `∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq n] [inst_3 : Field 𝕜] (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜) (D : Matrix n n 𝕜), D.det ≠ 0 → ∀ (x : m → 𝕜) (y : n → 𝕜), A.mulVec x + B.mulVec y = 0 ∧ C.mulVec x + D.mulVec y = 0 ↔ (DynamicSchurEquivalence.reduced A B C D).mulVec x = 0 ∧ y = -D⁻¹.mulVec (C.mulVec x)` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.reconstruct_iff._abel_1_1` | `DynamicSchurEquivalence` | `∀ {m : Type u_3} {n : Type u_1} {𝕜 : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq n] [inst_3 : Field 𝕜] (C : Matrix n m 𝕜) (D : Matrix n n 𝕜) (x : m → 𝕜) (y : n → 𝕜), y = (D⁻¹ * C).mulVec x + y - (D⁻¹ * C).mulVec x` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.reduced.congr_simp` | `DynamicSchurEquivalence` | `∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype n] {inst_1 : DecidableEq n} [inst_2 : DecidableEq n] [inst_3 : Field 𝕜] (A A_1 : Matrix m m 𝕜), A = A_1 → ∀ (B B_1 : Matrix m n 𝕜), B = B_1 → ∀ (C C_1 : Matrix n m 𝕜), C = C_1 → ∀ (D D_1 : Matrix n n 𝕜), D = D_1 → ∀ (a a_1 : m), a = a_1 → ∀ (a_2 a_3 : m), a_2 = a_3 → DynamicSchurEquivalence.reduced A B C D a a_2 = DynamicSchurEquivalence.reduced A_1 B_1 C_1 D_1 a_1 a_3` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.reduced.eq_1` | `DynamicSchurEquivalence` | `∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : Field 𝕜] (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜) (D : Matrix n n 𝕜), DynamicSchurEquivalence.reduced A B C D = A - B * D⁻¹ * C` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.scalarSchur._proof_1` | `DynamicSchurEquivalence` | `NeZero (1 + 1)` | propext |
+| `DynamicSchurEquivalence.scalarSchur.eq_1` | `DynamicSchurEquivalence` | `∀ (P : Matrix (Fin 2) (Fin 2) ℝ), DynamicSchurEquivalence.scalarSchur P = P 0 0 - P 0 1 * (P 1 1)⁻¹ * P 1 0` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.scalar_rational_at_regular_pivot` | `DynamicSchurEquivalence` | `∀ (t : ℝ), t ≠ 2 → DynamicSchurEquivalence.scalarSchur (DynamicSchurEquivalence.pencil t) = t - 2 - 1 / (t - 2) ∧ (t - 2) * DynamicSchurEquivalence.scalarSchur (DynamicSchurEquivalence.pencil t) = (DynamicSchurEquivalence.pencil t).det` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.separateRoot.eq_1` | `DynamicSchurEquivalence` | `DynamicSchurEquivalence.separateRoot = DynamicSchurEquivalence.scalarSchur DynamicSchurEquivalence.G / DynamicSchurEquivalence.scalarSchur DynamicSchurEquivalence.K` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.singular_hidden_mode` | `DynamicSchurEquivalence` | `(DynamicSchurEquivalence.hiddenPencil 2).det = 0 ∧ (DynamicSchurEquivalence.hiddenPencil 2).mulVec ![0, 1] = 0` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.singular_not_root` | `DynamicSchurEquivalence` | `DynamicSchurEquivalence.pivot 2 = 0 ∧ (DynamicSchurEquivalence.pencil 2).det ≠ 0` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.spectral_equivalence_at_regular_pivot` | `DynamicSchurEquivalence` | `∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype m] [inst_1 : DecidableEq m] [inst_2 : Fintype n] [inst_3 : DecidableEq n] [inst_4 : Field 𝕜] (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜) (D : Matrix n n 𝕜), D.det ≠ 0 → ((Matrix.fromBlocks A B C D).det = 0 ↔ (DynamicSchurEquivalence.reduced A B C D).det = 0)` | propext, Classical.choice, Quot.sound |
+| `DynamicSchurEquivalence.static_schur_not_spectral_equiv` | `DynamicSchurEquivalence` | `DynamicSchurEquivalence.separateRoot = 3 / 2 ∧ (DynamicSchurEquivalence.pencil DynamicSchurEquivalence.separateRoot).det ≠ 0` | propext, Classical.choice, Quot.sound |
+| `E067B2A3Radial.F._proof_1` | `E067B2A3Radial` | `(1 + 1).AtLeastTwo` | propext |
+| `E067B2A3Radial.a3_eq_closed` | `E067B2A3Radial` | `∀ (f h p φ : ℝ → ℝ), E067B2A3Radial.a3 f h p φ = fun r => E067B2A3Radial.q f h r * (p r * r ^ 2 / 4 - r * E067B2A3Radial.F φ r / 2)` | propext, Classical.choice, Quot.sound |
+| `E067B2A3Radial.hasDerivAt_F` | `E067B2A3Radial` | `∀ {φ : ℝ → ℝ} {r dφ : ℝ}, HasDerivAt φ dφ r → HasDerivAt (E067B2A3Radial.F φ) (-dφ) r` | propext, Classical.choice, Quot.sound |
+| `E067B2A3Radial.hasDerivAt_a3_expanded` | `E067B2A3Radial` | `∀ {f h p φ : ℝ → ℝ} {r df dh dp dφ : ℝ}, HasDerivAt f df r → HasDerivAt h dh r → HasDerivAt p dp r → HasDerivAt φ dφ r → 0 < f r * h r → HasDerivAt (E067B2A3Radial.a3 f h p φ) ((df * h r + f r * dh) / (2 * E067B2A3Radial.q f h r) * (p r * r ^ 2 / 4 - r * E067B2A3Radial.F φ r / 2) + E067B2A3Radial.q f h r * (dp * r ^ 2 / 4 + p r * r / 2 - E067B2A3Radial.F φ r / 2 + r * dφ / 2)) r` | propext, Classical.choice, Quot.sound |
+| `E067B2A3Radial.hasDerivAt_a3_profile` | `E067B2A3Radial` | `∀ {f h φ : ℝ → ℝ} {r df dh dφ d₂φ : ℝ}, HasDerivAt f df r → HasDerivAt h dh r → HasDerivAt φ dφ r → HasDerivAt (deriv φ) d₂φ r → 0 < f r * h r → HasDerivAt (E067B2A3Radial.a3 f h (deriv φ) φ) ((df * h r + f r * dh) / (2 * E067B2A3Radial.q f h r) * (dφ * r ^ 2 / 4 - r * E067B2A3Radial.F φ r / 2) + E067B2A3Radial.q f h r * (d₂φ * r ^ 2 / 4 + dφ * r / 2 - E067B2A3Radial.F φ r / 2 + r * dφ / 2)) r` | propext, Classical.choice, Quot.sound |
+| `E067B2A3Radial.hasDerivAt_q` | `E067B2A3Radial` | `∀ {f h : ℝ → ℝ} {r df dh : ℝ}, HasDerivAt f df r → HasDerivAt h dh r → 0 < f r * h r → HasDerivAt (E067B2A3Radial.q f h) ((df * h r + f r * dh) / (2 * E067B2A3Radial.q f h r)) r` | propext, Classical.choice, Quot.sound |
+| `E067NeutralMaxwell.auxiliary_reconstruct` | `E067NeutralMaxwell` | `∀ (L w x y : ℝ), L * w ≠ 0 → (2 * L * w * x + 2 * y = 0 ↔ x = -y / (L * w))` | propext, Classical.choice, Quot.sound |
+| `E067NeutralMaxwell.auxiliary_value` | `E067NeutralMaxwell` | `∀ (L w y : ℝ), L * w ≠ 0 → L * w * (-y / (L * w)) ^ 2 + 2 * y * (-y / (L * w)) = -y ^ 2 / (L * w)` | propext, Classical.choice, Quot.sound |
+| `E067NeutralMaxwell.auxiliary_value._simp_1_1` | `E067NeutralMaxwell` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `E067NeutralMaxwell.auxiliary_value._simp_1_2` | `E067NeutralMaxwell` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `E067NeutralMaxwell.auxiliary_value._simp_1_3` | `E067NeutralMaxwell` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `E067NeutralMaxwell.auxiliary_value._simp_1_4` | `E067NeutralMaxwell` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `E067NeutralMaxwell.auxiliary_value._simp_1_5` | `E067NeutralMaxwell` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `E067NeutralMaxwell.auxiliary_value._simp_1_6` | `E067NeutralMaxwell` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `E067NeutralMaxwell.auxiliary_value._simp_1_7` | `E067NeutralMaxwell` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `E067NeutralMaxwell.b1._proof_1` | `E067NeutralMaxwell` | `(3 + 1).AtLeastTwo` | propext |
+| `E067NeutralMaxwell.neutral_characteristic_coeffs` | `E067NeutralMaxwell` | `∀ (r f h L : ℝ), 0 < r → 0 < f → 0 < h → 0 < L → 0 < E067NeutralMaxwell.K r f h L ∧ 0 < E067NeutralMaxwell.G r f h L ∧ E067NeutralMaxwell.G r f h L = f * h * E067NeutralMaxwell.K r f h L` | propext, Classical.choice, Quot.sound |
+| `E067NeutralMaxwell.neutral_pivot` | `E067NeutralMaxwell` | `∀ (f h φ : ℝ), 0 < f → 0 < h → φ < 2 → 4 * E067NeutralMaxwell.b1 f h φ * E067NeutralMaxwell.v10 f h = -h * (2 - φ) / 2 ∧ 4 * E067NeutralMaxwell.b1 f h φ * E067NeutralMaxwell.v10 f h < 0` | propext, Classical.choice, Quot.sound |
+| `E067NeutralMaxwell.signs_witness` | `E067NeutralMaxwell` | `∃ r f h L φ, 0 < r ∧ 0 < f ∧ 0 < h ∧ 0 < L ∧ φ < 2` | propext, Classical.choice, Quot.sound |
+| `E067NeutralMaxwell.v1._proof_1` | `E067NeutralMaxwell` | `(1 + 1).AtLeastTwo` | propext |
+| `E067LeanA.Z_positivity` | `E067_LEAN_A_Cone` | `∀ (φ : ℝ), 2 - φ > 0 → 0 < 1 / (2 - φ) + 3 / (2 * (2 - φ) ^ 2)` | propext, Classical.choice, Quot.sound |
+| `E067LeanA.det_smul_three` | `E067_LEAN_A_Cone` | `∀ (K : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ), (c • K).det = c ^ 3 * K.det` | propext, Classical.choice, Quot.sound |
+| `E067LeanA.no_other_roots` | `E067_LEAN_A_Cone` | `∀ (K G : Matrix (Fin 3) (Fin 3) ℝ) (fh ν : ℝ), K.det ≠ 0 → G = fh • K → ν ^ 2 ≠ fh → (ν ^ 2 • K - G).det ≠ 0` | propext, Classical.choice, Quot.sound |
+| `E067LeanA.symbol_under_identity` | `E067_LEAN_A_Cone` | `∀ (K G : Matrix (Fin 3) (Fin 3) ℝ) (fh ν : ℝ), G = fh • K → (ν ^ 2 • K - G).det = (ν ^ 2 - fh) ^ 3 * K.det` | propext, Classical.choice, Quot.sound |
+| `E067BConsumer.consumer_P22` | `E067_LEAN_B_Consumer` | `E067LeanB.P22 1 2 1 1 = 0` | propext, Classical.choice, Quot.sound |
+| `E067BConsumer.consumer_luminal` | `E067_LEAN_B_Consumer` | `(Matrix.diagonal ![1, 2, 3])⁻¹ * 4 • Matrix.diagonal ![1, 2, 3] = 4 • 1` | propext, Classical.choice, Quot.sound |
+| `E067LeanB.P22._proof_1` | `E067_LEAN_B_Reduction` | `(3 + 1).AtLeastTwo` | propext |
+| `E067LeanB.P22_vanishes` | `E067_LEAN_B_Reduction` | `∀ (a3 a4 f ell : ℝ), a3 ≠ 0 → f ≠ 0 → ell ≠ 0 → a4 ≠ 0 → E067LeanB.P22 a3 a4 f ell = 0` | propext, Classical.choice, Quot.sound |
+| `E067LeanB.b1._proof_1` | `E067_LEAN_B_Reduction` | `(1 + 1).AtLeastTwo` | propext |
+| `E067LeanB.luminal_instance` | `E067_LEAN_B_Reduction` | `∀ (K : Matrix (Fin 3) (Fin 3) ℝ) (fh : ℝ), K.det ≠ 0 → K⁻¹ * fh • K = fh • 1` | propext, Classical.choice, Quot.sound |
+| `PhysicsMethod.radial_cover` | `MoreResults` | `∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {I G : Set ℝ} (K : ℝ → E →L[ℝ] E) (b L h : ℝ), 0 ≤ L → (∀ r ∈ I, ∃ s ∈ G, \|r - s\| ≤ h) → (∀ r ∈ I, ∀ s ∈ G, ‖K r - K s‖ ≤ L * \|r - s\|) → (∀ s ∈ G, ∀ (v : E), ‖v‖ = 1 → b ≤ inner ℝ v ((K s) v)) → ∀ r ∈ I, ∀ (v : E), ‖v‖ = 1 → b - L * h ≤ inner ℝ v ((K r) v)` | propext, Classical.choice, Quot.sound |
+| `PhysicsMethod.stencil_fourth_selects` | `MoreResults` | `∀ (cx cy cd c0 : ℝ), 2 * cx + 4 * cd = 2 → cx = cy → 2 * cx + 4 * cd = 3 * (4 * cd) → c0 + 2 * cx + 2 * cy + 4 * cd = 0 → cd = 1 / 6 ∧ cx = 2 / 3 ∧ cy = 2 / 3 ∧ c0 = -10 / 3` | propext, Classical.choice, Quot.sound |
+| `SSZKineticPos.det_of_row_dominance` | `SSZKineticPos` | `∀ (a b c : ℝ), 0 < a → 0 < c → \|b\| < a ∧ \|b\| < c → b * b < a * c` | propext, Classical.choice, Quot.sound |
+| `SSZKineticPos.quadForm_2x2_pos` | `SSZKineticPos` | `∀ (a b c u v : ℝ), 0 < a → b * b < a * c → u ≠ 0 ∨ v ≠ 0 → 0 < a * u * u + 2 * b * u * v + c * v * v` | propext, Classical.choice, Quot.sound |
+| `SSZMultiFieldSpectral.generalized_mode_bounds` | `SSZMultiFieldSpectral` | `∀ {ι : Type u_1} [inst : Fintype ι] (T S : Matrix ι ι ℝ) (x : ι → ℝ) (t : ℝ), 0 < x ⬝ᵥ S.mulVec x → x ⬝ᵥ S.mulVec x ≤ x ⬝ᵥ T.mulVec x → S.mulVec x = t • T.mulVec x → t = x ⬝ᵥ S.mulVec x / x ⬝ᵥ T.mulVec x ∧ 0 < t ∧ t ≤ 1` | propext, Classical.choice, Quot.sound |
+| `SSZMultiFieldSpectral.generalized_rayleigh_quotient` | `SSZMultiFieldSpectral` | `∀ {ι : Type u_1} [inst : Fintype ι] (T S : Matrix ι ι ℝ) (x : ι → ℝ), 0 < x ⬝ᵥ S.mulVec x → x ⬝ᵥ S.mulVec x ≤ x ⬝ᵥ T.mulVec x → 0 < x ⬝ᵥ S.mulVec x / x ⬝ᵥ T.mulVec x ∧ x ⬝ᵥ S.mulVec x / x ⬝ᵥ T.mulVec x ≤ 1` | propext, Classical.choice, Quot.sound |
+
 ## SSZ-Portal – SSZ: kanonisches Profil und C²-Regularitaet (Portal V2)
 
 | Satz | Modul | Elaborierter Typ | Axiome |
@@ -2173,6 +2700,138 @@ Stand des Laufs: 19 Gruppen, 2601 diagnostizierte Theoreme, davon 15 in der Basi
 | `_private.SSZCanonicalRegularity.0.SSZCanonicalRegularity.paste_c` | `SSZCanonicalRegularity` | `∀ {a : ℝ} {f g : ℝ → ℝ} {s : Set ℝ}, f a = g a → ContinuousOn f s → ContinuousOn g s → ContinuousOn (RegularityGlue.paste a f g) s` | propext, Classical.choice, Quot.sound |
 | `_private.SSZCanonicalRegularity.0.SSZCanonicalRegularity.stitch_d` | `SSZCanonicalRegularity` | `∀ {f g h fp gp hp : ℝ → ℝ}, f SSZCanonicalModel.x0 = g SSZCanonicalModel.x0 → g SSZCanonicalModel.x1 = h SSZCanonicalModel.x1 → fp SSZCanonicalModel.x0 = gp SSZCanonicalModel.x0 → gp SSZCanonicalModel.x1 = hp SSZCanonicalModel.x1 → (∀ x > 0, HasDerivAt f (fp x) x) → (∀ x > 0, HasDerivAt g (gp x) x) → (∀ x > 0, HasDerivAt h (hp x) x) → ∀ (x : ℝ), 0 < x → HasDerivAt (SSZCanonicalRegularity.stitch f g h) (SSZCanonicalRegularity.stitch fp gp hp x) x` | propext, Classical.choice, Quot.sound |
 | `_private.SSZCanonicalRegularity.0.SSZCanonicalRegularity.stitch_d._simp_1_1` | `SSZCanonicalRegularity` | `(SSZCanonicalModel.x0 < SSZCanonicalModel.x1) = True` | propext, Classical.choice, Quot.sound |
+
+## SSZ-PortalHistorisch – SSZ-Ergänzung: historisches Portal-NoGo; die drei byte-verschiedenen Prüfstück-Fassungen Check.lean sind als Ausnahmen dokumentiert (Modulname `Check` ist durch die SSZ-Portal-Gruppe belegt)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `RegularArealCenterNoGo.angular_lower` | `RegularArealCenterNoGo` | `∀ (r a da dda : ℝ), 4 * ((1 - a) / r ^ 2) ^ 2 ≤ RegularArealCenterNoGo.kretschmann r a da dda` | propext, Classical.choice, Quot.sound |
+| `RegularArealCenterNoGo.canonical_gap_lower` | `RegularArealCenterNoGo` | `∀ {r a da dda : ℝ}, 0 < r → a ≤ 1 / 2 → 1 / r ^ 4 ≤ RegularArealCenterNoGo.kretschmann r a da dda` | propext, Classical.choice, Quot.sound |
+| `RegularArealCenterNoGo.kretschmann._proof_1` | `RegularArealCenterNoGo` | `(3 + 1).AtLeastTwo` | propext |
+| `RegularArealCenterNoGo.quadratic_rate` | `RegularArealCenterNoGo` | `∀ {r a da dda C : ℝ}, 0 < r → 0 ≤ C → RegularArealCenterNoGo.kretschmann r a da dda ≤ 4 * C ^ 2 → \|a - 1\| ≤ C * r ^ 2` | propext, Classical.choice, Quot.sound |
+
+## SSZ-ProfilQNM – SSZ-Ergänzung: Profile und QNM-Flussorientierung; die drei SSZProfileDisambiguation-Fassungen sind allesamt KORREKTURBEDÜRFTIG (Mathlib-Drift) und werden nur ausgenommen geführt
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `RHAuditProfileOrigin.bigT._proof_1` | `ProfileOrigin` | `(1 + 1).AtLeastTwo` | propext |
+| `RHAuditProfileOrigin.bigT.eq_1` | `ProfileOrigin` | `∀ (Φ : ℝ → ℝ) (x : ℝ), RHAuditProfileOrigin.bigT Φ x = (2 * deriv Φ x * deriv (deriv Φ) x - deriv (deriv (deriv Φ)) x) / deriv (deriv Φ) x` | propext, Classical.choice, Quot.sound |
+| `RHAuditProfileOrigin.bigT_origin_zero` | `ProfileOrigin` | `∀ {Φ : ℝ → ℝ}, (∀ (x : ℝ), Φ (-x) = Φ x) → Differentiable ℝ Φ → Differentiable ℝ (deriv Φ) → Differentiable ℝ (deriv (deriv Φ)) → 0 < deriv (deriv Φ) 0 → deriv Φ 0 = 0 ∧ deriv (deriv (deriv Φ)) 0 = 0 ∧ RHAuditProfileOrigin.bigT Φ 0 = 0 ∧ deriv (deriv Φ) 0 ≠ 0` | propext, Classical.choice, Quot.sound |
+| `RHAuditProfileOrigin.even_deriv_at_zero` | `ProfileOrigin` | `∀ {g : ℝ → ℝ}, (∀ (x : ℝ), g (-x) = g x) → DifferentiableAt ℝ g 0 → deriv g 0 = 0` | propext, Classical.choice, Quot.sound |
+| `RHAuditProfileOrigin.even_second_deriv` | `ProfileOrigin` | `∀ {f : ℝ → ℝ}, (∀ (x : ℝ), f (-x) = f x) → Differentiable ℝ f → Differentiable ℝ (deriv f) → ∀ (x : ℝ), deriv (deriv f) (-x) = deriv (deriv f) x` | propext, Classical.choice, Quot.sound |
+| `RHAuditProfileOrigin.profile_origin_odd_moments` | `ProfileOrigin` | `∀ {Φ : ℝ → ℝ}, (∀ (x : ℝ), Φ (-x) = Φ x) → Differentiable ℝ Φ → Differentiable ℝ (deriv Φ) → Differentiable ℝ (deriv (deriv Φ)) → deriv Φ 0 = 0 ∧ deriv (deriv (deriv Φ)) 0 = 0` | propext, Classical.choice, Quot.sound |
+| `QNMFluxOrientation.both_ingoing_rejects_right` | `QNMFluxOrientation` | `∀ (k : ℂ) (x : ℝ), k ≠ 0 → deriv (QNMFluxOrientation.wave k) x + Complex.I * k * QNMFluxOrientation.wave k x ≠ 0` | propext, Classical.choice, Quot.sound |
+| `QNMFluxOrientation.derivative` | `QNMFluxOrientation` | `∀ (k : ℂ) (x : ℝ), HasDerivAt (QNMFluxOrientation.wave k) (Complex.I * k * QNMFluxOrientation.wave k x) x` | propext, Classical.choice, Quot.sound |
+| `QNMFluxOrientation.left_robin` | `QNMFluxOrientation` | `∀ (k : ℂ) (x : ℝ), deriv (QNMFluxOrientation.wave (-k)) x + Complex.I * k * QNMFluxOrientation.wave (-k) x = 0` | propext, Classical.choice, Quot.sound |
+| `QNMFluxOrientation.right_robin` | `QNMFluxOrientation` | `∀ (k : ℂ) (x : ℝ), deriv (QNMFluxOrientation.wave k) x - Complex.I * k * QNMFluxOrientation.wave k x = 0` | propext, Classical.choice, Quot.sound |
+| `QNMFluxOrientation.time_sign` | `QNMFluxOrientation` | `∀ (k : ℂ) (t : ℝ), (-Complex.I * k * ↑t).re = k.im * t` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.circular_orbit_angular_momentum` | `SSZP0CircularOrbits` | `∀ (l L r : ℝ), 0 < l → 0 < r → (deriv (SSZP0CircularOrbits.potential l L) r = 0 ↔ L ^ 2 = r * l)` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.circular_orbit_energy` | `SSZP0CircularOrbits` | `∀ (l L r : ℝ), 0 < l → 0 < r → L ^ 2 = r * l → SSZP0CircularOrbits.potential l L r = r / (r + l)` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.circular_orbit_stability` | `SSZP0CircularOrbits` | `∀ (l L r x : ℝ), 0 < l → 0 < r → 0 < x → L ^ 2 = r * l → SSZP0CircularOrbits.potential l L x - SSZP0CircularOrbits.potential l L r = l * (x - r) ^ 2 / ((x + l) ^ 2 * (r + l))` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.coordinate_time_antiderivative` | `SSZP0CircularOrbits` | `∀ (l r : ℝ), 0 < r → HasDerivAt (SSZP0CircularOrbits.flightPrimitive l) ((1 + l / r) ^ 2) r` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.flightPrimitive._proof_1` | `SSZP0CircularOrbits` | `(1 + 1).AtLeastTwo` | propext |
+| `SSZP0CircularOrbits.lapse.eq_1` | `SSZP0CircularOrbits` | `∀ (l r : ℝ), SSZP0CircularOrbits.lapse l r = r ^ 2 / (r + l) ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.p0_no_positive_photon_sphere` | `SSZP0CircularOrbits` | `∀ (l r : ℝ), 0 < l → 0 < r → r * deriv (SSZP0CircularOrbits.lapse l) r ≠ 2 * SSZP0CircularOrbits.lapse l r` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.p0_null_potential_derivative` | `SSZP0CircularOrbits` | `∀ (l L r : ℝ), 0 < l → 0 < r → HasDerivAt (SSZP0CircularOrbits.nullPotential l L) (-2 * L ^ 2 / (r + l) ^ 3) r` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_1` | `SSZP0CircularOrbits` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_2` | `SSZP0CircularOrbits` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_3` | `SSZP0CircularOrbits` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_4` | `SSZP0CircularOrbits` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_5` | `SSZP0CircularOrbits` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_6` | `SSZP0CircularOrbits` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.p0_null_potential_derivative._simp_1_7` | `SSZP0CircularOrbits` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZP0CircularOrbits.potential.eq_1` | `SSZP0CircularOrbits` | `∀ (l L r : ℝ), SSZP0CircularOrbits.potential l L r = (r ^ 2 + L ^ 2) / (r + l) ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZP0CircularOrbits.potential_derivative` | `SSZP0CircularOrbits` | `∀ (l L r : ℝ), r + l ≠ 0 → HasDerivAt (SSZP0CircularOrbits.potential l L) (2 * (r * l - L ^ 2) / (r + l) ^ 3) r` | propext, Classical.choice, Quot.sound |
+| `_private.SSZP0CircularOrbits.0.SSZP0CircularOrbits.hden` | `SSZP0CircularOrbits` | `∀ {l r : ℝ}, 0 < l → 0 < r → (r + l) ^ 2 ≠ 0` | propext, Classical.choice, Quot.sound |
+| `SSZP0ExactIsotropic.asymptotic_normalization` | `SSZP0ExactIsotropic` | `∀ (l : ℝ), Filter.Tendsto (fun r => SSZP0ExactIsotropic.radius l r / r) Filter.atTop (nhds 1)` | propext, Classical.choice, Quot.sound |
+| `SSZP0ExactIsotropic.isotropic_metric_pullback` | `SSZP0ExactIsotropic` | `∀ (l r : ℝ), 0 < r → Real.exp (2 * l / r) * deriv (SSZP0ExactIsotropic.radius l) r ^ 2 = (1 + l / r) ^ 2 ∧ Real.exp (2 * l / r) * SSZP0ExactIsotropic.radius l r ^ 2 = r ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative` | `SSZP0ExactIsotropic` | `∀ (l r : ℝ), 0 < r → HasDerivAt (SSZP0ExactIsotropic.radius l) (Real.exp (-l / r) * (1 + l / r)) r` | propext, Classical.choice, Quot.sound |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative._simp_1_1` | `SSZP0ExactIsotropic` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative._simp_1_2` | `SSZP0ExactIsotropic` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative._simp_1_3` | `SSZP0ExactIsotropic` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative._simp_1_4` | `SSZP0ExactIsotropic` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative._simp_1_5` | `SSZP0ExactIsotropic` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative._simp_1_6` | `SSZP0ExactIsotropic` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZP0ExactIsotropic.isotropic_radius_derivative._simp_1_7` | `SSZP0ExactIsotropic` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZP0ExactIsotropic.isotropic_radius_strictMono` | `SSZP0ExactIsotropic` | `∀ (l : ℝ), 0 ≤ l → StrictMonoOn (SSZP0ExactIsotropic.radius l) (Set.Ioi 0)` | propext, Classical.choice, Quot.sound |
+| `SSZP0ExactIsotropic.radius.eq_1` | `SSZP0ExactIsotropic` | `∀ (l r : ℝ), SSZP0ExactIsotropic.radius l r = r * Real.exp (-l / r)` | propext, Classical.choice, Quot.sound |
+| `SSZProfileComparison.directProfile.eq_1` | `SSZProfileComparison` | `∀ (a r : ℝ), SSZProfileComparison.directProfile a r = 1 - Real.exp (-(a * r))` | propext, Classical.choice, Quot.sound |
+| `SSZProfileComparison.direct_deriv` | `SSZProfileComparison` | `∀ (a r : ℝ), HasDerivAt (SSZProfileComparison.directProfile a) (a * Real.exp (-(a * r))) r` | propext, Classical.choice, Quot.sound |
+| `SSZProfileComparison.direct_increasing` | `SSZProfileComparison` | `∀ (a : ℝ), 0 < a → StrictMono (SSZProfileComparison.directProfile a)` | propext, Classical.choice, Quot.sound |
+| `SSZProfileComparison.inverseProfile.eq_1` | `SSZProfileComparison` | `∀ (a r : ℝ), SSZProfileComparison.inverseProfile a r = 1 - Real.exp (-(a / r))` | propext, Classical.choice, Quot.sound |
+| `SSZProfileComparison.inverse_decreasing` | `SSZProfileComparison` | `∀ (a : ℝ), 0 < a → StrictAntiOn (SSZProfileComparison.inverseProfile a) (Set.Ioi 0)` | propext, Classical.choice, Quot.sound |
+| `SSZProfileComparison.same_iff_unit` | `SSZProfileComparison` | `∀ (a x : ℝ), 0 < a → 0 < x → (SSZProfileComparison.inverseProfile a x = SSZProfileComparison.directProfile a x ↔ x = 1)` | propext, Classical.choice, Quot.sound |
+| `SSZProfileComparison.wrong_gradient_positive` | `SSZProfileComparison` | `∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < phi / rs * Real.exp (-(phi * rs / r))` | propext, Classical.choice, Quot.sound |
+
+## SSZ-Pruefquellen – SSZ-Ergänzung: Prüfquellen (Laufzeit-Sonden zu den Mathverify-Modulen, API- und Axiom-Prüfstücke)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+
+## SSZ-RadialP0 – SSZ-Bezug: radiale Transformation (RadialP0), zwölf datierte Fassungen; geführt wird die im Probe-Lauf kompilierende Fassung 80bea535773b, die übrigen elf sind KORREKTURBEDÜRFTIG (Mathlib-Drift)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `RadialP0.lintegral_exp_pullback` | `RadialP0` | `∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r` | propext, Classical.choice, Quot.sound |
+| `RadialP0.liouville_isometry` | `RadialP0` | `∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)` | propext, Classical.choice, Quot.sound |
+| `RadialP0.map_exp_volume_eq` | `RadialP0` | `MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹` | propext, Classical.choice, Quot.sound |
+| `_private.RadialP0.0.RadialP0.measurable_rho` | `RadialP0` | `Measurable fun r => ENNReal.ofReal r⁻¹` | propext, Classical.choice, Quot.sound |
+| `_private.RadialP0.0.RadialP0.measurable_rho._simp_1_1` | `RadialP0` | `∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)` | propext |
+
+## SSZ-TransportErg – SSZ-Ergänzung: Transport (PPN-Beta, Sagnac-Formalisierung, Kovarianz-Nein, Kink, Unterbestimmung); vier der fünf Dateien sind KORREKTURBEDÜRFTIG und werden nur ausgenommen geführt
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `b5_series_from_beta` | `ppn_beta_extraction` | `ppnBeta 6 = 3` | propext, Classical.choice, Quot.sound |
+| `m3_beta` | `ppn_beta_extraction` | `ppnBeta 5 = 5 / 2` | propext, Classical.choice, Quot.sound |
+| `ppnBeta._proof_1` | `ppn_beta_extraction` | `(1 + 1).AtLeastTwo` | propext |
+| `ppnBeta.eq_1` | `ppn_beta_extraction` | `∀ (q : ℝ), ppnBeta q = q / 2` | propext, Classical.choice, Quot.sound |
+| `ppn_beta_extraction` | `ppn_beta_extraction` | `∀ (q β : ℝ), q = 2 * β ↔ β = ppnBeta q` | propext, Classical.choice, Quot.sound |
+| `ppn_beta_unique` | `ppn_beta_extraction` | `∀ (q β₁ β₂ : ℝ), q = 2 * β₁ → q = 2 * β₂ → β₁ = β₂` | propext, Classical.choice, Quot.sound |
+| `solar_beta` | `ppn_beta_extraction` | `ppnBeta 2 = 1` | propext, Classical.choice, Quot.sound |
+
+## SSZ-TransportFehler – SSZ-Bezug: Richardson-Fehlerabschätzung, drei datierte Fassungen; geführt wird die Fassung 556b16668281, die Fassungen 33d38444681b (Z.17, Linter-Fehler unter warningAsError) und 70ed0052feca (Z.21, Typ-Mismatch) sind KORREKTURBEDÜRFTIG (Probe-Lauf probe-P1-rest)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `RichardsonErrorBound.cancel_and_bound` | `RichardsonErrorBound` | `∀ (s exactValue lead ec ef Bc Bf : ℝ), 1 < s → \|ec\| ≤ Bc → \|ef\| ≤ Bf → \|RichardsonErrorBound.extrapolate s (exactValue + lead + ec) (exactValue + lead / s + ef) - exactValue\| ≤ (s * Bf + Bc) / (s - 1)` | propext, Classical.choice, Quot.sound |
+
+## SSZ-Traversalsegmente – SSZ-Ergänzung: Traversal-Segmente (Kern, Rekursionsumfang, Segmentation, Prüfstücke); negative_control_v1 ist Tor (ausdrückliche Negativkontrolle), TraversalKernelV1 ist KORREKTURBEDÜRFTIG (Linter-Fehler)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `SSZSegmentation.edge.eq_1` | `SSZSegmentationMeasure` | `∀ (n i : ℕ), SSZSegmentation.edge n i = ↑i / ↑n` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.geo.eq_1` | `SSZSegmentationMeasure` | `∀ (a b t : ℝ), SSZSegmentation.geo a b t = Real.exp (Real.log a + (Real.log b - Real.log a) * t)` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.geometric_limit` | `SSZSegmentationMeasure` | `∀ {a b m : ℝ}, 0 < a → a < b → ∀ (e : ℝ → ℝ), ContinuousOn e (Set.Icc a b) → Filter.Tendsto (fun n => m * SSZSegmentation.midpoint (e ∘ SSZSegmentation.geo a b) n) Filter.atTop (nhds (m / Real.log (b / a) * ∫ (r : ℝ) in a..b, e r / r))` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.geometric_limit._simp_1_2` | `SSZSegmentationMeasure` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZSegmentation.geometric_limit._simp_1_3` | `SSZSegmentationMeasure` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZSegmentation.geometric_limit._simp_1_4` | `SSZSegmentationMeasure` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZSegmentation.geometric_limit._simp_1_5` | `SSZSegmentationMeasure` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZSegmentation.geometric_limit._simp_1_6` | `SSZSegmentationMeasure` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZSegmentation.geometric_limit._simp_1_7` | `SSZSegmentationMeasure` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.geometric_limit._simp_1_8` | `SSZSegmentationMeasure` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZSegmentation.linear_limit` | `SSZSegmentationMeasure` | `∀ {a b m : ℝ}, a < b → ∀ (e : ℝ → ℝ), ContinuousOn e (Set.Icc a b) → Filter.Tendsto (fun n => m * SSZSegmentation.midpoint (e ∘ SSZSegmentation.lin a b) n) Filter.atTop (nhds (m / (b - a) * ∫ (r : ℝ) in a..b, e r))` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.mass_preserved` | `SSZSegmentationMeasure` | `∀ (m : ℝ) (n : ℕ), 0 < n → m * SSZSegmentation.midpoint (fun x => 1) n = m` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.midpoint.eq_1` | `SSZSegmentationMeasure` | `∀ (f : ℝ → ℝ) (n : ℕ), SSZSegmentation.midpoint f n = ∑ i ∈ Finset.range n, f (SSZSegmentation.node n i) / ↑n` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.midpoint_error_of_oscillation` | `SSZSegmentationMeasure` | `∀ (f : ℝ → ℝ) (n : ℕ), 0 < n → ContinuousOn f (Set.Icc 0 1) → ∀ (C : ℝ), (∀ i < n, ∀ t ∈ Set.Icc (SSZSegmentation.edge n i) (SSZSegmentation.edge n (i + 1)), \|f (SSZSegmentation.node n i) - f t\| ≤ C) → \|SSZSegmentation.midpoint f n - ∫ (t : ℝ) in 0..1, f t\| ≤ C` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.midpoint_tendsto` | `SSZSegmentationMeasure` | `∀ (f : ℝ → ℝ), ContinuousOn f (Set.Icc 0 1) → Filter.Tendsto (SSZSegmentation.midpoint f) Filter.atTop (nhds (∫ (t : ℝ) in 0..1, f t))` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.node._proof_1` | `SSZSegmentationMeasure` | `(1 + 1).AtLeastTwo` | propext |
+| `SSZSegmentation.node.eq_1` | `SSZSegmentationMeasure` | `∀ (n i : ℕ), SSZSegmentation.node n i = (↑i + 1 / 2) / ↑n` | propext, Classical.choice, Quot.sound |
+| `_private.SSZSegmentationMeasure.0.SSZSegmentation.cell` | `SSZSegmentationMeasure` | `∀ (n i : ℕ), 0 < n → i < n → 0 ≤ SSZSegmentation.edge n i ∧ SSZSegmentation.edge n i ≤ SSZSegmentation.node n i ∧ SSZSegmentation.node n i ≤ SSZSegmentation.edge n (i + 1) ∧ SSZSegmentation.edge n (i + 1) ≤ 1 ∧ SSZSegmentation.edge n (i + 1) - SSZSegmentation.edge n i = 1 / ↑n` | propext, Classical.choice, Quot.sound |
+| `_private.SSZSegmentationMeasure.0.SSZSegmentation.geo_maps` | `SSZSegmentationMeasure` | `∀ {a b : ℝ}, 0 < a → a < b → Set.MapsTo (SSZSegmentation.geo a b) (Set.Icc 0 1) (Set.Icc a b)` | propext, Classical.choice, Quot.sound |
+| `_private.SSZSegmentationMeasure.0.SSZSegmentation.lin_maps` | `SSZSegmentationMeasure` | `∀ {a b : ℝ}, a ≤ b → Set.MapsTo (SSZSegmentation.lin a b) (Set.Icc 0 1) (Set.Icc a b)` | propext, Classical.choice, Quot.sound |
+| `SSZSegmentation.lin.eq_1` | `SegmentationControls` | `∀ (a b t : ℝ), SSZSegmentation.lin a b t = a + (b - a) * t` | propext, Classical.choice, Quot.sound |
+| `SegmentationControls.first_moment_strict` | `SegmentationControls` | `∀ {a b : ℝ}, 0 < a → a < b → ∫ (t : ℝ) in 0..1, SSZSegmentation.geo a b t < ∫ (t : ℝ) in 0..1, SSZSegmentation.lin a b t` | propext, Classical.choice, Quot.sound |
+| `SegmentationControls.fixed_integrand_partition` | `SegmentationControls` | `∀ {F : ℝ → ℝ}, Continuous F → ∀ (grid : ℕ → ℝ) (n : ℕ), ∑ i ∈ Finset.range n, ∫ (r : ℝ) in grid i..grid (i + 1), F r = ∫ (r : ℝ) in grid 0..grid n, F r` | propext, Classical.choice, Quot.sound |
+| `SegmentationControls.geo_lt_lin` | `SegmentationControls` | `∀ {a b t : ℝ}, 0 < a → a < b → 0 < t → t < 1 → SSZSegmentation.geo a b t < SSZSegmentation.lin a b t` | propext, Classical.choice, Quot.sound |
+| `TraversalRecurrenceScope.conserved_form` | `TraversalRecurrenceScope` | `∀ (a x y : ℝ), TraversalRecurrenceScope.form a (TraversalRecurrenceScope.step a (x, y)) = TraversalRecurrenceScope.form a (x, y)` | propext, Classical.choice, Quot.sound |
+| `TraversalRecurrenceScope.endpoint_growth` | `TraversalRecurrenceScope` | `∀ (n : ℕ), (TraversalRecurrenceScope.step 1)^[n] (1, 0) = (↑n + 1, ↑n)` | propext, Classical.choice, Quot.sound |
+| `TraversalRecurrenceScope.form.eq_1` | `TraversalRecurrenceScope` | `∀ (a : ℝ) (p : ℝ × ℝ), TraversalRecurrenceScope.form a p = TraversalRecurrenceScope.sqNorm p - 2 * a * p.1 * p.2` | propext, Classical.choice, Quot.sound |
+| `TraversalRecurrenceScope.form_pos` | `TraversalRecurrenceScope` | `∀ {a x y : ℝ}, \|a\| < 1 → (x, y) ≠ (0, 0) → 0 < TraversalRecurrenceScope.form a (x, y)` | propext, Classical.choice, Quot.sound |
+| `TraversalRecurrenceScope.sqNorm.eq_1` | `TraversalRecurrenceScope` | `∀ (p : ℝ × ℝ), TraversalRecurrenceScope.sqNorm p = p.1 ^ 2 + p.2 ^ 2` | propext, Classical.choice, Quot.sound |
+| `TraversalRecurrenceScope.step._proof_1` | `TraversalRecurrenceScope` | `(1 + 1).AtLeastTwo` | propext |
+| `TraversalRecurrenceScope.step.eq_1` | `TraversalRecurrenceScope` | `∀ (a : ℝ) (p : ℝ × ℝ), TraversalRecurrenceScope.step a p = (2 * a * p.1 - p.2, p.1)` | propext, Classical.choice, Quot.sound |
+| `TraversalRecurrenceScope.step_is_euclidean_iff` | `TraversalRecurrenceScope` | `∀ (a : ℝ), (∀ (x y : ℝ), TraversalRecurrenceScope.sqNorm (TraversalRecurrenceScope.step a (x, y)) = TraversalRecurrenceScope.sqNorm (x, y)) ↔ a = 0` | propext, Classical.choice, Quot.sound |
 
 ## SSZ-Uhr – SSZ: Traversal-Uhr und innere Segmentierung
 

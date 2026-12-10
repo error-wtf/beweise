@@ -12,7 +12,9 @@
 
 Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
 
-Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`nogo_axiom_check`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/9c213d6e59e6/nogo_axiom_check.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Identifizierbarkeit__nogo_axiom_check.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Identifizierbarkeit__nogo_axiom_check.json) |
 
 ## Fachliche Einordnung
 

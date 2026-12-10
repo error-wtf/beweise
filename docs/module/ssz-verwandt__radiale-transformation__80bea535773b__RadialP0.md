@@ -12,7 +12,9 @@
 
 Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, nicht automatisch für einen abweichenden Importgraphen.
 
-Kein passender Prüfbeleg im erfassten Belegsatz. Das ist keine Widerlegung. [Prüfstatus aller Dateien](../PRUEFSTATUS.md).
+| Lauf | Status | Geprüfte Quellstelle | Beleg |
+|---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 5 Theorem-Einträge | [`RadialP0`](../../eigen/ssz-verwandt/radiale-transformation/80bea535773b/RadialP0.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-RadialP0__RadialP0.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-RadialP0__RadialP0.json) |
 
 ## Fachliche Einordnung
 

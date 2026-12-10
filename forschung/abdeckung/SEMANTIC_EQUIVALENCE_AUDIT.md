@@ -762,6 +762,18 @@ Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda T
             RindlerFrequencyCounterexample.lapse a c x / RindlerFrequencyCounterexample.lapse a c y < 1`
   - Begründung: Spezialfall: Fuer statische Rindler-Beobachter (flache Raumzeit) beweist der Satz wohldefinierte, nichttriviale Frequenzverhaeltnisse in (0,1) — verschiedene Beobachter, verschiedene endliche Frequenzen. Die Manuskriptaussage ist weiter: statische und frei fallende Beobachter in gekruemmter Raumzeit (nahe der Photonensphaere) und Abwesenheit einer Singularitaet speziell bei v = 0.
 
+## D043-C005 (D043)
+
+Aussage: Definition/Charakterisierung (mit [1,2] referenziert): Lorentztransformationen in flacher Raumzeit haben die Form x'^mu = Lambda^mu_nu x^nu mit der Bedingung Lambda^T eta Lambda = eta (Pseudo-Orthogonalitaet bzgl. der Minkowskimetric eta).
+
+Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `RindlerFrequencyCounterexample.minkowski_pullback_coefficients` – **WEAKER** (LEAN_OK, NANODA_OK; Modul `SSZ-Verwandt/RindlerFrequencyCounterexample`)
+  - Typ: `∀ (u c N dt dx : ℝ),
+  -(c * N * Real.cosh u * dt + Real.sinh u * dx) ^ 2 + (c * N * Real.sinh u * dt + Real.cosh u * dx) ^ 2 =
+    -(c * N) ^ 2 * dt ^ 2 + dx ^ 2`
+  - Begründung: Instanz derselben definierenden Eigenschaft: Lean beweist fuer eine konkrete hyperbolische (Rindler-artige) Karte in 1+1 Dimensionen die Erhaltung der Minkowski-Quadratform, also Lambda^T eta Lambda = eta fuer diese eine Matrixfamilie. Die allgemeine Charakterisierung aller Lorentztransformationen durch Lambda^T eta Lambda = eta (4 Dimensionen, SR-Metrik) wird in der Gruppe nicht formalisiert; daher WEAKER (Instanzbeispiel), nicht EXACT.
+
 ## D058-C008 (D058)
 
 Aussage: Für die Bewegungsgleichung qddot = -Kq auf P R^4 und die Energie H = (|qdot|^2 + q^T K q)/2 gilt Hdot = 0 (Energieerhaltung).
