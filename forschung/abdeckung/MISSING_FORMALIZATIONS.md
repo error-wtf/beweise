@@ -235,8 +235,12 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D025-C066** (CLAIM, OPEN, NOT_FORMALIZED): Integralwert ∫_0^1 u(1−u) du = 1/6; er trägt die untere Schranke b²/3 ≤ ∂_qK_q des Satzes D025-C020 und die Stabilitätsschranke D025-C021.
   - Lücke: Das bestimmte Integral (Polynomintegration auf [0,1]) in Lean beweisen.
 
-## D028 – Forschungsbericht V8 (13)
+## D028 – Forschungsbericht V8 (16)
 
+- **D028-C002** (CLAIM, OPEN, NOT_FORMALIZED): Ergebnisbehauptung der Zusammenfassung: Die im V8-Modell gesetzte kovariante Wirkung (masseloses, quadratisch materiegekoppeltes Skalar-Tensor-Modell, A = e^(bχ²/2)) erzeugt (a) die triviale GR-Lösung und (b) für hinreichend negative Kopplungen b zusätzliche skalarisierte Sternlösungen.
+  - Lücke: Formale Existenztheorie für skalarisierte Lösungen des gekoppelten Systems (Feldgleichungen, EOS, Randbedingungen) fehlt in Lean komplett; die Lean-Gruppe SSZ-GM enthält keine entsprechenden Objekte.
+- **D028-C007** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Forschungsantwort: Innerhalb des gewählten Modelltyps bringt eine explizite, vorwärts integrierte Materie-Skalar-Metrik-Kopplung gleichzeitig (i) den schwachen PPN-GR-Zweig und (ii) starke nichttriviale Skalarzustände hervor; die Antwort lautet ja.
+  - Lücke: Existenz- und Eindeutigkeitstheorie des gekoppelten Randwertproblems sowie formale PPN-Berechnung fehlen in Lean.
 - **D028-C010** (CLAIM, OPEN, NOT_FORMALIZED): Kopplungsfunktion: α(χ) = d ln A/dχ = bχ.
   - Lücke: Die Kopplungsfunktion A(χ) und ihre Ableitung existieren in SSZ-GM nicht.
 - **D028-C011** (CLAIM, OPEN, NOT_FORMALIZED): Feldgleichungen des Modells: G_μν = T^(m)_μν + ∇_μχ∇_νχ − ½g_μν(∇χ)² und □χ = −α(χ)T^(m).
@@ -263,6 +267,8 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
   - Lücke: Eine formale Kopplung an Pulsar-Schranken (Likelihood über (α0, β0)) fehlt in SSZ-GM.
 - **D028-C039** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Vergleichsrechnung: Eine lineare Kopplung A = e^(aχ) mit a = −0.2 in derselben Feldnormierung liefert γ_PPN = (1 − 2a²)/(1 + 2a²) ≃ 0.85185185.
   - Lücke: Die PPN-Auswertung linearer Kopplungen ist nicht formalisiert.
+- **D028-C048** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Ergebnissatz: Der V8-Ansatz zeigt, dass eine fest gewählte kovariante Materie-Skalar-Wirkung nichttriviale kompakte Hintergründe erzeugen kann, ohne γ_PPN = β_PPN = 1 für schwache Quellen aufzugeben.
+  - Lücke: Existenztheorie und formale PPN-Auswertung fehlen in SSZ-GM.
 
 ## D032 – V11-Forschungsnachtrag (TeX) (45)
 
@@ -405,7 +411,7 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
   - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
 - **D033-C013** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung (angezeigte Identitaet): Δt = ∮[1/(c−v) − 1/(c+v)] ds = 2Lv/(c²−v²) = lim_{N→∞} Σ_{n=0}^N (L/c)·[(v/c)^n − (−v/c)^n].
   - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
-- **D033-C014** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die geometrische Korrekturreihe ist die β-Reihenentwicklung des Integranden des kontinuierlichen Schleifenintegrals, ausgewertet entlang des geschlossenen Pfads bei konstantem β.
+- **D033-C014** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die geometrische Korrekturreihe ist die β-Reihenentwicklung des Integranden des kontinuierlichen Schleifenintegrals, ausgewertet entlang des geschlossenen Pfads bei konstantem β.
   - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
 - **D033-C016** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die beiden Laufrichtungen erzeugen Korrekturreihen, die durch die Substitution β→−β auseinander hervorgehen; ihre Differenz isoliert die ungerade, richtungsabhaengige Komponente, welche die Sagnac-Ruecklaufzeitasymmetrie ausmacht.
   - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.

@@ -32,7 +32,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C002",
@@ -65,7 +65,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C003",
@@ -78,7 +78,7 @@
    "zitat": "By constructing a set of directional sinusoidal projections on a 2D grid and superimposing them with randomized phase offsets and wavelengths, we generate a quasiperiodic intensity field with 5-fold or 10-fold rotational symmetry.",
    "aussage": "Behauptung: Das mit randomisierten Phasen erzeugte Feld besitzt 5-fache bzw. 10-fache Rotationssymmetrie, d. h. Invarianz von F unter Drehung um 72° (N=5) bzw. 36° (N=10).",
    "status_mathematik": "REFUTED",
-   "beleg_mathematik": "Gegenargument des Auditors (analytisch und numerisch geprüft): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}), also gilt F(Rt) = F(t) genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g(Rt) = −g(t) scheitert für N=5 am ungeraden Zyklus (5π ≢ 0 mod 2π). Für N=10 liefern gleiche Phasen sogar F ≡ 0 (die Gegenpaare k, −k heben sich exakt weg, numerisch bestätigt); exakte 36°-Invarianz wäre nur bei alternierenden Phasen (Schritt π um den Zyklus) möglich — ein Fall, den randomisierte Phasen mit Wahrscheinlichkeit 0 treffen. Numerische Bestätigung (Appendix-Parameter, seed 42, sowie Papierformel): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: 9·10⁻¹⁵. Die Behauptung trifft nur den vom Modell ausgeschlossenen Parameterfall gleicher Phasen.",
+   "beleg_mathematik": "Gegenargument, vom Gegenprüfer Schritt für Schritt bestätigt (analytisch und numerisch): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}); aus F(Rt) = F(t) mit F = g², g = Σ f_i folgt über den Integritätsbereich der trigonometrischen Polynome g(Rt) = ±g(t). Für N=5 ist g∘R = g genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g∘R = −g scheitert am ungeraden Zyklus (5π ≢ 0 mod 2π; alternierende Phasen geben numerisch die Abweichung 0,65). Für N=10 ist F bei allen Phasen gleich φ exakt 36°-invariant, aber nur für φ ≡ 0 (mod π) identisch null: g = 2 sin φ · Σ_{j=0}^4 cos(κ p_j), und diese Cos-Summe ist 36°-invariant (cos ist gerade; die gedrehten Projektionen ergeben nur {−p_4, p_0, p_1, p_2, p_3}); numerisch für φ = 1,3: max F ≈ 91,4 bei Drehabweichung 9,5·10⁻¹⁵. Auch alternierende Phasen (Schritt π um den Zyklus) geben exakte 36°-Invarianz — gleiche und alternierende Phasen sind zwei getrennte Invarianzfamilien. Alle diese Phasenspezialwahlen treffen randomisierte Phasen mit Wahrscheinlichkeit 0. Numerische Bestätigung der Widerlegung (Appendix-Parameter, seed 42, sowie Papierformel, direkte Auswertung auf 500×500-Gitter): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: ≈ 10⁻¹⁴. Die Behauptung trifft nur die vom Modell ausgeschlossenen Parameterfälle spezieller Phasen.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
    "luecke": "Formalisierung müsste F und die Drehinvarianz in Lean definieren und die Phasenbedingung für Invarianz als kernelgeprüften Satz führen (Notwendigkeit gleicher Phasen für N=5; für N=10 die Sonderwahl alternierender Phasen). Die Gruppe SSZ-Verwandt enthält nichts Entsprechendes.",
@@ -93,11 +93,22 @@
     "N=5 bzw. N=10 gleichmäßig verteilte Richtungen",
     "Phasen φ_i randomisiert (laut Abstract und Appendix, seed 42)"
    ],
+   "aenderungen": [
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Gegenargument des Auditors (analytisch und numerisch geprüft): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}), also gilt F(Rt) = F(t) genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g(Rt) = −g(t) scheitert für N=5 am ungeraden Zyklus (5π ≢ 0 mod 2π). Für N=10 liefern gleiche Phasen sogar F ≡ 0 (die Gegenpaare k, −k heben sich exakt weg, numerisch bestätigt); exakte 36°-Invarianz wäre nur bei alternierenden Phasen (Schritt π um den Zyklus) möglich — ein Fall, den randomisierte Phasen mit Wahrscheinlichkeit 0 treffen. Numerische Bestätigung (Appendix-Parameter, seed 42, sowie Papierformel): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: 9·10⁻¹⁵. Die Behauptung trifft nur den vom Modell ausgeschlossenen Parameterfall gleicher Phasen.",
+     "laut_gegenpruefung_bisher": "Gegenargument des Auditors (analytisch und numerisch geprüft): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}), also gilt F(Rt) = F(t) genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g(Rt) = −g(t) scheitert für N=5 am ungeraden Zyklus (5π ≢ 0 mod 2π). Für N=10 liefern gleiche Phasen sogar F ≡ 0 (die Gegenpaare k, −k heben sich exakt weg, numerisch bestätigt); exakte 36°-Invarianz wäre nur bei alternierenden Phasen (Schritt π um den Zyklus) möglich — ein Fall, den randomisierte Phasen mit Wahrscheinlichkeit 0 treffen. Numerische Bestätigung (Appendix-Parameter, seed 42, sowie Papierformel): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: 9·10⁻¹⁵. Die Behauptung trifft nur den vom Modell ausgeschlossenen Parameterfall gleicher Phasen.",
+     "jetzt": "Gegenargument, vom Gegenprüfer Schritt für Schritt bestätigt (analytisch und numerisch): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}); aus F(Rt) = F(t) mit F = g², g = Σ f_i folgt über den Integritätsbereich der trigonometrischen Polynome g(Rt) = ±g(t). Für N=5 ist g∘R = g genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g∘R = −g scheitert am ungeraden Zyklus (5π ≢ 0 mod 2π; alternierende Phasen geben numerisch die Abweichung 0,65). Für N=10 ist F bei allen Phasen gleich φ exakt 36°-invariant, aber nur für φ ≡ 0 (mod π) identisch null: g = 2 sin φ · Σ_{j=0}^4 cos(κ p_j), und diese Cos-Summe ist 36°-invariant (cos ist gerade; die gedrehten Projektionen ergeben nur {−p_4, p_0, p_1, p_2, p_3}); numerisch für φ = 1,3: max F ≈ 91,4 bei Drehabweichung 9,5·10⁻¹⁵. Auch alternierende Phasen (Schritt π um den Zyklus) geben exakte 36°-Invarianz — gleiche und alternierende Phasen sind zwei getrennte Invarianzfamilien. Alle diese Phasenspezialwahlen treffen randomisierte Phasen mit Wahrscheinlichkeit 0. Numerische Bestätigung der Widerlegung (Appendix-Parameter, seed 42, sowie Papierformel, direkte Auswertung auf 500×500-Gitter): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: ≈ 10⁻¹⁴. Die Behauptung trifft nur die vom Modell ausgeschlossenen Parameterfälle spezieller Phasen.",
+     "herkunft": "forschung/abdeckung/gegenpruefung/D036.json (Gegenprüfer, 2026-12-10T21:12:00Z)",
+     "quelle": "Eigene Nacharbeit des Gegenprüfers: analytisch Permutation/Integritätsbereich und g = 2 sin φ · Σ cos(κ p_j); numerisch /tmp-Rechnung (N=10, gleiche Phasen 1.3: max F = 91,38, Drehabweichung 9,5e-15; alternierende Phasen N=10: 1,5e-15; N=5 alternierend: 0,65)",
+     "grund": "Zitat, Fundstelle, Art, Status REFUTED, Abdeckung und leere lean-Zuordnung bestätigt: die Widerlegung randomisierter Phasen trägt analytisch (Linearunabhängigkeit, Konditionszahl ≈ 1,03; F = g² invariant ⟺ g∘R = ±g) und numerisch (seed 42: Abweichung 0,996 für N=5, 0,977 für N=10; Kontrolle gleiche Phasen N=5: 10⁻¹⁴; alternierende Phasen N=5: 0,65). Zwei Sätze des beleg_mathematik sind aber sachlich falsch: (1) 'Für N=10 liefern gleiche Phasen sogar F ≡ 0' gilt nur für φ ≡ 0 (mod π); für beliebige gleiche Phasen ist g = 2 sin φ · Σ_{j=0}^4 cos(κ p_j) ≠ 0 und F exakt 36°-invariant (φ = 1,3: max F ≈ 91,4, Drehabweichung 9,5·10⁻¹⁵). (2) 'exakte 36°-Invarianz wäre nur bei alternierenden Phasen möglich' ist widerlegt: auch gleiche Phasen φ ∉ πℤ liefern exakte 36°-Invarianz (die Cos-Summe ist invariant, weil cos gerade ist und die gedrehten Projektionen nur {−p_4, p_0, p_1, p_2, p_3} ergeben). Korrigiert ist nur der Beleg; der Status REFUTED bleibt (alle Invarianzfälle sind Phasenspezialwahlen, die randomisierte Phasen mit Wahrscheinlichkeit 0 treffen)."
+    }
+   ],
    "zitat_geprueft": true,
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "KORRIGIERT"
   },
   {
    "id": "D036-C004",
@@ -118,7 +129,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C005",
@@ -139,7 +150,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C006",
@@ -162,7 +173,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C007",
@@ -189,7 +200,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C008",
@@ -216,7 +227,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C009",
@@ -237,7 +248,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C010",
@@ -260,7 +271,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C011",
@@ -286,7 +297,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C012",
@@ -307,7 +318,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C013",
@@ -328,7 +339,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C014",
@@ -353,7 +364,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C015",
@@ -381,7 +392,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C016",
@@ -414,7 +425,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C017",
@@ -442,7 +453,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C018",
@@ -463,7 +474,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C019",
@@ -484,7 +495,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C020",
@@ -505,7 +516,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C021",
@@ -526,7 +537,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C022",
@@ -548,7 +559,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C023",
@@ -570,7 +581,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C024",
@@ -592,7 +603,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C025",
@@ -614,7 +625,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C026",
@@ -636,7 +647,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C027",
@@ -658,7 +669,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C028",
@@ -680,7 +691,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C029",
@@ -701,7 +712,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C030",
@@ -722,7 +733,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C031",
@@ -743,7 +754,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   },
   {
    "id": "D036-C032",
@@ -766,7 +777,7 @@
    "lean_beleg": [],
    "verifikation": "NONE",
    "nanoda": "NONE",
-   "stand": "AUDITIERT"
+   "stand": "GEPRUEFT"
   }
  ],
  "vollstaendigkeit": {
@@ -804,5 +815,57 @@
  ],
  "lean_hilfslemmata": 21,
  "text_geprueft": true,
- "gegenpruefung": null
+ "gegenpruefung": {
+  "gesamteurteil": "FEHLERHAFT",
+  "saetze_uebersehen": [],
+  "korrekturen": {
+   "D036-C003": [
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "Gegenargument des Auditors (analytisch und numerisch geprüft): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}), also gilt F(Rt) = F(t) genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g(Rt) = −g(t) scheitert für N=5 am ungeraden Zyklus (5π ≢ 0 mod 2π). Für N=10 liefern gleiche Phasen sogar F ≡ 0 (die Gegenpaare k, −k heben sich exakt weg, numerisch bestätigt); exakte 36°-Invarianz wäre nur bei alternierenden Phasen (Schritt π um den Zyklus) möglich — ein Fall, den randomisierte Phasen mit Wahrscheinlichkeit 0 treffen. Numerische Bestätigung (Appendix-Parameter, seed 42, sowie Papierformel): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: 9·10⁻¹⁵. Die Behauptung trifft nur den vom Modell ausgeschlossenen Parameterfall gleicher Phasen.",
+     "berichtigt": "Gegenargument, vom Gegenprüfer Schritt für Schritt bestätigt (analytisch und numerisch): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}); aus F(Rt) = F(t) mit F = g², g = Σ f_i folgt über den Integritätsbereich der trigonometrischen Polynome g(Rt) = ±g(t). Für N=5 ist g∘R = g genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g∘R = −g scheitert am ungeraden Zyklus (5π ≢ 0 mod 2π; alternierende Phasen geben numerisch die Abweichung 0,65). Für N=10 ist F bei allen Phasen gleich φ exakt 36°-invariant, aber nur für φ ≡ 0 (mod π) identisch null: g = 2 sin φ · Σ_{j=0}^4 cos(κ p_j), und diese Cos-Summe ist 36°-invariant (cos ist gerade; die gedrehten Projektionen ergeben nur {−p_4, p_0, p_1, p_2, p_3}); numerisch für φ = 1,3: max F ≈ 91,4 bei Drehabweichung 9,5·10⁻¹⁵. Auch alternierende Phasen (Schritt π um den Zyklus) geben exakte 36°-Invarianz — gleiche und alternierende Phasen sind zwei getrennte Invarianzfamilien. Alle diese Phasenspezialwahlen treffen randomisierte Phasen mit Wahrscheinlichkeit 0. Numerische Bestätigung der Widerlegung (Appendix-Parameter, seed 42, sowie Papierformel, direkte Auswertung auf 500×500-Gitter): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: ≈ 10⁻¹⁴. Die Behauptung trifft nur die vom Modell ausgeschlossenen Parameterfälle spezieller Phasen.",
+     "quelle": "Eigene Nacharbeit des Gegenprüfers: analytisch Permutation/Integritätsbereich und g = 2 sin φ · Σ cos(κ p_j); numerisch /tmp-Rechnung (N=10, gleiche Phasen 1.3: max F = 91,38, Drehabweichung 9,5e-15; alternierende Phasen N=10: 1,5e-15; N=5 alternierend: 0,65)"
+    }
+   ]
+  },
+  "offene_punkte": [
+   "Präzisierungshinweis (keine Korrektur): Der Schritt 'der Frequenzmodul hat Q-Rang ≥ 3, also ist F ohne Periode' in den Nachrechnungen zu C002/C015 ist als allgemeine Regel falsch (Frequenzen (1,0), (0,1), (√2,√2) haben Q-Rang 3 und doch die Periode 2π(1,−1)). Im konkreten Fall ist die Konklusion richtig, trägt aber über die Richtungsgleichungen ⟨e_j,T⟩ ∈ ℤ für alle fünf Richtungen und die Relation n_0·(1−√5)/2 ∈ ℤ ⟹ n_0 = 0 (1/φ ist irrational), die ich nachgeführt und numerisch bestätigt habe, nicht allein über den Q-Rang. Ebenso gilt die Bemerkung zu den Gegenpaaren k, −k in C017 nur für feste Wellenlängen (Appendix-Fall), nicht für die im Abstract genannten randomisierten Wellenlängen.",
+   "Grenzfall der Erfassung (keine fehlende Aussage): Zeilen 144-146 ('This echoes concepts proposed in Segmented Spacetime theory [1], where extreme conditions segment temporal structure to the point of spatial compression.') und Zeilen 158-159 ('Furthermore, we must distinguish between field-like behaviour as a projected geometry and particle-like dynamics as a possible ontological origin.') sind Referenz- bzw. Abgrenzungssätze ohne eigenen mathematischen Gehalt; ihre Nichterfassung ist nach Leitfaden ('reine Verweise ... ohne eigene Aussage', 'reine Erzählung nicht') vertretbar. Der zweite Satz ist teilweise, grammatikalisch verzerrt, in der aussage von C031 aufgenommen.",
+   "Beobachtung ohne Auswirkung auf ein Urteil: Die Achsenbeschriftung der Abbildungen ist widersprüchlich (Seite 2: t_x vertikal; Seite 3: t_x horizontal). Zudem zeigt das im PDF abgebildete Ergebnispiktogramm (Seite 3) keine erkennbare 5-fache Rotationssymmetrie, was das REFUTED-Urteil zu C003/C016 zusätzlich stützt."
+  ],
+  "urteile": {
+   "D036-C001": "BESTAETIGT",
+   "D036-C002": "BESTAETIGT",
+   "D036-C003": "KORRIGIERT",
+   "D036-C004": "BESTAETIGT",
+   "D036-C005": "BESTAETIGT",
+   "D036-C006": "BESTAETIGT",
+   "D036-C007": "BESTAETIGT",
+   "D036-C008": "BESTAETIGT",
+   "D036-C009": "BESTAETIGT",
+   "D036-C010": "BESTAETIGT",
+   "D036-C011": "BESTAETIGT",
+   "D036-C012": "BESTAETIGT",
+   "D036-C013": "BESTAETIGT",
+   "D036-C014": "BESTAETIGT",
+   "D036-C015": "BESTAETIGT",
+   "D036-C016": "BESTAETIGT",
+   "D036-C017": "BESTAETIGT",
+   "D036-C018": "BESTAETIGT",
+   "D036-C019": "BESTAETIGT",
+   "D036-C020": "BESTAETIGT",
+   "D036-C021": "BESTAETIGT",
+   "D036-C022": "BESTAETIGT",
+   "D036-C023": "BESTAETIGT",
+   "D036-C024": "BESTAETIGT",
+   "D036-C025": "BESTAETIGT",
+   "D036-C026": "BESTAETIGT",
+   "D036-C027": "BESTAETIGT",
+   "D036-C028": "BESTAETIGT",
+   "D036-C029": "BESTAETIGT",
+   "D036-C030": "BESTAETIGT",
+   "D036-C031": "BESTAETIGT",
+   "D036-C032": "BESTAETIGT"
+  }
+ }
 }

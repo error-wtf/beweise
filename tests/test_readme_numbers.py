@@ -34,6 +34,19 @@ class ReadmeNumbers(unittest.TestCase):
         # Jede Modulzeile der Quittung ist ein Eintrag der Modulliste (Modul oder Tor); ausgenommene Module stehen unter `module`.
         self.assertEqual(sum(status.values()),sum(len(g['module'])+len(g.get('tore',[])) for g in self.liste['gruppen']))
 
+class DokuNenntWerkzeuge(unittest.TestCase):
+    """Die Pflegeanleitung muss jedes Werkzeug des Release-Tors nennen (am 10.12.2026 fehlten dort neun der 21)."""
+
+    def test_pflegeanleitung_nennt_jedes_werkzeug(self):
+        import runpy
+        gate=runpy.run_path(str(ROOT/'tools/check_release.py'))
+        pflege=(ROOT/'docs/PFLEGE.md').read_text(encoding='utf-8')
+        for tool,*_ in gate['TEILPRUEFUNGEN']:
+            with self.subTest(tool=tool):
+                self.assertIn('tools/'+tool,pflege)
+        self.assertIn('build_source_inventory.py --voll',pflege.replace('\n',' '))
+        self.assertIn('build_manifest.py',pflege)
+
 
 if __name__=='__main__':
     unittest.main()

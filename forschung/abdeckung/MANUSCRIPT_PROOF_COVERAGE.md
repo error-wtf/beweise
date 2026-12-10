@@ -18,7 +18,7 @@ Alle Aussagen: vollständig 153, teilweise 206, nicht 557, nicht anwendbar 388. 
 | Mathematischer Status | Abdeckung | Anzahl |
 |---|---|---:|
 | CONDITIONAL | FULLY_FORMALIZED | 16 |
-| CONDITIONAL | NOT_FORMALIZED | 87 |
+| CONDITIONAL | NOT_FORMALIZED | 90 |
 | CONDITIONAL | PARTIALLY_FORMALIZED | 35 |
 | DEFINITION | FULLY_FORMALIZED | 23 |
 | DEFINITION | NOT_APPLICABLE | 3 |
@@ -26,7 +26,7 @@ Alle Aussagen: vollständig 153, teilweise 206, nicht 557, nicht anwendbar 388. 
 | DEFINITION | PARTIALLY_FORMALIZED | 10 |
 | NOT_APPLICABLE | NOT_APPLICABLE | 280 |
 | NUMERICAL_ONLY | NOT_APPLICABLE | 2 |
-| NUMERICAL_ONLY | NOT_FORMALIZED | 47 |
+| NUMERICAL_ONLY | NOT_FORMALIZED | 44 |
 | NUMERICAL_ONLY | PARTIALLY_FORMALIZED | 10 |
 | OPEN | FULLY_FORMALIZED | 74 |
 | OPEN | NOT_APPLICABLE | 71 |
@@ -49,11 +49,11 @@ Alle Aussagen: vollständig 153, teilweise 206, nicht 557, nicht anwendbar 388. 
 | D008 | V21 – Mass Resonance Binding (TeX) | 44 | 30 | 0 | 9 | 24 | 11 | VOLLSTAENDIG |
 | D016 | V17 – Geometry from Phase Relations (TeX) | 54 | 33 | 0 | 7 | 30 | 17 | VOLLSTAENDIG |
 | D025 | V16 – Geometry through Correlation (TeX) | 66 | 39 | 0 | 10 | 38 | 18 | FEHLERHAFT: 20 berichtigt (eingetragen), 1 übersehen |
-| D028 | Forschungsbericht V8 | 51 | 20 | 0 | 0 | 32 | 19 | steht aus |
+| D028 | Forschungsbericht V8 | 51 | 20 | 0 | 0 | 32 | 19 | FEHLERHAFT: 3 berichtigt (noch nicht eingetragen) |
 | D032 | V11-Forschungsnachtrag (TeX) | 75 | 48 | 3 | 27 | 26 | 19 | FEHLERHAFT: 1 berichtigt (eingetragen) |
-| D033 | Sagnac.pdf | 56 | 33 | 0 | 0 | 37 | 19 | steht aus |
+| D033 | Sagnac.pdf | 56 | 33 | 0 | 0 | 37 | 19 | FEHLERHAFT: 1 berichtigt (noch nicht eingetragen) |
 | D034 | TOA V0.1 – Synthese (TeX) | 135 | 64 | 0 | 0 | 74 | 61 | FEHLERHAFT: 6 berichtigt (eingetragen) |
-| D036 | Original: Emergent Spatial Axes from Orthogonal Temporal Interference | 32 | 8 | 0 | 0 | 12 | 20 | steht aus |
+| D036 | Original: Emergent Spatial Axes from Orthogonal Temporal Interference | 32 | 8 | 0 | 0 | 12 | 20 | FEHLERHAFT: 1 berichtigt (noch nicht eingetragen) |
 | D045 | Original: Additive Decomposition of the Observed Light-Travel Time | 26 | 5 | 0 | 0 | 11 | 15 | VOLLSTAENDIG |
 | D058 | V22 – Resonance Confinement Phase Dynamics (TeX) | 52 | 36 | 2 | 4 | 36 | 10 | FEHLERHAFT: 7 berichtigt (eingetragen) |
 | D059 | V19 – Phase Correlations Stress Energy (TeX) | 60 | 38 | 1 | 10 | 29 | 20 | FEHLERHAFT: 2 berichtigt (eingetragen) |

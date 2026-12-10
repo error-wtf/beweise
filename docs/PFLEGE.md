@@ -23,7 +23,31 @@ python3 -IB tools/build_ssz_related_index.py
 python3 -IB tools/build_research_register.py
 python3 -IB tools/compare_statements.py
 python3 -IB tools/verify_versions.py   # nur vor Ort: braucht die Ordner ausserhalb des Repos
+python3 -IB tools/verify_mathverify.py --require-replay   # Prüfer: schreiben nichts
+python3 -IB tools/verify_ssz.py
+python3 -IB tools/verify_ssz_related.py
+python3 -IB tools/verify_archive.py
+python3 -IB tools/build_source_inventory.py --check   # schreiben nur vor Ort und nur mit --voll, siehe unten
+python3 -IB tools/check_coverage.py     # nur wo die Textgrundlagen liegen; sonst --check (siehe REPRODUCTION.md)
+python3 -IB tools/build_verification.py
+python3 -IB tools/classify_unverified.py
+python3 -IB tools/register_originals.py   # nur vor Ort: braucht die Originaldateien
+python3 -IB tools/build_toolchain_locks.py
+python3 -IB tools/build_correction_register.py
+python3 -IB tools/build_version_graph.py
+python3 -IB tools/build_manifest.py      # zuletzt, aus dem beabsichtigten Dateisatz
 ```
+
+Die vollständige Liste der Erzeuger mit ihrem `--check` ist `TEILPRUEFUNGEN` in `tools/check_release.py`. Ein Test hält
+fest, dass diese Seite jedes Werkzeug der Liste nennt. Die Quelleninventur `tools/build_source_inventory.py --voll
+VERZEICHNIS` wird nur vor Ort geschrieben (und braucht die Bestände außerhalb des Repos); sonst ist sie nur zu prüfen:
+`python3 -IB tools/build_source_inventory.py --check`.
+
+Nur prüfen und nichts schreiben die Prüfer: `tools/verify_mathverify.py --require-replay`, `tools/verify_ssz.py`,
+`tools/verify_ssz_related.py` und `tools/verify_archive.py` (Quittungen, Rohbelege, Importmengen, Axiomzeilen, Register
+und Links gegen die festgehaltenen Hashes) und `tools/check_release.py` als Ganzes (Manifest, Prüfer, alle `--check`,
+auf diesem Rechner zusätzlich die Berechtigungs-Vorprüfung). Was das Tor auf einem Rechner ohne örtliche Bestände nicht
+prüfen kann, sagt seine Schlusszeile ([REPRODUCTION.md](../forschung/abdeckung/REPRODUCTION.md)).
 
 Das Forschungsregister `forschung/REGISTER.md` und das Satzregister `forschung/SATZREGISTER.md` werden aus der Replay-Quittung `forschung/belege/quittung.json`, der Modulliste `forschung/module.json` und den Rohbelegen erzeugt. Ihr `--check` vergleicht zusätzlich die Quellhashes, die Rohbelege gegen die Quittung, die Herkunftsliste `forschung/belege/herkunft-20261210.json`, die aufgelösten Axiom-Abfragen und die Zählung im Prüfstand.
 
