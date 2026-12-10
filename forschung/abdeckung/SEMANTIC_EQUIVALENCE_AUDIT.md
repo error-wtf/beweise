@@ -2894,7 +2894,7 @@ Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda
 
 - `CarmenCore.chart_beta_isotropic_derivative` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Core/CarmenCore.RapidityChart`)
   - Typ: `∀ (b : ℝ), |b| < 1 → HasDerivAt (fun x => x * CarmenCore.chartIsotropic x) (CarmenCore.chartEven b) b`
-  - Begründung: chart_beta_isotropic_derivative: HasDerivAt (fun x => x * chartIsotropic x) (chartEven b) b für |b| < 1 — genau G(b) = d/dβ[β·I(β)](b) für die Manuskriptobjekte (chartIsotropic = I, chartEven = G als geschlossene Formen).
+  - Begründung: chart_beta_isotropic_derivative: HasDerivAt (fun x => x * chartIsotropic x) (chartEven b) b für |b| < 1 — genau G(b) = d/dβ[β·I(β)] (b) für die Manuskriptobjekte (chartIsotropic = I, chartEven = G als geschlossene Formen).
 - `CarmenCore.chartIsotropic` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Core/CarmenCore.RapidityChart`)
   - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 207)`
   - Begründung: Lean definiert I als artanh b/b mit Fortsetzung 1 bei 0 — dasselbe Objekt wie die Manuskriptfunktion.

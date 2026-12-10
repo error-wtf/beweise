@@ -28,7 +28,7 @@
 | 3 | prim-inversion/small_core.py | REPRODUZIERT | <1 s | `PASS 20 grouped small-prime boxes` → kontrollen.txt:2 |
 | 4 | prim-inversion/gcd_rearrange_check.py | REPRODUZIERT | 6 s | `N=200: pairs=triples=14884 … sum=-3613 … PASS` (N=0/1/50/200 identisch) |
 | 5 | prim-inversion/gcd_split_check.py | REPRODUZIERT | <1 s | beide WEIGHTED_IDENTITY-Brüche zifferngleich → kontrollen.txt:35–36 |
-| 6 | prim-inversion/mumu_check.py | REPRODUZIERT | <1 s | `n=4 -> 1, n=8 -> 0, n=12 -> -2, n=36 -> 1, n=72 -> 0` → kontrollen-Quelle, README:95 |
+| 6 | prim-inversion/mumu_check.py | REPRODUZIERT | <1 s | `n=4 -> 1, n=8 -> 0, n=12 -> -2, n=36 -> 1, n=72 -> 0` → kontrollen-Quelle, README:90 |
 | 7 | prim-inversion/bilinear_mu.py | REPRODUZIERT | 1 s | `X=1e+07: … sqrt(X)*T(signed)=+0.2811 sqrt(X)*diag=0.0533 offdiag=+0.2277` → kontrollen.txt:100 |
 | 8 | prim-inversion/bilinear_mu_gpu.py | **NICHT_GETESTET** | — | Grund: braucht nvcc + GPU (CUDA sm_89, GPU-Lock) — GPU-Verbot |
 | 9 | prim-inversion/box_vs_full.py | REPRODUZIERT | 256 s | `rect +0.1209/+0.4103/+0.2811`, `box +0.1067/+0.0993/+0.2820`, `RMS T_box 0.3293, ratio 9.869, corr +0.982` → kontrollen.txt:316–324 |
@@ -55,19 +55,19 @@
 | 29 | green-separation/pin/…/theta_interval.py | REPRODUZIERT (indirekt) | <1 s | Bibliotheksmodul ohne `__main__`; Funktion byte-identisch über die Treiber 26/28 |
 | 30 | green-separation/pin/…/theta_tail_bounds.py | REPRODUZIERT (indirekt) | <1 s | Bibliotheksmodul ohne `__main__`; Funktion byte-identisch über die Treiber 26/28 |
 | 31 | forschung/replay.py | **NICHT_GETESTET** | 900 s (Abbruch) | exit 124 = 900-s-Zeitgrenze; 3 Negativkontrollen PASS, 160 Module `STRENG_NANODA`, Gesamtabschluss nicht erreicht |
-| 32 | ssz-portal-v2/check_symbolic.py | REPRODUZIERT | 1 s | Schlusssatz **byte-identisch** mit `symbolic-replay.log:1` |
+| 32 | ssz-portal-v2/check_symbolic.py | REPRODUZIERT | 1 s | Schlusssatz **byte-identisch** mit `symbolic-replay.log:1` (erster Versuch exit 2 wegen falschem Pfad, Wiederholung exit 0, 1 s) |
 
-**Statistik: 30 × REPRODUZIERT (davon 26 wörtlich ziffern-/bytegleich, 2 Bibliotheksmodule indirekt), 0 × ABWEICHUNG, 0 × NICHT_LAUFFAEHIG, 2 × NICHT_GETESTET.**
+**Statistik: 30 × REPRODUZIERT (davon 26 ausdrücklich ziffern-/bytegleich geprüft, 2 Bibliotheksmodule indirekt; die Zuordnung der übrigen zwei Läufe zu einer der beiden Gruppen ist in der Tabelle nicht gesondert vermerkt), 0 × ABWEICHUNG, 0 × NICHT_LAUFFAEHIG, 2 × NICHT_GETESTET.**
 
 ### Befunde (Abweichungen zwischen heutigem Lauf und gespeicherten Angaben)
 
-1. **second_order_check.py, Negativkontrolle (3a) λ = 1,1:** Heute druckt das Skript das Verhältnis E₃₀₀/E₁₀ in fester Dezimaldarstellung (207 Ziffern, ≈ 2,0557·10²⁰⁶); gespeichert steht in `forschung/belege/kontrollen.txt:291` die abgekürzte Angabe `2.06e174`. Die führenden Mantissen stimmen überein (2,06), der Exponent ist in der gespeicherten Quelle eine Handnotiz ohne Rohzeile (keine `.out`-Datei mit den vollen Ziffern liegt im Repo). Bei dieser Größe handelt es sich um das Energieverhältnis eines **absichtlich divergierenden** Gitterlaufs nahe der Float-Overflow-Grenze — die Größenordnung ist Rundungsrauschen, das Skript zieht daraus keine Zahlfolgerung, nur STABIL/INSTABIL (beide Male UNSTABIL). Alle zertifizierenden Werte desselben Laufs (Charpoly 2,5e−15, Modus kh=π 3,1289e15, CFL 0/2000, Kontinuum 0,9999999699) sind ziffernidentisch. **Einstufung: Anmerkung, kein Wertebefund** — als ABWEICHUNG wäre sie falsch, weil der gespeicherte Wert kein voller Zahlwert ist.
+1. **second_order_check.py, Negativkontrolle (3a) λ = 1,1:** Heute druckt das Skript das Verhältnis E₃₀₀/E₁₀ in fester Dezimaldarstellung (216 Ganzzahl-Stellen, ≈ 2,0557·10²¹⁵; das sind 41 Größenordnungen über der Handnotiz; der heutige Wert wurde von der unabhängigen Prüfung byte-identisch reproduziert); gespeichert steht in `forschung/belege/kontrollen.txt:303` (zusätzlich uhr-README:75 „≈ 10¹⁷⁴“) die abgekürzte Handnotiz `2.06e174`. Die führenden Mantissen stimmen überein (2,06), der Exponent ist in der gespeicherten Quelle eine Handnotiz ohne Rohzeile (keine `.out`-Datei mit den vollen Ziffern liegt im Repo). Bei dieser Größe handelt es sich um das Energieverhältnis eines **absichtlich divergierenden** Gitterlaufs nahe der Float-Overflow-Grenze — die Größenordnung ist Rundungsrauschen, das Skript zieht daraus keine Zahlfolgerung, nur STABIL/INSTABIL (beide Male UNSTABIL). Alle zertifizierenden Werte desselben Laufs (Charpoly 2,5e−15, Modus kh=π 3,1289e15, CFL 0/2000, Kontinuum 0,9999999699) sind ziffernidentisch. **Einstufung: Anmerkung, kein Wertebefund** — als ABWEICHUNG wäre sie falsch, weil der gespeicherte Wert kein voller Zahlwert ist.
 2. Kein anderer Vergleichswert weicht ab; 3 Logs sind byte-identisch (`spur.log`, `segment.log`, `gegenprobe.log`, `cmp`-geprüft), alle übrigen Vergleiche stimmen in jeder gedruckten Ziffer.
 
 ### Was nicht lief (mit Grund)
 
 - **bilinear_mu_gpu.py — NICHT_GETESTET:** benötigt `nvcc` und eine CUDA-GPU (`-arch=sm_89`, `flock` auf GPU-Lock) und schreibt Tabellen/Binary. GPU-Nutzung ist laut Auftrag verboten. Der CPU-Zwilling `bilinear_mu.py` ist dafür heute reproduziert.
-- **forschung/replay.py — NICHT_GETESTET (vollständig):** Start sauber (Negativkontrollen: eingeschmuggeltes Axiom sichtbar, `sorry` rot, Nanoda-Ablehnung — alles PASS), danach 160 Module in `STRENG_NANODA` geprüft (Logs unter `~/.local/share/ssz-abdeckung/2026-12-10/numerik/replay-out/logs`, 626 Dateien), aber der Gesamtdurchlauf aller Gruppen überschreitet die vorgeschriebene 900-s-Grenze → `timeout`-Abbruch, exit 124, keine Abschluss-Quittung. Der Lauf beweist damit **nicht**, dass das volle Replay-Verfahren heute in der geforderten Zeit reproduzierbar ist; er zeigt nur, dass es anläuft und bis dahin fehlerfrei ist.
+- **forschung/replay.py — NICHT_GETESTET (vollständig):** Start sauber (Negativkontrollen: eingeschmuggeltes Axiom sichtbar, `sorry` rot, Nanoda-Ablehnung — alles PASS), danach 160 Module in `STRENG_NANODA` geprüft (Logs unter `~/.local/share/ssz-abdeckung/2026-12-10/numerik/replay-out/logs`, 626 Dateien), aber der Gesamtdurchlauf aller Gruppen überschreitet die vorgeschriebene 900-s-Grenze → `timeout`-Abbruch, exit 124, keine Abschluss-Quittung. Der Lauf beweist damit **nicht**, dass das volle Replay-Verfahren heute in der geforderten Zeit reproduzierbar ist; er zeigt nur, dass es anläuft und bis dahin fehlerfrei ist. **Einordnung (Nachtrag nach der unabhängigen Prüfung):** Am selben Tag lief `replay.py` bei der Koordination elfmal vollständig (Lauf 9: 26 min 23 s, Lauf 11: 26 min 28 s; siehe `forschung/abdeckung/REPRODUCTION.md`, Quittung `forschung/belege/quittung.json`). Der Abbruch nach 900 s betraf nur diesen Auditlauf unter seiner Zeitgrenze.
 
 ---
 
@@ -128,7 +128,7 @@ Umgebung je Lauf: System-Läufe mit `python3 -IB` (bzw. `-B`, wenn das Skript Na
 
 **gcd_split_check.py** — `python3 -IB gcd_split_check.py`. Auszug: die beiden `WEIGHTED_IDENTITY`-Brüche mit 100-/82-stelligen Zählern — **ziffernidentisch** mit kontrollen.txt:35–36. Beweist: μ-Identität und Bijektion bis N=400, gewichtete Identität A=B=48 in rationaler Arithmetik. Nicht: Unendlichkeit der Paarfamilie.
 
-**mumu_check.py** — `python3 -IB mumu_check.py`. Auszug: `n=4 -> 1, n=8 -> 0, n=12 -> -2, n=36 -> 1, n=72 -> 0`. Vergleich: README:95 („Gegenproben 4 → +1, 8 → 0, 12 → −2, 36 → +1, 72 → 0“) und kontrollen.txt-Quellabschnitt — identisch. Beweist: Träger/Wert/Verschwinden von μ∗μ für alle n ≤ 5000. Nicht: Aussagen über Summen.
+**mumu_check.py** — `python3 -IB mumu_check.py`. Auszug: `n=4 -> 1, n=8 -> 0, n=12 -> -2, n=36 -> 1, n=72 -> 0`. Vergleich: README:90 („Gegenproben 4 → +1, 8 → 0, 12 → −2, 36 → +1, 72 → 0“) und kontrollen.txt-Quellabschnitt — identisch. Beweist: Träger/Wert/Verschwinden von μ∗μ für alle n ≤ 5000. Nicht: Aussagen über Summen.
 
 **bilinear_mu.py** — `python3 -IB bilinear_mu.py`. Auszug (X=10⁷): `sqrt(X)*T(signed)=+0.2811 sqrt(X)*diag=0.0533 sqrt(X)*offdiag=+0.2277`; Vaughan `mismatches = 0`; Diagonalkonstante `0.053516`. Vergleich: kontrollen.txt:96–100 — **alle fünf gedruckten Größen pro X identisch**; README:80 (Faktor 0,053516) identisch. Beweist: Paritätszerlegung und Diagonalterm auf dem Standardgebiet bis X=10⁷, Vaughan-Identität pro Koeffizient bis n=4000. Nicht: die historischen 10⁸/10⁹-Stichproben (kontrollen.txt:101–102) — diese Bedienung per Argument wurde heute nicht gefahren (Standardlauf reproduziert, wie auch in kontrollen.txt:335 vermerkt „bilinear_mu.py Standardlauf exit 0“).
 
@@ -188,7 +188,7 @@ Befehl: `python3 -IB forschung/replay.py --bin ~/.elan/toolchains/leanprover--le
 
 ### 4.5 evidence/ssz-portal-v2/check_symbolic.py
 
-Befehl: `python3 -IB <Sandbox-Kopie>/check_symbolic.py` (1 s; erster Startversuch mit falschem Pfad endete exit 2 und wurde sauber wiederholt — beide Einträge in quittung.json). Auszug: `exact: jets and distinct blend, isotropic PPN, flow, three curvature references, canonical centre, rank and sign test`. Vergleich: `evidence/ssz-portal-v2/symbolic-replay.log:1` — **byte-identisch**; die zugehörige `symbolic-receipt.json` vermerkt denselben Skript-Hash (227b23ac…) wie heute. Beweist: die symbolischen Endpunkt-/PPN-/Krümmungs-/Rang-Kontrollen laufen heute mit sympy 1.14.0 fehlerfrei durch. Nicht: eine neue Verifikation des Portal-JS oder eines unabhängigen Kernel (steht in der Receipt-`scope`).
+Befehl: `python3 -IB <Sandbox-Kopie>/check_symbolic.py` (1 s; erster Startversuch mit falschem Pfad endete exit 2 und wurde sauber wiederholt — beide Einträge in `quittung-lauf.jsonl`; `quittung.json` führt nur den Fehlstart mit exit 2). Auszug: `exact: jets and distinct blend, isotropic PPN, flow, three curvature references, canonical centre, rank and sign test`. Vergleich: `evidence/ssz-portal-v2/symbolic-replay.log:1` — **byte-identisch**; die zugehörige `symbolic-receipt.json` vermerkt denselben Skript-Hash (227b23ac…) wie heute. Beweist: die symbolischen Endpunkt-/PPN-/Krümmungs-/Rang-Kontrollen laufen heute mit sympy 1.14.0 fehlerfrei durch. Nicht: eine neue Verifikation des Portal-JS oder eines unabhängigen Kernel (steht in der Receipt-`scope`).
 
 ---
 
@@ -204,8 +204,19 @@ Befehl: `python3 -IB <Sandbox-Kopie>/check_symbolic.py` (1 s; erster Startversuc
 
 ## 6. Belegablage
 
-- Rohprotokolle: `/home/error/Dokumente/beweise/forschung/belege/numerik-20261210/<Skriptname>.log` (32 Dateien, inkl. leerer theta-Modul-Logs und des 900-s-Replay-Logs).
-- Quittungen: `/home/error/Dokumente/beweise/forschung/belege/numerik-20261210/quittung.json` (32 Einträge: Skript-Pfad, SHA-256, Befehl, Verzeichnis, Beginn/Ende UTC, Ende-Code, Dauer; bilinear_mu_gpu.py als `nicht_ausgefuehrt` mit Grund).
+- Rohprotokolle: `/home/error/Dokumente/beweise/forschung/belege/numerik-20261210/<Skriptname>.log` (31 Dateien, inkl. leerer theta-Modul-Logs und des 900-s-Replay-Logs).
+- Quittungen: `/home/error/Dokumente/beweise/forschung/belege/numerik-20261210/quittung.json` (32 Einträge: Skript-Pfad, SHA-256, Befehl, Verzeichnis, Beginn/Ende UTC, Ende-Code, Dauer; bilinear_mu_gpu.py als `nicht_ausgefuehrt` mit Grund); vollständiges Laufprotokoll `quittung-lauf.jsonl` (führt auch den geglückten Wiederholungslauf von check_symbolic.py).
 - Sandbox-Kopien (Startverzeichnisse): `/home/error/.local/share/ssz-abdeckung/2026-12-10/numerik/{prim-inversion,traversal-uhr,green-sep}`; Replay-Teilausgaben unter `…/numerik/replay-out/`.
 - Referenzwerte: `/home/error/Dokumente/beweise/forschung/belege/kontrollen.txt`; `forschung/riemann/prim-inversion/{README.md,RH_GRENZEN.md}`; `forschung/ssz/traversal-uhr/{README.md,KG_EMT.md}`; `evidence/green-separation-20261125/{spur.log,segment.log,gegenprobe.log,BEFUND.md,SHA256SUMS,replay-20261203/receipt.json}`; `evidence/ssz-portal-v2/{symbolic-replay.log,symbolic-receipt.json}`.
 - Es wurden **keine Dateien im Repo verändert**; dieser Bericht und die Belegablage sind neu.
+
+## Berichtigungen nach der unabhängigen Prüfung (10. Dezember 2026, 20:05 UTC)
+
+Die unabhängige Prüfung (`NUMERICAL_PRUEFUNG.md`) hat alle 32 Pfade, SHA-256, Urteile und Dauern gegen die Quittung abgeglichen und sieben Läufe
+in frischen Kopien byte-identisch wiederholt. Urteil: numerische Substanz vollständig bestätigt, Dokumentation fehlerhaft. Berichtigt sind hier:
+Zeilenangabe der Handnotiz (303, nicht 291) und Stellenzahl des heutigen Werts (216 Ganzzahl-Stellen, ≈ 2,0557·10²¹⁵, nicht 207 und 10²⁰⁶);
+README-Zeile 90 (nicht 95) für mumu_check; Fehlstart und Wiederholung von check_symbolic.py mit dem richtigen Beleg (`quittung-lauf.jsonl`);
+Zahl der Rohprotokolle (31, nicht 32); die Statistikzeile nennt jetzt die nicht zugeordneten zwei Läufe; die replay.py-Zeile verweist auf die
+elf vollständigen Läufe desselben Tages. Nicht übernommen ist Vorschlag K6 (nachträgliches Ergänzen eines Eintrags in der gespeicherten
+Quittung `quittung.json`): Die Quittung bleibt das unveränderte Protokoll des Auditläufs; Beleg für den geglückten Wiederholungslauf ist
+`quittung-lauf.jsonl`. Keine Korrektur berührt einen Zahlenwert oder ein Urteil.

@@ -166,6 +166,17 @@ class CheckCoverageTests(unittest.TestCase):
         self.schreibe([claim(1, status_mathematik='CONDITIONAL', aenderungen=anderes)])
         cc.pruefe_einheit('DTST', self.einheiten, self.index)
 
+    def test_formelklammern_werden_in_berichten_nicht_zu_links(self):
+        """Datentexte sind kein Markdown: „d/dβ[β·I(β)](b)“ darf im Bericht kein Link „[β·I(β)](b)“ werden (Verify_archive meldet sonst einen toten Link)."""
+        self.schreibe([claim(1, aussage='G(b) = d/dβ[β·I(β)](b) für |b| < 1', beleg_mathematik='Herleitung [β·I(β)](b) ausgewertet.')])
+        d = cc.pruefe_einheit('DTST', self.einheiten, self.index)
+        self.assertEqual(d['claims'][0]['aussage'], 'G(b) = d/dβ[β·I(β)](b) für |b| < 1')       # die Daten bleiben unverändert
+        markdown = {name: inhalt for name, inhalt in cc.berichte({'DTST': d}, self.quittung, self.einheiten).items() if name.endswith('.md')}
+        self.assertIn('SEMANTIC_EQUIVALENCE_AUDIT.md', markdown)
+        for name, inhalt in markdown.items():
+            self.assertNotIn('](b)', inhalt, name)
+        self.assertTrue(any('[β·I(β)] (b)' in inhalt for inhalt in markdown.values()))
+
     def test_datei_in_arbeit_wird_nur_geprueft(self):
         """Eine Datei in Arbeit (claims/<Einheit>.json.wip) ist noch keine Auditdatei: Sie wird geprüft, aber es wird nichts
         geschrieben, und sie gehört nicht zu den Berichten. So blockiert ein laufender Auditor die Berichte nicht."""

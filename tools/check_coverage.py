@@ -337,7 +337,8 @@ def pruefe_einheit(einheit, einheiten, index, definitionen=None, pfad=None):
 
 
 def zeile(s):
-    return norm(str(s))
+    # Datentexte sind kein Markdown: „[…](…)“ in einer Formel (Auswertung „](b)“) würde als Link gelesen und vom Linkprüfer beanstandet.
+    return norm(str(s)).replace('](', '] (')
 
 
 def berichte(geprueft, quittung, einheiten):
