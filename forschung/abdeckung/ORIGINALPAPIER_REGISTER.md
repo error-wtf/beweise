@@ -45,7 +45,7 @@ Dieses Register ist eine Bestandsaufnahme. Es sagt nichts darüber, ob eine Arbe
 
 ## Fundorte, Dubletten und Auditstand
 
-24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 0, Gegenprüfungen für 0 der 24 Einheiten vor.
+24 der 24 Arbeiten liegen mehrfach vor (2442 weitere Fundorte desselben Inhalts); im Repo liegt kein Exemplar (0). Auditdateien liegen für 1, Gegenprüfungen für 1 der 24 Einheiten vor.
 
 | Einheit | Datei | SHA-256 | Weitere Fundorte | Auditdatei | Gegenprüfung |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Dieses Register ist eine Bestandsaufnahme. Es sagt nichts darüber, ob eine Arbe
 | D042 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-InfallingMatterandRadiowaves.pdf` | `9d392644b8e5858063d99358eb64efb209efa007f3648041385acee95b22039f` | 98 | nein | nein |
 | D043 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/ATransformation-BasedDefinitionofLocalLorentzInvarianceandItsConnectiontoFrameDragging.pdf` | `80347071ab0efd1ce3857c3ded9d0fc692e79a60ba6ec43deaec7924e3b0bbe6` | 98 | nein | nein |
 | D044 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetime-AFrequency-BasedFrameworkforGravityLightandBlackHoles.pdf` | `7c3641a615ee75f1c58f55bd096201c4171a20362889e53ceb6a16761330f55c` | 98 | nein | nein |
-| D045 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/AdditiveDecompositionoftheObservedLight-TravelTime.pdf` | `21c7e65d8208f2ee954aa5af707f7edf414d5d771a07773e9483ef84acda6e0c` | 98 | nein | nein |
+| D045 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/AdditiveDecompositionoftheObservedLight-TravelTime.pdf` | `21c7e65d8208f2ee954aa5af707f7edf414d5d771a07773e9483ef84acda6e0c` | 98 | ja | ja |
 | D046 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandPi.pdf` | `438ac19b72ef457d93261392aba70c30d6ec19adbdd966541591cc94dc92c5a0` | 98 | nein | nein |
 | D047 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/ANo-GoTheoremforIn-FlightPhotonRetuninginGravitationalRedshift.pdf` | `ebe38a1bdb6df2c6dbd6baaa9b7d6057c2ba1b6ba0d054bb0890c34c72bfb2a7` | 98 | nein | nein |
 | D048 | `/home/error/Dokumente/SSZ_TOA_V0.1/sources/SegmentedSpacetimeandtheNaturalBoundaryofBlackHoles-ImplicationsfortheCosmicCensorshipConjecture.pdf` | `f0af3e91ad0e076470670cc41c6589b6520246354e72eb0e044f14502b5a83f3` | 98 | nein | nein |
