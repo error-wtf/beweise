@@ -1,0 +1,32 @@
+theorem SSZCanonicalRegularity.canonical_derivatives (x : Real) (hx : LT.lt (OfNat.ofNat 0) x) :
+  And
+    (HasDerivAt SSZCanonicalModel.xi
+      (SSZCanonicalRegularity.stitch CanonicalJets.sp CanonicalJets.bp CanonicalJets.wp x) x)
+    (HasDerivAt (SSZCanonicalRegularity.stitch CanonicalJets.sp CanonicalJets.bp CanonicalJets.wp)
+      (SSZCanonicalRegularity.stitch CanonicalJets.ss CanonicalJets.bs CanonicalJets.ws x) x) :=
+  _
+
+theorem SSZCanonicalRegularity.canonical_xi_C2 :
+  ContDiffOn Real (OfNat.ofNat 2) SSZCanonicalModel.xi (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZCanonicalRegularity.canonical_xi_C2._simp_1_1 :
+  Eq (LT.lt SSZCanonicalModel.x0 SSZCanonicalModel.x1) True :=
+  _
+
+theorem SSZCanonicalRegularity.stitch.eq_1 (f g h : Real → Real) :
+  Eq (SSZCanonicalRegularity.stitch f g h)
+    (RegularityGlue.paste SSZCanonicalModel.x0 f (RegularityGlue.paste SSZCanonicalModel.x1 g h)) :=
+  _
+
+theorem SSZCanonicalRegularity.stitch_eq_canonical :
+  Eq (SSZCanonicalRegularity.stitch SSZCanonicalModel.strong SSZCanonicalModel.bridge SSZCanonicalModel.weak)
+    SSZCanonicalModel.xi :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

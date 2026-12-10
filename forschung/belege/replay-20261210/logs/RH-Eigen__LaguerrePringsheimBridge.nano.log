@@ -1,0 +1,100 @@
+theorem RHResearch.LaguerrePringsheim.rhOfDiskExtension :
+  forall {F : Complex → Complex},
+  AnalyticOnNhd Complex F (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)) → Filter.EventuallyEq (nhds (OfNat.ofNat 0)) F
+      (fun (w : Complex) => logDeriv JumpTransfer.J (RHResearch.LaguerrePringsheim.toS w)) →
+  RiemannHypothesis :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.rhOfDiskExtension._simp_1_1.{u} :
+  forall {α : Type u}
+    [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.3112555092._hygCtx._hyg.6 : PseudoMetricSpace α] {x y : α}
+    {ε : Real},
+  Eq (Membership.mem (Metric.ball x ε) y) (LT.lt (Dist.dist y x) ε) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.rhOfTaylorRadius :
+  forall {p : FormalMultilinearSeries Complex Complex Complex},
+  HasFPowerSeriesAt (fun (w : Complex) => logDeriv JumpTransfer.J (RHResearch.LaguerrePringsheim.toS w)) p
+      (OfNat.ofNat 0) →
+  LE.le (OfNat.ofNat 1) (FormalMultilinearSeries.radius p) → RiemannHypothesis :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.rhOfTaylorRadius._simp_1_1.{u} :
+  forall {α : Type u}
+    [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.3112555092._hygCtx._hyg.6 : PseudoMetricSpace α] {x y : α}
+    {ε : Real},
+  Eq (Membership.mem (Metric.ball x ε) y) (LT.lt (Dist.dist y x) ε) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.summable_of_recenter_budget :
+  forall {b : Nat → Real},
+  (forall (i : Nat), LE.le (OfNat.ofNat 0) (b i)) → (forall {x y C : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le (OfNat.ofNat 0) y → (forall (m : Nat),
+    LE.le
+      (Finset.sum (Finset.range m)
+        (fun (n : Nat) =>
+        Finset.sum (Finset.range (HAdd.hAdd n (OfNat.ofNat 1)))
+          (fun (j : Nat) =>
+          HMul.hMul (b n)
+            (HMul.hMul (HMul.hMul (HPow.hPow x j) (HPow.hPow y (HSub.hSub n j))) (Nat.cast (Nat.choose n j)))))) C) →
+  Summable (fun (n : Nat) => HMul.hMul (b n) (HPow.hPow (HAdd.hAdd x y) n)) (SummationFilter.unconditional Nat)) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toS._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RHResearch.LaguerrePringsheim.toS.eq_1 (w : Complex) :
+  Eq (RHResearch.LaguerrePringsheim.toS w)
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) w) (HSub.hSub (OfNat.ofNat 1) w))) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toS_inEuler_iff (w : Complex) (hw : Ne w (OfNat.ofNat 1)) :
+  Iff (LT.lt (OfNat.ofNat 1) (Complex.re (RHResearch.LaguerrePringsheim.toS w)))
+    (LT.lt (Norm.norm (HSub.hSub w (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))))
+      (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3))) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toS_inRight_iff (w : Complex) (hw : Ne w (OfNat.ofNat 1)) :
+  Iff (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re (RHResearch.LaguerrePringsheim.toS w)))
+    (LT.lt (Norm.norm w) (OfNat.ofNat 1)) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toS_re (w : Complex) :
+  Eq (Complex.re (RHResearch.LaguerrePringsheim.toS w))
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) (DFunLike.coe Complex.normSq w))
+        (DFunLike.coe Complex.normSq (HSub.hSub (OfNat.ofNat 1) w)))) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toS_toW (s : Complex)
+  (hs : LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s)) :
+  Eq (RHResearch.LaguerrePringsheim.toS (RHResearch.LaguerrePringsheim.toW s)) s :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toS_zero :
+  Eq (RHResearch.LaguerrePringsheim.toS (OfNat.ofNat 0)) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toW._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem RHResearch.LaguerrePringsheim.toW.eq_1 (s : Complex) :
+  Eq (RHResearch.LaguerrePringsheim.toW s)
+    (HDiv.hDiv (HSub.hSub s (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+      (HAdd.hAdd s (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toW_inDisk (s : Complex)
+  (hs : LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s)) :
+  LT.lt (Norm.norm (RHResearch.LaguerrePringsheim.toW s)) (OfNat.ofNat 1) :=
+  _
+
+theorem RHResearch.LaguerrePringsheim.toW_toS (w : Complex) (hw : Ne w (OfNat.ofNat 1)) :
+  Eq (RHResearch.LaguerrePringsheim.toW (RHResearch.LaguerrePringsheim.toS w)) w :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

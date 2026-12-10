@@ -1,0 +1,21 @@
+theorem RiemannChallenge.Statement.eq_1 :
+  Eq RiemannChallenge.Statement
+    (Iff RiemannHypothesis
+      (forall (s : Complex),
+      LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) →
+      LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)) (Complex.im s) → Ne (RiemannChallenge.halfXi s)
+        (OfNat.ofNat 0))) :=
+  _
+
+theorem RiemannChallengeAdapter.literal_mellin_eq_halfXi :
+  Eq (mellin ThetaMellinExchange.thetaSeries) RiemannChallenge.halfXi :=
+  _
+
+theorem RiemannChallengeAdapter.rh_iff_halfXi_above_one_fifth : RiemannChallenge.Statement := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

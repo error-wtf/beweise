@@ -1,0 +1,48 @@
+theorem ThetaSeriesDifferentiation.gaussianMoment.eq_1 (k : Nat) (y : Real) :
+  Eq (ThetaSeriesDifferentiation.gaussianMoment k y)
+    (tsum (fun (n : Nat) => ThetaSeriesDifferentiation.momentMode k n y) (SummationFilter.unconditional Nat)) :=
+  _
+
+theorem ThetaSeriesDifferentiation.gaussianMoment_hasDerivAt (k : Nat) (y : Real) (hy : LT.lt (OfNat.ofNat 0) y) :
+  HasDerivAt (ThetaSeriesDifferentiation.gaussianMoment k)
+    (Neg.neg (ThetaSeriesDifferentiation.gaussianMoment (HAdd.hAdd k (OfNat.ofNat 1)) y)) y :=
+  _
+
+theorem ThetaSeriesDifferentiation.gaussianMoment_summable (k : Nat) (y : Real) (hy : LT.lt (OfNat.ofNat 0) y) :
+  Summable (fun (n : Nat) => ThetaSeriesDifferentiation.momentMode k n y) (SummationFilter.unconditional Nat) :=
+  _
+
+theorem ThetaSeriesDifferentiation.logThetaDifferential_eq_series (x : Real) :
+  Eq
+    (HDiv.hDiv
+      (HSub.hSub (iteratedDeriv (OfNat.ofNat 2) ThetaJacobiInversion.weightedLogTheta x)
+        (HDiv.hDiv (ThetaJacobiInversion.weightedLogTheta x) (OfNat.ofNat 4))) (OfNat.ofNat 4))
+    (HMul.hMul (Complex.ofReal (Real.exp (HDiv.hDiv x (OfNat.ofNat 2))))
+      (ThetaMellinExchange.thetaSeries (Real.exp x))) :=
+  _
+
+theorem ThetaSeriesDifferentiation.momentMode.eq_1 (k n : Nat) (y : Real) :
+  Eq (ThetaSeriesDifferentiation.momentMode k n y)
+    (HMul.hMul (HPow.hPow (Complex.ofReal (ThetaMellinExchange.modeParameter n)) k)
+      (ThetaModeMellin.negExp (HMul.hMul (ThetaMellinExchange.modeParameter n) y))) :=
+  _
+
+theorem ThetaSeriesDifferentiation.thetaSeries_eq_gaussianMoments (t : Real) (ht : LT.lt (OfNat.ofNat 0) t) :
+  Eq (ThetaMellinExchange.thetaSeries t)
+    (HSub.hSub
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Complex.ofReal t) (OfNat.ofNat 4)))
+        (ThetaSeriesDifferentiation.gaussianMoment (OfNat.ofNat 2) (HPow.hPow t (OfNat.ofNat 2))))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Complex.ofReal t) (OfNat.ofNat 2)))
+        (ThetaSeriesDifferentiation.gaussianMoment (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 2))))) :=
+  _
+
+theorem ThetaSeriesDifferentiation.thetaSeries_inv (t : Real) (ht : LT.lt (OfNat.ofNat 0) t) :
+  Eq (ThetaMellinExchange.thetaSeries (Inv.inv t)) (HMul.hMul (Complex.ofReal t) (ThetaMellinExchange.thetaSeries t)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

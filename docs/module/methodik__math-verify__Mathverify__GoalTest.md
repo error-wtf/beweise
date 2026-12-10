@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.GoalTest`](../../projekte/mathverify/Mathverify/GoalTest.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `NEGATIVE_CONTROL_OK`; 2 Theorem-Einträge | [`Mathverify.GoalTest`](../../projekte/mathverify/Mathverify/GoalTest.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.GoalTest.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.GoalTest.json) |
 
 ## Fachliche Einordnung

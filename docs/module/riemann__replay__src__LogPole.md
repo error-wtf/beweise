@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 11 Theorem-Einträge | [`LogPole`](../../eigen/riemann/replay/src/LogPole.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/RH-Eigen__LogPole.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/RH-Eigen__LogPole.json) |
 | RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`LogPole`](../../eigen/riemann/replay/src/LogPole.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/LogPole.log) |
 | RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`LogPole`](../../eigen/riemann/replay/src/LogPole.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/LogPole.log) |
 

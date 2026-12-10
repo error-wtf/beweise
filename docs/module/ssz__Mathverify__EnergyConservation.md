@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 8 Theorem-Einträge | [`Mathverify.EnergyConservation`](../../projekte/mathverify/Mathverify/EnergyConservation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_EnergyConservation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_EnergyConservation.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 8 Theorem-Einträge | [`Mathverify.EnergyConservation`](../../projekte/mathverify/Mathverify/EnergyConservation.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.EnergyConservation.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.EnergyConservation.json) |
 
 ## Fachliche Einordnung

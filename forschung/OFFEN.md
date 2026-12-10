@@ -7,9 +7,11 @@ offen bleibt. Sie ändert kein Prüfurteil; sie bündelt es. Maßgeblich sind [P
 ## Verifiziert
 
 Jeder Satz in [SATZINDEX.json](SATZINDEX.json) und [SATZREGISTER.md](SATZREGISTER.md) ist mit seinem elaborierten Typ
-und seiner Axiombasis festgehalten: 1903 Theoreme in 108 Modulen, 1880 öffentliche zusätzlich mit Nanoda
+und seiner Axiombasis festgehalten: 2586 Theoreme in 175 Modulen, 2444 öffentliche zusätzlich mit Nanoda
 nachgerechnet, nur `propext`, `Classical.choice`, `Quot.sound`, kein `sorry`, keine deklarierten Axiome. Das gilt
-für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind, steht im jeweiligen Typ.
+für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind, steht im jeweiligen Typ. Seit dem zweiten Lauf
+vom 10. Dezember 2026 gehören die eigenen Quellsätze dazu (RH-Replay, Portal V2, verwandte Beweise); was davon nicht gedeckt ist,
+steht unten in der Tabelle.
 
 ## Offen
 
@@ -31,6 +33,7 @@ für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind
 | Partielle Differentialgleichungen, Metrik aus Phasen | [Phasenmodelle V16–V24](ssz/phasemodelle/README.md) | Algebraische Vergleichsmodelle; keine Herleitung der Metrik aus den Phasen. |
 | Eindeutigkeit der Lösung für `p = 3` | [Item 9](mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean) | Nur als Skizze im Kommentar (Picard–Lindelöf); nicht formalisiert. |
 | `huir_sorry_test : 1 = 2` | `GoalTest.lean` im Mathverify-Schnappschuss | Bewusste Lücke (Negativkontrolle); ausgenommen, zählt nicht als Beweis. |
+| 171 eigene Dateipfade ohne jeden Laufbeleg, zwölf nur mit älteren Belegen | [Prüfstatus je Datei](../docs/PRUEFSTATUS.md) | Historische Fassungen in Hash-Ordnern, Prüf- und Gegenprobedateien unter `eigen/`. Nicht Teil der Quittung, nicht als geprüft gezählt; 48 bestehen einen strengen Compile auch isoliert. |
 
 ## Was die Verifikation nicht aussagt
 

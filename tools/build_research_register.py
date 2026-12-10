@@ -5,7 +5,8 @@ forschung/belege/quittung.json (written by forschung/replay.py after a strict co
 every theorem and a Nanoda check). Without --check the register is written after all verifications pass. With
 --check nothing is written, and any drift fails the release gate:
   - a source whose bytes no longer match the receipt, or a listed file that is missing;
-  - a Lean file under forschung/ that module.json does not list (an unregistered proof);
+  - a Lean file under forschung/ or under a source root of module.json (own source sets under eigen/)
+    that module.json does not list (an unregistered proof);
   - a module list edited after the replay (its hash is recorded in the receipt);
   - a replay that is not complete, failed negative controls, a module that is not in an allowed state,
     or a gate ("tore") that is not red;
@@ -177,13 +178,44 @@ def verify_provenanz(receipt, root=ROOT, herkunft=None):
     return len(eintraege)
 
 
+def quellmodule(liste, root=ROOT):
+    """{Gruppen-ID: {Modulname: Repo-Pfad}} der .lean-Dateien unter den Quellwurzeln der Modulliste, wie der Replay
+    sie einzieht (nur/ohne beachtet). Liegt ein Modul in mehreren Quellen einer Gruppe, gewinnt die spaetere."""
+    root = Path(root)
+    funde = {}
+    for gruppe in liste['gruppen']:
+        module = funde.setdefault(gruppe['id'], {})
+        for quelle in gruppe['quellen']:
+            wurzel = root / quelle['wurzel']
+            need(wurzel.is_dir(), f'source root missing: {quelle["wurzel"]}')
+            for datei in sorted(wurzel.rglob('*.lean')):
+                rel = datei.relative_to(root).as_posix()
+                if '.lake' in datei.parts or 'nur' in quelle and rel not in quelle['nur']:
+                    continue
+                if any(rel.startswith(ohne) for ohne in quelle.get('ohne', [])):
+                    continue
+                module['.'.join(datei.relative_to(wurzel).with_suffix('').parts)] = rel
+    return funde
+
+
 def verify_coverage(liste, receipt, root=ROOT):
-    """Jede .lean-Datei unter forschung/ ist gefuehrt; jede gefuehrte Datei existiert genau dort."""
+    """Jede .lean-Datei unter forschung/ ist als Quelle gefuehrt. Unter den Quellwurzeln der Modulliste (auch
+    ausserhalb von forschung/, z. B. eigene Quellsaetze unter eigen/) ist jede Datei als Modul ihrer Gruppe gefuehrt;
+    eine von einer spaeteren Quelle ueberdeckte Datei (Korrektur-Overlay) zaehlt als mitgefuehrt. Jede gefuehrte
+    Datei liegt unter forschung/ oder in einem Quellwurzel ihrer Gruppe."""
+    root = Path(root)
     gefuehrt = {row['pfad'] for row in receipt['module']}
     vorkommen = {p.relative_to(root).as_posix() for p in (root / 'forschung').rglob('*.lean') if '.lake' not in p.parts}
     need(vorkommen <= gefuehrt, f'unregistered Lean file under forschung/: {sorted(vorkommen - gefuehrt)[:6]}')
-    lokale = {p for p in gefuehrt if p.startswith('forschung/')}
-    need(lokale <= vorkommen, f'listed Lean file missing under forschung/: {sorted(lokale - vorkommen)[:6]}')
+    quellen = quellmodule(liste, root)
+    gefuehrte_module = {}
+    for row in receipt['module']:
+        gefuehrte_module.setdefault(row['gruppe'], set()).add(row['modul'])
+    for gid, module in quellen.items():
+        fehlt = sorted(set(module) - gefuehrte_module.get(gid, set()))
+        need(not fehlt, f'unregistered Lean file in a source root of group {gid}: {fehlt[:4]}')
+    zugehoerig = vorkommen | {pfad for module in quellen.values() for pfad in module.values()}
+    need(gefuehrt <= zugehoerig, f'listed Lean file outside forschung/ and the source roots: {sorted(gefuehrt - zugehoerig)[:6]}')
 
 
 def verify_evidence(receipt, root=ROOT, erlaubt=None):

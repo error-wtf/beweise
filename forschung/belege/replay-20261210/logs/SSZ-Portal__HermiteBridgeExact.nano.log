@@ -1,0 +1,184 @@
+theorem HermiteBridgeExact.Jet.mk.inj :
+  forall {value slope curvature value slope curvature : Real},
+  Eq (HermiteBridgeExact.Jet.mk value slope curvature) (HermiteBridgeExact.Jet.mk value slope curvature) → And
+    (Eq value value) (And (Eq slope slope) (Eq curvature curvature)) :=
+  _
+
+theorem HermiteBridgeExact.Jet.mk.injEq (value slope curvature value slope curvature : Real) :
+  Eq (Eq (HermiteBridgeExact.Jet.mk value slope curvature) (HermiteBridgeExact.Jet.mk value slope curvature))
+    (And (Eq value value) (And (Eq slope slope) (Eq curvature curvature))) :=
+  _
+
+theorem HermiteBridgeExact.Jet.mk.sizeOf_spec (value slope curvature : Real) :
+  Eq (SizeOf.sizeOf (HermiteBridgeExact.Jet.mk value slope curvature))
+    (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf value)) (SizeOf.sizeOf slope))
+      (SizeOf.sizeOf curvature)) :=
+  _
+
+theorem HermiteBridgeExact.algebraic_endpoint_jets (h : Real) (l r : HermiteBridgeExact.Jet) :
+  And (Eq (HermiteBridgeExact.value h l r (OfNat.ofNat 0)) (HermiteBridgeExact.Jet.value l))
+    (And (Eq (HermiteBridgeExact.slope h l r (OfNat.ofNat 0)) (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+      (And
+        (Eq (HermiteBridgeExact.curvature h l r (OfNat.ofNat 0))
+          (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l)))
+        (And (Eq (HermiteBridgeExact.value h l r (OfNat.ofNat 1)) (HermiteBridgeExact.Jet.value r))
+          (And (Eq (HermiteBridgeExact.slope h l r (OfNat.ofNat 1)) (HMul.hMul h (HermiteBridgeExact.Jet.slope r)))
+            (Eq (HermiteBridgeExact.curvature h l r (OfNat.ofNat 1))
+              (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature r))))))) :=
+  _
+
+theorem HermiteBridgeExact.coeff._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.coeff._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 9) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.coeff._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.coeff._proof_4 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 14) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.coeff._proof_5 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 6) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.coeff._proof_6 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.coeff._proof_7 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.coeff.eq_1 (h : Real) (l r : HermiteBridgeExact.Jet) :
+  Eq (HermiteBridgeExact.coeff h l r)
+    (Prod.mk
+      (HAdd.hAdd
+        (HSub.hSub
+          (HMul.hMul (OfNat.ofNat 10)
+            (HSub.hSub
+              (HSub.hSub (HSub.hSub (HermiteBridgeExact.Jet.value r) (HermiteBridgeExact.Jet.value l))
+                (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+              (HDiv.hDiv (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l))
+                (OfNat.ofNat 2))))
+          (HMul.hMul (OfNat.ofNat 4)
+            (HSub.hSub
+              (HSub.hSub (HMul.hMul h (HermiteBridgeExact.Jet.slope r)) (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+              (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l)))))
+        (HDiv.hDiv
+          (HMul.hMul (HPow.hPow h (OfNat.ofNat 2))
+            (HSub.hSub (HermiteBridgeExact.Jet.curvature r) (HermiteBridgeExact.Jet.curvature l))) (OfNat.ofNat 2)))
+      (Prod.mk
+        (HSub.hSub
+          (HAdd.hAdd
+            (HMul.hMul (Neg.neg (OfNat.ofNat 15))
+              (HSub.hSub
+                (HSub.hSub (HSub.hSub (HermiteBridgeExact.Jet.value r) (HermiteBridgeExact.Jet.value l))
+                  (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+                (HDiv.hDiv (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l))
+                  (OfNat.ofNat 2))))
+            (HMul.hMul (OfNat.ofNat 7)
+              (HSub.hSub
+                (HSub.hSub (HMul.hMul h (HermiteBridgeExact.Jet.slope r))
+                  (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+                (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l)))))
+          (HMul.hMul (HPow.hPow h (OfNat.ofNat 2))
+            (HSub.hSub (HermiteBridgeExact.Jet.curvature r) (HermiteBridgeExact.Jet.curvature l))))
+        (HAdd.hAdd
+          (HSub.hSub
+            (HMul.hMul (OfNat.ofNat 6)
+              (HSub.hSub
+                (HSub.hSub (HSub.hSub (HermiteBridgeExact.Jet.value r) (HermiteBridgeExact.Jet.value l))
+                  (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+                (HDiv.hDiv (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l))
+                  (OfNat.ofNat 2))))
+            (HMul.hMul (OfNat.ofNat 3)
+              (HSub.hSub
+                (HSub.hSub (HMul.hMul h (HermiteBridgeExact.Jet.slope r))
+                  (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+                (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l)))))
+          (HDiv.hDiv
+            (HMul.hMul (HPow.hPow h (OfNat.ofNat 2))
+              (HSub.hSub (HermiteBridgeExact.Jet.curvature r) (HermiteBridgeExact.Jet.curvature l)))
+            (OfNat.ofNat 2))))) :=
+  _
+
+theorem HermiteBridgeExact.curvature._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 11) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.curvature._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 19) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.endpoint_jets (h : Real) (l r : HermiteBridgeExact.Jet) :
+  And (Eq (deriv (HermiteBridgeExact.value h l r) (OfNat.ofNat 0)) (HMul.hMul h (HermiteBridgeExact.Jet.slope l)))
+    (Eq (deriv (HermiteBridgeExact.value h l r) (OfNat.ofNat 1)) (HMul.hMul h (HermiteBridgeExact.Jet.slope r))) :=
+  _
+
+theorem HermiteBridgeExact.quintic_unique :
+  forall {a b c d e f : Real},
+  Eq a (OfNat.ofNat 0) → Eq b (OfNat.ofNat 0) → Eq (HMul.hMul (OfNat.ofNat 2) c) (OfNat.ofNat 0) → Eq
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) e) f) (OfNat.ofNat 0) →
+  Eq
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd b (HMul.hMul (OfNat.ofNat 2) c)) (HMul.hMul (OfNat.ofNat 3) d))
+          (HMul.hMul (OfNat.ofNat 4) e)) (HMul.hMul (OfNat.ofNat 5) f)) (OfNat.ofNat 0) →
+  Eq
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) c) (HMul.hMul (OfNat.ofNat 6) d))
+          (HMul.hMul (OfNat.ofNat 12) e)) (HMul.hMul (OfNat.ofNat 20) f)) (OfNat.ofNat 0) →
+  And (Eq a (OfNat.ofNat 0))
+    (And (Eq b (OfNat.ofNat 0))
+      (And (Eq c (OfNat.ofNat 0)) (And (Eq d (OfNat.ofNat 0)) (And (Eq e (OfNat.ofNat 0)) (Eq f (OfNat.ofNat 0)))))) :=
+  _
+
+theorem HermiteBridgeExact.slope._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem HermiteBridgeExact.slope.eq_1 (h : Real) (l r : HermiteBridgeExact.Jet) (t : Real) :
+  Eq (HermiteBridgeExact.slope h l r t)
+    (HermiteBridgeExact.value.match_1
+      (fun (x._@.HermiteBridgeExact.4084703189._hygCtx._hyg.28 : Prod Real (Prod Real Real)) => Real)
+      (HermiteBridgeExact.coeff h l r)
+      (fun (a b c : Real) =>
+      HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HMul.hMul h (HermiteBridgeExact.Jet.slope l))
+              (HMul.hMul (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l)) t))
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 3) a) (HPow.hPow t (OfNat.ofNat 2))))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 4) b) (HPow.hPow t (OfNat.ofNat 3))))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 5) c) (HPow.hPow t (OfNat.ofNat 4))))) :=
+  _
+
+theorem HermiteBridgeExact.value.eq_1 (h : Real) (l r : HermiteBridgeExact.Jet) (t : Real) :
+  Eq (HermiteBridgeExact.value h l r t)
+    (HermiteBridgeExact.value.match_1
+      (fun (x._@.HermiteBridgeExact.4084703189._hygCtx._hyg.28 : Prod Real (Prod Real Real)) => Real)
+      (HermiteBridgeExact.coeff h l r)
+      (fun (a b c : Real) =>
+      HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd (HermiteBridgeExact.Jet.value l) (HMul.hMul (HMul.hMul h (HermiteBridgeExact.Jet.slope l)) t))
+              (HMul.hMul
+                (HDiv.hDiv (HMul.hMul (HPow.hPow h (OfNat.ofNat 2)) (HermiteBridgeExact.Jet.curvature l))
+                  (OfNat.ofNat 2)) (HPow.hPow t (OfNat.ofNat 2)))) (HMul.hMul a (HPow.hPow t (OfNat.ofNat 3))))
+          (HMul.hMul b (HPow.hPow t (OfNat.ofNat 4)))) (HMul.hMul c (HPow.hPow t (OfNat.ofNat 5))))) :=
+  _
+
+theorem HermiteBridgeExact.w.eq_1 (t : Real) :
+  Eq (HermiteBridgeExact.w t)
+    (HAdd.hAdd
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 6) (HPow.hPow t (OfNat.ofNat 5)))
+        (HMul.hMul (OfNat.ofNat 15) (HPow.hPow t (OfNat.ofNat 4))))
+      (HMul.hMul (OfNat.ofNat 10) (HPow.hPow t (OfNat.ofNat 3)))) :=
+  _
+
+theorem HermiteBridgeExact.weighted_blend_different :
+  Ne
+    (HAdd.hAdd
+      (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HermiteBridgeExact.w (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+        (OfNat.ofNat 0))
+      (HMul.hMul (HermiteBridgeExact.w (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+    (HermiteBridgeExact.value (OfNat.ofNat 1)
+      (HermiteBridgeExact.Jet.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0))
+      (HermiteBridgeExact.Jet.mk (OfNat.ofNat 1) (OfNat.ofNat 1) (OfNat.ofNat 0))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

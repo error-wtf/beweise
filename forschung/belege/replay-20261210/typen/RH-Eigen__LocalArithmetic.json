@@ -1,0 +1,160 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.kernel.eq_1",
+  "type": "∀ (t : ℝ), RHResearch.FactorialKernel.kernel t = RHResearch.FactorialKernel.cell ⌊Real.exp t⌋₊ t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.cell_slopes",
+  "type": "∀ {t : ℝ} {n : ℕ},\n  ↑n < Real.exp t →\n    Real.exp t < ↑n + 1 →\n      HasDerivAt RHResearch.FactorialKernel.kernel (-↑n) t ∧\n        HasDerivAt RHResearch.LocalArithmetic.hKernel (RHResearch.LocalArithmetic.hKernel t) t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.collapsed_finite_convolution",
+  "type": "∀ (t : ℝ) {K : ℕ},\n  0 < K → ∑ k ∈ Finset.Icc 1 K, (∑ d ∈ k.divisors, ↑(ArithmeticFunction.moebius d)) * (t - Real.log ↑k) = t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.elementary_convolution",
+  "type": "∀ (v : ℝ), ∫ (u : ℝ) in 0..v, (1 - u) * Real.exp (v - u) = v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.energy_pairing",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {m : MeasureTheory.Measure α} {f g : α → ℝ},\n  MeasureTheory.MemLp f 2 m →\n    MeasureTheory.MemLp g 2 m → ∫ (x : α), |f x * g x| ∂m ≤ √(∫ (x : α), f x ^ 2 ∂m) * √(∫ (x : α), g x ^ 2 ∂m)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.energy_pairing._simp_1_1",
+  "type": "∀ {α : Type u_1} [inst : Ring α] [inst_1 : LinearOrder α] [IsOrderedRing α] (a b : α), |a| * |b| = |a * b|"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.hCell.eq_1",
+  "type": "∀ (n : ℕ) (t : ℝ),\n  RHResearch.LocalArithmetic.hCell n t = Real.exp t * ∑ d ∈ Finset.Icc 1 n, ↑(ArithmeticFunction.moebius d) / ↑d"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.hKernel.eq_1",
+  "type": "∀ (t : ℝ), RHResearch.LocalArithmetic.hKernel t = RHResearch.LocalArithmetic.hCell ⌊Real.exp t⌋₊ t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump",
+  "type": "∀ (n : ℕ),\n  RHResearch.LocalArithmetic.hCell (n + 1) (Real.log ↑(n + 1)) -\n      RHResearch.LocalArithmetic.hCell n (Real.log ↑(n + 1)) =\n    ↑(ArithmeticFunction.moebius (n + 1))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._proof_1_3",
+  "type": "∀ (n d : ℕ), ¬(d = n + 1 ∨ 1 ≤ d ∧ d ≤ n ↔ 1 ≤ d ∧ d ≤ n + 1) → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_1",
+  "type": "∀ {α : Type u_1} [inst : DecidableEq α] {s : Finset α} {a b : α}, (a ∈ insert b s) = (a = b ∨ a ∈ s)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_10",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_6",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_8",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.LocalArithmetic.h_cell_jump._simp_1_9",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ }
+]

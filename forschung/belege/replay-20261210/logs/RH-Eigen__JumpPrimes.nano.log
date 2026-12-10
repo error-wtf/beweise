@@ -1,0 +1,28 @@
+theorem JumpPrimes.arch._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem JumpPrimes.arch.eq_1 (s : Complex) :
+  Eq (JumpPrimes.arch s)
+    (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 4)) (Complex.Gammaℝ s)) :=
+  _
+
+theorem JumpPrimes.normalization :
+  forall {s : Complex}, LT.lt (OfNat.ofNat 1) (Complex.re s) → Eq (JumpPrimes.uncomplete s) (riemannZeta s) :=
+  _
+
+theorem JumpPrimes.prime_identity :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → Eq
+    (LSeries
+      (fun (n._@.Mathlib.NumberTheory.LSeries.Dirichlet.1308683688._hygCtx._hyg.12 : Nat) =>
+      Complex.ofReal
+        (DFunLike.coe ArithmeticFunction.vonMangoldt
+          n._@.Mathlib.NumberTheory.LSeries.Dirichlet.1308683688._hygCtx._hyg.12)) s)
+    (HDiv.hDiv (Neg.neg (deriv JumpPrimes.uncomplete s)) (JumpPrimes.uncomplete s)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

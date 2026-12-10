@@ -1,0 +1,18 @@
+theorem RiemannXiKernel.param.eq_1 (α : Complex) :
+  Eq (RiemannXiKernel.param α) (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HMul.hMul Complex.I α)) :=
+  _
+
+theorem VolterraComparison.rh_iff_upper_jump_ne_zero :
+  Iff RiemannHypothesis
+    (forall (α : Complex),
+    LT.lt (OfNat.ofNat 0) (Complex.im α) → LT.lt (Complex.im α) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → Ne
+      (HSub.hSub (volterraUminus RiemannXiKernel.kernel α (OfNat.ofNat 0))
+        (volterraUplus RiemannXiKernel.kernel α (OfNat.ofNat 0))) (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

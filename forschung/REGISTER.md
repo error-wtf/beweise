@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-10T04:57:45Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (1903 Theoreme, davon 950 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 1880 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (576 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261210](belege/replay-20261210).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-10T06:32:44Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (2586 Theoreme, davon 1258 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 2444 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (772 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261210](belege/replay-20261210).
 
-**14 Gruppen, 108 gezählte Module, 3 Basisabhängigkeiten, 1 offenes Tor.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**17 Gruppen, 175 gezählte Module, 3 Basisabhängigkeiten, 1 offenes Tor.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -84,6 +84,64 @@ Korrekturen und Ausnahmen:
 - **Beweis** `ResidualFactor`: Nur Beweisinternes: aktuelle Lemma-Syntax (`if_pos`/`if_neg` → `ite_eq_left`/`ite_eq_right`, `push_neg` → `push Not`), Referenzen auf unbenutzte Hypothesen, überzählige `simp`-Argumente.
 - **Beweis** `SquarefreeSupport`: Nur Beweisinternes: aktuelle Lemma-Syntax (`if_pos`/`if_neg` → `ite_eq_left`/`ite_eq_right`, `push_neg` → `push Not`), Referenzen auf unbenutzte Hypothesen, überzählige `simp`-Argumente.
 - **Deklaration** `VaughanIdentity`: `moebius_mul_moebius_mul_zeta`: der überzählige Instanz-Binder `[CommRing R]` ist entfernt; die Ringinstanz kommt jetzt allein aus dem Abschnitt (`variable {R : Type*} [CommRing R]`). Name, Voraussetzung und Behauptung sind unverändert, der Typ hat einen Binder weniger.
+
+## RH-Eigen – RIEMANN: eigener Replay-Quellsatz (Theta-, Xi-, Mellin- und Volterra-Resultate, arithmetische Bausteine)
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `ArithmeticFrequencyCore` | `eigen/riemann/replay/src/ArithmeticFrequencyCore.lean` | 2 (2) | 2 | 2 | `294dbd4f7a20b5b1e094713c94e8450bcd249c918e0dc8a5d96b61392bd641f0` |
+| Forschung | `CausalVolterra` | `eigen/riemann/replay/src/CausalVolterra.lean` | 26 (13) | 9 | 5 | `fd32a0e3e233b0b4cf3892c8b0585030d08866a67d38bed9a3ee69aca7888528` |
+| Forschung | `ConditionalConsumer` | `eigen/riemann/replay/src/ConditionalConsumer.lean` | 12 (3) | 12 | 3 | `712cca85bad06728bd127bd51b37d2cefa91c5226fd3059546a2936ce7b1103d` |
+| Forschung | `Envelope` | `eigen/riemann/replay/src/Envelope.lean` | 7 (3) | 7 | 3 | `5a3bf4d97196d94af98e6a16952edb5a3ba32a52837e04ee555ca6e547844248` |
+| Forschung | `FactorialEnergy` | `eigen/riemann/replay/src/FactorialEnergy.lean` | 8 (8) | 5 | 5 | `c00cde4efb673c18f8af0a6ebd72b10da5faab686d7dc95c34db0de0844ae3c1` |
+| Forschung | `FactorialKernel` | `eigen/riemann/replay/src/FactorialKernel.lean` | 10 (8) | 8 | 5 | `b12994e60db8d0b2246514ebf76700597b91fe1e8cf53b2219793547ec499323` |
+| Forschung | `FactorialReciprocal` | `eigen/riemann/replay/src/FactorialReciprocal.lean` | 19 (8) | 18 | 8 | `c9195042ee4f5c0c2b2684ced329c95aff9c676e369698785f5e3eb38ebf21e3` |
+| Forschung | `FourierLaguerreCutoff` | `eigen/riemann/replay/src/FourierLaguerreCutoff.lean` | 3 (2) | 3 | 2 | `5fe516f8d3447fdbc4562bc5f7bba690d5d7ffe397c7c596494ce9c94fe9a641` |
+| Forschung | `FourierLaguerreEnergy` | `eigen/riemann/replay/src/FourierLaguerreEnergy.lean` | 19 (7) | 17 | 5 | `9b6f39101f0a1203e292a72150e9ca2220bd1c5a8011631d22662dceaa7fb791` |
+| Forschung | `FrequencySelective` | `eigen/riemann/replay/src/FrequencySelective.lean` | 25 (12) | 19 | 10 | `1de89c0b23ae3ca77e957818e8d2c0d2041bb6a4d49910be68540294c937ed86` |
+| Forschung | `GreenOrientation` | `eigen/riemann/replay/src/GreenOrientation.lean` | 6 (6) | 6 | 6 | `cf8bc73fe8b69837b0aa009607c8d393e8df643420bcc200533b61c18fec5b4a` |
+| Forschung | `JumpDecay` | `eigen/riemann/replay/src/JumpDecay.lean` | 15 (4) | 15 | 4 | `ecd0e2b30c6ca83726f91f46b81af585760cb703c194915adcafea3e8c73e878` |
+| Forschung | `JumpLog` | `eigen/riemann/replay/src/JumpLog.lean` | 1 (1) | 1 | 1 | `0da58301e64871ff9ced7eba8479383dd6830d03ea7a20d4a6072cdba45401da` |
+| Forschung | `JumpMoment` | `eigen/riemann/replay/src/JumpMoment.lean` | 1 (1) | 1 | 1 | `14f3bef30b5f96c306262e49e3e1bad3ca9c17cc82ba339dede7f58c34ba57a5` |
+| Forschung | `JumpPrimes` | `eigen/riemann/replay/src/JumpPrimes.lean` | 4 (2) | 4 | 2 | `e87d9cc45246b00ffd3bea550543e23c8dd12997cf1808325d4898876dd1cd31` |
+| Forschung | `JumpTransport` | `eigen/riemann/replay/src/JumpTransport.lean` | 14 (4) | 14 | 4 | `f2ebe23e907ca4cf5aae9fd50fef5d8c67f797b0e06e787e2d417796b66df999` |
+| Forschung | `LaguerrePringsheimBridge` | `eigen/riemann/replay/src/LaguerrePringsheimBridge.lean` | 17 (11) | 16 | 10 | `c36714f2ec3875720d54aca5adac1968330a332fa8a71e6f3f1d013f799182ac` |
+| Forschung | `LocalArithmetic` | `eigen/riemann/replay/src/LocalArithmetic.lean` | 19 (5) | 19 | 5 | `0be48e002d980e824cb627ca59d0d9d3fb066f20e96931c2f4aa63cd697e614e` |
+| Forschung | `LocalDeclarationAudit` | `eigen/riemann/replay/src/LocalDeclarationAudit.lean` | 0 (0) | 0 | 0 | `be95fbf7eaa528467471b506ec34e08d4b7a80bd4614faaad2052a00e533853f` |
+| Forschung | `LocalHyperbola` | `eigen/riemann/replay/src/LocalHyperbola.lean` | 13 (2) | 13 | 2 | `21e3d6873a177411d0e3ecc3bfd96ff1530e9ee4ae2fd87f8936ac3d275fc750` |
+| Forschung | `LocalVolterra` | `eigen/riemann/replay/src/LocalVolterra.lean` | 3 (3) | 3 | 3 | `43a89ba27ab46e15a4ec6b8d45265e48ebb86468cfea47e0ace8d06275b93cb6` |
+| Forschung | `LogPole` | `eigen/riemann/replay/src/LogPole.lean` | 11 (2) | 11 | 2 | `c7129eb2b1735a2d319c34f8c55f1e71e6b7986bbbd695b1c554f93c0f1bfe05` |
+| Forschung | `MellinFull` | `eigen/riemann/replay/src/MellinFull.lean` | 13 (5) | 3 | 3 | `b0eecdc3b8ae56657c28f7505d8aa991109427c22680ef6c6b560be2f00decb1` |
+| Forschung | `MellinPrime` | `eigen/riemann/replay/src/MellinPrime.lean` | 9 (5) | 9 | 4 | `660373f6bca9f12d5aa7d55392b4c54e0d6d76001d8934cec61f3371a808a020` |
+| Forschung | `MellinRamp` | `eigen/riemann/replay/src/MellinRamp.lean` | 8 (1) | 8 | 1 | `eae0b350c0eef38250c42ebc92f342b7224be8f5329abd051d8208c361ced0f5` |
+| Forschung | `MoebiusBlockEnergy` | `eigen/riemann/replay/src/MoebiusBlockEnergy.lean` | 4 (2) | 4 | 2 | `98b05ed2afee3d52fbeab2a053b05d7b43bed682a6fe25c56db6b1b37dc5164b` |
+| Forschung | `MoebiusHaar` | `eigen/riemann/replay/src/MoebiusHaar.lean` | 48 (12) | 46 | 7 | `9c768ad39bd460eeac12871be9efa4845f5a7ecbe3c5ace85dfdb3b5e28da270` |
+| Forschung | `PrimeCompensator` | `eigen/riemann/replay/src/PrimeCompensator.lean` | 30 (9) | 30 | 6 | `c8ede0008b9304ee9add90d308c3a0020714c7d8ee937ad370c877edf0a59148` |
+| Forschung | `PrimePowerRenewal` | `eigen/riemann/replay/src/PrimePowerRenewal.lean` | 4 (2) | 4 | 2 | `2dc103e86e1f00386010b9f11371dab30316dcac921217c3b19821c707bf03a2` |
+| Forschung | `RHContradictionCore` | `eigen/riemann/replay/src/RHContradictionCore.lean` | 2 (2) | 2 | 2 | `0749b678a4691d764ab98df99d211d5ac56a15fdf9ea43f9763e833eb5bcce73` |
+| Forschung | `RHHalfLineGluing` | `eigen/riemann/replay/src/RHHalfLineGluing.lean` | 6 (4) | 6 | 0 | `eac5a1bafbd9c2e47249dbdb8e115563c2b78fa8ad04aed7274cebafd6774c8e` |
+| Forschung | `RHXiSeam` | `eigen/riemann/replay/src/RHXiSeam.lean` | 3 (2) | 3 | 2 | `db2f43b616a0171ad7507bb2f41eb1d0fec34cb1839ff712d70b43174c948863` |
+| Forschung | `RiemannChallenge` | `eigen/riemann/replay/src/RiemannChallenge.lean` | 3 (0) | 3 | 0 | `511879a65bf1def202373611b949dec273a0c41569e18a607cd82fa5e9f08ef4` |
+| Forschung | `RiemannChallengeAdapter` | `eigen/riemann/replay/src/RiemannChallengeAdapter.lean` | 3 (2) | 3 | 0 | `96d669f6b2ae8df90946059811d9381bb2fd4d0e819053146c0ef0c87fc51644` |
+| Forschung | `RiemannReduction` | `eigen/riemann/replay/src/RiemannReduction.lean` | 2 (2) | 1 | 0 | `b80d09c21cb980940e6a47e602c76006a1f853d057fe5b2af57645f5cc772883` |
+| Forschung | `RiemannXiKernel` | `eigen/riemann/replay/src/RiemannXiKernel.lean` | 9 (7) | 8 | 6 | `250fee58bf13c11edd7607580b94f16d01d1b04de5e98a896f1862b8349d6661` |
+| Forschung | `ThetaEndpoints` | `eigen/riemann/replay/src/ThetaEndpoints.lean` | 9 (7) | 4 | 0 | `7d6d80b8ee281c68f2c2b320747e16a75a1ff75af9c845c22c0fc656248cb1fd` |
+| Forschung | `ThetaJacobiInversion` | `eigen/riemann/replay/src/ThetaJacobiInversion.lean` | 9 (5) | 7 | 5 | `d47b50e5ead48e2f906eb64da11558f9822661ecc02a8d265938c9ed521c08eb` |
+| Forschung | `ThetaMellinBand` | `eigen/riemann/replay/src/ThetaMellinBand.lean` | 2 (2) | 2 | 0 | `38efc1ed8c1732bfbe35fbf9bccd6c039be2c1b33afa25b72eb9965c973cf07e` |
+| Forschung | `ThetaMellinConvergence` | `eigen/riemann/replay/src/ThetaMellinConvergence.lean` | 5 (5) | 4 | 0 | `bb9129722dbf1efd947e7ff57b188abcfd6835ce54ccd562988b531f26c9df81` |
+| Forschung | `ThetaMellinExchange` | `eigen/riemann/replay/src/ThetaMellinExchange.lean` | 12 (5) | 10 | 4 | `db8e274caab7ac3f9e8862836c864a1435770152d2804da19d2eac0fc151d17a` |
+| Forschung | `ThetaMellinExplicitBand` | `eigen/riemann/replay/src/ThetaMellinExplicitBand.lean` | 21 (12) | 5 | 0 | `a01e1270b80e86430f23f391209e5b44b03175282eda559542077fce81243a48` |
+| Forschung | `ThetaMellinHeight` | `eigen/riemann/replay/src/ThetaMellinHeight.lean` | 4 (4) | 4 | 0 | `745bf2206659ae9572619c531151d1c064c7df282bf5d0c8e0ceb54a34eb9a20` |
+| Forschung | `ThetaMellinRealAxis` | `eigen/riemann/replay/src/ThetaMellinRealAxis.lean` | 5 (5) | 3 | 0 | `cfc76260fd0f4a503debeefcf386fb0321130e1925bd9243c89e58f047981fe9` |
+| Forschung | `ThetaMellinReduction` | `eigen/riemann/replay/src/ThetaMellinReduction.lean` | 2 (2) | 2 | 0 | `4b9f50418a65d7ba859f4c24196f88964046cf6a869871eb86617d6ab9d3b179` |
+| Forschung | `ThetaMellinXi` | `eigen/riemann/replay/src/ThetaMellinXi.lean` | 3 (3) | 3 | 0 | `384f9ec43b0a08895e20a6c79a43f670391eda8df9e80684f84ca1b5e6f58592` |
+| Forschung | `ThetaModeMellin` | `eigen/riemann/replay/src/ThetaModeMellin.lean` | 22 (4) | 5 | 0 | `1e3bd39eebbe4f74c2c6209339b5a838ced65fdb67fe1f8a1be8c20d8dd3d063` |
+| Forschung | `ThetaSeriesDifferentiation` | `eigen/riemann/replay/src/ThetaSeriesDifferentiation.lean` | 27 (17) | 7 | 4 | `f65d0adbb8fe243db10b42871e47db03f9a440f15f9cf14f792b393ff61c45f5` |
+| Forschung | `ThetaSeriesMellin` | `eigen/riemann/replay/src/ThetaSeriesMellin.lean` | 5 (2) | 5 | 2 | `7a2e22130ab97bfb9e105ef2ebba9fc11613807ab24f700fe76051189f21547f` |
+| Forschung | `ThetaXiContinuation` | `eigen/riemann/replay/src/ThetaXiContinuation.lean` | 12 (8) | 12 | 6 | `0b557d7a2042bc4e2782d8ca7dc470e706eb07c9201ea647dbca15c638242b7c` |
+| Forschung | `ThetaZetaMellin` | `eigen/riemann/replay/src/ThetaZetaMellin.lean` | 5 (5) | 5 | 4 | `8168f2b213a5253bf0881ff3efa42f74d97001cf31387ced50c13ddd27179f04` |
+| Forschung | `TraceCriterion` | `eigen/riemann/replay/src/TraceCriterion.lean` | 2 (1) | 2 | 1 | `255d6d3bddc0ad3a7de955efe77e3d8b928702600730834a2a11f99c6beedc6b` |
+| Forschung | `VolterraCore` | `eigen/riemann/replay/src/VolterraCore.lean` | 4 (2) | 4 | 2 | `0d46fc464dace585a0fb9cecf738acc0f24a91edeb537e025772d90ce5980fa8` |
 
 ## SSZ-Core – SSZ: Carmen Core 0.4 (zeitlich-phasenbezogener Kern)
 
@@ -172,6 +230,21 @@ Korrekturen und Ausnahmen:
 - **Beweis** `SSZVariationalLogic`: Nur Beweisinternes: überzählige und unerreichbare Taktiken, `rw`-Muster bei Integralen mit mehr als zwei Summanden, `positivity` ohne Zugriff auf die Hypothesen, ein fehlender Existenzzeuge, Linter-Hinweise. Alle Deklarationen gegen die Archivfassung abgeglichen: Namen und Aussagen unverändert.
 - **Beweis** `SSZWalkDynamics`: Nur Beweisinternes: überzählige und unerreichbare Taktiken, `rw`-Muster bei Integralen mit mehr als zwei Summanden, `positivity` ohne Zugriff auf die Hypothesen, ein fehlender Existenzzeuge, Linter-Hinweise. Alle Deklarationen gegen die Archivfassung abgeglichen: Namen und Aussagen unverändert.
 - **Tor** `SSZExactClosureGate`: Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.
+
+## SSZ-Portal – SSZ: kanonisches Profil und C²-Regularitaet (Portal V2)
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `CanonicalJets` | `eigen/ssz/ergaenzungen/portal-v2/CanonicalJets.lean` | 30 (9) | 30 | 4 | `0dfba5a172a511bfbdff346252c207681ad60f036a6782951100418c6ea80fc4` |
+| Forschung | `CanonicalRegistryBinding` | `eigen/ssz/ergaenzungen/portal-v2/CanonicalRegistryBinding.lean` | 4 (3) | 4 | 3 | `061d928f1ca6ea06e7308f2ffcef254f8c1265c631b786bbc1238807ddf158e6` |
+| Forschung | `Check` | `eigen/ssz/ergaenzungen/portal-v2/Check.lean` | 0 (0) | 0 | 0 (5 fremd) | `62b0820a18e69091fe5a2fbbcfe2008fdb3b61d16d19bd1b156b0dc7a9f818c7` |
+| Forschung | `CheckAllSeamScales` | `eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean` | 3 (3) | 2 | 2 | `ae1bdb83d7255e32fa197fbd6fe2f893d9af15f83e965f46cc528bf5ba07ceb9` |
+| Forschung | `CheckScopeAndSeams` | `eigen/ssz/ergaenzungen/portal-v2/CheckScopeAndSeams.lean` | 4 (4) | 4 | 4 | `d6430cda2a0fb4d4362d1f7ad16ae2c969ac31c4fbb14b22c642e2aa76fe15fb` |
+| Forschung | `HermiteBridgeExact` | `eigen/ssz/ergaenzungen/portal-v2/HermiteBridgeExact.lean` | 22 (5) | 21 | 4 | `e1fa6f625e62191eae90ae9e54238d685c748678f34f767674fbeb577104708c` |
+| Forschung | `RegularityGlue` | `eigen/ssz/ergaenzungen/portal-v2/RegularityGlue.lean` | 7 (2) | 7 | 2 | `0ea6fc1a5d16656cae1d5ee2aaef92adf11c5b89dd95af4533a2e6a1cdec22b1` |
+| Forschung | `ResearchClaimRegistry` | `eigen/ssz/ergaenzungen/portal-v2/ResearchClaimRegistry.lean` | 22 (3) | 22 | 3 | `b8066dc1f6b094ee74fff7d404075339d794500996b172ed43a8a5c220bd4202` |
+| Forschung | `SSZCanonicalModel` | `eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalModel.lean` | 14 (5) | 14 | 5 | `117ae9cd8523689747d029fa7b9d3ef0930b8f21ba2eb748eba1725a6a9d703b` |
+| Forschung | `SSZCanonicalRegularity` | `eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalRegularity.lean` | 9 (6) | 5 | 3 | `57c81533b69afb813a5e50db1f55fb1798d601c530949793fb9d866fb771de4d` |
 
 ## SSZ-Uhr – SSZ: Traversal-Uhr und innere Segmentierung
 
@@ -265,3 +338,12 @@ Korrekturen und Ausnahmen:
 
 Korrekturen und Ausnahmen:
 - **Beweis** `DiscretePhaseResonance`: Nur Beweisinternes: überzählige Taktiken, `<;>`-Ketten, Linter-Hinweise. Aussagen unverändert.
+
+## SSZ-Verwandt – SSZ-verwandt: Frequenzketten, Rindler-Vergleich, radiale Transformation, FLRW-Lapse
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `FLRWLapseEquivalence` | `eigen/ssz-verwandt/kosmologie/f9429adea477/FLRWLapseEquivalence.lean` | 27 (6) | 27 | 6 | `f9429adea4779db650c8e4fce39d8e179d012ce89a0b958c9451c053ae562871` |
+| Forschung | `FrequencyLoopNoGo` | `eigen/ssz-verwandt/uhren-frequenz/2bc6f84b97c2/FrequencyLoopNoGo.lean` | 4 (3) | 4 | 3 | `2bc6f84b97c2ce9eccd4a9f8cb072e86a6f1cdafb54304272a5b1a4007009c28` |
+| Forschung | `RadialSchrodingerTransform` | `eigen/ssz-verwandt/radiale-transformation/7fa3bd7b5730/RadialSchrodingerTransform.lean` | 7 (6) | 5 | 4 | `7fa3bd7b5730f4678c96ccbc86a6b16da13400c2af1ec89fddd7da6e1fa43f89` |
+| Forschung | `RindlerFrequencyCounterexample` | `eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean` | 2 (2) | 2 | 2 | `d1f4a3907a7b131169482a4cf25e9c22756b8e47f610df5e30ef17ea5ac81300` |

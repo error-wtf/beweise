@@ -1,0 +1,107 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.correctedMellin",
+  "type": "∀ {s : ℂ},\n  1 < s.re →\n    have f := fun x => RHResearch.smoothedP x * ↑x ^ (-s - 1);\n    JumpTransfer.J s ≠ 0 ∧\n      MeasureTheory.IntegrableOn f (Set.Ioi 1) MeasureTheory.volume ∧\n        ∫ (x : ℝ) in Set.Ioi 1, f x =\n          (RHResearch.archLog s - deriv JumpTransfer.J s / JumpTransfer.J s) / (s * (s - 1)) - 1 / (s - 1) ^ 2 +\n            (1 + ↑Real.eulerMascheroniConstant) / (s - 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.mellinLinear",
+  "type": "∀ {s : ℂ},\n  1 < s.re →\n    MeasureTheory.IntegrableOn (fun x => ↑x ^ (-s)) (Set.Ioi 1) MeasureTheory.volume ∧\n      ∫ (x : ℝ) in Set.Ioi 1, ↑x ^ (-s) = 1 / (s - 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.mellinLogLinear",
+  "type": "∀ {s : ℂ},\n  1 < s.re →\n    MeasureTheory.IntegrableOn (fun x => ↑(Real.log x) * ↑x ^ (-s)) (Set.Ioi 1) MeasureTheory.volume ∧\n      ∫ (x : ℝ) in Set.Ioi 1, ↑(Real.log x) * ↑x ^ (-s) = 1 / (s - 1) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.expWeight",
+  "type": "∀ (s : ℂ) (t : ℝ), ↑(Real.exp t) * ↑(Real.exp t) ^ (-s) = Complex.exp ((1 - s) * ↑t)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear",
+  "type": "∀ {a : ℂ},\n  a.re < 0 →\n    MeasureTheory.IntegrableOn (fun t => ↑t * Complex.exp (a * ↑t)) (Set.Ioi 0) MeasureTheory.volume ∧\n      ∫ (t : ℝ) in Set.Ioi 0, ↑t * Complex.exp (a * ↑t) = 1 / a ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_1",
+  "type": "∀ {α : Type u_1} {l : Filter α} {f : α → ℂ},\n  Filter.Tendsto (fun x => Complex.exp (f x)) l (nhds 0) = Filter.Tendsto (fun x => (f x).re) l Filter.atBot"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MellinFull.0.RHResearch.laplaceLinear._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ }
+]

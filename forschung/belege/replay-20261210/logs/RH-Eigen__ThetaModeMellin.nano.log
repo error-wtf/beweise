@@ -1,0 +1,26 @@
+theorem ThetaModeMellin.gaussian._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem ThetaModeMellin.negExp.eq_1 (t : Real) :
+  Eq (ThetaModeMellin.negExp t) (Complex.ofReal (Real.exp (Neg.neg t))) :=
+  _
+
+theorem ThetaModeMellin.thetaMode._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem ThetaModeMellin.thetaMode._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem ThetaModeMellin.thetaMode_hasMellin :
+  forall {c : Real},
+  LT.lt (OfNat.ofNat 0) c → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → HasMellin (ThetaModeMellin.thetaMode c) s
+    (HMul.hMul
+      (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 4))
+        (HPow.hPow (Complex.ofReal c) (Neg.neg (HDiv.hDiv s (OfNat.ofNat 2)))))
+      (Complex.Gamma (HDiv.hDiv s (OfNat.ofNat 2))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

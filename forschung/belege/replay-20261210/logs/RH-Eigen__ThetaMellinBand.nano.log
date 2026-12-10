@@ -1,0 +1,29 @@
+theorem ThetaMellinBand.rh_iff_theta_mellin_above_band (δ : Real) (hδ : LT.lt (OfNat.ofNat 0) δ)
+  (hBand :
+    (forall (s : Complex),
+    LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LE.le (Complex.re s) (OfNat.ofNat 1) → LE.le
+        (abs (Complex.im s)) δ →
+    LT.lt (OfNat.ofNat 0) (Complex.re (mellin ThetaMellinExchange.thetaSeries s)))) :
+  Iff RiemannHypothesis
+    (forall (s : Complex),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) → LT.lt
+        δ (Complex.im s) →
+    Ne (mellin ThetaMellinExchange.thetaSeries s) (OfNat.ofNat 0)) :=
+  _
+
+theorem ThetaMellinBand.thetaSeries_mellin_exists_positive_band :
+  Exists
+    (fun (δ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ)
+      (forall (s : Complex),
+      LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LE.le (Complex.re s) (OfNat.ofNat 1) →
+      LE.le (abs (Complex.im s)) δ → LT.lt (OfNat.ofNat 0)
+        (Complex.re (mellin ThetaMellinExchange.thetaSeries s)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

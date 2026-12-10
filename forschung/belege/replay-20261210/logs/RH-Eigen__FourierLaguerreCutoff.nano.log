@@ -1,0 +1,48 @@
+theorem RHResearch.FourierLaguerreEnergy.coeffCutoff12 (k : Nat)
+  (h1 : MeasureTheory.Integrable (RHResearch.FourierLaguerreEnergy.signal k) MeasureTheory.MeasureSpace.volume)
+  (h2 :
+    MeasureTheory.MemLp (RHResearch.FourierLaguerreEnergy.signal k) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) :
+  forall {tail : Real},
+  LE.le
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+          (Compl.compl (Set.Icc (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 12) (Nat.cast k)))))
+        (fun (t : Real) => Norm.norm (RHResearch.FourierLaguerreEnergy.signal k t))) tail →
+  LE.le (Norm.norm (RHResearch.FourierLaguerreEnergy.coeff k (OfNat.ofNat 0)))
+    (HAdd.hAdd
+      (HMul.hMul (Real.sqrt (HMul.hMul (OfNat.ofNat 12) (Nat.cast k)))
+        (Real.sqrt
+          (HDiv.hDiv
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (τ : Real) => HPow.hPow (Norm.norm (RHResearch.FourierLaguerreEnergy.coeff k τ)) (OfNat.ofNat 2)))
+            (HMul.hMul (OfNat.ofNat 2) Real.pi)))) tail) :=
+  _
+
+theorem RHResearch.FourierLaguerreEnergy.cutoffAtZero (f : Real → Complex)
+  (hf : MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume)
+  (h2 : MeasureTheory.MemLp f (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) :
+  forall {T tail : Real},
+  LE.le (OfNat.ofNat 0) T → LE.le
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Compl.compl (Set.Icc (OfNat.ofNat 0) T)))
+        (fun (t : Real) => Norm.norm (f t))) tail →
+  LE.le (Norm.norm (RHResearch.FourierLaguerreEnergy.radian f (OfNat.ofNat 0)))
+    (HAdd.hAdd
+      (HMul.hMul (Real.sqrt T)
+        (Real.sqrt
+          (HDiv.hDiv
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (τ : Real) => HPow.hPow (Norm.norm (RHResearch.FourierLaguerreEnergy.radian f τ)) (OfNat.ofNat 2)))
+            (HMul.hMul (OfNat.ofNat 2) Real.pi)))) tail) :=
+  _
+
+theorem RHResearch.FourierLaguerreEnergy.cutoffAtZero._simp_1_1 (x : Real) :
+  Eq (HPow.hPow x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (Real.sqrt x) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

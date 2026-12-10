@@ -1,0 +1,388 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means",
+  "type": "∀ (f : ℕ → ℝ) (a h : ℕ),\n  RHResearch.MoebiusHaar.blockMean f a h - RHResearch.MoebiusHaar.blockMean f (a + h) (h + h) =\n    √(2 * ↑h) / ↑h * (RHResearch.MoebiusHaar.haar f a h + RHResearch.MoebiusHaar.haar f (a + h) h / 2)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.adjacent_means._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.blockMean.eq_1",
+  "type": "∀ (f : ℕ → ℝ) (a n : ℕ), RHResearch.MoebiusHaar.blockMean f a n = RHResearch.MoebiusHaar.blockSum f a n / ↑n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.blockSum.eq_1",
+  "type": "∀ (f : ℕ → ℝ) (a n : ℕ), RHResearch.MoebiusHaar.blockSum f a n = ∑ i ∈ Finset.range n, f (a + i)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.blockSum_add",
+  "type": "∀ (f : ℕ → ℝ) (a n m : ℕ),\n  RHResearch.MoebiusHaar.blockSum f a (n + m) =\n    RHResearch.MoebiusHaar.blockSum f a n + RHResearch.MoebiusHaar.blockSum f (a + n) m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.details.eq_1",
+  "type": "∀ (f : ℕ → ℝ) (a : ℕ), RHResearch.MoebiusHaar.details f a 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.details.eq_2",
+  "type": "∀ (f : ℕ → ℝ) (a k : ℕ),\n  RHResearch.MoebiusHaar.details f a k.succ =\n    RHResearch.MoebiusHaar.haar f a (2 ^ k) ^ 2 + RHResearch.MoebiusHaar.details f a k +\n      RHResearch.MoebiusHaar.details f (a + 2 ^ k) k"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.details.eq_def",
+  "type": "∀ (f : ℕ → ℝ) (a x : ℕ),\n  RHResearch.MoebiusHaar.details f a x =\n    match x with\n    | 0 => 0\n    | k.succ =>\n      RHResearch.MoebiusHaar.haar f a (2 ^ k) ^ 2 + RHResearch.MoebiusHaar.details f a k +\n        RHResearch.MoebiusHaar.details f (a + 2 ^ k) k"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.finite_telescope",
+  "type": "∀ (A : ℕ → ℝ) (n : ℕ), ∑ j ∈ Finset.range n, (A j - A (j + 1)) = A 0 - A n"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.haar._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.haar.eq_1",
+  "type": "∀ (f : ℕ → ℝ) (a h : ℕ),\n  RHResearch.MoebiusHaar.haar f a h =\n    (RHResearch.MoebiusHaar.blockSum f a h - RHResearch.MoebiusHaar.blockSum f (a + h) h) / √(2 * ↑h)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.haar_sq",
+  "type": "∀ (f : ℕ → ℝ) (a h : ℕ),\n  RHResearch.MoebiusHaar.haar f a h ^ 2 =\n    (RHResearch.MoebiusHaar.blockSum f a h - RHResearch.MoebiusHaar.blockSum f (a + h) h) ^ 2 / (2 * ↑h)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.large_prime_sign",
+  "type": "∀ {p d : ℕ}, Nat.Prime p → 0 < d → d < p → ArithmeticFunction.moebius (p * d) = -ArithmeticFunction.moebius d"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean",
+  "type": "∀ (f : ℕ → ℝ) (a h : ℕ),\n  RHResearch.MoebiusHaar.blockMean f a h - RHResearch.MoebiusHaar.blockMean f (a + h) h =\n    √(2 * ↑h) / ↑h * RHResearch.MoebiusHaar.haar f a h"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.MoebiusHaar.mean_sub_mean._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.moebiusPrefix.eq_1",
+  "type": "∀ (n : ℕ),\n  RHResearch.MoebiusHaar.moebiusPrefix n = ∑ i ∈ Finset.range n, ↑(ArithmeticFunction.moebius (i + 1)) / ↑(i + 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.moebius_tent",
+  "type": "∀ (a h : ℕ),\n  0 < h →\n    RHResearch.MoebiusHaar.haar RHResearch.MoebiusHaar.moebiusPrefix a h =\n      (-∑ i ∈ Finset.range (2 * h - 1),\n            ↑(RHResearch.MoebiusHaar.tentWeight h (i + 1)) *\n              (↑(ArithmeticFunction.moebius (a + i + 1)) / ↑(a + i + 1))) /\n        √(2 * ↑h)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.moebius_tent._proof_1_1",
+  "type": "∀ (h : ℕ), 0 < h → ¬h + h = 2 * h - 1 + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.moebius_tent._proof_1_2",
+  "type": "∀ (h : ℕ), h + h = 2 * h - 1 + 1 → ¬2 * h - 1 + 1 = 2 * h → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.parseval",
+  "type": "∀ (f : ℕ → ℝ) (a k : ℕ),\n  RHResearch.MoebiusHaar.blockSum (fun n => f n ^ 2) a (2 ^ k) =\n    RHResearch.MoebiusHaar.blockSum f a (2 ^ k) ^ 2 / ↑(2 ^ k) + RHResearch.MoebiusHaar.details f a k"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.parseval._proof_1_5",
+  "type": "∀ (k : ℕ), ¬2 ^ k * 2 = 2 ^ k + 2 ^ k → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.summation_by_parts",
+  "type": "∀ (w f : ℕ → ℝ) (n : ℕ),\n  ∑ i ∈ Finset.range n, (w (i + 1) - w i) * f i =\n    w n * f n - w 0 * f 0 - ∑ i ∈ Finset.range n, w (i + 1) * (f (i + 1) - f i)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tentWeight_step",
+  "type": "∀ (h i : ℕ),\n  i < h + h →\n    ↑(RHResearch.MoebiusHaar.tentWeight h (i + 1)) - ↑(RHResearch.MoebiusHaar.tentWeight h i) = if i < h then 1 else -1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tentWeight_step._proof_1_1",
+  "type": "∀ (h i : ℕ), i < h + h → i < h → ¬i ≤ 2 * h - i → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tentWeight_step._proof_1_2",
+  "type": "∀ (h i : ℕ), i < h + h → i < h → ¬i + 1 ≤ 2 * h - (i + 1) → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tentWeight_step._proof_1_3",
+  "type": "∀ (h i : ℕ), i < h + h → ¬i < h → ¬2 * h - i ≤ i → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tentWeight_step._proof_1_4",
+  "type": "∀ (h i : ℕ), i < h + h → ¬i < h → ¬2 * h - (i + 1) ≤ i + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tentWeight_step._proof_1_5",
+  "type": "∀ (h i : ℕ), i < h + h → ¬2 * h - i = 2 * h - (i + 1) + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tent_identity",
+  "type": "∀ (f : ℕ → ℝ) (a h : ℕ),\n  RHResearch.MoebiusHaar.blockSum f a h - RHResearch.MoebiusHaar.blockSum f (a + h) h =\n    -∑ i ∈ Finset.range (h + h), ↑(RHResearch.MoebiusHaar.tentWeight h (i + 1)) * (f (a + i + 1) - f (a + i))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tent_identity._proof_1_1",
+  "type": "∀ (h i : ℕ), i < h → ¬i < h + h → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tent_identity._proof_1_3",
+  "type": "∀ (h i : ℕ), i < h → ¬h + i < h + h → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tent_identity._proof_1_4",
+  "type": "∀ (h i : ℕ), h + i < h → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.tent_identity._proof_1_5",
+  "type": "∀ (h : ℕ), ¬2 * h - (h + h) = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.MoebiusHaar.unique_large_prime",
+  "type": "∀ {y p q d e : ℕ}, Nat.Prime p → Nat.Prime q → y < p → d ≤ y → 0 < d → 0 < e → e ≤ y → p * d = q * e → p = q ∧ d = e"
+ },
+ {
+  "axioms": [],
+  "name": "_private.MoebiusHaar.0.RHResearch.MoebiusHaar.details.match_1.eq_1",
+  "type": "∀ (motive : ℕ → Sort u_1) (h_1 : Unit → motive 0) (h_2 : (k : ℕ) → motive k.succ),\n  (match 0 with\n    | 0 => h_1 ()\n    | k.succ => h_2 k) =\n    h_1 ()"
+ },
+ {
+  "axioms": [],
+  "name": "_private.MoebiusHaar.0.RHResearch.MoebiusHaar.details.match_1.eq_2",
+  "type": "∀ (motive : ℕ → Sort u_1) (k : ℕ) (h_1 : Unit → motive 0) (h_2 : (k : ℕ) → motive k.succ),\n  (match k.succ with\n    | 0 => h_1 ()\n    | k.succ => h_2 k) =\n    h_2 k"
+ }
+]

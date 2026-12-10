@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 27 Theorem-Einträge | [`FLRWLapseEquivalence`](../../eigen/ssz-verwandt/kosmologie/f9429adea477/FLRWLapseEquivalence.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Verwandt__FLRWLapseEquivalence.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Verwandt__FLRWLapseEquivalence.json) |
 | SSZ-verwandter Quellreplay | `SSZ_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`FLRWLapseEquivalence`](../../eigen/ssz-verwandt/kosmologie/f9429adea477/FLRWLapseEquivalence.lean) | [Quittung](../../evidence/ssz-verwandt/receipt.json) · [Rohlog](../../evidence/ssz-verwandt/FLRWLapseEquivalence.log) |
 
 Benannte transitive Axiome im Replay der SSZ-verwandten Quellen (kein Ersatz für die Signaturprüfung):

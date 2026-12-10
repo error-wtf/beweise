@@ -1,0 +1,70 @@
+theorem RHResearch.CausalVolterra.b.eq_1 (v : Real) :
+  Eq (RHResearch.CausalVolterra.b v) (ite (LE.le (OfNat.ofNat 0) v) (Real.exp v) (OfNat.ofNat 0)) :=
+  _
+
+theorem RHResearch.CausalVolterra.causal_pair (t a d c : Real) (ht : LE.le (OfNat.ofNat 0) t)
+  (ha : LE.le (OfNat.ofNat 0) a) (hd : LE.le (OfNat.ofNat 0) d) :
+  Eq
+    (intervalIntegral
+      (fun (u : Real) =>
+      HMul.hMul (RHResearch.CausalVolterra.g (HSub.hSub u a))
+        (HMul.hMul c (RHResearch.CausalVolterra.b (HSub.hSub (HSub.hSub t u) d)))) (OfNat.ofNat 0) t
+      MeasureTheory.MeasureSpace.volume) (HMul.hMul c (Max.max (OfNat.ofNat 0) (HSub.hSub (HSub.hSub t a) d))) :=
+  _
+
+theorem RHResearch.CausalVolterra.factorial_moebius_convolution (t : Real) (ht : LE.le (OfNat.ofNat 0) t) :
+  Eq
+    (intervalIntegral
+      (fun (u : Real) =>
+      HMul.hMul (RHResearch.FactorialKernel.kernel u) (RHResearch.LocalArithmetic.hKernel (HSub.hSub t u)))
+      (OfNat.ofNat 0) t MeasureTheory.MeasureSpace.volume) t :=
+  _
+
+theorem RHResearch.CausalVolterra.g.eq_1 (v : Real) :
+  Eq (RHResearch.CausalVolterra.g v) (ite (LE.le (OfNat.ofNat 0) v) (HSub.hSub (OfNat.ofNat 1) v) (OfNat.ofNat 0)) :=
+  _
+
+theorem RHResearch.CausalVolterra.h_expansion :
+  forall {u t : Real},
+  LE.le u t → Eq (RHResearch.LocalArithmetic.hKernel u)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) (Nat.floor (Real.exp t)))
+      (fun (n : Nat) =>
+      HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius n))
+        (RHResearch.CausalVolterra.b (HSub.hSub u (Real.log (Nat.cast n)))))) :=
+  _
+
+theorem RHResearch.CausalVolterra.h_expansion._simp_1_2.{u} :
+  forall {α : Type u} [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.3 : AddGroup α]
+    [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.6 : LE α]
+    [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.9 : AddRightMono α] {a b : α},
+  Eq (LE.le (OfNat.ofNat 0) (HSub.hSub a b)) (LE.le b a) :=
+  _
+
+theorem RHResearch.CausalVolterra.kernel_expansion :
+  forall {u t : Real},
+  LE.le u t → Eq (RHResearch.FactorialKernel.kernel u)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) (Nat.floor (Real.exp t)))
+      (fun (n : Nat) => RHResearch.CausalVolterra.g (HSub.hSub u (Real.log (Nat.cast n))))) :=
+  _
+
+theorem RHResearch.CausalVolterra.kernel_expansion._simp_1_2.{u} :
+  forall {α : Type u} [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.3 : AddGroup α]
+    [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.6 : LE α]
+    [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.9 : AddRightMono α] {a b : α},
+  Eq (LE.le (OfNat.ofNat 0) (HSub.hSub a b)) (LE.le b a) :=
+  _
+
+theorem RHResearch.CausalVolterra.pair_integrable (t a d c : Real) :
+  IntervalIntegrable
+    (fun (u : Real) =>
+    HMul.hMul (RHResearch.CausalVolterra.g (HSub.hSub u a))
+      (HMul.hMul c (RHResearch.CausalVolterra.b (HSub.hSub (HSub.hSub t u) d)))) MeasureTheory.MeasureSpace.volume
+    (OfNat.ofNat 0) t :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 10 Theorem-Einträge | [`Mathverify.HminusFull`](../../projekte/mathverify/Mathverify/HminusFull.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_HminusFull.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_HminusFull.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 10 Theorem-Einträge | [`Mathverify.HminusFull`](../../projekte/mathverify/Mathverify/HminusFull.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.HminusFull.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.HminusFull.json) |
 
 ## Fachliche Einordnung

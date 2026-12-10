@@ -1,0 +1,35 @@
+theorem ThetaMellinHeight.rh_iff_theta_mellin_height_split (T : Real) (hT : LE.le (OfNat.ofNat 0) T) :
+  Iff RiemannHypothesis
+    (And
+      (forall (s : Complex),
+      LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) →
+      LE.le (OfNat.ofNat 0) (Complex.im s) → LE.le (Complex.im s) T → Ne (mellin ThetaMellinExchange.thetaSeries s)
+        (OfNat.ofNat 0))
+      (forall (s : Complex),
+      LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) →
+      LT.lt T (Complex.im s) → Ne (mellin ThetaMellinExchange.thetaSeries s) (OfNat.ofNat 0))) :=
+  _
+
+theorem ThetaMellinHeight.rh_iff_theta_mellin_nonnegative_im :
+  Iff RiemannHypothesis
+    (forall (s : Complex),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) → LE.le
+        (OfNat.ofNat 0) (Complex.im s) →
+    Ne (mellin ThetaMellinExchange.thetaSeries s) (OfNat.ofNat 0)) :=
+  _
+
+theorem ThetaMellinHeight.thetaSeries_conj (t : Real) :
+  Eq (DFunLike.coe (starRingEnd Complex) (ThetaMellinExchange.thetaSeries t)) (ThetaMellinExchange.thetaSeries t) :=
+  _
+
+theorem ThetaMellinHeight.thetaSeries_mellin_conj (s : Complex) :
+  Eq (mellin ThetaMellinExchange.thetaSeries (DFunLike.coe (starRingEnd Complex) s))
+    (DFunLike.coe (starRingEnd Complex) (mellin ThetaMellinExchange.thetaSeries s)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

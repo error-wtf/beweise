@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 30 Theorem-Einträge | [`PrimeCompensator`](../../eigen/riemann/replay/src/PrimeCompensator.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/RH-Eigen__PrimeCompensator.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/RH-Eigen__PrimeCompensator.json) |
 | RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`PrimeCompensator`](../../eigen/riemann/replay/src/PrimeCompensator.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/PrimeCompensator.log) |
 | RH-Einzellauf 03.12. | `RH_BUILD_WITH_QUERIES`; 6 Axiomabfragen | [`PrimeCompensator`](../../eigen/riemann/replay/src/PrimeCompensator.lean) | [Quittung](../../evidence/replay-prime/receipt.json) · [Rohlog](../../evidence/replay-prime/PrimeCompensator.log) |
 

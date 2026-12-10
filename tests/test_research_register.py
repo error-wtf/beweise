@@ -89,6 +89,7 @@ class ResearchRegisterTests(unittest.TestCase):
             reg.verify_receipt(receipt, self.liste)
 
     def test_unregistered_lean_file_rejected(self):
+        eigene = next(r for r in self.receipt['module'] if not r['pfad'].startswith('forschung/'))['pfad']
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             for row in self.receipt['module']:
@@ -96,12 +97,14 @@ class ResearchRegisterTests(unittest.TestCase):
                 ziel.parent.mkdir(parents=True, exist_ok=True)
                 ziel.write_text('x')
             reg.verify_coverage(self.liste, self.receipt, base)
-            (base / 'forschung/Unregistriert.lean').write_text('theorem luecke : False := by sorry\n')
-            with self.assertRaisesRegex(SystemExit, 'unregistered Lean file under forschung/'):
-                reg.verify_coverage(self.liste, self.receipt, base)
-            (base / 'forschung/Unregistriert.lean').unlink()
-            (base / next(r for r in self.receipt['module'] if r['pfad'].startswith('forschung/'))['pfad']).unlink()
-            with self.assertRaisesRegex(SystemExit, 'listed Lean file missing'):
+            for pfad in ('forschung/Unregistriert.lean', (Path(eigene).parent / 'Unregistriert.lean').as_posix()):
+                # unregistered under forschung/ and, equally, in an own source root under eigen/
+                (base / pfad).write_text('theorem luecke : False := by sorry\n')
+                with self.assertRaisesRegex(SystemExit, 'unregistered Lean file'):
+                    reg.verify_coverage(self.liste, self.receipt, base)
+                (base / pfad).unlink()
+            (base / eigene).unlink()
+            with self.assertRaisesRegex(SystemExit, 'listed Lean file outside'):
                 reg.verify_coverage(self.liste, self.receipt, base)
 
     def test_tampered_evidence_rejected(self):

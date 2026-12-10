@@ -28,7 +28,7 @@ Das Forschungsregister `forschung/REGISTER.md` und das Satzregister `forschung/S
 
 ## Rollen, Tore, Ausnahmen und Korrekturen im Replay
 
-- **Jede Lean-Datei unter `forschung/` ist in `module.json` geführt.** Eine nicht geführte Datei ist ein unregisterierter Beweis und wird vom Register-Tor abgewiesen.
+- **Jede Lean-Datei unter `forschung/` und unter den Quellwurzeln der Modulliste (z. B. `eigen/riemann/replay/src`) ist in `module.json` geführt.** Eine nicht geführte Datei ist ein unregisterierter Beweis und wird vom Register-Tor abgewiesen.
 - **Ein Tor (`tore`) bleibt rot.** Es steht für eine offene Verpflichtung mit dem ursprünglichen Zieltyp. Der Replay verlangt sein Scheitern und bricht ab, wenn es grün wird; wird es bewiesen, ist es als Nachtrag mit Satz, Typ und Axiombasis umzuwidmen, nicht einfach umzubenennen.
 - **Eine Ausnahme (`ausgenommen`) braucht einen Grund in der Liste** und wird nicht kompiliert. Ein absichtlich unvollständiges Prüfziel (`sorry`, Gegenprobe) zählt nicht als Beweis.
 - **Fortschritt als Nachtrag:** Ein fehlerhafter Satz wird nicht still umgeschrieben. Entweder ist nur das Beweisinnere korrigiert (Art `Beweis`), oder die Änderung ist in `korrekturen` je Modul mit Art (`Aussage`, `Deklaration`, `Sonde`) und Begründung festgehalten und steht dadurch im Register. Eine falsche Aussage wird widerlegt und ersetzt, nicht abgeschwächt.

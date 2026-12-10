@@ -1,0 +1,44 @@
+theorem RegularityGlue.c2_from_derivatives :
+  forall {s : Set Real},
+  IsOpen s → (forall {f p q : Real → Real},
+  (forall (x : Real), Membership.mem s x → HasDerivAt f (p x) x) → (forall (x : Real),
+    Membership.mem s x → HasDerivAt p (q x) x) →
+  ContinuousOn q s → ContDiffOn Real (OfNat.ofNat 2) f s) :=
+  _
+
+theorem RegularityGlue.paste.eq_1 (a : Real) (f g : Real → Real) (x : Real) :
+  Eq (RegularityGlue.paste a f g x) (ite (LT.lt x a) (f x) (g x)) :=
+  _
+
+theorem RegularityGlue.paste_deriv :
+  forall {a x : Real} {f g : Real → Real} {fp gp : Real},
+  Eq (f a) (g a) → (LE.le x a → HasDerivAt f fp x) → (LE.le a x → HasDerivAt g gp x) → (Eq x a → Eq fp
+      gp) →
+  HasDerivAt (RegularityGlue.paste a f g) (ite (LT.lt x a) fp gp) x :=
+  _
+
+theorem RegularityGlue.paste_deriv._simp_1_2.{u} :
+  forall {α : Type u} (x : α) (a b : Set α),
+  Eq (Membership.mem (Union.union a b) x) (Or (Membership.mem a x) (Membership.mem b x)) :=
+  _
+
+theorem RegularityGlue.paste_deriv._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.550739672._hygCtx._hyg.3 : Preorder α] {b x : α},
+  Eq (Membership.mem (Set.Iic b) x) (LE.le x b) :=
+  _
+
+theorem RegularityGlue.paste_deriv._simp_1_4.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.550739672._hygCtx._hyg.3 : Preorder α] {b x : α},
+  Eq (Membership.mem (Set.Ici b) x) (LE.le b x) :=
+  _
+
+theorem RegularityGlue.paste_deriv._simp_1_5.{u} :
+  forall {α : Type u} (x : α), Eq (Membership.mem Set.univ x) True :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

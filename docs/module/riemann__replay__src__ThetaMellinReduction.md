@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 2 Theorem-Einträge | [`ThetaMellinReduction`](../../eigen/riemann/replay/src/ThetaMellinReduction.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/RH-Eigen__ThetaMellinReduction.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/RH-Eigen__ThetaMellinReduction.json) |
 | RH-Replay 03.12. | `RH_BUILD_ONLY` | [`ThetaMellinReduction`](../../eigen/riemann/replay/src/ThetaMellinReduction.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaMellinReduction.log) |
 | RH-Replay 02.12. | `RH_BUILD_ONLY` | [`ThetaMellinReduction`](../../eigen/riemann/replay/src/ThetaMellinReduction.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaMellinReduction.log) |
 

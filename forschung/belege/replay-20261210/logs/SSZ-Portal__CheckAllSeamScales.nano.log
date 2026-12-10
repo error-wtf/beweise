@@ -1,0 +1,28 @@
+theorem rejects_unscaled_strong :
+  And
+    (Ne
+      (deriv (HermiteBridgeExact.value SSZCanonicalModel.width SSZCanonicalModel.leftJet SSZCanonicalModel.rightJet)
+        (OfNat.ofNat 0)) (HermiteBridgeExact.Jet.slope SSZCanonicalModel.leftJet))
+    (Ne
+      (deriv
+        (deriv (HermiteBridgeExact.value SSZCanonicalModel.width SSZCanonicalModel.leftJet SSZCanonicalModel.rightJet))
+        (OfNat.ofNat 0)) (HermiteBridgeExact.Jet.curvature SSZCanonicalModel.leftJet)) :=
+  _
+
+theorem rejects_unscaled_weak :
+  And
+    (Ne
+      (deriv (HermiteBridgeExact.value SSZCanonicalModel.width SSZCanonicalModel.leftJet SSZCanonicalModel.rightJet)
+        (OfNat.ofNat 1)) (HermiteBridgeExact.Jet.slope SSZCanonicalModel.rightJet))
+    (Ne
+      (deriv
+        (deriv (HermiteBridgeExact.value SSZCanonicalModel.width SSZCanonicalModel.leftJet SSZCanonicalModel.rightJet))
+        (OfNat.ofNat 1)) (HermiteBridgeExact.Jet.curvature SSZCanonicalModel.rightJet)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

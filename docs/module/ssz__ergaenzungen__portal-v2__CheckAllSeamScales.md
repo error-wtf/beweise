@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 3 Theorem-Einträge | [`CheckAllSeamScales`](../../eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Portal__CheckAllSeamScales.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Portal__CheckAllSeamScales.json) |
 | SSZ-Portal-V2-Replay | `SSZ_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`CheckAllSeamScales`](../../eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean) | [Quittung](../../evidence/ssz-portal-v2/receipt.json) · [Rohlog](../../evidence/ssz-portal-v2/logs/CheckAllSeamScales.log) |
 
 Benannte transitive Axiome im SSZ-Portal-V2-Replay (kein Ersatz für die Signaturprüfung):

@@ -1,0 +1,51 @@
+theorem RHResearch.correctedMellin :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → (let f : Real → Complex :=
+    fun (x : Real) =>
+    HMul.hMul (RHResearch.smoothedP x) (HPow.hPow (Complex.ofReal x) (HSub.hSub (Neg.neg s) (OfNat.ofNat 1)));
+  And (Ne (JumpTransfer.J s) (OfNat.ofNat 0))
+    (And (MeasureTheory.IntegrableOn f (Set.Ioi (OfNat.ofNat 1)) MeasureTheory.MeasureSpace.volume)
+      (Eq
+        (MeasureTheory.integral
+          (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 1)))
+          (fun (x : Real) => f x))
+        (HAdd.hAdd
+          (HSub.hSub
+            (HDiv.hDiv (HSub.hSub (RHResearch.archLog s) (HDiv.hDiv (deriv JumpTransfer.J s) (JumpTransfer.J s)))
+              (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))))
+            (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (HSub.hSub s (OfNat.ofNat 1)) (OfNat.ofNat 2))))
+          (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Complex.ofReal Real.eulerMascheroniConstant))
+            (HSub.hSub s (OfNat.ofNat 1))))))) :=
+  _
+
+theorem RHResearch.mellinLinear :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → And
+    (MeasureTheory.IntegrableOn (fun (x : Real) => HPow.hPow (Complex.ofReal x) (Neg.neg s)) (Set.Ioi (OfNat.ofNat 1))
+      MeasureTheory.MeasureSpace.volume)
+    (Eq
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 1)))
+        (fun (x : Real) => HPow.hPow (Complex.ofReal x) (Neg.neg s)))
+      (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub s (OfNat.ofNat 1)))) :=
+  _
+
+theorem RHResearch.mellinLogLinear :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → And
+    (MeasureTheory.IntegrableOn
+      (fun (x : Real) => HMul.hMul (Complex.ofReal (Real.log x)) (HPow.hPow (Complex.ofReal x) (Neg.neg s)))
+      (Set.Ioi (OfNat.ofNat 1)) MeasureTheory.MeasureSpace.volume)
+    (Eq
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 1)))
+        (fun (x : Real) => HMul.hMul (Complex.ofReal (Real.log x)) (HPow.hPow (Complex.ofReal x) (Neg.neg s))))
+      (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (HSub.hSub s (OfNat.ofNat 1)) (OfNat.ofNat 2)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

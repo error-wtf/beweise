@@ -1,0 +1,63 @@
+theorem ThetaXiContinuation.existsUnique_entire_mellin_extension :
+  ExistsUnique
+    (fun (F : Complex → Complex) =>
+    And (Differentiable Complex F)
+      (forall (s : Complex),
+      LT.lt (OfNat.ofNat 1) (Complex.re s) → HasMellin ThetaMellinExchange.thetaSeries s (F s))) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem ThetaXiContinuation.mellinExtension.eq_1 (s : Complex) :
+  Eq (ThetaXiContinuation.mellinExtension s)
+    (HDiv.hDiv
+      (HAdd.hAdd (HMul.hMul (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (completedRiemannZeta₀ s)) (OfNat.ofNat 1))
+      (OfNat.ofNat 4)) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension_entire : Differentiable Complex ThetaXiContinuation.mellinExtension := _
+
+theorem ThetaXiContinuation.mellinExtension_eq_completed (s : Complex) (h0 : Ne s (OfNat.ofNat 0))
+  (h1 : Ne s (OfNat.ofNat 1)) :
+  Eq (ThetaXiContinuation.mellinExtension s)
+    (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 4)) (completedRiemannZeta s)) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension_eq_zeta (s : Complex) (h0 : LT.lt (OfNat.ofNat 0) (Complex.re s))
+  (h1 : Ne s (OfNat.ofNat 1)) :
+  Eq (ThetaXiContinuation.mellinExtension s)
+    (HMul.hMul (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 4)) (Complex.Gammaℝ s))
+      (riemannZeta s)) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension_one :
+  Eq (ThetaXiContinuation.mellinExtension (OfNat.ofNat 1)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension_one_sub (s : Complex) :
+  Eq (ThetaXiContinuation.mellinExtension (HSub.hSub (OfNat.ofNat 1) s)) (ThetaXiContinuation.mellinExtension s) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension_two :
+  Eq (ThetaXiContinuation.mellinExtension (OfNat.ofNat 2)) (HDiv.hDiv (Complex.ofReal Real.pi) (OfNat.ofNat 12)) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension_zero :
+  Eq (ThetaXiContinuation.mellinExtension (OfNat.ofNat 0)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) :=
+  _
+
+theorem ThetaXiContinuation.mellinExtension_zero_iff_zeta (s : Complex) (h0 : LT.lt (OfNat.ofNat 0) (Complex.re s))
+  (h1 : LT.lt (Complex.re s) (OfNat.ofNat 1)) :
+  Iff (Eq (ThetaXiContinuation.mellinExtension s) (OfNat.ofNat 0)) (Eq (riemannZeta s) (OfNat.ofNat 0)) :=
+  _
+
+theorem ThetaXiContinuation.thetaSeries_hasMellin_extension (s : Complex) (hs : LT.lt (OfNat.ofNat 1) (Complex.re s)) :
+  HasMellin ThetaMellinExchange.thetaSeries s (ThetaXiContinuation.mellinExtension s) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

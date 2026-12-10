@@ -1,0 +1,37 @@
+theorem RHXiSeam.origin_jump (α : Complex) :
+  Eq
+    (HSub.hSub (volterraUminus RiemannXiKernel.kernel α (OfNat.ofNat 0))
+      (volterraUplus RiemannXiKernel.kernel α (OfNat.ofNat 0))) (RiemannXiKernel.xiFourier α) :=
+  _
+
+theorem RHXiSeam.xi_matching_implies_production_equality :
+  forall {α : Complex},
+  Eq (RiemannXiKernel.xiFourier α) (OfNat.ofNat 0) → (forall (p : Real → Real) (q P : Real)
+    {L R EL ER : Real → Real} {l r : Real},
+  Eq (L (OfNat.ofNat 0))
+      (RHHalfLineGluing.trace q P (OfNat.ofNat 0) (volterraUminus RiemannXiKernel.kernel α (OfNat.ofNat 0))
+        (Neg.neg (RHHalfLineGluing.momentum p (volterraUminus RiemannXiKernel.kernel α) (OfNat.ofNat 0)))) →
+  Eq (R (OfNat.ofNat 0))
+      (RHHalfLineGluing.trace q P (OfNat.ofNat 0) (volterraUplus RiemannXiKernel.kernel α (OfNat.ofNat 0))
+        (RHHalfLineGluing.momentum p (volterraUplus RiemannXiKernel.kernel α) (OfNat.ofNat 0))) →
+  (forall (t : Real), GE.ge t (OfNat.ofNat 0) → Eq (EL t) (HSub.hSub (L t) (L (OfNat.ofNat 0)))) → (forall (t :
+        Real),
+    GE.ge t (OfNat.ofNat 0) → Eq (ER t) (HSub.hSub (R t) (R (OfNat.ofNat 0)))) →
+  Filter.Tendsto L Filter.atTop (nhds (OfNat.ofNat 0)) → Filter.Tendsto R Filter.atTop (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto EL Filter.atTop (nhds l) → Filter.Tendsto ER Filter.atTop (nhds r) → LT.lt (OfNat.ofNat 0) r →
+  And (Eq l r) (LT.lt (OfNat.ofNat 0) (HAdd.hAdd l r))) :=
+  _
+
+theorem RiemannXiKernel.xiFourier.eq_1 (α : Complex) :
+  Eq (RiemannXiKernel.xiFourier α)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : Real) =>
+      HMul.hMul (Complex.exp (HMul.hMul (HMul.hMul Complex.I α) (Complex.ofReal x))) (RiemannXiKernel.kernel x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

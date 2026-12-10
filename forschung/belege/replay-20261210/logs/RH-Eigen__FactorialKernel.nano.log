@@ -1,0 +1,52 @@
+theorem RHResearch.FactorialKernel.baseline (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) :
+  And (LE.le (OfNat.ofNat 1) (RHResearch.FactorialKernel.cell n (Real.log (Nat.cast n))))
+    (LE.le (RHResearch.FactorialKernel.cell n (Real.log (Nat.cast n)))
+      (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (Real.log (Nat.cast n)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHResearch.FactorialKernel.baseline._proof_1_1 (hn : LT.lt (OfNat.ofNat 0) (OfNat.ofNat 0)) : False := _
+
+theorem RHResearch.FactorialKernel.cell.eq_1 (n : Nat) (t : Real) :
+  Eq (RHResearch.FactorialKernel.cell n t)
+    (HAdd.hAdd (HMul.hMul (Nat.cast n) (HSub.hSub (OfNat.ofNat 1) t)) (Real.log (Nat.cast (Nat.factorial n)))) :=
+  _
+
+theorem RHResearch.FactorialKernel.cell_eq_sum (n : Nat) (t : Real) :
+  Eq (RHResearch.FactorialKernel.cell n t)
+    (Finset.sum (Finset.range n)
+      (fun (j : Nat) => HSub.hSub (OfNat.ofNat 1) (HSub.hSub t (Real.log (Nat.cast (HAdd.hAdd j (OfNat.ofNat 1))))))) :=
+  _
+
+theorem RHResearch.FactorialKernel.cell_jump (n : Nat) :
+  Eq
+    (HSub.hSub
+      (RHResearch.FactorialKernel.cell (HAdd.hAdd n (OfNat.ofNat 1))
+        (Real.log (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1)))))
+      (RHResearch.FactorialKernel.cell n (Real.log (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1)))))) (OfNat.ofNat 1) :=
+  _
+
+theorem RHResearch.FactorialKernel.cell_succ (n : Nat) (t : Real) :
+  Eq (HSub.hSub (RHResearch.FactorialKernel.cell (HAdd.hAdd n (OfNat.ofNat 1)) t) (RHResearch.FactorialKernel.cell n t))
+    (HSub.hSub (OfNat.ofNat 1) (HSub.hSub t (Real.log (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1)))))) :=
+  _
+
+theorem RHResearch.FactorialKernel.kernel_bounds :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → And (LT.lt (OfNat.ofNat 0) (RHResearch.FactorialKernel.kernel t))
+    (LE.le (RHResearch.FactorialKernel.kernel t) (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv t (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHResearch.FactorialKernel.log_factorial_eq_vonMangoldt (n : Nat) :
+  Eq (Real.log (Nat.cast (Nat.factorial n)))
+    (Finset.sum (Finset.range n)
+      (fun (j : Nat) =>
+      Finset.sum (Nat.divisors (HAdd.hAdd j (OfNat.ofNat 1)))
+        (fun (i : Nat) => DFunLike.coe ArithmeticFunction.vonMangoldt i))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

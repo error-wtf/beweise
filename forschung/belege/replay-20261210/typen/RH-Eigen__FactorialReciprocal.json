@@ -1,0 +1,161 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.diskFunction.eq_1",
+  "type": "∀ (w : ℂ),\n  RHResearch.FactorialKernel.diskFunction w =\n    RHResearch.FactorialKernel.regularized (RHResearch.LaguerrePringsheim.toS w) / (1 - w)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.diskFunction_analytic",
+  "type": "∀ {w : ℂ}, ‖w‖ < 1 → AnalyticAt ℂ RHResearch.FactorialKernel.diskFunction w"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.regularized.eq_1",
+  "type": "∀ (s : ℂ), RHResearch.FactorialKernel.regularized s = (s * (s - 1) * completedRiemannZeta₀ s + 1) / s ^ 3 * s.Gammaℝ⁻¹"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.regularized_analytic",
+  "type": "∀ {s : ℂ}, s ≠ 0 → AnalyticAt ℂ RHResearch.FactorialKernel.regularized s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.regularized_eq",
+  "type": "∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → RHResearch.FactorialKernel.regularized s = (s - 1) * riemannZeta s / s ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.regularized_one",
+  "type": "RHResearch.FactorialKernel.regularized 1 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.regularized_zero_iff",
+  "type": "∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → (RHResearch.FactorialKernel.regularized s = 0 ↔ riemannZeta s = 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.rh_iff_analytic_disk_reciprocal",
+  "type": "RiemannHypothesis ↔\n  ∃ D, AnalyticOnNhd ℂ D (Metric.ball 0 1) ∧ ∀ w ∈ Metric.ball 0 1, RHResearch.FactorialKernel.diskFunction w * D w = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.rh_iff_analytic_disk_reciprocal._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.ball x ε) = (dist y x < ε)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.rh_iff_disk_nonvanishing",
+  "type": "RiemannHypothesis ↔ ∀ (w : ℂ), ‖w‖ < 1 → RHResearch.FactorialKernel.diskFunction w ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product",
+  "type": "∀ {s : ℂ}, 0 < s.re → JumpTransfer.J s = s ^ 3 / 4 * s.Gammaℝ * RHResearch.FactorialKernel.regularized s"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FactorialKernel.xi_product._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.FactorialReciprocal.0.RHResearch.FactorialKernel.one_sub_ne_zero_of_norm",
+  "type": "∀ {w : ℂ}, ‖w‖ < 1 → 1 - w ≠ 0"
+ }
+]

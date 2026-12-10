@@ -1,0 +1,124 @@
+theorem RHResearch.FrequencySelective.aligned_mode_norm (δ : Real) (hlo : LT.lt (OfNat.ofNat 0) δ)
+  (hhi : LT.lt δ (OfNat.ofNat 1)) :
+  Eq (Norm.norm (RHResearch.FrequencySelective.mode δ (OfNat.ofNat 0)))
+    (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) δ) (HSub.hSub (OfNat.ofNat 1) δ)) :=
+  _
+
+theorem RHResearch.FrequencySelective.aligned_w (δ : Real) :
+  Eq (RHResearch.LaguerrePringsheim.toW (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.ofReal δ)))
+    (Complex.ofReal (HDiv.hDiv (HSub.hSub δ (OfNat.ofNat 1)) (HAdd.hAdd δ (OfNat.ofNat 1)))) :=
+  _
+
+theorem RHResearch.FrequencySelective.laguerreDifference (k j : Nat) :
+  Eq (RHResearch.FrequencySelective.minusOneLaguerreCoeff (HAdd.hAdd k (OfNat.ofNat 1)) j)
+    (HSub.hSub (RHResearch.FrequencySelective.ordinaryLaguerreCoeff (HAdd.hAdd k (OfNat.ofNat 1)) j)
+      (RHResearch.FrequencySelective.ordinaryLaguerreCoeff k j)) :=
+  _
+
+theorem RHResearch.FrequencySelective.mellinPoleInterpolation (s z : Complex) (hs : Ne s (OfNat.ofNat 0))
+  (hs1 : Ne s (OfNat.ofNat 1)) (hz : Ne z (OfNat.ofNat 0)) (hz1 : Ne z (OfNat.ofNat 1)) (hsz : Ne s z) :
+  Eq
+    (HDiv.hDiv
+      (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub s z))
+        (HAdd.hAdd (HMul.hMul (HSub.hSub (OfNat.ofNat 1) s) (HDiv.hDiv (OfNat.ofNat 1) (Neg.neg z)))
+          (HMul.hMul s (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) z)))))
+      (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))))
+    (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (HMul.hMul z (HSub.hSub z (OfNat.ofNat 1))) (HSub.hSub s z))) :=
+  _
+
+theorem RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_1 :
+  Eq (RHResearch.FrequencySelective.minusOneLaguerreCoeff (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 1) :=
+  _
+
+theorem RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_2 (n : Nat) :
+  Eq (RHResearch.FrequencySelective.minusOneLaguerreCoeff (OfNat.ofNat 0) (Nat.succ n)) (OfNat.ofNat 0) :=
+  _
+
+theorem RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_3 (n : Nat) :
+  Eq (RHResearch.FrequencySelective.minusOneLaguerreCoeff (Nat.succ n) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_4 (k j : Nat) :
+  Eq (RHResearch.FrequencySelective.minusOneLaguerreCoeff (Nat.succ k) (Nat.succ j))
+    (HDiv.hDiv
+      (HMul.hMul (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (HAdd.hAdd j (OfNat.ofNat 1))) (Nat.cast (Nat.choose k j)))
+      (Nat.cast (Nat.factorial (HAdd.hAdd j (OfNat.ofNat 1))))) :=
+  _
+
+theorem RHResearch.FrequencySelective.mode.eq_1 (δ T : Real) :
+  Eq (RHResearch.FrequencySelective.mode δ T)
+    (HDiv.hDiv (Complex.mk (HAdd.hAdd (OfNat.ofNat 1) δ) T) (Complex.mk (HSub.hSub δ (OfNat.ofNat 1)) T)) :=
+  _
+
+theorem RHResearch.FrequencySelective.mode_detuning (δ T τ : Real) :
+  Or
+    (Eq (DFunLike.coe Complex.normSq (RHResearch.FrequencySelective.mode δ (HSub.hSub T τ)))
+      (HAdd.hAdd (OfNat.ofNat 1)
+        (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) δ)
+          (HAdd.hAdd (HPow.hPow (HSub.hSub (OfNat.ofNat 1) δ) (OfNat.ofNat 2))
+            (HPow.hPow (HSub.hSub T τ) (OfNat.ofNat 2)))))) (And (Eq δ (OfNat.ofNat 1)) (Eq T τ)) :=
+  _
+
+theorem RHResearch.FrequencySelective.mode_normSq (δ T : Real) :
+  Eq (DFunLike.coe Complex.normSq (RHResearch.FrequencySelective.mode δ T))
+    (HDiv.hDiv (HAdd.hAdd (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) δ) (OfNat.ofNat 2)) (HPow.hPow T (OfNat.ofNat 2)))
+      (HAdd.hAdd (HPow.hPow (HSub.hSub (OfNat.ofNat 1) δ) (OfNat.ofNat 2)) (HPow.hPow T (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHResearch.FrequencySelective.mode_trichotomy (δ T : Real) (hδ : LT.lt δ (OfNat.ofNat 1)) :
+  And (Iff (LT.lt (Norm.norm (RHResearch.FrequencySelective.mode δ T)) (OfNat.ofNat 1)) (LT.lt δ (OfNat.ofNat 0)))
+    (And (Iff (Eq (Norm.norm (RHResearch.FrequencySelective.mode δ T)) (OfNat.ofNat 1)) (Eq δ (OfNat.ofNat 0)))
+      (Iff (LT.lt (OfNat.ofNat 1) (Norm.norm (RHResearch.FrequencySelective.mode δ T))) (LT.lt (OfNat.ofNat 0) δ))) :=
+  _
+
+theorem RHResearch.FrequencySelective.ordinaryLaguerreCoeff.eq_1 (k j : Nat) :
+  Eq (RHResearch.FrequencySelective.ordinaryLaguerreCoeff k j)
+    (HDiv.hDiv (HMul.hMul (HPow.hPow (Neg.neg (OfNat.ofNat 1)) j) (Nat.cast (Nat.choose k j)))
+      (Nat.cast (Nat.factorial j))) :=
+  _
+
+theorem RHResearch.FrequencySelective.rhOfShiftedDiskExtension (τ : Real) :
+  forall {F : Complex → Complex},
+  AnalyticOnNhd Complex F (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)) → Filter.EventuallyEq (nhds (OfNat.ofNat 0)) F
+      (RHResearch.FrequencySelective.shiftedH τ) →
+  RiemannHypothesis :=
+  _
+
+theorem RHResearch.FrequencySelective.rhOfShiftedDiskExtension._simp_1_1.{u} :
+  forall {α : Type u}
+    [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.3112555092._hygCtx._hyg.6 : PseudoMetricSpace α] {x y : α}
+    {ε : Real},
+  Eq (Membership.mem (Metric.ball x ε) y) (LT.lt (Dist.dist y x) ε) :=
+  _
+
+theorem RHResearch.FrequencySelective.rhOfShiftedTaylorRadius (τ : Real) :
+  forall {p : FormalMultilinearSeries Complex Complex Complex},
+  HasFPowerSeriesAt (RHResearch.FrequencySelective.shiftedH τ) p (OfNat.ofNat 0) → LE.le (OfNat.ofNat 1)
+      (FormalMultilinearSeries.radius p) →
+  RiemannHypothesis :=
+  _
+
+theorem RHResearch.FrequencySelective.rhOfShiftedTaylorRadius._simp_1_1.{u} :
+  forall {α : Type u}
+    [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.3112555092._hygCtx._hyg.6 : PseudoMetricSpace α] {x y : α}
+    {ε : Real},
+  Eq (Membership.mem (Metric.ball x ε) y) (LT.lt (Dist.dist y x) ε) :=
+  _
+
+theorem RHResearch.FrequencySelective.shiftedH._proof_1 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) :=
+  _
+
+theorem RHResearch.FrequencySelective.shiftedH_eq_logDeriv (τ : Real) (w : Complex)
+  (hn : Ne (RHResearch.FrequencySelective.shiftedProduct τ (RHResearch.LaguerrePringsheim.toS w)) (OfNat.ofNat 0)) :
+  Eq (RHResearch.FrequencySelective.shiftedH τ w)
+    (HDiv.hDiv (logDeriv (RHResearch.FrequencySelective.shiftedProduct τ) (RHResearch.LaguerrePringsheim.toS w))
+      (OfNat.ofNat 2)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,69 @@
+theorem ThetaMellinExchange.modeParameter.eq_1 (n : Nat) :
+  Eq (ThetaMellinExchange.modeParameter n)
+    (HMul.hMul Real.pi (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2))) :=
+  _
+
+theorem ThetaMellinExchange.thetaModeAbsoluteMoment.eq_1 (s : Complex) (c : Real) :
+  Eq (ThetaMellinExchange.thetaModeAbsoluteMoment s c)
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+      (fun (t : Real) =>
+      Norm.norm
+        (HMul.hMul (HPow.hPow (Complex.ofReal t) (HSub.hSub s (OfNat.ofNat 1))) (ThetaModeMellin.thetaMode c t)))) :=
+  _
+
+theorem ThetaMellinExchange.thetaMode_absoluteMoment_scale (s : Complex) (c : Real) :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → Eq
+    (ThetaMellinExchange.thetaModeAbsoluteMoment s (HMul.hMul c (HPow.hPow b (OfNat.ofNat 2))))
+    (HMul.hMul (HPow.hPow b (Neg.neg (Complex.re s))) (ThetaMellinExchange.thetaModeAbsoluteMoment s c)) :=
+  _
+
+theorem ThetaMellinExchange.thetaMode_absoluteMoments_summable (s : Complex)
+  (hs : LT.lt (OfNat.ofNat 1) (Complex.re s)) :
+  Summable (fun (n : Nat) => ThetaMellinExchange.thetaModeAbsoluteMoment s (ThetaMellinExchange.modeParameter n))
+    (SummationFilter.unconditional Nat) :=
+  _
+
+theorem ThetaMellinExchange.thetaSeries.eq_1 (t : Real) :
+  Eq (ThetaMellinExchange.thetaSeries t)
+    (tsum (fun (n : Nat) => ThetaModeMellin.thetaMode (ThetaMellinExchange.modeParameter n) t)
+      (SummationFilter.unconditional Nat)) :=
+  _
+
+theorem ThetaMellinExchange.thetaSeries_hasMellin (s : Complex) (hs : LT.lt (OfNat.ofNat 1) (Complex.re s)) :
+  HasMellin ThetaMellinExchange.thetaSeries s
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 4))
+          (HPow.hPow (Complex.ofReal Real.pi) (Neg.neg (HDiv.hDiv s (OfNat.ofNat 2)))))
+        (Complex.Gamma (HDiv.hDiv s (OfNat.ofNat 2)))) (riemannZeta s)) :=
+  _
+
+theorem ThetaMellinExchange.thetaSeries_hasMellin_two :
+  HasMellin ThetaMellinExchange.thetaSeries (OfNat.ofNat 2) (HDiv.hDiv (Complex.ofReal Real.pi) (OfNat.ofNat 12)) :=
+  _
+
+theorem ThetaModeMellin.gaussian.eq_1 (c t : Real) :
+  Eq (ThetaModeMellin.gaussian c t) (ThetaModeMellin.negExp (HMul.hMul c (HPow.hPow t (OfNat.ofNat 2)))) :=
+  _
+
+theorem ThetaModeMellin.thetaMode.eq_1 (c t : Real) :
+  Eq (ThetaModeMellin.thetaMode c t)
+    (HSub.hSub
+      (HSMul.hSMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Complex.ofReal c) (OfNat.ofNat 2)))
+        (ThetaModeMellin.weightedGaussian c (OfNat.ofNat 4) t))
+      (HSMul.hSMul (HMul.hMul (OfNat.ofNat 3) (Complex.ofReal c))
+        (ThetaModeMellin.weightedGaussian c (OfNat.ofNat 2) t))) :=
+  _
+
+theorem ThetaModeMellin.weightedGaussian.eq_1 (c : Real) (a : Complex) (t : Real) :
+  Eq (ThetaModeMellin.weightedGaussian c a t)
+    (HSMul.hSMul (HPow.hPow (Complex.ofReal t) a) (ThetaModeMellin.gaussian c t)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

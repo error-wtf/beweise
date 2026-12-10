@@ -1,0 +1,61 @@
+theorem GreenOrientation.matched_outward_limits :
+  forall {ML MR EL ER : Real → Real} {left right : Real},
+  (forall (R : Real), GE.ge R (OfNat.ofNat 0) → Eq (EL R) (HSub.hSub (ML R) (ML (OfNat.ofNat 0)))) → (forall (R :
+        Real),
+    GE.ge R (OfNat.ofNat 0) → Eq (ER R) (HSub.hSub (MR R) (MR (OfNat.ofNat 0)))) →
+  Filter.Tendsto ML Filter.atTop (nhds (OfNat.ofNat 0)) → Filter.Tendsto MR Filter.atTop (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto EL Filter.atTop (nhds left) → Filter.Tendsto ER Filter.atTop (nhds right) → Eq (ML (OfNat.ofNat 0))
+      (MR (OfNat.ofNat 0)) →
+  Eq left right :=
+  _
+
+theorem GreenOrientation.outward_limit :
+  forall {M E : Real → Real},
+  (forall (R : Real), GE.ge R (OfNat.ofNat 0) → Eq (E R) (HSub.hSub (M R) (M (OfNat.ofNat 0)))) → Filter.Tendsto M
+      Filter.atTop (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto E Filter.atTop (nhds (Neg.neg (M (OfNat.ofNat 0)))) :=
+  _
+
+theorem GreenOrientation.physical_left_integral (ρ : Real → Real) (R : Real) :
+  Eq
+    (intervalIntegral (fun (x : Real) => Neg.neg (ρ (Neg.neg x))) (Neg.neg R) (OfNat.ofNat 0)
+      MeasureTheory.MeasureSpace.volume)
+    (Neg.neg (intervalIntegral (fun (a : Real) => ρ a) (OfNat.ofNat 0) R MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem GreenOrientation.positive_sum_counterexample :
+  Exists
+    (fun (M : Real → Real) =>
+    Exists
+      (fun (ρ : Real → Real) =>
+      And (forall (t : Real), And (HasDerivAt M (ρ t) t) (LT.lt (OfNat.ofNat 0) (ρ t)))
+        (And (Filter.Tendsto M Filter.atTop (nhds (OfNat.ofNat 0)))
+          (And (Eq (M (OfNat.ofNat 0)) (Neg.neg (OfNat.ofNat 1)))
+            (And
+              (Filter.Tendsto
+                (fun (R : Real) =>
+                intervalIntegral (fun (a : Real) => ρ a) (OfNat.ofNat 0) R MeasureTheory.MeasureSpace.volume)
+                Filter.atTop (nhds (OfNat.ofNat 1)))
+              (Ne (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) (OfNat.ofNat 0))))))) :=
+  _
+
+theorem GreenOrientation.reflected_derivative :
+  forall {M ρ : Real → Real} {x : Real},
+  HasDerivAt M (ρ (Neg.neg x)) (Neg.neg x) → HasDerivAt (fun (y : Real) => M (Neg.neg y)) (Neg.neg (ρ (Neg.neg x)))
+    x :=
+  _
+
+theorem GreenOrientation.reflected_finite :
+  forall {M ρ : Real → Real} {R : Real},
+  (forall (t : Real), Membership.mem (Set.uIcc (OfNat.ofNat 0) R) t → HasDerivAt M (ρ t) t) → IntervalIntegrable ρ
+      MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R →
+  Eq (intervalIntegral (fun (x : Real) => ρ x) (OfNat.ofNat 0) R MeasureTheory.MeasureSpace.volume)
+    (HSub.hSub (M R) (M (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

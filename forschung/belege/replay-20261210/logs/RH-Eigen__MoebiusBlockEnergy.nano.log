@@ -1,0 +1,36 @@
+theorem RHResearch.MoebiusBlockEnergy.centered.{u_1} :
+  forall {ι : Type u_1} (s : Finset ι) (r : ι → Real) (b : Real),
+  Eq (Finset.sum s (fun (a : ι) => r a)) (HMul.hMul (Nat.cast (Finset.card s)) b) → Eq
+    (Finset.sum s (fun (i : ι) => HPow.hPow (r i) (OfNat.ofNat 2)))
+    (HAdd.hAdd (HMul.hMul (Nat.cast (Finset.card s)) (HPow.hPow b (OfNat.ofNat 2)))
+      (Finset.sum s (fun (i : ι) => HPow.hPow (HSub.hSub (r i) b) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHResearch.MoebiusBlockEnergy.centered._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem RHResearch.MoebiusBlockEnergy.orderedPairs.{u_1} :
+  forall {ι : Type u_1} (s : Finset ι) (r : ι → Real) (b : Real),
+  Eq (Finset.sum s (fun (a : ι) => r a)) (HMul.hMul (Nat.cast (Finset.card s)) b) → Eq
+    (Finset.sum s (fun (i : ι) => Finset.sum s (fun (j : ι) => HPow.hPow (HSub.hSub (r i) (r j)) (OfNat.ofNat 2))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card s)))
+      (Finset.sum s (fun (i : ι) => HPow.hPow (HSub.hSub (r i) b) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHResearch.MoebiusBlockEnergy.orderedPairs._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

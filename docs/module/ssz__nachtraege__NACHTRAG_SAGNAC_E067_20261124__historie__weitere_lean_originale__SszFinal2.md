@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 6 Theorem-Einträge | [`Mathverify.SszFinal2`](../../projekte/mathverify/Mathverify/SszFinal2.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_SszFinal2.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_SszFinal2.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 6 Theorem-Einträge | [`Mathverify.SszFinal2`](../../projekte/mathverify/Mathverify/SszFinal2.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.SszFinal2.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.SszFinal2.json) |
 
 ## Fachliche Einordnung

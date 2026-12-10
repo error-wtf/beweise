@@ -1,0 +1,23 @@
+theorem ThetaEndpoints.endpointConstant._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem ThetaEndpoints.gaussianAnchorMass._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem ThetaEndpoints.thetaSeries_norm_le_large (t : Real) (ht : LE.le (OfNat.ofNat 1) t) :
+  LE.le (Norm.norm (ThetaMellinExchange.thetaSeries t))
+    (HMul.hMul (HMul.hMul ThetaEndpoints.endpointConstant (HPow.hPow t (OfNat.ofNat 4)))
+      (Real.exp (Neg.neg (HDiv.hDiv (HMul.hMul Real.pi (HPow.hPow t (OfNat.ofNat 2))) (OfNat.ofNat 2))))) :=
+  _
+
+theorem ThetaEndpoints.thetaSeries_norm_le_small (t : Real) (ht : LT.lt (OfNat.ofNat 0) t)
+  (ht1 : LE.le t (OfNat.ofNat 1)) :
+  LE.le (Norm.norm (ThetaMellinExchange.thetaSeries t))
+    (HMul.hMul (HMul.hMul ThetaEndpoints.endpointConstant (HPow.hPow (Inv.inv t) (OfNat.ofNat 5)))
+      (Real.exp (Neg.neg (HDiv.hDiv (HMul.hMul Real.pi (HPow.hPow (Inv.inv t) (OfNat.ofNat 2))) (OfNat.ofNat 2))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

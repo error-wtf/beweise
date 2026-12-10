@@ -1,0 +1,220 @@
+theorem RHResearch.PrimeCompensator.asymmetricWeight._proof_1 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetricWeight.eq_1 (h r : Nat) :
+  Eq (RHResearch.PrimeCompensator.asymmetricWeight h r)
+    (ite (LE.le r h) (HDiv.hDiv (Nat.cast r) (Nat.cast h))
+      (HDiv.hDiv (Nat.cast (HSub.hSub (HMul.hMul (OfNat.ofNat 3) h) r)) (HMul.hMul (OfNat.ofNat 2) (Nat.cast h)))) :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_contrast (f : Nat → Real) (a h : Nat) (hh : LT.lt (OfNat.ofNat 0) h) :
+  Eq
+    (HSub.hSub (RHResearch.PrimeCompensator.shellMean f a h)
+      (RHResearch.PrimeCompensator.shellMean f (HAdd.hAdd a h) (HAdd.hAdd h h)))
+    (Neg.neg
+      (Finset.sum (Finset.range (HAdd.hAdd h (HAdd.hAdd h h)))
+        (fun (i : Nat) =>
+        HMul.hMul (RHResearch.PrimeCompensator.asymmetricWeight h (HAdd.hAdd i (OfNat.ofNat 1)))
+          (HSub.hSub (f (HAdd.hAdd (HAdd.hAdd a i) (OfNat.ofNat 1))) (f (HAdd.hAdd a i)))))) :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_contrast._proof_1_2 (h : Nat) (hh : LT.lt (OfNat.ofNat 0) h) (i : Nat)
+  (hb : LT.lt i h)
+  (a._@._internal.0.PrimeCompensator.3537698372._hygCtx._hyg.337 : Not (LT.lt i (HAdd.hAdd h (HAdd.hAdd h h)))) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_contrast._proof_1_3 (h i : Nat) (hb : LT.lt i (HAdd.hAdd h h))
+  (a._@._internal.0.PrimeCompensator.3537698372._hygCtx._hyg.524 :
+    Not (LT.lt (HAdd.hAdd h i) (HAdd.hAdd h (HAdd.hAdd h h)))) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_contrast._proof_1_4 (h i : Nat)
+  (a._@._internal._hyg.0 : LT.lt (HAdd.hAdd h i) h) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_contrast._proof_1_6 (h : Nat) (hh : LT.lt (OfNat.ofNat 0) h)
+  (a._@._internal._hyg.0 : LE.le (HAdd.hAdd h (HAdd.hAdd h h)) h) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_contrast._proof_1_7 (h : Nat)
+  (a._@._internal.0.PrimeCompensator.3537698372._hygCtx._hyg.824 :
+    Not (Eq (HSub.hSub (HMul.hMul (OfNat.ofNat 3) h) (HAdd.hAdd h (HAdd.hAdd h h))) (OfNat.ofNat 0))) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step (h i : Nat) (hh : LT.lt (OfNat.ofNat 0) h)
+  (hi : LT.lt i (HAdd.hAdd h (HAdd.hAdd h h))) :
+  Eq
+    (HSub.hSub (RHResearch.PrimeCompensator.asymmetricWeight h (HAdd.hAdd i (OfNat.ofNat 1)))
+      (RHResearch.PrimeCompensator.asymmetricWeight h i))
+    (ite (LT.lt i h) (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast h))
+      (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Nat.cast h))))) :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_2 (h i : Nat) (a : LT.lt i h)
+  (a._@._internal.0.PrimeCompensator.1759422373._hygCtx._hyg.170 : Not (LE.le (HAdd.hAdd i (OfNat.ofNat 1)) h)) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_3 (h i : Nat) (a : LT.lt i h)
+  (a._@._internal.0.PrimeCompensator.1759422373._hygCtx._hyg.192 : Not (LE.le i h)) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_4 (h : Nat)
+  (a._@._internal._hyg.0 : LE.le (HAdd.hAdd h (OfNat.ofNat 1)) h) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_5 (h : Nat) (hh : LT.lt (OfNat.ofNat 0) h)
+  (a._@._internal.0.PrimeCompensator.1759422373._hygCtx._hyg.328 :
+    Not (LE.le (HAdd.hAdd h (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 3) h))) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_6 (h i : Nat) (a : Not (LT.lt i h)) (b : Not (Eq i h))
+  (a._@._internal._hyg.0 : LE.le i h) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_7 (h i : Nat) (a : Not (LT.lt i h))
+  (a._@._internal._hyg.0 : LE.le (HAdd.hAdd i (OfNat.ofNat 1)) h) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_8 (h i : Nat) (hi : LT.lt i (HAdd.hAdd h (HAdd.hAdd h h)))
+  (a._@._internal.0.PrimeCompensator.1759422373._hygCtx._hyg.446 :
+    Not (LE.le (HAdd.hAdd i (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 3) h))) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.asymmetric_step._proof_1_9 (h i : Nat) (hi : LT.lt i (HAdd.hAdd h (HAdd.hAdd h h)))
+  (a._@._internal.0.PrimeCompensator.1759422373._hygCtx._hyg.470 : Not (LE.le i (HMul.hMul (OfNat.ofNat 3) h))) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.causal_shift_sq (F : Real → Real) (T d : Real) (hT : LE.le (OfNat.ofNat 0) T)
+  (hd : LE.le (OfNat.ofNat 0) d) (hn : (forall (t : Real), LE.le (OfNat.ofNat 0) (F t)))
+  (hz : (forall (t : Real), LE.le t (OfNat.ofNat 0) → Eq (F t) (OfNat.ofNat 0)))
+  (hI : (forall (a b : Real), IntervalIntegrable F MeasureTheory.MeasureSpace.volume a b)) :
+  LE.le (intervalIntegral (fun (t : Real) => F (HSub.hSub t d)) (OfNat.ofNat 0) T MeasureTheory.MeasureSpace.volume)
+    (intervalIntegral (fun (t : Real) => F t) (OfNat.ofNat 0) T MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem RHResearch.PrimeCompensator.centered_finite_convolution (x b : Real) (N : Nat) :
+  Eq
+    (HSub.hSub
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+        (fun (n : Nat) =>
+        HMul.hMul (RHResearch.PrimeCompensator.weightedMoebius n) (HSub.hSub (Real.log (HDiv.hDiv x (Nat.cast n))) b)))
+      (Finset.sum (RHResearch.PrimeCompensator.primesTo N)
+        (fun (p : Nat) =>
+        HMul.hMul (RHResearch.PrimeCompensator.primeWeight p)
+          (Finset.sum (Finset.Icc (OfNat.ofNat 1) (HDiv.hDiv N p))
+            (fun (n : Nat) => RHResearch.PrimeCompensator.weightedMoebius n)))))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (n : Nat) =>
+      HMul.hMul (RHResearch.PrimeCompensator.weightedMoebius n)
+        (HSub.hSub
+          (HSub.hSub (Real.log (HDiv.hDiv x (Nat.cast n)))
+            (Finset.sum
+              (Finset.filter (fun (p : Nat) => LE.le (HMul.hMul p n) N) (RHResearch.PrimeCompensator.primesTo N))
+              (fun (p : Nat) => RHResearch.PrimeCompensator.primeWeight p))) b))) :=
+  _
+
+theorem RHResearch.PrimeCompensator.centered_finite_convolution._proof_1_1 (p : Nat) (h' : LE.le (OfNat.ofNat 1) p)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) p)) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.centered_finite_convolution._proof_1_4 (N p n : Nat) (hl : LE.le (HDiv.hDiv N p) N)
+  (a._@._internal.0.PrimeCompensator.3271678180._hygCtx._hyg.423 :
+    Not
+      (Iff (And (LE.le (OfNat.ofNat 1) n) (LE.le n (HDiv.hDiv N p)))
+        (And (And (LE.le (OfNat.ofNat 1) n) (LE.le n N)) (LE.le n (HDiv.hDiv N p))))) :
+  False :=
+  _
+
+theorem RHResearch.PrimeCompensator.centered_finite_convolution._simp_1_2.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RHResearch.PrimeCompensator.centered_finite_convolution._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RHResearch.PrimeCompensator.contrast_normalization (x : Real) (hx : LT.lt (OfNat.ofNat 0) x) :
+  let c : Real := Real.sqrt (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) x) (OfNat.ofNat 3));
+  And
+    (Eq
+      (HAdd.hAdd (HMul.hMul x (HDiv.hDiv c x))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) x) (HDiv.hDiv (Neg.neg c) (HMul.hMul (OfNat.ofNat 2) x))))
+      (OfNat.ofNat 0))
+    (Eq
+      (HAdd.hAdd (HMul.hMul x (HPow.hPow (HDiv.hDiv c x) (OfNat.ofNat 2)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) x)
+          (HPow.hPow (HDiv.hDiv (Neg.neg c) (HMul.hMul (OfNat.ofNat 2) x)) (OfNat.ofNat 2)))) (OfNat.ofNat 1)) :=
+  _
+
+theorem RHResearch.PrimeCompensator.finite_absorption (A C B L G : Real) (hG : LE.le (OfNat.ofNat 0) G)
+  (hL : LT.lt (OfNat.ofNat 0) L) (hBL : LE.le (HMul.hMul (OfNat.ofNat 2) B) L)
+  (h : LE.le G (HAdd.hAdd (HAdd.hAdd A (HDiv.hDiv C L)) (HMul.hMul (HDiv.hDiv B L) G))) :
+  LE.le G (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) A) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) C) L)) :=
+  _
+
+theorem RHResearch.PrimeCompensator.finite_operator_bound.{u_1 u_2} :
+  forall {ι : Type u_1} {E : Type u_2} [inst._@.PrimeCompensator.113744542._hygCtx._hyg.4 : NormedAddCommGroup E]
+    [inst._@.PrimeCompensator.113744542._hygCtx._hyg.7 : NormedSpace Real E] (s : Finset ι) (w : ι → Real)
+    (v : ι → E) (G : Real),
+  (forall (i : ι), Membership.mem s i → LE.le (OfNat.ofNat 0) (w i)) → (forall (i : ι),
+    Membership.mem s i → LE.le (Norm.norm (v i)) G) →
+  LE.le (Norm.norm (Finset.sum s (fun (i : ι) => HSMul.hSMul (w i) (v i))))
+    (HMul.hMul (Finset.sum s (fun (a : ι) => w a)) G) :=
+  _
+
+theorem RHResearch.PrimeCompensator.interval_weighted_parts (w f : Nat → Real) (n : Nat) :
+  Eq
+    (Finset.sum (Finset.range n) (fun (i : Nat) => HMul.hMul (HSub.hSub (w (HAdd.hAdd i (OfNat.ofNat 1))) (w i)) (f i)))
+    (HSub.hSub (HSub.hSub (HMul.hMul (w n) (f n)) (HMul.hMul (w (OfNat.ofNat 0)) (f (OfNat.ofNat 0))))
+      (Finset.sum (Finset.range n)
+        (fun (i : Nat) =>
+        HMul.hMul (w (HAdd.hAdd i (OfNat.ofNat 1))) (HSub.hSub (f (HAdd.hAdd i (OfNat.ofNat 1))) (f i))))) :=
+  _
+
+theorem RHResearch.PrimeCompensator.moebiusPrefix.eq_1 (n : Nat) :
+  Eq (RHResearch.PrimeCompensator.moebiusPrefix n)
+    (Finset.sum (Finset.range n)
+      (fun (i : Nat) => RHResearch.PrimeCompensator.weightedMoebius (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem RHResearch.PrimeCompensator.moebius_asymmetric_bridge (X : Nat) (hX : LT.lt (OfNat.ofNat 0) X) :
+  Eq
+    (HSub.hSub (RHResearch.PrimeCompensator.shellMean RHResearch.PrimeCompensator.moebiusPrefix X X)
+      (RHResearch.PrimeCompensator.shellMean RHResearch.PrimeCompensator.moebiusPrefix (HAdd.hAdd X X) (HAdd.hAdd X X)))
+    (Neg.neg
+      (Finset.sum (Finset.range (HAdd.hAdd X (HAdd.hAdd X X)))
+        (fun (i : Nat) =>
+        HMul.hMul (RHResearch.PrimeCompensator.asymmetricWeight X (HAdd.hAdd i (OfNat.ofNat 1)))
+          (RHResearch.PrimeCompensator.weightedMoebius (HAdd.hAdd (HAdd.hAdd X i) (OfNat.ofNat 1)))))) :=
+  _
+
+theorem RHResearch.PrimeCompensator.shellMean.eq_1 (f : Nat → Real) (a h : Nat) :
+  Eq (RHResearch.PrimeCompensator.shellMean f a h)
+    (HDiv.hDiv (Finset.sum (Finset.range h) (fun (i : Nat) => f (HAdd.hAdd a i))) (Nat.cast h)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,44 @@
+theorem ThetaJacobiInversion.jacobiTheta_axis_eq_gaussian (t : Real) (ht : LT.lt (OfNat.ofNat 0) t) :
+  Eq (jacobiTheta (HMul.hMul Complex.I (HPow.hPow (Complex.ofReal t) (OfNat.ofNat 2))))
+    (HAdd.hAdd (OfNat.ofNat 1)
+      (HMul.hMul (OfNat.ofNat 2)
+        (tsum (fun (n : Nat) => ThetaModeMellin.gaussian (ThetaMellinExchange.modeParameter n) t)
+          (SummationFilter.unconditional Nat)))) :=
+  _
+
+theorem ThetaJacobiInversion.jacobiTheta_axis_inv (t : Real) (ht : LT.lt (OfNat.ofNat 0) t) :
+  Eq (jacobiTheta (HMul.hMul Complex.I (HPow.hPow (Complex.ofReal (Inv.inv t)) (OfNat.ofNat 2))))
+    (HMul.hMul (Complex.ofReal t) (jacobiTheta (HMul.hMul Complex.I (HPow.hPow (Complex.ofReal t) (OfNat.ofNat 2))))) :=
+  _
+
+theorem ThetaJacobiInversion.logThetaDifferential_even (x : Real) :
+  Eq
+    (HSub.hSub (iteratedDeriv (OfNat.ofNat 2) ThetaJacobiInversion.weightedLogTheta (Neg.neg x))
+      (HDiv.hDiv (ThetaJacobiInversion.weightedLogTheta (Neg.neg x)) (OfNat.ofNat 4)))
+    (HSub.hSub (iteratedDeriv (OfNat.ofNat 2) ThetaJacobiInversion.weightedLogTheta x)
+      (HDiv.hDiv (ThetaJacobiInversion.weightedLogTheta x) (OfNat.ofNat 4))) :=
+  _
+
+theorem ThetaJacobiInversion.weightedLogTheta._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem ThetaJacobiInversion.weightedLogTheta.eq_1 (x : Real) :
+  Eq (ThetaJacobiInversion.weightedLogTheta x)
+    (HMul.hMul (Complex.ofReal (Real.exp (HDiv.hDiv x (OfNat.ofNat 2))))
+      (jacobiTheta (HMul.hMul Complex.I (HPow.hPow (Complex.ofReal (Real.exp x)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem ThetaJacobiInversion.weightedLogTheta_even (x : Real) :
+  Eq (ThetaJacobiInversion.weightedLogTheta (Neg.neg x)) (ThetaJacobiInversion.weightedLogTheta x) :=
+  _
+
+theorem ThetaJacobiInversion.weightedLogTheta_second_even (x : Real) :
+  Eq (iteratedDeriv (OfNat.ofNat 2) ThetaJacobiInversion.weightedLogTheta (Neg.neg x))
+    (iteratedDeriv (OfNat.ofNat 2) ThetaJacobiInversion.weightedLogTheta x) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -14,6 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 3 Theorem-Einträge | [`Mathverify.ConstraintElim`](../../projekte/mathverify/Mathverify/ConstraintElim.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_ConstraintElim.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_ConstraintElim.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 3 Theorem-Einträge | [`Mathverify.ConstraintElim`](../../projekte/mathverify/Mathverify/ConstraintElim.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.ConstraintElim.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.ConstraintElim.json) |
 
 ## Fachliche Einordnung

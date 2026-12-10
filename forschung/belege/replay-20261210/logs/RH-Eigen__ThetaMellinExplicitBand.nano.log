@@ -1,0 +1,42 @@
+theorem ThetaMellinExplicitBand.rh_iff_theta_mellin_above_one_fifth :
+  Iff RiemannHypothesis
+    (forall (s : Complex),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) → LT.lt
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)) (Complex.im s) →
+    Ne (mellin ThetaMellinExchange.thetaSeries s) (OfNat.ofNat 0)) :=
+  _
+
+theorem ThetaMellinExplicitBand.rh_iff_theta_mellin_above_one_sixteenth :
+  Iff RiemannHypothesis
+    (forall (s : Complex),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) → LT.lt
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16)) (Complex.im s) →
+    Ne (mellin ThetaMellinExchange.thetaSeries s) (OfNat.ofNat 0)) :=
+  _
+
+theorem ThetaMellinExplicitBand.thetaSeries_mellin_re_gt_explicit (s : Complex)
+  (h₀ : LE.le (OfNat.ofNat 0) (Complex.re s)) (h₁ : LE.le (Complex.re s) (OfNat.ofNat 1))
+  (h : LE.le (abs (Complex.im s)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16))) :
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 96)) (Complex.re (mellin ThetaMellinExchange.thetaSeries s)) :=
+  _
+
+theorem ThetaMellinExplicitBand.thetaSeries_mellin_re_gt_one_fifth_band (s : Complex)
+  (h₀ : LE.le (OfNat.ofNat 0) (Complex.re s)) (h₁ : LE.le (Complex.re s) (OfNat.ofNat 1))
+  (h : LE.le (abs (Complex.im s)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5))) :
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 80)) (Complex.re (mellin ThetaMellinExchange.thetaSeries s)) :=
+  _
+
+theorem ThetaMellinExplicitBand.thetaSeries_mellin_re_lower (s : Complex) (h₀ : LE.le (OfNat.ofNat 0) (Complex.re s))
+  (h₁ : LE.le (Complex.re s) (OfNat.ofNat 1)) :
+  LE.le
+    (HSub.hSub (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (HDiv.hDiv Real.pi (OfNat.ofNat 24)))
+      (HMul.hMul (abs (Complex.im s)) (HDiv.hDiv Real.pi (OfNat.ofNat 6))))
+    (Complex.re (mellin ThetaMellinExchange.thetaSeries s)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

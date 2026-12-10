@@ -1,0 +1,25 @@
+theorem RHContradictionCore.matched_positive_outward :
+  forall {ML MR EL ER : Real → Real} {l r : Real},
+  (forall (R : Real), GE.ge R (OfNat.ofNat 0) → Eq (EL R) (HSub.hSub (ML R) (ML (OfNat.ofNat 0)))) → (forall (R :
+        Real),
+    GE.ge R (OfNat.ofNat 0) → Eq (ER R) (HSub.hSub (MR R) (MR (OfNat.ofNat 0)))) →
+  Filter.Tendsto ML Filter.atTop (nhds (OfNat.ofNat 0)) → Filter.Tendsto MR Filter.atTop (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto EL Filter.atTop (nhds l) → Filter.Tendsto ER Filter.atTop (nhds r) → Eq (ML (OfNat.ofNat 0))
+      (MR (OfNat.ofNat 0)) →
+  LT.lt (OfNat.ofNat 0) r → And (Eq l r) (LT.lt (OfNat.ofNat 0) (HAdd.hAdd l r)) :=
+  _
+
+theorem RHContradictionCore.monotonicity_alone_insufficient :
+  Exists
+    (fun (M : Real → Real) =>
+    And (StrictMonoOn M (Set.Ici (OfNat.ofNat 0)))
+      (And (Filter.Tendsto M Filter.atTop (nhds (OfNat.ofNat 0)))
+        (Eq (M (OfNat.ofNat 0)) (Neg.neg (OfNat.ofNat 1))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

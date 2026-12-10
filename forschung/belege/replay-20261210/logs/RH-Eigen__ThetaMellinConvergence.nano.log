@@ -1,0 +1,23 @@
+theorem ThetaMellinConvergence.thetaSeries_atTop_power (a : Real) :
+  Asymptotics.IsBigO Filter.atTop ThetaMellinExchange.thetaSeries (fun (x : Real) => HPow.hPow x a) :=
+  _
+
+theorem ThetaMellinConvergence.thetaSeries_continuousOn :
+  ContinuousOn ThetaMellinExchange.thetaSeries (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem ThetaMellinConvergence.thetaSeries_mellinConvergent (s : Complex) :
+  MellinConvergent ThetaMellinExchange.thetaSeries s :=
+  _
+
+theorem ThetaMellinConvergence.thetaSeries_zero_power (a : Real) :
+  Asymptotics.IsBigO (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) ThetaMellinExchange.thetaSeries
+    (fun (x : Real) => HPow.hPow x a) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

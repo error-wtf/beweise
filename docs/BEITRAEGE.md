@@ -2,7 +2,7 @@
 
 **Carmen Casu und Lino Casu.** Diese Auswahl zeigt, was wir mathematisch formuliert, formalisiert oder widerlegt haben. Sie behauptet weder Priorität für klassische Mathematik noch den Abschluss von SSZ oder einen eigenen Beweis von RH. [Autorenschaft und Rollen](../AUTHORS.md).
 
-Jeder Beitrag nennt seine Aussage, Grenze und den direkt überprüfbaren Nachweis. Git- und Dateizeiten ordnen den Stand ein; sie ersetzen weder den Satz noch dessen Prüfung.
+Jeder Beitrag nennt seine Aussage, Grenze und den direkt überprüfbaren Nachweis. Git- und Dateizeiten ordnen den Stand ein; sie ersetzen weder den Satz noch dessen Prüfung. Die Lean-Sätze sind seit dem 10.12.2026 im strikten Replay geprüft (Compile mit Warnung=Fehler, elaborierter Typ und Axiombasis jedes Theorems, öffentliche Theoreme mit Nanoda): [Prüfstand](../forschung/PRUEFSTAND.md) und [Satzregister](../forschung/SATZREGISTER.md).
 
 ## 1. Zwei glatte Übergänge im kanonischen Profil
 
@@ -12,9 +12,9 @@ Für die konkret definierte stückweise Funktion ξ zeigt unsere Formalisierung 
 
 **Grenze:** Keine C³-Aussage, keine Aussage am Zentrum und keine Erklärung, warum die Segmentdynamik genau dieses Profil erzeugen sollte.
 
-- [`SSZCanonicalRegularity.canonical_xi_C2`](../eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalRegularity.lean#L60) — [Axiom-Rohlog](../evidence/ssz-portal-v2/logs/SSZCanonicalRegularity.log) · [Laufquittung](../evidence/ssz-portal-v2/receipt.json)
-- [`rejects_unscaled_strong`](../eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean#L10) — [Axiom-Rohlog](../evidence/ssz-portal-v2/logs/CheckAllSeamScales.log) · [Laufquittung](../evidence/ssz-portal-v2/receipt.json)
-- [`rejects_unscaled_weak`](../eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean#L35) — [Axiom-Rohlog](../evidence/ssz-portal-v2/logs/CheckAllSeamScales.log) · [Laufquittung](../evidence/ssz-portal-v2/receipt.json)
+- [`SSZCanonicalRegularity.canonical_xi_C2`](../eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalRegularity.lean#L60) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/SSZ-Portal__SSZCanonicalRegularity.json) · [Laufquittung](../forschung/belege/quittung.json)
+- [`rejects_unscaled_strong`](../eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean#L10) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/SSZ-Portal__CheckAllSeamScales.json) · [Laufquittung](../forschung/belege/quittung.json)
+- [`rejects_unscaled_weak`](../eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean#L35) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/SSZ-Portal__CheckAllSeamScales.json) · [Laufquittung](../forschung/belege/quittung.json)
 
 [Vertiefung](SSZ.md)
 
@@ -26,9 +26,9 @@ Wir formalisieren die quadratische Ergänzung samt Bedingungen am Pivot und zeig
 
 **Grenze:** Das Schur-Komplement ist klassische Algebra. Unser Beitrag hier ist seine explizite Formalisierung und Einordnung für die Reduktionsprüfung, nicht die Erfindung der Methode oder der Nachweis einer konkreten physikalischen Wirkung.
 
-- [`OperatorEquiv.q2_schur_decomp`](../projekte/mathverify/Mathverify/OperatorEquiv.lean#L56) — [elaborierter Typ und Axiome](../evidence/mathverify-20261203/declarations/Mathverify.OperatorEquiv.json) · [Laufquittung](../evidence/mathverify-20261203/receipt.json)
-- [`OperatorEquiv.psd_iff_schur_nonneg`](../projekte/mathverify/Mathverify/OperatorEquiv.lean#L70) — [elaborierter Typ und Axiome](../evidence/mathverify-20261203/declarations/Mathverify.OperatorEquiv.json) · [Laufquittung](../evidence/mathverify-20261203/receipt.json)
-- [`OperatorEquiv.schur_shift_differs_from_projection`](../projekte/mathverify/Mathverify/OperatorEquiv.lean#L249) — [elaborierter Typ und Axiome](../evidence/mathverify-20261203/declarations/Mathverify.OperatorEquiv.json) · [Laufquittung](../evidence/mathverify-20261203/receipt.json)
+- [`OperatorEquiv.q2_schur_decomp`](../projekte/mathverify/Mathverify/OperatorEquiv.lean#L56) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_OperatorEquiv.json) · [Laufquittung](../forschung/belege/quittung.json)
+- [`OperatorEquiv.psd_iff_schur_nonneg`](../projekte/mathverify/Mathverify/OperatorEquiv.lean#L70) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_OperatorEquiv.json) · [Laufquittung](../forschung/belege/quittung.json)
+- [`OperatorEquiv.schur_shift_differs_from_projection`](../projekte/mathverify/Mathverify/OperatorEquiv.lean#L249) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_OperatorEquiv.json) · [Laufquittung](../forschung/belege/quittung.json)
 
 [Vertiefung](MATHVERIFY.md)
 
@@ -40,8 +40,8 @@ Eine Kette positiver Frequenzquotienten teleskopiert im Logarithmus, wenn genau 
 
 **Grenze:** Keine Aussage über beliebige reale Messketten, Signalwege oder alle Krümmungsobservablen. Der Lean-Gegenfall ersetzt keine vollständige Tensorrechnung.
 
-- [`FrequencyLoopNoGo.closed_chain`](../eigen/ssz-verwandt/uhren-frequenz/2bc6f84b97c2/FrequencyLoopNoGo.lean#L21) — [Axiom-Rohlog](../evidence/ssz-verwandt/FrequencyLoopNoGo.log) · [Laufquittung](../evidence/ssz-verwandt/receipt.json)
-- [`RindlerFrequencyCounterexample.redshift_nontrivial`](../eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean#L14) — [Axiom-Rohlog](../evidence/ssz-verwandt/RindlerFrequencyCounterexample.log) · [Laufquittung](../evidence/ssz-verwandt/receipt.json)
+- [`FrequencyLoopNoGo.closed_chain`](../eigen/ssz-verwandt/uhren-frequenz/2bc6f84b97c2/FrequencyLoopNoGo.lean#L21) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/SSZ-Verwandt__FrequencyLoopNoGo.json) · [Laufquittung](../forschung/belege/quittung.json)
+- [`RindlerFrequencyCounterexample.redshift_nontrivial`](../eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean#L14) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/SSZ-Verwandt__RindlerFrequencyCounterexample.json) · [Laufquittung](../forschung/belege/quittung.json)
 
 [Vertiefung](SSZ-VERWANDT.md)
 
@@ -53,8 +53,8 @@ Unsere Formalisierung bindet RH an die Nichtverschwindung des komplexen Sprungs 
 
 **Grenze:** Die Untergrenze für die echte Funktion J wird dadurch nicht bewiesen. Eine Äquivalenz zur Zielaussage ist keine unabhängige Eingabe und kein eigener RH-Beweis.
 
-- [`VolterraComparison.rh_iff_upper_jump_ne_zero`](../eigen/riemann/replay/src/TraceCriterion.lean#L8) — [Axiom-Rohlog](../evidence/replay-rh/TraceCriterion.log) · [Laufquittung](../evidence/replay-rh/receipt.json)
-- [`RHResearch.rightLocalFloor_iff_RH`](../eigen/riemann/replay/src/ConditionalConsumer.lean#L60) — [Axiom-Rohlog](../evidence/replay-rh/ConditionalConsumer.log) · [Laufquittung](../evidence/replay-rh/receipt.json)
+- [`VolterraComparison.rh_iff_upper_jump_ne_zero`](../eigen/riemann/replay/src/TraceCriterion.lean#L8) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/RH-Eigen__TraceCriterion.json) · [Laufquittung](../forschung/belege/quittung.json)
+- [`RHResearch.rightLocalFloor_iff_RH`](../eigen/riemann/replay/src/ConditionalConsumer.lean#L60) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/RH-Eigen__ConditionalConsumer.json) · [Laufquittung](../forschung/belege/quittung.json)
 
 [Vertiefung](RH-FORSCHUNGSINDEX.md)
 
@@ -66,7 +66,7 @@ Die formalisierte Rechnung verbindet eine geglättete von-Mangoldt-Rampe mit der
 
 **Grenze:** Der Satz über Re(s) > 1 liefert keine automatische analytische Fortsetzung der benötigten Schranken und kein Budget im arithmetischen Fenster.
 
-- [`RHResearch.correctedMellin`](../eigen/riemann/replay/src/MellinFull.lean#L84) — [Axiom-Rohlog](../evidence/replay-rh/MellinFull.log) · [Laufquittung](../evidence/replay-rh/receipt.json)
+- [`RHResearch.correctedMellin`](../eigen/riemann/replay/src/MellinFull.lean#L84) — [elaborierter Typ und Axiome](../forschung/belege/replay-20261210/typen/RH-Eigen__MellinFull.json) · [Laufquittung](../forschung/belege/quittung.json)
 
 [Vertiefung](LESEWEGE.md)
 

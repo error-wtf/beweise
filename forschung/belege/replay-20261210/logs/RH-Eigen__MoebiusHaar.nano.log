@@ -1,0 +1,314 @@
+theorem RHResearch.MoebiusHaar.adjacent_means (f : Nat → Real) (a h : Nat) :
+  Eq
+    (HSub.hSub (RHResearch.MoebiusHaar.blockMean f a h)
+      (RHResearch.MoebiusHaar.blockMean f (HAdd.hAdd a h) (HAdd.hAdd h h)))
+    (HMul.hMul (HDiv.hDiv (Real.sqrt (HMul.hMul (OfNat.ofNat 2) (Nat.cast h))) (Nat.cast h))
+      (HAdd.hAdd (RHResearch.MoebiusHaar.haar f a h)
+        (HDiv.hDiv (RHResearch.MoebiusHaar.haar f (HAdd.hAdd a h) h) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.adjacent_means._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.adjacent_means._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.adjacent_means._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.adjacent_means._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.adjacent_means._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.adjacent_means._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.adjacent_means._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.blockMean.eq_1 (f : Nat → Real) (a n : Nat) :
+  Eq (RHResearch.MoebiusHaar.blockMean f a n) (HDiv.hDiv (RHResearch.MoebiusHaar.blockSum f a n) (Nat.cast n)) :=
+  _
+
+theorem RHResearch.MoebiusHaar.blockSum.eq_1 (f : Nat → Real) (a n : Nat) :
+  Eq (RHResearch.MoebiusHaar.blockSum f a n) (Finset.sum (Finset.range n) (fun (i : Nat) => f (HAdd.hAdd a i))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.blockSum_add (f : Nat → Real) (a n m : Nat) :
+  Eq (RHResearch.MoebiusHaar.blockSum f a (HAdd.hAdd n m))
+    (HAdd.hAdd (RHResearch.MoebiusHaar.blockSum f a n) (RHResearch.MoebiusHaar.blockSum f (HAdd.hAdd a n) m)) :=
+  _
+
+theorem RHResearch.MoebiusHaar.details.eq_1 (f : Nat → Real) (a : Nat) :
+  Eq (RHResearch.MoebiusHaar.details f a (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem RHResearch.MoebiusHaar.details.eq_2 (f : Nat → Real) (a k : Nat) :
+  Eq (RHResearch.MoebiusHaar.details f a (Nat.succ k))
+    (HAdd.hAdd
+      (HAdd.hAdd (HPow.hPow (RHResearch.MoebiusHaar.haar f a (HPow.hPow (OfNat.ofNat 2) k)) (OfNat.ofNat 2))
+        (RHResearch.MoebiusHaar.details f a k))
+      (RHResearch.MoebiusHaar.details f (HAdd.hAdd a (HPow.hPow (OfNat.ofNat 2) k)) k)) :=
+  _
+
+theorem RHResearch.MoebiusHaar.details.eq_def (f : Nat → Real) (a x._@.MoebiusHaar.2476032164._hygCtx._hyg.19 : Nat) :
+  Eq (RHResearch.MoebiusHaar.details f a x._@.MoebiusHaar.2476032164._hygCtx._hyg.19)
+    (RHResearch.MoebiusHaar.details.match_1
+      (fun (x._@.MoebiusHaar.2476032164._hygCtx.19.MoebiusHaar.2476032164._hygCtx._hyg.31 : Nat) => Real)
+      x._@.MoebiusHaar.2476032164._hygCtx._hyg.19 (fun (_ : Unit) => OfNat.ofNat 0)
+      (fun (k : Nat) =>
+      HAdd.hAdd
+        (HAdd.hAdd (HPow.hPow (RHResearch.MoebiusHaar.haar f a (HPow.hPow (OfNat.ofNat 2) k)) (OfNat.ofNat 2))
+          (RHResearch.MoebiusHaar.details f a k))
+        (RHResearch.MoebiusHaar.details f (HAdd.hAdd a (HPow.hPow (OfNat.ofNat 2) k)) k))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.finite_telescope (A : Nat → Real) (n : Nat) :
+  Eq (Finset.sum (Finset.range n) (fun (j : Nat) => HSub.hSub (A j) (A (HAdd.hAdd j (OfNat.ofNat 1)))))
+    (HSub.hSub (A (OfNat.ofNat 0)) (A n)) :=
+  _
+
+theorem RHResearch.MoebiusHaar.haar._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RHResearch.MoebiusHaar.haar.eq_1 (f : Nat → Real) (a h : Nat) :
+  Eq (RHResearch.MoebiusHaar.haar f a h)
+    (HDiv.hDiv (HSub.hSub (RHResearch.MoebiusHaar.blockSum f a h) (RHResearch.MoebiusHaar.blockSum f (HAdd.hAdd a h) h))
+      (Real.sqrt (HMul.hMul (OfNat.ofNat 2) (Nat.cast h)))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.haar_sq (f : Nat → Real) (a h : Nat) :
+  Eq (HPow.hPow (RHResearch.MoebiusHaar.haar f a h) (OfNat.ofNat 2))
+    (HDiv.hDiv
+      (HPow.hPow
+        (HSub.hSub (RHResearch.MoebiusHaar.blockSum f a h) (RHResearch.MoebiusHaar.blockSum f (HAdd.hAdd a h) h))
+        (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) (Nat.cast h))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.large_prime_sign :
+  forall {p d : Nat},
+  Nat.Prime p → LT.lt (OfNat.ofNat 0) d → LT.lt d p → Eq (DFunLike.coe ArithmeticFunction.moebius (HMul.hMul p d))
+    (Neg.neg (DFunLike.coe ArithmeticFunction.moebius d)) :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean (f : Nat → Real) (a h : Nat) :
+  Eq (HSub.hSub (RHResearch.MoebiusHaar.blockMean f a h) (RHResearch.MoebiusHaar.blockMean f (HAdd.hAdd a h) h))
+    (HMul.hMul (HDiv.hDiv (Real.sqrt (HMul.hMul (OfNat.ofNat 2) (Nat.cast h))) (Nat.cast h))
+      (RHResearch.MoebiusHaar.haar f a h)) :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.mean_sub_mean._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RHResearch.MoebiusHaar.moebiusPrefix.eq_1 (n : Nat) :
+  Eq (RHResearch.MoebiusHaar.moebiusPrefix n)
+    (Finset.sum (Finset.range n)
+      (fun (i : Nat) =>
+      HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius (HAdd.hAdd i (OfNat.ofNat 1))))
+        (Nat.cast (HAdd.hAdd i (OfNat.ofNat 1))))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.moebius_tent (a h : Nat) (hh : LT.lt (OfNat.ofNat 0) h) :
+  Eq (RHResearch.MoebiusHaar.haar RHResearch.MoebiusHaar.moebiusPrefix a h)
+    (HDiv.hDiv
+      (Neg.neg
+        (Finset.sum (Finset.range (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (OfNat.ofNat 1)))
+          (fun (i : Nat) =>
+          HMul.hMul (Nat.cast (RHResearch.MoebiusHaar.tentWeight h (HAdd.hAdd i (OfNat.ofNat 1))))
+            (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius (HAdd.hAdd (HAdd.hAdd a i) (OfNat.ofNat 1))))
+              (Nat.cast (HAdd.hAdd (HAdd.hAdd a i) (OfNat.ofNat 1)))))))
+      (Real.sqrt (HMul.hMul (OfNat.ofNat 2) (Nat.cast h)))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.moebius_tent._proof_1_1 (h : Nat) (hh : LT.lt (OfNat.ofNat 0) h)
+  (a._@._internal.0.MoebiusHaar.1854225516._hygCtx._hyg.178 :
+    Not (Eq (HAdd.hAdd h h) (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.moebius_tent._proof_1_2 (h : Nat)
+  (e : Eq (HAdd.hAdd h h) (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (OfNat.ofNat 1)) (OfNat.ofNat 1)))
+  (a._@._internal.0.MoebiusHaar.1854225516._hygCtx._hyg.272 :
+    Not
+      (Eq (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (OfNat.ofNat 1)) (OfNat.ofNat 1))
+        (HMul.hMul (OfNat.ofNat 2) h))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.parseval (f : Nat → Real) (a k : Nat) :
+  Eq
+    (RHResearch.MoebiusHaar.blockSum (fun (n : Nat) => HPow.hPow (f n) (OfNat.ofNat 2)) a (HPow.hPow (OfNat.ofNat 2) k))
+    (HAdd.hAdd
+      (HDiv.hDiv (HPow.hPow (RHResearch.MoebiusHaar.blockSum f a (HPow.hPow (OfNat.ofNat 2) k)) (OfNat.ofNat 2))
+        (Nat.cast (HPow.hPow (OfNat.ofNat 2) k))) (RHResearch.MoebiusHaar.details f a k)) :=
+  _
+
+theorem RHResearch.MoebiusHaar.parseval._proof_1_5 (k : Nat)
+  (a._@._internal.0.MoebiusHaar.1605413035._hygCtx._hyg.153 :
+    Not
+      (Eq (HMul.hMul (HPow.hPow (OfNat.ofNat 2) k) (OfNat.ofNat 2))
+        (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) k) (HPow.hPow (OfNat.ofNat 2) k)))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.summation_by_parts (w f : Nat → Real) (n : Nat) :
+  Eq
+    (Finset.sum (Finset.range n) (fun (i : Nat) => HMul.hMul (HSub.hSub (w (HAdd.hAdd i (OfNat.ofNat 1))) (w i)) (f i)))
+    (HSub.hSub (HSub.hSub (HMul.hMul (w n) (f n)) (HMul.hMul (w (OfNat.ofNat 0)) (f (OfNat.ofNat 0))))
+      (Finset.sum (Finset.range n)
+        (fun (i : Nat) =>
+        HMul.hMul (w (HAdd.hAdd i (OfNat.ofNat 1))) (HSub.hSub (f (HAdd.hAdd i (OfNat.ofNat 1))) (f i))))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.tentWeight_step (h i : Nat) (hi : LT.lt i (HAdd.hAdd h h)) :
+  Eq
+    (HSub.hSub (Nat.cast (RHResearch.MoebiusHaar.tentWeight h (HAdd.hAdd i (OfNat.ofNat 1))))
+      (Nat.cast (RHResearch.MoebiusHaar.tentWeight h i))) (ite (LT.lt i h) (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.tentWeight_step._proof_1_1 (h i : Nat) (hi : LT.lt i (HAdd.hAdd h h)) (hh : LT.lt i h)
+  (a._@._internal.0.MoebiusHaar.962775914._hygCtx._hyg.120 :
+    Not (LE.le i (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) i))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tentWeight_step._proof_1_2 (h i : Nat) (hi : LT.lt i (HAdd.hAdd h h)) (hh : LT.lt i h)
+  (a._@._internal.0.MoebiusHaar.962775914._hygCtx._hyg.153 :
+    Not (LE.le (HAdd.hAdd i (OfNat.ofNat 1)) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (HAdd.hAdd i (OfNat.ofNat 1))))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tentWeight_step._proof_1_3 (h i : Nat) (hi : LT.lt i (HAdd.hAdd h h))
+  (hh : Not (LT.lt i h))
+  (a._@._internal.0.MoebiusHaar.962775914._hygCtx._hyg.190 :
+    Not (LE.le (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) i) i)) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tentWeight_step._proof_1_4 (h i : Nat) (hi : LT.lt i (HAdd.hAdd h h))
+  (hh : Not (LT.lt i h))
+  (a._@._internal.0.MoebiusHaar.962775914._hygCtx._hyg.223 :
+    Not (LE.le (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (HAdd.hAdd i (OfNat.ofNat 1))) (HAdd.hAdd i (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tentWeight_step._proof_1_5 (h i : Nat) (hi : LT.lt i (HAdd.hAdd h h))
+  (a._@._internal.0.MoebiusHaar.962775914._hygCtx._hyg.260 :
+    Not
+      (Eq (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) i)
+        (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (HAdd.hAdd i (OfNat.ofNat 1))) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tent_identity (f : Nat → Real) (a h : Nat) :
+  Eq (HSub.hSub (RHResearch.MoebiusHaar.blockSum f a h) (RHResearch.MoebiusHaar.blockSum f (HAdd.hAdd a h) h))
+    (Neg.neg
+      (Finset.sum (Finset.range (HAdd.hAdd h h))
+        (fun (i : Nat) =>
+        HMul.hMul (Nat.cast (RHResearch.MoebiusHaar.tentWeight h (HAdd.hAdd i (OfNat.ofNat 1))))
+          (HSub.hSub (f (HAdd.hAdd (HAdd.hAdd a i) (OfNat.ofNat 1))) (f (HAdd.hAdd a i)))))) :=
+  _
+
+theorem RHResearch.MoebiusHaar.tent_identity._proof_1_1 (h i : Nat) (this : LT.lt i h)
+  (a._@._internal.0.MoebiusHaar.3152153001._hygCtx._hyg.296 : Not (LT.lt i (HAdd.hAdd h h))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tent_identity._proof_1_3 (h i : Nat) (hm : LT.lt i h)
+  (a._@._internal.0.MoebiusHaar.3152153001._hygCtx._hyg.445 : Not (LT.lt (HAdd.hAdd h i) (HAdd.hAdd h h))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tent_identity._proof_1_4 (h i : Nat) (a._@._internal._hyg.0 : LT.lt (HAdd.hAdd h i) h) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.tent_identity._proof_1_5 (h : Nat)
+  (a._@._internal.0.MoebiusHaar.3152153001._hygCtx._hyg.530 :
+    Not (Eq (HSub.hSub (HMul.hMul (OfNat.ofNat 2) h) (HAdd.hAdd h h)) (OfNat.ofNat 0))) :
+  False :=
+  _
+
+theorem RHResearch.MoebiusHaar.unique_large_prime :
+  forall {y p q d e : Nat},
+  Nat.Prime p → Nat.Prime q → LT.lt y p → LE.le d y → LT.lt (OfNat.ofNat 0) d → LT.lt (OfNat.ofNat 0) e →
+  LE.le e y → Eq (HMul.hMul p d) (HMul.hMul q e) → And (Eq p q) (Eq d e) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

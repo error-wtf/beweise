@@ -18,6 +18,9 @@ RH_RUNS=(('replay-rh','stages','RH-Replay 03.12.'),
          ('replay-prime','stages','RH-Einzellauf 03.12.'),
          ('rh-20261202','build_receipts','RH-Replay 02.12.'))
 LABELS={
+    'STRICT_FULL':'Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda',
+    'OFFEN_ERWARTET_ROT':'Tor: muss scheitern und scheitert (offene Verpflichtung, kein Beweis)',
+    'AUSGENOMMEN':'ausgenommen: wird nicht kompiliert (Grund in der Modulliste, kein Beweis)',
     'RH_BUILD_WITH_QUERIES':'RH-Build + benannte Axiomabfragen',
     'RH_BUILD_ONLY':'RH-Build ohne protokollierte Axiomabfrage',
     'BUILT_AND_AUDITED':'Mathverify: Modul-Audit',
@@ -27,6 +30,7 @@ LABELS={
     'SSZ_BUILD_WITH_QUERIES':'SSZ-Build + benannte Axiomabfragen',
     'SSZ_BUILD_ONLY':'SSZ-Build ohne protokollierte Axiomabfrage',
 }
+STRICT={'STRENG_NANODA','STRENG_DIAGNOSE'}   # Zustaende des strikten Replays (forschung/replay.py)
 
 
 def need(ok,reason):
@@ -46,9 +50,33 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def strict_rows():
+    """Der strikte Replay (forschung/belege/quittung.json) ist der massgebliche Beleg jeder dort gefuehrten Datei:
+    Compile mit -DwarningAsError=true, jedes Theorem mit elaboriertem Typ und Axiombasis, oeffentliche mit Nanoda."""
+    receipt=ROOT/'forschung/belege/quittung.json'
+    strict=load(receipt)
+    need(strict['status']=='ABGESCHLOSSEN' and strict['fehlgeschlagen']==[], 'strict replay receipt is not complete')
+    base=rel(ROOT/'forschung'/strict['belegverzeichnis'])+'/'
+    for row in sorted(strict['module'],key=lambda r:r['id']):
+        if row['status'] not in STRICT|{'OFFEN_ERWARTET_ROT','AUSGENOMMEN'}:
+            continue
+        k=row['id'].replace('/','__').replace('.','_')
+        log,typen=f'{base}logs/{k}.compile.log',f'{base}typen/{k}.json'
+        if row['status'] in STRICT:
+            need((ROOT/log).is_file() and (ROOT/typen).is_file(), f'strict replay evidence missing: {k}')
+        elif row['status']=='OFFEN_ERWARTET_ROT':
+            need((ROOT/log).is_file(), f'strict replay evidence missing: {k}'); typen=None   # ein Tor hat nur sein Scheitern als Beleg
+        else:
+            log=typen=None   # ausgenommene Module werden nicht kompiliert; der Grund steht in der Modulliste
+        yield dict(run='forschung-replay',title='Strichter Replay 10.12.',module=row['modul'],checked_source=row['pfad'],
+                   sha256=row['source_sha256'],status='STRICT_FULL' if row['status'] in STRICT else row['status'],
+                   named_axiom_queries=None,theorem_inventory=row.get('theoreme'),receipt=rel(receipt),log=log,auditor=typen)
+
+
 def evidence_rows():
     # Validate raw receipts first; a graph or tag is not a substitute for one.
     run_path(str(ROOT/'tools/verify_archive.py'))['verify_evidence']()
+    yield from strict_rows()
     v=run_path(str(ROOT/'tools/verify_mathverify.py'))
     p=load(MV/'PROVENIENZ.json')
     v['verify_replay'](p['files'],p['zip'],MV_EVIDENCE)
@@ -98,7 +126,11 @@ def render(all_rows, docs_of):
           '| Einordnung anhand vorhandener Belege | Dateipfade |','|---|---:|']
     counts=Counter('Mindestens ein passender Lauf' if x['evidence'] else 'Kein passender Lauf im erfassten Satz' for x in all_rows)
     text.extend(f'| {key} | {value} |' for key,value in sorted(counts.items()))
-    text.extend(['','Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spiegel und die separat lesbare ZIP-Variante. Sie zählt **Pfade**, nicht unabhängige Theoreme.','',
+    strict=sum(any(e['status']=='STRICT_FULL' for e in x['evidence']) for x in all_rows)
+    text.append(f'| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | {strict} |')
+    offen=sum(any(e['run']=='forschung-replay' and e['status'] in {'OFFEN_ERWARTET_ROT','AUSGENOMMEN'} for e in x['evidence']) and not any(e['status']=='STRICT_FULL' for e in x['evidence']) for x in all_rows)
+    text.append(f'| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | {offen} |')
+    text.extend(['','Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spiegel, die separat lesbare ZIP-Variante und die Dateien des strikten Replays ([Prüfstand](../forschung/PRUEFSTAND.md)). Für diese Dateien ist der strikte Replay der maßgebliche Beleg; die älteren Läufe bleiben als Historie sichtbar. Sie zählt **Pfade**, nicht unabhängige Theoreme.','',
                  '| Quelle | Details | Konkrete Belege |','|---|---|---|'])
     for item in all_rows:
         p=item['path']; detail=doc_link(docs_of[p], 'Modulseite') if p in docs_of else '—'
@@ -121,6 +153,7 @@ def main():
     files={x['path']:x['sha256'] for x in indexed}
     files.update({rel(MV/n):r['sha256'] for n,r in mv['files'].items() if r['kind']=='lean'})
     files.update({rel(MV/'archiv/abweichend'/n):mv['zip']['members'][n]['sha256'] for n in mv['zip']['variant_files']})
+    files.update({r['checked_source']:r['sha256'] for r in strict_rows()})   # auch forschung/ und die eigenen Quellsaetze
     runs=defaultdict(list)
     for row in evidence_rows():
         source=ROOT/str(row['checked_source']); key=(source.name,row['sha256'])

@@ -44,7 +44,7 @@ def main():
     rows={(r['run'],r['module']):r for r in e['evidence_rows']()}; claims=0; witnesses=0; seen=set()
     text=['# Unsere Beiträge: Aussagen, Beweise und Gegenbeispiele','',
           '**Carmen Casu und Lino Casu.** Diese Auswahl zeigt, was wir mathematisch formuliert, formalisiert oder widerlegt haben. Sie behauptet weder Priorität für klassische Mathematik noch den Abschluss von SSZ oder einen eigenen Beweis von RH. [Autorenschaft und Rollen](../AUTHORS.md).','',
-          'Jeder Beitrag nennt seine Aussage, Grenze und den direkt überprüfbaren Nachweis. Git- und Dateizeiten ordnen den Stand ein; sie ersetzen weder den Satz noch dessen Prüfung.','']
+          'Jeder Beitrag nennt seine Aussage, Grenze und den direkt überprüfbaren Nachweis. Git- und Dateizeiten ordnen den Stand ein; sie ersetzen weder den Satz noch dessen Prüfung. Die Lean-Sätze sind seit dem 10.12.2026 im strikten Replay geprüft (Compile mit Warnung=Fehler, elaborierter Typ und Axiombasis jedes Theorems, öffentliche Theoreme mit Nanoda): [Prüfstand](../forschung/PRUEFSTAND.md) und [Satzregister](../forschung/SATZREGISTER.md).','']
     for i,entry in enumerate(d['items'],1):
         need(entry['id'] not in seen and entry['contribution'].strip() and entry['limit'].strip() and (ROOT/'docs'/entry['followup']).is_file(),'incomplete or duplicate contribution')
         seen.add(entry['id']); text.extend([f'## {i}. {entry["title"]}', '', f'**{entry["line"]}: {entry["status"]}.**', '',entry['contribution'], '', '**Grenze:** '+entry['limit'], ''])

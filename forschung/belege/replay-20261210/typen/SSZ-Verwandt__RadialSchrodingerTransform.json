@@ -1,0 +1,65 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RadialTransform.changeRadial.eq_1",
+  "type": "∀ (a : ℝ) (w : ℝ → ℝ) (x : ℝ), RadialTransform.changeRadial a w x = Real.exp (a * x) * w (Real.exp x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RadialTransform.flat_measure_chain",
+  "type": "∀ (w : ℝ → ℝ),\n  (∀ r > 0, DifferentiableAt ℝ w r) →\n    (∀ r > 0, DifferentiableAt ℝ (deriv w) r) →\n      ∀ (x : ℝ),\n        deriv (deriv (RadialTransform.changeRadial (1 / 2) w)) x -\n              2 * deriv (RadialTransform.changeRadial (1 / 2) w) x +\n            3 / 4 * RadialTransform.changeRadial (1 / 2) w x =\n          Real.exp (1 / 2 * x) * Real.exp x ^ 2 * deriv (deriv w) (Real.exp x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RadialTransform.langer_residual",
+  "type": "∀ (k l E : ℝ) (V w : ℝ → ℝ),\n  (∀ r > 0, DifferentiableAt ℝ w r) →\n    (∀ r > 0, DifferentiableAt ℝ (deriv w) r) →\n      ∀ (x : ℝ),\n        -k * deriv (deriv (RadialTransform.changeRadial (-1 / 2) w)) x +\n            (k * (l + 1 / 2) ^ 2 + Real.exp x ^ 2 * (V (Real.exp x) - E)) * RadialTransform.changeRadial (-1 / 2) w x =\n          Real.exp (-1 / 2 * x) * Real.exp x ^ 2 * RadialTransform.reducedResidual k l E V w (Real.exp x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RadialTransform.naive_residual_gap",
+  "type": "∀ (k l y : ℝ), k * l * (l + 1) * y - k * (l + 1 / 2) ^ 2 * y = -(k * y) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RadialTransform.radial_chain",
+  "type": "∀ (a : ℝ) (w : ℝ → ℝ),\n  (∀ r > 0, DifferentiableAt ℝ w r) →\n    (∀ r > 0, DifferentiableAt ℝ (deriv w) r) →\n      ∀ (x : ℝ),\n        deriv (deriv (RadialTransform.changeRadial a w)) x - (2 * a + 1) * deriv (RadialTransform.changeRadial a w) x +\n            a * (a + 1) * RadialTransform.changeRadial a w x =\n          Real.exp (a * x) * Real.exp x ^ 2 * deriv (deriv w) (Real.exp x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.RadialSchrodingerTransform.0.RadialTransform.expScale",
+  "type": "∀ (a x : ℝ), HasDerivAt (fun t => Real.exp (a * t)) (Real.exp (a * x) * a) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.RadialSchrodingerTransform.0.RadialTransform.pull",
+  "type": "∀ (w : ℝ → ℝ) (x : ℝ),\n  DifferentiableAt ℝ w (Real.exp x) → HasDerivAt (fun t => w (Real.exp t)) (deriv w (Real.exp x) * Real.exp x) x"
+ }
+]
