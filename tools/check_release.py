@@ -99,6 +99,10 @@ def main():
     p.add_argument('--local-history',action='store_true',help='also verify the optional local content bank')
     args=p.parse_args()
     n=verify_manifest(ROOT)
+    # Berechtigungs-Vorprüfung vor jedem Lauf (Bash): unlesbare Dateien, nicht betretbare Ordner, unerwartete Eigentümer.
+    # Fehlen die Bestände (frischer Klon, CI), endet sie mit 2; Probleme vor Ort sind ein Fehler.
+    vor=sp.run(['bash',str(ROOT/'tools/fix_research_permissions.sh'),'--preflight'],cwd=ROOT)
+    need(vor.returncode in (0,2),f'permission preflight failed with exit code {vor.returncode}')
     green=verify_green(ROOT)
     historical=verify_historical_controls(ROOT)
     checks=(('build_evidence_index.py','--check'),('build_contributions.py','--check'),
@@ -108,7 +112,7 @@ def main():
             ('verify_ssz_related.py',),('build_ssz_related_index.py','--check'),
             ('build_research_register.py','--check'),
             ('compare_statements.py','--check'),
-            ('verify_versions.py','--check'),
+            ('verify_versions.py','--check'),('build_source_inventory.py','--check'),('check_coverage.py','--check'),
             ('verify_archive.py',*(['--local-history'] if args.local_history else [])))
     for script,*options in checks:
         sp.run([sys.executable,'-IB',str(ROOT/'tools'/script),*options],cwd=ROOT,check=True)

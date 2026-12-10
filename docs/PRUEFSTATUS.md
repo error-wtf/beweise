@@ -7,9 +7,9 @@ RH- und SSZ-Abfragen betreffen die aufgeführten Deklarationen. Ein Build ohne p
 | Einordnung anhand vorhandener Belege | Dateipfade |
 |---|---:|
 | Kein passender Lauf im erfassten Satz | 171 |
-| Mindestens ein passender Lauf | 259 |
+| Mindestens ein passender Lauf | 260 |
 | Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | 235 |
-| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | 3 |
+| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | 4 |
 
 Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spiegel, die separat lesbare ZIP-Variante und die Dateien des strikten Replays ([Prüfstand](../forschung/PRUEFSTAND.md)). Für diese Dateien ist der strikte Replay der maßgebliche Beleg; die älteren Läufe bleiben als Historie sichtbar. Sie zählt **Pfade**, nicht unabhängige Theoreme.
 
@@ -365,6 +365,7 @@ Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spi
 | [forschung/ssz/gesamtmanuskript/SSZMetricReconstruction.lean](../forschung/ssz/gesamtmanuskript/SSZMetricReconstruction.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/SSZ-GM__SSZMetricReconstruction.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/gesamtmanuskript/SSZOrientationAverage.lean](../forschung/ssz/gesamtmanuskript/SSZOrientationAverage.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/SSZ-GM__SSZOrientationAverage.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/gesamtmanuskript/SSZPaperAll.lean](../forschung/ssz/gesamtmanuskript/SSZPaperAll.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/SSZ-GM__SSZPaperAll.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
+| [forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean](../forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/SSZ-GM__SSZPlateauGate.compile.log): Tor: muss scheitern und scheitert (offene Verpflichtung, kein Beweis) |
 | [forschung/ssz/gesamtmanuskript/SSZPotential.lean](../forschung/ssz/gesamtmanuskript/SSZPotential.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/SSZ-GM__SSZPotential.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/gesamtmanuskript/SSZQuarticGlobal.lean](../forschung/ssz/gesamtmanuskript/SSZQuarticGlobal.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/SSZ-GM__SSZQuarticGlobal.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/gesamtmanuskript/SSZQuarticPlateau.lean](../forschung/ssz/gesamtmanuskript/SSZQuarticPlateau.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261210/logs/SSZ-GM__SSZQuarticPlateau.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |

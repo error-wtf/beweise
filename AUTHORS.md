@@ -6,6 +6,20 @@ Die ursprüngliche RH-Suite nennt **Carmen Wrede und Lino Casu** als menschliche
 
 **Levent Alpöge** stellte am 20. November 2026 seine mit Claude entwickelte Formalisierung von RH und GRH für Dirichlet-L-Funktionen vor. **Luke Sernau** veröffentlichte am 25. November 2026 mit Kolleginnen und Kollegen von Anthropic und Claude die lesbare und die kompakte Überarbeitung; upstream lautet der Rechtehinweis „Copyright 2026 Anthropic, PBC“. Für die Mathlib-Übernahmen gelten die datei- und satzgenauen Angaben in den beiden `ATTRIBUTION.md`. Das Archiv beansprucht keine Urheberschaft an diesen Materialien.
 
+## SSZ-bezogene Lean-Arbeiten (Angabe von Lino Casu, 10. Dezember 2026)
+
+Lino Casu hat am 10. Dezember 2026 im Chat angegeben: **Die SSZ-bezogenen Lean-Arbeiten wurden alle von Lino Casu und
+Carmen Casu mit Hilfe von Hermes, ZCode und Codex erstellt.** Hermes, ZCode und Codex sind dabei KI-Assistenz; eine
+Assistenzrolle begründet keinen Urheberschaftsanspruch. Diese Angabe ist eine Erklärung des Nutzers und nicht das
+Ergebnis einer dateiweisen Herkunftsprüfung; wo eine Datei eine abweichende, belegte Herkunft hat, gilt die belegte
+Herkunft (siehe [Provenienztabelle](register/eigene-lean-dateien.json)).
+
+Zum Umfang: Von der Angabe erfasst sind nach Zuordnung von ZCode vom 10.12.2026 die SSZ-Bestände des Repos:
+`forschung/ssz/` (Gesamtmanuskript V1–V12, Carmen Core, Phasenmodelle V16–V24, Traversal-Uhr), `eigen/ssz/`,
+`eigen/ssz-verwandt/`, `forschung/mathverify-korrektur/` und die Vorlagen unter `quellen/ssz-vorlagen/`.
+Die RH-Bestände (`eigen/riemann/`, `forschung/riemann/`, `quellen/riemann-forschung/`, `quellen/riemann-suite/`)
+sind von dieser Angabe nicht erfasst; für sie gilt Absatz 2 oben.
+
 ## Was Zeitangaben belegen
 
 - Veröffentlichungsdatum: separate externe Quelle oder datierter Upstream-Commit.

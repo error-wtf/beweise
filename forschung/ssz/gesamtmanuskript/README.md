@@ -30,7 +30,9 @@ sind ergänzt (offenkundig gemeinte Bedeutung, trotzdem geänderte Begriffe). Al
 Archivfassung abgeglichen ([Aussagen-Abgleich](../../belege/aussagen-abgleich-20261210.json)): Kein Satz wurde umbenannt,
 keine Voraussetzung gestrichen, kein Axiom oder `sorry` eingeführt.
 
-## Offenes Tor
+## Offene Tore
+
+Zwei Tore bleiben bewusst rot, zusammen für neun offene analytische Ziele (0 von 9 formal geschlossen).
 
 [SSZExactClosureGate.lean](SSZExactClosureGate.lean) verlangt echte Beweise der acht ursprünglichen analytischen
 Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz,
@@ -38,6 +40,12 @@ Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, qua
 Prämissen. Diese Ziele sind analytisch im Dossier begründet, aber nicht in Lean formalisiert. Das Tor bleibt deshalb
 bewusst rot: Der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird. Der bestandene Build der übrigen
 Module beweist diese Ziele nicht.
+
+[SSZPlateauGate.lean](SSZPlateauGate.lean) kam am 10.12.2026 als Zusatztor hinzu; es ist nicht Teil des ursprünglichen
+Entwurfs. Es verlangt das Zertifikat `finite_plateau_closed : ∀ p : Parameters, FinitePlateauTarget p` für die neunte
+Zielproposition aus [SSZQuarticPlateau.lean](SSZQuarticPlateau.lean) („additional target, not a proof or an axiom“).
+Diese war seit V5 im Quelltext, aber in keinem Tor erfasst, ein Versäumnis der ersten Bestandsaufnahme. Für sie gibt es
+im Unterschied zu den acht anderen kein analytisches Dossier.
 
 ## Struktur
 
