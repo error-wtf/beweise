@@ -1,6 +1,6 @@
 # Blocker
 
-Stand 2026-12-10T20:39:17Z.
+Stand 2026-12-10T20:43:21Z.
 
 | ID | Was | Warum blockiert | Wer kann lösen | Zustand |
 |---|---|---|---|---|
@@ -12,4 +12,4 @@ Stand 2026-12-10T20:39:17Z.
 | BL-06 | ~~„Geometric Correction-Series Derivation of the Sagnac Effect“ (genannter Original-Titel)~~ | Unter diesem Titel keine Datei auffindbar; nur `Sagnac.pdf` vorhanden | Lino Casu | **behoben** am 10.12.2026: Der Titel ist die vorhandene `Sagnac.pdf` (gedruckt: „A Geometric Correction-Series Derivation of the Sagnac Return-Time Difference“); siehe `forschung/abdeckung/ORIGINALPAPIER_REGISTER.md` |
 | BL-07 | ~~Modellkontingent des Anbieters erschöpft~~: 21 gleichzeitige Arbeiter um 14:29 UTC gestoppt („Weekly/Monthly Limit Exhausted“) | Zu hohe Parallelität | Anbieter (Reset 19:27:44 UTC) | **behoben** durch den Reset; Folgen beseitigt: Protokolle der Beweisversuche neu übersetzt, Belege nachgepflegt; seitdem höchstens sechs Arbeiter gleichzeitig; Dossiers T03, T06, T07, T09 ohne Text, T05 und T08 ungeprüft (siehe QUEUE) |
 | BL-08 | Automation BINGSI² pausiert | Eigene Regel der Automation (vier Läufe ohne ausführbare Einheit, `consecutive_idle` 4) | Lino Casu | pausiert am 10.12.2026, 19:37 UTC mit CronPauseSelf; läuft nach Fortsetzen durch den Nutzer; Entscheidungen des Nutzers stehen in /home/error/BINGSI2_EXECUTION/state/state.json |
-| BL-09 | Release-Tor auf dem GitHub-Runner rot seit dem Push am Abend (drei Teilprüfungen setzen örtliche Forschungsbestände voraus: Berechtigungs-Vorprüfung, Zitatnachprüfung, Originalregister, Toolchain-Hashes) | Das Tor war nur auf dem Rechner mit Beständen geprüft worden | ZCode | **behoben im Arbeitsbaum** (20:40 UTC): Die Nachstellung in einem frischen Klon ohne Heimatverzeichnis besteht mit 21 von 22 Teilprüfungen und nennt jeden übergangenen Teil; Push und CI-Lauf stehen aus |
+| BL-09 | Release-Tor auf dem GitHub-Runner rot seit dem Push am Abend (drei Teilprüfungen setzen örtliche Forschungsbestände voraus: Berechtigungs-Vorprüfung, Zitatnachprüfung, Originalregister, Toolchain-Hashes) | Das Tor war nur auf dem Rechner mit Beständen geprüft worden | ZCode | **behoben** am 10.12.2026, 20:41 UTC: Commit `09ec756` veröffentlicht; das Release-Tor ist auf dem Runner auf beiden Zweigen grün (Lauf 48642668924 auf `main`, 48642663122 auf dem Forschungszweig). Die Nachstellung in einem frischen Klon ohne Heimatverzeichnis besteht mit 21 von 22 Teilprüfungen und nennt jeden übergangenen Teil |

@@ -74,13 +74,13 @@ den strikten Replay geht (Kernel, Axiomabfrage, Nanoda). Vorgesehen, in Abhängi
 
 | Gruppe | Thema | Module | Stand |
 |---|---|---|---|
-| A | Michelson–Morley und Interferometergeometrie | 5 | offen |
-| B | Sagnac, Laufzeitreihen, Eigenzeit | 7 | offen |
-| C | Beobachtungsäquivalenz, inverse Probleme | 1–3 | offen |
-| D | Braneworld, verborgene Referenzstruktur, Kausalität | 9 | offen |
+| A | Michelson–Morley und Interferometergeometrie | 5, 6 | in Arbeit seit 20:18 UTC (erste Datei `InterferometerGeometry.lean`) |
+| B | Sagnac, Laufzeitreihen, Eigenzeit | 7 | Auftrag geschrieben (`auftraege/gruppe-B.md` im Arbeitsbereich), Start bei freiem Platz |
+| C | Beobachtungsäquivalenz, inverse Probleme | 1–3 | in Arbeit seit 20:12 UTC (erste Datei `ObservationalEquivalence.lean`) |
+| D | Braneworld, verborgene Referenzstruktur, Kausalität | 9 | Auftrag geschrieben; Originalquelle lokal gesichert (siehe Protokoll) |
 | E | innere und äußere Segmentierung | 4 | offen |
 | F | Korrelationsgeometrie und Informationsrekonstruktion | 8 | offen |
-| G | experimentelle Grenzen und Literatur | 10 | offen (Originalpaper gefunden: arXiv:2206.13590v2) |
+| G | experimentelle Grenzen und Literatur | 10 | Auftrag geschrieben (Netz nur lesend für öffentliche Quellen) |
 | H | unabhängige Kritik, Gegenbeispiele, Verifikation | alle | offen |
 
 Harte Regeln für jede Gruppe: kein `sorry`, `admit`, `axiom`, `native_decide`, keine Linter-Abschaltung, keine
@@ -110,3 +110,18 @@ TOA-Synthese, englische Kurzfassung. Alle: offen.
 - 10.12.2026, 20:00 UTC: Die 15 genannten Sätze im Replay-Beleg nachgeschlagen (Abschnitt 1). Originalpaper gefunden:
   arXiv:2206.13590v2 (Greene, Kabat, Levin, Menon, 2022); Gleichungen 1–12 gelesen (Metrik, Boost, Identifikation,
   induzierte Brane-Metrik, Brane-Kausalität \|x′\| ≤ t′ gegen Bulk-Kausalität \|x′\| ≤ γt′).
+- 10.12.2026, 20:12 und 20:18 UTC: Gruppen C (Beobachtungsäquivalenz, Identifizierbarkeit, Stabilität) und A
+  (Interferometergeometrie, Michelson–Morley, Ätheräquivalenz, Synchronisationseichung, verborgene Struktur) gestartet;
+  Arbeitsbereich außerhalb des Repos mit Bauskript gegen die Bauausgaben von Lauf 11 und Kurzanleitung.
+- 10.12.2026, 20:36 UTC: Schlagwortsuche nach verwandten Aussagen über alle 513 Textgrundlagen der Abdeckung (18 Muster,
+  Tabelle im Arbeitsbereich `notizen/SUCHE_VERWANDTE_schlagworte.md`): Michelson, Morley, Kennedy–Thorndike, Ives–Stilwell,
+  Fizeau, Braneworld, Greene, Unterbestimmtheit und Beobachtungsäquivalenz haben keinen Treffer; Sagnac 349 Zeilen in
+  63 Dateien, artanh 101 in 60, Identifizierbarkeit 159 in 64. Das ist eine Vorarbeit: Ein fehlender Treffer schließt eine
+  verwandte Aussage unter anderer Bezeichnung nicht aus, ein Treffer beweist keine; die inhaltliche Prüfung steht aus.
+- 10.12.2026, 20:42 UTC: Originalquelle Greene, Kabat, Levin, Menon (arXiv:2206.13590v2) als LaTeX-Quelle und PDF in den
+  Arbeitsbereich geladen (Hashes im Arbeitsbereich `quellen/QUELLEN.md`; nicht im Repo). Gleichungsnummern (1) bis (14) an der
+  Reihenfolge der `equation`-Umgebungen nachgezählt; (13) und (14) sind die Einhüllende, im Auftrag nicht genannt.
+- 10.12.2026, 20:46 UTC: Auftragsdateien der Gruppen B, D, E, F, G, H geschrieben (Arbeitsbereich `auftraege/`). Korrektur der
+  Kurzanleitung: Modulnamen sind `SagnacFactorization`, `InnerOuterSegmentation`, `CarmenCore.Factorization` (nicht
+  `InnerSegmentation`); Bauskript baut nur noch tatsächlich importierte eigene Module neu. Kein Satz der neuen Gruppen ist
+  bisher abgenommen.

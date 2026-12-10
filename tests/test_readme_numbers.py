@@ -1,0 +1,39 @@
+"""Die Zahlen der README folgen der Quittung des strikten Replays und der Modulliste. Sie sind von Hand geschrieben und
+waren schon veraltet („dritter strikter Lauf“, 191 Dateien, 18 Gruppen, 2 Tore), ohne dass es eine Prüfung gab."""
+import json
+from pathlib import Path
+import re
+import unittest
+from collections import Counter
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+class ReadmeNumbers(unittest.TestCase):
+    def setUp(self):
+        self.text=(ROOT/'README.md').read_text(encoding='utf-8')
+        self.quittung=json.loads((ROOT/'forschung/belege/quittung.json').read_text(encoding='utf-8'))
+        self.liste=json.loads((ROOT/'forschung/module.json').read_text(encoding='utf-8'))
+
+    def zahl(self,muster):
+        m=re.search(muster,self.text)
+        self.assertIsNotNone(muster and m,'README nennt die Zahl nicht mehr: '+muster)
+        return tuple(int(x) for x in m.groups())
+
+    def test_replay_zahlen(self):
+        z=self.quittung['zahlen']
+        self.assertEqual(self.zahl(r'(\d+) geprüfte Lean-Module in (\d+) Gruppen'),(z['module'],z['gruppen']))
+        self.assertEqual(self.zahl(r'(\d+) diagnostizierte Theoreme, davon (\d+) öffentliche zusätzlich mit Nanoda'),(z['theoreme'],z['nanoda']))
+
+    def test_modulliste_und_rollen(self):
+        status=Counter(r['status'] for r in self.quittung['module'])
+        self.assertEqual(self.zahl(r'führt (\d+) Modulzeilen in (\d+) Gruppen'),
+                         (sum(len(g['module'])+len(g.get('tore',[])) for g in self.liste['gruppen']),len(self.liste['gruppen'])))
+        self.assertEqual(self.zahl(r'(\d+) gezählte Module, (\d+) Abhängigkeiten, (\d+) bewusst rote Tore, (\d+) ausgenommene'),
+                         (status['STRENG_NANODA'],status['STRENG_DIAGNOSE'],status['OFFEN_ERWARTET_ROT'],status['AUSGENOMMEN']))
+        # Jede Modulzeile der Quittung ist ein Eintrag der Modulliste (Modul oder Tor); ausgenommene Module stehen unter `module`.
+        self.assertEqual(sum(status.values()),sum(len(g['module'])+len(g.get('tore',[])) for g in self.liste['gruppen']))
+
+
+if __name__=='__main__':
+    unittest.main()

@@ -1,0 +1,808 @@
+{
+ "schema_version": 1,
+ "einheit": "D036",
+ "titel": "Original: Emergent Spatial Axes from Orthogonal Temporal Interference",
+ "quelle": {
+  "text": "/home/error/.local/share/ssz-abdeckung/2026-12-10/texte/pdf/D036__EmergentSpatialAxesfromOrthogonalTemporalInterference.pdf.txt",
+  "sha256": "11694cb8bc857bb5c088a387a4fe82085a53b0059164f629e6bed7a4896b5565"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T20:49:07Z",
+  "bemerkung": "Keine der vier Lean-Quellen der Gruppe SSZ-Verwandt (FLRWLapse, RadialTransform, FrequencyLoopNoGo, RindlerFrequencyCounterexample) behandelt trigonometrische Interferenzfelder, Rotations- oder Quasiperiodizität; alle lean-Felder leer, alle beweisfähigen Aussagen NOT_FORMALIZED. Die drei Displayformeln der Arbeit sind im pdftotext verstümmelt; sie wurden im PDF (Seite 2) nachgelesen und in `aussage` korrekt wiedergegeben. Die Symmetriebehauptungen (C003, C016) wurden analytisch (Linearunabhängigkeit der ebenen Wellen) und numerisch (Appendix-Parameter, seed 42; Kontrolle mit gleichen Phasen) nachgeprüft; die Nachrechnung steht in beleg_mathematik und ändert keine Statuswerte."
+ },
+ "claims": [
+  {
+   "id": "D036-C001",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 8,
+    "zeile_bis": 9,
+    "marke": "Abstract"
+   },
+   "zitat": "We present a generative model for the emergence of spatial axes from the interference of two orthogonal time-like dimensions, interpreted respectively as proper time and observer time.",
+   "aussage": "Modellannahme der Arbeit: Es gibt zwei orthogonale zeitartige Dimensionen (t_x als proper time, t_y als observer time), aus deren Interferenz räumliche Achsen entstehen. Orthogonalität und Deutung der beiden Zeitachsen werden gesetzt, nicht hergeleitet.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der etablierten Raumzeitstruktur: ART und SR haben genau eine Zeitdimension (3+1); Modelle mit mehr als einer zeitartigen Dimension führen dort auf Kausalitäts- und Stabilitätsprobleme (u. a. Geisterzustände in Kaluza-Klein-artigen Ansätzen). Die Arbeit setzt zwei orthogonale zeitartige Dimensionen als Modellbasis, ohne diese Probleme zu erwähnen.",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C002",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 10,
+    "zeile_bis": 12,
+    "marke": "Abstract"
+   },
+   "zitat": "By constructing a set of directional sinusoidal projections on a 2D grid and superimposing them with randomized phase offsets and wavelengths, we generate a quasiperiodic intensity field with 5-fold or 10-fold rotational symmetry.",
+   "aussage": "Behauptung: Die Überlagerung F(t_x,t_y) = |Σ_{i=1}^N f_i(t_x,t_y)|² von N=5 oder N=10 gleichmäßig verteilten Richtungssinusoiden mit randomisierten Phasen φ_i und Wellenlängen λ_i erzeugt ein quasi-periodisches Intensitätsfeld (aperiodisch mit quasi-periodischer Ordnung).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur behauptet; das Manuskript führt keine Herleitung (kein Frequenzmodul, keine Inkommensurabilitätsbetrachtung, keine Definition von Quasiperiodizität). Nachrechnung des Auditors (ändert den Status nicht): Die f_i sind ebene Wellen mit Wellenvektoren k_i in 72°-Schritten (bzw. 36°); k_0, k_1, k_2 sind Q-linear unabhängig (b = −c/φ mit irrationaler goldener Zahl φ erzwingt c = 0), der Frequenzmodul hat Q-Rang ≥ 3, also ist F ein endliches trigonometrisches Polynom ohne Periode und quasi-periodisch — zutreffend für die Papierformel wie für den Appendix-Code. Die Behauptung ist damit richtig, aber im Manuskript unbewiesen. Hinweis: Der Abstract nennt \"randomized … wavelengths\", der Appendix-Code setzt alle λ_i fest auf 0.1 (Zeile 213).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste F als trigonometrisches Polynom in Lean definieren, das Frequenzmodul und dessen Q-Rang über den Richtungen sowie die Periodefreiheit als kernelgeprüften Satz führen. Kein Modul der Gruppe SSZ-Verwandt enthält solche Objekte.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010",
+    "D036-C011"
+   ],
+   "seite": 1,
+   "gleichung": "F(t_x,t_y) = |Σ_{i=1}^N f_i(t_x,t_y)|²",
+   "voraussetzungen": [
+    "zwei orthogonale Zeitachsen t_x, t_y",
+    "N gleichmäßig verteilte Richtungen (N=5 oder N=10)",
+    "randomisierte Phasen φ_i und Wellenlängen λ_i laut Abstract"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 10,
+    "zeile_bis": 12,
+    "marke": "Abstract"
+   },
+   "zitat": "By constructing a set of directional sinusoidal projections on a 2D grid and superimposing them with randomized phase offsets and wavelengths, we generate a quasiperiodic intensity field with 5-fold or 10-fold rotational symmetry.",
+   "aussage": "Behauptung: Das mit randomisierten Phasen erzeugte Feld besitzt 5-fache bzw. 10-fache Rotationssymmetrie, d. h. Invarianz von F unter Drehung um 72° (N=5) bzw. 36° (N=10).",
+   "status_mathematik": "REFUTED",
+   "beleg_mathematik": "Gegenargument des Auditors (analytisch und numerisch geprüft): Die ebenen Wellen sin(k_i·t + φ_i) mit verschiedenen Wellenvektoren sind als Funktionen linear unabhängig; die Fourier-Koeffizienten bei ±k_j hängen einzeln von φ_j ab. Eine Drehung um 72° permutiert die Richtungen (k_j → k_{j−1}), also gilt F(Rt) = F(t) genau dann, wenn alle Phasen übereinstimmen (mod 2π); das Ausweichen auf g(Rt) = −g(t) scheitert für N=5 am ungeraden Zyklus (5π ≢ 0 mod 2π). Für N=10 liefern gleiche Phasen sogar F ≡ 0 (die Gegenpaare k, −k heben sich exakt weg, numerisch bestätigt); exakte 36°-Invarianz wäre nur bei alternierenden Phasen (Schritt π um den Zyklus) möglich — ein Fall, den randomisierte Phasen mit Wahrscheinlichkeit 0 treffen. Numerische Bestätigung (Appendix-Parameter, seed 42, sowie Papierformel): max|F(Rt)−F(t)|/max F ≈ 0,99 (N=5) bzw. ≈ 0,98 (N=10); Kontrolle der Methode mit gleichen Phasen N=5: 9·10⁻¹⁵. Die Behauptung trifft nur den vom Modell ausgeschlossenen Parameterfall gleicher Phasen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste F und die Drehinvarianz in Lean definieren und die Phasenbedingung für Invarianz als kernelgeprüften Satz führen (Notwendigkeit gleicher Phasen für N=5; für N=10 die Sonderwahl alternierender Phasen). Die Gruppe SSZ-Verwandt enthält nichts Entsprechendes.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010",
+    "D036-C011"
+   ],
+   "seite": 1,
+   "gleichung": "F(R_α t) = F(t) für α = 72° bzw. 36°",
+   "voraussetzungen": [
+    "N=5 bzw. N=10 gleichmäßig verteilte Richtungen",
+    "Phasen φ_i randomisiert (laut Abstract und Appendix, seed 42)"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C004",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 12,
+    "zeile_bis": 15,
+    "marke": "Abstract"
+   },
+   "zitat": "This model provides a visual and conceptual framework for how complex spatial structures may emerge from temporal divergence, and suggests an intuitive analogy to higher-dimensional projections used in the study of quasicrystals.",
+   "aussage": "Deutungssatz: Das Modell liefere einen visuellen und konzeptionellen Rahmen dafür, wie komplexe räumliche Strukturen aus zeitlicher Divergenz entstehen; Analogie zu höherdimensionalen Projektionskonstruktionen der Quasikristallforschung. Keine mathematische Behauptung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C005",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 26,
+    "zeile_bis": 28,
+    "marke": "Abschnitt 1 (Introduction)"
+   },
+   "zitat": "In this work, we introduce a simple, visually intuitive model that demonstrates how multiple time axes can give rise to structured, non-periodic spatial patterns.",
+   "aussage": "Einordnungssatz: Das Modell \"demonstriert\", wie mehrere Zeitachsen strukturierte, nicht-periodische räumliche Muster ergeben. Die sachliche Behauptung (Nicht-Periodizität) ist in D036-C002 und D036-C015 erfasst; hier steht die Überblicksformulierung ohne eigene Herleitung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C006",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 37,
+    "marke": "Abschnitt 2 (Model and Methodology)"
+   },
+   "zitat": "We define two time axes: observer time (ty) and proper time (tx), and construct directional projections in N directions evenly distributed around a circle (typically N=5 or 10, corresponding to 72° or 36° steps).",
+   "aussage": "Definition des Modellrahmens: zwei Zeitachsen t_y (observer time) und t_x (proper time); N Richtungsprojektionen, gleichmäßig um den Kreis verteilt; typisch N=5 (72°-Schritte) oder N=10 (36°-Schritte). Die Winkelangaben sind unmittelbare Arithmetik (360°/5 = 72°, 360°/10 = 36°) und Teil der Definition.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste die Richtungen als Winkelschar θ_i = 2πi/N und die Projektionen p_i(t_x,t_y) = t_x cos θ_i + t_y sin θ_i in Lean definieren; die Gruppe SSZ-Verwandt definiert keine solchen Objekte.",
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 1,
+   "gleichung": "θ_i = 2πi/N, p_i(t_x,t_y) = t_x cos θ_i + t_y sin θ_i",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 39,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 2 (Model and Methodology)"
+   },
+   "zitat": "The designation of tx as proper time and ty as observer time is supported by visual and structural cues within the interference pattern. Spherical symmetry emerges predominantly along the ty axis, corresponding to external, observational perspective, a role traditionally assigned to coordinate time in Minkowski space.",
+   "aussage": "Beobachtungsbehauptung über das erzeugte Feld: \"Sphärische Symmetrie\" trete überwiegend entlang der t_y-Achse auf. Die Behauptung dient als Prämisse für die spätere Deutung von t_y als Beobachterzeit.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur visuell behauptet (\"supported by visual and structural cues\"); keine Herleitung. Die Größe selbst ist undefiniert: Für das zweidimensionale Feld F ist nicht angegeben, was \"spherical symmetry along an axis\" bedeuten soll (Rotationsinvarianz? Spiegelinvarianz? Verteilung der Maxima?). In dieser Unschärfe ist die Behauptung weder prüfbar noch widerlegt; eine exakte Rotationssymmetrie des Feldes ist bei randomisierten Phasen ohnehin nicht gegeben (siehe D036-C003).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung setzt eine präzise Symmetriedefinition für F voraus (etwa eine Invarianzklasse des Maximummusters entlang t_y); eine solche Größe ist weder im Manuskript noch in der Lean-Gruppe definiert.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010",
+    "D036-C011"
+   ],
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 44,
+    "marke": "Abschnitt 2 (Model and Methodology)"
+   },
+   "zitat": "In contrast, sequential structural events appear aligned along the tx axis, where individual interference peaks emerge in a temporally ordered fashion.",
+   "aussage": "Beobachtungsbehauptung: Sequenzielle strukturelle Ereignisse erscheinen entlang der t_x-Achse ausgerichtet; einzelne Interferenzmaxima treten in zeitlich geordneter Folge auf.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur visuell behauptet; keine Herleitung und keine Definition, in welcher Weise Maxima eines statischen Feldes F(t_x,t_y) \"zeitlich geordnet\" sein sollen (eine Ordnung müsste etwa über die t_x-Koordinate der Maxima definiert werden; das fehlt). In dieser Unschärfe weder prüfbar noch widerlegt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste die Maximenmenge von F definieren und eine Ordnungsrelation entlang t_x angeben; nichts davon existiert im Manuskript oder in der Lean-Gruppe.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010",
+    "D036-C011"
+   ],
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C009",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 44,
+    "zeile_bis": 45,
+    "marke": "Abschnitt 2 (Model and Methodology)"
+   },
+   "zitat": "This supports the interpretation of tx as internal or proper time, tracking the evolution of localized structures, while ty governs external observability and global symmetry.",
+   "aussage": "Deutungssatz: t_x deute interne bzw. proper time (Entwicklung lokalisierter Strukturen), t_y steuere externe Beobachtbarkeit und globale Symmetrie. Die Deutung stützt sich allein auf die visuellen Beobachtungen der Zeilen 39-44.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C010",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 46,
+    "zeile_bis": 52,
+    "marke": "Abschnitt 2, Projektionsfunktion"
+   },
+   "zitat": "For each direction θi, we define a projection function: 2𝜋 𝑓𝑖 (𝑡𝑥 , 𝑡𝑦 ) = sin⁡( ⁡(𝑡 cos θi + 𝑡𝑦 𝑠𝑖𝑛⁡θi ) + ϕi ) 𝜆𝑖 𝑥 Where λi is the wavelength and ϕi the phase offset.",
+   "aussage": "Definition der Projektionsfunktion (korrekt gelesen aus dem PDF, Seite 2): f_i(t_x,t_y) = sin((2π/λ_i)(t_x cos θ_i + t_y sin θ_i) + φ_i). λ_i ist die Wellenlänge, φ_i der Phasenversatz; θ_i ist der i-te der N gleichmäßig verteilten Winkel, gemessen von der t_x-Achse (Abbildung auf Seite 2). Die pdftotext-Extraktion zerlegt die Formel (2π und λ_i stehen in eigenen Zeilen, der Index x ist abgerissen); das Zitat gibt die Textgrundlage wörtlich wieder, die Formel hier ist die Korrektur aus dem PDF.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste f_i als Funktion ℝ² → ℝ in Lean definieren (Sinus, Skalarprodukt der Zeitkoordinaten mit dem Richtungsvektor, Parameter λ_i > 0, φ_i ∈ ℝ); die Gruppe SSZ-Verwandt definiert nichts Entsprechendes.",
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 2,
+   "gleichung": "f_i(t_x,t_y) = sin((2π/λ_i)(t_x cos θ_i + t_y sin θ_i) + φ_i)",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C011",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 52,
+    "zeile_bis": 56,
+    "marke": "Abschnitt 2, überlagertes Feld"
+   },
+   "zitat": "Where λi is the wavelength and ϕi the phase offset. The superposed field is: 𝑁 2 𝐹(𝑡𝑥 , 𝑡𝑦 ) = |∑ 𝑓𝑖 (𝑡𝑥 , 𝑡𝑦 )| 𝑖=1",
+   "aussage": "Definition des überlagerten Feldes (korrekt gelesen aus dem PDF, Seite 2): F(t_x,t_y) = |Σ_{i=1}^N f_i(t_x,t_y)|². Die pdftotext-Extraktion verstümmelt die Formel (Exponent 2 sowie die Summengrenzen N und i=1 stehen in eigenen Zeilen); das Zitat ist wörtlich, die Formel hier ist die Korrektur aus dem PDF.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste F als Summe über endlich viele Richtungssinusoiden mit nachfolgendem Quadrieren des Betrags in Lean definieren; die Gruppe SSZ-Verwandt definiert nichts Entsprechendes.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010"
+   ],
+   "seite": 2,
+   "gleichung": "F(t_x,t_y) = |Σ_{i=1}^N f_i(t_x,t_y)|²",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C012",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 58,
+    "zeile_bis": 62,
+    "marke": "Abschnitt 2, Deutung der Formel"
+   },
+   "zitat": "This formula is interpreted not as a sum of spatial waves, but as an interference pattern resulting from temporal projections. The projection 𝑡𝑥 cos θi + 𝑡𝑦 ⁡𝑠𝑖𝑛⁡θi blends two time components to produce directional contributions to the emergent spatial field. Thus, the space-like axes in this model are not predefined but arise naturally through weighted superpositions of orthogonal time components.",
+   "aussage": "Deutung der Formel: F sei nicht als Summe räumlicher Wellen, sondern als Interferenzmuster zeitlicher Projektionen gelesen; die Projektion t_x cos θ_i + t_y sin θ_i \"vermische\" zwei Zeitkomponenten, aus deren gewichteter Superposition die raumartigen Achsen \"natürlich\" entstünden. Der mathematische Kern (die Projektionen sind per Definition Linearkombinationen von t_x und t_y mit Gewichten cos θ_i, sin θ_i) ist unmittelbar und wird nicht hergeleitet.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 2,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C013",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 62,
+    "zeile_bis": 65,
+    "marke": "Abschnitt 2, Betrag und Skalar-Deutung"
+   },
+   "zitat": "The use of an absolute value captures the amplitude of interference independently of directionality, suggesting that movement—when interpreted as a source of temporal disturbance—should be treated as a modulating scalar rather than a vector.",
+   "aussage": "Deutung: Der Betrag in F = |Σ f_i|² erfasse die Interferenzamplitude \"unabhängig von der Richtung\"; Bewegung solle als modulierender Skalar statt als Vektor behandelt werden. Mathematischer Kern: |Σ f_i|² ist nichtnegativ und verwirft das Vorzeichen der Summe (für reelle f_i gilt |Σ f_i|² = (Σ f_i)²); das ist unmittelbar und wird nicht ausgeführt. Die Skalar- statt Vektorbehandlung von Bewegung ist eine Setzung ohne formale Folgen im Modell.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 2,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 65,
+    "zeile_bis": 67,
+    "marke": "Abschnitt 2, spekulative Relativitätsmodifikation"
+   },
+   "zitat": "This resonates with speculative modifications to relativistic expressions, 𝑣 where quantities such as √|𝑐 | preserve interpretability beyond classical limits.",
+   "aussage": "Behauptung (Formel korrekt aus dem PDF gelesen, Seite 2): Größen der Form √|v/c| \"bewahren Interpretierbarkeit jenseits klassischer Grenzen\", d. h. der vorgeschlagene Ausdruck bleibt auch für v > c definiert und deutbar. Es bleibt unausgeführt, welcher relativistische Ausdruck durch √|v/c| ersetzt oder modifiziert werden soll.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Ohne Herleitung behauptet. Mathematischer Kern (Nachrechnung des Auditors, ändert den Status nicht): |v/c| ≥ 0 für alle reellen v, daher ist √|v/c| reellwertig definiert — auch jenseits von v = c; das ist unmittelbar. Nicht ausgeführt bleibt der eigentliche Gehalt: welcher Ausdruck der Relativitätstheorie durch √|v/c| modifiziert wird und was \"preserves interpretability\" präzise bedeuten soll.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste den zu modifizierenden relativistischen Ausdruck, die Ersetzung und die behauptete Wohldefiniertheit bzw. Deutbarkeit präzise fassen; das Manuskript nennt keine davon.",
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der Speziellen Relativitätstheorie: Der Lorentzfaktor 1/√(1−v²/c²) divergiert bei v = c, und v > c ist für massive Teilchen ausgeschlossen; √|v/c| hat keine Verbindung zu einem etablierten Ausdruck (keine Herleitung, keine Messgröße). Die Behauptung steht damit außerhalb und in Spannung zur etablierten Behandlung der überlichtschnellen Grenze.",
+   "seite": 2,
+   "gleichung": "√|v/c|",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C015",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 71,
+    "zeile_bis": 72,
+    "marke": "Abschnitt 3 (Results)"
+   },
+   "zitat": "The generated images exhibit aperiodic but highly ordered structures resembling quasicrystal lattices.",
+   "aussage": "Ergebnisbehauptung über die erzeugten Bilder: aperiodische, aber hochgeordnete Strukturen, quasikristallgitterähnlich. Der mathematische Kern ist die Aperiodizität der erzeugten Felder; der Rest ist visuelle Analogie.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur durch visuelle Betrachtung der Bilder behauptet; das Manuskript prüft die Aperiodizität weder numerisch noch analytisch. Nachrechnung des Auditors (ändert den Status nicht): F ist ein trigonometrisches Polynom mit Q-Rang ≥ 3 des Frequenzmoduls, also periodiefrei und quasi-periodisch — zutreffend für die Papierformel wie für den Appendix-Code; die Bilder selbst stammen vom abweichenden Appendix-Code (siehe D036-C032).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste die Aperiodizität des Feldes (Periodefreiheit des trigonometrischen Polynoms) als kernelgeprüften Satz führen; die Gruppe SSZ-Verwandt enthält nichts Entsprechendes.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010",
+    "D036-C011",
+    "D036-C032"
+   ],
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C016",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 72,
+    "zeile_bis": 72,
+    "marke": "Abschnitt 3 (Results)"
+   },
+   "zitat": "With 5 directions, the field reveals 5-fold symmetry and emergent spatial hotspots;",
+   "aussage": "Ergebnisbehauptung: Mit N=5 Richtungen zeige das Feld 5-fache Symmetrie und emergente räumliche Hotspots. Die Symmetriebehauptung bezieht sich auf die mit dem Appendix-Code (randomisierte Phasen, seed 42) erzeugten Bilder.",
+   "status_mathematik": "REFUTED",
+   "beleg_mathematik": "Wie bei D036-C003: Mit randomisierten Phasen ist F nicht 5-fach rotationssymmetrisch (Linearunabhängigkeit der ebenen Wellen macht gleiche Phasen notwendig; numerisch max|F(Rt)−F(t)|/max F ≈ 0,99 für seed 42, sowohl für die Papierformel als auch für den Appendix-Code mit 3π und |·|³). Kontrolle der Methode: gleiche Phasen N=5 geben 9·10⁻¹⁵. \"Emergent spatial hotspots\" ist unpräzise, aber unstrittig (Maxima existieren); die Symmetriebehauptung ist für das beschriebene Modell falsch.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste die Drehinvarianz von F (bzw. des Hotspotmusters) für die konkrete Parameterwahl als Satz führen; der kernelgeprüfte Kern wäre die Notwendigkeit gleicher Phasen.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010",
+    "D036-C011",
+    "D036-C032"
+   ],
+   "seite": 3,
+   "voraussetzungen": [
+    "N=5 Richtungen (72°-Schritte)",
+    "Wellenlänge λ = 0.1 fest (Appendix, Zeile 213)",
+    "Phasen randomisiert, seed 42 (Appendix, Zeilen 209-211)"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 73,
+    "zeile_bis": 74,
+    "marke": "Abschnitt 3 (Results)"
+   },
+   "zitat": "with 10 directions, the pattern becomes denser, maintaining local order without global repetition.",
+   "aussage": "Ergebnisbehauptung: Mit N=10 Richtungen werde das Muster dichter bei lokaler Ordnung ohne globale Wiederholung. \"Dichter\" und \"lokale Ordnung\" bleiben undefiniert; \"ohne globale Wiederholung\" ist die Aperiodizitätsbehauptung für N=10.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Visuell behauptet, ohne Herleitung und ohne definierte Größen (\"denser\", \"local order\"). Nachrechnung des Auditors (ändert den Status nicht): Für N=10 (36°-Schritte) enthält die Richtungsmenge Gegenpaare k, −k; der Frequenzmodul behält Q-Rang ≥ 3, das Feld bleibt periodiefrei — \"ohne global repetition\" ist zutreffend. Zur \"Dichte\": die zehn Wellenvektoren liegen auf nur fünf Frequenzgeraden (±Paare); die Frequenzmenge ist nicht reicher als bei N=5, die behauptete größere Dichte ist als mathematische Aussage nicht fundiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste \"Dichte\" und \"lokale Ordnung\" definieren (etwa Punktdichte des Maximummusters) und die Aperiodizität für N=10 führen; nichts davon existiert.",
+   "status_physik": "NOT_APPLICABLE",
+   "haengt_ab": [
+    "D036-C010",
+    "D036-C011",
+    "D036-C032"
+   ],
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C018",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 74,
+    "zeile_bis": 77,
+    "marke": "Abschnitt 3 (Results)"
+   },
+   "zitat": "These results suggest that directional time-interference can produce meaningful, structured spatial information. Such patterns are reminiscent of quasicrystalline order as introduced by Levine and Steinhardt [2], where long-range aperiodic symmetry results from projections of higher-dimensional lattices",
+   "aussage": "Deutung und Literaturbezug: Die Muster ähneln der quasikristallinen Ordnung nach Levine und Steinhardt [2]; dort entstehe langreichweitige aperiodische Symmetrie aus Projektionen höherdimensionaler Gitter. Die Arbeit übernimmt diese Charakterisierung als Analogie, ohne die Projektionskonstruktion nachzubilden oder zu beweisen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C019",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 90,
+    "zeile_bis": 93,
+    "marke": "Abschnitt 4 (Discussion)"
+   },
+   "zitat": "While sinusoidal projection superposition is a well-known technique in physics and computer graphics, its reinterpretation here in terms of emergent space from temporally-originated projections is novel. This framework bridges mathematical aesthetics with physical interpretation, and aligns conceptually with higher-dimensional projection methods used in",
+   "aussage": "Abgrenzungssatz: Superposition sinusförmiger Projektionen sei als Technik in Physik und Computergrafik bekannt; die Neuheit liege allein in der Deutung als emergenter Raum aus zeitlichen Projektionen; konzeptionelle Nähe zu höherdimensionalen Projektionsmethoden der Quasikristallforschung. Keine mathematische Behauptung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C020",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 95,
+    "zeile_bis": 97,
+    "marke": "Abschnitt 4 (Discussion)"
+   },
+   "zitat": "This dual-time formulation, which redefines spatial coordinates as interference patterns between temporal flows, opens the door to further explorations into time-symmetric physics and emergent geometry.",
+   "aussage": "Deutungssatz: Die Dual-Zeit-Formulierung \"definiere räumliche Koordinaten als Interferenzmuster zwischen zeitlichen Flüssen\" neu; Türöffner für zeit-symmetrische Physik und emergente Geometrie. Keine formale Aussage; die Neudefinition ist programmatisch.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C021",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 101,
+    "zeile_bis": 104,
+    "marke": "Abschnitt 4.1 (Gravitational Analogy)"
+   },
+   "zitat": "Interestingly, the resulting intensity field F(tx,ty) bears a functional resemblance to gravitational behaviour in General Relativity. Peaks in the field may be interpreted as regions of concentrated spatial structure, analogous to high curvature or energy density, while gradients correspond to directional changes in perceived spatial flow.",
+   "aussage": "Analogiebehauptung: Das Intensitätsfeld F(t_x,t_y) \"ahme funktionell Gravitationsverhalten in der ART nach\"; Maxima als Gebiete konzentrierter räumlicher Struktur analog zu hoher Krümmung bzw. Energiedichte, Gradienten als Richtungsänderungen des wahrgenommenen räumlichen Flusses. Qualitative Analogie ohne quantitative Entsprechung (keine Metrik, keine Feldgleichungen, keine Kopplung).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C022",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 104,
+    "zeile_bis": 108,
+    "marke": "Abschnitt 4.1 (Gravitational Analogy)"
+   },
+   "zitat": "In this interpretation, gravity emerges not as a fundamental force but as a geometric effect of non-uniform time- interference [4]. Just as classical gravitation describes the bending of geodesics due to curvature, this model hints that pathways of motion might align with gradients in temporal interference intensity, offering a conceptual parallel to gravitational potential.",
+   "aussage": "Physikbehauptung (in dieser Deutung): Gravitation entstehe nicht als fundamentale Kraft, sondern als geometrischer Effekt nicht-uniformer Zeit-Interferenz [4]; Bewegungspfade richteten sich möglicherweise nach Gradienten der Interferenzintensität, als konzeptionelles Gegenstück zum Gravitationspotenzial.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der ART: Gravitation ist dort Raumzeitkrümmung, bestimmt durch die Einstein-Gleichungen mit Energie-Impuls als Quelle; das Modell definiert keine Metrik, keine Feldgleichungen und keine Kopplung an Materie und liefert keine quantitative Vorhersage (etwa zur Newton-Grenze oder zur Lichtablenkung). Die Referenz [4] (Verlinde 2011) ist ein spekulatives emergent-gravity-Programm mit quantitativen Ansätzen; das Modell bleibt qualitativ und steht damit in Spannung zum etablierten Bild.",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C023",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 110,
+    "zeile_bis": 116,
+    "marke": "Abschnitt 4.1 (Gravitational Analogy)"
+   },
+   "zitat": "This interpretation finds a conceptual connection with the segmented spacetime framework proposed in other contexts, where motion-induced structural changes in space and time give rise to increased mass[5]. In contrast to that approach, which examines post-motion segmentation effects, the present model emphasizes the real-time structure of the interference pattern itself. Both perspectives support the broader hypothesis that space, mass, and gravitational behaviour may emerge from dynamic temporal interactions rather than being fundamental primitives.",
+   "aussage": "Deutung mit Bezugsrahmen: Konzeptionelle Verbindung zum Segmented-Spacetime-Rahmen [5] (bewegungsinduzierte Strukturänderungen erhöhen die Masse); im Unterschied dazu betone das Modell die Echtzeitstruktur des Interferenzmusters. Beide Perspektiven stützen die weitere Hypothese, dass Raum, Masse und Gravitationsverhalten aus dynamischen zeitlichen Wechselwirkungen entstehen statt fundamentale Primitive zu sein.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der etablierten Physik: Raum und Masse sind dort Grundgrößen der Theorie (Raumzeit der ART; Masse bzw. Energie-Impuls des Standardmodells); \"Erhöhung der Masse durch Bewegung\" ([5], Preprint) ist kein etablierter Effekt. Die Hypothese kehrt das etablierte Verhältnis um, ohne quantitative Brücke; Spannung zum etablierten Bild.",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C024",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 123,
+    "zeile_bis": 126,
+    "marke": "Abschnitt 4.2 (Extradimensional Interpretation and Gravitational Lensing)"
+   },
+   "zitat": "The model also offers a speculative bridge to the phenomenon of gravitational lensing. Traditionally attributed to the influence of visible or dark mass curving spacetime, such lensing effects might alternatively be understood as resulting from temporally structured interference patterns—projections of dynamic processes in higher-dimensional spaces.",
+   "aussage": "Spekulative Umdeutung des Gravitationslinseneffekts: statt durch sichtbare oder dunkle Masse gekrümmter Raumzeit durch zeitlich strukturierte Interferenzmuster — Projektionen dynamischer Prozesse in höherdimensionalen Räumen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der etablierten Erklärung: Lichtablenkung folgt in der ART aus der Krümmung mit Energie-Impuls als Quelle; beobachtete Linseneffekte korrelieren mit Massenverteilungen (dunkle Materie, vgl. [6] Massey et al.). Das Modell nennt keinen Mechanismus, der Krümmung ohne Energie-Impuls erzeugt, und keine Größe, die Ablenkungswinkel liefert.",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C025",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 127,
+    "zeile_bis": 132,
+    "marke": "Abschnitt 4.2 (Extradimensional Interpretation and Gravitational Lensing)"
+   },
+   "zitat": "what appears as a region of “invisible mass” may represent an extradimensional trajectory whose interference signature already affects local spacetime geometry. Light follows the curvature induced by these interference nodes before any manifest mass has formed. From a 4D perspective, we might describe such regions as “empty”, yet they exhibit observable lensing precisely because they encode gravitational influence prior to classical spatial manifestation [6].",
+   "aussage": "Behauptung im spekulativen Bild: Erscheinungen \"unsichtbarer Masse\" seien extradimensionale Trajektorien, deren Interferenzsignatur die lokale Raumzeitgeometrie bereits beeinflusst; Licht folge der von diesen Interferenzknoten induzierten Krümmung, bevor manifeste Masse gebildet ist; aus 4D-Sicht \"leere\" Regionen zeigten dennoch beobachtbare Linseffekte.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der ART: Krümmung hat dort Energie-Impuls als Quelle; \"Interferenzknoten\" sind Größen des definierten Feldes F ohne jede Kopplung an die Geometrie. Beobachtete Linsensignale in scheinbar leeren Regionen werden etabliert durch dunkle-Materie-Halos (Massenansammlungen, [6]); das Modell liefert keine Rechnung, die Linseffekte ohne Masse quantitativ erklären könnte.",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C026",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 138,
+    "zeile_bis": 141,
+    "marke": "Abschnitt 4.3 (Reversibility of Singular Interference Zones)"
+   },
+   "zitat": "Rather than viewing them as absolute end states of spatial collapse, they may instead be interpreted as localized maxima within the temporal interference landscape—regions of peak constructive coherence in the projected geometry.",
+   "aussage": "Deutungsangebot: Schwarze Löcher statt als absolute Endzustände des räumlichen Kollaps als lokalisierte Maxima der zeitlichen Interferenzlandschaft zu lesen — Gebiete kohärenter Konstruktion in der projizierten Geometrie.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der etablierten Beschreibung: Schwarze Löcher sind Vakuumlösungen der ART mit Ereignishorizont, beobachtbar über Umlaufbewegungen, Schatten und Verschmelzungssignale. Das Modell identifiziert sie mit Maxima von F ohne metrische Entsprechung, ohne Horizontbegriff und ohne quantitative Entsprechung (Masse, Drehimpuls, Ladung).",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C027",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 141,
+    "zeile_bis": 144,
+    "marke": "Abschnitt 4.3 (Reversibility of Singular Interference Zones)"
+   },
+   "zitat": "If this interpretation holds, then such zones need not be permanent; they may transform or dissolve under shifting interference dynamics, releasing structure back into a more distributed form such as radiation or stellar matter.",
+   "aussage": "Bedingte Physikbehauptung: Wenn diese Deutung gilt, müssen solche Zonen nicht dauerhaft sein; sie könnten sich unter sich verschiebender Interferenzdynamik umwandeln oder auflösen und Struktur als Strahlung oder stellare Materie freisetzen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der klassischen ART: Horizonte sind einseitig, klassisch entkommt nichts. Quantenfeldtheoretisch existiert Hawking-Verdampfung als qualitatives Gegenstück (Freisetzung als Strahlung); die \"Freisetzung als stellare Materie\" und der Mechanismus \"shifting interference dynamics\" haben weder eine etablierte noch eine modellinterne Grundlage (das Modell enthält keine Dynamikgleichung für F in der Zeit).",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C028",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 146,
+    "zeile_bis": 148,
+    "marke": "Abschnitt 4.3 (Reversibility of Singular Interference Zones)"
+   },
+   "zitat": "Here, the interference model suggests that the reverse is possible: That under appropriate conditions, singular regions may re-expand or recombine into visible matter, closing the loop between collapse and formation.",
+   "aussage": "Spekulative Behauptung: Die Umkehrung sei möglich — unter geeigneten Bedingungen könnten singuläre Regionen sich wieder ausdehnen oder zu sichtbarer Materie rekombinieren (Schließung des Kreises zwischen Kollaps und Bildung). Die \"geeigneten Bedingungen\" bleiben unbestimmt.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "TENSION",
+   "beleg_physik": "Gegenüber der etablierten Physik: Eine Rekombination von Singularitäten zu sichtbarer Materie gibt es in der klassischen ART nicht; der einzige etablierte Freisetzungskanal ist Hawking-Verdampfung (ohne Rekombination zu sichtbarer Materie). Das Modell nennt keine Bedingung und keine Größe; die Referenz [1] (Rovelli, populärwissenschaftlich) trägt die Behauptung nicht.",
+   "seite": 4,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C029",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 152,
+    "zeile_bis": 154,
+    "marke": "Abschnitt 5 (Conclusion)"
+   },
+   "zitat": "This model demonstrates a compelling visual metaphor for the emergence of space from time. It invites further exploration into symbolic systems, geometric foundations of physics, and perhaps most curiously, the power of intuitive visual reasoning to yield new formal structures.",
+   "aussage": "Zusammenfassende Deutung: Das Modell zeige eine überzeugende visuelle Metapher für das Entstehen von Raum aus Zeit; Aufruf zur weiteren Erkundung (symbolische Systeme, geometrische Grundlagen der Physik, intuitive visuelle Schlussfolgerung). Keine mathematische Behauptung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 5,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C030",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 156,
+    "zeile_bis": 157,
+    "marke": "Abschnitt 5 (Conclusion)"
+   },
+   "zitat": "If movement generates fields, and these fields interfere with one another, then space is the geometry of their disturbance.",
+   "aussage": "Leitprinzip (bedingt formuliert): Wenn Bewegung Felder erzeugt und diese Felder interferieren, dann ist der Raum die Geometrie ihrer Störung. Heuristisches Prinzip ohne formale Fassung (\"Bewegung\", \"Feld\", \"Störung\" werden im Modell nicht definiert).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 5,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C031",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 160,
+    "zeile_bis": 163,
+    "marke": "Abschnitt 5 (Conclusion)"
+   },
+   "zitat": "If interference patterns such as those described here reflect deeper motions within higher-dimensional frameworks, then it may be that the so-called fields we observe are not primitive but emergent shadows of temporally extended particle trajectories. This raises the possibility that matter itself represents a condensed projection of extradimensional motion.",
+   "aussage": "Spekulative Ontologie: Feldartiges Verhalten als projizierte Geometrie von teilchenartiger Dynamik als möglichem ontologischen Ursprung unterscheiden; wenn die Interferenzmuster tiefere Bewegungen in höherdimensionalen Rahmen spiegeln, seien beobachtete Felder emergente Schatten zeitlich ausgedehnter Teilchenbahnen; Materie als kondensierte Projektion extradimensionaler Bewegung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "seite": 5,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  },
+  {
+   "id": "D036-C032",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 239,
+    "zeile_bis": 245,
+    "marke": "Appendix A (Temporal Interference Code)"
+   },
+   "zitat": "for i, theta in enumerate(angles): projection = np.cos(theta) * X + np.sin(theta) * Y field += np.sin(3 * np.pi * projection / wavelengths[i] + phases[i] + 0.1 * frame) field = np.abs(field) ** 3",
+   "aussage": "Implementierte Definition des simulierten Feldes (Appendix A, Animationsschritt frame): F_code = |Σ_{i=1}^{5} sin(3π·p_i/λ_i + φ_i + 0.1·frame)|³ mit p_i = cos θ_i·X + sin θ_i·Y, Winkeln 0°, 72°, …, 288° (Zeile 207), Phasen np.random.uniform(0, 2π, 5) mit seed 42 (Zeilen 209-211) und festen Wellenlängen λ_i = 0.1 (Zeile 213). Der Code weicht an drei Stellen von den Definitionen in Abschnitt 2 ab: Faktor 3π statt 2π; |Σ|³ statt |Σ|²; zusätzlicher zeitlicher Term 0.1·frame (das Feld ist zeitabhängig). Widerspruch zum Abstract: dort \"randomized … wavelengths\", hier alle Wellenlängen fest. Die in Abschnitt 3 gezeigten Bilder stammen damit nicht aus dem in Abschnitt 2 definierten Feld.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung müsste F_code als zeitabhängiges trigonometrisches Polynom in Lean definieren; die Abweichungen von F (Abschnitt 2) wären als getrennte Objekte zu führen. Keine Entsprechung in der Lean-Gruppe.",
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 6,
+   "gleichung": "F_code = |Σ_i sin(3π·p_i/λ_i + φ_i + 0.1·frame)|³",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "AUDITIERT"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 8,
+  "erfassungsregel": "Erfasst ist jede Definition eines im Text verwendeten Objekts (Modellrahmen, Projektionsfunktion, überlagertes Feld, implementierte Feldvariante des Appendix), jede Behauptung im Fließtext mit mathematischem Gehalt (Quasiperiodizität, 5-/10-fache Rotationssymmetrie, Aperiodizität, Achsensymmetrie- und Ordnungsbeobachtungen, der Ausdruck √|v/c|), jede physikalische Modellannahme und jeder Deutungs-, Abgrenzungs- und Analogiesatz mit Bezug auf mathematische oder physikalische Gehalte. Nicht erfasst: Titel, Autoren, Schlüsselwörter, Literaturverzeichnis (Zeilen 168-183), der reine GitHub-Verweis (Zeilen 82-83), Herkunfts- und Werkzeugangaben ohne eigenen Gehalt (Zeilen 15-16, erster Satz von Zeilen 25-26).",
+  "begruendung": "Die Textgrundlage (260 Zeilen in Zeilenumbruch-Zählung; die Datei enthält sechs pdftotext-Formfeeds am Kopf der Seitenerstzeilen, die nicht als Zeilen zählen — Fundstellen folgen der Editor-/grep-Zählung wie das Prüfwerkzeug) wurde Zeile für Zeile gelesen; das PDF (6 Seiten) wurde vollständig gegengelesen, weil pdftotext alle drei Displayformeln verstümmelt (f_i, F, √|v/c|); die korrekten Formeln stehen in `aussage`, die Zitate bleiben wörtlich. Die mathematischen Kernbehauptungen wurden nachgeprüft: Quasiperiodizität/Aperiodizität analytisch (Q-linear unabhängige Frequenzen, Periodefreiheit), Rotationssymmetrie analytisch (Linearunabhängigkeit der ebenen Wellen erzwingt gleiche Phasen) und numerisch mit den Appendix-Parametern (seed 42: max|F(Rt)−F(t)|/max F ≈ 0,99 für N=5 und ≈ 0,98 für N=10; gleiche Phasen N=5: 9·10⁻¹⁵; gleiche Phasen N=10: F ≡ 0). Die Nachrechnung steht in beleg_mathematik und ändert keine Statuswerte. Satzart-Einträge (CLAIM): 8 (C002, C003, C007, C008, C014, C015, C016, C017), entsprechend saetze_gezaehlt."
+ },
+ "offene_fragen": [
+  "Zu klären (Widerspruch Abstract/Appendix): Der Abstract nennt \"randomized phase offsets and wavelengths\" (Zeilen 10-11), der Appendix-Code setzt alle Wellenlängen fest auf 0.1 (Zeile 213). Die gezeigten Bilder stammen aus dem Code; die behauptete Modellfamilie mit randomisierten Wellenlängen wurde nie simuliert.",
+  "Zu klären (Formelabweichung): Der Appendix-Code implementiert nicht die Formeln aus Abschnitt 2 (3π statt 2π, Zeile 243; |Σ|³ statt |Σ|², Zeile 245; zusätzlicher Term 0.1·frame). Welche Felddefinition den Ergebnissen in Abschnitt 3 zugrunde liegt, ist damit doppeldeutig.",
+  "Zu klären (Symmetrie): Die zentrale Symmetriebehauptung (C003, C016) widerspricht der Modelldefinition mit randomisierten Phasen; sie träfe zu, wenn alle Phasen gleich wären (N=5). Welche Phasenwahl die Autoren meinen, ist unklar; die Bilder aus dem Appendix-Code sind nicht 5-fach symmetrisch.",
+  "Undefinierte Größen: \"spherical symmetry … along the ty axis\" (C007), \"temporally ordered\" (C008), \"denser\" und \"local order\" (C017), \"preserves interpretability\" (C014) — ohne Definition nicht prüfbar.",
+  "C014: Es bleibt offen, welcher relativistische Ausdruck durch √|v/c| modifiziert werden soll; ohne diese Angabe bleibt die Behauptung inhaltsleer."
+ ],
+ "lean_ohne_claim": [
+  "FLRWLapse.acoustic_angle",
+  "FLRWLapse.flrw_quadratic_pullback",
+  "FLRWLapse.normalization",
+  "FLRWLapse.proper_hubble",
+  "FLRWLapse.strictMono_time",
+  "FLRWLapse.wrong_angle_factor",
+  "FrequencyLoopNoGo.closed_chain",
+  "FrequencyLoopNoGo.indistinguishable",
+  "FrequencyLoopNoGo.loop.eq_1",
+  "FrequencyLoopNoGo.open_chain",
+  "RadialTransform.changeRadial.eq_1",
+  "RadialTransform.flat_measure_chain",
+  "RadialTransform.langer_residual",
+  "RadialTransform.naive_residual_gap",
+  "RadialTransform.radial_chain",
+  "RindlerFrequencyCounterexample.minkowski_pullback_coefficients",
+  "RindlerFrequencyCounterexample.redshift_nontrivial",
+  "_private.RadialSchrodingerTransform.0.RadialTransform.expScale",
+  "_private.RadialSchrodingerTransform.0.RadialTransform.pull"
+ ],
+ "lean_hilfslemmata": 21,
+ "text_geprueft": true,
+ "gegenpruefung": null
+}

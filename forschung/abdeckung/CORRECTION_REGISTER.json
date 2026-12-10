@@ -1663,6 +1663,368 @@
    ]
   },
   {
+   "id": "KORR-A-D075-C025-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C025, Feld „lean“",
+   "vorher": [
+    {
+     "name": "CarmenCore.golden_pos",
+     "beziehung": "EXACT",
+     "erklaerung": "0 < golden: Positivität als Teil der Wohldefiniertheit."
+    }
+   ],
+   "nachher": [
+    {
+     "name": "CarmenCore.golden_pos",
+     "beziehung": "PART",
+     "erklaerung": "0 < golden: Positivität als Teil der Wohldefiniertheit."
+    }
+   ],
+   "grund": "golden_pos beweist 0 < golden; das Manuskript (Zeile 78) nennt nur die Definition phi=(1+sqrt5)/2 und phi>1. Positivitaet wird nicht behauptet; der Satz ist weder gleichlautend noch mehr als die Aussage, sondern ein Hilfsresultat: PART statt EXACT. Die anderen beiden Zuordnungen (golden, golden_gt_one) sind als EXACT bestätigt, Abdeckung bleibt FULLY_FORMALIZED.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C031-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C031, Feld „lean“",
+   "vorher": [
+    {
+     "name": "CarmenCore.growth_state_not_periodic",
+     "beziehung": "EXACT",
+     "erklaerung": "growth R n < growth R (n+4): das strikte Wachstum gerade über den Vierzyklus hinweg - die Pointe des Manuskriptsatzes (die Phase kehrt wieder, die Skalierung nicht)."
+    }
+   ],
+   "nachher": [
+    {
+     "name": "CarmenCore.growth_state_not_periodic",
+     "beziehung": "PART",
+     "erklaerung": "growth R n < growth R (n+4): das strikte Wachstum gerade über den Vierzyklus hinweg - die Pointe des Manuskriptsatzes (die Phase kehrt wieder, die Skalierung nicht)."
+    }
+   ],
+   "grund": "growth_state_not_periodic (growth R n < growth R (n+4)) ist die Folgerung ueber den Vierzyklus hinweg; die Manuskriptaussage 'die positive Skalierung waechst strikt' ist das Einsschritt-Wachstum und durch growth_strict_step EXACT voll getragen. Das zweite Mapping deckt einen Hilfsaspekt, nicht die Satzaussage selbst: PART. Abdeckung bleibt FULLY_FORMALIZED (growth_strict_step EXACT).",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C103-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C103, Feld „abdeckung“",
+   "vorher": "FULLY_FORMALIZED",
+   "nachher": "PARTIALLY_FORMALIZED",
+   "grund": "directed_reciprocity_iff beweist Faktorprodukt=1 <=> D^2=1-beta^2, nicht die behauptete Aequivalenz 'Reversibilitaetsforderung <=> Reziprozitaet der Faktoren' (Zeile 212); diese entsteht erst durch Verkettung mit transfer_reversibility_iff (D075-C099). Kein Lean-Satz sagt die Manuskriptaussage selbst: PART statt EXACT; damit entfaellt der einzige EXACT-Satz dieser Aussage und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C103-02",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C103, Feld „luecke“",
+   "vorher": null,
+   "nachher": "Ein Lean-Satz fuer die volle Aequivalenz 'Reversibilitaet <=> Reziprozitaet der Modenfaktoren' fehlt; vorhanden sind nur die beiden Haelften transfer_reversibility_iff (D075-C099) und directed_reciprocity_iff, die ueber D^2=1-beta^2 verkettbar sind.",
+   "grund": "directed_reciprocity_iff beweist Faktorprodukt=1 <=> D^2=1-beta^2, nicht die behauptete Aequivalenz 'Reversibilitaetsforderung <=> Reziprozitaet der Faktoren' (Zeile 212); diese entsteht erst durch Verkettung mit transfer_reversibility_iff (D075-C099). Kein Lean-Satz sagt die Manuskriptaussage selbst: PART statt EXACT; damit entfaellt der einzige EXACT-Satz dieser Aussage und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C103-03",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C103, Feld „lean“",
+   "vorher": [
+    {
+     "name": "CarmenCore.directed_reciprocity_iff",
+     "beziehung": "EXACT",
+     "erklaerung": "((1-β)/D)((1+β)/D)=1 ⟺ D²=1-β²: zusammen mit der Reversibilitätsäquivalenz genau die behauptete Äquivalenz, gleiche Stärke."
+    }
+   ],
+   "nachher": [
+    {
+     "name": "CarmenCore.directed_reciprocity_iff",
+     "beziehung": "PART",
+     "erklaerung": "((1-β)/D)((1+β)/D)=1 ⟺ D²=1-β²: zusammen mit der Reversibilitätsäquivalenz genau die behauptete Äquivalenz, gleiche Stärke."
+    }
+   ],
+   "grund": "directed_reciprocity_iff beweist Faktorprodukt=1 <=> D^2=1-beta^2, nicht die behauptete Aequivalenz 'Reversibilitaetsforderung <=> Reziprozitaet der Faktoren' (Zeile 212); diese entsteht erst durch Verkettung mit transfer_reversibility_iff (D075-C099). Kein Lean-Satz sagt die Manuskriptaussage selbst: PART statt EXACT; damit entfaellt der einzige EXACT-Satz dieser Aussage und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C121-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C121, Feld „aussage“",
+   "vorher": "V wird bijektiv durch die Parametrisierung (a,b,c)↦(a,b,c,-a-b-c) beschrieben (die Dimensionsaussage wird gesondert erfasst, D075-C121).",
+   "nachher": "V wird bijektiv durch die Parametrisierung (a,b,c)↦(a,b,c,-a-b-c) beschrieben (die Dimensionsaussage wird gesondert erfasst, D075-C122).",
+   "grund": "Selbstverweis berichtigt: Die Dimensionsaussage ist C122.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C127-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C127, Feld „aussage“",
+   "vorher": "Hinreichungsteil: Für -1≤p≤0 ist die zentrierte zyklische Gram-Matrix positiv semidefinit (die Notwendigkeits- und Rangaussage wird gesondert erfasst, D075-C127).",
+   "nachher": "Hinreichungsteil: Für -1≤p≤0 ist die zentrierte zyklische Gram-Matrix positiv semidefinit (die Notwendigkeits- und Rangaussage wird gesondert erfasst, D075-C128).",
+   "grund": "Selbstverweis berichtigt: Die Notwendigkeits- und Rangaussage ist C128.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C129-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C129, Feld „abdeckung“",
+   "vorher": "FULLY_FORMALIZED",
+   "nachher": "PARTIALLY_FORMALIZED",
+   "grund": "cyclic_planar_countermodel beweist die Zwei-Quadrate-Zerlegung cyclicQ 0 (-1) = (a-c)^2+(b-d)^2; die Manuskriptbehauptung ('Rang zwei', 'realisiert einen ebenen Vierzyklus') ist die Konsequenz, nicht dieselbe Aussage. Die Zerlegung ist der Kernschritt: PART statt EXACT; damit entfaellt der EXACT-Satz und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C129-02",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C129, Feld „luecke“",
+   "vorher": null,
+   "nachher": "Die Aussagen 'Rang zwei' und 'ebene Realisierung' sind nicht als eigene Lean-Aussagen gefuehrt; vorhanden ist nur die Zwei-Quadrate-Zerlegung der Form, aus der beides unmittelbar lesbar ist.",
+   "grund": "cyclic_planar_countermodel beweist die Zwei-Quadrate-Zerlegung cyclicQ 0 (-1) = (a-c)^2+(b-d)^2; die Manuskriptbehauptung ('Rang zwei', 'realisiert einen ebenen Vierzyklus') ist die Konsequenz, nicht dieselbe Aussage. Die Zerlegung ist der Kernschritt: PART statt EXACT; damit entfaellt der EXACT-Satz und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C129-03",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C129, Feld „lean“",
+   "vorher": [
+    {
+     "name": "CarmenCore.cyclic_planar_countermodel",
+     "beziehung": "EXACT",
+     "erklaerung": "cyclicQ 0 (-1) a b c d = (a-c)²+(b-d)²: die Form ist exakt eine Summe zweier Quadrate - daraus liest sich Rang zwei und die ebenen Koordinaten direkt ab."
+    }
+   ],
+   "nachher": [
+    {
+     "name": "CarmenCore.cyclic_planar_countermodel",
+     "beziehung": "PART",
+     "erklaerung": "cyclicQ 0 (-1) a b c d = (a-c)²+(b-d)²: die Form ist exakt eine Summe zweier Quadrate - daraus liest sich Rang zwei und die ebenen Koordinaten direkt ab."
+    }
+   ],
+   "grund": "cyclic_planar_countermodel beweist die Zwei-Quadrate-Zerlegung cyclicQ 0 (-1) = (a-c)^2+(b-d)^2; die Manuskriptbehauptung ('Rang zwei', 'realisiert einen ebenen Vierzyklus') ist die Konsequenz, nicht dieselbe Aussage. Die Zerlegung ist der Kernschritt: PART statt EXACT; damit entfaellt der EXACT-Satz und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C137-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C137, Feld „status_mathematik“",
+   "vorher": "PROVEN_ANALYTIC",
+   "nachher": "OPEN",
+   "grund": "Das Manuskript (Zeile 269) nennt die Aussage ohne jede Begruendung; der tragende Schritt (A^{-1} liegt in der von A erzeugten Gruppe, weil erzeugte Gruppen Untergruppen sind) steht nicht im Text und ist keine Manuskript-Buchführung (Einsetzen/Umstellen), sondern ein externes gruppentheoretisches Argument. PROVEN_ANALYTIC ist nicht haltbar; die Herleitung fehlt, daher OPEN. Abdeckung NOT_FORMALIZED und luecke bleiben.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C137-02",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C137, Feld „beleg_mathematik“",
+   "vorher": "Unmittelbare Gruppeneigenschaft: Die Inverse eines Erzeugers liegt nach Definition der erzeugten Gruppe in ⟨A⟩; es fehlt kein Zwischenschritt.",
+   "nachher": "Das Manuskript behauptet die Aussage ohne Begründung; der tragende Schritt (A^{-1} liegt in der von A erzeugten Gruppe, weil erzeugte Gruppen Untergruppen sind) steht nicht im Text und geht über Einsetzen und Umstellen hinaus. Ein Lesender müsste das Untergruppenargument selbst beisteuern.",
+   "grund": "Das Manuskript (Zeile 269) nennt die Aussage ohne jede Begruendung; der tragende Schritt (A^{-1} liegt in der von A erzeugten Gruppe, weil erzeugte Gruppen Untergruppen sind) steht nicht im Text und ist keine Manuskript-Buchführung (Einsetzen/Umstellen), sondern ein externes gruppentheoretisches Argument. PROVEN_ANALYTIC ist nicht haltbar; die Herleitung fehlt, daher OPEN. Abdeckung NOT_FORMALIZED und luecke bleiben.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C139-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C139, Feld „status_mathematik“",
+   "vorher": "PROVEN_ANALYTIC",
+   "nachher": "OPEN",
+   "grund": "Der Mittelwert 1/4*Summe cos^2(j*pi/2)=1/2 wird im Manuskript nur hingestellt; die Auswertung der vier Kosinuswerte (externe Standardwerte) und die Summation stehen nicht im Text - dieselbe Lage wie die vom Auditor selbst als OPEN gefuehrte Log-Identitaet D075-C063. PROVEN_ANALYTIC ist daher nicht haltbar; OPEN.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C139-02",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C139, Feld „beleg_mathematik“",
+   "vorher": "Unmittelbare Buchführung: Einsetzen der Standardwerte cos²(0)=cos²(π)=1, cos²(π/2)=cos²(3π/2)=0 gibt 2/4=1/2; der Text führt die Identität als direkte Auswertung ein.",
+   "nachher": "Das Manuskript stellt den Mittelwert ohne Auswertung hin; die vier Kosinuswerte an j*pi/2 sind externe Standardwerte und ihre Summation steht nicht im Text. Die Nachrechnung (1+0+1+0)/4=1/2 liegt beim Lesenden, nicht im Manuskript.",
+   "grund": "Der Mittelwert 1/4*Summe cos^2(j*pi/2)=1/2 wird im Manuskript nur hingestellt; die Auswertung der vier Kosinuswerte (externe Standardwerte) und die Summation stehen nicht im Text - dieselbe Lage wie die vom Auditor selbst als OPEN gefuehrte Log-Identitaet D075-C063. PROVEN_ANALYTIC ist daher nicht haltbar; OPEN.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C155-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C155, Feld „abdeckung“",
+   "vorher": "FULLY_FORMALIZED",
+   "nachher": "PARTIALLY_FORMALIZED",
+   "grund": "two_coordinate_det_zero beweist die algebraische Identitaet det3=0 fuer 3x3-Schemata aus zwei Parameter-Spalten; die Manuskriptaussage ueber differenzierbare Abbildungen zweier Parameter und deren lokalen Rang schliesst den analytischen Anschluss (Differential/Jacobi-Matrix, Rang) ein, der in Lean fehlt. Kernschritt statt Aussage: PART; damit entfaellt der EXACT-Satz und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C155-02",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C155, Feld „luecke“",
+   "vorher": null,
+   "nachher": "Der Anschluss an die Manuskriptobjekte (Differential einer differenzierbaren Abbildung zweier Parameter, lokaler Rang) fehlt; Lean fuehrt nur die 3x3-Determinantenidentitaet fuer zwei Koordinatenspalten.",
+   "grund": "two_coordinate_det_zero beweist die algebraische Identitaet det3=0 fuer 3x3-Schemata aus zwei Parameter-Spalten; die Manuskriptaussage ueber differenzierbare Abbildungen zweier Parameter und deren lokalen Rang schliesst den analytischen Anschluss (Differential/Jacobi-Matrix, Rang) ein, der in Lean fehlt. Kernschritt statt Aussage: PART; damit entfaellt der EXACT-Satz und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C155-03",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C155, Feld „lean“",
+   "vorher": [
+    {
+     "name": "CarmenCore.two_coordinate_det_zero",
+     "beziehung": "EXACT",
+     "erklaerung": "Die 3×3-Determinante einer Matrix aus zwei Koordinatenspalten verschwindet identisch: exakt der Rang-zwei-Gehalt, gleicher Inhalt und Stärke."
+    }
+   ],
+   "nachher": [
+    {
+     "name": "CarmenCore.two_coordinate_det_zero",
+     "beziehung": "PART",
+     "erklaerung": "Die 3×3-Determinante einer Matrix aus zwei Koordinatenspalten verschwindet identisch: exakt der Rang-zwei-Gehalt, gleicher Inhalt und Stärke."
+    }
+   ],
+   "grund": "two_coordinate_det_zero beweist die algebraische Identitaet det3=0 fuer 3x3-Schemata aus zwei Parameter-Spalten; die Manuskriptaussage ueber differenzierbare Abbildungen zweier Parameter und deren lokalen Rang schliesst den analytischen Anschluss (Differential/Jacobi-Matrix, Rang) ein, der in Lean fehlt. Kernschritt statt Aussage: PART; damit entfaellt der EXACT-Satz und die Abdeckung sinkt.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C165-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C165, Feld „status_mathematik“",
+   "vorher": "PROVEN_ANALYTIC",
+   "nachher": "OPEN",
+   "grund": "Die logarithmische Fehlerformel wird im Manuskript ohne Herleitung hingestellt; weder die Zerlegung log P = log tau_+ + log tau_- - 2 log T_0 noch die Differentiationsschritte stehen im Text - dieselbe Lage wie die vom Auditor selbst als OPEN gefuehrte Log-Identitaet D075-C063. PROVEN_ANALYTIC ist daher nicht haltbar; OPEN.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C165-02",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C165, Feld „beleg_mathematik“",
+   "vorher": "Unmittelbare Buchführung: Aus log P = log τ_+ + log τ_- - 2·log T_0 folgt die angegebene Differentialform durch termweise Differentiation; reine Kettenregel-Anwendung ohne verborgenen Schritt.",
+   "nachher": "Das Manuskript stellt die Differentialformel ohne Herleitung hin; weder die Logarithmuszerlegung von P = tau_+*tau_-/T_0^2 noch die Differentiationsschritte stehen im Text. Beides muss der Lesende selbst beisteuern.",
+   "grund": "Die logarithmische Fehlerformel wird im Manuskript ohne Herleitung hingestellt; weder die Zerlegung log P = log tau_+ + log tau_- - 2 log T_0 noch die Differentiationsschritte stehen im Text - dieselbe Lage wie die vom Auditor selbst als OPEN gefuehrte Log-Identitaet D075-C063. PROVEN_ANALYTIC ist daher nicht haltbar; OPEN.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C170-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C170, Feld „fundstelle“",
+   "vorher": {
+    "zeile_von": 305,
+    "zeile_bis": 306,
+    "marke": "§9.2, neun Grundverpflichtungen"
+   },
+   "nachher": {
+    "zeile_von": 305,
+    "zeile_bis": 313,
+    "marke": "§9.2, neun Grundverpflichtungen"
+   },
+   "grund": "Die Aussage fasst alle neun Verpflichtungszeilen (CC-B01 bis CC-B09) zusammen; die Fundstelle endet aber bei CC-B02. Der Tabellenbereich reicht bis Zeile 313.",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
+   "id": "KORR-A-D075-C179-01",
+   "art": "AUDIT",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "D075-C179, Feld „neu angelegt“",
+   "vorher": null,
+   "nachher": "D075-C179",
+   "grund": "von der Gegenprüfung als übersehen gemeldet",
+   "belege": [
+    "forschung/abdeckung/claims/D075.json",
+    "forschung/abdeckung/gegenpruefung/D075.json"
+   ]
+  },
+  {
    "id": "KORR-A-D076-C003-01",
    "art": "AUDIT",
    "status": "UMGESETZT",
@@ -2862,7 +3224,7 @@
   }
  ],
  "zahlen": {
-  "AUDIT": 165,
+  "AUDIT": 186,
   "DOKUMENTATION": 1,
   "LEAN_QUELLE": 20,
   "MANUSKRIPT": 1,

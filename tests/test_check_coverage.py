@@ -220,6 +220,30 @@ class CheckCoverageTests(unittest.TestCase):
                 cc.main()
         self.assertIn('stored copy was not checked against it', str(e.exception))
 
+    def test_zeilen_zaehlen_zeilenumbrueche_wie_editoren(self):
+        """Fundstellen zählen Zeilenumbrüche, wie Editoren, Read und grep -n. Das Seitentrennzeichen von pdftotext am Kopf
+        einer neuen Seite ist kein Zeilenumbruch: Die alte Zählung mit str.splitlines() verschob jede Zeile hinter einem
+        Seitentrenner um eins (D028: 284 gegen 279 Zeilen)."""
+        text = Path(self.tmp.name) / 'text.txt'
+        text.write_text('Erste Zeile mit dem Beginn der ersten Aussage über q.\n\x0cZweite Seite mit der zweiten Aussage: 1 + 3q = 0.\nNoch eine Zeile.\n',
+                        encoding='utf-8')
+        sha = hashlib.sha256(text.read_bytes()).hexdigest()
+        self.einheiten['DTST']['text'] = {'pfad': str(text), 'sha256': sha}
+        (self.alt / 'EINHEITEN.json').write_text(json.dumps(self.einheiten), encoding='utf-8')
+        stelle = {'zeile_von': 2, 'zeile_bis': 2, 'marke': 'Seite 2'}
+        self.schreibe([claim(1, fundstelle=stelle, zitat='Zweite Seite mit der zweiten Aussage: 1 + 3q = 0.')])
+        self.assertTrue(cc.pruefe_einheit('DTST', self.einheiten, self.index)['claims'][0]['zitat_geprueft'])
+        self.schreibe([claim(1, fundstelle={**stelle, 'zeile_von': 3, 'zeile_bis': 3},
+                            zitat='Zweite Seite mit der zweiten Aussage: 1 + 3q = 0.')])
+        with self.assertRaises(SystemExit) as e:
+            cc.pruefe_einheit('DTST', self.einheiten, self.index)
+        self.assertIn('zitat steht nicht in den genannten Zeilen', str(e.exception))
+        # Drei Zeilen wie bei wc -l: kein viertes, leeres Element hinter dem letzten Zeilenumbruch.
+        self.schreibe([claim(1, fundstelle={**stelle, 'zeile_von': 3, 'zeile_bis': 4}, zitat='Noch eine Zeile.')])
+        with self.assertRaises(SystemExit) as e:
+            cc.pruefe_einheit('DTST', self.einheiten, self.index)
+        self.assertIn('zeile_bis außerhalb der Datei', str(e.exception))
+
 
 if __name__ == '__main__':
     unittest.main()

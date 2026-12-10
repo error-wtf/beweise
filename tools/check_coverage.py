@@ -207,7 +207,13 @@ def pruefe_einheit(einheit, einheiten, index, definitionen=None, pfad=None):
         with quelldatei.open('rb') as f:
             pf(hashlib.file_digest(f, 'sha256').hexdigest() == quelle_def.get('sha256'), 'text basis differs from EINHEITEN.json')
         quelle = norm(quelldatei.read_text(encoding='utf-8', errors='replace'))
-    zeilen = quelldatei.read_text(encoding='utf-8', errors='replace').splitlines() if quelle is not None else []
+    # Zeilen zählen Zeilenumbrüche (LF): dieselbe Nummer wie in Editoren, grep -n und wc -l und wie `zeilen` in EINHEITEN.json.
+    # Seitentrenner von pdftotext (FF, Zeichen 12, am Kopf der ersten Zeile einer neuen Seite) zählen nicht als Zeilenumbruch; bis zum
+    # 10.12.2026 las das Werkzeug mit str.splitlines() und zählte sie mit, sodass Fundstellen in PDF-Einheiten von der
+    # Zählung in Editoren abwichen (D028: 284 gegen 279 Zeilen).
+    zeilen = quelldatei.read_text(encoding='utf-8', errors='replace').split('\n') if quelle is not None else []
+    if zeilen and zeilen[-1] == '':
+        zeilen.pop()
     ids, zitate, gesehen = [], [], set()
     for c in d['claims']:
         pf(re.fullmatch(rf'{re.escape(einheit)}-C\d{{3}}', c.get('id', '')) is not None, f'bad claim id: {c.get("id")}')

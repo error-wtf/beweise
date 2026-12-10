@@ -52,9 +52,14 @@ Aussage, Abbildungsbeschriftungen ohne eigenen Inhalt.
   "auditor": {"roll": "Auditor", "arbeitszeit": "2026-12-10T13:00:00Z", "bemerkung": ""},
   "claims": [ ],
   "vollstaendigkeit": {"saetze_gezaehlt": 0, "erfassungsregel": "", "begruendung": ""},
-  "offene_fragen": [ ]
+  "offene_fragen": [ ],
+  "nachtraege_koordination": [ ]
 }
 ```
+
+Freiwillig ist `nachtraege_koordination`: eine Liste von `{"datum": "…", "art": "…", "text": "…"}` für Änderungen, die die
+Koordination nach dem Audit an der Datei vorgenommen hat (zum Beispiel die Umstellung der Zeilenzählung am 10.12.2026).
+Inhaltliche Berichtigungen gehören dagegen in `aenderungen` der Aussage, mit Herkunft.
 
 Je Aussage ein Eintrag in `claims`, in der Reihenfolge des Manuskripts, mit fortlaufender Nummer
 `<EINHEIT>-C001`, `-C002` … (Nummern bleiben für immer stabil und werden nie wiederverwendet):
@@ -63,7 +68,7 @@ Je Aussage ein Eintrag in `claims`, in der Reihenfolge des Manuskripts, mit fort
 |---|---|
 | `id` | `<EINHEIT>-Cnnn` |
 | `art` | `DEFINITION`, `THEOREM`, `LEMMA`, `COROLLARY`, `PROPOSITION`, `CLAIM` (Behauptung im Text), `COUNTERMODEL`, `CONJECTURE`, `QUESTION`, `PHYSICAL_ASSUMPTION`, `INTERPRETATION`, `NUMERICS`, `NOTATION`, `EXAMPLE`, `OTHER` |
-| `fundstelle` | `{"zeile_von": 20, "zeile_bis": 22, "marke": "Abschnitt 4, Satz 3"}` – Zeilen der Textgrundlage |
+| `fundstelle` | `{"zeile_von": 20, "zeile_bis": 22, "marke": "Abschnitt 4, Satz 3"}` – Zeilen der Textgrundlage, gezählt wie in Editoren und `grep -n` (Zeilenumbrüche; bei pdftotext-Auszügen zählt das Seitentrennzeichen am Kopf einer neuen Seite nicht mit) und wie `zeilen` in EINHEITEN.json |
 | `zitat` | zusammenhängender, wörtlicher Ausschnitt aus der Textgrundlage (20 bis 600 Zeichen), innerhalb der genannten Zeilen |
 | `aussage` | präzise Wiedergabe dessen, was behauptet wird: Objekte, Voraussetzungen, Aussage in voller Stärke |
 | `status_mathematik` | siehe unten |
@@ -213,8 +218,13 @@ Physik ohne benannte Vergleichsgröße.
   Lean-Zuordnung sind beim eigenen Nachlesen bestätigt), `KORRIGIERT` (eine Angabe ist zu berichtigen; Feld
   `korrektur`: Liste von `{"feld": "abdeckung", "bisher": "…", "berichtigt": "…", "quelle": "…stelle"}`) oder
   `WIDERSPRUCHEN` (kann eine Angabe nicht bestätigen und nicht eindeutig berichtigen; Grund im `kommentar`).
+  `berichtigt` ist immer der vollständige neue Wert des Feldes; bei `fundstelle` und `lean` als Objekt beziehungsweise
+  Liste (zum Beispiel `{"zeile_von": 305, "zeile_bis": 313, "marke": "…"}` oder die ganze Lean-Liste mit geänderter
+  `beziehung` des einen Eintrags), nicht eine Beschreibung in Worten. Ändert der Gegenprüfer den mathematischen Status,
+  führt er `beleg_mathematik` mit (bei `OPEN` die im Manuskript fehlende Herleitung, bei `CONDITIONAL` die Bedingung).
 - `saetze_uebersehen`: Aussagen des Manuskripts ohne Eintrag, jeweils mit `fundstelle`, `zitat` und einem Vorschlag
-  (`vorschlag`: Art, Aussage, Status). Die Koordination trägt sie mit fortlaufender Nummer nach.
+  (`vorschlag`: Objekt mit `art`, `aussage`, `status_mathematik`, `beleg_mathematik`, `abdeckung`, `luecke`, `haengt_ab`,
+  `lean`, `status_physik`). Die Koordination trägt sie mit fortlaufender Nummer nach.
 - `gesamteurteil`: `VOLLSTAENDIG` (keine Lücke, keine Unstimmigkeit), `LUECKENHAFT`, `FEHLERHAFT`.
 - Jede `EXACT`-Zuordnung selbstständig am Lean-Quelltext und an den Definitionen nachprüfen; jede als bewiesen
   (`PROVEN_ANALYTIC`) geführte Aussage am Beweis im Manuskript.

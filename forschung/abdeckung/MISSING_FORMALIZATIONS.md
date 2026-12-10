@@ -235,6 +235,35 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D025-C066** (CLAIM, OPEN, NOT_FORMALIZED): Integralwert ∫_0^1 u(1−u) du = 1/6; er trägt die untere Schranke b²/3 ≤ ∂_qK_q des Satzes D025-C020 und die Stabilitätsschranke D025-C021.
   - Lücke: Das bestimmte Integral (Polynomintegration auf [0,1]) in Lean beweisen.
 
+## D028 – Forschungsbericht V8 (13)
+
+- **D028-C010** (CLAIM, OPEN, NOT_FORMALIZED): Kopplungsfunktion: α(χ) = d ln A/dχ = bχ.
+  - Lücke: Die Kopplungsfunktion A(χ) und ihre Ableitung existieren in SSZ-GM nicht.
+- **D028-C011** (CLAIM, OPEN, NOT_FORMALIZED): Feldgleichungen des Modells: G_μν = T^(m)_μν + ∇_μχ∇_νχ − ½g_μν(∇χ)² und □χ = −α(χ)T^(m).
+  - Lücke: Formale Variation der Wirkung (Einstein-Metrik, Jordan-Materie) und die Feldgleichungen als Satz fehlen in SSZ-GM.
+- **D028-C015** (CLAIM, OPEN, NOT_FORMALIZED): Radiales System für die unabhängigen Funktionen (F, ν, z, H, h), im PDF-Satzbild verifiziert (der Textauszug verstümmelt Brüche und den Tilde-Strich): F′ = r²(ρ + ½hz²); ν′ = (F + r³(p + hz²/2))/(2r(r−F)); z′ = −(2/r + ν′ + h′/(2h))z − bχT/h; H′ = −ν′ − bχz mit H = 2ln(1 + Kρ̃); h′ = F/r² − F′/r.
+  - Lücke: Formale Herleitung des radialen Systems aus den Feldgleichungen fehlt in SSZ-GM; das ODE-System ist nicht formalisiert.
+- **D028-C017** (CLAIM, OPEN, NOT_FORMALIZED): Der triviale Zweig χ ≡ 0 ist eine exakte GR-Lösung des Modells.
+  - Lücke: Formaler Nachweis der GR-Reduktion auf dem trivialen Zweig fehlt in SSZ-GM.
+- **D028-C018** (CLAIM, OPEN, NOT_FORMALIZED): Linearisiertes Eigenwertproblem um den trivialen Zweig: Eine infinitesimale Störung u erfüllt −(Pu′)′ = λWu mit λ = −b, P = r²e^ν√h und W = r²e^ν/√h·(ρ−3p). Exponenten und Wurzeln im PDF-Satzbild verifiziert (der Textauszug verstümmelt sie).
+  - Lücke: Formale Störungsrechnung zweiter Ordnung (Sturm-Liouville-Operator, Gewicht, Eigenwertidentifikation) fehlt in SSZ-GM.
+- **D028-C020** (CLAIM, OPEN, NOT_FORMALIZED): Die äußere, asymptotisch verschwindende Nullmode erfüllt die exakte Schwarzschild-Robinbedingung u(R) + P(R)L_ext·u′(R) = 0 mit L_ext = ∫_R^∞ dr/P(r).
+  - Lücke: Formale Herleitung der Robinbedingung aus dem äußeren Problem fehlt in SSZ-GM.
+- **D028-C021** (CLAIM, OPEN, NOT_FORMALIZED): Geschlossene Form: Für eine zeitnormierte Schwarzschild-Außenmetrik gilt L_ext = −F_R^(−1)·ln(1 − F_R/R).
+  - Lücke: Formale Auswertung des Außenintegrals fehlt in SSZ-GM.
+- **D028-C028** (CLAIM, OPEN, NOT_FORMALIZED): Asymptotische Behauptung: Für χ∞ = 0 gilt A = 1 + O(r^(−2)).
+  - Lücke: Asymptotische Analyse des Außenfelds fehlt in SSZ-GM.
+- **D028-C029** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Im Vergleichsmodell gilt r_s^J = F∞: der Jordan-Sternradius fällt mit dem asymptotischen Einstein-Massenlängenparameter zusammen.
+  - Lücke: Die formale Radiusidentifikation fehlt in SSZ-GM.
+- **D028-C035** (CLAIM, OPEN, NOT_FORMALIZED): PPN-Parameter der skalaren-Tensor-Gravitation für allgemeines asymptotisches α0 = d ln A/dφ|∞: γ_PPN − 1 = −2α0²/(1 + α0²) und β_PPN − 1 = β0α0²/(2(1 + α0²)²).
+  - Lücke: Eine formale PPN-Berechnung (schwachfeldige Entwicklung bis zur zweiten Ordnung) fehlt in SSZ-GM; TraversalV10.weak_field_linear_solution löst nur das lineare schwachfeldige System eines anderen Manuskripts und wird von V8 nicht verwendet.
+- **D028-C036** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Für χ∞ = 0 folgt α0 = 0 und damit γ_PPN = β_PPN = 1 für schwach selbstgravitierende Körper.
+  - Lücke: Die formale PPN-Auswertung des Zweigs χ∞ = 0 fehlt in SSZ-GM.
+- **D028-C038** (CLAIM, OPEN, NOT_FORMALIZED): Die Beispielkopplung b = −2.5 entspricht β0 = −5 und ist als masseloser DEF-Typ durch Doppelsternpulsare stark eingeschränkt [L2–L5]; eine eigene Daten-Likelihood wurde nicht durchgeführt.
+  - Lücke: Eine formale Kopplung an Pulsar-Schranken (Likelihood über (α0, β0)) fehlt in SSZ-GM.
+- **D028-C039** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Vergleichsrechnung: Eine lineare Kopplung A = e^(aχ) mit a = −0.2 in derselben Feldnormierung liefert γ_PPN = (1 − 2a²)/(1 + 2a²) ≃ 0.85185185.
+  - Lücke: Die PPN-Auswertung linearer Kopplungen ist nicht formalisiert.
+
 ## D032 – V11-Forschungsnachtrag (TeX) (45)
 
 - **D032-C003** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Die drei Differenzvektoren sind linear unabhaengig; hn_4 hat in dieser Basis die Koeffizienten -1/4; daraus folgen die Disjunktheit der Untergitter A und B.
@@ -353,6 +382,75 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D032-C070** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Die Differenz der Ablenkwinkel ist alpha_exp - alpha_GR = (pi/4)(mu/d)^2 + O((mu/d)^3).
   - Lücke: Ein formaler Beweis muesste die Reihenentwicklungen C067 und die Integralauswertung C069 herleiten und die Differenz mit O(eps^3)-Restkontrolle als Satz fuehren; Lean deckt nur die arithmetische Differenzidentitaet ohne Restglieder.
   - Lean-Bezug: `SSZPaper.deflection_second_order_difference` (PART)
+
+## D033 – Sagnac.pdf (33)
+
+- **D033-C003** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Fuer die mitlaufende Richtung liefern erste Schaetzung t0 = L/c, Zusatzweg v·t0 = v·L/c des Empfaengers und die Wiederholung des Arguments die geometrische Reihe t+ = (L/c)·[1 + v/c + (v/c)² + (v/c)³ + …]; jede Iterationsstufe trage einen Korrekturterm proportional zu v/c bei.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C004** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Fuer v < c konvergiert die Reihe, und es gilt t+ = (L/c)·1/(1 − v/c), daher t+ = L/(c−v).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C005** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Fuer die gegenlaufende Richtung ist die erste Schaetzung zu gross; die Korrektur subtrahiert, ueberkompensiert leicht, der naechste Term wird zurueckaddiert usw.; dies liefert die alternierende Reihe t− = (L/c)·[1 − v/c + (v/c)² − (v/c)³ + …].
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C006** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die alternierende Reihe konvergiert zu t− = (L/c)·1/(1 + v/c), daher t− = L/(c+v).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C007** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Δt_axle = t+ − t− = L/(c−v) − L/(c+v) = 2Lv/(c²−v²) ≈ 2Lv/c² (Naeherung fuer kleines v/c).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C008** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Fuer kreisfoermigen Weg mit L = 2πR, v = ΩR, A = πR² wird daraus Δt_axle = 4AΩ/(c²−v²).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C009** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Fuer v viel kleiner als c gilt Δt_axle ≈ 4AΩ/c²; dies sei das uebliche Sagnac-Resultat im Grenzfall kleinen v/c.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C011** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Schleifenintegralbeschreibung und iterative Korrekturreihenbeschreibung sind zwei aequivalente Zerlegungen derselben kontinuierlichen Ruecklaufzeit; im Integralbild wird einmal um den festen Ring mit relativer Schliessgeschwindigkeit c∓v integriert, im Reihenbild ueber sukzessive vorzeichenbehaftete Residuen rekonstruiert.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C012** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Das kontinuierliche Problem wird in kleine Korrekturschritte zerlegt (partielle Beitraege bzw. Residuen); im Grenzfall verschmelzen die Terme zum Gesamtwert; es gilt ∮ ds/(c−v) = L/(c−v) = lim_{N→∞} Σ_{n=0}^N (L/c)·(v/c)^n.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C013** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung (angezeigte Identitaet): Δt = ∮[1/(c−v) − 1/(c+v)] ds = 2Lv/(c²−v²) = lim_{N→∞} Σ_{n=0}^N (L/c)·[(v/c)^n − (−v/c)^n].
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C014** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die geometrische Korrekturreihe ist die β-Reihenentwicklung des Integranden des kontinuierlichen Schleifenintegrals, ausgewertet entlang des geschlossenen Pfads bei konstantem β.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C016** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die beiden Laufrichtungen erzeugen Korrekturreihen, die durch die Substitution β→−β auseinander hervorgehen; ihre Differenz isoliert die ungerade, richtungsabhaengige Komponente, welche die Sagnac-Ruecklaufzeitasymmetrie ausmacht.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C019** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die beiden gerichteten Ruecklaufzeitreihen lassen sich schreiben als t+ = T0·Σ_{n=0}^∞ β^n und t− = T0·Σ_{n=0}^∞ (−β)^n.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C020** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die Summe isoliert den geraden, richtungsunabhaengigen Beitrag: t+ + t− = 2T0·(1 + β² + β⁴ + …).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C021** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die Differenz isoliert den ungeraden, richtungsabhaengigen Sagnac-Beitrag: t+ − t− = 2T0·(β + β³ + β⁵ + …).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C022** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die normalisierte Ruecklaufzeitasymmetrie ist exakt (t+ − t−)/(t+ + t−) = β = v/c.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C025** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die beiden gerichteten Ruecklaufzeiten sind Koordinatenzeiten des Achssystems: t+ = L/(c−v), t− = L/(c+v).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C026** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung (Restatement): Δt_axel = t+ − t− = 2Lv/(c²−v²). Schreibweise im Manuskript hier 'Δt_axel', sonst 'Δt_axle'.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C027** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Fuer L = 2πR, A = πR², v = ΩR wird daraus Δt_axle = 4AΩ/(c²−Ω²R²).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C028** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Mit dem dimensionslosen Parameter β = v/c laesst sich derselbe Ausdruck schreiben als Δt_axle = (4AΩ/c²)·1/(1−β²).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C029** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung (mit 'Since' als bekannt vorausgesetzt): 1/(1−β²) = 1 + β² + β⁴ + β⁶ + ⋯ = γ².
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C031** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Das geometrische Korrekturreihen-Resultat laesst sich aequivalent schreiben als Δt_axle = (4AΩ/c²)·(1 + β² + β⁴ + β⁶ + ⋯) = (4AΩ/c²)·γ².
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C034** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die von der Detektor-Eigenuhr registrierte Ruecklaufzeitdifferenz ist Δτ_det = Δt_axle·√(1−β²).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C035** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Einsetzen des Reihenausdrucks ergibt Δτ_det = (4AΩ/c²)·(1 + β² + β⁴ + β⁶ + ⋯)·√(1−β²).
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C037** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Mit γ²·√(1−β²) = γ reduziert sich das Eigenzeitresultat zu Δτ_det = (4AΩ/c²)·γ.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C038** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die zugehoerige Taylor-Entwicklung ist Δτ_det = (4AΩ/c²)·[1 + β²/2 + (3/8)β⁴ + (5/16)β⁶ + ⋯].
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C039** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Diese Reihe ist proportional zu γ, nicht zu γ³; eine γ³-Abhaengigkeit entstuende nur, wenn das Achssystem-Koordinatenresultat, das bereits den Faktor γ² enthaelt, unzulaessig zusaetzlich mit dem Lorentzfaktor γ multipliziert wuerde.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C041** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die beiden exakten flachraumzeitlichen Groessen sind zu unterscheiden: Δt_axle = (4AΩ/c²)·γ² und Δτ_det = (4AΩ/c²)·γ; dabei sind A = πR², R, Ω und β = ΩR/c im nicht-rotierenden Inertial-Achssystem definiert; der erste Ausdruck sei die Koordinatendifferenz dieses Systems, der zweite die lokal vom Detektor registrierte Eigenzeitdifferenz.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C042** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Im vorgesehenen Niedriggeschwindigkeitsregime β ≪ 1 reduzieren sich beide Ausdruecke in fuehrender Ordnung auf das vertraegliche Sagnac-Resultat Δt_axle ≈ Δτ_det ≈ 4AΩ/c².
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C048** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die geometrische Reihe konvergiert, wann immer |β| = |v/c| < 1 gilt.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C049** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Innerhalb des idealisierten flachraumzeitlichen Modells ist die exakte Koordinaten-Ruecklaufzeitdifferenz daher Δt_axle = (4AΩ/c²)·γ².
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C050** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die exakte Eigenzeitdifferenz, die der mitlaufende Detektor registriert, ist Δτ_det = (4AΩ/c²)·γ.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
+- **D033-C051** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung: Die exakten Ausdruecke benoetigen die Naeherung v ≪ c nicht; die Niedriggeschwindigkeitsbedingung ist nur noetig, wenn die vertraegliche fuehrende Sagnac-Form Δt_axle ≈ Δτ_det ≈ 4AΩ/c² (β ≪ 1) benutzt wird.
+  - Lücke: In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu.
 
 ## D034 – TOA V0.1 – Synthese (TeX) (64)
 
@@ -484,6 +582,21 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Für eine Formalisierung müssten die beteiligten Objekte in Lean definiert und die Aussage in gleicher Stärke als kernelgeprüfter Satz geführt werden.
 - **D034-C134** (CLAIM, OPEN, NOT_FORMALIZED): Meta-Aussage über den Prüfstand: Nanoda wurde (für diese Synthese) nicht ausgeführt; die V23/V24-Zahlen werden als Quellenbefunde übernommen, nicht als neu durchgeführte vollständige PDE-Reproduktion ausgegeben.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Für eine Formalisierung müssten die beteiligten Objekte in Lean definiert und die Aussage in gleicher Stärke als kernelgeprüfter Satz geführt werden.
+
+## D036 – Original: Emergent Spatial Axes from Orthogonal Temporal Interference (6)
+
+- **D036-C002** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die Überlagerung F(t_x,t_y) = |Σ_{i=1}^N f_i(t_x,t_y)|² von N=5 oder N=10 gleichmäßig verteilten Richtungssinusoiden mit randomisierten Phasen φ_i und Wellenlängen λ_i erzeugt ein quasi-periodisches Intensitätsfeld (aperiodisch mit quasi-periodischer Ordnung).
+  - Lücke: Formalisierung müsste F als trigonometrisches Polynom in Lean definieren, das Frequenzmodul und dessen Q-Rang über den Richtungen sowie die Periodefreiheit als kernelgeprüften Satz führen. Kein Modul der Gruppe SSZ-Verwandt enthält solche Objekte.
+- **D036-C007** (CLAIM, OPEN, NOT_FORMALIZED): Beobachtungsbehauptung über das erzeugte Feld: "Sphärische Symmetrie" trete überwiegend entlang der t_y-Achse auf. Die Behauptung dient als Prämisse für die spätere Deutung von t_y als Beobachterzeit.
+  - Lücke: Formalisierung setzt eine präzise Symmetriedefinition für F voraus (etwa eine Invarianzklasse des Maximummusters entlang t_y); eine solche Größe ist weder im Manuskript noch in der Lean-Gruppe definiert.
+- **D036-C008** (CLAIM, OPEN, NOT_FORMALIZED): Beobachtungsbehauptung: Sequenzielle strukturelle Ereignisse erscheinen entlang der t_x-Achse ausgerichtet; einzelne Interferenzmaxima treten in zeitlich geordneter Folge auf.
+  - Lücke: Formalisierung müsste die Maximenmenge von F definieren und eine Ordnungsrelation entlang t_x angeben; nichts davon existiert im Manuskript oder in der Lean-Gruppe.
+- **D036-C014** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung (Formel korrekt aus dem PDF gelesen, Seite 2): Größen der Form √|v/c| "bewahren Interpretierbarkeit jenseits klassischer Grenzen", d. h. der vorgeschlagene Ausdruck bleibt auch für v > c definiert und deutbar. Es bleibt unausgeführt, welcher relativistische Ausdruck durch √|v/c| ersetzt oder modifiziert werden soll.
+  - Lücke: Formalisierung müsste den zu modifizierenden relativistischen Ausdruck, die Ersetzung und die behauptete Wohldefiniertheit bzw. Deutbarkeit präzise fassen; das Manuskript nennt keine davon.
+- **D036-C015** (CLAIM, OPEN, NOT_FORMALIZED): Ergebnisbehauptung über die erzeugten Bilder: aperiodische, aber hochgeordnete Strukturen, quasikristallgitterähnlich. Der mathematische Kern ist die Aperiodizität der erzeugten Felder; der Rest ist visuelle Analogie.
+  - Lücke: Formalisierung müsste die Aperiodizität des Feldes (Periodefreiheit des trigonometrischen Polynoms) als kernelgeprüften Satz führen; die Gruppe SSZ-Verwandt enthält nichts Entsprechendes.
+- **D036-C017** (CLAIM, OPEN, NOT_FORMALIZED): Ergebnisbehauptung: Mit N=10 Richtungen werde das Muster dichter bei lokaler Ordnung ohne globale Wiederholung. "Dichter" und "lokale Ordnung" bleiben undefiniert; "ohne globale Wiederholung" ist die Aperiodizitätsbehauptung für N=10.
+  - Lücke: Formalisierung müsste "Dichte" und "lokale Ordnung" definieren (etwa Punktdichte des Maximummusters) und die Aperiodizität für N=10 führen; nichts davon existiert.
 
 ## D045 – Original: Additive Decomposition of the Observed Light-Travel Time (8)
 
@@ -869,7 +982,7 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D074-C064** (CLAIM, OPEN, NOT_FORMALIZED): Für die räumlich flache FLRW-Metrik ds² = −dt² + a(t)² d r² sind die Christoffelsymbole Γ⁰_jk = a·ȧ·δ_jk und Γʲ_0k = ȧ·δʲ_k/a; sie heben in ∇_{k_i} k_i für k_i = (a⁻¹, a⁻² n_i) die Zeitableitungen exakt auf. Die Aussage trägt die Geodätenbehauptung D074-C051.
   - Lücke: Keine Geometrie (Metrik, Christoffelsymbole, kovariante Ableitung) in der Lean-Gruppe SSZ-V20.
 
-## D075 – Carmen Core Lean 0.1 – core/paper.tex (33)
+## D075 – Carmen Core Lean 0.1 – core/paper.tex (36)
 
 - **D075-C003** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Abstract-Behauptung: Ein Vierzyklus hat drei relative Freiheitsgrade (vier Labels minus Zentrierung), erzwingt aber weder einen dreidimensionalen physikalischen Raum noch eine tetraedrische Geometrie. Inhaltliche Ausarbeitung in §7.1/7.2 des Manuskripts.
   - Lücke: Ein Lean-Satz, der die relative Freiheitsgradzahl des Vierzyklus als eigene Aussage führt, fehlt; vorhanden sind nur Bijektionshälften des zentrierten Charts.
@@ -913,6 +1026,9 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D075-C092** (COROLLARY, OPEN, PARTIALLY_FORMALIZED): Korollar: Bei D>0 wählt die Bedingung P=1 (äquivalent D²=1-β²) eindeutig die relativistische Uhrenrate D=√(1-β²).
   - Lücke: Der Schlussschritt „D>0 wählt die positive Wurzel“ ist für den Nulltest nicht als eigener Lean-Satz geführt.
   - Lean-Bezug: `CarmenCore.clock_pair_nulltest_iff` (PART); `CarmenCore.positive_reversible_rate` (PART)
+- **D075-C103** (THEOREM, CONDITIONAL, PARTIALLY_FORMALIZED): Die Reversibilitätsforderung ist äquivalent zur Reziprozität der Modenfaktoren, d.h. ((1-β)/D)·((1+β)/D)=1.
+  - Lücke: Ein Lean-Satz fuer die volle Aequivalenz 'Reversibilitaet <=> Reziprozitaet der Modenfaktoren' fehlt; vorhanden sind nur die beiden Haelften transfer_reversibility_iff (D075-C099) und directed_reciprocity_iff, die ueber D^2=1-beta^2 verkettbar sind.
+  - Lean-Bezug: `CarmenCore.directed_reciprocity_iff` (PART)
 - **D075-C104** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Im Sagnac-Modell entsprechen den Modenfaktoren algebraisch die normierten Frequenzfaktoren T_0/τ_∓, d.h. T_0/τ_+=(1-β)/D und T_0/τ_-=(1+β)/D.
   - Lücke: Die Identifikation T_0/τ_±=(1∓β)/D ist in der Lean-Gruppe nicht formalisiert.
 - **D075-C109** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Die positive reversible Familie bleibt unter Komposition abgeschlossen (neuer Parameter bleibt unterlichtschnell, neue Rate positiv-reversibel).
@@ -931,6 +1047,9 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D075-C128** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Notwendigkeits- und Rangteil: Positiv semidefinit nur für -1≤p≤0, und für -1<p<0 hat die Matrix Rang drei.
   - Lücke: Die Notwendigkeit (PSD ⟹ -1≤p≤0) ist nicht formalisiert; der Rang-drei-Inhalt liegt nur als strikte Positivität auf dem Zentrum vor.
   - Lean-Bezug: `CarmenCore.cyclic_strict_centered` (PART)
+- **D075-C129** (EXAMPLE, OPEN, PARTIALLY_FORMALIZED): Beispiel: Bei p=0, q=-1 hat die Familie Rang zwei und realisiert einen ebenen Vierzyklus (Form (a-c)²+(b-d)²).
+  - Lücke: Die Aussagen 'Rang zwei' und 'ebene Realisierung' sind nicht als eigene Lean-Aussagen gefuehrt; vorhanden ist nur die Zwei-Quadrate-Zerlegung der Form, aus der beides unmittelbar lesbar ist.
+  - Lean-Bezug: `CarmenCore.cyclic_planar_countermodel` (PART)
 - **D075-C130** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der reguläre Simplex tritt in der Familie nur als Spezialfall p=q=-1/3 auf.
   - Lücke: Die volle Spezialisierungsbehauptung (einfache Kennzeichnung des regulären Simplex in der Familie) ist nicht als eigener Lean-Satz geführt.
   - Lean-Bezug: `CarmenCore.equal_pairs_select_tetrahedron` (PART)
@@ -940,9 +1059,9 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D075-C133** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Die Determinante der Zyklusaktion auf V ist -1, nach zwei Schritten +1; der einzelne Zyklus ist in dieser Darstellung keine orientierungserhaltende 3D-Rotation.
   - Lücke: Der Zweischrittfall (+1) und die allgemeine Det-gleich-(-1)-Aussage sind nicht formalisiert.
   - Lean-Bezug: `CarmenCore.cycle_reverses_volume` (PART); `CarmenCore.cycle_chart_det` (PART)
-- **D075-C137** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Behauptung: Die Umkehrung A^{-1} allein erzeugt keine neue Symmetrie (A^{-1} liegt bereits in der von A erzeugten Gruppe).
+- **D075-C137** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die Umkehrung A^{-1} allein erzeugt keine neue Symmetrie (A^{-1} liegt bereits in der von A erzeugten Gruppe).
   - Lücke: Die Aussage ⟨A,A^{-1}⟩=⟨A⟩ ist in der Lean-Gruppe nicht formalisiert.
-- **D075-C139** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Für die planare Viertelphase gilt der Mittelwert (1/4)·Σ_{j=0}^3 cos²(jπ/2)=1/2.
+- **D075-C139** (THEOREM, OPEN, NOT_FORMALIZED): Für die planare Viertelphase gilt der Mittelwert (1/4)·Σ_{j=0}^3 cos²(jπ/2)=1/2.
   - Lücke: Die trigonometrische Mittelwertaussage ist in der Lean-Gruppe nicht formalisiert.
 - **D075-C140** (THEOREM, CONDITIONAL, NOT_FORMALIZED): Für die vier normierten Simplexrichtungen im Dreidimensionalen gilt (1/4)·Σ_j v_j·v_j^T = I_V/3 (Einschränkung der Eins auf V, skaliert um 1/3).
   - Lücke: Die Außenprodukt-Mittelwertaussage für die Simplexrichtungen ist nicht formalisiert.
@@ -954,10 +1073,13 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D075-C153** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Eine skalare Segmentierungsdifferenz kann in einem spiegelsymmetrischen Modell keine eindeutige nichtnullige spiegelungsungerade Bewegungsrichtung liefern.
   - Lücke: Das volle Ausschlussargument (skalare Differenz + Spiegelsymmetrie ⟹ keine nichtnullige ungerade Richtung) ist nicht formalisiert; nur der Kern „ungerade ⟹ null“ liegt vor.
   - Lean-Bezug: `CarmenCore.odd_scalar_selection_zero` (PART)
+- **D075-C155** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Eine gewöhnliche differenzierbare Abbildung zweier unabhängiger Parameter hat lokal höchstens Rang zwei (das Differential ist eine lineare Abbildung mit zwei Argumenten).
+  - Lücke: Der Anschluss an die Manuskriptobjekte (Differential einer differenzierbaren Abbildung zweier Parameter, lokaler Rang) fehlt; Lean fuehrt nur die 3x3-Determinantenidentitaet fuer zwei Koordinatenspalten.
+  - Lean-Bezug: `CarmenCore.two_coordinate_det_zero` (PART)
 - **D075-C158** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die dimensionslose Zahl N ersetzt nicht die Federkonstante K in der elastischen Energie K·N·s²/2 (die Energieskala bleibt unbestimmt).
   - Lücke: Die Behauptung „N ersetzt K nicht“ ist nicht als eigener Lean-Satz geführt; vorhanden sind Skalierungslemma und Instanzbeispiel.
   - Lean-Bezug: `CarmenCore.elastic_energy_scale` (PART); `CarmenCore.elastic_mass_calibration_free` (PART)
-- **D075-C165** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): In erster Ordnung gilt für P=τ_+τ_-/T_0²: dlog P = dτ_+/τ_+ + dτ_-/τ_- - 2·dT_0/T_0.
+- **D075-C165** (THEOREM, OPEN, NOT_FORMALIZED): In erster Ordnung gilt für P=τ_+τ_-/T_0²: dlog P = dτ_+/τ_+ + dτ_-/τ_- - 2·dT_0/T_0.
   - Lücke: Die logarithmische Fehlerfortpflanzung ist in der Lean-Gruppe nicht formalisiert.
 
 ## D076 – V15 – Back to the Core, paper.tex (50)

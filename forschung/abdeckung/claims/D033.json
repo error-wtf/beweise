@@ -1,0 +1,1265 @@
+{
+ "schema_version": 1,
+ "einheit": "D033",
+ "titel": "Sagnac.pdf",
+ "quelle": {
+  "text": "/home/error/.local/share/ssz-abdeckung/2026-12-10/texte/pdf/D033__Sagnac.pdf.txt",
+  "sha256": "e832ab96e305828f285552f86e9ea74b7d46a318f4edebfb7f961daf7dcafc66"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T20:37:34Z",
+  "bemerkung": "PDF (8 Seiten) zusaetzlich fuer die Mathematik im Satzbild ausgewertet. Alle vier Lean-Quelltexte der Gruppe SSZ-Verwandt vollstaendig gelesen (FLRWLapseEquivalence.lean, RadialSchrodingerTransform.lean, FrequencyLoopNoGo.lean, RindlerFrequencyCounterexample.lean); kein Satz der Gruppe hat Bezug zu dieser Einheit, alle beweisfaehigen Eintraege daher NOT_FORMALIZED mit leerer lean-Liste. Der Auftrag nannte den zusammengezogenen Pfad ssz-abdeckung-2026-12-10; vorhanden ist der Arbeitsbereich ssz-abdeckung/2026-12-10."
+ },
+ "claims": [
+  {
+   "id": "D033-C001",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 7,
+    "zeile_bis": 14,
+    "marke": "Abstract"
+   },
+   "zitat": "Instead of starting from holonomy or synchronization arguments, the travel times of the co- and counter-propagating beams are reconstructed as geometric series. Their limits reproduce the standard Sagnac time delay and its continuous loop-integral form.",
+   "aussage": "Zusammenfassung: Die Laufzeiten der mit- und gegenlaufenden Strahlen werden als geometrische Reihen rekonstruiert; ihre Grenzwerte reproduzieren die Standard-Sagnac-Laufzeitdifferenz und ihre kontinuierliche Schleifenintegralform; das Zig-Zag-Muster sei Konvergenzmuster der Iteration, keine physikalische Schwingung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Zusammenfassender Deutungs- und Programmsatz des Abstracts ohne eigene Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die behauptete Reproduktion des Standard-Sagnac-Resultats (4AΩ/c² in fuehrender Ordnung) traegt das Manuskript in den Abschnitten 1-3 aus; vertraeglich mit dem etablierten Sagnac-Resultat.",
+   "seite": 1
+  },
+  {
+   "id": "D033-C002",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 22,
+    "zeile_bis": 25,
+    "marke": "Abschnitt 1, Modellrahmen"
+   },
+   "zitat": "Consider a light signal propagating along a path of length L, while the receiver moves with speed v. All quantities in the following derivation are initially defined in the non-rotating inertial axle frame. 𝐿 denotes the circular path length measured in that frame, 𝑣 is the tangential speed of the moving detector in that frame, and 𝑡 ± denote coordinate return times in that frame.",
+   "aussage": "Modellrahmen: Ein Lichtsignal laeuft entlang eines Wegs der Laenge L, der Empfaenger bewegt sich mit Geschwindigkeit v; alle Groessen sind zunaechst im nicht-rotierenden Inertial-Achssystem definiert (L dort gemessene Umfangslaenge, v dort tangentiale Geschwindigkeit, t± dort Koordinaten-Ruecklaufzeiten).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Physikalische Rahmenannahme des Modells, keine beweisfaehige mathematische Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die etablierte Referenzkonfiguration des Sagnac-Experiments: rotierende Anordnung, Analyse im Inertialsystem der stationaeren Achse (flache Raumzeit).",
+   "seite": 1,
+   "voraussetzungen": [
+    "nicht-rotierendes Inertial-Achssystem als Bezugsrahmen",
+    "Lichtpfad der Laenge L",
+    "Empfaengergeschwindigkeit v"
+   ]
+  },
+  {
+   "id": "D033-C003",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 41,
+    "marke": "Abschnitt 1, iterative Reihe (mitlaufend)"
+   },
+   "zitat": "For the co-rotating direction, the receiver moves away during the light travel time. A first estimate is: 𝐿 𝑡0 = 𝑐 But during this time the receiver has moved an additional distance: 𝐿 𝑣 · 𝑡0 = 𝑣 · 𝑐 So the light must cover an extra distance. This produces a correction proportional to v/c. Repeating the same argument gives: 𝐿 𝑣 𝑣 2 𝑣 3 𝑡+ = · [1 + + ( ) + ( ) + . .. 𝑐 𝑐 𝑐 𝑐",
+   "aussage": "Behauptung: Fuer die mitlaufende Richtung liefern erste Schaetzung t0 = L/c, Zusatzweg v·t0 = v·L/c des Empfaengers und die Wiederholung des Arguments die geometrische Reihe t+ = (L/c)·[1 + v/c + (v/c)² + (v/c)³ + …]; jede Iterationsstufe trage einen Korrekturterm proportional zu v/c bei.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Das Manuskript fuehrt nur die erste Iteration vollstaendig vor (t0 = L/c, Zusatzweg v·L/c) und behauptet mit 'Repeating the same argument gives' die volle Reihe. Der Induktionsschritt (das Residuum wird in jeder Stufe exakt um den Faktor v/c multipliziert) wird nicht ausgefuehrt; der Lesende muesste die Rekursion selbst finden.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Geometrische Zerlegung der klassischen Schliesskinematik; vertraeglich mit der etablierten Sagnac-Analyse im Inertialsystem.",
+   "seite": 1,
+   "gleichung": "t+ = (L/c)·Σ_{n≥0} (v/c)^n",
+   "haengt_ab": [
+    "D033-C002"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C004",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 42,
+    "zeile_bis": 52,
+    "marke": "Abschnitt 1, Summation der mitlaufenden Reihe"
+   },
+   "zitat": "Since v < c, this geometric series converges: 𝐿 1 𝑡+ = · 𝑐 1 − 𝑣 𝑐 and therefore: 𝐿 𝑡+ = 𝑐−𝑣",
+   "aussage": "Behauptung: Fuer v < c konvergiert die Reihe, und es gilt t+ = (L/c)·1/(1 − v/c), daher t+ = L/(c−v).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die geschlossene Form steht auf der nur behaupteten Reihendarstellung D033-C003; die Summation der geometrischen Reihe (Standardformel) und die Umstellung zu L/(c−v) sind unmittelbare Buchfuehrung. Die Bedingung v < c wird genannt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die Koordinaten-Ruecklaufzeit des etablierten Referenzmodells: Licht schliesst den mit v mitlaufenden Empfaenger im Inertialsystem mit Relativgeschwindigkeit c−v.",
+   "seite": 1,
+   "gleichung": "t+ = L/(c−v)",
+   "voraussetzungen": [
+    "v < c"
+   ],
+   "haengt_ab": [
+    "D033-C003"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C005",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 54,
+    "zeile_bis": 63,
+    "marke": "Abschnitt 1, alternierende Reihe (gegenlaufend)"
+   },
+   "zitat": "For the counter-propagating direction, the receiver moves toward the light signal. The first estimate 𝑐 is therefore too large. The first correction subtracts the distance the receiver has moved toward the light. But this subtraction slightly overcorrects, so the next term must be added back, and so on. This gives the alternating correction series: 1 𝐿 𝑣 𝑣 2 𝑣 3 𝑡− = · [1 − + ( ) − ( ) + . . . ] 𝑐 𝑐 𝑐 𝑐",
+   "aussage": "Behauptung: Fuer die gegenlaufende Richtung ist die erste Schaetzung zu gross; die Korrektur subtrahiert, ueberkompensiert leicht, der naechste Term wird zurueckaddiert usw.; dies liefert die alternierende Reihe t− = (L/c)·[1 − v/c + (v/c)² − (v/c)³ + …].",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Nur qualitative Beschreibung der alternierenden Korrektur ('subtracts … overcorrects … added back, and so on'); keine ausgefuehrte Rekursion oder Induktion fuer die Glieder 1 − β + β² − β³ − …. Der Mustererzeugungsschritt fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Alternierende geometrische Zerlegung; vertraeglich mit der etablierten Sagnac-Kinetik im Inertialsystem.",
+   "seite": 1,
+   "gleichung": "t− = (L/c)·Σ_{n≥0} (−v/c)^n",
+   "haengt_ab": [
+    "D033-C002"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C006",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 64,
+    "zeile_bis": 72,
+    "marke": "Abschnitt 1, Summation der gegenlaufenden Reihe"
+   },
+   "zitat": "This converges to: 𝐿 1 𝑡− = · 𝑐 1 + 𝑣 𝑐 and therefore: 𝐿 𝑡− = 𝑐+𝑣",
+   "aussage": "Behauptung: Die alternierende Reihe konvergiert zu t− = (L/c)·1/(1 + v/c), daher t− = L/(c+v).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Steht auf der nur behaupteten alternierenden Reihendarstellung D033-C005; Summation (geometrische Reihe mit |β|<1) und Umstellung sind Buchfuehrung. Die Konvergenzbedingung wird erst in Abschnitt 5 benannt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die Koordinaten-Ruecklaufzeit des etablierten Referenzmodells: Schliessgeschwindigkeit c+v gegen den zukommenden Empfaenger.",
+   "seite": 2,
+   "gleichung": "t− = L/(c+v)",
+   "haengt_ab": [
+    "D033-C005"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 77,
+    "zeile_bis": 87,
+    "marke": "Abschnitt 1, Laufzeitdifferenz"
+   },
+   "zitat": "Thus the return time difference is: 𝛥𝑡𝑎𝑥𝑙𝑒 = 𝑡+ − 𝑡− 𝐿 𝐿 𝛥𝑡𝑎𝑥𝑙𝑒 = − 𝑐−𝑣 𝑐+𝑣 2𝐿𝑣 2𝐿𝑣 𝛥𝑡𝑎𝑥𝑙𝑒 = ≈ 2 𝑐2 − 𝑣2 𝑐",
+   "aussage": "Behauptung: Δt_axle = t+ − t− = L/(c−v) − L/(c+v) = 2Lv/(c²−v²) ≈ 2Lv/c² (Naeherung fuer kleines v/c).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die Verkettung steht auf den bedingten geschlossenen Formen D033-C004/C006; die Bruchrechnung zu 2Lv/(c²−v²) ist unmittelbare Buchfuehrung. Die Naeherung ≈ 2Lv/c² vernachlaessigt v² gegen c² ohne Restglied bzw. Fehlerabschaetzung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die Koordinaten-Ruecklaufzeitdifferenz des etablierten Referenzmodells; fuehrende Ordnung 2Lv/c² geht in das Standard-Sagnac-Resultat ein.",
+   "seite": 2,
+   "gleichung": "Δt_axle = 2Lv/(c²−v²) ≈ 2Lv/c²",
+   "haengt_ab": [
+    "D033-C004",
+    "D033-C006"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C008",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 88,
+    "zeile_bis": 99,
+    "marke": "Abschnitt 1, Kreisfall"
+   },
+   "zitat": "For a circular path with: 𝐿 = 2𝜋𝑅 𝑣 = 𝛺𝑅 𝐴 = 𝜋𝑅 2 this becomes: 4𝐴𝛺 𝛥𝑡𝑎𝑥𝑙𝑒 = 𝑐 − 𝑣2 2",
+   "aussage": "Behauptung: Fuer kreisfoermigen Weg mit L = 2πR, v = ΩR, A = πR² wird daraus Δt_axle = 4AΩ/(c²−v²).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Einsetzen von L = 2πR und v = ΩR in D033-C007; die Substitution ist unmittelbare Buchfuehrung, steht aber auf der bedingten Formel.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Exakte Kreisform des etablierten Referenzmodells (4AΩ/(c²−v²) = (4AΩ/c²)γ²).",
+   "seite": 2,
+   "gleichung": "Δt_axle = 4AΩ/(c²−v²)",
+   "voraussetzungen": [
+    "L = 2πR",
+    "v = ΩR",
+    "A = πR²"
+   ],
+   "haengt_ab": [
+    "D033-C007"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C009",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 104,
+    "zeile_bis": 108,
+    "marke": "Abschnitt 1, kleines v/c"
+   },
+   "zitat": "and for v much smaller than c: 4𝐴𝛺 𝛥𝑡𝑎𝑥𝑙𝑒 ≈ 𝑐2 This is the usual Sagnac result in the small-v/c limit.",
+   "aussage": "Behauptung: Fuer v viel kleiner als c gilt Δt_axle ≈ 4AΩ/c²; dies sei das uebliche Sagnac-Resultat im Grenzfall kleinen v/c.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Vernachlaessigung von v² gegen c² in D033-C008 unter v ≪ c (Buchfuehrung); steht auf der bedingten Kette. Kein Restglied angegeben.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau das etablierte Standard-Sagnac-Resultat Δt = 4AΩ/c².",
+   "seite": 2,
+   "gleichung": "Δt_axle ≈ 4AΩ/c² (β ≪ 1)",
+   "voraussetzungen": [
+    "v ≪ c"
+   ],
+   "haengt_ab": [
+    "D033-C008"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C010",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 112,
+    "zeile_bis": 116,
+    "marke": "Abschnitt 1, Deutung des Zig-Zag"
+   },
+   "zitat": "The successive correction terms form a damped zig-zag convergence pattern when displayed graphically. This pattern is not a physical oscillation of light: the light does not move back and forth, nor does it locally slow down or accelerate. The rotation of the platform generates the nonzero return- time asymmetry, while the zig-zag form belongs only to the iterative mathematical reconstruction of that asymmetry.",
+   "aussage": "Deutungssatz: Die Korrekturterme bilden grafisch ein gedaempftes Zig-Zag-Konvergenzmuster; dieses ist keine physikalische Schwingung des Lichts (kein Hin- und Her, kein lokales Abbremsen oder Beschleunigen); die Plattformrotation erzeugt die Laufzeitasymmetrie, die Zig-Zag-Form gehoert nur zur iterativen Rekonstruktion.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungs- und Abgrenzungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der SR: Licht breitet sich im Vakuum lokal mit konstantem c aus; die Asymmetrie ist kinematisch (etablierte Sagnac-Theorie).",
+   "seite": 2
+  },
+  {
+   "id": "D033-C011",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 124,
+    "zeile_bis": 128,
+    "marke": "Abschnitt 2, Aequivalenz der Beschreibungen"
+   },
+   "zitat": "The loop-integral description and the iterative correction-series description are two equivalent decompositions of the same continuous return time. In the loop-integral representation, one integrates once around the fixed ring while accounting for the moving closure point through the relative closing speed c∓v. In the correction-series representation, one reconstructs the same return time through successive signed residual-distance corrections generated by the motion of the detector.",
+   "aussage": "Behauptung: Schleifenintegralbeschreibung und iterative Korrekturreihenbeschreibung sind zwei aequivalente Zerlegungen derselben kontinuierlichen Ruecklaufzeit; im Integralbild wird einmal um den festen Ring mit relativer Schliessgeschwindigkeit c∓v integriert, im Reihenbild ueber sukzessive vorzeichenbehaftete Residuen rekonstruiert.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die behauptete Aequivalenz wird erst durch die angezeigten Identitaeten D033-C012/C013 getragen, die auf der unbewiesenen geometrischen Reihe beruhen; eine eigene Aequivalenzherleitung fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 3,
+   "haengt_ab": [
+    "D033-C012",
+    "D033-C013"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C012",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 132,
+    "zeile_bis": 140,
+    "marke": "Abschnitt 2, Schleifenintegral (mitlaufend)"
+   },
+   "zitat": "The iterative geometric correction series: The continuous problem is broken down into many small correction steps. Each individual step is just a partial contribution, or a residual error. The continuous description: When the limit is taken, the individual successive correction terms lose their independent significance. They merge into a single aggregate value, the return time difference. 𝑁 1 𝐿 𝐿 𝑣 𝑛 ∮ 𝑑𝑠 = = lim ∑ ∙ ( ) 𝑐−𝑣 𝑐 − 𝑣 𝑁→∞ 𝑐 𝑐 𝑛=0",
+   "aussage": "Behauptung: Das kontinuierliche Problem wird in kleine Korrekturschritte zerlegt (partielle Beitraege bzw. Residuen); im Grenzfall verschmelzen die Terme zum Gesamtwert; es gilt ∮ ds/(c−v) = L/(c−v) = lim_{N→∞} Σ_{n=0}^N (L/c)·(v/c)^n.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: ∮ ds/(c−v) = L/(c−v) bei konstantem v ist Buchfuehrung (∮ds = L); die Gleichsetzung mit dem Reihenlimit steht auf der unbewiesenen geometrischen Reihe D033-C003.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Das Schleifenintegral mit Schliessgeschwindigkeit c∓v ist die etablierte kontinuierliche Form der mitlaufenden Ruecklaufzeit.",
+   "seite": 3,
+   "gleichung": "∮ ds/(c−v) = L/(c−v) = lim Σ (L/c)(v/c)^n",
+   "haengt_ab": [
+    "D033-C003"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C013",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 141,
+    "zeile_bis": 145,
+    "marke": "Abschnitt 2, Schleifenintegral (Differenz)"
+   },
+   "zitat": "𝑁 1 1 2𝐿𝑣 𝐿 𝑣 𝑛 𝑣 𝑛 𝛥𝑡 = ∮ [ − ] 𝑑𝑠 = 2 = lim ∑ ∙ [( ) − (− ) ] 𝑐−𝑣 𝑐+𝑣 𝑐 − 𝑣 2 𝑁→∞ 𝑐 𝑐 𝑐 𝑛=0",
+   "aussage": "Behauptung (angezeigte Identitaet): Δt = ∮[1/(c−v) − 1/(c+v)] ds = 2Lv/(c²−v²) = lim_{N→∞} Σ_{n=0}^N (L/c)·[(v/c)^n − (−v/c)^n].",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die Integralform mit konstanten Integranden ergibt 2Lv/(c²−v²) durch Buchfuehrung (∮ds = L); die Gleichsetzung mit dem Differenzreihenlimit steht auf den unbewiesenen Reihen D033-C003/C005.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die kontinuierliche Form der Koordinaten-Ruecklaufzeitdifferenz des etablierten Referenzmodells.",
+   "seite": 3,
+   "gleichung": "Δt = ∮[1/(c−v) − 1/(c+v)]ds = 2Lv/(c²−v²) = lim Σ (L/c)[β^n − (−β)^n]",
+   "haengt_ab": [
+    "D033-C003",
+    "D033-C005"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C014",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 148,
+    "zeile_bis": 149,
+    "marke": "Abschnitt 2, Reihenidentifikation"
+   },
+   "zitat": "The geometric correction series is the β-series expansion of the continuous loop-integral integrand, evaluated around the closed path for constant β.",
+   "aussage": "Behauptung: Die geometrische Korrekturreihe ist die β-Reihenentwicklung des Integranden des kontinuierlichen Schleifenintegrals, ausgewertet entlang des geschlossenen Pfads bei konstantem β.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Identifikation wird behauptet, nicht hergeleitet; sie setzt die unbewiesenen Reihen (D033-C003/C005) und die Taylor-Entwicklung von 1/(c∓v) um β = 0 (geometrische Reihe) als zusammenfallend voraus. Der Beleg, dass die iterative Reihe mit der Potenzreihenentwicklung des Integranden identisch ist, fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 3,
+   "haengt_ab": [
+    "D033-C003",
+    "D033-C005"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C015",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 149,
+    "zeile_bis": 151,
+    "marke": "Abschnitt 2, Deutung der Schwingung"
+   },
+   "zitat": "The observed mathematical oscillation does not represent a physical property of the light itself, which propagates at a constant speed c, but rather reconstructs the geometry-dependent return-time asymmetry.",
+   "aussage": "Deutungssatz: Das beobachtete mathematische Schwingen stellt keine physikalische Eigenschaft des Lichts dar, das sich mit konstanter Geschwindigkeit c ausbreitet, sondern rekonstruiert die geometrieabhaengige Ruecklaufzeitasymmetrie.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der SR: konstante Lichtgeschwindigkeit c im Vakuum; Sagnac-Asymmetrie ist kinematisch.",
+   "seite": 3
+  },
+  {
+   "id": "D033-C016",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 151,
+    "zeile_bis": 153,
+    "marke": "Abschnitt 2, β→−β-Beziehung"
+   },
+   "zitat": "The two propagation directions generate correction series related by the substitution β→−β. Their difference isolates the odd, direction-dependent component that constitutes the Sagnac return-time asymmetry.",
+   "aussage": "Behauptung: Die beiden Laufrichtungen erzeugen Korrekturreihen, die durch die Substitution β→−β auseinander hervorgehen; ihre Differenz isoliert die ungerade, richtungsabhaengige Komponente, welche die Sagnac-Ruecklaufzeitasymmetrie ausmacht.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die Substitutionsbeziehung ist an den Reihenformen (Σβ^n und Σ(−β)^n) unmittelbar ablesbar, steht aber auf den unbewiesenen Reihendarstellungen D033-C003/C005.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 3,
+   "haengt_ab": [
+    "D033-C003",
+    "D033-C005"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C017",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 155,
+    "zeile_bis": 158,
+    "marke": "Abschnitt 2, Ausschluss Holonomie"
+   },
+   "zitat": "Therefore, no holonomy-based mechanism is required to derive the observed Sagnac return-time difference. The correction series represents the kinematic reconstruction of the return-time asymmetry generated by the moving closure point. A separate synchronization-gap description may be introduced additionally, but it is not the mechanism represented by this series.",
+   "aussage": "Ausschluss-/Deutungssatz: Fuer die Herleitung der beobachteten Sagnac-Ruecklaufzeitdifferenz ist kein holonomiebasierter Mechanismus erforderlich; die Korrekturreihe sei die kinematische Rekonstruktion der durch den bewegten Schliesspunkt erzeugten Asymmetrie; eine separate Synchronisationsluecken-Beschreibung sei zusaetzlich moeglich, aber nicht der durch die Reihe dargestellte Mechanismus.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzender Deutungssatz; die Stuetzung laeuft ueber die (bedingten) Formelketten, keine eigene mathematische Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der etablierten SR-Behandlung des Sagnac-Effekts, die den Effekt kinematisch im Inertialsystem erklaert und keine Holonomie-Formulierung benoetigt.",
+   "seite": 3
+  },
+  {
+   "id": "D033-C018",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 162,
+    "zeile_bis": 166,
+    "marke": "Abschnitt 2, Definitionen β und T0"
+   },
+   "zitat": "Defining v L 𝛽 = c , 𝑇0 = c",
+   "aussage": "Definition: β = v/c und T0 = L/c.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition, keines Beweises beduerftig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 3,
+   "gleichung": "β = v/c, T0 = L/c",
+   "luecke": "β und T0 sind in Lean (Gruppe SSZ-Verwandt) nicht definiert; eine Formalisierung wuerde beide als reelle Groessen mit 0 < c, 0 < L definieren."
+  },
+  {
+   "id": "D033-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 169,
+    "zeile_bis": 178,
+    "marke": "Abschnitt 2, gerichtete Reihen mit T0"
+   },
+   "zitat": "The two directed return-time series may be written as 𝑡+ = 𝑇0 ∑∞ n=0 𝛽 , 𝑛 𝑡- = 𝑇0 ∑∞ n=0(-𝛽) 𝑛",
+   "aussage": "Behauptung: Die beiden gerichteten Ruecklaufzeitreihen lassen sich schreiben als t+ = T0·Σ_{n=0}^∞ β^n und t− = T0·Σ_{n=0}^∞ (−β)^n.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Restatement der Reihen aus D033-C003/C005 mit T0 = L/c (Substitution, Buchfuehrung); steht auf den unbewiesenen Reihendarstellungen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Reihenform der etablierten Koordinaten-Ruecklaufzeiten; vertraeglich mit dem Referenzmodell.",
+   "seite": 3,
+   "gleichung": "t± = T0·Σ (±β)^n",
+   "haengt_ab": [
+    "D033-C003",
+    "D033-C005"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 183,
+    "zeile_bis": 185,
+    "marke": "Abschnitt 2, Summe (gerade Komponente)"
+   },
+   "zitat": "Their sum isolates the even, direction-independent contribution: 𝑡+ + 𝑡− = 2𝑇0 (1 + 𝛽 2 + 𝛽 4 +. . . )",
+   "aussage": "Behauptung: Die Summe isoliert den geraden, richtungsunabhaengigen Beitrag: t+ + t− = 2T0·(1 + β² + β⁴ + …).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Gliedweises Addieren der beiden Reihen aus D033-C019 mit Ausfall der ungeraden Terme ist Buchfuehrung; steht auf den bedingten Reihen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 3,
+   "gleichung": "t+ + t− = 2T0·Σ β^{2n}",
+   "haengt_ab": [
+    "D033-C019"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C021",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 186,
+    "zeile_bis": 188,
+    "marke": "Abschnitt 2, Differenz (ungerade Komponente)"
+   },
+   "zitat": "whereas their difference isolates the odd, direction-dependent Sagnac contribution: 𝑡+ − 𝑡− = 2𝑇0 (𝛽 + 𝛽 3 + 𝛽 5 +. . . )",
+   "aussage": "Behauptung: Die Differenz isoliert den ungeraden, richtungsabhaengigen Sagnac-Beitrag: t+ − t− = 2T0·(β + β³ + β⁵ + …).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Gliedweises Subtrahieren der Reihen aus D033-C019 (Ausfall der geraden Terme) ist Buchfuehrung; steht auf den bedingten Reihen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 3,
+   "gleichung": "t+ − t− = 2T0·Σ β^{2n+1}",
+   "haengt_ab": [
+    "D033-C019"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C022",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 192,
+    "zeile_bis": 197,
+    "marke": "Abschnitt 2, normalisierte Asymmetrie"
+   },
+   "zitat": "Consequently, the normalised return-time asymmetry is exactly 𝑡+ − 𝑡− v =𝛽= 𝑡+ + 𝑡− c",
+   "aussage": "Behauptung: Die normalisierte Ruecklaufzeitasymmetrie ist exakt (t+ − t−)/(t+ + t−) = β = v/c.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Aus D033-C020/C021 durch Ausklammern von β (β+β³+… = β(1+β²+β⁴+…)) und Kuerzen des gemeinsamen konvergenten Faktors; unmittelbare Buchfuehrung auf der bedingten Kette. Konvergenz braucht |β| < 1 (erst in Abschnitt 5 benannt).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die exakte Normalisierung (t+−t−)/(t++t−) = v/c ist mit der etablierten Koordinatenkinematik des Referenzmodells vertraeglich.",
+   "seite": 4,
+   "gleichung": "(t+ − t−)/(t+ + t−) = β = v/c",
+   "voraussetzungen": [
+    "|β| < 1 (Konvergenz)"
+   ],
+   "haengt_ab": [
+    "D033-C020",
+    "D033-C021"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C023",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 199,
+    "zeile_bis": 200,
+    "marke": "Abschnitt 2, Deutung gerade/ungerade"
+   },
+   "zitat": "Thus the directed Sagnac signal is the odd component of two return-time series related by direction reversal, while the even component is shared by both directions.",
+   "aussage": "Deutungssatz: Das gerichtete Sagnac-Signal ist die ungerade Komponente zweier durch Richtungsvertauschung zusammenhaengender Ruecklaufzeitreihen, waehrend die gerade Komponente beiden Richtungen gemeinsam ist.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungssatz, Restatement der Struktur aus D033-C020/C021.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der Standardzerlegung der Asymmetrie in einen richtungsabhaengigen Anteil; etablierte Sagnac-Theorie.",
+   "seite": 4
+  },
+  {
+   "id": "D033-C024",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 208,
+    "zeile_bis": 215,
+    "marke": "Abschnitt 3, Rahmendefinitionen"
+   },
+   "zitat": "The geometric correction-series derivation above is formulated in the non-rotating inertial axle frame. In this frame, the circular optical path has circumference L = 2𝜋R the detector moves tangentially with speed v ΩR 𝑣 = Ω𝑅 , 𝛽= = c c",
+   "aussage": "Definition/Restatement: Die Herleitung ist im nicht-rotierenden Inertial-Achssystem formuliert; dort gilt L = 2πR, v = ΩR und β = v/c = ΩR/c.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition/Rahmensetzung, keines Beweises beduerftig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 4,
+   "gleichung": "L = 2πR, v = ΩR, β = ΩR/c",
+   "luecke": "Die Groessen sind in Lean (Gruppe SSZ-Verwandt) nicht als Objekte definiert."
+  },
+  {
+   "id": "D033-C025",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 220,
+    "zeile_bis": 224,
+    "marke": "Abschnitt 3, Koordinatenlaufzeiten"
+   },
+   "zitat": "and the two directed return times are coordinate times of the axle frame: 𝐿 𝐿 𝑡+ = 𝑐−𝑣 , 𝑡- = 𝑐+𝑣",
+   "aussage": "Behauptung: Die beiden gerichteten Ruecklaufzeiten sind Koordinatenzeiten des Achssystems: t+ = L/(c−v), t− = L/(c+v).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Restatement der bedingten geschlossenen Formen D033-C004/C006 mit der (neuen) Einordnung als Koordinatenzeiten des Achssystems; keine neue Herleitung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die Koordinatenlaufzeiten des etablierten Referenzmodells (Inertialsystem-Analyse des Sagnac-Aufbaus).",
+   "seite": 4,
+   "gleichung": "t+ = L/(c−v), t− = L/(c+v)",
+   "haengt_ab": [
+    "D033-C004",
+    "D033-C006"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C026",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 228,
+    "zeile_bis": 232,
+    "marke": "Abschnitt 3, Differenz (Restatement, Schreibfehler 'axel')"
+   },
+   "zitat": "Their difference is therefore 2𝐿𝑣 𝛥𝑡𝑎xel = 𝑡+ − 𝑡− = 𝑐 − 𝑣2 2",
+   "aussage": "Behauptung (Restatement): Δt_axel = t+ − t− = 2Lv/(c²−v²). Schreibweise im Manuskript hier 'Δt_axel', sonst 'Δt_axle'.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Bruchrechnung aus D033-C025 ist Buchfuehrung; steht auf der bedingten Kette.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Koordinaten-Ruecklaufzeitdifferenz des etablierten Referenzmodells.",
+   "seite": 4,
+   "gleichung": "Δt_axle = 2Lv/(c²−v²)",
+   "haengt_ab": [
+    "D033-C025"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C027",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 237,
+    "zeile_bis": 241,
+    "marke": "Abschnitt 3, Kreisform"
+   },
+   "zitat": "For a circular path with 𝐿 = 2𝜋𝑅, 𝐴 = 𝜋𝑅2 , 𝑣 = Ω𝑅, this becomes 4𝐴Ω Δ𝑡axle = 𝑐 2 − Ω2 𝑅2",
+   "aussage": "Behauptung: Fuer L = 2πR, A = πR², v = ΩR wird daraus Δt_axle = 4AΩ/(c²−Ω²R²).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Substitution in D033-C026, unmittelbare Buchfuehrung auf der bedingten Kette.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Exakte Kreisform des etablierten Referenzmodells.",
+   "seite": 4,
+   "gleichung": "Δt_axle = 4AΩ/(c²−Ω²R²)",
+   "haengt_ab": [
+    "D033-C026"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 243,
+    "zeile_bis": 254,
+    "marke": "Abschnitt 3, Umformung mit β"
+   },
+   "zitat": "Introducing the dimensionless parameter 𝑣 𝛽= 𝑐 the same expression can be written as 4𝐴Ω 1 Δ𝑡axle = 𝑐 2 1 − 𝛽2",
+   "aussage": "Behauptung: Mit dem dimensionslosen Parameter β = v/c laesst sich derselbe Ausdruck schreiben als Δt_axle = (4AΩ/c²)·1/(1−β²).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: c²−v² = c²(1−β²) ist unmittelbare Buchfuehrung; steht auf der bedingten Kreisform D033-C027.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 4,
+   "gleichung": "Δt_axle = (4AΩ/c²)/(1−β²)",
+   "haengt_ab": [
+    "D033-C027"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C029",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 260,
+    "zeile_bis": 264,
+    "marke": "Abschnitt 3, Reihenidentitaet 1/(1−β²) = γ²"
+   },
+   "zitat": "Since 1 = 1 + 𝛽2 + 𝛽4 + 𝛽6 + ⋯ = 𝛾 2 1 − 𝛽2",
+   "aussage": "Behauptung (mit 'Since' als bekannt vorausgesetzt): 1/(1−β²) = 1 + β² + β⁴ + β⁶ + ⋯ = γ².",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Identitaet wird ohne Herleitung benutzt; die geometrische Reihe mit Verhaeltnis β² (Konvergenz |β|<1) wird im Manuskript weder bewiesen noch ihre Summation ausgefuehrt. Der Lesende muesste die Summation selbst beibringen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 5,
+   "gleichung": "1/(1−β²) = Σ β^{2n} = γ²",
+   "voraussetzungen": [
+    "|β| < 1 (Konvergenz)"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C030",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 260,
+    "zeile_bis": 271,
+    "marke": "Abschnitt 3, Definition des Lorentzfaktors γ"
+   },
+   "zitat": "Since 1 = 1 + 𝛽2 + 𝛽4 + 𝛽6 + ⋯ = 𝛾 2 1 − 𝛽2 with 1 𝛾= √1 − 𝛽 2",
+   "aussage": "Definition (im selben Zug wie die Reihenidentitaet): γ = 1/√(1−β²), und 1/(1−β²) = γ².",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition des Lorentzfaktors; keines Beweises beduerftig. Die angehaengte Identitaet 1/(1−β²) = γ² folgt unmittelbar aus der Definition (Buchfuehrung); die Reihenform ist als D033-C029 offen gefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 5,
+   "gleichung": "γ = (1−β²)^(−1/2)",
+   "luecke": "γ ist in Lean (Gruppe SSZ-Verwandt) nicht definiert; eine Formalisierung wuerde γ als reelle Funktion von β mit 1 − β² > 0 definieren."
+  },
+  {
+   "id": "D033-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 276,
+    "zeile_bis": 280,
+    "marke": "Abschnitt 3, γ²-Form des Achssystem-Resultats"
+   },
+   "zitat": "the geometric correction-series result may equivalently be written as 4𝐴Ω 4𝐴Ω Δ𝑡axle = (1 + 𝛽 2 + 𝛽 4 + 𝛽 6 + ⋯ ) = 2 𝛾 2 . 𝑐2 𝑐",
+   "aussage": "Behauptung: Das geometrische Korrekturreihen-Resultat laesst sich aequivalent schreiben als Δt_axle = (4AΩ/c²)·(1 + β² + β⁴ + β⁶ + ⋯) = (4AΩ/c²)·γ².",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Verkettung der Umformung D033-C028 mit der offen gefuehrten Reihenidentitaet D033-C029 und der Definition D033-C030; die Ersetzung der Reihe durch γ² ist Buchfuehrung auf offenen Voraussetzungen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "(4AΩ/c²)γ² ist die exakte Koordinatenform des etablierten Referenzmodells (4AΩ/(c²−v²)).",
+   "seite": 5,
+   "gleichung": "Δt_axle = (4AΩ/c²)·γ²",
+   "voraussetzungen": [
+    "|β| < 1 (Konvergenz der Reihe)"
+   ],
+   "haengt_ab": [
+    "D033-C028",
+    "D033-C029",
+    "D033-C030"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C032",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 284,
+    "zeile_bis": 286,
+    "marke": "Abschnitt 3, Abgrenzung Koordinate/Eigenzeit"
+   },
+   "zitat": "This expression is the return-time difference expressed in the coordinate time of the non-rotating inertial axle frame. It must not be confused with the proper-time difference registered by the detector mounted on the rotating platform.",
+   "aussage": "Abgrenzungssatz: Der Ausdruck ist die Ruecklaufzeitdifferenz in Koordinatenzeit des nicht-rotierenden Inertial-Achssystems; er darf nicht mit der Eigenzeitdifferenz verwechselt werden, die der auf der rotierenden Plattform montierte Detektor registriert.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzender Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der SR-Unterscheidung Koordinatenzeit/Eigenzeit des bewegten Detektors (etablierte Referenzsicht).",
+   "seite": 5
+  },
+  {
+   "id": "D033-C033",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 288,
+    "zeile_bis": 294,
+    "marke": "Abschnitt 3, SR-Eingabe Eigenzeitbeziehung"
+   },
+   "zitat": "The two counter-propagating signals return to the worldline of the same moving detector at two distinct reception events. The clock carried by this detector measures proper time. The clock carried by this detector measures proper time. In flat spacetime, its proper time is related to the coordinate time of the axle frame by 𝑑𝑡axle 𝑑𝜏det = 𝑑𝑡axle √1 − 𝛽 2 = 𝛾",
+   "aussage": "Annahme (SR-Eingabe): Die beiden gegenlaufenden Signale kehren auf der Weltlinie desselben bewegten Detektors bei zwei verschiedenen Empfangsereignissen zurueck; dessen Uhr misst Eigenzeit; in flacher Raumzeit gilt dτ_det = dt_axle·√(1−β²) = dt_axle/γ.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Physikalische Eingabe aus der speziellen Relativitaetstheorie (Zeitdilatation der bewegten Uhr); im Manuskript nicht hergeleitet, sondern als SR-Faktum gesetzt. Fuer die Achssystem-Resultate selbst (D033-C031) wird sie NICHT vorausgesetzt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die SR-Zeitdilatation fuer eine Uhr mit konstanter Geschwindigkeit v in flacher Raumzeit (dτ = dt·√(1−v²/c²)); fuer gleichfoermige Kreisbewegung die etablierte Uhr-Hypothese.",
+   "seite": 5,
+   "gleichung": "dτ_det = dt_axle·√(1−β²) = dt_axle/γ",
+   "voraussetzungen": [
+    "flache Raumzeit",
+    "konstantes β (gleichfoermige Bewegung)"
+   ]
+  },
+  {
+   "id": "D033-C034",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 296,
+    "zeile_bis": 299,
+    "marke": "Abschnitt 3, Eigenzeitdifferenz"
+   },
+   "zitat": "Therefore, the return-time difference recorded by the detector’s own clock is Δ𝜏det = Δ𝑡axle √1 − 𝛽 2",
+   "aussage": "Behauptung: Die von der Detektor-Eigenuhr registrierte Ruecklaufzeitdifferenz ist Δτ_det = Δt_axle·√(1−β²).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Folgt aus der SR-Eingabe D033-C033 durch Konstanz von β (Integration der konstanten Dilatationsrate, unmittelbare Buchfuehrung); steht auf der nicht bewiesenen Voraussetzung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Exakte Eigenzeitdifferenz zwischen den beiden Empfangsereignissen im flachraumzeitlichen Referenzmodell (SR).",
+   "seite": 5,
+   "gleichung": "Δτ_det = Δt_axle·√(1−β²)",
+   "haengt_ab": [
+    "D033-C033"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 301,
+    "zeile_bis": 305,
+    "marke": "Abschnitt 3, Produktform"
+   },
+   "zitat": "Substituting the geometric correction-series expression gives 4𝐴Ω Δ𝜏det = (1 + 𝛽 2 + 𝛽 4 + 𝛽 6 + ⋯ )√1 − 𝛽 2 𝑐2",
+   "aussage": "Behauptung: Einsetzen des Reihenausdrucks ergibt Δτ_det = (4AΩ/c²)·(1 + β² + β⁴ + β⁶ + ⋯)·√(1−β²).",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Substitution von D033-C031 in D033-C034; Buchfuehrung auf der bedingten Kette.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Exakte Produktform im flachraumzeitlichen Referenzmodell.",
+   "seite": 5,
+   "gleichung": "Δτ_det = (4AΩ/c²)·(Σβ^{2n})·√(1−β²)",
+   "haengt_ab": [
+    "D033-C031",
+    "D033-C034"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C036",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 307,
+    "zeile_bis": 314,
+    "marke": "Abschnitt 3, Deutung der Produktform"
+   },
+   "zitat": "This product form makes the separation of the two ingredients explicit. The geometric series reconstructs the Sagnac return-time asymmetry in the axle frame, while the factor 1 √1 − 𝛽 2 = 𝛾 converts that coordinate-time difference into the proper-time difference of the rotating detector.",
+   "aussage": "Deutungssatz: Die Produktform trennt die beiden Zutaten: die geometrische Reihe rekonstruiert die Sagnac-Asymmetrie im Achssystem, waehrend der Faktor √(1−β²) = 1/γ die Koordinatendifferenz in die Eigenzeitdifferenz des rotierenden Detektors umrechnet.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungssatz; die beilaeufige Gleichung √(1−β²) = 1/γ ist Buchfuehrung aus D033-C030.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der SR-Trennung kinematischer Asymmetrie und Zeitdilatation.",
+   "seite": 5
+  },
+  {
+   "id": "D033-C037",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 320,
+    "zeile_bis": 328,
+    "marke": "Abschnitt 3, Reduktion zu (4AΩ/c²)γ"
+   },
+   "zitat": "Using 𝛾 2 √1 − 𝛽 2 = 𝛾 the detector proper-time result reduces to 4𝐴Ω Δ𝜏det = 𝛾 𝑐2",
+   "aussage": "Behauptung: Mit γ²·√(1−β²) = γ reduziert sich das Eigenzeitresultat zu Δτ_det = (4AΩ/c²)·γ.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die Identitaet γ²√(1−β²) = γ ist unmittelbare Buchfuehrung aus der Definition D033-C030 (fuer 1−β² > 0); die Reduktion steht zudem auf der bedingten Kette D033-C035.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "(4AΩ/c²)γ ist die exakte Eigenzeitform im flachraumzeitlichen Referenzmodell.",
+   "seite": 6,
+   "gleichung": "Δτ_det = (4AΩ/c²)·γ",
+   "voraussetzungen": [
+    "1 − β² > 0"
+   ],
+   "haengt_ab": [
+    "D033-C035",
+    "D033-C030"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C038",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 330,
+    "zeile_bis": 335,
+    "marke": "Abschnitt 3, Taylor-Entwicklung"
+   },
+   "zitat": "The corresponding Taylor expansion is therefore 4𝐴Ω 1 3 5 6 Δ𝜏det = 2 [1 + 𝛽 2 + 𝛽 4 + 𝛽 +⋯] 𝑐 2 8 16",
+   "aussage": "Behauptung: Die zugehoerige Taylor-Entwicklung ist Δτ_det = (4AΩ/c²)·[1 + β²/2 + (3/8)β⁴ + (5/16)β⁶ + ⋯].",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Die Koeffizienten 1, 1/2, 3/8, 5/16 der Binomialreihe von γ = (1−β²)^(−1/2) werden genannt, nicht hergeleitet; weder die Entwicklung selbst noch Restglied/Konvergenzradius werden ausgefuehrt. Der Lesende muesste die Binomialreihenkoeffizienten selbst beibringen.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 6,
+   "gleichung": "Δτ_det = (4AΩ/c²)·[1 + β²/2 + 3β⁴/8 + 5β⁶/16 + ⋯]",
+   "voraussetzungen": [
+    "|β| < 1 (Konvergenzradius der Binomialreihe)"
+   ],
+   "haengt_ab": [
+    "D033-C037"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C039",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 338,
+    "zeile_bis": 340,
+    "marke": "Abschnitt 3, γ-linear statt γ³"
+   },
+   "zitat": "This series is proportional to 𝛾, not to 𝛾 3 . A dependence proportional to 𝛾 3 would arise only if the axle- frame coordinate-time result, which already contains the factor 𝛾 2 , were incorrectly multiplied by an additional Lorentz factor γ.",
+   "aussage": "Behauptung: Diese Reihe ist proportional zu γ, nicht zu γ³; eine γ³-Abhaengigkeit entstuende nur, wenn das Achssystem-Koordinatenresultat, das bereits den Faktor γ² enthaelt, unzulaessig zusaetzlich mit dem Lorentzfaktor γ multipliziert wuerde.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die γ-Proportionalitaet folgt aus D033-C037; das Kontrafaktische ueber γ³ (γ²·γ = γ³) ist Faktorbuchfuehrung. Steht auf der bedingten Kette.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Die γ-Linearitaet der Eigenzeitablesung ist genau das SR-Referenzresultat fuer die rotierende Uhr.",
+   "seite": 6,
+   "haengt_ab": [
+    "D033-C037",
+    "D033-C038"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C040",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 343,
+    "zeile_bis": 348,
+    "marke": "Abschnitt 3, Umrechnungsrichtung"
+   },
+   "zitat": "For the proper-time readout of the co-rotating detector, the conversion proceeds in the opposite direction: the coordinate-time result must be multiplied by 1 √1 − 𝛽 2 = 𝛾",
+   "aussage": "Klarstellung: Fuer die Eigenzeitablesung des mitlaufenden Detektors laeuft die Umrechnung in die Richtung Koordinatenzeit → Eigenzeit; das Koordinatenzeitresultat ist mit √(1−β²) = 1/γ zu multiplizieren.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Klarstellender Deutungssatz, Restatement von D033-C033/C034.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der SR-Umrechnung Koordinaten- zu Eigenzeit.",
+   "seite": 6
+  },
+  {
+   "id": "D033-C041",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 349,
+    "zeile_bis": 358,
+    "marke": "Abschnitt 3, die zwei exakten Groessen"
+   },
+   "zitat": "The two exact flat-spacetime quantities must therefore be kept distinct: 4𝐴Ω 4𝐴Ω Δ𝑡axle = 𝛾2 and Δ𝜏det = 𝛾 𝑐2 𝑐2 Here, 𝐴 = 𝜋𝑅2 , 𝑅, 𝛺, and 𝛽 = 𝛺𝑅/𝑐 are defined in the non-rotating inertial axle frame. The first expression is the coordinate return-time difference calculated in that frame. The second expression is the proper-time difference registered locally by the clock carried by the rotating detector.",
+   "aussage": "Behauptung: Die beiden exakten flachraumzeitlichen Groessen sind zu unterscheiden: Δt_axle = (4AΩ/c²)·γ² und Δτ_det = (4AΩ/c²)·γ; dabei sind A = πR², R, Ω und β = ΩR/c im nicht-rotierenden Inertial-Achssystem definiert; der erste Ausdruck sei die Koordinatendifferenz dieses Systems, der zweite die lokal vom Detektor registrierte Eigenzeitdifferenz.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Zusammenfassung der bedingten Resultate D033-C031 und D033-C037 mit dem Exactheitsanspruch 'innerhalb des idealisierten flachraumzeitlichen Modells'; keine neue Herleitung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Beide Formeln sind die exakten Ausdruecke des flachraumzeitlichen SR-Referenzmodells (Koordinaten- bzw. Eigenzeitdifferenz).",
+   "seite": 6,
+   "gleichung": "Δt_axle = (4AΩ/c²)γ², Δτ_det = (4AΩ/c²)γ",
+   "voraussetzungen": [
+    "idealisiertes flachraumzeitliches Modell"
+   ],
+   "haengt_ab": [
+    "D033-C031",
+    "D033-C037"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C042",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 360,
+    "zeile_bis": 365,
+    "marke": "Abschnitt 3, fuehrende Ordnung β≪1"
+   },
+   "zitat": "In the intended low-velocity regime of the present derivation, 𝛽 ≪ 1 both expressions reduce at leading order to the familiar Sagnac result: 4𝐴Ω Δ𝑡axle ≈ Δ𝜏det ≈ 𝑐2",
+   "aussage": "Behauptung: Im vorgesehenen Niedriggeschwindigkeitsregime β ≪ 1 reduzieren sich beide Ausdruecke in fuehrender Ordnung auf das vertraegliche Sagnac-Resultat Δt_axle ≈ Δτ_det ≈ 4AΩ/c².",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: γ² ≈ 1 und γ ≈ 1 fuer β ≪ 1 (Buchfuehrung aus den Entwicklungen); steht auf den bedingten exakten Formen D033-C041. Kein Restglied angegeben.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau das etablierte Standard-Sagnac-Resultat 4AΩ/c².",
+   "seite": 6,
+   "gleichung": "Δt_axle ≈ Δτ_det ≈ 4AΩ/c² (β ≪ 1)",
+   "voraussetzungen": [
+    "β ≪ 1"
+   ],
+   "haengt_ab": [
+    "D033-C041"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C043",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 371,
+    "zeile_bis": 373,
+    "marke": "Abschnitt 3, Rolle der SR"
+   },
+   "zitat": "The proper-time conversion therefore preserves the geometric correction-series construction; it does not replace it and does not introduce a separate causal mechanism.",
+   "aussage": "Deutungssatz: Die Eigenzeitumrechnung erhaelt die Konstruktion der Korrekturreihe; sie ersetzt sie nicht und fuehrt keinen separaten Kausalmechanismus ein; die SR liest nur die bereits hergeleitete Koordinatendifferenz an der Eigenuhr ab.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungs- und Abgrenzungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der SR-Sicht (Zeitdilatation als Readout, kein eigener Mechanismus).",
+   "seite": 6
+  },
+  {
+   "id": "D033-C044",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 375,
+    "zeile_bis": 377,
+    "marke": "Abschnitt 3, Grenzfall γ→1"
+   },
+   "zitat": "In the low-velocity limit 𝛾 → 1, the axle-frame return-time result reduces to the familiar classical- kinematic Sagnac form. Retaining the distinction between axle-frame coordinate time and detector proper time yields the corresponding special-relativistic readout.",
+   "aussage": "Deutungssatz: Im Niedriggeschwindigkeitsgrenzfall γ → 1 reduziert sich das Achssystem-Resultat auf die vertraegliche klassisch-kinematische Sagnac-Form; das Festhalten der Unterscheidung Koordinaten-/Eigenzeit liefert den speziell-relativistischen Readout.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungssatz mit Grenzfallhinweis (γ → 1); keine eigene Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich: fuer β → 0 fallen Koordinaten- und Eigenzeitresultat in 4AΩ/c² zusammen.",
+   "seite": 6
+  },
+  {
+   "id": "D033-C045",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 386,
+    "zeile_bis": 392,
+    "marke": "Abschnitt 4, Phase als Readout"
+   },
+   "zitat": "In an interferometric implementation with continuous monochromatic light, the observed phase difference is the optical readout of the return-time mismatch derived above. The two propagation directions acquire different round-trip delays before their fields are recombined at the detector. When 𝜔𝑑𝑒𝑡 denotes the angular frequency referred to the detector's proper-time readout, the corresponding phase offset may be written as Δ𝜙 = 𝜔det Δ𝜏det .",
+   "aussage": "Definition/Behauptung: Bei interferometrischer Umsetzung mit kontinuierlichem monochromatischem Licht ist die beobachtete Phasendifferenz der optische Readout der Ruecklaufzeitdifferenz; mit der auf die Eigenzeitablesung des Detektors bezogenen Winkelfrequenz ω_det gilt Δφ = ω_det·Δτ_det.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "Definition der Phasenverschiebung fuer konstante Kreisfrequenz (Standardrelation Phase = Frequenz × Zeitdifferenz); keine eigenstaendige Herleitung noetig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Standardrelation der Interferometrie (Phasendifferenz = Kreisfrequenz × Laufzeitdifferenz); hier auf die Eigenzeitfrequenz des Detektors bezogen.",
+   "seite": 7,
+   "gleichung": "Δφ = ω_det·Δτ_det",
+   "luecke": "Δφ, ω_det, Δτ_det sind in Lean (Gruppe SSZ-Verwandt) nicht definiert."
+  },
+  {
+   "id": "D033-C046",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 394,
+    "zeile_bis": 401,
+    "marke": "Abschnitt 4, Pulsbetrieb und Zig-Zag"
+   },
+   "zitat": "In either description, the observable is produced by the already established return-time mismatch. It should not be confused with the mechanism represented by the correction series: the series reconstructs the kinematic return-time asymmetry generated by the moving closure point, whereas the phase difference is its interferometric readout. In particular, the zig-zag convergence pattern of the series does not represent a physical oscillation, phase slippage, repeated frequency retuning, or any back-and-forth motion of the propagating light field.",
+   "aussage": "Deutungssatz: Bei Pulsbetrieb erschiene dieselbe Asymmetrie direkt als zwei getrennte Rueckkehrereignisse auf der Detektorweltlinie; in beiden Beschreibungen ist das Observable das bereits etablierte Laufzeitungleichgewicht; insbesondere stellt das Zig-Zag-Konvergenzmuster der Reihe keine physikalische Schwingung, kein Phasen-Slippen, kein Nachstimmen der Frequenz und keine Hin-und-Her-Bewegung des Lichtfelds dar.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungs- und Abgrenzungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der SR (konstante Lichtgeschwindigkeit; Asymmetrie kinematisch).",
+   "seite": 7
+  },
+  {
+   "id": "D033-C047",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 409,
+    "zeile_bis": 413,
+    "marke": "Abschnitt 5, Gueltigkeitsbereich"
+   },
+   "zitat": "The present derivation describes an idealised circular Sagnac configuration in flat spacetime. The optical path is assumed to form a prescribed closed loop of constant radius R, while the detector and the corresponding closure point rotate uniformly with angular velocity Ω. All quantities entering the geometric correction-series derivation, in particular 𝑅, 𝐴 = 𝜋𝑅2 , 𝐿 = 2𝜋𝑅, 𝑣 = 𝛺𝑅, and the coordinate return times 𝑡+ and 𝑡- are initially defined in the non-rotating inertial axle frame.",
+   "aussage": "Annahme (Modellumfang): Idealisierte kreisfoermige Sagnac-Konfiguration in flacher Raumzeit; optischer Pfad als vorgeschriebene geschlossene Schleife mit konstantem Radius R; Detektor und Schliesspunkt rotieren gleichfoermig mit Winkelgeschwindigkeit Ω; alle Groessen (R, A, L, v, t±) im nicht-rotierenden Inertial-Achssystem definiert.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Physikalische Rahmenannahme des Modells, keine beweisfaehige Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die idealisierte Referenzkonfiguration des Sagnac-Experiments in flacher Raumzeit.",
+   "seite": 7,
+   "voraussetzungen": [
+    "flache Raumzeit",
+    "konstanter Radius R",
+    "gleichfoermige Rotation mit Ω",
+    "fester optischer Pfad"
+   ]
+  },
+  {
+   "id": "D033-C048",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 414,
+    "zeile_bis": 417,
+    "marke": "Abschnitt 5, Konvergenzbedingung"
+   },
+   "zitat": "The geometric series converges whenever 𝑣 |𝛽| = | | < 1 𝑐",
+   "aussage": "Behauptung: Die geometrische Reihe konvergiert, wann immer |β| = |v/c| < 1 gilt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Das Konvergenzkriterium wird als Bedingung genannt, aber im Manuskript nicht bewiesen; das Konvergenzkriterium der geometrischen Reihe (Standardresultat) wird weder bewiesen noch auf die konkreten Reihen (mit Verhaeltnis β bzw. −β) ausgefuehrt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 7,
+   "gleichung": "|β| = |v/c| < 1",
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C049",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 419,
+    "zeile_bis": 423,
+    "marke": "Abschnitt 5, exakte Koordinatenform (Restatement)"
+   },
+   "zitat": "Within the idealised flat-spacetime model, the exact coordinate return-time difference is therefore 4𝐴Ω 2 Δ𝑡axle = 𝛾 𝑐2",
+   "aussage": "Behauptung: Innerhalb des idealisierten flachraumzeitlichen Modells ist die exakte Koordinaten-Ruecklaufzeitdifferenz daher Δt_axle = (4AΩ/c²)·γ².",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Restatement von D033-C031 mit Exactheitsanspruch; steht auf der bedingten Kette (Reihe offen).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Exakte Koordinatenform des etablierten flachraumzeitlichen Referenzmodells.",
+   "seite": 7,
+   "gleichung": "Δt_axle = (4AΩ/c²)γ²",
+   "voraussetzungen": [
+    "idealisiertes flachraumzeitliches Modell"
+   ],
+   "haengt_ab": [
+    "D033-C031"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C050",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 425,
+    "zeile_bis": 429,
+    "marke": "Abschnitt 5, exakte Eigenzeitform (Restatement)"
+   },
+   "zitat": "and the exact proper-time difference recorded by the co-rotating detector is 4𝐴Ω Δ𝜏det = 𝛾 𝑐2",
+   "aussage": "Behauptung: Die exakte Eigenzeitdifferenz, die der mitlaufende Detektor registriert, ist Δτ_det = (4AΩ/c²)·γ.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Restatement von D033-C037; steht auf der bedingten Kette.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Exakte Eigenzeitform des etablierten flachraumzeitlichen Referenzmodells.",
+   "seite": 7,
+   "gleichung": "Δτ_det = (4AΩ/c²)γ",
+   "haengt_ab": [
+    "D033-C037"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C051",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 431,
+    "zeile_bis": 436,
+    "marke": "Abschnitt 5, Exactheit ohne v≪c"
+   },
+   "zitat": "These exact expressions do not require the approximation 𝑣 ≪ 𝑐. The low-velocity condition is required only when the familiar leading-order Sagnac form is used: 4𝐴Ω Δ𝑡axle ≈ Δ𝜏det ≈ (𝛽 ≪ 1) 𝑐2",
+   "aussage": "Behauptung: Die exakten Ausdruecke benoetigen die Naeherung v ≪ c nicht; die Niedriggeschwindigkeitsbedingung ist nur noetig, wenn die vertraegliche fuehrende Sagnac-Form Δt_axle ≈ Δτ_det ≈ 4AΩ/c² (β ≪ 1) benutzt wird.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingt: Die Exactheitsbehauptung folgt aus der Struktur der bedingten Formeln D033-C049/C050 (kein Naeherungsschritt in ihrer Kette); sie erbt deren bedingten Charakter.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Trennung von exakter Form (4AΩ/c²)γ² bzw. (4AΩ/c²)γ und fuehrender Ordnung 4AΩ/c² entspricht dem etablierten Referenzmodell.",
+   "seite": 7,
+   "haengt_ab": [
+    "D033-C049",
+    "D033-C050"
+   ],
+   "luecke": "In Lean (Gruppe SSZ-Verwandt) existiert weder eine Definition der Objekte (L, c, v, beta, T0, t±, A, R, Omega) noch ein Satz ueber geometrische Reihen, Laufzeiten oder gamma; ein formaler Beweis muesste die Objekte als reelle Groessen definieren, die Konvergenz der geometrischen Reihe (|beta|<1) und die algebraischen Umformungen als Saetze fuehren. Keines der 15 Theoreme der Gruppe hat Bezug dazu."
+  },
+  {
+   "id": "D033-C052",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 442,
+    "zeile_bis": 447,
+    "marke": "Abschnitt 5, beschleunigte Weltlinie"
+   },
+   "zitat": "The detector follows a circular worldline and is therefore accelerated even when v is small. This does not invalidate the proper-time conversion used above. In flat spacetime, for uniform circular motion at constant tangential speed v, the detector proper time remains related to the inertial axle-frame coordinate time by 𝑑𝜏det = 𝑑𝑡axle √1 − 𝛽 2",
+   "aussage": "Annahme/Behauptung: Der Detektor folgt einer kreisfoermigen, also beschleunigten Weltlinie; das invalidiert die benutzte Eigenzeitumrechnung nicht: In flacher Raumzeit bleibt fuer gleichfoermige Kreisbewegung mit konstanter tangentialer Geschwindigkeit v die Beziehung dτ_det = dt_axle·√(1−β²) bestehen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Physikalische Eingabe (Uhr-Hypothese/SR fuer beschleunigte Uhren in flacher Raumzeit); im Manuskript nicht hergeleitet, sondern als SR-Faktum gesetzt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Genau die flachraumzeitliche Uhr-Hypothese: Eigenzeit entlang der Weltlinie dτ = dt·√(1−v²/c²) fuer gleichfoermige Kreisbewegung; etabliertes SR-Referenzresultat.",
+   "seite": 8,
+   "gleichung": "dτ_det = dt_axle·√(1−β²)",
+   "voraussetzungen": [
+    "flache Raumzeit",
+    "gleichfoermige Kreisbewegung, konstantes v"
+   ]
+  },
+  {
+   "id": "D033-C053",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 449,
+    "zeile_bis": 454,
+    "marke": "Abschnitt 5, Grenze der Realisierbarkeit"
+   },
+   "zitat": "What becomes physically problematic as v approaches c is not the mathematical return-time construction itself, but the realisation of a material rotating platform or optical apparatus with fixed radius and increasingly large tangential speed. Relativistic stresses, the nontrivial geometry of a rotating material ring, and the practical maintenance of a rigid or effectively fixed optical path would then have to be addressed separately. The present paper does not attempt to model such material or engineering constraints.",
+   "aussage": "Deutungssatz: Physikalisch problematisch gegen v → c wird nicht die mathematische Ruecklaufzeitkonstruktion, sondern die Realisierung einer materiellen rotierenden Plattform/Optik mit festem Radius und grosser tangentialer Geschwindigkeit (relativistische Spannungen, Geometrie des rotierenden Rings, Erhaltung eines starren optischen Pfads); das Papier modelliert solche materiellen bzw. ingenieurtechnischen Randbedingungen nicht.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzender Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit dem etablierten Verstaendnis: Grenzen schnell rotierender materieller Ringe (relativistische Elastizitaet, keine Born-Starrheit) sind Standard.",
+   "seite": 8
+  },
+  {
+   "id": "D033-C054",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 456,
+    "zeile_bis": 460,
+    "marke": "Abschnitt 5, Abgrenzung Gravitation/Aether"
+   },
+   "zitat": "The scope of this derivation is also deliberately limited with respect to gravitational or background- rotational effects. The formulas derived here describe the Sagnac return-time asymmetry generated by a moving closure point on a rotating optical path in flat spacetime. They do not assume an aether, a refractive medium, a local variation of the speed of light, or a physically rotating spacetime as the cause of the ordinary Sagnac signal.",
+   "aussage": "Abgrenzungssatz: Die Herleitung beschreibt die Sagnac-Asymmetrie durch einen bewegten Schliesspunkt auf einem rotierenden optischen Pfad in flacher Raumzeit; sie nimmt keinen Aether, kein brechendes Medium, keine lokale Lichtgeschwindigkeitsvariation und keine physikalisch rotierende Raumzeit als Ursache des ordinaeren Sagnac-Signals an.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Abgrenzender Deutungssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der etablierten SR-Deutung: der Sagnac-Effekt ist kinematisch und benoetigt keinen Aether (SR-Formeln decken das Experiment).",
+   "seite": 8
+  },
+  {
+   "id": "D033-C055",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 462,
+    "zeile_bis": 467,
+    "marke": "Abschnitt 5, Frame-Dragging-Erweiterung"
+   },
+   "zitat": "This limitation does not imply that additional rotational structures cannot be studied in other contexts. For example, a genuine background contribution such as frame dragging in a stationary axisymmetric spacetime would require an extended metric-based treatment containing the relevant off-diagonal rotational term. Such an extension would represent an additional physical contribution to the return- time asymmetry, not a reinterpretation of the elementary flat-spacetime Sagnac mechanism derived here.",
+   "aussage": "Deutungssatz: Die Einschraenkung schliesst weitere Rotationsstrukturen nicht aus; ein echter Hintergrundbeitrag wie Frame Dragging in einer stationaeren axisymmetrischen Raumzeit erforderte eine erweiterte metrikbasierte Behandlung mit dem relevanten diagonalfremden Rotationsterm; das waere ein zusaetzlicher physikalischer Beitrag zur Asymmetrie, keine Umdeutung des hier hergeleiteten flachraumzeitlichen Mechanismus.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Deutungs- und Ausblickssatz ohne eigene mathematische Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vertraeglich mit der etablierten ART: Frame Dragging (Lense-Thirring) als zusaetzlicher Beitrag in stationaeren axisymmetrischen Metriken.",
+   "seite": 8
+  },
+  {
+   "id": "D033-C056",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 470,
+    "zeile_bis": 475,
+    "marke": "Abschnitt 5, Zielsetzung"
+   },
+   "zitat": "Accordingly, the aim of the present derivation is not to replace standard engineering formulas or a full relativistic metric analysis. Its purpose is more specific: To show that, in the ordinary rotating-loop problem, the measured return-time difference can be reconstructed directly from the geometry of the moving closure condition; to distinguish this kinematic construction from the later interferometric phase readout and to keep axle-frame coordinate time separate from the proper-time reading of the rotating detector.",
+   "aussage": "Programmsatz: Ziel ist nicht der Ersatz von Ingenieursformeln oder einer vollstaendigen relativistischen Metrikanalyse, sondern zu zeigen, dass im ordinaeren Rotationsringproblem die gemessene Ruecklaufzeitdifferenz direkt aus der Geometrie der bewegten Schliessbedingung rekonstruiert werden kann; die kinematische Konstruktion vom spaeteren Interferenzphasen-Readout zu unterscheiden und Achssystem-Koordinatenzeit von der Eigenzeitablesung des rotierenden Detektors getrennt zu halten.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "Programmatischer Zielsatz ohne eigenstaendige mathematische Aussage.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "seite": 8
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 33,
+  "erfassungsregel": "Vollstaendiger Zeilendurchgang durch die gesamte pdftotext-Grundlage und alle 8 PDF-Seiten; jede Definition, jede Formelgleichung, jede Fliesstextbehauptung mit mathematischem Gehalt, jeder begruende Nebensatz, jeder Ausschluss-/Deutungssatz und jede Modellannahme als eigener Eintrag in Manuskriptreihenfolge. Nicht erfasst: Titel, Autorenzeile, Seitenzahlen. Das Definition-Restatement in den Zeilen 356-358 ist in D033-C041 mit erfasst; Formelwiederholungen in Abschnitt 3 und 5 sind als Restatements mit haengt_ab-Verweis eigens erfasst.",
+  "begruendung": "saetze_gezaehlt = 33 = Anzahl der CLAIM-Eintraege (C003-C009, C011-C014, C016, C019-C022, C025-C029, C031, C034, C035, C037-C039, C041, C042, C048-C051); das Manuskript enthaelt keine nummerierten Saetze oder Lemmata. Die uebrigen 23 Eintraege sind 15 INTERPRETATION, 4 DEFINITION und 4 PHYSICAL_ASSUMPTION; Gesamt 56."
+ },
+ "offene_fragen": [
+  "Der Induktionsschritt der iterativen Korrekturreihen (C003, C005) wird nur fuer die erste Iteration ausgefuehrt; 'Repeating the same argument gives' ersetzt die Rekursion.",
+  "Alle Naeherungen (C007, C009, C042, C051) kommen ohne Restglied oder Fehlerabschaetzung aus; die Bedingung v ≪ c bzw. β ≪ 1 wird nur verbal benannt.",
+  "Die Reihenidentitaet 1/(1−β²) = Σβ^{2n} = γ² (C029) und die Taylor-Koeffizienten 1, 1/2, 3/8, 5/16 (C038) werden als bekannt gesetzt, nicht hergeleitet.",
+  "Das Manuskript bildet nirgends das Produkt T+·T− bzw. √(T+T−), keine geometrische oder arithmetische Mittelung, keine Rapidität η = artanh β und keine Faktorisierung T± = T0·cosh η·e^(±η); solche Konstrukte sind nicht Gegenstand dieses Dokuments und muessen fuer den zweiten Auftrag (Sagnac/Michelson-Morley/Beobachtungsunterbestimmtheit) aus anderen Einheiten stammen.",
+  "Zeitdilatation wird nicht fuer die Achssystem-Resultate vorausgesetzt: die γ² in Δt_axle = (4AΩ/c²)γ² entsteht rein durch die Umformung 1/(1−β²) = γ² der klassischen Koordinatenformel; die Dilatation (Faktor 1/γ) tritt erst als SR-Eingabe fuer die Eigenzeitablesung auf (C033, C052). Modell: klassische Schliessgeschwindigkeiten c∓v im Inertialsystem, danach SR-Readout; kein akustisches Modell, kein Aether.",
+  "Schreibfehler im Manuskript: 'Δt_axel' statt 'Δt_axle' (Zeile 230, PDF-Seite 4); der Satz 'The clock carried by this detector measures proper time.' steht doppelt (Zeilen 289-290, PDF-Seite 5).",
+  "Kein Satz der Lean-Gruppe SSZ-Verwandt (15 Theoreme, 4 Module) hat Bezug zu einer Aussage dieser Einheit; alle 37 beweisfaehigen Eintraege sind NOT_FORMALIZED, alle lean-Listen leer."
+ ],
+ "nachtraege_koordination": [
+  {
+   "datum": "10.12.2026, 21:10 UTC",
+   "art": "Zeilenzählung",
+   "text": "Fundstellen (56) und drei Zeilenangaben in Kommentaren von der Zählung mit Seitentrennern (str.splitlines, 488 Elemente) auf die Zählung der Zeilenumbrüche (481 Zeilen) umgestellt. Inhaltlich ist nichts geändert."
+  }
+ ]
+}

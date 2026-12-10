@@ -1,0 +1,987 @@
+{
+ "schema_version": 1,
+ "einheit": "D028",
+ "titel": "Forschungsbericht V8",
+ "quelle": {
+  "text": "/home/error/.local/share/ssz-abdeckung/2026-12-10/texte/pdf/D028__01_FORSCHUNGSBERICHT_V8.pdf.txt",
+  "sha256": "771ee91c571b2446fb31dcadbc81a3ef97742aa575ebc7b94c49357ac31acf3e"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T20:29:34Z",
+  "bemerkung": "Textgrundlage vollständig gelesen; alle Formeln zusätzlich im PDF-Satzbild verifiziert (die pdftotext-Extraktion verstümmelt Exponenten, Wurzeln und Brüche: A = e^{bχ²/2}, P = r²e^ν√h, W = r²e^ν/√h(ρ−3p), h′ = F/r² − F′/r, L_ext = −F_R^{-1}ln(1−F_R/R)). Keine EXACT-Zuordnung: Die Lean-Gruppe SSZ-GM enthält keine skalarisierte Sternstruktur, kein Sturm-Liouville-Problem und keine PPN-Aussagen zu V8. Fundstellen stehen in der splitlines-Zählung des Prüfwerkzeugs (284 Zeilen; siehe offene_fragen). Prüfstandangabe (23/23) als durch den strikten Replay vom 10.12.2026 überholt vermerkt (C003)."
+ },
+ "claims": [
+  {
+   "id": "D028-C001",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 25,
+    "zeile_bis": 27,
+    "marke": "Zusammenfassung, Satz 2"
+   },
+   "seite": 1,
+   "zitat": "Sie ist weder eine neue kanonische SSZ-Metrik noch der Nachweis der SSZ-Mikrodynamik.",
+   "aussage": "Reichweitenabgrenzung der Zusammenfassung: V8 ist weder eine neue kanonische SSZ-Metrik noch ein Nachweis der SSZ-Mikrodynamik, sondern ein Vergleichskandidat-Test mit begrenzter Fragestellung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C002",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 27,
+    "zeile_bis": 29,
+    "marke": "Zusammenfassung, Ergebnis"
+   },
+   "seite": 1,
+   "zitat": "Die kovariante Wirkung erzeugt eine triviale GR-Lösung und für hinreichend negative Kopplungen zusätzliche skalarisierte Sternlösungen.",
+   "aussage": "Ergebnisbehauptung der Zusammenfassung: Die im V8-Modell gesetzte kovariante Wirkung (masseloses, quadratisch materiegekoppeltes Skalar-Tensor-Modell, A = e^(bχ²/2)) erzeugt (a) die triviale GR-Lösung und (b) für hinreichend negative Kopplungen b zusätzliche skalarisierte Sternlösungen.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch getragen: durch die Schieß-/FEM-Befunde der Abschnitte 3 bis 6 (kritische b-Werte, nichttriviale Lösung für b = −2.5); eine analytische Existenzherleitung fehlt im Manuskript vollständig.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Existenztheorie für skalarisierte Lösungen des gekoppelten Systems (Feldgleichungen, EOS, Randbedingungen) fehlt in Lean komplett; die Lean-Gruppe SSZ-GM enthält keine entsprechenden Objekte.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgröße: die etablierte spontane Skalarisierung der masselosen DEF-Klasse für negative Kopplungen (Damour & Esposito-Farèse [L1]); das numerische Bild entspricht ihr."
+  },
+  {
+   "id": "D028-C003",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 32,
+    "zeile_bis": 33,
+    "marke": "Zusammenfassung, Prüfstand"
+   },
+   "seite": 1,
+   "zitat": "Prüfstand: 23/23 ausführbare Kontrollen erfolgreich. Diese Anzahl ist ein Reproduzierbarkeitsnachweis innerhalb der angegebenen Modellannahmen, keine Wahrscheinlichkeitsaussage über die Natur.",
+   "aussage": "Reproduzierbarkeitszählung: 23 von 23 ausführbaren Kontrollen des V8-Prüfstands erfolgreich; die Anzahl sei ein Reproduzierbarkeitsnachweis innerhalb der angegebenen Modellannahmen, keine Wahrscheinlichkeitsaussage über die Natur.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Veraltete Prüfstandangabe: Die 23/23-Kontrollen sind Python-Nachläufe (verify_v8.py, eos_sensitivity.py, make_figures.py, Z271–273), keine Lean-Kernelzertifizierung. Der strikte Replay vom 10.12.2026 ist die allein verbindliche Verifikationsachse und hat solche Prüfstandsangaben überholt; geführt wird die Aussage daher nur als Reproduzierbarkeitsbehauptung der Skripte, nicht als formalisierter Verifikationsstand.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Zählung außerhalb der formalen Achse: ein formales Korrelat wäre ein Maschinen-geprüfter Nachweis der Kontrollausführung; weder Objekte noch Kontrollen existieren in Lean.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C004",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 36,
+    "zeile_bis": 38,
+    "marke": "Abschnitt 1, P0-Metrik und Ξ-Verlauf"
+   },
+   "seite": 1,
+   "zitat": "Frühere SSZ-P0-Arbeiten verwenden 𝐷 = (1 + Ξ)−1 und die reziproke areale Metrik 𝑑𝑠2 = −𝐷2 𝑐2 𝑑𝑡2 + 𝐷−2 𝑑𝑟2 + 𝑟2 𝑑Ω2 . Die P0-Korrektion hält für 𝑥 = 𝑟/𝑟𝑠 < 1.8 den Starkfeldzweig Ξ = 1 − 𝑒−𝜑/𝑥 , für 𝑥 > 2.2 Ξ = 1/(2𝑥) und eine 𝐶 2 -Brücke im Intervall dazwischen fest. Sie behauptet keine reguläre",
+   "aussage": "Definition (aus früheren P0-Arbeiten [S1], in V8 als Vergleichsgröße verwendet): D = (1+Ξ)^(−1); reziproke areale Metrik ds² = −D²c²dt² + D^(−2)dr² + r²dΩ²; stückweiser Ξ-Verlauf: Starkfeldzweig Ξ = 1 − e^(−φ/x) für x = r/r_s < 1.8, Ξ = 1/(2x) für x > 2.2, dazwischen eine C²-Brücke.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "P0-Metrik, Ξ-Verlauf und die C²-Brücke sind in der Lean-Gruppe SSZ-GM nicht definiert; es fehlen die Objekte (D, Ξ als Funktion von r/r_s) und der Glattheitsübergang.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C005",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 38,
+    "zeile_bis": 39,
+    "marke": "Abschnitt 1, Reichweite von P0"
+   },
+   "seite": 1,
+   "zitat": "Sie behauptet keine reguläre zentrale Fortsetzung oder vollständige Mikrodynamik [S1].",
+   "aussage": "Reichweitenabgrenzung zu [S1]: P0 behauptet keine reguläre zentrale Fortsetzung und keine vollständige Mikrodynamik.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C006",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 40,
+    "zeile_bis": 42,
+    "marke": "Abschnitt 1, P5-Abgrenzung"
+   },
+   "seite": 1,
+   "zitat": "Parallel dokumentiert P5 eine eigene eingefrorene reguläre Geometrie sowie eine lokale Horndeski/SVT- Wirkungsrealisierung. Deren Hintergründe und archivierte Tests werden hier weder verändert noch als durch V8 bewiesen bezeichnet [S2,S3].",
+   "aussage": "Abgrenzung zu [S2,S3]: Die P5-Ergebnisse (eigene eingefrorene reguläre Geometrie, lokale Horndeski/SVT-Wirkungsrealisierung) werden hier weder verändert noch als durch V8 bewiesen bezeichnet.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C007",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 43,
+    "zeile_bis": 45,
+    "marke": "Abschnitt 1, Forschungsfrage und Antwort"
+   },
+   "seite": 1,
+   "zitat": "V8 beantwortet die begrenzte Frage, ob eine explizite, vorwärts integrierte Materie-Skalar-Metrik- Kopplung gleichzeitig (i) den schwachen PPN-GR-Zweig und (ii) starke nichttriviale Skalarzustände her- vorbringen kann. Die Antwort innerhalb des gewählten Modelltyps lautet ja. Eine Gleichsetzung des Ver-",
+   "aussage": "Forschungsantwort: Innerhalb des gewählten Modelltyps bringt eine explizite, vorwärts integrierte Materie-Skalar-Metrik-Kopplung gleichzeitig (i) den schwachen PPN-GR-Zweig und (ii) starke nichttriviale Skalarzustände hervor; die Antwort lautet ja.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Die Antwort \"ja\" wird nicht analytisch hergeleitet: (i) ruht auf den nicht hergeleiteten PPN-Formeln (Abschnitt 5), (ii) auf den numerischen Befunden der Abschnitte 3–4 (Schwelle, nichttriviale Lösung für b = −2.5); daher NUMERICAL_ONLY.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Existenz- und Eindeutigkeitstheorie des gekoppelten Randwertproblems sowie formale PPN-Berechnung fehlen in Lean.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C008",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 45,
+    "zeile_bis": 46,
+    "marke": "Abschnitt 1, χ versus Ξ_P0"
+   },
+   "seite": 1,
+   "zitat": "vorbringen kann. Die Antwort innerhalb des gewählten Modelltyps lautet ja. Eine Gleichsetzung des Ver- gleichsskalars 𝜒 mit ΞP0 ist damit nicht begründet.",
+   "aussage": "Abgrenzung: Die Gleichsetzung des Vergleichsskalars χ mit Ξ_P0 wird durch die V8-Befunde nicht begründet (ausgeführt in Abschnitt 4, C033).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C009",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 53,
+    "zeile_bis": 54,
+    "marke": "Abschnitt 2, Normierung und Wirkung"
+   },
+   "seite": 2,
+   "gleichung": "S = ∫√−g[R/2 − ½(∂χ)²] + S_m[A²(χ)g, ψ], A = e^{bχ²/2}",
+   "zitat": "Wir verwenden 8𝜋𝐺∗ = 𝑐 = 1, Einstein-Metrik 𝑔𝜇𝜈 und physikalische Jordan-Metrik 𝑔𝜇𝜈 ̃ = 𝐴2 (𝜒)𝑔𝜇𝜈 :",
+   "aussage": "Modellassumption des V8-Modelltyps: Einheiten 8πG* = c = 1; Einstein-Metrik g_μν und physikalische Jordan-Metrik g̃_μν = A²(χ)g_μν. Wirkung (im PDF-Satzbild verifiziert): S = ∫d⁴x√(−g)[R/2 − ½g^{μν}∂_μχ∂_νχ] + S_m[A²(χ)g_μν, ψ] mit quadratischer Kopplung A(χ) = e^(bχ²/2) — masseloses Skalar-Tensor-Modell. Der Textauszug verstümmelt den Exponenten zu \"e^{bχ/2}\".",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C010",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 60,
+    "zeile_bis": 60,
+    "marke": "Abschnitt 2, Kopplungsableitung"
+   },
+   "seite": 2,
+   "gleichung": "α(χ) = d ln A/dχ = bχ",
+   "zitat": "Die Kopplungsableitung lautet 𝛼𝜒 = 𝑑 ln 𝐴/𝑑𝜒 = 𝑏𝜒.",
+   "aussage": "Kopplungsfunktion: α(χ) = d ln A/dχ = bχ.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Das Manuskript nennt nur das Ergebnis; der Schritt ln A = bχ²/2 und die Differentiation stehen nicht darin. Das PDF-Satzbild bestätigt A = e^(bχ²/2), wodurch bχ korrekt ist; meine Nachrechnung ändert den Status nicht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Kopplungsfunktion A(χ) und ihre Ableitung existieren in SSZ-GM nicht.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C011",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 60,
+    "zeile_bis": 64,
+    "marke": "Abschnitt 2, Feldgleichungen"
+   },
+   "seite": 2,
+   "gleichung": "G_μν = T^(m) + ∇χ∇χ − ½g(∇χ)²; □χ = −αT^(m)",
+   "zitat": "Die Feldgleichungen sind (𝑚) 1 𝐺𝜇𝜈 = 𝑇𝜇𝜈 + ∇𝜇 𝜒∇𝜈 𝜒 − 𝑔𝜇𝜈 (∇𝜒)2 , □𝜒 = −𝛼𝜒 𝑇 (𝑚) . 2",
+   "aussage": "Feldgleichungen des Modells: G_μν = T^(m)_μν + ∇_μχ∇_νχ − ½g_μν(∇χ)² und □χ = −α(χ)T^(m).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Die Gleichungen werden nur als Ergebnis benannt (\"Die Feldgleichungen sind\"); die Variation der Wirkung und alle Zwischenschritte fehlen im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Variation der Wirkung (Einstein-Metrik, Jordan-Materie) und die Feldgleichungen als Satz fehlen in SSZ-GM.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C012",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 65,
+    "zeile_bis": 66,
+    "marke": "Abschnitt 2, Zustandsgleichung"
+   },
+   "seite": 2,
+   "zitat": "Die Materie folgt in der Jordan-Darstellung einer testweise gesetzten Zustandsgleichung 𝑝̃ = 𝐾 𝜌2̃ , 𝐾 = 0.25, 𝜌 ̃𝑐 = 0.6. 𝜌 = 𝐴4 𝜌 ̃ und 𝑝 = 𝐴4 𝑝̃. Das Profil ist weder eine mikrophysikalisch kalibrierte",
+   "aussage": "Materieklasse (testweise gesetzt): Jordan-Zustandsgleichung p̃ = Kρ̃² mit K = 0.25 und ρ̃_c = 0.6; Transformation in die Einstein-Darstellung ρ = A⁴ρ̃, p = A⁴p̃.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C013",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 67,
+    "marke": "Abschnitt 2, EOS-Abgrenzung"
+   },
+   "seite": 2,
+   "zitat": "Das Profil ist weder eine mikrophysikalisch kalibrierte Neutronenstern-Zustandsgleichung noch eine SSZ-Feldgleichung.",
+   "aussage": "Abgrenzung: Das testweise gesetzte EOS-Profil ist weder eine mikrophysikalisch kalibrierte Neutronenstern-Zustandsgleichung noch eine SSZ-Feldgleichung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C014",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 70,
+    "zeile_bis": 74,
+    "marke": "Abschnitt 2, Metrikansatz"
+   },
+   "seite": 2,
+   "zitat": "Mit 𝑑𝑟2 𝐹 (𝑟) 𝑑𝑠2∗ = −𝑒2𝜈(𝑟) 𝑑𝑡2 + + 𝑟2 𝑑Ω2 , ℎ=1− , 𝑧 = 𝜒′ , 𝑇 = −𝜌 + 3𝑝, ℎ(𝑟) 𝑟",
+   "aussage": "Ansatz und Hilfsgrößen der radialen Reduktion: ds*² = −e^(2ν(r))dt² + dr²/h(r) + r²dΩ², h = 1 − F(r)/r, z = χ′, T = −ρ + 3p.",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Der statisch kugelsymmetrische Ansatz und die Hilfsgrößen (ν, h, F, z, T) sind in SSZ-GM nicht definiert.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C015",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 76,
+    "zeile_bis": 93,
+    "marke": "Abschnitt 2, radiale Gleichungen"
+   },
+   "seite": 2,
+   "gleichung": "F′, ν′, z′, H′, h′ (radiales System)",
+   "zitat": "sind die unabhängigen radialen Gleichungen 1 𝐹 ′ = 𝑟2 (𝜌 + ℎ𝑧 2 ) , 2 𝐹 + 𝑟 (𝑝 + ℎ𝑧 2 /2) 3 𝜈′ = , 2𝑟(𝑟 − 𝐹 ) 2 ℎ′ 𝑏𝜒𝑇 𝑧′ = − ( + 𝜈 ′ + )𝑧 − , 𝑟 2ℎ ℎ 𝐻 ′ = −𝜈 ′ − 𝑏𝜒𝑧, 𝐻 = 2 ln(1 + 𝐾 𝜌), ̃ ′ 𝐹 𝐹 ℎ′ = 2 − . 𝑟 𝑟",
+   "aussage": "Radiales System für die unabhängigen Funktionen (F, ν, z, H, h), im PDF-Satzbild verifiziert (der Textauszug verstümmelt Brüche und den Tilde-Strich): F′ = r²(ρ + ½hz²); ν′ = (F + r³(p + hz²/2))/(2r(r−F)); z′ = −(2/r + ν′ + h′/(2h))z − bχT/h; H′ = −ν′ − bχz mit H = 2ln(1 + Kρ̃); h′ = F/r² − F′/r.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Das System wird als Reduktion der Feldgleichungen behauptet (\"sind die unabhängigen radialen Gleichungen\"); das Einsetzen des Ansatzes, der radiale Laplace-Operator und die Grenzfallschritte fehlen vollständig. Meine Stichprobe (h = 1 − F/r ⇒ h′ = F/r² − F′/r; z′-Gleichung enthält bχT/h gemäß □χ = −αT) verträgt sich mit dem System, ändert den Status aber nicht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Herleitung des radialen Systems aus den Feldgleichungen fehlt in SSZ-GM; das ODE-System ist nicht formalisiert.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C016",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 94,
+    "zeile_bis": 96,
+    "marke": "Abschnitt 2, Randbedingungen"
+   },
+   "seite": 2,
+   "zitat": "Bei 𝑟 = 0 erzwingen 𝐹 (0) = 0, 𝑧(0) = 0 und endliche 𝜈, 𝜒, 𝐻 die lokale Regularität. Die Materie endet bei 𝐻(𝑅) = 0, danach gilt 𝜌 = 𝑝 = 0. 𝜈(∞) wird auf die asymptotische Eigenzeit normalisiert und 𝜒(∞) = 0 durch Schießen erzwungen.",
+   "aussage": "Randbedingungen des Randwertproblems: F(0) = 0, z(0) = 0 und endliche ν, χ, H erzwingen lokale Regularität bei r = 0; Materieende bei H(R) = 0, danach ρ = p = 0; ν(∞) auf die asymptotische Eigenzeit normalisiert; χ(∞) = 0 durch Schießen erzwungen.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 99,
+    "zeile_bis": 99,
+    "marke": "Abschnitt 3, trivialer Zweig"
+   },
+   "seite": 2,
+   "zitat": "Der triviale Zweig 𝜒 = 0 ist eine exakte GR-Lösung.",
+   "aussage": "Der triviale Zweig χ ≡ 0 ist eine exakte GR-Lösung des Modells.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Nur behauptet; der Einsetzungsnachweis (χ = 0 ⇒ α(0) = 0 ⇒ Skalargleichung trivial; Einstein-Gleichung reduziert sich auf GR mit derselben Materie) wird im Manuskript nicht ausgeführt. Meine Nachrechnung bestätigt die Aussage, ändert den Status nicht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formaler Nachweis der GR-Reduktion auf dem trivialen Zweig fehlt in SSZ-GM.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgröße GR: Auf dem trivialen Zweig ist das Modell exakt die Allgemeine Relativitätstheorie mit der gesetzten Materieverteilung; die Aussage ist im Referenzmodell GR genau so verwirklicht."
+  },
+  {
+   "id": "D028-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 99,
+    "zeile_bis": 104,
+    "marke": "Abschnitt 3, Eigenwertproblem"
+   },
+   "seite": 2,
+   "gleichung": "−(Pu′)′ = λWu, λ = −b",
+   "voraussetzungen": [
+    "trivialer Zweig χ = 0 als Sternhintergrund",
+    "quadratische Kopplung A = e^{bχ²/2}",
+    "statische radiale Störung u"
+   ],
+   "zitat": "Der triviale Zweig 𝜒 = 0 ist eine exakte GR-Lösung. Eine infinitesimale Störung 𝑢 auf diesem Sternhinter- grund erfüllt √ 𝑟2 𝑒𝜈 −(𝑃 𝑢′ )′ = 𝜆𝑊 𝑢, 𝜆 = −𝑏, 𝑃 = 𝑟2 𝑒𝜈 ℎ, 𝑊 = √ (𝜌 − 3𝑝). ℎ",
+   "aussage": "Linearisiertes Eigenwertproblem um den trivialen Zweig: Eine infinitesimale Störung u erfüllt −(Pu′)′ = λWu mit λ = −b, P = r²e^ν√h und W = r²e^ν/√h·(ρ−3p). Exponenten und Wurzeln im PDF-Satzbild verifiziert (der Textauszug verstümmelt sie).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Die Linearisierung (quadratischer Anteil der Wirkung, Selbstadjunktierung, Identifikation λ = −b, Operatoren P und W) wird nicht hergeleitet; nur das Ergebnis steht im Text.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Störungsrechnung zweiter Ordnung (Sturm-Liouville-Operator, Gewicht, Eigenwertidentifikation) fehlt in SSZ-GM.",
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgröße: die etablierte DEF-Analyse spontaner Skalarisierung (Damour & Esposito-Farèse [L1]); Operatorstruktur und λ = −b entsprechen der dortigen Linearisierung der quadratischen Kopplung (Schwelle bei negativem b)."
+  },
+  {
+   "id": "D028-C019",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 105,
+    "zeile_bis": 105,
+    "marke": "Abschnitt 3, Randbedingung am Ursprung"
+   },
+   "seite": 2,
+   "zitat": "Die reguläre Bedingung am Ursprung ist 𝑢′ (0) = 0.",
+   "aussage": "Randbedingung des Eigenwertproblems: reguläre Lösung am Ursprung, u′(0) = 0.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C020",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 105,
+    "zeile_bis": 111,
+    "marke": "Abschnitt 3, Robinbedingung"
+   },
+   "seite": 2,
+   "zitat": "Die reguläre Bedingung am Ursprung ist 𝑢′ (0) = 0. Die äußere, asymptotisch verschwindende Nullmode gibt die exakte Schwarzschild-Robinbedingung ∞ ′ 𝑑𝑟 𝑢(𝑅) + 𝑃 (𝑅)𝐿ext 𝑢 (𝑅) = 0, 𝐿ext = ∫ . 𝑅 𝑃 (𝑟)",
+   "aussage": "Die äußere, asymptotisch verschwindende Nullmode erfüllt die exakte Schwarzschild-Robinbedingung u(R) + P(R)L_ext·u′(R) = 0 mit L_ext = ∫_R^∞ dr/P(r).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Nur behauptet; die äußere Gleichung (ρ = p = 0 ⇒ W = 0 ⇒ −(Pu′)′ = 0), die erste Integration u′ = c/P und der Abklinggrenzfall werden im Manuskript nicht ausgeführt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Herleitung der Robinbedingung aus dem äußeren Problem fehlt in SSZ-GM.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C021",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 113,
+    "zeile_bis": 115,
+    "marke": "Abschnitt 3, geschlossene Form von L_ext"
+   },
+   "seite": 2,
+   "gleichung": "L_ext = −F_R^{-1} ln(1 − F_R/R)",
+   "zitat": "Für eine zeitnormierte Schwarzschild-Außenmetrik ist 𝐿ext = −𝐹𝑅 −1 ln(1 − 𝐹𝑅 /𝑅). Zwei numerisch ge-",
+   "aussage": "Geschlossene Form: Für eine zeitnormierte Schwarzschild-Außenmetrik gilt L_ext = −F_R^(−1)·ln(1 − F_R/R).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Das Integral wird im Manuskript nicht ausgewertet; nur das Ergebnis steht im Text. Meine Nachrechnung: im zeitnormierten Außenraum ist e^ν = √h, also P = r²h, und ∫_R^∞ dr/(r(r−F_R)) = −F_R^(−1)·ln(1 − F_R/R) — die Formel ist mit dem Operator P = r²e^ν√h aus C018 verträglich; die Auswertung selbst steht nicht im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Auswertung des Außenintegrals fehlt in SSZ-GM.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C022",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 120,
+    "zeile_bis": 124,
+    "marke": "Abschnitt 3, FEM-/Schieß-Tabelle"
+   },
+   "seite": 3,
+   "zitat": "Verfahren Kritischer Parameter 𝑏 Fehler gegenüber Schießen Direkte Randwertintegration -2.288012300643 Referenz FEM 80 Elemente -2.288035966791 2.37 ⋅ 10−5 FEM 160 Elemente -2.288018218666 5.92 ⋅ 10−6 FEM 320 Elemente -2.288013780242 1.48 ⋅ 10−6",
+   "aussage": "Numerische Präzisionsschwelle der linearen Skalarisierung (K = 0.25, ρ̃_c = 0.6): Direkte Randwertintegration liefert b_kritisch = −2.288012300643 (Referenz); FEM mit 80, 160, 320 Elementen liefert −2.288035966791, −2.288018218666, −2.288013780242 mit Fehlern 2.37·10^(−5), 5.92·10^(−6), 1.48·10^(−6) gegenüber dem Schießverfahren.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: Rechenwerte aus der Tabelle (Z120–124); die Rechnungen selbst sind nicht im Manuskript reproduziert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Das Eigenwertproblem und seine numerische Schwelle sind in Lean nicht repräsentiert.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C023",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 127,
+    "zeile_bis": 127,
+    "marke": "Abschnitt 3, Konvergenzbeobachtung"
+   },
+   "seite": 3,
+   "zitat": "Die Fehler sinken bei Gitterhalbierung ungefähr um den Faktor vier, entsprechend zweiter Ordnung.",
+   "aussage": "Tabellenbeobachtung: Die FEM-Fehler sinken bei Gitterhalbierung ungefähr um den Faktor vier, entsprechend zweiter Ordnung.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: unmittelbare Buchführung über die Tabellenwerte (2.37e−5 → 5.92e−6 ≈ Faktor 4,0; 5.92e−6 → 1.48e−6 = Faktor 4,0); die Ordnungsangabe bleibt auf die drei gerechneten Gitter beschränkt und ist als Beobachtung, nicht als bewiesene Konvergenzordnung gegeben.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Eine formale Konvergenzordnung des Diskretisierungsschemas fehlt in SSZ-GM.",
+   "haengt_ab": [
+    "D028-C022"
+   ],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C024",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 130,
+    "zeile_bis": 135,
+    "marke": "Abschnitt 3, Variationszeuge"
+   },
+   "seite": 3,
+   "zitat": "Für 𝑏 = −2.5 und den normierten niedrigsten FEM-Eigenvektor 𝑢ℎ ergibt sich 𝑢Tℎ (𝐾 + 𝑏𝑀 )𝑢ℎ = −0.211986219758 < 0. 𝑢Tℎ 𝑀 𝑢ℎ",
+   "aussage": "Variationszeuge für b = −2.5: Mit dem normierten niedrigsten FEM-Eigenvektor u_h gilt der Rayleigh-Quotient (u_h^T(K + bM)u_h)/(u_h^T M u_h) = −0.211986219758 < 0.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: berechneter Rayleigh-Quotient; kein analytischer Beweis im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Der FEM-Diskretisierungsoperator und der Quotient sind in Lean nicht repräsentiert.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C025",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 137,
+    "zeile_bis": 139,
+    "marke": "Abschnitt 3, Deutung des Variationszeugen"
+   },
+   "seite": 3,
+   "zitat": "Dies ist ein expliziter negativer statischer quadratischer Skalarvariationswert um den trivialen GR-Zweig. Er ist keine berechnete Eigenfrequenz des vollständig gekoppelten, skalarisierten Sterns. Es ist auch kein Beweis der nichtlinearen Stabilität eines Zweigs.",
+   "aussage": "Deutung und Reichweite: Der Wert ist ein expliziter negativer statischer quadratischer Skalarvariationswert um den trivialen GR-Zweig; er ist keine berechnete Eigenfrequenz des vollständig gekoppelten Sterns und kein Beweis der nichtlinearen Stabilität eines Zweigs.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "haengt_ab": [
+    "D028-C024"
+   ],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C026",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 141,
+    "zeile_bis": 157,
+    "marke": "Abschnitt 4, Schieß-Tabelle b = −2.5"
+   },
+   "seite": 3,
+   "voraussetzungen": [
+    "b = −2.5",
+    "χ∞ = 0 als Schießbedingung"
+   ],
+   "zitat": "Für 𝑏 = −2.5 führt das Schießverfahren mit asymptotischem 𝜒∞ = 0 zu: Größe Numerisches Ergebnis Interpretation 𝜒(0) 0.180429306417 nichttriviales Skalarzentrum 𝑄 0.167080531437 Koeffizient 𝜒 ∼ 𝑄/𝑟 im Außenfeld 𝑅∗ 2.446122620809 Einstein-Koordinaten-Sternradius 𝐹∞ 0.794946817022 asymptotischer Einstein-Massenlängenparameter |𝜒∞ | 1.84 ⋅ 10−14 Randbedingungsrest",
+   "aussage": "Nichtlineare rückgekoppelte Lösung für b = −2.5 mit χ∞ = 0 (Schießverfahren): χ(0) = 0.180429306417; Q = 0.167080531437 (Außenkoeffizient χ ∼ Q/r); R* = 2.446122620809 (Einstein-Sternradius); F∞ = 0.794946817022; |χ∞| = 1.84·10^(−14) (Randbedingungsrest); Kontinuitätsrest F, ν, χ = 0 im gespeicherten Integratoranschluss (ausdrücklich kein unabhängiger Residualtest); Streuung des Außenflusses C = 1.67·10^(−16) (analytisch konstanter Fluss); unabhängiger Einstein-Winkelresidual 1.01·10^(−9) aus ν, ν″, h, h′ rekonstruiert.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: Werte aus der Tabelle (Z144–157); die Rechnung ist nicht im Manuskript reproduziert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Das Randwertproblem und die Schießlösung sind in Lean nicht repräsentiert.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C027",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 160,
+    "zeile_bis": 160,
+    "marke": "Abschnitt 4, Jordan-Radius"
+   },
+   "seite": 3,
+   "zitat": "Wichtig: Der Sternradius in der physikalischen Jordan-Geometrie ist 𝑟 ̃ = 𝐴(𝜒)𝑟, nicht einfach 𝑟.",
+   "aussage": "Definition/Korrektur: Der Sternradius in der physikalischen Jordan-Geometrie ist r̃ = A(χ)r, nicht einfach r (Einstein-Radius).",
+   "status_mathematik": "DEFINITION",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Jordan-Geometrie und Radiusabbildung r̃ = A(χ)r sind in SSZ-GM nicht definiert.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C028",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 161,
+    "zeile_bis": 161,
+    "marke": "Abschnitt 4, Asymptotik von A"
+   },
+   "seite": 3,
+   "zitat": "𝐴 = 1 + 𝑂(𝑟−2 ) für 𝜒∞ = 0",
+   "aussage": "Asymptotische Behauptung: Für χ∞ = 0 gilt A = 1 + O(r^(−2)).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Begründender Nebensatz ohne Rechnung; die Herleitung aus χ ∼ Q/r (Tabelle Z146) und A = e^(bχ²/2), also A = 1 + bQ²/(2r²) + …, wird nicht ausgeführt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Asymptotische Analyse des Außenfelds fehlt in SSZ-GM.",
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C029",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 161,
+    "zeile_bis": 161,
+    "marke": "Abschnitt 4, Jordan-Sternradius"
+   },
+   "seite": 3,
+   "zitat": "gilt im Vergleichsmodell 𝑟𝑠J = 𝐹∞ .",
+   "aussage": "Im Vergleichsmodell gilt r_s^J = F∞: der Jordan-Sternradius fällt mit dem asymptotischen Einstein-Massenlängenparameter zusammen.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Conditional: Bedingung ist die nur behauptete Asymptotik A = 1 + O(r^(−2)) für χ∞ = 0 (D028-C028). Aus r̃ = A(χ)r folgt die Identifikation nur, wenn diese Abschätzung trägt; der Schlussschritt selbst wird im Manuskript nicht ausgeführt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die formale Radiusidentifikation fehlt in SSZ-GM.",
+   "haengt_ab": [
+    "D028-C028"
+   ],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C030",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 161,
+    "zeile_bis": 164,
+    "marke": "Abschnitt 4, D_J"
+   },
+   "seite": 3,
+   "voraussetzungen": [
+    "b = −2.5",
+    "Jordan-Radius r̃ = r_s^J"
+   ],
+   "zitat": "𝐴 = 1 + 𝑂(𝑟−2 ) für 𝜒∞ = 0, gilt im Vergleichsmodell 𝑟𝑠J = 𝐹∞ . Am physikalischen arealen Radius 𝑟 ̃ = 𝑟𝑠J ist 𝐷J = 𝐴(𝜒)𝑒𝜈−𝜈∞ ≃ 0.645533298455.",
+   "aussage": "Zeitmetrik des Kandidaten am Jordan-Radius r̃ = r_s^J: D_J = A(χ)e^(ν−ν∞) ≃ 0.645533298455 (b = −2.5, χ∞ = 0).",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: Wert aus der Lösung des Schießlaufs (Z164).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Zeitmetrik-Größe D_J und ihre Berechnung sind in Lean nicht repräsentiert.",
+   "haengt_ab": [
+    "D028-C026",
+    "D028-C029"
+   ],
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgröße: kanonischer P0-Prüfwert D_P0(r_s) ≃ 0.555027709669 (Z166) — D_J weicht um rund 0.0905 ab (Abweichung vom P0-Referenzmodell)."
+  },
+  {
+   "id": "D028-C031",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 166,
+    "zeile_bis": 166,
+    "marke": "Abschnitt 4, Abweichung vom P0-Prüfwert"
+   },
+   "seite": 3,
+   "zitat": "Dies verfehlt den kanonischen P0-Prüfwert 𝐷P0 (𝑟𝑠 ) ≃ 0.555027709669 um rund 0.090506.",
+   "aussage": "D_J ≃ 0.645533298455 verfehlt den kanonischen P0-Prüfwert D_P0(r_s) ≃ 0.555027709669 um rund 0.090506.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: die Differenz 0.645533298455 − 0.555027709669 = 0.090505588786 ≈ 0.090506 ist unmittelbare Buchführung über die genannten Werte.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Der Vergleich mit dem P0-Prüfwert ist nicht formalisiert; P0 selbst ist in SSZ-GM nicht definiert.",
+   "haengt_ab": [
+    "D028-C030"
+   ],
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgröße: P0-Prüfwert D_P0(r_s) ≃ 0.555027709669; die Abweichung von rund 0.0905 ist die Spannung."
+  },
+  {
+   "id": "D028-C032",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 166,
+    "zeile_bis": 167,
+    "marke": "Abschnitt 4, Ξ_clock"
+   },
+   "seite": 3,
+   "zitat": "Dies verfehlt den kanonischen P0-Prüfwert 𝐷P0 (𝑟𝑠 ) ≃ 0.555027709669 um rund 0.090506. Auch die nur diagnostisch definierte Größe Ξclock = 1/𝐷J − 1 ≃ 0.549107 ist nicht ΞP0 (𝑟𝑠 ) ≃ 0.801712. Die",
+   "aussage": "Diagnostische Größe Ξ_clock = 1/D_J − 1 ≃ 0.549107 ist ungleich Ξ_P0(r_s) ≃ 0.801712.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: 1/0.645533298455 − 1 = 0.549107… ist unmittelbare Buchführung; der Vergleichswert Ξ_P0(r_s) ≃ 0.801712 wird nur angegeben.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Ξ_clock und Ξ_P0 existieren in SSZ-GM nicht als Objekte.",
+   "haengt_ab": [
+    "D028-C030"
+   ],
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgröße: Ξ_P0(r_s) ≃ 0.801712 (Z167); die Abweichung 0.549 vs. 0.802 ist die Spannung."
+  },
+  {
+   "id": "D028-C033",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 167,
+    "zeile_bis": 168,
+    "marke": "Abschnitt 4, Identifikation nicht erfüllt"
+   },
+   "seite": 3,
+   "zitat": "nur diagnostisch definierte Größe Ξclock = 1/𝐷J − 1 ≃ 0.549107 ist nicht ΞP0 (𝑟𝑠 ) ≃ 0.801712. Die Identifikation 𝜒 ≡ ΞP0 oder Ξclock ≡ ΞP0 ist folglich durch den vorliegenden Kandidaten nicht erfüllt.",
+   "aussage": "Die Identifikation χ ≡ Ξ_P0 oder Ξ_clock ≡ Ξ_P0 ist durch den vorliegenden Kandidaten nicht erfüllt.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: folgt unmittelbar aus den berechneten, ungleichen Werten (D028-C031, D028-C032); eine über die Zahlengleichheit hinausgehende Widerlegung der Identifikation leistet das Manuskript nicht.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Identifikationsfrage (χ ↔ Ξ-Abbildung) ist nicht formalisiert.",
+   "haengt_ab": [
+    "D028-C031",
+    "D028-C032"
+   ],
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgröße: die P0-Referenzwerte D_P0 und Ξ_P0; der Kandidat weicht von beiden ab."
+  },
+  {
+   "id": "D028-C034",
+   "art": "NOTATION",
+   "fundstelle": {
+    "zeile_von": 172,
+    "zeile_bis": 172,
+    "marke": "Abschnitt 5, DEF-Normierung"
+   },
+   "seite": 3,
+   "zitat": "Zur verbreiteten Damour–Esposito-Farèse-Normierung 𝜑 = 𝜒/ 2 gehört 𝛽0 = 2𝑏.",
+   "aussage": "Konventionsabbildung auf die DEF-Normierung: φ = χ/√2; zur Kopplung A = e^(bχ²/2) gehört der DEF-Parameter β0 = 2b (A(φ) = e^(½β0φ²)).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C035",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 173,
+    "zeile_bis": 184,
+    "marke": "Abschnitt 5, PPN-Formeln"
+   },
+   "seite": 4,
+   "gleichung": "γ_PPN − 1 = −2α0²/(1+α0²); β_PPN − 1 = β0α0²/(2(1+α0²)²)",
+   "voraussetzungen": [
+    "masselose quadratische Kopplung",
+    "asymptotisches α0 = d ln A/dφ|∞"
+   ],
+   "zitat": "2𝛼20 𝛽0 𝛼20 𝛾PPN − 1 = − , 𝛽PPN − 1 = . 1 + 𝛼20 2(1 + 𝛼20 )2",
+   "aussage": "PPN-Parameter der skalaren-Tensor-Gravitation für allgemeines asymptotisches α0 = d ln A/dφ|∞: γ_PPN − 1 = −2α0²/(1 + α0²) und β_PPN − 1 = β0α0²/(2(1 + α0²)²).",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Die Formeln werden als etabliert zitiert (\"gelten\") ohne Herleitung im Manuskript — keine schwachfeldige Metrikentwicklung, keine Zwischenschritte. Mein Literaturvergleich bestätigt, dass es genau die etablierten DEF-Beziehungen sind; das trägt die Physikachse, nicht die Manuskriptachse.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Eine formale PPN-Berechnung (schwachfeldige Entwicklung bis zur zweiten Ordnung) fehlt in SSZ-GM; TraversalV10.weak_field_linear_solution löst nur das lineare schwachfeldige System eines anderen Manuskripts und wird von V8 nicht verwendet.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgröße: die etablierten PPN-Beziehungen der masselosen skalaren-Tensor-Gravitation (Damour & Esposito-Farèse [L1, L2]); beide Formeln stimmen mit ihnen exakt überein."
+  },
+  {
+   "id": "D028-C036",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 185,
+    "zeile_bis": 185,
+    "marke": "Abschnitt 5, GR-Grenzwert bei χ∞ = 0"
+   },
+   "seite": 4,
+   "zitat": "Bei 𝜒∞ = 0 folgt 𝛼0 = 0 und damit 𝛾PPN = 𝛽PPN = 1 für schwach selbstgravitierende Körper. Das",
+   "aussage": "Für χ∞ = 0 folgt α0 = 0 und damit γ_PPN = β_PPN = 1 für schwach selbstgravitierende Körper.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Conditional: Bedingung ist die nicht hergeleitete PPN-Formel (D028-C035). Der Einsetzungsschritt (α0 = d ln A/dφ|∞ = b√2·χ∞ = 0; dann Einsetzen in die Formeln) ist unmittelbar, steht aber nur als \"folgt\" im Text und hängt an C035.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die formale PPN-Auswertung des Zweigs χ∞ = 0 fehlt in SSZ-GM.",
+   "haengt_ab": [
+    "D028-C035"
+   ],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgröße: die PPN-Referenzwerte der GR (γ = β = 1); der schwache Zweig reproduziert sie."
+  },
+  {
+   "id": "D028-C037",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 185,
+    "zeile_bis": 187,
+    "marke": "Abschnitt 5, Reichweitenabgrenzung PPN"
+   },
+   "seite": 4,
+   "zitat": "Das beweist jedoch weder die Einhaltung der starken Doppelsternpulsar-Grenzen noch die Abwesenheit von Dipolstrahlung.",
+   "aussage": "Reichweitenabgrenzung: Der Befund γ_PPN = β_PPN = 1 beweist weder die Einhaltung der starken Doppelsternpulsar-Grenzen noch die Abwesenheit von Dipolstrahlung.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C038",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 187,
+    "zeile_bis": 188,
+    "marke": "Abschnitt 5, Beispielkopplung b = −2.5"
+   },
+   "seite": 4,
+   "zitat": "Dipolstrahlung. Die Beispielkopplung 𝑏 = −2.5 entspricht 𝛽0 = −5 und ist als masseloser DEF-Typ durch Doppelsternpulsare stark eingeschränkt [L2–L5]. Eine eigene Daten-Likelihood wurde nicht durchgeführt.",
+   "aussage": "Die Beispielkopplung b = −2.5 entspricht β0 = −5 und ist als masseloser DEF-Typ durch Doppelsternpulsare stark eingeschränkt [L2–L5]; eine eigene Daten-Likelihood wurde nicht durchgeführt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen: Die Abbildung b → β0 = 2·(−2.5) = −5 ist unmittelbar, aber die Einschränkungsbehauptung wird allein mit Literaturverweisen [L2–L5] getragen; keine eigene Rechnung oder Likelihood im Manuskript.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Eine formale Kopplung an Pulsar-Schranken (Likelihood über (α0, β0)) fehlt in SSZ-GM.",
+   "status_physik": "TENSION",
+   "beleg_physik": "Vergleichsgröße: Doppelsternpulsar-Schranken im (α0, β0)-Raum der masselosen DEF-Klasse [L2–L5]; β0 = −5 liegt im stark eingeschränkten Bereich."
+  },
+  {
+   "id": "D028-C039",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 189,
+    "zeile_bis": 190,
+    "marke": "Abschnitt 5, lineare Kopplung zum Vergleich"
+   },
+   "seite": 4,
+   "gleichung": "γ_PPN = (1 − 2a²)/(1 + 2a²)",
+   "zitat": "Zum Vergleich liefert eine lineare Kopplung 𝐴 = 𝑒𝑎𝜒 für 𝑎 = −0.2 in derselben Feldnormierung 𝛾PPN = (1 − 2𝑎2 )/(1 + 2𝑎2 ) ≃ 0.85185185.",
+   "aussage": "Vergleichsrechnung: Eine lineare Kopplung A = e^(aχ) mit a = −0.2 in derselben Feldnormierung liefert γ_PPN = (1 − 2a²)/(1 + 2a²) ≃ 0.85185185.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Conditional: Bedingung ist die nicht hergeleitete PPN-Formel (D028-C035). Der Zwischenschritt α0² = 2a² (aus α0 = a√2) und das Einsetzen stehen nicht im Manuskript; die Zahlenauswertung 0.92/1.08 = 0.851851… ist unmittelbare Buchführung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die PPN-Auswertung linearer Kopplungen ist nicht formalisiert.",
+   "haengt_ab": [
+    "D028-C035"
+   ],
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C040",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 190,
+    "zeile_bis": 191,
+    "marke": "Abschnitt 5, Korrektur früherer Einordnung"
+   },
+   "seite": 4,
+   "zitat": "Das korrigiert eine frühere mögliche Vermischung von konkreten kompakten Stern-Fernfeldkoeffizienten und universellen schwachfeldigen PPN-Parametern.",
+   "aussage": "Die Vergleichsrechnung korrigiert eine frühere mögliche Vermischung konkreter kompakter Stern-Fernfeldkoeffizienten mit universellen schwachfeldigen PPN-Parametern.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C041",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 194,
+    "zeile_bis": 203,
+    "marke": "Abschnitt 6, EOS-Empfindlichkeits-Tabelle"
+   },
+   "seite": 4,
+   "voraussetzungen": [
+    "K = 0.25 fest",
+    "FEM mit 160 Elementen"
+   ],
+   "zitat": "Bei festem 𝐾 = 0.25 und variierter zentraler Dichte 𝜌𝑐̃ ergeben sich in einer unabhängig wiederholten FEM-Rechnung mit 160 Elementen: 𝜌𝑐̃ 𝑏kritisch 𝛽0,kritisch ≃ 2𝑏 0.35 -2.896264 -5.792528 0.45 -2.546364 -5.092729 0.60 -2.288018 -4.576036 0.75 -2.186749 -4.373497 0.90 -2.172806 -4.345612 1.10 -2.243444 -4.486888",
+   "aussage": "Empfindlichkeit der Schwelle gegenüber der Materieklasse (K = 0.25 fest, unabhängig wiederholte FEM-Rechnung mit 160 Elementen): b_kritisch = −2.896264, −2.546364, −2.288018, −2.186749, −2.172806, −2.243444 für ρ̃_c = 0.35, 0.45, 0.60, 0.75, 0.90, 1.10; β0,kritisch ≃ 2b = −5.792528, −5.092729, −4.576036, −4.373497, −4.345612, −4.486888.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: Tabellenwerte (Z197–203); die β0-Spalte ist unmittelbare Buchführung (Verdopplung) über die b-Spalte.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Parameterabhängigkeit des Eigenwertproblems ist in Lean nicht repräsentiert.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C042",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 206,
+    "zeile_bis": 206,
+    "marke": "Abschnitt 6, keine universelle Schwelle"
+   },
+   "seite": 4,
+   "zitat": "Die Schwelle ist keine universelle Konstante und insbesondere nicht aus dem Goldenen Schnitt 𝜑",
+   "aussage": "Die kritische Schwelle ist keine universelle Konstante und insbesondere nicht aus dem Goldenen Schnitt φ abgeleitet.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: die Nicht-Universalität ist allein durch die sechs gerechneten Dichtewerte belegt (b_kritisch variiert zwischen −2.90 und −2.17); eine allgemeinere Aussage wird nicht hergeleitet, und die Verneinung einer Goldenen-Schnitt-Herleitung wird im Manuskript nicht ausgeführt (kein Vergleich mit einem φ-Wert).",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die formale Parameterabhängigkeit der Schwelle fehlt in SSZ-GM.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C043",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 207,
+    "zeile_bis": 208,
+    "marke": "Abschnitt 6, methodische Grenze"
+   },
+   "seite": 4,
+   "zitat": "Der Vergleich mit 𝛽0 -Grenzen der Literatur darf eine realistische Zustandsgleichung und ein tatsächlich skalarisiertes Mehrkörpermodell nicht überspringen.",
+   "aussage": "Methodische Grenze: Der Vergleich mit β0-Grenzen der Literatur darf eine realistische Zustandsgleichung und ein tatsächlich skalarisiertes Mehrkörpermodell nicht überspringen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C044",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 222,
+    "zeile_bis": 223,
+    "marke": "Abschnitt 7, Gate-Tabelle h-Nullstellen"
+   },
+   "seite": 5,
+   "zitat": "Zentrum und keine Nullstelle von BESTANDEN keine globale Kausalitätsaussage ℎ auf Stichprobengitter",
+   "aussage": "Zentrum regulär und h hat auf dem Stichprobengitter keine Nullstelle (BESTANDEN); laut Aussagegrenze keine globale Kausalitätsaussage.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: Gitterbeobachtung ohne globale Behauptung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Metrikfunktion h und ihre Nullstellen sind in Lean nicht repräsentiert.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C045",
+   "art": "NUMERICS",
+   "fundstelle": {
+    "zeile_von": 226,
+    "zeile_bis": 227,
+    "marke": "Abschnitt 7, Gate-Tabelle Lichtkreis"
+   },
+   "seite": 5,
+   "zitat": "Lichtkreisbedingung 𝑟𝜈 ′ − 1 BEREICHSTEST BESTANDEN kein Nullstellenwechsel im geprüften Intervall",
+   "aussage": "Bereichstest Lichtkreisbedingung rν′ − 1: BEREICHSTEST BESTANDEN; kein Nullstellenwechsel im geprüften Intervall.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: Vorzeichenbeobachtung auf dem geprüften Intervall; laut eigener Aussagegrenze der Gate-Tabelle keine globale Aussage.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Die Lichtkreisbedingung ist in Lean nicht repräsentiert.",
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C046",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 234,
+    "zeile_bis": 235,
+    "marke": "Abschnitt 7, Gate-Tabelle Datenverträglichkeit"
+   },
+   "seite": 5,
+   "zitat": "Pulsar-/GW-/NICER- OFFEN / KRITISCH 𝛽0 = −5 stark eingeschränkt Datenverträglichkeit",
+   "aussage": "Offen/kritisch: Verträglichkeit mit Pulsar-, Gravitationswellen- und NICER-Daten ist nicht geprüft; β0 = −5 ist stark eingeschränkt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen erklärt (Gate-Tabelle Z234–235): keine Datenanalyse im Manuskript; die Einschränkungsangabe wiederholt D028-C038.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C047",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 236,
+    "zeile_bis": 237,
+    "marke": "Abschnitt 7, Gate-Tabelle Stabilität"
+   },
+   "seite": 5,
+   "zitat": "Nichtlineare Stabilität und OFFEN statische Eigenwerte genügen gekoppelte QNMs nicht",
+   "aussage": "Offenes Problem: Nichtlineare Stabilität und gekoppelte QNMs des skalarisierten Sterns sind nicht behandelt; die statischen Eigenwerte genügen dafür nicht.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Offen erklärt (Gate-Tabelle Z236–237): Das Manuskript liefert weder eine Stabilitätsanalyse noch QNM-Rechnungen und kennzeichnet den Punkt selbst als offenen Gate.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED"
+  },
+  {
+   "id": "D028-C048",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 241,
+    "zeile_bis": 242,
+    "marke": "Abschnitt 8, Ergebnissatz"
+   },
+   "seite": 5,
+   "zitat": "Der V8-Ansatz zeigt, dass eine fest gewählte kovariante Materie-Skalar-Wirkung nichttriviale kompakte Hintergründe erzeugen kann, ohne 𝛾PPN = 𝛽PPN = 1 für schwache Quellen aufzugeben. Der Preis ist ein",
+   "aussage": "Ergebnissatz: Der V8-Ansatz zeigt, dass eine fest gewählte kovariante Materie-Skalar-Wirkung nichttriviale kompakte Hintergründe erzeugen kann, ohne γ_PPN = β_PPN = 1 für schwache Quellen aufzugeben.",
+   "status_mathematik": "NUMERICAL_ONLY",
+   "beleg_mathematik": "Nur numerisch: Der Existenzteil ruht auf den Schieß-/FEM-Rechnungen (D028-C026), der PPN-Teil ist conditional auf die nicht hergeleiteten PPN-Formeln (D028-C035/C036); eine analytische Herleitung fehlt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Existenztheorie und formale PPN-Auswertung fehlen in SSZ-GM.",
+   "haengt_ab": [
+    "D028-C026",
+    "D028-C036"
+   ],
+   "status_physik": "CONSISTENT",
+   "beleg_physik": "Vergleichsgröße: PPN-Referenzwerte der GR; der schwache Zweig hält sie (im Rahmen von D028-C036), während der starke Zweig nichttriviale Lösungen zeigt."
+  },
+  {
+   "id": "D028-C049",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 242,
+    "zeile_bis": 245,
+    "marke": "Abschnitt 8, Bilanz der Grenzen"
+   },
+   "seite": 5,
+   "zitat": "Der Preis ist ein weiterhin freier Parameter 𝑏, eine testweise gewählte Zustandsgleichung, fehlende Gleichsetzung von 𝜒 und dem physikalischen SSZ-Segmentfeld sowie starke Konflikte bzw. Einschränkungen für die beobachtbaren kompakten Binärsysteme.",
+   "aussage": "Bilanz der Grenzen: weiterhin freier Parameter b, testweise gewählte Zustandsgleichung, fehlende Gleichsetzung von χ mit dem physikalischen SSZ-Segmentfeld sowie starke Konflikte bzw. Einschränkungen für beobachtbare kompakte Binärsysteme.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C050",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 246,
+    "zeile_bis": 248,
+    "marke": "Abschnitt 8, Entscheidungsregel"
+   },
+   "seite": 5,
+   "zitat": "Entscheidungsregel: V8 nicht als P0/P5-Ersatz veröffentlichen. Für eine eigentliche SSZ-Dynamik müssten eine aus Segmentpostulaten begründete Wirkung, die Jordan-Materiekopplung, die radiale und zeitliche Metrik sowie die relevanten Randbedingungen zugleich folgen.",
+   "aussage": "Entscheidungsregel: V8 nicht als P0/P5-Ersatz veröffentlichen; für eine eigentliche SSZ-Dynamik müssten eine aus Segmentpostulaten begründete Wirkung, die Jordan-Materiekopplung, die radiale und zeitliche Metrik sowie die relevanten Randbedingungen zugleich folgen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE"
+  },
+  {
+   "id": "D028-C051",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 248,
+    "zeile_bis": 251,
+    "marke": "Abschnitt 8, nachfolgende Prüfungen"
+   },
+   "seite": 5,
+   "zitat": "Metrik sowie die relevanten Randbedingungen zugleich folgen. Nachfolgende Prüfungen: (1) explizite 𝜒 → Ξ-Abbildung mit P0-Grenzwerten, (2) realistische EOS und Pulsar-Likelihood, (3) radiale und nicht-radiale gekoppelte Moden, (4) nur dann Vergleich mit der archivierten P5-Klasse auf eindeutig gleicher Parameter- und Observablenebene.",
+   "aussage": "Als nachfolgende falsifizierbare Prüfungen genannt: (1) explizite χ → Ξ-Abbildung mit P0-Grenzwerten, (2) realistische EOS und Pulsar-Likelihood, (3) radiale und nicht-radiale gekoppelte Moden, (4) erst dann Vergleich mit der archivierten P5-Klasse auf eindeutig gleicher Parameter- und Observablenebene.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 20,
+  "erfassungsregel": "Erfasst: Definitionen (P0-Metrik, Ansatz, Jordan-Radius), behauptete Formeln und Gleichungssysteme (Kopplung, Feldgleichungen, radiales System, Eigenwertproblem, Robinbedingung, L_ext-Formel, PPN-Formeln), Modellassumptions und Randbedingungen, numerische Tabellen und Tabellenbeobachtungen, begründende Nebensätze (A = 1 + O(r^−2)), Abgrenzungs-, Deutungs- und Entscheidungssätze, offene Fragen. Nicht erfasst: Titel, Inhaltsverzeichnis (Z10–21), Abbildungsbeschriftung ohne eigenen Inhalt (Z179), Literaturangaben (Z254–266), Reproduktionszeile ohne mathematische Aussage (Z271–273) sowie Gate-Zeilen der Audit-Tabelle, die bereits erfasste Aussagen wiederholen (Z215–221: C022/C024/C026; Z224–225: Restwert 1.01e−9 aus C026; Z228–229: C036; Z230: gerundete Wiederholung von C031; Z231–232: C033/C008; Z233: Reichweitenangabe wie C006).",
+  "begruendung": "Textgrundlage vollständig (Z1–279) und PDF (6 Seiten, alle Formeln im Satzbild) gelesen. saetze_gezaehlt = 20 = Zahl der Einträge mit Satzart CLAIM; ausgezeichnete THEOREM/LEMMA/COROLLARY/PROPOSITION enthält das Dokument nicht. Keine Aussage fehlt: Sätze ohne mathematischen Gehalt (Erzählung, Verweise, Abbildung, Literatur, Reproduktionsprotokoll) sind laut Leitfaden nicht erfassbar und werden in erfassungsregel aufgeführt; Gate-Zeilen mit Wiederholungscharakter sind den ursprünglichen Aussagen zugeordnet."
+ },
+ "offene_fragen": [
+  "Die Prüfstand-Angabe \"23/23 ausführbare Kontrollen erfolgreich\" (Druckzeilen 32–33) bezieht sich auf Python-Skripte, nicht auf Lean; sie ist durch den strikten Replay vom 10.12.2026 überholt und nur als Reproduzierbarkeitsangabe geführt (D028-C003).",
+  "Feldgleichungen (D028-C011) und radiale Gleichungen (D028-C015) werden ohne jede Herleitung behauptet; die Variation der Wirkung und die Reduktion auf radiale ODEs fehlen im Manuskript vollständig.",
+  "Kein Satz der Lean-Gruppe SSZ-GM behandelt skalarisierte Sternstruktur, Sturm-Liouville-Problem, PPN-Formeln oder einen der Zahlenwerte von V8; alle mathematischen Aussagen sind daher NOT_FORMALIZED (die Gruppe wird von vielen Einheiten geteilt, eine hohe lean_ohne_claim-Zahl ist erwartbar).",
+  "Die \"C²-Brücke\" des P0-Ξ-Verlaufs (Druckzeile 38) ist nur als Verweis auf frühere Arbeiten [S1] genannt; ihre explizite Definition liegt weder hier noch im Text vor.",
+  "Zeilenzählung (erledigt): Die Textgrundlage enthält pdftotext-Seitentrenner (\\x0c) am Kopf der Zeilen 52, 120, 179, 212 und 271 (279 Zeilen insgesamt, wie in EINHEITEN.json angegeben). Zur Zeit des Audits las check_coverage.py die Datei mit str.splitlines() und zählte dadurch 284 „Zeilen“; die Fundstellen standen in dieser Zählung. Die Koordination hat das Werkzeug noch am 10.12.2026 auf die Zählung der Zeilenumbrüche umgestellt und alle Fundstellen und Zeilenangaben dieser Datei umgestellt."
+ ],
+ "nachtraege_koordination": [
+  {
+   "datum": "10.12.2026, 21:10 UTC",
+   "art": "Zeilenzählung",
+   "text": "Fundstellen (51) von der Zählung mit Seitentrennern (str.splitlines, 284 Elemente) auf die Zählung der Zeilenumbrüche (279 Zeilen) umgestellt. Inhaltlich ist nichts geändert."
+  }
+ ]
+}

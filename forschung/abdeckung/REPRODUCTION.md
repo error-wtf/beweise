@@ -91,11 +91,11 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 | Originalarbeiten | `python3 -IB tools/register_originals.py --check` | 21 genannte Titel, 24 Dateien |
 | Toolchain | `python3 -IB tools/build_toolchain_locks.py --check` | Hashes und Revisionen gegen Quittung und Rechner |
 | Korrekturen | `python3 -IB tools/build_correction_register.py --check` | Korrekturen aus drei Quellen mit Belegen |
-| Replay aus frischem Klon (CI) | GitHub-Aktion `lean-replay.yml` | mit Erfolg belegt für `173745e`, `1fb189c`, `4415737`, `957f378`; der Lauf für `eed68f4` (20:08 UTC angestoßen) lief bei Redaktionsschluss (20:40 UTC) noch |
+| Replay aus frischem Klon (CI) | GitHub-Aktion `lean-replay.yml` | mit Erfolg belegt für `173745e`, `1fb189c`, `4415737`, `957f378`; die Läufe für `eed68f4` wurden beim nächsten Push abgebrochen (veraltet), die Läufe für `09ec756` (20:40 UTC angestoßen) liefen bei Redaktionsschluss (20:44 UTC) noch |
 
 ## Nicht ausgeführt
 
-- Der Push vom Abend (`eed68f4`, 20:08 UTC) machte das Release-Tor auf dem Runner rot (drei Teilprüfungen setzen örtliche Bestände voraus; behoben, siehe [CHANGELOG](../../CHANGELOG.md)). Der CI-Replay für `eed68f4` war bei Redaktionsschluss (20:40 UTC) nicht beendet; der Stand von danach war noch nicht gepusht.
+- Das Release-Tor war auf dem Runner seit dem Push `eed68f4` (20:08 UTC) rot (drei Teilprüfungen setzen örtliche Bestände voraus; behoben, siehe [CHANGELOG](../../CHANGELOG.md)) und ist für `09ec756` (20:40 UTC auf beiden Zweigen) wieder grün. Der CI-Replay für `09ec756` war bei Redaktionsschluss (20:44 UTC) nicht beendet. Jeder neue Push bricht die laufenden Replay-Läufe ab: Vor einem Push ist abzuwarten, bis der Replay des zuletzt veröffentlichten Stands beendet ist, sonst gibt es für keinen Stand des Abends einen Replay aus dem Klon.
 - Kein Replay aus einem frischen Klon für den Bestand ab dem fünften Lauf; der letzte belegte frische Klon ist der
   Commit `173745e` (113 Dateien).
 - Kein Replay der 194 übrigen Lean-Pfade ohne strengen Beleg (198 abzüglich der vier absichtlich roten Tore; Entwurf der
