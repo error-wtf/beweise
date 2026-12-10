@@ -2,42 +2,42 @@
 
 Erzeugt von `tools/check_coverage.py`; Replay-Beleg `belege/replay-20261210` (2586 Theoreme in 185 Modulen).
 
-Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze (899 in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.
+Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze (1139 in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.
 
 Abdeckungsgrade: FULLY_FORMALIZED (ein kernelgeprüfter Lean-Satz von gleicher Stärke und gleichem Inhalt), PARTIALLY_FORMALIZED (nur Teil, Spezialfall, schwächere Folgerung, Voraussetzung, Definition oder Notation), NOT_FORMALIZED (kein Bezug), NOT_APPLICABLE (keine mathematische Aussage, die eines Beweises fähig ist).
 
 ## Gesamtzahl
 
-954 Aussagen in 14 geprüften Einheiten.
+1164 Aussagen in 16 geprüften Einheiten.
 
-**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 55. Hiervon vollständig formalisiert: 12; teilweise: 21; nicht: 22.**
-Alle Aussagen: vollständig 83, teilweise 175, nicht 445, nicht anwendbar 251. Darunter 78 Definitionen: vollständig 11, teilweise 8, nicht 59.
+**Davon analytisch bewiesene Sätze (Satzart mit Beweis im Manuskript): 88. Hiervon vollständig formalisiert: 39; teilweise: 24; nicht: 25.**
+Alle Aussagen: vollständig 155, teilweise 203, nicht 476, nicht anwendbar 330. Darunter 96 Definitionen: vollständig 23, teilweise 10, nicht 63.
 
-**Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 60 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
+**Nur in Lean bewiesen, im Manuskript ohne Beweis (behauptet oder bedingt): 93 Aussagen.** Hier schließt die formale Beweisführung eine Lücke des Manuskripts; das Manuskript selbst erbringt den Beweis nicht.
 
 | Mathematischer Status | Abdeckung | Anzahl |
 |---|---|---:|
-| CONDITIONAL | FULLY_FORMALIZED | 3 |
-| CONDITIONAL | NOT_FORMALIZED | 53 |
-| CONDITIONAL | PARTIALLY_FORMALIZED | 32 |
-| DEFINITION | FULLY_FORMALIZED | 11 |
+| CONDITIONAL | FULLY_FORMALIZED | 17 |
+| CONDITIONAL | NOT_FORMALIZED | 57 |
+| CONDITIONAL | PARTIALLY_FORMALIZED | 34 |
+| DEFINITION | FULLY_FORMALIZED | 23 |
 | DEFINITION | NOT_APPLICABLE | 3 |
-| DEFINITION | NOT_FORMALIZED | 60 |
-| DEFINITION | PARTIALLY_FORMALIZED | 8 |
-| NOT_APPLICABLE | NOT_APPLICABLE | 160 |
+| DEFINITION | NOT_FORMALIZED | 64 |
+| DEFINITION | PARTIALLY_FORMALIZED | 10 |
+| NOT_APPLICABLE | NOT_APPLICABLE | 228 |
 | NUMERICAL_ONLY | NOT_APPLICABLE | 2 |
-| NUMERICAL_ONLY | NOT_FORMALIZED | 27 |
-| NUMERICAL_ONLY | PARTIALLY_FORMALIZED | 9 |
-| OPEN | FULLY_FORMALIZED | 57 |
+| NUMERICAL_ONLY | NOT_FORMALIZED | 31 |
+| NUMERICAL_ONLY | PARTIALLY_FORMALIZED | 10 |
+| OPEN | FULLY_FORMALIZED | 76 |
 | OPEN | NOT_APPLICABLE | 69 |
-| OPEN | NOT_FORMALIZED | 273 |
-| OPEN | PARTIALLY_FORMALIZED | 102 |
-| PHYSICAL_POSTULATE | NOT_APPLICABLE | 13 |
+| OPEN | NOT_FORMALIZED | 289 |
+| OPEN | PARTIALLY_FORMALIZED | 122 |
+| PHYSICAL_POSTULATE | NOT_APPLICABLE | 24 |
 | PHYSICAL_POSTULATE | NOT_FORMALIZED | 7 |
 | PHYSICAL_POSTULATE | PARTIALLY_FORMALIZED | 2 |
-| PROVEN_ANALYTIC | FULLY_FORMALIZED | 12 |
-| PROVEN_ANALYTIC | NOT_FORMALIZED | 23 |
-| PROVEN_ANALYTIC | PARTIALLY_FORMALIZED | 22 |
+| PROVEN_ANALYTIC | FULLY_FORMALIZED | 39 |
+| PROVEN_ANALYTIC | NOT_FORMALIZED | 26 |
+| PROVEN_ANALYTIC | PARTIALLY_FORMALIZED | 25 |
 | UNKLAR | NOT_APPLICABLE | 4 |
 | UNKLAR | NOT_FORMALIZED | 2 |
 
@@ -48,16 +48,18 @@ Alle Aussagen: vollständig 83, teilweise 175, nicht 445, nicht anwendbar 251. D
 | D008 | V21 – Mass Resonance Binding (TeX) | 44 | 30 | 0 | 9 | 24 | 11 | VOLLSTAENDIG |
 | D016 | V17 – Geometry from Phase Relations (TeX) | 54 | 33 | 0 | 7 | 30 | 17 | VOLLSTAENDIG |
 | D025 | V16 – Geometry through Correlation (TeX) | 66 | 39 | 0 | 10 | 38 | 18 | FEHLERHAFT: 20 berichtigt (eingetragen), 1 übersehen |
-| D032 | V11-Forschungsnachtrag (TeX) | 75 | 48 | 3 | 27 | 26 | 19 | steht aus |
+| D032 | V11-Forschungsnachtrag (TeX) | 75 | 48 | 3 | 27 | 26 | 19 | FEHLERHAFT: 1 berichtigt (eingetragen) |
 | D034 | TOA V0.1 – Synthese (TeX) | 135 | 64 | 0 | 0 | 74 | 61 | FEHLERHAFT: 6 berichtigt (eingetragen) |
+| D045 | Original: Additive Decomposition of the Observed Light-Travel Time | 26 | 5 | 0 | 0 | 11 | 15 | VOLLSTAENDIG |
 | D058 | V22 – Resonance Confinement Phase Dynamics (TeX) | 52 | 36 | 2 | 4 | 36 | 10 | FEHLERHAFT: 7 berichtigt (eingetragen) |
 | D059 | V19 – Phase Correlations Stress Energy (TeX) | 60 | 38 | 1 | 10 | 29 | 20 | FEHLERHAFT: 2 berichtigt (eingetragen) |
 | D061 | V24 – Discrete Phase Resonance (TeX) | 49 | 30 | 0 | 7 | 34 | 8 | FEHLERHAFT: 1 berichtigt (eingetragen) |
 | D069 | V18 – The Hidden Alternating Mode (TeX) | 37 | 22 | 0 | 12 | 17 | 8 | FEHLERHAFT: 2 berichtigt (eingetragen) |
 | D074 | V20 – Causal Phase Geometry Conservation (TeX) | 64 | 32 | 2 | 9 | 34 | 19 | FEHLERHAFT: 26 berichtigt (eingetragen), 1 übersehen |
-| D076 | V15 – Back to the Core, paper.tex | 128 | 88 | 53 | 37 | 17 | 21 | steht aus |
+| D075 | Carmen Core Lean 0.1 – core/paper.tex | 178 | 94 | 73 | 25 | 16 | 64 | steht aus |
+| D076 | V15 – Back to the Core, paper.tex | 134 | 94 | 52 | 40 | 21 | 21 | FEHLERHAFT: 6 berichtigt (eingetragen), 6 übersehen |
 | D077 | V15 – Kapitel Momententransport (TeX) | 66 | 37 | 5 | 25 | 21 | 15 | FEHLERHAFT: 2 berichtigt (eingetragen) |
-| D078 | V14 – Kapitel Rapiditätskarte (TeX) | 69 | 43 | 16 | 11 | 27 | 15 | FEHLERHAFT: 4 berichtigt (noch nicht eingetragen) |
+| D078 | V14 – Kapitel Rapiditätskarte (TeX) | 69 | 43 | 16 | 11 | 27 | 15 | FEHLERHAFT: 4 berichtigt (eingetragen) |
 | D079 | V23 – Intrinsic Phase Binding (TeX) | 55 | 34 | 1 | 7 | 38 | 9 | FEHLERHAFT: 6 berichtigt (eingetragen), 2 übersehen |
 
 ## Lean-Sätze ohne zugehörige Manuskriptaussage
@@ -65,6 +67,8 @@ Alle Aussagen: vollständig 83, teilweise 175, nicht 445, nicht anwendbar 251. D
 Vom Werkzeug gezählt: Sätze der Lean-Gruppen einer Einheit, die von keiner Aussage dieser Einheit genannt werden. Sie sind geprüft, aber es ist nicht belegt, welche Aussage des Manuskripts sie tragen.
 
 - D032: 340 – `inj`, `injEq`, `sizeOf_spec`, `GPos`, `bPos`, `ellPos`, `lamLt`, `lamPos`, `mPos`, `inj`, `injEq`, `sizeOf_spec` …
-- D076: 59 – `eq_1`, `eq_1`, `eq_1`, `chart_eta_reverse`, `chart_eta_zero`, `chart_even_reverse`, `chart_odd_reverse`, `chart_pair_inverse`, `eq_1`, `eq_1`, `clock_rate_decreases`, `eq_1` …
+- D045: 19 – `acoustic_angle`, `flrw_quadratic_pullback`, `normalization`, `proper_hubble`, `strictMono_time`, `wrong_angle_factor`, `closed_chain`, `indistinguishable`, `eq_1`, `open_chain`, `eq_1`, `flat_measure_chain` …
+- D075: 138 – `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `chart_beta_isotropic`, `chart_beta_isotropic_derivative`, `chart_coeff_inverse`, `chart_coeff_roundtrip`, `chart_directed_minus` …
+- D076: 58 – `eq_1`, `eq_1`, `eq_1`, `chart_eta_reverse`, `chart_eta_zero`, `chart_even_reverse`, `chart_odd_reverse`, `chart_pair_inverse`, `eq_1`, `eq_1`, `clock_rate_decreases`, `eq_1` …
 - D077: 203 – `eq_1`, `arbitrary_cycle`, `eq_1`, `centered_chart`, `centered_chart_injective`, `centered_chart_surjective`, `eq_1`, `eq_1`, `chart_beta_isotropic_derivative`, `chart_coeff_inverse`, `chart_coeff_roundtrip`, `chart_directed_minus` …
 - D078: 213 – `eq_1`, `arbitrary_cycle`, `eq_1`, `centered_chart`, `centered_chart_injective`, `centered_chart_surjective`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `eq_1`, `chart_eta_zero` …

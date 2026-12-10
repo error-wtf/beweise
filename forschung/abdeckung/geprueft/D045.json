@@ -1,0 +1,769 @@
+{
+ "schema_version": 1,
+ "einheit": "D045",
+ "titel": "Original: Additive Decomposition of the Observed Light-Travel Time",
+ "quelle": {
+  "text": "/home/error/.local/share/ssz-abdeckung/2026-12-10/texte/pdf/D045__AdditiveDecompositionoftheObservedLight-TravelTime.pdf.txt",
+  "sha256": "efef7993ea5f5576deadd0946f7cb7154af6996d6290ff43292babb6caa2c841"
+ },
+ "auditor": {
+  "roll": "Auditor",
+  "arbeitszeit": "2026-12-10T20:10:00Z",
+  "bemerkung": "Eigenständige Erfassung aus Textgrundlage und PDF-Satzbild; Lean-Quelltexte der Gruppe SSZ-Verwandt vollständig gelesen (FLRWLapseEquivalence.lean, FrequencyLoopNoGo.lean, RadialSchrodingerTransform.lean, RindlerFrequencyCounterexample.lean)."
+ },
+ "claims": [
+  {
+   "id": "D045-C001",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 6,
+    "zeile_bis": 11,
+    "marke": "Einleitung: traditionelle Zerlegung der Lichtlaufzeit"
+   },
+   "zitat": "In gravitational lensing, the observed light-travel time 𝑡obs is traditionally expressed as the sum of a\ngeometric contribution and a gravitational (Shapiro) delay,\n\n                                                 𝑡obs = 𝑡geom + 𝑡grav\n\nThe observed time consists of a geometric part plus a gravitational part.",
+   "aussage": "In der Gravitationslinsenphysik wird die beobachtete Lichtlaufzeit t_obs traditionell als Summe eines geometrischen Anteils und eines gravitativen (Shapiro-)Anteils dargestellt: t_obs = t_geom + t_grav; die beobachtete Zeit besteht aus einem geometrischen Teil plus einem gravitativen Teil.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Im Manuskript nur als etablierte Darstellung übernommen („traditionally expressed“); es steht keine Herleitung (etwa der Anschluss der beiden Terme an die Fermat-Potential-Formalisierung der Laufzeit). Der Status erfasst die Tragfähigkeit im Manuskript, nicht den Stand der etablierten Physik.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Lean müsste t_obs, t_geom, t_grav und die additive Zerlegung der beobachteten Laufzeit definieren und die Zerlegung als Satz führen; die Lean-Gruppe SSZ-Verwandt enthält keine solchen Objekte.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgröße: die Standardzerlegung der Linsen-Laufzeit in geometrischen Term und Shapiro-Term im Fermat-Potential-Formalismus (vom Manuskript selbst als traditionelle Darstellung benannt); die Formel ist dort genau so verwirklicht.",
+   "seite": 1,
+   "gleichung": "t_obs = t_geom + t_grav",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C002",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 13,
+    "zeile_bis": 14,
+    "marke": "Einleitung: Bewertung der Standarddarstellung"
+   },
+   "zitat": "This representation, used in the Fermat potential formalism, is effective but it mixes several distinct\nphysical mechanisms into only two broad terms.",
+   "aussage": "Bewertung der Standarddarstellung: die im Fermat-Potential-Formalismus verwendete Zweiterm-Darstellung sei wirksam, vermische aber mehrere verschiedene physikalische Mechanismen in nur zwei breite Terme (Abgrenzungs-/Deutungssatz ohne eigene Herleitung).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C003",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 16,
+    "zeile_bis": 21,
+    "marke": "Einleitung: Zentralansatz (Vorschlag und Hauptformel)"
+   },
+   "zitat": "Here we propose a more explicit additive decomposition in which the geometric, gravitational, and\nkinematic contributions are separated through distinct Lorentz-type factors.\n\n                       𝑐 𝑡obs =                  𝛾GR\n                                                 ⏟𝐿                  +            𝛾⏟SR 𝑣 𝜏\n                                  gravitational (Shapiro + geometry)   special relativistic (kinematic)",
+   "aussage": "Zentraler Modellansatz (vorgeschlagen, nicht hergeleitet): die beobachtete Lichtlaufzeit zerfällt additiv als c·t_obs = γ_GR·L + γ_SR·v·τ, mit γ_GR·L als Gravitationsterm (beschriftet „gravitational (Shapiro + geometry)“) und γ_SR·v·τ als spezialrelativistischem kinematischem Term; die Beiträge sollen durch getrennte Lorentz-artige Faktoren separiert werden. Die Ankündigung nennt „geometrische, gravitative und kinematische“ Beiträge, die Formel hat aber nur zwei Terme; der geometrische Anteil steckt im Gravitationsterm.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Kein mathematischer Satz: der Ansatz wird gesetzt („Here we propose“) und nicht aus der Standardzerlegung t_obs = t_geom + t_grav (D045-C001) hergeleitet; wie t_geom und t_grav auf γ_GR·L bzw. γ_SR·v·τ abgebildet würden, zeigt das Manuskript nicht. Als Modellannahme über die Lichtlaufzeit geführt.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C001"
+   ],
+   "seite": 1,
+   "gleichung": "c·t_obs = γ_GR·L + γ_SR·v·τ",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C004",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 24,
+    "zeile_bis": 33,
+    "marke": "Einleitung: Größendefinitionen (where-Liste)"
+   },
+   "zitat": "where:\n\n    •    L is the baseline geometric distance in the instantaneous rest frame of the gravitational\n         environment,\n    •    𝜸𝑮 𝑹 is the gravitational scaling factor (encoding gravitational time dilation, Shapiro delay,\n         and local curvature effects),\n    •    𝜸𝑺𝑹 is the special-relativistic Lorentz factor associated with the peculiar velocity of the\n         source, lens, or observer,\n    •    𝒗 is the relative velocity along the line of sight,\n    •    𝝉 is the proper time interval associated with the emitting system.",
+   "aussage": "Definitionen der im Ansatz verwendeten Größen: L ist die Basis-geometrische Distanz im momentanen Ruhsystem der gravitativen Umgebung; γ_GR ist der gravitative Skalierungsfaktor (soll gravitative Zeitdilatation, Shapiro-Verzögerung und lokale Krümmungseffekte kodieren); γ_SR ist der spezialrelativistische Lorentz-Faktor zur Pekuliargeschwindigkeit von Quelle, Linse oder Beobachter; v ist die Relativgeschwindigkeit entlang der Sichtlinie; τ ist das Eigenzeitintervall des emittierenden Systems. Die Zuschreibung, γ_GR „kodiere“ Shapiro-Verzögerung und Krümmungseffekte, bleibt ohne formale Definition des Faktors.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Lean müsste die Objekte L, γ_GR, γ_SR, v, τ mit diesen Bedeutungen definieren; in der Gruppe SSZ-Verwandt gibt es keine entsprechenden Definitionen.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C005",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 35,
+    "zeile_bis": 39,
+    "marke": "Einleitung: Deutung der beiden Terme"
+   },
+   "zitat": "This provides a physically transparent decomposition:\n\n    •    𝜸𝑮𝑹 · 𝑳 contains all gravitational distortions of spacetime affecting light propagation,\n    •    𝜸𝑺𝑹 · 𝒗 · 𝝉 captures the special-relativistic kinematic effects (including Doppler shifts and\n         time dilation due to motion).",
+   "aussage": "Deutung der Terme: γ_GR·L soll alle gravitativen Raumzeit-Verzerrungen enthalten, die die Lichtausbreitung beeinflussen; γ_SR·v·τ soll die spezialrelativistischen kinematischen Effekte erfassen (einschließlich Dopplerverschiebungen und Zeitdilatation durch Bewegung).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C006",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 41,
+    "zeile_bis": 45,
+    "marke": "Einleitung: strukturelle Analogie zur Energieaufspaltung"
+   },
+   "zitat": "This formulation is structurally analogous to the additive split of relativistic energies,\n\n                                                  𝐸tot = 𝐸GR + 𝐸SR ,\nhighlighting the conceptual similarity between the decomposition of energy contributions and the\ndecomposition of observed light-travel times in lensing scenarios.",
+   "aussage": "Strukturelle Analogiebehauptung: die Zerlegung der Lichtlaufzeit sei strukturell analog zur additiven Aufspaltung relativistischer Energien E_tot = E_GR + E_SR; behauptet wird eine konzeptuelle Ähnlichkeit beider Zerlegungen. Eine formale Entsprechung zwischen den Termen wird nicht definiert.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "seite": 1,
+   "gleichung": "E_tot = E_GR + E_SR",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C007",
+   "art": "QUESTION",
+   "fundstelle": {
+    "zeile_von": 47,
+    "zeile_bis": 53,
+    "marke": "Einleitung: Programmfragen (future work)"
+   },
+   "zitat": "In future work, we will apply this decomposition to observational data from strong gravitational\nlenses to test:\n\n    •    whether gravitational and kinematic components can be empirically isolated,\n    •    whether this formulation offers practical advantages over the standard Fermat potential\n         approach,\n    •    whether it provides insight into anomalies such as the H₀ tension.",
+   "aussage": "Drei offene Programmfragen für die Anwendung auf Daten starker Linsen: (1) Lassen sich gravitative und kinematische Komponenten empirisch isolieren? (2) Bietet die Formulierung praktische Vorteile gegenüber dem Standard-Fermat-Potential-Ansatz? (3) Liefert sie Einblick in Anomalien wie die H₀-Spannung?",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "seite": 1,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C008",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 57,
+    "zeile_bis": 64,
+    "marke": "Abschnitt Visibility Threshold: Sichtbarkeitspostulat"
+   },
+   "zitat": "The additive decomposition\n\n                                          𝑐𝑡𝑜𝑏𝑠 = 𝛾𝐺𝑅 𝐿 + 𝛾𝑆𝑅 𝑣𝜏\n\nmakes an additional phenomenon explicit that is usually hidden in the standard lensing equations:\n\nLight becomes observable only when the special-relativistic (SR) coherence of the wave exceeds the\ngravitational (GR) segmentation imposed by the local spacetime curvature.",
+   "aussage": "Sichtbarkeitspostulat des Modells: Licht wird nur dann beobachtbar, wenn die spezialrelativistische (SR-)Kohärenz der Welle die gravitative (GR-)Segmentierung übersteigt, die die lokale Raumzeitkrümmung auferlegt; die additive Zerlegung mache dieses Phänomen explizit, das in den Standard-Linsengleichungen verborgen sei.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Modellannahme über die Beobachtbarkeit von Licht (Annahme über Lichtausbreitung); das Manuskript setzt sie („Light becomes observable only when“) ohne Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "seite": 2,
+   "gleichung": "SR-Kohärenz > GR-Segmentierung",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C009",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 66,
+    "zeile_bis": 67,
+    "marke": "Abschnitt Visibility Threshold: Skalenannahme (c² durch v_fall ersetzt)"
+   },
+   "zitat": "In classical relativity, gravitational contributions are often written with a global constant 𝑐 2 .\nHowever, physically the relevant scale in the GR term is the local free-fall velocity",
+   "aussage": "Skalenannahme: in der klassischen Relativität werden gravitative Beiträge oft mit der globalen Konstanten c² geschrieben; physikalisch relevant im GR-Term sei stattdessen die lokale Freifallgeschwindigkeit (Ersetzung der globalen Skala durch eine ortsabhängige).",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Modellannahme; nur qualitativ begründet („However, physically the relevant scale … is the local free-fall velocity“), keine Herleitung.",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "seite": 2,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C010",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 70,
+    "zeile_bis": 74,
+    "marke": "Abschnitt Visibility Threshold: Definition der Freifallgeschwindigkeit"
+   },
+   "zitat": "2GM\n                                               vfall = √\n                                                         r\n\nwhich quantifies the local gradient of spacetime segmentation.",
+   "aussage": "Definition der lokalen Freifallgeschwindigkeit v_fall = √(2GM/r); sie soll den lokalen Gradienten der Raumzeit-Segmentierung quantifizieren.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Lean müsste v_fall = √(2GM/r) als Funktion von M und r definieren; in der Gruppe SSZ-Verwandt nicht vorhanden.",
+   "status_physik": "REFERENCE_MODEL",
+   "beleg_physik": "Vergleichsgröße: die newtonsche Freifallgeschwindigkeit (Fall aus der Ruhe im Unendlichen auf den Radius r), identisch mit der newtonschen Fluchtgeschwindigkeit √(2GM/r) — die Formel ist in der newtonschen Mechanik genau so verwirklicht. Die Deutung als „lokaler Gradient der Raumzeit-Segmentierung“ ist modellintern und ohne Vergleichsgrundlage.",
+   "seite": 2,
+   "gleichung": "v_fall = √(2GM/r)",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C011",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 74,
+    "zeile_bis": 77,
+    "marke": "Abschnitt Visibility Threshold: Energiepostulat E_GR"
+   },
+   "zitat": "Thus the gravitational contribution to\nthe effective energy is not mc 2 but:\n\n                                               EGR = mvfall 2",
+   "aussage": "Energiepostulat: der gravitative Beitrag zur effektiven Energie sei nicht m·c², sondern E_GR = m·v_fall² (mit „thus“ angeschlossen, aber nicht hergeleitet; baut auf der Skalenannahme D045-C009 und der Definition D045-C010 auf).",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Modellannahme zur Energie-Skala; das Manuskript leitet sie nicht her, sondern schließt sie qualitativ an die Skalenwahl an („Thus the gravitational contribution … is not mc² but“).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "seite": 2,
+   "gleichung": "E_GR = m·v_fall²",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C012",
+   "art": "PHYSICAL_ASSUMPTION",
+   "fundstelle": {
+    "zeile_von": 79,
+    "zeile_bis": 81,
+    "marke": "Abschnitt Visibility Threshold: Messbarkeitskriterium"
+   },
+   "zitat": "Electromagnetic waves (especially radio waves) become measurable only when:\n\n                                                ESR > EGR",
+   "aussage": "Messbarkeitskriterium: elektromagnetische Wellen (insbesondere Radiowellen) werden nur messbar, wenn E_SR > E_GR.",
+   "status_mathematik": "PHYSICAL_POSTULATE",
+   "beleg_mathematik": "Modellannahme (Messbarkeitskriterium); das Manuskript setzt sie ohne Herleitung („become measurable only when“).",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "seite": 2,
+   "gleichung": "E_SR > E_GR",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C013",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 83,
+    "zeile_bis": 85,
+    "marke": "Abschnitt Visibility Threshold: behauptete Äquivalenz"
+   },
+   "zitat": "or, equivalently,\n\n                                              𝜸SR vτ = 𝜸GR L",
+   "aussage": "Behauptete Äquivalenz: das Messbarkeitskriterium E_SR > E_GR sei „äquivalent“ dazu, dass γ_SR·v·τ = γ_GR·L; damit werden die Energiegrößen auf die Terme der Laufzeit-Zerlegung abgebildet (E_SR ↔ γ_SR·v·τ, E_GR ↔ γ_GR·L) und die Ungleichung durch eine Gleichung ersetzt.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Im Manuskript nur behauptet („or, equivalently“); keine Herleitung. Es fehlt erstens die Zuordnung E_SR ↔ γ_SR·v·τ und E_GR ↔ γ_GR·L (das Manuskript definiert sie nirgends); zweitens trägt die Äquivalenz formal nicht, weil E_SR > E_GR eine strenge Ungleichung ist, γ_SR·v·τ = γ_GR·L aber eine Gleichung — vermutlich ist der Schwellwertfall gemeint (vgl. die Definition des Sichtbarkeitsradius über E_SR = E_GR, D045-C016). Nachrechnung des Auditors: unter den Parametrisierungen E_SR ~ m·v*² und E_GR = 2GMm/r wäre E_SR > E_GR äquivalent zu v* > v_fall, nicht zu einer Gleichheit.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formal müsste die Abbildung zwischen den Energiegrößen und den Zerlegungstermen definiert und der Zusammenhang zwischen Ungleichung und Gleichung (Schwellwertfall) bewiesen werden.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C003",
+    "D045-C012"
+   ],
+   "seite": 2,
+   "gleichung": "γ_SR·v·τ = γ_GR·L",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C014",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 87,
+    "zeile_bis": 91,
+    "marke": "Abschnitt Visibility Threshold: Deutung für starke Felder"
+   },
+   "zitat": "Near strong gravitational fields (black holes, compact objects), the GR segmentation term 𝜸GR L\nbecomes so large that the SR coherence of the photon wave packet is suppressed.\n\nThe wave is physically present, but not observable, because its internal structure is over-segmented\nby the curvature of spacetime.",
+   "aussage": "Deutung für starke Gravitationsfelder (schwarze Löcher, kompakte Objekte): der GR-Segmentierungsterm γ_GR·L werde so groß, dass die SR-Kohärenz des Photon-Wellenpakets unterdrückt wird; die Welle sei physikalisch vorhanden, aber nicht beobachtbar, weil ihre innere Struktur von der Raumzeitkrümmung übersegmentiert wird.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C008"
+   ],
+   "seite": 2,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C015",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 93,
+    "zeile_bis": 95,
+    "marke": "Abschnitt Visibility Threshold: dynamisches Bild nach außen"
+   },
+   "zitat": "As the wave propagates outward and vfall decreases, the segmentation relaxes.\nOnce the SR coherence term overtakes the GR segmentation term, the electromagnetic wave\nbecomes observable again.",
+   "aussage": "Dynamisches Bild: bei nach außen laufender Welle nehme v_fall ab und die Segmentierung lasse nach; sobald der SR-Kohärenzterm den GR-Segmentierungsterm übersteigt, werde die elektromagnetische Welle wieder beobachtbar. (Die Abnahme von v_fall(r) = √(2GM/r) mit wachsendem r ist unmittelbare Konsequenz der Definition D045-C010.)",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C008",
+    "D045-C010"
+   ],
+   "seite": 2,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C016",
+   "art": "DEFINITION",
+   "fundstelle": {
+    "zeile_von": 97,
+    "zeile_bis": 101,
+    "marke": "Abschnitt Visibility Threshold: Definition des Sichtbarkeitsradius"
+   },
+   "zitat": "We can define a visibility radius rvis as the radius at which the special–relativistic coherence of an\nelectromagnetic wave becomes equal to the gravitational segmentation imposed by the local\nspacetime curvature. Formally, this corresponds to the threshold condition\n\n                                                ESR = EGR",
+   "aussage": "Definition des Sichtbarkeitsradius r_vis als der Radius, an dem die spezialrelativistische Kohärenz einer elektromagnetischen Welle gleich der von der lokalen Raumzeitkrümmung auferlegten gravitativen Segmentierung wird; formal die Schwellwertbedingung E_SR = E_GR.",
+   "status_mathematik": "DEFINITION",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Lean müsste r_vis, E_SR und E_GR definieren und die Schwellwertgleichung als Bedingung fassen; in der Gruppe SSZ-Verwandt nicht vorhanden.",
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "seite": 2,
+   "gleichung": "E_SR = E_GR",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C017",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 103,
+    "zeile_bis": 107,
+    "marke": "Abschnitt Visibility Threshold: Formel r_vis = 2GM/(E_SR/m)"
+   },
+   "zitat": "Using the free–fall velocity vfall (r) = √2GM⁄r and EGR ~m vfall 2 = 2GMm⁄r , we obtain:\n\n                                                         2GM\n                                               rvis =\n                                                        ESR ⁄m",
+   "aussage": "Hergeleitete Formel: aus der Schwellwertbedingung E_SR = E_GR mit v_fall(r) = √(2GM/r) und E_GR = m·v_fall² = 2GMm/r folgt r_vis = 2GM/(E_SR/m) (äquivalent r_vis = 2GMm/E_SR).",
+   "status_mathematik": "PROVEN_ANALYTIC",
+   "beleg_mathematik": "Herleitung im Manuskript Schritt für Schritt nachvollziehbar: Schwellwertbedingung E_SR = E_GR (Textgrundlage Zeile 101, D045-C016), Definition E_GR = m·v_fall² (Zeile 77, D045-C011) mit v_fall² = 2GM/r (Zeilen 70-72, D045-C010; in der „Using“-Zeile 103 ausdrücklich „E_GR ~m vfall 2 = 2GMm⁄r“) liefern E_SR = 2GMm/r_vis; das Auflösen dieser linearen Gleichung nach r_vis (r_vis = 2GMm/E_SR = 2GM/(E_SR/m)) ist unmittelbare Buchführung (Umstellen). Das „~“ in Zeile 103 ist durch die exakte Gleichung E_GR = m·v_fall² aus Zeile 77 gedeckt, da v_fall² = 2GM/r exakt ist. Einziger dem Lesenden verbleibender Schritt ist das Umstellen einer linearen Gleichung.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formal müssten E_GR = m·v_fall², v_fall = √(2GM/r) und die Schwellwertbedingung in Lean definiert und die Auflösung nach r_vis als Satz bewiesen werden; die Gruppe SSZ-Verwandt enthält nichts Entsprechendes.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C010",
+    "D045-C011",
+    "D045-C016"
+   ],
+   "seite": 2,
+   "gleichung": "r_vis = 2GM/(E_SR/m)",
+   "voraussetzungen": [
+    "E_SR = E_GR (Schwellwertbedingung, D045-C016)",
+    "E_GR = m·v_fall² (Modellpostulat, D045-C011)",
+    "v_fall(r) = √(2GM/r) (Definition, D045-C010)"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C018",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 109,
+    "zeile_bis": 114,
+    "marke": "Abschnitt Visibility Threshold: Parametrisierung v* und Formel r_vis = 2GM/v*²"
+   },
+   "zitat": "If we parameterise the SR contribution by an effective coherence scale v* via ESR ~mv* 2",
+   "aussage": "Parametrisierung und Formel: führt man den SR-Beitrag durch eine effektive Kohärenzskala v* ein (vermöge E_SR ~ m·v*²), so wird aus der Formel für r_vis: r_vis = 2GM/v*².",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: die Parametrisierung „E_SR ~ m·v*²“ muss als exakte Gleichung E_SR = m·v*² (Proportionalitätskonstante 1) gelesen werden; das Manuskript schreibt nur „~“ und legt die Konstante nirgends fest. Unter dieser Bedingung folgt die Formel aus D045-C017 durch Einsetzen und Kürzen von m (unmittelbare Buchführung: 2GM/(m·v*²/m) = 2GM/v*²); ohne festgelegte Konstante gälte nur r_vis ~ 2GM/v*².",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formal fehlt die exakte Definition der Parametrisierung (E_SR = m·v*²) sowie der Substitutionsschritt mit Kürzen in Lean.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C017"
+   ],
+   "seite": 3,
+   "gleichung": "r_vis = 2GM/v*²",
+   "voraussetzungen": [
+    "r_vis = 2GM/(E_SR/m) (D045-C017)",
+    "E_SR = m·v*² mit Proportionalitätskonstante 1 (im Manuskript nur „E_SR ~ m·v*²“)"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C019",
+   "art": "CLAIM",
+   "fundstelle": {
+    "zeile_von": 116,
+    "zeile_bis": 118,
+    "marke": "Abschnitt Visibility Threshold: Folgerung für Radio- und Hochenergie-Wellen"
+   },
+   "zitat": "Low–energy (radio) waves with small ESR (small v* ) thus have a large visibility radius and only re-\nemerge far outside the strong–gravity region, while high–energy photons remain observable much\ncloser to the compact object.",
+   "aussage": "Folgerung für die Beobachtbarkeit: energieschwache (Radio-)Wellen mit kleinem E_SR (kleinem v*) haben demnach einen großen Sichtbarkeitsradius und treten erst weit außerhalb des starken Gravitationsbereichs wieder auf; hochenergetische Photonen bleiben viel näher am kompakten Objekt beobachtbar.",
+   "status_mathematik": "CONDITIONAL",
+   "beleg_mathematik": "Bedingung: erbt die Bedingung von D045-C018 (E_SR = m·v*² mit Konstante 1). Der mathematische Kern — aus r_vis = 2GM/v*² folgt kleines v* ↦ großes r_vis und großes v* ↦ kleines r_vis — ist die unmittelbare Monotonie-Ableseung der Formel (2GM/v*² fällt streng in v* für GM > 0, v* > 0); diesen Schritt führt das Manuskript nicht aus. Die physikalische Einkleidung („re-emerge“, „remain observable“) geht über die Mathematik hinaus.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formal müsste die strikte Monotonie von r_vis = 2GM/v*² in v* (bei GM > 0) als Satz bewiesen und mit einer formalen Sichtbarkeitsbedingung verknüpft werden.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C018"
+   ],
+   "seite": 3,
+   "voraussetzungen": [
+    "r_vis = 2GM/v*² (D045-C018, bedingt)",
+    "GM > 0, v* > 0"
+   ],
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C020",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 120,
+    "zeile_bis": 124,
+    "marke": "Abschnitt Visibility Threshold: Erklärungsliste"
+   },
+   "zitat": "This provides a natural explanation for:\n\n    •   why radio emission near compact objects appears “missing,”\n    •   why certain frequencies reappear only beyond a specific radius,\n    •   why low-energy photons emerge from regions that classically appear causally suppressed.",
+   "aussage": "Deutende Erklärungsliste: das Bild liefere eine natürliche Erklärung dafür, (1) warum Radioemission nahe kompakter Objekte „fehlt“, (2) warum bestimmte Frequenzen erst jenseits eines bestimmten Radius wieder auftauchen, (3) warum niederenergetische Photonen aus Regionen emittieren, die klassisch kausal unterdrückt erscheinen.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C012",
+    "D045-C019"
+   ],
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C021",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 130,
+    "zeile_bis": 138,
+    "marke": "Abschnitt Interpretation in the segmented-spacetime model"
+   },
+   "zitat": "In a segmented spacetime, gravity corresponds to a spatially varying segmentation density.\nLight becomes observable when the wave packet has enough internal coherence to form a stable\nsegment pattern.\n\nThus:\n\n    •   GR determines how much a wave is segmented,\n    •   SR determines how much coherence the wave can maintain,\n    •   visibility arises when SR-coherence exceeds GR-segmentation.",
+   "aussage": "Deutung im segmentierten Raumzeit-Modell: Gravitation entspricht einer räumlich variierenden Segmentierungsdichte; Licht wird beobachtbar, wenn das Wellenpaket genug innere Kohärenz für ein stabiles Segmentmuster hat. Folgerung: GR bestimmt, wie stark eine Welle segmentiert wird; SR bestimmt, wie viel Kohärenz die Welle halten kann; Sichtbarkeit entsteht, wenn SR-Kohärenz die GR-Segmentierung übersteigt (Wiederholung des Postulats D045-C008 im Modellbild).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C008"
+   ],
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C022",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 140,
+    "zeile_bis": 144,
+    "marke": "Abschnitt Interpretation: Konsistenzbehauptung"
+   },
+   "zitat": "This is fully consistent with the decomposition\n\n                                           𝐸tot = 𝐸GR + 𝐸SR\n\nand clarifies why the observed light-travel time naturally contains two independent contributions.",
+   "aussage": "Konsistenzbehauptung: dieses Bild sei vollständig verträglich mit der Energie-Zerlegung E_tot = E_GR + E_SR und kläre, warum die beobachtete Lichtlaufzeit natürlich zwei unabhängige Beiträge enthält. Eine formale Verträglichkeit wird weder definiert noch gezeigt.",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C003"
+   ],
+   "seite": 3,
+   "gleichung": "E_tot = E_GR + E_SR",
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C023",
+   "art": "CONJECTURE",
+   "fundstelle": {
+    "zeile_von": 152,
+    "zeile_bis": 152,
+    "marke": "Abschnitt Implications: Vorhersage 1 (Radioband-Schwellen)"
+   },
+   "zitat": "Radio-band visibility thresholds depend on local curvature, not solely on redshift.",
+   "aussage": "Testbare Vorhersage: Sichtbarkeitsschwellen im Radioband hängen von der lokalen Krümmung ab, nicht allein von der Rotverschiebung.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als testbare Vorhersage für kommende Analysen formuliert; keine Herleitung im Manuskript. Der Anschluss an die Modellformel r_vis = 2GM/v*² (Abhängigkeit von M und r bzw. der lokalen Krümmung, nicht von einer Rotverschiebung) wird nicht ausgeführt.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formal müsste „Sichtbarkeitsschwellen im Radioband“ über r_vis bzw. E_SR = m·v*²(ν) formalisiert und die Unabhängigkeit von der Rotverschiebung als Satz geführt werden.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C018"
+   ],
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C024",
+   "art": "CONJECTURE",
+   "fundstelle": {
+    "zeile_von": 153,
+    "zeile_bis": 153,
+    "marke": "Abschnitt Implications: Vorhersage 2 (Lichtkurven)"
+   },
+   "zitat": "Light-curve delays may contain hidden GR/SR crossover signatures.",
+   "aussage": "Testbare Vorhersage: Lichtkurven-Verzögerungen können versteckte GR/SR-Übergangssignaturen enthalten.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als Vorhersage formuliert; keine Herleitung. Auch der mathematische Kern (Übergangsverhalten der Differenz γ_SR·v·τ − γ_GR·L am Schwellwert γ_SR·v·τ = γ_GR·L) wird im Manuskript nicht formalisiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formalisierung der „crossover signatures“ (etwa Vorzeichenwechsel von γ_SR·v·τ − γ_GR·L) und deren Auswirkung auf Lichtkurven-Verzögerungen.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C013"
+   ],
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C025",
+   "art": "CONJECTURE",
+   "fundstelle": {
+    "zeile_von": 154,
+    "zeile_bis": 154,
+    "marke": "Abschnitt Implications: Vorhersage 3 (Multifrequenz)"
+   },
+   "zitat": "Multi-frequency lensing observations can separate GR segmentation from SR coherence.",
+   "aussage": "Testbare Vorhersage: Multifrequenz-Linsenbeobachtungen können GR-Segmentierung von SR-Kohärenz trennen.",
+   "status_mathematik": "OPEN",
+   "beleg_mathematik": "Als Vorhersage formuliert; keine Herleitung im Manuskript; die Trennbarkeit wird nicht formal definiert.",
+   "abdeckung": "NOT_FORMALIZED",
+   "lean": [],
+   "luecke": "Formale Definition der Trennbarkeit (z. B. Frequenzabhängigkeit von v* und Bestimmung von 2GM/v*² aus Multibanddaten) und Nachweis der Beobachtbarkeit.",
+   "status_physik": "UNTESTED",
+   "beleg_physik": "",
+   "haengt_ab": [
+    "D045-C018"
+   ],
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  },
+  {
+   "id": "D045-C026",
+   "art": "INTERPRETATION",
+   "fundstelle": {
+    "zeile_von": 155,
+    "zeile_bis": 155,
+    "marke": "Abschnitt Implications: Vorhersage 4 (Erklärungsanspruch Radiofluss)"
+   },
+   "zitat": "missing radio flux” near compact lenses could be explained without exotic mechanisms.",
+   "aussage": "Erklärungsanspruch: der „fehlende Radiofluss“ nahe kompakter Linsen könne ohne exotische Mechanismen erklärt werden (Deutungs-/Abgrenzungssatz gegenüber der etablierten Deutung).",
+   "status_mathematik": "NOT_APPLICABLE",
+   "beleg_mathematik": "",
+   "abdeckung": "NOT_APPLICABLE",
+   "lean": [],
+   "status_physik": "NOT_APPLICABLE",
+   "beleg_physik": "",
+   "seite": 3,
+   "zitat_geprueft": true,
+   "lean_beleg": [],
+   "verifikation": "NONE",
+   "nanoda": "NONE",
+   "stand": "GEPRUEFT"
+  }
+ ],
+ "vollstaendigkeit": {
+  "saetze_gezaehlt": 5,
+  "erfassungsregel": "Zeile für Zeile über die Textgrundlage (pdftotext-Auszug); alle Formeln zusätzlich am PDF-Satzbild (3 Seiten) verifiziert; Fundstellen folgen der Zeilenzählung des Prüfwerkzeugs (str.splitlines, 158 Einträge inkl. der drei Formfeed-Zeilentrenner, während EINHEITEN.json 156 \\n-Zeilen angibt). Erfasst wurden alle Definitionen, Behauptungen mit mathematischem Gehalt, Modellannahmen, Deutungs- und Abgrenzungssätze, Programmfragen und Vorhersagen.",
+  "begruendung": "Erfasst: Standardzerlegung (C001), Bewertung der Standarddarstellung (C002), Zentralansatz (C003), Größendefinitionen (C004), Termdeutungen (C005), Energieanalogie (C006), Programmfragen (C007), Sichtbarkeitspostulat (C008), Skalenannahme (C009), Definition v_fall (C010), Energiepostulat E_GR (C011), Messbarkeitskriterium (C012), behauptete Äquivalenz (C013), Deutung starker Felder (C014), dynamisches Bild (C015), Definition r_vis (C016), Formel r_vis = 2GM/(E_SR/m) (C017), Parametrisierung v* und Formel r_vis = 2GM/v*² (C018), Radio-/Hochenergie-Folgerung (C019), Erklärungsliste (C020), Segmentierungsdeutung (C021), Konsistenzbehauptung (C022), Vorhersagen (C023-C025), Erklärungsanspruch Radiofluss (C026). Nicht als eigene Aussage erfasst: Titel/Autoren (Zeilen 1-2), Überschriften (Zeilen 55, 128 und 148 in splitlines-Zählung), die Wiederholung der Zerlegungsgleichung vor dem Sichtbarkeitspostulat (inhaltlich in C008 mit erfasst), die Programmzeile „This refined structure suggests several testable predictions“ und der Abschlusssatz „These predictions will be explored …“ (reine Verweise ohne mathematischen Gehalt). Einträge mit Satzart im Sinne des Werkzeugs (CLAIM): C001, C013, C017, C018, C019 = 5; die drei Vermutungen C023-C025 (art CONJECTURE) zählen nicht als Satzart-Einträge."
+ },
+ "offene_fragen": [
+  "Zeilen 83-85 (splitlines-Zählung): Die Messbarkeitsbedingung ist eine strenge Ungleichung (E_SR > E_GR), die „äquivalente“ Form eine Gleichung (γ_SR·v·τ = γ_GR·L); die behauptete Äquivalenz trägt formal nicht. Vermutlich ist der Schwellwertfall gemeint; außerdem legt das Manuskript die Abbildung E_SR ↔ γ_SR·v·τ und E_GR ↔ γ_GR·L nirgends fest (vgl. D045-C013).",
+  "Zeilen 16-21: Die Ankündigung trennt „geometrische, gravitative und kinematische“ Beiträge, die Formel hat aber nur zwei Terme; der geometrische Anteil steckt im mit „gravitational (Shapiro + geometry)“ beschrifteten Term γ_GR·L. Wie die Standardzerlegung t_obs = t_geom + t_grav (D045-C001) auf γ_GR·L abgebildet wird, zeigt das Manuskript nicht.",
+  "Proportionalitäten „E_GR ~m vfall 2“ und „ESR ~mv* 2“ lassen die Konstanten implizit; nur die Definition E_GR = m·v_fall² steht exakt. D045-C018 und D045-C019 tragen deshalb die Bedingung „Proportionalitätskonstante = 1“.",
+  "Verhältnis zur newtonschen Mechanik (Beobachtung für die Gegenprüfung): v_fall = √(2GM/r) ist die newtonsche Fluchtgeschwindigkeit; m·v_fall² = 2GMm/r ist doppelt so groß wie der Betrag der newtonschen Potentialenergie GMm/r. Das Manuskript sagt nicht, wie sein Begriff „gravitational contribution to the effective energy“ zur klassischen potentiellen Energie steht (D045-C011 als UNTESTED geführt).",
+  "Zeilennummern-Werkzeug: check_coverage.py zählt die Textgrundlage mit str.splitlines(); die drei Formfeed-Zeichen (Seitentrenner von pdftotext) erzeugen dort 158 „Zeilen“, während EINHEITEN.json und einheit_block.py 156 Zeilen (\\n-Zählung) angeben. Alle Fundstellen dieser Auditdatei folgen der Zählung des Prüfwerkzeugs; ab Zeile 54 (156er-Zählung) weichen die Zählungen um 1, ab Zeile 107 um 2 ab.",
+  "Zeilen 47-53 und 151-155: alle empirischen Tests (Isolation der Komponenten, Vorteile gegenüber dem Fermat-Potential-Ansatz, H₀-Spannung, Radioband-Schwellen, Crossover-Signaturen, Multifrequenz-Trennung) sind angekündigt, aber im Manuskript nicht ausgeführt; die Einheit enthält keine Datenrechnung."
+ ],
+ "lean_ohne_claim": [
+  "FLRWLapse.acoustic_angle",
+  "FLRWLapse.flrw_quadratic_pullback",
+  "FLRWLapse.normalization",
+  "FLRWLapse.proper_hubble",
+  "FLRWLapse.strictMono_time",
+  "FLRWLapse.wrong_angle_factor",
+  "FrequencyLoopNoGo.closed_chain",
+  "FrequencyLoopNoGo.indistinguishable",
+  "FrequencyLoopNoGo.loop.eq_1",
+  "FrequencyLoopNoGo.open_chain",
+  "RadialTransform.changeRadial.eq_1",
+  "RadialTransform.flat_measure_chain",
+  "RadialTransform.langer_residual",
+  "RadialTransform.naive_residual_gap",
+  "RadialTransform.radial_chain",
+  "RindlerFrequencyCounterexample.minkowski_pullback_coefficients",
+  "RindlerFrequencyCounterexample.redshift_nontrivial",
+  "_private.RadialSchrodingerTransform.0.RadialTransform.expScale",
+  "_private.RadialSchrodingerTransform.0.RadialTransform.pull"
+ ],
+ "lean_hilfslemmata": 21,
+ "text_geprueft": true,
+ "gegenpruefung": {
+  "gesamteurteil": "VOLLSTAENDIG",
+  "saetze_uebersehen": [],
+  "korrekturen": {},
+  "offene_punkte": [
+   "Lean-Gruppe SSZ-Verwandt vollständig nachgeprüft: Typliste (Sätze der Namensräume FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) und alle vier Quelldateien (FLRWLapseEquivalence.lean, FrequencyLoopNoGo.lean, RadialSchrodingerTransform.lean, RindlerFrequencyCounterexample.lean) gelesen. Kein Satz der Gruppe beweist ganz, teilweise oder als Vorstufe eine Aussage von D045: die Objekte t_obs/t_geom/t_grav, γ_GR·L, γ_SR·v·τ, v_fall, E_GR/E_SR, r_vis kommen in keinem Modul vor; die Rindler- und FLRW-Sätze betreffen andere Objekte (Rindler-lapse 1+ax/c², FLRW-Reparametrisierung, Frequenz-Log-Schleife, radiale Schrödinger-Transformation). Die Null-Zuordnung des Auditors ist in jedem Eintrag zutreffend (auch keine EXACT-, PART- oder WEAKER-Beziehung).",
+   "Schwächster Punkt des Manuskripts bleiben die Proportionalitäten: „E_GR ~ m·v_fall²“ in Zeile 103 ist durch die exakte Gleichung aus Zeile 77 gedeckt, „E_SR ~ m·v*²“ in Zeile 109 lässt die Konstante offen. Die Auditdatei trägt genau diese Unterscheidung (C017 PROVEN_ANALYTIC, C018/C019 CONDITIONAL mit genannter Bedingung) — weder zu großzügig noch zu streng.",
+   "Randnotiz ohne Mangel: die Ankündigungszeilen 150 („This refined structure suggests several testable predictions:“) und 157 („These predictions will be explored …“) sowie die Überschriften (Zeilen 55, 128, 148) sind in begruendung namentlich als nicht erfasst ausgewiesen; die Wiederholung der Zerlegungsformel (Zeile 59) ist in C008 enthalten. Vollständigkeit stimmt; saetze_gezaehlt = 5 entspricht den fünf CLAIM-Einträgen (C001, C013, C017, C018, C019).",
+   "Zeilenzählung unabhängig nachgeprüft: 158 splitlines-Zeilen, 156 \\n-Zeilen (EINHEITEN.json); die drei Formfeeds liegen nach splitlines-Zeile 53 (Seite 1→2), nach Zeile 107 (Seite 2→3) und am Dateiende. Alle 26 Fundstellen und alle seite-Angaben (C001-C007 Seite 1, C008-C017 Seite 2, C018-C026 Seite 3) stimmen; alle Zitate sind wörtlich innerhalb der genannten Zeilen. SHA-256 der Textgrundlage stimmt."
+  ],
+  "urteile": {
+   "D045-C001": "BESTAETIGT",
+   "D045-C002": "BESTAETIGT",
+   "D045-C003": "BESTAETIGT",
+   "D045-C004": "BESTAETIGT",
+   "D045-C005": "BESTAETIGT",
+   "D045-C006": "BESTAETIGT",
+   "D045-C007": "BESTAETIGT",
+   "D045-C008": "BESTAETIGT",
+   "D045-C009": "BESTAETIGT",
+   "D045-C010": "BESTAETIGT",
+   "D045-C011": "BESTAETIGT",
+   "D045-C012": "BESTAETIGT",
+   "D045-C013": "BESTAETIGT",
+   "D045-C014": "BESTAETIGT",
+   "D045-C015": "BESTAETIGT",
+   "D045-C016": "BESTAETIGT",
+   "D045-C017": "BESTAETIGT",
+   "D045-C018": "BESTAETIGT",
+   "D045-C019": "BESTAETIGT",
+   "D045-C020": "BESTAETIGT",
+   "D045-C021": "BESTAETIGT",
+   "D045-C022": "BESTAETIGT",
+   "D045-C023": "BESTAETIGT",
+   "D045-C024": "BESTAETIGT",
+   "D045-C025": "BESTAETIGT",
+   "D045-C026": "BESTAETIGT"
+  }
+ }
+}

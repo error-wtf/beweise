@@ -100,9 +100,15 @@ def main():
     args=p.parse_args()
     n=verify_manifest(ROOT)
     # Berechtigungs-Vorprüfung vor jedem Lauf (Bash): unlesbare Dateien, nicht betretbare Ordner, unerwartete Eigentümer.
-    # Fehlen die Bestände (frischer Klon, CI), endet sie mit 2; Probleme vor Ort sind ein Fehler.
+    # Fehlen die Bestände (frischer Klon, CI), endet sie mit 2; Probleme vor Ort sind ein Fehler. Fehlt auf einem fremden
+    # Rechner auch der Benutzer selbst (kein Home-Verzeichnis), endet sie mit 1, bevor etwas geprüft wird: Dort gibt es
+    # keine Bestände; ein vorhandenes Home-Verzeichnis bleibt ein Fehler.
+    ziel=re.search(r'^ZIEL=(\w+)',(ROOT/'tools/fix_research_permissions.sh').read_text(encoding='utf-8'),re.M).group(1)
     vor=sp.run(['bash',str(ROOT/'tools/fix_research_permissions.sh'),'--preflight'],cwd=ROOT)
-    need(vor.returncode in (0,2),f'permission preflight failed with exit code {vor.returncode}')
+    if not Path('/home',ziel).exists() and vor.returncode==1:
+        print(f'permission preflight not applicable on this machine (no home of {ziel}): no local holdings to check')
+    else:
+        need(vor.returncode in (0,2),f'permission preflight failed with exit code {vor.returncode}')
     green=verify_green(ROOT)
     historical=verify_historical_controls(ROOT)
     checks=(('build_evidence_index.py','--check'),('build_contributions.py','--check'),
@@ -114,7 +120,7 @@ def main():
             ('compare_statements.py','--check'),
             ('verify_versions.py','--check'),('build_source_inventory.py','--check'),('check_coverage.py','--check'),('build_verification.py','--check'),
             ('classify_unverified.py','--check'),('register_originals.py','--check'),('build_toolchain_locks.py','--check'),
-            ('build_correction_register.py','--check'),
+            ('build_correction_register.py','--check'),('build_version_graph.py','--check'),
             ('verify_archive.py',*(['--local-history'] if args.local_history else [])))
     for script,*options in checks:
         sp.run([sys.executable,'-IB',str(ROOT/'tools'/script),*options],cwd=ROOT,check=True)

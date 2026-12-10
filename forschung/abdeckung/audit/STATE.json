@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-10T20:06:58Z",
+ "stand": "2026-12-10T20:28:24Z",
  "auftrag": "/home/error/Dokumente/SSZ_ZCODE_FULL_MASTERPROMPT_2026-12-10.txt (sha256 6e365af4826b97c45509c6e6c7e1153e08cf0bcb74b32ca42cfbc5356e51c25e) und /home/error/Dokumente/SSZ_PROOF.txt (sha256 e3a76e7af9fdb6b3a96fb23668daa7d4a245655de49877587e426977b9962513)",
- "phase": "Phase 2 (Coverage-Audit: 13 Einheiten auditiert, 11 gegengeprüft; Gegenprüfung V15 paper.tex und Auditoren D075/D032/D045 laufen; Dossiers T01, T02, T04 geprüft, T03/T05–T09 nach Kontingentstopp unvollständig; Numerik-Prüfung und Versionsgraph laufen); Erweiterungsauftrag (EXT-00) aufgenommen, Bestandsaufnahme offen",
+ "phase": "Phase 2 (Coverage-Audit: 16 Einheiten auditiert, 15 gegengeprüft; Gegenprüfung D075 und Auditoren D028, D033, D036 laufen; Dossiers T01, T02, T04 geprüft, T03/T05–T09 nach Kontingentstopp unvollständig; Erweiterung: Gruppen A und C laufen)",
  "phase_titel": "Bestandsaufnahme und Baseline (read-only)",
  "abschlusskriterien": {
   "A_Audit": "OFFEN",
@@ -9,7 +9,7 @@
  },
  "git": {
   "zweig_lokal": "research/prime-inversion-traversal",
-  "kopf_lokal": "42a40b1",
+  "kopf_lokal": "vor Snapshot: eed68f4 veröffentlicht (main und Forschungszweig, 20:08 UTC)",
   "origin_main": "957f3785b9d166af453b510b8d8fd63bd12b1a4d",
   "origin_research": "957f3785b9d166af453b510b8d8fd63bd12b1a4d",
   "ungesicherte_aenderungen": null,
@@ -88,18 +88,17 @@
  "laufende_arbeiter": {
   "hinweis": "Unabhängige Arbeiter (Subagenten) am 10.12.2026, seit 19:50 UTC (nach dem Kontingentstopp von 14:29 UTC); höchstens sechs gleichzeitig. Kurzanleitungen im Arbeitsbereich ssz-abdeckung/2026-12-10/.",
   "gegenpruefer": {
-   "D076 (V15 paper.tex)": "gegenpruefung/D076.json(.wip)",
-   "D032 (V11-Nachtrag)": "gegenpruefung/D032.json(.wip)"
+   "D075 (Core paper.tex)": "gegenpruefung/D075.json(.wip)"
   },
   "auditoren": {
-   "D075 (Core paper.tex)": "claims/D075.json(.wip)",
-   "D045 (Original Light-Travel Time)": "claims/D045.json(.wip)",
-   "D028 (Forschungsbericht V8)": "claims/D028.json(.wip)"
+   "D028 (Forschungsbericht V8)": "claims/D028.json(.wip)",
+   "D033 (Sagnac.pdf)": "claims/D033.json(.wip)",
+   "D036 (Emergent Spatial Axes)": "claims/D036.json(.wip)"
   },
   "inv-04": "abdeckung/SOURCE_VERSION_GRAPH.json, VERSION_HISTORY_AND_PROVENANCE.md, VERSIONSGRAPH_EINGABE.json, tools/build_version_graph.py, tests/test_version_graph.py",
   "fertig": {
-   "Auditoren": "D008, D016, D025, D032, D034, D058, D059, D061, D069, D074, D076, D077, D078, D079",
-   "Gegenprüfer": "zwölf: D008, D016, D025, D034, D058, D059, D061, D069, D074, D077, D078, D079",
+   "Auditoren": "D008, D016, D025, D032, D034, D045, D058, D059, D061, D069, D074, D075, D076, D077, D078, D079",
+   "Gegenprüfer": "fünfzehn: D008, D016, D025, D032, D034, D045, D058, D059, D061, D069, D074, D076, D077, D078, D079",
    "Dossiers": "T01, T02, T04 geprüft und berichtigt (dossiers/gegenpruefung/T01.md, T02.md, T04.md)"
   },
   "unterbrochen": {
@@ -107,7 +106,11 @@
    "Gegenprüfung D076": "ohne Datei, neu zu starten",
    "VER-04": "Entwurf im Arbeitsbereich replay-erweiterung/, ohne Bericht"
   },
-  "bei_abschluss": "Gegenprüfung mit `python3 -IB /home/error/.local/share/ssz-abdeckung/2026-12-10/werkzeug/anwenden_gegenpruefung.py <ID>` (erst --trocken) eintragen; danach Gegenprüfer starten; Berichte mit check_coverage.py neu erzeugen; Journal fortschreiben."
+  "bei_abschluss": "Gegenprüfung mit `python3 -IB /home/error/.local/share/ssz-abdeckung/2026-12-10/werkzeug/anwenden_gegenpruefung.py <ID>` (erst --trocken) eintragen; danach Gegenprüfer starten; Berichte mit check_coverage.py neu erzeugen; Journal fortschreiben.",
+  "erweiterung": {
+   "Gruppe C (Beobachtungsäquivalenz)": "/home/error/.local/share/ssz-beobachtung-2026-12-10/{src,notizen}",
+   "Gruppe A (Michelson–Morley)": "dieselbst"
+  }
  },
  "werkzeuge_neu": [
   "forschung/abdeckung/CLAIM_SCHEMA.json",
@@ -127,5 +130,5 @@
   "tools/register_originals.py",
   "tools/run_gate_controls.sh"
  ],
- "abdeckung_stand": "Dreizehn Einheiten auditiert (879 Aussagen; Stand 19:55 UTC): vollständig formalisiert 80, teilweise 148, nicht 419, nicht anwendbar 232; 56 als bewiesen geführt, 57 nur in Lean bewiesen. Zwölf Einheiten gegengeprüft (751 Aussagen): 27/111/402/211; im Manuskript bewiesen 29 (Auditorenursprung 82; 54 zurückgestuft); 76 berichtigte Aussagen, 4 Nachträge, 39 Belege der Nachpflege. Ohne Gegenprüfung: D076 (Gegenprüfung läuft)."
+ "abdeckung_stand": "Sechzehn Einheiten auditiert (1164 Aussagen; Stand 20:25 UTC): vollständig formalisiert 155, teilweise 203, nicht 476, nicht anwendbar 330; 90 als bewiesen geführt, 93 nur in Lean bewiesen. Fünfzehn Einheiten gegengeprüft (986 Aussagen): 82/178/460/266; im Manuskript bewiesen 54 Satzart-Aussagen (11/21/22); 83 berichtigte Aussagen, 10 Nachträge, 56 Rückstufungen (32 CONDITIONAL, 24 OPEN). Ohne Gegenprüfung: D075 (Gegenprüfung läuft)."
 }

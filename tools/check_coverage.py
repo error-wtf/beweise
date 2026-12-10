@@ -234,7 +234,7 @@ def pruefe_einheit(einheit, einheiten, index, definitionen=None, pfad=None):
         if c.get('status_physik') not in {'NOT_APPLICABLE', 'UNTESTED'}:
             pf(bool(c.get('beleg_physik', '').strip()), f'{c.get("id")}: beleg_physik fehlt')
         stelle = c.get('fundstelle', {})
-        pf(isinstance(stelle.get('zeile_von'), int) and isinstance(stelle.get('zeile_bis'), int)
+        pf(isinstance(stelle, dict) and isinstance(stelle.get('zeile_von'), int) and isinstance(stelle.get('zeile_bis'), int)
            and 1 <= stelle['zeile_von'] <= stelle['zeile_bis'], f'{c.get("id")}: fundstelle')
         # Freiwillige Felder der Coverage-Zeile: Seite im Dokument, Gleichung, Voraussetzungen
         pf(c.get('seite') is None or isinstance(c.get('seite'), int) and not isinstance(c.get('seite'), bool)

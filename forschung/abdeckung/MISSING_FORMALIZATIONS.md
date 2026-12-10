@@ -333,7 +333,7 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D032-C057** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung: Direkte Kontrolle der Energiebilanz liefert Edot_m = -(1/2) Summe adot_x udot_x^2 + (C_h/2) Summe bdot_e (u_x-u_y)^2 und Edot_coeff = -Edot_m.
   - Lücke: Formale Differentiation der Energieanteile und Substitution der ODE-Terme; in Lean sind einzelne Substitutionsschritte bewiesen, nicht die Bilanz selbst.
   - Lean-Bezug: `SSZPaper.DiamondV11.matter_exchange` (PART); `SSZPaper.DiamondV11.coefficient_exchange` (PART)
-- **D032-C058** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Satz: Fuer koerzives Potential (beispielsweise V = (kappa_q ||q||^2 + kappa_s ||s||^2)/2 mit kappa_q, kappa_s > 0) existieren die Loesungen des ODE-Systems C054 auf dem endlichen Graphen global in der Zeit; E kontrolliert Koeffizientenfelder und Geschwindigkeiten, die Exponentialgewichte bleiben positiv und gleichmaessig beschraenkt, udot und u bleiben auf endlichen Intervallen beschraenkt; die Konstanten sind gitterabhaengig.
+- **D032-C058** (THEOREM, OPEN, NOT_FORMALIZED): Satz: Fuer koerzives Potential (beispielsweise V = (kappa_q ||q||^2 + kappa_s ||s||^2)/2 mit kappa_q, kappa_s > 0) existieren die Loesungen des ODE-Systems C054 auf dem endlichen Graphen global in der Zeit; E kontrolliert Koeffizientenfelder und Geschwindigkeiten, die Exponentialgewichte bleiben positiv und gleichmaessig beschraenkt, udot und u bleiben auf endlichen Intervallen beschraenkt; die Konstanten sind gitterabhaengig.
   - Lücke: Formalisierung des ODE-Systems auf einem endlichen Graphen, Koerzivitaetsabschaetzung und Fortsetzungsargument in Lean; das ODE-System existiert dort nicht.
 - **D032-C060** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptungen: Zwei reversible Materiefelder auf demselben Graphen koennen verschiedene positive Koeffizienten (a_i, b_i) besitzen; ihre isotropen Kegel sind verschieden, wenn b_1/a_1 != b_2/a_2.
   - Lücke: Formale Kegelrechnung: Kegelgleichung mit (a_i, b_i I), Geschwindigkeitsvergleich und Koppelung an die Isotropieaussage; in Lean nur das Verhaeltnis-Rechnen mit Kegelfaktoren.
@@ -484,6 +484,25 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Für eine Formalisierung müssten die beteiligten Objekte in Lean definiert und die Aussage in gleicher Stärke als kernelgeprüfter Satz geführt werden.
 - **D034-C134** (CLAIM, OPEN, NOT_FORMALIZED): Meta-Aussage über den Prüfstand: Nanoda wurde (für diese Synthese) nicht ausgeführt; die V23/V24-Zahlen werden als Quellenbefunde übernommen, nicht als neu durchgeführte vollständige PDE-Reproduktion ausgegeben.
   - Lücke: Keine Lean-Gruppe für D034 im Replay: Für eine Formalisierung müssten die beteiligten Objekte in Lean definiert und die Aussage in gleicher Stärke als kernelgeprüfter Satz geführt werden.
+
+## D045 – Original: Additive Decomposition of the Observed Light-Travel Time (8)
+
+- **D045-C001** (CLAIM, OPEN, NOT_FORMALIZED): In der Gravitationslinsenphysik wird die beobachtete Lichtlaufzeit t_obs traditionell als Summe eines geometrischen Anteils und eines gravitativen (Shapiro-)Anteils dargestellt: t_obs = t_geom + t_grav; die beobachtete Zeit besteht aus einem geometrischen Teil plus einem gravitativen Teil.
+  - Lücke: Lean müsste t_obs, t_geom, t_grav und die additive Zerlegung der beobachteten Laufzeit definieren und die Zerlegung als Satz führen; die Lean-Gruppe SSZ-Verwandt enthält keine solchen Objekte.
+- **D045-C013** (CLAIM, OPEN, NOT_FORMALIZED): Behauptete Äquivalenz: das Messbarkeitskriterium E_SR > E_GR sei „äquivalent“ dazu, dass γ_SR·v·τ = γ_GR·L; damit werden die Energiegrößen auf die Terme der Laufzeit-Zerlegung abgebildet (E_SR ↔ γ_SR·v·τ, E_GR ↔ γ_GR·L) und die Ungleichung durch eine Gleichung ersetzt.
+  - Lücke: Formal müsste die Abbildung zwischen den Energiegrößen und den Zerlegungstermen definiert und der Zusammenhang zwischen Ungleichung und Gleichung (Schwellwertfall) bewiesen werden.
+- **D045-C017** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Hergeleitete Formel: aus der Schwellwertbedingung E_SR = E_GR mit v_fall(r) = √(2GM/r) und E_GR = m·v_fall² = 2GMm/r folgt r_vis = 2GM/(E_SR/m) (äquivalent r_vis = 2GMm/E_SR).
+  - Lücke: Formal müssten E_GR = m·v_fall², v_fall = √(2GM/r) und die Schwellwertbedingung in Lean definiert und die Auflösung nach r_vis als Satz bewiesen werden; die Gruppe SSZ-Verwandt enthält nichts Entsprechendes.
+- **D045-C018** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Parametrisierung und Formel: führt man den SR-Beitrag durch eine effektive Kohärenzskala v* ein (vermöge E_SR ~ m·v*²), so wird aus der Formel für r_vis: r_vis = 2GM/v*².
+  - Lücke: Formal fehlt die exakte Definition der Parametrisierung (E_SR = m·v*²) sowie der Substitutionsschritt mit Kürzen in Lean.
+- **D045-C019** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Folgerung für die Beobachtbarkeit: energieschwache (Radio-)Wellen mit kleinem E_SR (kleinem v*) haben demnach einen großen Sichtbarkeitsradius und treten erst weit außerhalb des starken Gravitationsbereichs wieder auf; hochenergetische Photonen bleiben viel näher am kompakten Objekt beobachtbar.
+  - Lücke: Formal müsste die strikte Monotonie von r_vis = 2GM/v*² in v* (bei GM > 0) als Satz bewiesen und mit einer formalen Sichtbarkeitsbedingung verknüpft werden.
+- **D045-C023** (CONJECTURE, OPEN, NOT_FORMALIZED): Testbare Vorhersage: Sichtbarkeitsschwellen im Radioband hängen von der lokalen Krümmung ab, nicht allein von der Rotverschiebung.
+  - Lücke: Formal müsste „Sichtbarkeitsschwellen im Radioband“ über r_vis bzw. E_SR = m·v*²(ν) formalisiert und die Unabhängigkeit von der Rotverschiebung als Satz geführt werden.
+- **D045-C024** (CONJECTURE, OPEN, NOT_FORMALIZED): Testbare Vorhersage: Lichtkurven-Verzögerungen können versteckte GR/SR-Übergangssignaturen enthalten.
+  - Lücke: Formalisierung der „crossover signatures“ (etwa Vorzeichenwechsel von γ_SR·v·τ − γ_GR·L) und deren Auswirkung auf Lichtkurven-Verzögerungen.
+- **D045-C025** (CONJECTURE, OPEN, NOT_FORMALIZED): Testbare Vorhersage: Multifrequenz-Linsenbeobachtungen können GR-Segmentierung von SR-Kohärenz trennen.
+  - Lücke: Formale Definition der Trennbarkeit (z. B. Frequenzabhängigkeit von v* und Bestimmung von 2GM/v*² aus Multibanddaten) und Nachweis der Beobachtbarkeit.
 
 ## D058 – V22 – Resonance Confinement Phase Dynamics (TeX) (33)
 
@@ -850,7 +869,98 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D074-C064** (CLAIM, OPEN, NOT_FORMALIZED): Für die räumlich flache FLRW-Metrik ds² = −dt² + a(t)² d r² sind die Christoffelsymbole Γ⁰_jk = a·ȧ·δ_jk und Γʲ_0k = ȧ·δʲ_k/a; sie heben in ∇_{k_i} k_i für k_i = (a⁻¹, a⁻² n_i) die Zeitableitungen exakt auf. Die Aussage trägt die Geodätenbehauptung D074-C051.
   - Lücke: Keine Geometrie (Metrik, Christoffelsymbole, kovariante Ableitung) in der Lean-Gruppe SSZ-V20.
 
-## D076 – V15 – Back to the Core, paper.tex (43)
+## D075 – Carmen Core Lean 0.1 – core/paper.tex (33)
+
+- **D075-C003** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Abstract-Behauptung: Ein Vierzyklus hat drei relative Freiheitsgrade (vier Labels minus Zentrierung), erzwingt aber weder einen dreidimensionalen physikalischen Raum noch eine tetraedrische Geometrie. Inhaltliche Ausarbeitung in §7.1/7.2 des Manuskripts.
+  - Lücke: Ein Lean-Satz, der die relative Freiheitsgradzahl des Vierzyklus als eigene Aussage führt, fehlt; vorhanden sind nur Bijektionshälften des zentrierten Charts.
+  - Lean-Bezug: `CarmenCore.centered_chart_injective` (PART); `CarmenCore.centered_chart_surjective` (PART)
+- **D075-C030** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Nebenform der Viertel-Identität: φ⁴ = 3φ+2, also R_{n+4}=(3φ+2)R_n.
+  - Lücke: Ein Lean-Satz für φ⁴=3φ+2 fehlt; er wäre aus golden_sq durch Ausmultiplizieren ableitbar, ist aber nicht geführt.
+  - Lean-Bezug: `CarmenCore.golden_sq` (PART)
+- **D075-C036** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Der mathematische Wert π ist ungleich 2φ (π≠2φ).
+  - Lücke: Ein Lean-Satz für genau die Aussage π≠2φ fehlt; die vorhandenen Sätze beweisen die strengere Ungleichung.
+  - Lean-Bezug: `CarmenCore.pi_lt_two_golden` (STRONGER); `CarmenCore.pi_not_two_golden_under_bound` (STRONGER)
+- **D075-C041** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Allgemeines Potenzgesetz U^n = φ^n·J^n für alle n∈ℕ.
+  - Lücke: Ein Lean-Satz für das allgemeine Potenzgesetz U^n=φ^nJ^n fehlt; formalisiert ist nur der Fall n=4.
+  - Lean-Bezug: `CarmenCore.gold_quarter_fourth` (PART)
+- **D075-C043** (THEOREM, OPEN, NOT_FORMALIZED): Die Determinante des Entfaltungsoperators ist det U = φ².
+  - Lücke: Eine Determinantenrechnung zu U=φJ existiert in der Lean-Gruppe nicht; formalisierbar aus den Definitionen, aber nicht geführt.
+- **D075-C046** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der Entfaltungsoperator U=φJ ist invertierbar.
+  - Lücke: Ein Lean-Satz „U ist invertierbar“ mit expliziter Inversen fehlt.
+  - Lean-Bezug: `CarmenCore.quarter_fourth` (PART); `CarmenCore.gold_quarter_fourth` (PART)
+- **D075-C051** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Die Definition lässt reelle (nicht notwendig ganzzahlige) effektive Segmentzahlen zu und erhält die vier Phasenlabels.
+  - Lücke: Eine allgemeine Lean-Aussage über den Wertebereich von latency (reelle Werte möglich) fehlt; nur ein Instanzbeispiel ist geführt.
+  - Lean-Bezug: `CarmenCore.noninteger_effective_count` (WEAKER)
+- **D075-C056** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Bezeichneten f_struct und f_clock dieselbe physikalische Frequenz, so folgte S²=1 und wegen S>0 zwingend N_eff=4.
+  - Lücke: Die Zwischenbehauptung S²=1 ist nicht als eigener Lean-Satz vorhanden; Lean schließt direkt auf N=4.
+  - Lean-Bezug: `CarmenCore.same_frequency_forces_reference` (WEAKER)
+- **D075-C065** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Sind alle gerichteten Dreieckssummen null (einschließlich wiederholter Knoten), so folgt d(i,i)=0 und d(i,j)=-d(j,i).
+  - Lücke: d(i,i)=0 und Antisymmetrie sind nicht als eigenständige Lean-Sätze im Typprotokoll; sie liegen nur innerhalb des Beweises von closed_edges_exact.
+  - Lean-Bezug: `CarmenCore.closed_edges_exact` (PART)
+- **D075-C079** (THEOREM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Geometrisches Mittel der Umlaufzeiten: √(T_+·T_-)/T_0 = 1/√(1-β²) - die Lorentzform.
+  - Lücke: Die Wurzelform √(T_+T_-)/T_0=1/√(1-β²) ist nicht als eigener Lean-Satz geführt; vorhanden ist nur die Produktform (mit D=1).
+  - Lean-Bezug: `CarmenCore.clock_pair_product` (PART)
+- **D075-C082** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Für L=2πR und v=ωR beträgt die Koordinatenzeitdifferenz 4πR²ω/(c²-ω²R²).
+  - Lücke: Die vollständige Herleitung (Substitution von T_0=L/c und β=ωR/c in die Differenzformel) ist nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.circle_area_relation` (PART)
+- **D075-C087** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Die inverse Rekonstruktion ist äquivalent zur Rekonstruktion über das geometrische Mittel.
+  - Lücke: Die Äquivalenz der β/D-Rekonstruktion mit der geometrischen Mittelwert-Rekonstruktion ist in der Lean-Gruppe nicht formalisiert.
+- **D075-C088** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Für zwei positive Messzeiten und bekanntes T_0>0 ist |β|<1 automatisch, und Einsetzen der rekonstruierten Werte reproduziert beide Zeiten.
+  - Lücke: Die Manuskriptaussage in der τ_±/T_0-Notation ist nicht als eigener Lean-Satz geführt; die drei vorhandenen Sätze decken die Bausteine in Chart-Notation.
+  - Lean-Bezug: `CarmenCore.chart_inverse_sublight` (PART); `CarmenCore.chart_measured_inverse` (PART); `CarmenCore.chart_reconstruct_common_scale` (PART)
+- **D075-C089** (CLAIM, OPEN, NOT_FORMALIZED): Ohne unabhängige Referenzzeit sind nur β und das Produkt D·T_0 bestimmt (keine separate Bestimmung von D).
+  - Lücke: Die Identifizierbarkeitsaussage (Nichtseparierbarkeit von D und T_0) ist nicht formalisiert.
+- **D075-C092** (COROLLARY, OPEN, PARTIALLY_FORMALIZED): Korollar: Bei D>0 wählt die Bedingung P=1 (äquivalent D²=1-β²) eindeutig die relativistische Uhrenrate D=√(1-β²).
+  - Lücke: Der Schlussschritt „D>0 wählt die positive Wurzel“ ist für den Nulltest nicht als eigener Lean-Satz geführt.
+  - Lean-Bezug: `CarmenCore.clock_pair_nulltest_iff` (PART); `CarmenCore.positive_reversible_rate` (PART)
+- **D075-C104** (CLAIM, OPEN, NOT_FORMALIZED): Behauptung: Im Sagnac-Modell entsprechen den Modenfaktoren algebraisch die normierten Frequenzfaktoren T_0/τ_∓, d.h. T_0/τ_+=(1-β)/D und T_0/τ_-=(1+β)/D.
+  - Lücke: Die Identifikation T_0/τ_±=(1∓β)/D ist in der Lean-Gruppe nicht formalisiert.
+- **D075-C109** (CLAIM, CONDITIONAL, PARTIALLY_FORMALIZED): Behauptung: Die positive reversible Familie bleibt unter Komposition abgeschlossen (neuer Parameter bleibt unterlichtschnell, neue Rate positiv-reversibel).
+  - Lücke: Die Schrankenfolge |a|,|b|<1 ⟹ |(a+b)/(1+ab)|<1 ist nicht formalisiert; nur die Nennerpositivität ist in Lean geführt.
+  - Lean-Bezug: `CarmenCore.velocity_add_regular` (PART)
+- **D075-C110** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Rapiditätsdarstellung: Mit η=artanh β nimmt M_β die Form ((cosh η, sinh η),(sinh η, cosh η)) an, und Komposition entspricht η_12=η_1+η_2.
+  - Lücke: Die Matrixdarstellung mit cosh/sinh und die Additivität η_12=η_1+η_2 sind nicht als eigene Lean-Sätze formalisiert.
+  - Lean-Bezug: `CarmenCore.chartEta` (DEFINITION_ONLY); `CarmenCore.chart_ratio_composition` (PART); `CarmenCore.chart_eta_exp_ratio` (PART)
+- **D075-C118** (CLAIM, CONDITIONAL, NOT_FORMALIZED): Behauptung (zweiter Teil): Der reversible Transfer besitzt die Determinante eins (det M_β(D)=1 unter D²=1-β²).
+  - Lücke: Eine Determinantenrechnung zur Transferfamilie fehlt in der Lean-Gruppe; formalisierbar aus den Definitionen, aber nicht geführt.
+- **D075-C122** (COROLLARY, OPEN, NOT_FORMALIZED): Korollar: Die Dimension von V ist drei (vier Labels minus Zentrierungsbedingung).
+  - Lücke: Eine Dimensionsaussage zu V fehlt in der Lean-Gruppe; formalisierbar über die Chart-Bijektion, aber nicht geführt.
+- **D075-C126** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Die Eigenwerte der zentrierten zyklischen Gram-Matrix lauten 0, 2+2p, 2+2p, -4p.
+  - Lücke: Die Eigenwerte als eigene Aussage fehlen; Lean führt die quadratische Zerlegung, aus der sie lesbar wären.
+  - Lean-Bezug: `CarmenCore.cyclic_decomposition` (PART)
+- **D075-C128** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Notwendigkeits- und Rangteil: Positiv semidefinit nur für -1≤p≤0, und für -1<p<0 hat die Matrix Rang drei.
+  - Lücke: Die Notwendigkeit (PSD ⟹ -1≤p≤0) ist nicht formalisiert; der Rang-drei-Inhalt liegt nur als strikte Positivität auf dem Zentrum vor.
+  - Lean-Bezug: `CarmenCore.cyclic_strict_centered` (PART)
+- **D075-C130** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der reguläre Simplex tritt in der Familie nur als Spezialfall p=q=-1/3 auf.
+  - Lücke: Die volle Spezialisierungsbehauptung (einfache Kennzeichnung des regulären Simplex in der Familie) ist nicht als eigener Lean-Satz geführt.
+  - Lean-Bezug: `CarmenCore.equal_pairs_select_tetrahedron` (PART)
+- **D075-C131** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Die zyklische Permutation A=(0 1 2 3) hat die Eigenwerte 1, i, -1, -i; auf V verbleiben ein zweidimensionaler Rotationsmodus und ein eindimensionaler Wechselmodus.
+  - Lücke: Die Eigenwerte der zyklischen Permutation sind nicht formalisiert; vorhanden ist nur die Modenaktion auf Relativkoordinaten.
+  - Lean-Bezug: `CarmenCore.cyclic_relative_mode_action` (PART)
+- **D075-C133** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Die Determinante der Zyklusaktion auf V ist -1, nach zwei Schritten +1; der einzelne Zyklus ist in dieser Darstellung keine orientierungserhaltende 3D-Rotation.
+  - Lücke: Der Zweischrittfall (+1) und die allgemeine Det-gleich-(-1)-Aussage sind nicht formalisiert.
+  - Lean-Bezug: `CarmenCore.cycle_reverses_volume` (PART); `CarmenCore.cycle_chart_det` (PART)
+- **D075-C137** (CLAIM, PROVEN_ANALYTIC, NOT_FORMALIZED): Behauptung: Die Umkehrung A^{-1} allein erzeugt keine neue Symmetrie (A^{-1} liegt bereits in der von A erzeugten Gruppe).
+  - Lücke: Die Aussage ⟨A,A^{-1}⟩=⟨A⟩ ist in der Lean-Gruppe nicht formalisiert.
+- **D075-C139** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): Für die planare Viertelphase gilt der Mittelwert (1/4)·Σ_{j=0}^3 cos²(jπ/2)=1/2.
+  - Lücke: Die trigonometrische Mittelwertaussage ist in der Lean-Gruppe nicht formalisiert.
+- **D075-C140** (THEOREM, CONDITIONAL, NOT_FORMALIZED): Für die vier normierten Simplexrichtungen im Dreidimensionalen gilt (1/4)·Σ_j v_j·v_j^T = I_V/3 (Einschränkung der Eins auf V, skaliert um 1/3).
+  - Lücke: Die Außenprodukt-Mittelwertaussage für die Simplexrichtungen ist nicht formalisiert.
+- **D075-C141** (CLAIM, OPEN, NOT_FORMALIZED): Begründungssatz mit eigenem Gehalt: Σ_j v_j·v_j^T = (4/3)·(I - 11^T/4).
+  - Lücke: Die Außenproduktsummenformel für die zentrierten Simplexrichtungen ist nicht formalisiert.
+- **D075-C147** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Behauptung (mathematischer Teil): Das Laufzeitintegral ist pfadadditiv.
+  - Lücke: Die Additivität des Integrals t_12=c^{-1}∫s dr ist nicht formalisiert; nur die endliche Summenform liegt vor.
+  - Lean-Bezug: `CarmenCore.finite_path_time` (PART)
+- **D075-C153** (THEOREM, OPEN, PARTIALLY_FORMALIZED): Eine skalare Segmentierungsdifferenz kann in einem spiegelsymmetrischen Modell keine eindeutige nichtnullige spiegelungsungerade Bewegungsrichtung liefern.
+  - Lücke: Das volle Ausschlussargument (skalare Differenz + Spiegelsymmetrie ⟹ keine nichtnullige ungerade Richtung) ist nicht formalisiert; nur der Kern „ungerade ⟹ null“ liegt vor.
+  - Lean-Bezug: `CarmenCore.odd_scalar_selection_zero` (PART)
+- **D075-C158** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Die dimensionslose Zahl N ersetzt nicht die Federkonstante K in der elastischen Energie K·N·s²/2 (die Energieskala bleibt unbestimmt).
+  - Lücke: Die Behauptung „N ersetzt K nicht“ ist nicht als eigener Lean-Satz geführt; vorhanden sind Skalierungslemma und Instanzbeispiel.
+  - Lean-Bezug: `CarmenCore.elastic_energy_scale` (PART); `CarmenCore.elastic_mass_calibration_free` (PART)
+- **D075-C165** (THEOREM, PROVEN_ANALYTIC, NOT_FORMALIZED): In erster Ordnung gilt für P=τ_+τ_-/T_0²: dlog P = dτ_+/τ_+ + dτ_-/τ_- - 2·dT_0/T_0.
+  - Lücke: Die logarithmische Fehlerfortpflanzung ist in der Lean-Gruppe nicht formalisiert.
+
+## D076 – V15 – Back to the Core, paper.tex (50)
 
 - **D076-C011** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der mathematische Wert pi ist nicht 2·phi; eine etwaige effektive Umfang-Radius-Relation wäre eine andere geometrische Observable.
   - Lücke: Ein Satz pi ≠ 2*golden oder pi < 2*golden an gleicher Stelle; Lean liefert die stärkere Schranke, aber nicht als exakte Manuskriptaussage.
@@ -866,6 +976,9 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D076-C035** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Vier Identitäten der geraden und ungeraden Anteile der Laufzeiten: (T_+ + T_−)/(2T_0) = 1/(1−beta^2); (T_+ − T_−)/(2T_0) = beta/(1−beta^2); (T_+ − T_−)/(T_+ + T_−) = beta; geometrisches Mittel sqrt(T_+·T_−)/T_0 = 1/sqrt(1−beta^2).
   - Lücke: Das geometrische Mittel sqrt(T_+ T_−)/T_0 = 1/sqrt(1−b^2) müsste als eigener Satz (Wurzel aus dem Produkt) formalisiert werden.
   - Lean-Bezug: `CarmenCore.sagnac_sum` (PART); `CarmenCore.sagnac_difference` (PART); `CarmenCore.sagnac_normalized` (PART); `CarmenCore.clock_pair_product` (PART); `CarmenCore.sagnac_proper_sum` (PART)
+- **D076-C037** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Für L = 2·pi·R und v = omega·R beträgt die Koordinatenzeitdifferenz T_+ − T_− = 4·pi·R^2·omega/(c^2 − omega^2·R^2).
+  - Lücke: Kombinierter Satz fehlt: T_+-T_- = 2T_0*beta/(1-beta^2) aus plusTime/minusTime, Einsetzen von L = 2*pi*R und v = omega*R, Multiplikation von Zähler und Nenner mit c^2, vereinigt mit circle_area_relation zu einer Aussage über die Koordinatenzeitdifferenz.
+  - Lean-Bezug: `CarmenCore.circle_area_relation` (PART)
 - **D076-C041** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Für zwei positive Messzeiten und bekanntes T_0 > 0 ist |beta| < 1 automatisch; Einsetzen der rekonstruierten Werte reproduziert beide Zeiten. Ohne unabhängige Referenzzeit sind nur beta und das Produkt D·T_0 bestimmt.
   - Lücke: Ein Satz der Nicht-Identifizierbarkeit: für alle h ≠ h' existieren D ≠ D' mit D·T_0 = h (zusammen mit festem beta); dies entspricht einer Skalierungsfreiheit wie in total_rate_degeneracy.
   - Lean-Bezug: `CarmenCore.chart_reconstruct_common_scale` (PART); `CarmenCore.chart_measured_inverse` (PART)
@@ -886,6 +999,9 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D076-C070** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Ausschluss: Eine gewöhnliche differenzierbare Abbildung zweier unabhängiger Parameter hat lokal höchstens Rang zwei; deshalb belegen die erzeugten zeitlichen Interferenzmuster nicht schon eine lokale dreidimensionale physikalische Geometrie.
   - Lücke: Formalisierung der Jacobi-Matrix-Aussage: Abbildung R^2 → R^3, Jacobirang ≤ 2 für beliebige differenzierbare Abbildungen.
   - Lean-Bezug: `CarmenCore.two_coordinate_det_zero` (WEAKER)
+- **D076-C071** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Anforderungen an ein Resonanzmodell: eindeutig definierter Erzeugungsoperator, Energienormierung, Erhaltungssätze und Stabilitätskriterien. Die dimensionslose Zahl N ersetzt nicht die Federkonstante in einer elastischen Energie K·N·s^2/2.
+  - Lücke: Ein allgemeiner Satz über die freie Wahl von K (kein N-Satz fixiert K) müsste formalisiert werden.
+  - Lean-Bezug: `CarmenCore.elasticEnergy.eq_1` (DEFINITION_ONLY); `CarmenCore.elastic_energy_scale` (PART); `CarmenCore.elastic_mass_calibration_free` (WEAKER)
 - **D076-C073** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Ausschluss: Eine positive lokale Uhrenrate allein beweist weder das Fehlen globaler Horizonte noch Geodätenvollständigkeit.
   - Lücke: Formalisierung wäre modellabhängig (Klasse statischer Metriken mit positiver Lapse aber Horizont); keine solche Klasse in der Lean-Gruppe.
   - Lean-Bezug: `CarmenCore.static_null_relation` (PART); `CarmenCore.same_lapse_different_null_speeds` (WEAKER)
@@ -967,6 +1083,17 @@ Alle Aussagen mit Beweis oder offenem Status, die nicht vollständig formalisier
 - **D076-C126** (CLAIM, PROVEN_ANALYTIC, PARTIALLY_FORMALIZED): Eindeutigkeit der Rapidität: Ersetzt man eta durch eine kontinuierliche Funktion h(eta) und fordert dieselbe Kompositionsregel für dieselben kollinearen Geschwindigkeiten, dann folgt die Cauchy-Gleichung h(eta_1 + eta_2) = h(eta_1) + h(eta_2) (Injektivität der Hyperbelparametrisierung); Stetigkeit liefert h(eta) = a·eta; mit der infinitesimalen Kalibrierung h'(0) = 1 folgt a = 1. Eine Ersetzung eta ↦ beta·I_mu(beta, e) liefert daher im Allgemeinen nicht dieselbe Boostgruppe; V15 hält die gewöhnliche Boostgruppe fest und transportiert Delta I als zusätzliche Zustandsinformation.
   - Lücke: Der Eindeutigkeitssatz (stetige Cauchy-Funktion mit Kalibrierung ist Identität, daraus Eindeutigkeit der Kompositionsfunktion) müsste formalisiert werden.
   - Lean-Bezug: `CarmenCore.velocity_add_regular` (PART); `CarmenCore.velocity_add_opposite` (PART)
+- **D076-C130** (CLAIM, OPEN, NOT_FORMALIZED): Die Rekonstruktion D = 2·tau+·tau-/(T_0·(tau+ + tau-)) ist äquivalent zur Bestimmung der Uhrenrate aus dem geometrischen Mittel der Detektorzeiten (mit tau+·tau- = D^2·T_0^2/(1-beta^2)).
+  - Lücke: Die Äquivalenz der arithmetischen und der geometrischen Mittelrekonstruktion müsste als Satz formalisiert werden.
+- **D076-C131** (CLAIM, OPEN, NOT_FORMALIZED): Die Koordinatenaktion (a,b,c,d) ↦ (b,c,d,a) besitzt die Eigenwerte 1, i, −1, −i; auf dem zentrierten Raum V verbleiben ein zweidimensionaler Rotationsmodus und ein eindimensionaler Wechselmodus.
+  - Lücke: Eigenwertberechnung der zyklischen Permutation bzw. ihrer Einschränkung auf V müsste formalisiert werden.
+- **D076-C132** (CLAIM, OPEN, PARTIALLY_FORMALIZED): Der Koeffizient 1/3 der geraden Reihe wird durch die Volterra-Koeffizientenabbildung a_k ↦ a_k/(2k+1) erzeugt (Integration des Terms beta^2); entsprechend entstehen 1/5, 1/7, … aus den weiteren geraden Potenzen.
+  - Lücke: Die konkrete Instanz (beta^2 ↦ 1/3, beta^4 ↦ 1/5, …) müsste als Rechnung formalisiert werden.
+  - Lean-Bezug: `CarmenCore.chart_coeff_inverse` (PART)
+- **D076-C133** (CLAIM, OPEN, NOT_FORMALIZED): Eine Lorentztransformation, die nur einen der beiden Vierervektoren transformiert, verändert im Allgemeinen Gamma = -U·V/c^2 und damit I_rel, anders als eine gemeinsame Transformation.
+  - Lücke: Vierervektoren, Minkowski-Skalarprodukt und die einseitige Transformation müssten zuerst formalisiert werden; in der Lean-Gruppe nur der 1+1-Slice chartMinkowski.
+- **D076-C134** (CLAIM, OPEN, NOT_FORMALIZED): Der Bildmaßtransport auf der Sphäre bleibt bijektiv; bei festgehaltenem Koordinatenbeobachter wird ein ursprünglich isotropes Profil durch die Aberration im Allgemeinen anisotrop (das Bild des invarianten Oberflächenmaßes unter der Richtungsabbildung ist nicht mehr rotationsinvariant).
+  - Lücke: Oberflächenmaß, Bildmaß unter der Aberrationsabbildung und der Verlust der Rotationsinvarianz müssten formalisiert werden.
 
 ## D077 – V15 – Kapitel Momententransport (TeX) (34)
 
