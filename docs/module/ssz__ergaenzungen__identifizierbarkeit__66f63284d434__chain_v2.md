@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`chain_v2`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`chain_v2`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

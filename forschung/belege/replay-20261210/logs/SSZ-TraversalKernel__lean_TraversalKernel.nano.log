@@ -1,0 +1,78 @@
+theorem TraversalKernel.countDP.eq_1 :
+  forall {State : Type 0} (next : State → List State) (accept : State → Bool),
+  State → Eq
+    (TraversalKernel.countDP next accept (OfNat.ofNat 0) x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.16)
+    (ite (Eq (accept x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.16) Bool.true) (OfNat.ofNat 1)
+      (OfNat.ofNat 0)) :=
+  _
+
+theorem TraversalKernel.countDP.eq_2 :
+  forall {State : Type 0} (next : State → List State) (accept : State → Bool),
+  State → (forall (n : Nat),
+  Eq (TraversalKernel.countDP next accept (Nat.succ n) x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.16)
+    (List.sum
+      (List.map (TraversalKernel.countDP next accept n)
+        (next x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.16)))) :=
+  _
+
+theorem TraversalKernel.countDP.eq_def :
+  forall {State : Type 0} (next : State → List State) (accept : State → Bool),
+  Nat → State → Eq
+    (TraversalKernel.countDP next accept x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.15
+      x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.16)
+    (TraversalKernel.endpoints.match_1
+      (fun (x._@.lean.TraversalKernel.1620577813._hygCtx.15.lean.TraversalKernel.1620577813._hygCtx._hyg.34 : Nat)
+        (x._@.lean.TraversalKernel.1620577813._hygCtx.16.lean.TraversalKernel.1620577813._hygCtx._hyg.37 : State) =>
+      Nat) x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.15 x._@.lean.TraversalKernel.1620577813._hygCtx._hyg.16
+      (fun (state : State) => ite (Eq (accept state) Bool.true) (OfNat.ofNat 1) (OfNat.ofNat 0))
+      (fun (n : Nat) (state : State) => List.sum (List.map (TraversalKernel.countDP next accept n) (next state)))) :=
+  _
+
+theorem TraversalKernel.endpoints.eq_1 :
+  forall {State : Type 0} (next : State → List State),
+  State → Eq (TraversalKernel.endpoints next (OfNat.ofNat 0) x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.14)
+    (List.cons x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.14 List.nil) :=
+  _
+
+theorem TraversalKernel.endpoints.eq_2 :
+  forall {State : Type 0} (next : State → List State),
+  State → (forall (n : Nat),
+  Eq (TraversalKernel.endpoints next (Nat.succ n) x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.14)
+    (List.flatMap (TraversalKernel.endpoints next n) (next x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.14))) :=
+  _
+
+theorem TraversalKernel.endpoints.eq_def :
+  forall {State : Type 0} (next : State → List State),
+  Nat → State → Eq
+    (TraversalKernel.endpoints next x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.13
+      x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.14)
+    (TraversalKernel.endpoints.match_1
+      (fun (x._@.lean.TraversalKernel.1058740611._hygCtx.13.lean.TraversalKernel.1058740611._hygCtx._hyg.32 : Nat)
+        (x._@.lean.TraversalKernel.1058740611._hygCtx.14.lean.TraversalKernel.1058740611._hygCtx._hyg.35 : State) =>
+      List State) x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.13
+      x._@.lean.TraversalKernel.1058740611._hygCtx._hyg.14 (fun (state : State) => List.cons state List.nil)
+      (fun (n : Nat) (state : State) => List.flatMap (TraversalKernel.endpoints next n) (next state))) :=
+  _
+
+theorem TraversalKernel.enumeration_eq_recurrence :
+  forall {State : Type 0} (next : State → List State) (accept : State → Bool) (n : Nat) (state : State),
+  Eq (List.length (List.filter accept (TraversalKernel.endpoints next n state)))
+    (TraversalKernel.countDP next accept n state) :=
+  _
+
+theorem TraversalKernel.integer_cycle_not_zero :
+  And (TraversalKernel.phaseClosed (OfNat.ofNat 2) (OfNat.ofNat 2)) (Ne (OfNat.ofNat 2) (OfNat.ofNat 0)) :=
+  _
+
+theorem TraversalKernel.phase_concatenation (xs ys : List Int) :
+  Eq (List.sum (HAppend.hAppend xs ys)) (HAdd.hAdd (List.sum xs) (List.sum ys)) :=
+  _
+
+theorem TraversalKernel.vertex_closure_not_phase_closure :
+  And (Eq (OfNat.ofNat 0) (OfNat.ofNat 0)) (Not (TraversalKernel.phaseClosed (OfNat.ofNat 1) (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

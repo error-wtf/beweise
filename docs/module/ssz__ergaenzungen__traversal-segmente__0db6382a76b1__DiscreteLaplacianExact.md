@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`DiscreteLaplacianExact`](../../eigen/ssz/ergaenzungen/traversal-segmente/0db6382a76b1/DiscreteLaplacianExact.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`DiscreteLaplacianExact`](../../eigen/ssz/ergaenzungen/traversal-segmente/0db6382a76b1/DiscreteLaplacianExact.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

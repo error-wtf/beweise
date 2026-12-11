@@ -1,0 +1,57 @@
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_7 : ∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R]
+  (n : ℕ), (↑n + 1 = 0) = False
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_5 : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀}
+  [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.sszt_eq.eq_1 : ∀ (p M : ℝ) (Ξ : ℝ → ℝ) (r : ℝ),
+  SszItem9.sszt_eq p M Ξ r = (deriv Ξ r = -(M / r ^ 2) * (1 + Ξ r) ^ p)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.endpoints_differ : SszItem9.betaOf 0 ≠ SszItem9.betaOf 3
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_4 : ∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀]
+  [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.deriv_linear_coupling_at_zero : ∀ (a : ℝ), deriv (fun x => 1 + 2 * a * x) 0 = 2 * a
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_initial : ∀ (M C r0 Ξ0 : ℝ),
+  SszItem9.sol_p3 M C r0 = Ξ0 → Ξ0 = (-2 / (M / r0 + C)) ^ (1 / 2) - 1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.deriv_A2_quadratic_at_zero : ∀ (b : ℝ), deriv (fun x => Real.exp (b * x ^ 2)) 0 = 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.betaOf._proof_2 : (1 + 1).AtLeastTwo
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.beta_p0_eq_5_half : SszItem9.betaOf 0 = 5 / 2
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_2 : ∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3]
+  [NeZero 3], (3 = 0) = False
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.betaOf.eq_1 : ∀ (p : ℝ), SszItem9.betaOf p = 5 / 2 - p / 2
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_original_claim_is_false : ¬∀ (M C r : ℝ),
+    r ≠ 0 → -2 / (M / r + C) > 0 → SszItem9.sszt_eq 3 M (fun x => SszItem9.sol_p3 M C x) r
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_3 : ∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4]
+  [NeZero 4], (4 = 0) = False
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.decoupling_slope : ∀ (b : ℝ), deriv (fun x => Real.exp (b * x ^ 2)) 0 = 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.beta_p3_eq_1 : SszItem9.betaOf 3 = 1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_1 : ∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2]
+  [NeZero 2], (2 = 0) = False
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass : ∀ (M C r : ℝ),
+  r ≠ 0 →
+    M / r + C ≠ 0 →
+      -2 / (M / r + C) > 0 →
+        deriv (fun x => SszItem9.sol_p3 M C x) r = -(M / (4 * r ^ 2)) * (1 + SszItem9.sol_p3 M C r) ^ 3
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.betaOf._proof_1 : (4 + 1).AtLeastTwo
+AUDIT_AXIOMS [propext]
+AUDIT_THM SszItem9.counterexample_nonzero : ∀ (a : ℝ), a ≠ 0 → deriv (fun x => 1 + 2 * a * x) 0 ≠ 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_6 : ∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀}
+  (n : ℤ), a ≠ 0 → (a ^ n = 0) = False
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 21

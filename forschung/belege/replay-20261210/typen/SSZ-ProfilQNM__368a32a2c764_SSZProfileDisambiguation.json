@@ -1,0 +1,83 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.directProfile.eq_1",
+  "type": "∀ (a r : ℝ), SSZProfileDisambiguation.directProfile a r = 1 - Real.exp (-(a * r))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.direct_deriv",
+  "type": "∀ (a r : ℝ), HasDerivAt (SSZProfileDisambiguation.directProfile a) (a * Real.exp (-(a * r))) r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.direct_increasing",
+  "type": "∀ (a : ℝ), 0 < a → StrictMono (SSZProfileDisambiguation.directProfile a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.inverseProfile.eq_1",
+  "type": "∀ (a r : ℝ), SSZProfileDisambiguation.inverseProfile a r = 1 - Real.exp (-(a / r))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.inverse_decreasing",
+  "type": "∀ (a : ℝ), 0 < a → StrictAntiOn (SSZProfileDisambiguation.inverseProfile a) (Set.Ioi 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.inverse_deriv",
+  "type": "∀ (a r : ℝ), r ≠ 0 → HasDerivAt (SSZProfileDisambiguation.inverseProfile a) (-(a / r ^ 2) * Real.exp (-(a / r))) r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.physical_inverse_gradient",
+  "type": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < r → deriv (SSZProfileDisambiguation.inverseProfile (phi * rs)) r < 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.same_iff_unit",
+  "type": "∀ (a x : ℝ),\n  0 < a → 0 < x → (SSZProfileDisambiguation.inverseProfile a x = SSZProfileDisambiguation.directProfile a x ↔ x = 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZProfileDisambiguation.wrong_gradient_positive",
+  "type": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < phi / rs * Real.exp (-(phi * rs / r))"
+ }
+]

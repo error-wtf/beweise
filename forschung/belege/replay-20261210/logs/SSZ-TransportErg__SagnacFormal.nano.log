@@ -1,0 +1,32 @@
+theorem SagnacFormal.sagnac_full_holonomy :
+  forall {θ : Real → Complex} {α ν : Complex} {K : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real}
+    {fh : Real},
+  MeasureTheory.Integrable
+      (fun (y : Real) => HMul.hMul (Complex.exp (HMul.hMul (HMul.hMul Complex.I α) (Complex.ofReal y))) (θ y))
+      MeasureTheory.MeasureSpace.volume →
+  (forall (x : Real), Eq (HSub.hSub (volterraUminus θ α x) (volterraUplus θ α x)) (OfNat.ofNat 0)) → (forall (a b
+        c d e f x y z :
+        Real),
+    LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) (HSub.hSub (HMul.hMul a c) (HMul.hMul b b)) → LT.lt
+        (OfNat.ofNat 0) (Sylvester3x3.det3 a b c d e f) →
+    Or (Ne x (OfNat.ofNat 0)) (Or (Ne y (OfNat.ofNat 0)) (Ne z (OfNat.ofNat 0))) → LT.lt (OfNat.ofNat 0)
+      (Sylvester3x3.q3 a b c d e f x y z)) →
+  (forall (K' G' : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (fh' ν' : Real),
+    Eq G' (HSMul.hSMul fh' K') → Eq (Matrix.det (HSub.hSub (HSMul.hSMul (HPow.hPow ν' (OfNat.ofNat 2)) K') G'))
+      (HMul.hMul (HPow.hPow (HSub.hSub (HPow.hPow ν' (OfNat.ofNat 2)) fh') (OfNat.ofNat 3)) (Matrix.det K'))) →
+  (forall (a b c : Real),
+    Real → Real → Real → (forall (u v : Real),
+    LT.lt (OfNat.ofNat 0) a → LT.lt (HMul.hMul b b) (HMul.hMul a c) → LT.lt (OfNat.ofNat 0)
+        (HSub.hSub (HMul.hMul a c) (HMul.hMul b b)) →
+    LT.lt (OfNat.ofNat 0)
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul a u) u) (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) u) v))
+        (HMul.hMul (HMul.hMul c v) v)))) →
+  Real → Eq (OfNat.ofNat 0) (OfNat.ofNat 0) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

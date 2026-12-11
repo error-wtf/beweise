@@ -3,6 +3,712 @@
  "verfahren": "Deklarationen werden zeilenanfangs am Schlüsselwort erkannt (theorem, lemma, def, abbrev, instance, axiom, opaque, structure, class; davor private/protected/noncomputable). Verglichen werden Name, Sorte und der Text bis zum ersten \":=\" bzw. \":= by\" (Leerraum vereinheitlicht); bei def und abbrev zusätzlich der ganze Rumpf ohne Kommentare, der vor einer nachfolgenden set_option- oder Attributzeile und vor einem example endet. Die example-Aussagen einer Datei werden in ihrer Reihenfolge verglichen (Text bis zum ersten \":=\"). Nicht verglichen: Kommentare, Attribute vor der Deklaration, Beweistexte, Deklarationen ohne Namen außer example (z. B. instance).",
  "dateien": [
   {
+   "modul": "SSZ-Einzelbezug/RadialCoverCertificate",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Einzelbezug/RadialCoverCertificate.lean",
+   "original": "eigen/ssz-verwandt/spektral-und-gitter/8e18454b020a/RadialCoverCertificate.lean",
+   "sha256_original": "8e18454b020ae25f534221c37c9ff401112cffe1952f8a6b20235175e4dbdeff",
+   "sha256": "3e60e5936d10a8e21304ded99133ed7b9364886a1d66e8993beb93275737951b",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 6,
+   "entfernt": [],
+   "hinzugefuegt": [
+    "grid_first_le_aux"
+   ],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "intervalAspect",
+     "art": "Aussage",
+     "vorlage": "theorem intervalAspect {m : ℕ} {α β δ : ℝ} {x : Fin (m + 1) → ℝ} (hx0 : x 0 = α) (hxN : x (Fin.last m) = β) (hstep : ∀ i : Fin m, x i ≤ x i.succ ∧ x i.succ - x i ≤ δ) {t : ℝ} (hα : α ≤ t) (ht : t ≤ β) : ∃ i : Fin (m + 1), x i ≤ t ∧ t - x i ≤ δ := by",
+     "fassung": "theorem intervalAspect {m : ℕ} {α β δ : ℝ} {x : Fin (m + 1) → ℝ} (hx0 : x 0 = α) (hxN : x (Fin.last m) = β) (hstep : ∀ i : Fin m, x i.castSucc ≤ x i.succ ∧ x i.succ - x i.castSucc ≤ δ) (hδ : 0 ≤ δ) {t : ℝ} (hα : α ≤ t) (ht : t ≤ β) : ∃ i : Fin (m + 1), x i ≤ t ∧ t - x i ≤ δ := by"
+    },
+    {
+     "name": "radialLower",
+     "art": "Aussage",
+     "vorlage": "theorem radialLower {m : ℕ} {α β δ L b : ℝ} {x : Fin (m + 1) → ℝ} {f : ℝ → ℝ} (hα0 : 0 ≤ α) (hαβ : α ≤ β) (hL : 0 ≤ L) (hx0 : x 0 = α) (hxN : x (Fin.last m) = β) (hstep : ∀ i : Fin m, x i ≤ x i.succ ∧ x i.succ - x i ≤ δ) (hLip : ∀ u v : ℝ, α ≤ u → u ≤ β → α ≤ v → v ≤ β → |f u - f v| ≤ L * |u - v|) (hb : ∀ i : Fin (m + 1), b ≤ f (x i)) {t : ℝ} (hαt : α ≤ t) (htβ : t ≤ β) : b - L * δ ≤ f t := by",
+     "fassung": "theorem radialLower {m : ℕ} {α β δ L b : ℝ} {x : Fin (m + 1) → ℝ} {f : ℝ → ℝ} (hα0 : 0 ≤ α) (hαβ : α ≤ β) (hL : 0 ≤ L) (hx0 : x 0 = α) (hxN : x (Fin.last m) = β) (hstep : ∀ i : Fin m, x i.castSucc ≤ x i.succ ∧ x i.succ - x i.castSucc ≤ δ) (hδ : 0 ≤ δ) (hLip : ∀ u v : ℝ, α ≤ u → u ≤ β → α ≤ v → v ≤ β → |f u - f v| ≤ L * |u - v|) (hb : ∀ i : Fin (m + 1), b ≤ f (x i)) {t : ℝ} (hαt : α ≤ t) (htβ : t ≤ β) : b - L * δ ≤ f t := by"
+    },
+    {
+     "name": "liftToSphere",
+     "art": "Aussage",
+     "vorlage": "theorem liftToSphere {α β δ L b : ℝ} {f : E → ℝ} {q : E → ℝ} (hα0 : 0 < α) (hαβ : α ≤ β) (hL : 0 ≤ L) (hK : ∀ w : E, α ≤ ‖w‖ → ‖w‖ ≤ β → f w = q (‖w‖ • unit w)) (hLipq : ∀ u v : E, ‖u‖ = 1 → ‖v‖ = 1 → ∀ (r s : ℝ) (hr : 0 < r) (hs : 0 < s), |q (r • u) - q (s • v)| ≤ L * |r - s|) (hb : ∀ (g : E) (hg : ‖g‖ = 1), b ≤ q g) {w : E} (hw : α ≤ ‖w‖) (hwβ : ‖w‖ ≤ β) : b - L * |‖w‖ - α| ≤ f w := by",
+     "fassung": "theorem liftToSphere {α β δ L b : ℝ} {f : E → ℝ} {q : E → ℝ} (hα0 : 0 < α) (hαβ : α ≤ β) (hL : 0 ≤ L) (hK : ∀ w : E, α ≤ ‖w‖ → ‖w‖ ≤ β → f w = q (‖w‖ • unit w)) (hLipq : ∀ u v : E, ‖u‖ = 1 → ‖v‖ = 1 → ∀ (r s : ℝ) (hr : 0 < r) (hs : 0 < s), |q (r • u) - q (s • v)| ≤ L * |r - s|) (hb : ∀ (g : E) (hg : ‖g‖ = 1), b ≤ q g) {w : E} (hw : α ≤ ‖w‖) (hwβ : ‖w‖ ≤ β) : b - L * |‖w‖ - (1 : ℝ)| ≤ f w := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Identifizierbarkeit/chain_v2",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/chain_v2.lean",
+   "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean",
+   "sha256_original": "66f63284d434a64fa6d7b6b22f84d5d9f6ddad8eb6d9015373d407910401a28b",
+   "sha256": "8e46dc53e2c6ab4a8fd7ca901fe46c8326f4a4946ae442fca47fc3c8805b7bc1",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 12,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Identifizierbarkeit/dn_closure",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/dn_closure.lean",
+   "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/107cd7d527d4/dn_closure.lean",
+   "sha256_original": "107cd7d527d4803c466532010e9bebd7effeb8c4f491b2278e2a2a2f5da0aff8",
+   "sha256": "d1c2b6ca75007af289427a855d7602e99341dabc3804ed06d87255ce778635d7",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 13,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Identifizierbarkeit/e9cadbc84612.axiom_check",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/e9cadbc84612/axiom_check.lean",
+   "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/e9cadbc84612/axiom_check.lean",
+   "sha256_original": "e9cadbc84612638defaaf6e7b68cb789e3208e06c04d5d0928c5f0c17c461b93",
+   "sha256": "b310b8524994fdb2d5759fa0e3d1eeb200b1f061363254476bd8541aef8da7ed",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 0,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Identifizierbarkeit/nogo_stack",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/nogo_stack.lean",
+   "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/4729d786aead/nogo_stack.lean",
+   "sha256_original": "4729d786aead08dee6d2bc0bab0fe36649c73e6ce3feeeeffdee86cfa978174f",
+   "sha256": "77612615309db7417bb55ab9681a069a529b38bcfb021efeaebe7b9d98f19f04",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 5,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Identifizierbarkeit/probe1",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/probe1.lean",
+   "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/0ede83fedc94/probe1.lean",
+   "sha256_original": "0ede83fedc9499f0821a5dd1bc167b590e890447d7678c4339046021ed2bc72b",
+   "sha256": "d962880fae95401b0c3d26739b60a0176a339ec3faba2ddbf0146210a4c61a3a",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 0,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Identifizierbarkeit/probe2",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/probe2.lean",
+   "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/e793a7e9b0bc/probe2.lean",
+   "sha256_original": "e793a7e9b0bcca904080c71d3aaf67735dae698acd78a2dc2976a0b4f6f16fe4",
+   "sha256": "952299dad590c1eaf8488df6c050d380a847b2f6948181bdc3c05d75d9eac47d",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 0,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Identifizierbarkeit/probe3",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/probe3.lean",
+   "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/b3c61017e818/probe3.lean",
+   "sha256_original": "b3c61017e8188fc69e3068970857cd5754a43a90a6a0205d2e8617eb8001f726",
+   "sha256": "16633834d4c9cdab6fac447e1453ac9da2419224701105c52a113e3ceeb6638c",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 0,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Operatoren/E067A2KonformBedingt",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Operatoren/E067A2KonformBedingt.lean",
+   "original": "eigen/ssz/ergaenzungen/operatoren/92e21a8ac474/E067A2KonformBedingt.lean",
+   "sha256_original": "92e21a8ac474aadf912c3e659b65a85cfc60ea66a4420fcc04b8e61cbc7b4dac",
+   "sha256": "211c47f0b4eed2166514c723e891c7af7d2547d6c35ceb71553a76ff44efcfe8",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 6,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    3,
+    3
+   ],
+   "abweichungen": [
+    {
+     "name": "example 1",
+     "art": "Aussage",
+     "vorlage": "example : ZFactor (3 / 2 : ℝ) = 13 / 6 := by",
+     "fassung": "example : ZFactor (3 / 2 : ℝ) = 4 / 3 := by"
+    },
+    {
+     "name": "example 2",
+     "art": "Aussage",
+     "vorlage": "example : (1 / (3 / 2 : ℝ) + 3 / (3 / 2 : ℝ) ^ 2) = 10 / 3 := by",
+     "fassung": "example : (1 / (3 / 2 : ℝ) + 3 / (3 / 2 : ℝ) ^ 2) = 2 := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Operatoren/SSZNonlinearDecoupling",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Operatoren/SSZNonlinearDecoupling.lean",
+   "original": "eigen/ssz/ergaenzungen/operatoren/6c1521b49d59/SSZNonlinearDecoupling.lean",
+   "sha256_original": "6c1521b49d591258ce7704dda46ae4a8d96c37262303035d6d72af425eb8bd2e",
+   "sha256": "e26ee9fb720227bce97fe598bd013d4d20c8ff03b831ad0fe7b61556facf834c",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 7,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-ProfilQNM/103b192f5603.SSZProfileDisambiguation",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-ProfilQNM/103b192f5603/SSZProfileDisambiguation.lean",
+   "original": "eigen/ssz/ergaenzungen/profile-qnm/103b192f5603/SSZProfileDisambiguation.lean",
+   "sha256_original": "103b192f56033af4d56ad9c4adb41c1011f978b5bc67da9e81f8c2a6e19ce4e2",
+   "sha256": "f09ff74fefee641963fe6e9a3af10203f4bf6a9546d9a6eb1cfec9c13de6b0bc",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 9,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-ProfilQNM/368a32a2c764.SSZProfileDisambiguation",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-ProfilQNM/368a32a2c764/SSZProfileDisambiguation.lean",
+   "original": "eigen/ssz/ergaenzungen/profile-qnm/368a32a2c764/SSZProfileDisambiguation.lean",
+   "sha256_original": "368a32a2c76412ef656a08546eef980631cd4b613740327f1babb267549a9795",
+   "sha256": "d1fad938d6a2a3d831cf3e84955e3a248ff86a2ff1f443aa90ec309bb7a0efbd",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 9,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-ProfilQNM/3d2d8122a72d.SSZProfileDisambiguation",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-ProfilQNM/3d2d8122a72d/SSZProfileDisambiguation.lean",
+   "original": "eigen/ssz/ergaenzungen/profile-qnm/3d2d8122a72d/SSZProfileDisambiguation.lean",
+   "sha256_original": "3d2d8122a72d564533c82050ce18813eb74f0d6292bd48fd18e285a5a352d098",
+   "sha256": "d1fad938d6a2a3d831cf3e84955e3a248ff86a2ff1f443aa90ec309bb7a0efbd",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 9,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-ProfilQNM/7f50b4033502.QNMFluxOrientation",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-ProfilQNM/7f50b4033502/QNMFluxOrientation.lean",
+   "original": "eigen/ssz/ergaenzungen/profile-qnm/7f50b4033502/QNMFluxOrientation.lean",
+   "sha256_original": "7f50b40335020d8cafafe68a2e5f819ccb623ff61e20c8dbc9f2a33e77594277",
+   "sha256": "43bab698c77e9b1d64b8a2b901d594a18b9e3a70514e739222b1418b78766331",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 6,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/039bef9441e0.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/039bef9441e0/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/039bef9441e0/RadialP0.lean",
+   "sha256_original": "039bef9441e0ebc0339ef63d71c9db27ff7d08fb352c177e4c9d521688dfc99d",
+   "sha256": "cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/5bcff67b4aa2.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/5bcff67b4aa2/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/5bcff67b4aa2/RadialP0.lean",
+   "sha256_original": "5bcff67b4aa2cae8767a9a10998fd0bddd0cd2eac92cf458af45aa630ec098a2",
+   "sha256": "cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/7591362ae382.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/7591362ae382/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/7591362ae382/RadialP0.lean",
+   "sha256_original": "7591362ae3825283fb951d9cdebee3c035c07bdee11836727113173359d20dcb",
+   "sha256": "80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/79f4766876d1.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/79f4766876d1/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean",
+   "sha256_original": "79f4766876d12de914c734dda9c4cd2cd544028e1e4a9f58676ffbbe5ef819a5",
+   "sha256": "cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/7be8d74ff14e.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/7be8d74ff14e/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/7be8d74ff14e/RadialP0.lean",
+   "sha256_original": "7be8d74ff14ee499db434fb5edf28645ded7028c09586e2c2f37c6b570eb6135",
+   "sha256": "668320c8d4abd91a5a456f8ec00f6b4990d7f9bceaa4142cc3bc1659bf5d6ab0",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 3,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/8c4b56770a20.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/8c4b56770a20/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/8c4b56770a20/RadialP0.lean",
+   "sha256_original": "8c4b56770a20fdbadd2963d79bfa5c5927250113fb9f30ff4cd1fd1a3fd9ccca",
+   "sha256": "cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/e1aeb89cd61b.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/e1aeb89cd61b/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/e1aeb89cd61b/RadialP0.lean",
+   "sha256_original": "e1aeb89cd61b870566214f87040a48a104b8358896ff28968f6de5b1a8c298f0",
+   "sha256": "80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/e25f4c9de876.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/e25f4c9de876/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/e25f4c9de876/RadialP0.lean",
+   "sha256_original": "e25f4c9de8763aa6f32e346cf10ff572364e198edc6ab2f391b0f76e213dd60c",
+   "sha256": "cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/eba77e366e6c.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/eba77e366e6c/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/eba77e366e6c/RadialP0.lean",
+   "sha256_original": "eba77e366e6cd8c8a9a7b88c638e86c00af3fdf1775e552aed51948c21b890a3",
+   "sha256": "cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/f01b286538a4.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/f01b286538a4/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/f01b286538a4/RadialP0.lean",
+   "sha256_original": "f01b286538a493f68af5c0ed7f94c14d16ef3c84171ce80569dc3594e319160e",
+   "sha256": "694f2022e8920f4a406ce81782374938731d5691bca1bda63201b56f025e79d2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-RadialP0/f3c178f173e4.RadialP0",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/f3c178f173e4/RadialP0.lean",
+   "original": "eigen/ssz-verwandt/radiale-transformation/f3c178f173e4/RadialP0.lean",
+   "sha256_original": "f3c178f173e45e4f5915dfc4119f6bb1ba60a64261d779a86a77d31cd1f36278",
+   "sha256": "cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 4,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-TransportErg/SagnacFormal",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportErg/SagnacFormal.lean",
+   "original": "eigen/ssz/ergaenzungen/transport/2b102047e8f6/SagnacFormal.lean",
+   "sha256_original": "2b102047e8f6e181d5f1b89b150db7d3cd39bccfebae7e39235538434f031ac7",
+   "sha256": "229fa2ccc51f12eceda09829e2b0e11e4ae9207bd5e470bce973d4067f289376",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 1,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-TransportErg/a0_s5_b_nicht_kovariant",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportErg/a0_s5_b_nicht_kovariant.lean",
+   "original": "eigen/ssz/ergaenzungen/transport/4f6f28b13a2a/a0_s5_b_nicht_kovariant.lean",
+   "sha256_original": "4f6f28b13a2aa84fac2817b74d5ba76174e298afa3435361d5ba37a4adc8b8c8",
+   "sha256": "bf8e9586407d6c5d06f485d394a270d4c89c37a4d848aa4ead5853f35c898cd7",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 8,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-TransportErg/kink_nullmode",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportErg/kink_nullmode.lean",
+   "original": "eigen/ssz/ergaenzungen/transport/8ef5005a0f04/kink_nullmode.lean",
+   "sha256_original": "8ef5005a0f044e2bcae3e277721569aaaaa1f2fd103dac944598680f9f7caee7",
+   "sha256": "09e813c9a98f33dd8ee5470f1ef1adf1a5186ae044d184019457c3242d8558a9",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 3,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-TransportErg/t14_underdetermination",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportErg/t14_underdetermination.lean",
+   "original": "eigen/ssz/ergaenzungen/transport/b82cbbe03478/t14_underdetermination.lean",
+   "sha256_original": "b82cbbe0347831cc357117f12c54062e728454f7d29752b1285ee8fdb2208195",
+   "sha256": "969c441b883c04a5dcb3e0d63a69a6268c36fa288069d1cf7a59c1511c7d7c8b",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 3,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-TransportFehler/33d38444681b.RichardsonErrorBound",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportFehler/33d38444681b/RichardsonErrorBound.lean",
+   "original": "eigen/ssz-verwandt/transport-fehler/33d38444681b/RichardsonErrorBound.lean",
+   "sha256_original": "33d38444681b5ced1a33a899cd4e9021f898fe039376ec767fe52243961b9617",
+   "sha256": "556b16668281e8c2dabe7958cf4e793cff1181161b7198893f07a9fd4cc923c2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 2,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-TransportFehler/70ed0052feca.RichardsonErrorBound",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportFehler/70ed0052feca/RichardsonErrorBound.lean",
+   "original": "eigen/ssz-verwandt/transport-fehler/70ed0052feca/RichardsonErrorBound.lean",
+   "sha256_original": "70ed0052feca6030ec05c973c05911502e5805286147af8d2ac67f0200fc24b3",
+   "sha256": "556b16668281e8c2dabe7958cf4e793cff1181161b7198893f07a9fd4cc923c2",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 2,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-TraversalKernelV1/lean.DynamicTraversal",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TraversalKernelV1/lean/DynamicTraversal.lean",
+   "original": "eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/DynamicTraversal.lean",
+   "sha256_original": "96cb427d3c3f010bc7d9226d9db85932c385467c9ed00cfe3a80531e6450f002",
+   "sha256": "2c24d1b53c8e9341d1f7bc76e7ef7e2f8994569700acf0f42d14045d65a09931",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 8,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Traversalsegmente/DiscreteLaplacianExact",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Traversalsegmente/DiscreteLaplacianExact.lean",
+   "original": "eigen/ssz/ergaenzungen/traversal-segmente/0db6382a76b1/DiscreteLaplacianExact.lean",
+   "sha256_original": "0db6382a76b12723f3201c2ce3f659da3e5679bd8e32abf8e4edecd7e0930949",
+   "sha256": "dff26d6ffc963d366f6c922a7eb12d5cc77ed56929ba0ab6b40e7b47de513e15",
+   "korrekturarten": [
+    "Deklaration"
+   ],
+   "deklarationen": 37,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "dirichletRow",
+     "art": "Definition",
+     "vorlage": "def dirichletRow (u : Fin n → ℝ) (i : Fin n) : ℝ := by by_cases h : i.val = 0 ∨ i.val + 1 = n · exact u i · push_neg at h have hb := i.isLt exact u ⟨i.val + 1, by omega⟩ - 2 * u i + u ⟨i.val - 1, by omega⟩",
+     "fassung": "def dirichletRow (u : Fin n → ℝ) (i : Fin n) : ℝ := by by_cases h : i.val = 0 ∨ i.val + 1 = n · exact u i · push Not at h have hb := i.isLt exact u ⟨i.val + 1, by omega⟩ - 2 * u i + u ⟨i.val - 1, by omega⟩"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Traversalsegmente/DynamicTraversal",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Traversalsegmente/DynamicTraversal.lean",
+   "original": "eigen/ssz/ergaenzungen/traversal-segmente/532480f6788c/DynamicTraversal.lean",
+   "sha256_original": "532480f6788cf8b378aaef885421a3458b02db340c19c0df8a5dd97e3332687c",
+   "sha256": "2c24d1b53c8e9341d1f7bc76e7ef7e2f8994569700acf0f42d14045d65a09931",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 8,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-Traversalsegmente/TraversalKernelV1",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Traversalsegmente/TraversalKernelV1.lean",
+   "original": "eigen/ssz/ergaenzungen/traversal-segmente/643f7519fabc/TraversalKernelV1.lean",
+   "sha256_original": "643f7519fabcfead197f6e30aa7387fd9195267528c50a056c2d21e1a7de3e71",
+   "sha256": "994ff62aceb8b4e253c088c1174cd45a0681358fbd1767c83503a64e81e97ccf",
+   "korrekturarten": [
+    "Beweis"
+   ],
+   "deklarationen": 8,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
    "modul": "Mathverify/Mathverify.E067B2A3Derivative",
    "repo": "forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean",
    "original": "projekte/mathverify/Mathverify/E067B2A3Derivative.lean",
@@ -1329,13 +2035,13 @@
   }
  ],
  "zahlen": {
-  "dateien": 67,
+  "dateien": 102,
   "bytegleich": 14,
-  "geaendert": 53,
-  "nur_beweisintern": 45,
-  "mit_abweichung": 7,
-  "abweichungen": 11,
+  "geaendert": 88,
+  "nur_beweisintern": 77,
+  "mit_abweichung": 10,
+  "abweichungen": 17,
   "entfernt": 1,
-  "hinzugefuegt": 2
+  "hinzugefuegt": 3
  }
 }

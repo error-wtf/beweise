@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`5f0d2b977204.SSZKineticPos`](../../eigen/ssz/ergaenzungen/pruefquellen/5f0d2b977204/SSZKineticPos.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f5f0d2b977204.SSZKineticPos`](../../eigen/ssz/ergaenzungen/pruefquellen/5f0d2b977204/SSZKineticPos.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__5f0d2b977204_SSZKineticPos.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__5f0d2b977204_SSZKineticPos.json) |
 
 ## Fachliche Einordnung
 

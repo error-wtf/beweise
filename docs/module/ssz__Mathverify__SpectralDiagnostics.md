@@ -14,9 +14,9 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.SpectralDiagnostics`](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.SpectralDiagnostics`](../../projekte/mathverify/Mathverify/SpectralDiagnostics.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`SpectralDiagnostics`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/historie/weitere_lean_originale/SpectralDiagnostics.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.SpectralDiagnostics`](../../eigen/ssz/Mathverify/SpectralDiagnostics.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.SpectralDiagnostics`](../../projekte/mathverify/Mathverify/SpectralDiagnostics.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`SpectralDiagnostics`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/historie/weitere_lean_originale/SpectralDiagnostics.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `ELABORATION_FAILED` | [`Mathverify.SpectralDiagnostics`](../../projekte/mathverify/Mathverify/SpectralDiagnostics.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.SpectralDiagnostics.build.log) |
 
 ## Fachliche Einordnung

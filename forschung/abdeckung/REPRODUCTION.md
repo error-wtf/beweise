@@ -36,7 +36,8 @@ Register, Belegindex und Berichte zur neuen Quittung passen.
 
 **Dauer:** Lauf 9 brauchte 26 Minuten 23 Sekunden (11:37:24 Uhr bis 12:03:47 Uhr UTC) bei unverändertem Bestand,
 Lauf 11 (mit den drei Torkontrollen) 26 Minuten 28 Sekunden (13:00:41 Uhr bis 13:27:09 Uhr UTC),
-Lauf 12 (40 Gruppen) 33 Minuten 44 Sekunden (22:11:04 Uhr bis 22:44:48 Uhr UTC).
+Lauf 12 (40 Gruppen) 33 Minuten 44 Sekunden (22:11:04 Uhr bis 22:44:48 Uhr UTC),
+Lauf 13 (keine Ausnahme mehr, 83 Fassungszeilen) 29 Minuten 1 Sekunde (00:13:31 Uhr bis 00:42:32 Uhr UTC am 11.12.2026).
 
 Mit `--liste ENTWURF.json` lässt sich eine Modulliste außerhalb des Repos probeweise laufen lassen (zusammen mit `--nur GRUPPE`).
 Eine Quittung aus einem Entwurfslauf ist kein Beleg; Belege sind nur Läufe gegen `forschung/module.json`.
@@ -58,6 +59,12 @@ Eine Quittung aus einem Entwurfslauf ist kein Beleg; Belege sind nur Läufe gege
 Die Läufe 1 bis 4 sind in [CHANGELOG.md](../../CHANGELOG.md) und [docs/ARBEITSSTAND.md](../../docs/ARBEITSSTAND.md)
 beschrieben. Nur die Quittung des letzten Laufs liegt im Repo ([belege/quittung.json](../belege/quittung.json)); die
 früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine aufbewahrte Quittung.
+
+## Läufe am 11. Dezember 2026
+
+| Lauf | Anlass | Ergebnis |
+|---|---|---|
+| 13 | Die 105 Ausnahmen des zwölften Laufs erhalten Rollen im Replay-Werkzeug (`fassungen` mit `als` und `gegen`, `vorlagen`, `identisch`, `kontrollen`); 35 nicht kompilierbare oder falsche Dateien als separat versionierte reparierte Fassungen | 40 Gruppen, 386 Modulzeilen (390 Quittungszeilen: zwei Prüfskripte je gegen drei Fassungen), 267 Module, 3165 Theoreme (1539 im Quelltext), 2974 Nanoda, Basis 4, Tore 13, Fassungen 83, Vorlagen 20, Doppelgaben 2, Prüfaufbau 1, Ausnahmen 0; 00:13:31 bis 00:42:32 UTC (29 min 1 s). Verglichen mit dem zwölften Lauf (`JE_MODUL`-Felder von `tools/compare_receipt.py`): die 281 gemeinsamen Zeilen, die schon am 10.12. keine Ausnahme waren, sind inhaltsgleich (0 Abweichungen); alle 556 Compile- und Diagnoseprotokolle des zwölften Laufs unterscheiden sich höchstens im Namen des Arbeitsverzeichnisses |
 
 ## Was sich nur auf diesem Rechner wiederholen lässt
 
@@ -83,13 +90,13 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 |---|---|---|
 | Release-Tor | `python3 -IB tools/check_release.py` | Berechtigungs-Vorprüfung (nur wo Forschungsbestände liegen), Manifest, 22 Teilprüfungen; auf diesem Rechner rot wegen der Vorprüfung (zwei Ordner unter `physics`) |
 | Release-Tor ohne örtliche Bestände (Nachstellung des Runners) | `bash tools/simulate_runner.sh <Repo> <Zielordner außerhalb von /home> --commit=<Hash>` (frischer Klon; `unshare -r -m` verdeckt `/home` mit einem tmpfs; dann Release-Tor und Gegenproben wie im Workflow) | Was das Tor auf dem Runner wirklich prüft: 21 von 22 Teilprüfungen; Zitate, Originalregister, Toolchain-Hashes und die Ortsangaben des Fassungsabgleichs werden dort nicht nachgeprüft, und die Schlusszeile sagt es |
-| Einheiten des Archivs | `python3 -IB -m unittest discover -s tests` | 84 Gegenproben: Ablehnung fehlerhafter Dateisätze und Quittungen, Prüflauf jedes Erzeugers, Aufbau des Fassungsabgleichs (Register, Abdeckung, Schema, Verifikationsbericht, Rechte-Skript) |
+| Einheiten des Archivs | `python3 -IB -m unittest discover -s tests` | 109 Gegenproben (eine übergangen): Ablehnung fehlerhafter Dateisätze und Quittungen, Prüflauf jedes Erzeugers, Aufbau des Fassungsabgleichs (Register, Abdeckung, Schema, Verifikationsbericht, Rechte-Skript), Zahlen der README gegen Quittung und Modulliste |
 | Strikter Replay aus frischem Klon | siehe [docs/REPRODUZIEREN.md](../../docs/REPRODUZIEREN.md) | `compare_receipt.py` vergleicht die neue Quittung mit der archivierten |
 | Inventur | `python3 -IB tools/build_source_inventory.py --check` | Vollständige Quelleninventur, unverändert |
 | Abdeckung | `python3 -IB tools/check_coverage.py --check` | Jede Aussage gegen Textgrundlage und Typprotokoll |
 | Verifikation und Zählung | `python3 -IB tools/build_verification.py --check` | Kernel- und Nanoda-Status je Deklaration; Zählungen |
 | Ziele | (in `build_verification.py`) | Status der neun analytischen Ziele aus den Torprotokollen |
-| Pfade ohne strengen Beleg | `python3 -IB tools/classify_unverified.py --check` | 434 Pfade: 236 streng, 198 nicht (darunter vier absichtlich rote Tore) |
+| Pfade ohne strengen Beleg | `python3 -IB tools/classify_unverified.py --check` | 469 Pfade: 398 streng, 71 nicht (14 bewusst rote Tore, 55 Vorlagen, 1 Prüfaufbau, 1 Datei mit `sorry`) |
 | Originalarbeiten | `python3 -IB tools/register_originals.py --check` | 21 genannte Titel, 24 Dateien |
 | Toolchain | `python3 -IB tools/build_toolchain_locks.py --check` | Hashes und Revisionen gegen Quittung und Rechner |
 | Korrekturen | `python3 -IB tools/build_correction_register.py --check` | Korrekturen aus drei Quellen mit Belegen |
@@ -99,8 +106,8 @@ früheren Läufe sind durch ihre dokumentierten Zahlen belegt, nicht durch eine 
 
 - Das Release-Tor war auf dem Runner seit dem Push `eed68f4` (20:08 UTC) rot (drei Teilprüfungen setzen örtliche Bestände voraus; behoben, siehe [CHANGELOG](../../CHANGELOG.md)) und ist für `09ec756` (20:40 UTC auf beiden Zweigen) wieder grün; der strikte Replay aus dem Klon für `09ec756` ist auf beiden Zweigen mit Erfolg beendet (21:32 und 21:35 UTC). Jeder neue Push bricht die laufenden Replay-Läufe ab: Vor einem Push ist abzuwarten, bis der Replay des zuletzt veröffentlichten Stands beendet ist, sonst gibt es für keinen Stand des Abends einen Replay aus dem Klon.
 - Der Push `433881e` (21:38 UTC) machte den Schritt „Gegenproben“ des Release-Tor-Workflows auf dem Runner rot (drei Fälle von `tests/test_check_modes.py` setzten örtliche Bestände voraus; das Tor selbst bestand; behoben, siehe [CHANGELOG](../../CHANGELOG.md)). Seitdem stellt `tools/simulate_runner.sh` den Runner vor jedem Push nach.
-- Der letzte mit Erfolg belegte frische Klon ist `8c1e12c` (194 Modulzeilen in 19 Gruppen; gleicher Lean-Bestand und gleiche Modulliste wie `433881e` und `09ec756`): Release-Tor-Workflow grün auf `main` (Lauf 48657654653, beendet 22:01:37 UTC) und auf dem Forschungszweig (Lauf 48657650464, beendet 22:02:00 UTC); der strikte Replay aus dem Klon ist auf `main` (Lauf 48657654567, beendet 22:41:21 UTC) und auf dem Forschungszweig (Lauf 48657650452, beendet 22:55:12 UTC) mit Erfolg beendet. Ein früherer Satz hier („letzter belegter frischer Klon ist `173745e`“) war veraltet und ist berichtigt. Ein früherer Satz hier („letzter belegter frischer Klon ist `173745e`“) war veraltet und ist berichtigt.
-- Kein Bau der 105 in der Modulliste ausgenommenen Dateien (Lauf 12 führt sie einzeln mit Grund, baut sie aber nicht). Eine Messung am selben Abend, alle 105 einzeln gegen die Bauausgaben von Lauf 12 (nicht archiviert, kein Replay): 42 bestehen, 62 scheitern, 1 ist der Prüfaufbau mit absichtlich deklarierter Axiomverunreinigung. Der Nutzer hat aufgetragen, dass alle 105 den strikten Lauf bestehen; die Arbeit dazu läuft.
+- Der letzte mit Erfolg belegte frische Klon ist `e52942b` (386 Modulzeilen in 40 Gruppen, 105 Ausnahmen): Release-Tor-Workflow grün auf `main` (Lauf 48673365526) und auf dem Forschungszweig (Lauf 48673363861); der strikte Replay aus dem Klon ist auf `main` (Lauf 48673365681, beendet 00:15:25 UTC am 11.12.2026) und auf dem Forschungszweig (Lauf 48673364005, beendet 00:24:11 UTC) mit Erfolg beendet. Davor: `8c1e12c` (194 Modulzeilen in 19 Gruppen): Release-Tor-Workflow grün auf `main` (Lauf 48657654653, beendet 22:01:37 UTC am 10.12.2026) und auf dem Forschungszweig (Lauf 48657650464, beendet 22:02:00 UTC); strikter Replay aus dem Klon auf `main` (Lauf 48657654567, beendet 22:41:21 UTC) und auf dem Forschungszweig (Lauf 48657650452, beendet 22:55:12 UTC). Ein früherer Satz hier („letzter belegter frischer Klon ist `173745e`“) war veraltet und ist berichtigt.
+- Die 105 in der Modulliste ausgeschlossenen Dateien sind seit Lauf 13 keine Ausnahmen mehr (Rollen und Zahlen in der Tabelle oben und im [Prüfstand](../PRUEFSTAND.md)). Nicht kompiliert werden weiterhin die 20 Vorlagen und die 35 Originale der reparierten Fassungen; sie sind über die Herkunftsliste an die streng geprüfte Fassung gebunden. Eine Datei steht noch in keiner Rolle: `eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb/ClosureEvaluatorSoundness.red.lean` (als Tor für den nächsten Lauf vorgesehen).
 - Die numerischen Läufe stehen im eigenen [Numerik-Reproduktionsbericht](NUMERICAL_REPRODUCTION_REPORT.md): 30 von 32 Skripten
   am 10.12.2026 ausgeführt, Belege unter `forschung/belege/numerik-20261210/`. Der dort vermerkte Abbruch von `replay.py` nach
   900 Sekunden betraf den Lauf des Numerik-Auditoren unter seiner Zeitgrenze; die vollständigen Läufe stehen in der Tabelle oben.

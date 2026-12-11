@@ -14,8 +14,8 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.SszItem9Unterbestimmung`](../../eigen/ssz/Mathverify/SszItem9Unterbestimmung.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.SszItem9Unterbestimmung`](../../projekte/mathverify/Mathverify/SszItem9Unterbestimmung.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.SszItem9Unterbestimmung`](../../eigen/ssz/Mathverify/SszItem9Unterbestimmung.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.SszItem9Unterbestimmung`](../../projekte/mathverify/Mathverify/SszItem9Unterbestimmung.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `ELABORATION_FAILED` | [`Mathverify.SszItem9Unterbestimmung`](../../projekte/mathverify/Mathverify/SszItem9Unterbestimmung.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.SszItem9Unterbestimmung.build.log) |
 
 ## Fachliche Einordnung

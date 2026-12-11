@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`90ce5e5fff51.Sylvester3x3`](../../eigen/ssz/ergaenzungen/pruefquellen/90ce5e5fff51/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f90ce5e5fff51.Sylvester3x3`](../../eigen/ssz/ergaenzungen/pruefquellen/90ce5e5fff51/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__90ce5e5fff51_Sylvester3x3.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__90ce5e5fff51_Sylvester3x3.json) |
 
 ## Fachliche Einordnung
 

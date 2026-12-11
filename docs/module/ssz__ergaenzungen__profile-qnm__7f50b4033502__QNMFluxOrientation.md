@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`7f50b4033502.QNMFluxOrientation`](../../eigen/ssz/ergaenzungen/profile-qnm/7f50b4033502/QNMFluxOrientation.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`fassungen.f43bab698c77e.QNMFluxOrientation`](../../eigen/ssz/ergaenzungen/profile-qnm/7f50b4033502/QNMFluxOrientation.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

@@ -1,0 +1,42 @@
+AUDIT_THM SszFinal2.sqrt2_cell_doubles_normsq : Eq.{1}
+  (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 √2) (HDiv.hDiv.{0, 0, 0} 1 √2))
+    (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 √2) (HDiv.hDiv.{0, 0, 0} 1 √2)))
+  2
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszFinal2.coin_norm_preserving : ∀ (c s p q : ℂ),
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (Star.star.{0} c)) (HMul.hMul.{0, 0, 0} s (Star.star.{0} s))) 1 →
+    Eq.{1} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (Star.star.{0} s)) (HMul.hMul.{0, 0, 0} s (Star.star.{0} c))) 0 →
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} c p) (HMul.hMul.{0, 0, 0} s q))
+            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Star.star.{0} c) (Star.star.{0} p))
+              (HMul.hMul.{0, 0, 0} (Star.star.{0} s) (Star.star.{0} q))))
+          (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} s p) (HMul.hMul.{0, 0, 0} c q))
+            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Star.star.{0} s) (Star.star.{0} p))
+              (HMul.hMul.{0, 0, 0} (Star.star.{0} c) (Star.star.{0} q)))))
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} p (Star.star.{0} p)) (HMul.hMul.{0, 0, 0} q (Star.star.{0} q)))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszFinal2.F1_ne_F2_at_one : Ne.{1} (HAdd.hAdd.{0, 0, 0} 1 (1 / 10))
+  (HDiv.hDiv.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} 1 (1 / 10)))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszFinal2.two_admissible_distinct_F : ∃ F₁ F₂,
+  (∀ (ζ : ℝ), LE.le.{0} 0 ζ → GT.gt.{0} (F₁ ζ) 0 ∧ GT.gt.{0} (F₂ ζ) 0) ∧
+    Eq.{1} (F₁ 0) 1 ∧ Eq.{1} (F₂ 0) 1 ∧ Ne.{1} (F₁ 1) (F₂ 1)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszFinal2.generic_norm_double : ∀ (t : ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} t t) 2 →
+    Ne.{1} t 0 →
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 t) (HDiv.hDiv.{0, 0, 0} 1 t))
+          (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 t) (HDiv.hDiv.{0, 0, 0} 1 t)))
+        2
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszFinal2.scalar_two_neighbor_doubles_normsq : ∀ (u a : ℝ),
+  Eq.{1} u (HDiv.hDiv.{0, 0, 0} 1 √2) →
+    Eq.{1} a (HDiv.hDiv.{0, 0, 0} 1 √2) →
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} u a) (HAdd.hAdd.{0, 0, 0} u a))
+          (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} u a) (HAdd.hAdd.{0, 0, 0} u a)))
+        (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} 1 1))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 6

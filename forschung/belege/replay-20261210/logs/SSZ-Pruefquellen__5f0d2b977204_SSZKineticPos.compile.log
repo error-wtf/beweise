@@ -1,0 +1,16 @@
+AUDIT_THM SSZKineticPos.det_of_row_dominance : ∀ (a b c : ℝ),
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 c →
+      LT.lt.{0} (abs.{0} b) a ∧ LT.lt.{0} (abs.{0} b) c → LT.lt.{0} (HMul.hMul.{0, 0, 0} b b) (HMul.hMul.{0, 0, 0} a c)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SSZKineticPos.quadForm_2x2_pos : ∀ (a b c u v : ℝ),
+  LT.lt.{0} 0 a →
+    LT.lt.{0} (HMul.hMul.{0, 0, 0} b b) (HMul.hMul.{0, 0, 0} a c) →
+      Ne.{1} u 0 ∨ Ne.{1} v 0 →
+        LT.lt.{0} 0
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a u) u)
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 b) u) v))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} c v) v))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 2

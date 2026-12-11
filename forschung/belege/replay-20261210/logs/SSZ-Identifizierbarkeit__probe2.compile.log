@@ -1,0 +1,24 @@
+Real.deriv_exp : deriv Real.exp = Real.exp
+Real.exp_pos : ∀ (x : ℝ), 0 < Real.exp x
+Real.exp_ne_zero : ∀ (x : ℝ), Real.exp x ≠ 0
+@HasDerivAt.exp : ∀ {f : ℝ → ℝ} {f' x : ℝ},
+  HasDerivAt f f' x → HasDerivAt (fun x => Real.exp (f x)) (Real.exp (f x) * f') x
+@HasDerivAt.inv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_2}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {c : 𝕜 → 𝕜'} {c' : 𝕜'},
+  HasDerivAt c c' x → c x ≠ 0 → HasDerivAt c⁻¹ (-c' / c x ^ 2) x
+@HasDerivAt.add : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace 𝕜 F] {f g : 𝕜 → F} {f' g' : F} {x : 𝕜},
+  HasDerivAt f f' x → HasDerivAt g g' x → HasDerivAt (f + g) (f' + g') x
+@HasDerivAt.sub : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace 𝕜 F] {f g : 𝕜 → F} {f' g' : F} {x : 𝕜},
+  HasDerivAt f f' x → HasDerivAt g g' x → HasDerivAt (f - g) (f' - g') x
+@HasDerivAt.const_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_2}
+  [inst_1 : NormedRing 𝔸] [inst_2 : NormedAlgebra 𝕜 𝔸] {d : 𝕜 → 𝔸} {d' : 𝔸} (c : 𝔸),
+  HasDerivAt d d' x → HasDerivAt (fun y => c * d y) (c * d') x
+@HasDerivAt.mul_const : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_2}
+  [inst_1 : NormedRing 𝔸] [inst_2 : NormedAlgebra 𝕜 𝔸] {c : 𝕜 → 𝔸} {c' : 𝔸},
+  HasDerivAt c c' x → ∀ (d : 𝔸), HasDerivAt (fun y => c y * d) (c' * d) x
+@hasDerivAt_id : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (x : 𝕜), HasDerivAt id 1 x
+@HasDerivAt.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (x : 𝕜) {𝕜' : Type u_2}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {h : 𝕜 → 𝕜'} {h₂ : 𝕜' → 𝕜'} {h' h₂' : 𝕜'},
+  HasDerivAt h₂ h₂' (h x) → HasDerivAt h h' x → HasDerivAt (h₂ ∘ h) (h₂' * h') x

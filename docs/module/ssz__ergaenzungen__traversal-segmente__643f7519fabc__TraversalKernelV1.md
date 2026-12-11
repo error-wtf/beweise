@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`TraversalKernelV1`](../../eigen/ssz/ergaenzungen/traversal-segmente/643f7519fabc/TraversalKernelV1.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`TraversalKernelV1`](../../eigen/ssz/ergaenzungen/traversal-segmente/643f7519fabc/TraversalKernelV1.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

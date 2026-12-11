@@ -1,6 +1,6 @@
 # TOOLCHAIN_LOCKS – Werkzeug- und Bibliotheksstand des strikten Replays
 
-Erzeugt von `tools/build_toolchain_locks.py` aus der Quittung vom 2026-12-10T22:44:48Z. Maschinenlesbar: [TOOLCHAIN_LOCKS.json](TOOLCHAIN_LOCKS.json). Der Replay selbst prüft Version, Paketrevisionen und Hashes vor jedem Lauf; diese Datei hält den Stand fest, damit er außerhalb der Quittung lesbar ist.
+Erzeugt von `tools/build_toolchain_locks.py` aus der Quittung vom 2026-12-11T00:42:32Z. Maschinenlesbar: [TOOLCHAIN_LOCKS.json](TOOLCHAIN_LOCKS.json). Der Replay selbst prüft Version, Paketrevisionen und Hashes vor jedem Lauf; diese Datei hält den Stand fest, damit er außerhalb der Quittung lesbar ist.
 
 ## Werkzeuge
 
@@ -64,4 +64,4 @@ Mathlib.olean: `{"/home/error/math-verify/.lake/packages/mathlib/.lake/build/lib
 - lean --version und die drei Werkzeug-Hashes stimmen mit der Quittung überein.
 - alle neun Pakete auf dem Rechner stehen auf den gepinnten Revisionen.
 
-Quittung: `{"beendet_utc": "2026-12-10T22:44:48Z", "replay_sha256": "a9d8b5718779aef9c4869def155c31492da5a81b1cfcdd0f0e5bd3925d95f234", "modulliste_sha256": "0990ef4af02c127711f499523e482927f7160db7a5cf63a7ef2031a6b5fbd636"}`
+Quittung: `{"beendet_utc": "2026-12-11T00:42:32Z", "replay_sha256": "e2e0d7e9d334b71eb2007a010d7a84c1563d1e7ae991346652988a7259adabde", "modulliste_sha256": "17143bb8a79383ac82c77282f14f31c871ce8bd86c8c9099f1ef953273930abb"}`

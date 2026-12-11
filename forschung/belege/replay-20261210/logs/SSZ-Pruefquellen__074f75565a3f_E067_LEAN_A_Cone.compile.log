@@ -1,0 +1,23 @@
+AUDIT_THM E067LeanA.symbol_under_identity : ∀ (K G : Matrix.{0, 0, 0} (Fin 3) (Fin 3) ℝ) (fh ν : ℝ),
+  Eq.{1} G (HSMul.hSMul.{0, 0, 0} fh K) →
+    Eq.{1} (Matrix.det.{0, 0} (HSub.hSub.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} ν 2) K) G))
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} ν 2) fh) 3)
+        (Matrix.det.{0, 0} K))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM E067LeanA.no_other_roots : ∀ (K G : Matrix.{0, 0, 0} (Fin 3) (Fin 3) ℝ) (fh ν : ℝ),
+  Ne.{1} (Matrix.det.{0, 0} K) 0 →
+    Eq.{1} G (HSMul.hSMul.{0, 0, 0} fh K) →
+      Ne.{1} (HPow.hPow.{0, 0, 0} ν 2) fh →
+        Ne.{1} (Matrix.det.{0, 0} (HSub.hSub.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} ν 2) K) G)) 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM E067LeanA.det_smul_three : ∀ (K : Matrix.{0, 0, 0} (Fin 3) (Fin 3) ℝ) (c : ℝ),
+  Eq.{1} (Matrix.det.{0, 0} (HSMul.hSMul.{0, 0, 0} c K))
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 3) (Matrix.det.{0, 0} K))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM E067LeanA.Z_positivity : ∀ (φ : ℝ),
+  GT.gt.{0} (HSub.hSub.{0, 0, 0} 2 φ) 0 →
+    LT.lt.{0} 0
+      (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (HSub.hSub.{0, 0, 0} 2 φ))
+        (HDiv.hDiv.{0, 0, 0} 3 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 2 φ) 2))))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 4

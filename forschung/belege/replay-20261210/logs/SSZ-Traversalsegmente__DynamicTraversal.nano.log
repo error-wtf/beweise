@@ -1,0 +1,219 @@
+theorem DynamicTraversal.State.mk.inj :
+  forall {Graph : Type 0} {graph : Graph} {vertex : Nat} {phase sigma : Int} {graph : Graph} {vertex : Nat}
+    {phase sigma : Int},
+  Eq (DynamicTraversal.State.mk graph vertex phase sigma) (DynamicTraversal.State.mk graph vertex phase sigma) → And
+    (Eq graph graph) (And (Eq vertex vertex) (And (Eq phase phase) (Eq sigma sigma))) :=
+  _
+
+theorem DynamicTraversal.State.mk.injEq :
+  forall {Graph : Type 0} (graph : Graph) (vertex : Nat) (phase sigma : Int) (graph : Graph) (vertex : Nat)
+    (phase sigma : Int),
+  Eq (Eq (DynamicTraversal.State.mk graph vertex phase sigma) (DynamicTraversal.State.mk graph vertex phase sigma))
+    (And (Eq graph graph) (And (Eq vertex vertex) (And (Eq phase phase) (Eq sigma sigma)))) :=
+  _
+
+theorem DynamicTraversal.State.mk.sizeOf_spec :
+  forall {Graph : Type 0} [inst._@.DynamicTraversal.4043877091._hygCtx._hyg.12 : SizeOf Graph] (graph : Graph)
+    (vertex : Nat) (phase sigma : Int),
+  Eq (SizeOf.sizeOf (DynamicTraversal.State.mk graph vertex phase sigma))
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf graph)) (SizeOf.sizeOf vertex))
+        (SizeOf.sizeOf phase)) (SizeOf.sizeOf sigma)) :=
+  _
+
+theorem DynamicTraversal.TwoSite.mk.inj :
+  forall {edge vertex : Bool} {phase sigma : Int} {edge vertex : Bool} {phase sigma : Int},
+  Eq (DynamicTraversal.TwoSite.mk edge vertex phase sigma) (DynamicTraversal.TwoSite.mk edge vertex phase sigma) → And
+    (Eq edge edge) (And (Eq vertex vertex) (And (Eq phase phase) (Eq sigma sigma))) :=
+  _
+
+theorem DynamicTraversal.TwoSite.mk.injEq (edge vertex : Bool) (phase sigma : Int) (edge vertex : Bool)
+  (phase sigma : Int) :
+  Eq (Eq (DynamicTraversal.TwoSite.mk edge vertex phase sigma) (DynamicTraversal.TwoSite.mk edge vertex phase sigma))
+    (And (Eq edge edge) (And (Eq vertex vertex) (And (Eq phase phase) (Eq sigma sigma)))) :=
+  _
+
+theorem DynamicTraversal.TwoSite.mk.sizeOf_spec (edge vertex : Bool) (phase sigma : Int) :
+  Eq (SizeOf.sizeOf (DynamicTraversal.TwoSite.mk edge vertex phase sigma))
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf edge)) (SizeOf.sizeOf vertex))
+        (SizeOf.sizeOf phase)) (SizeOf.sizeOf sigma)) :=
+  _
+
+theorem DynamicTraversal.cardinality_along_valid_history :
+  forall {Graph : Type 0} (size : Graph → Nat)
+    (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop),
+  (forall (s t : DynamicTraversal.State Graph),
+    step s t → Eq (size (DynamicTraversal.State.graph t))
+      (HAdd.hAdd (size (DynamicTraversal.State.graph s)) (OfNat.ofNat 1))) →
+  (forall (history : Nat → DynamicTraversal.State Graph) (n : Nat),
+  (forall (i : Nat), LT.lt i n → step (history i) (history (HAdd.hAdd i (OfNat.ofNat 1)))) → Eq
+    (size (DynamicTraversal.State.graph (history n)))
+    (HAdd.hAdd (size (DynamicTraversal.State.graph (history (OfNat.ofNat 0)))) n)) :=
+  _
+
+theorem DynamicTraversal.cardinality_along_valid_history._proof_1_1 (n i : Nat) (hi : LT.lt i n)
+  (a._@._internal.0.DynamicTraversal.1144115237._hygCtx._hyg.140 : Not (LT.lt i (HAdd.hAdd n (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem DynamicTraversal.cardinality_along_valid_history._proof_1_2 (n : Nat)
+  (a._@._internal.0.DynamicTraversal.1144115237._hygCtx._hyg.179 : Not (LT.lt n (HAdd.hAdd n (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem DynamicTraversal.cardinality_along_valid_history._proof_1_3 :
+  forall {Graph : Type 0} (size : Graph → Nat) (history : Nat → DynamicTraversal.State Graph) (n : Nat),
+  Eq (size (DynamicTraversal.State.graph (history (HAdd.hAdd n (OfNat.ofNat 1)))))
+      (HAdd.hAdd (size (DynamicTraversal.State.graph (history n))) (OfNat.ofNat 1)) →
+  Eq (size (DynamicTraversal.State.graph (history n)))
+      (HAdd.hAdd (size (DynamicTraversal.State.graph (history (OfNat.ofNat 0)))) n) →
+  Not
+      (Eq (size (DynamicTraversal.State.graph (history (HAdd.hAdd n (OfNat.ofNat 1)))))
+        (HAdd.hAdd (size (DynamicTraversal.State.graph (history (OfNat.ofNat 0)))) (HAdd.hAdd n (OfNat.ofNat 1)))) →
+  False :=
+  _
+
+theorem DynamicTraversal.instDecidableEqTwoSite.decEq._proof_1 (a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+    a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 :
+    Bool) (a._@.DynamicTraversal.2266194639._hygCtx._hyg.22 a._@.DynamicTraversal.2266194639._hygCtx._hyg.24 : Int) :
+  Eq
+    (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+      a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 a._@.DynamicTraversal.2266194639._hygCtx._hyg.22
+      a._@.DynamicTraversal.2266194639._hygCtx._hyg.24)
+    (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+      a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 a._@.DynamicTraversal.2266194639._hygCtx._hyg.22
+      a._@.DynamicTraversal.2266194639._hygCtx._hyg.24) :=
+  _
+
+theorem DynamicTraversal.instDecidableEqTwoSite.decEq._proof_2 (a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+    a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 :
+    Bool)
+  (a._@.DynamicTraversal.2266194639._hygCtx._hyg.22 a._@.DynamicTraversal.2266194639._hygCtx._hyg.24
+    b._@.DynamicTraversal.2266194639._hygCtx._hyg.25 :
+    Int)
+  (h._@.DynamicTraversal.2266194639._hygCtx._hyg.29 :
+    Not (Eq a._@.DynamicTraversal.2266194639._hygCtx._hyg.24 b._@.DynamicTraversal.2266194639._hygCtx._hyg.25))
+  (n._@.DynamicTraversal.2266194639._hygCtx._hyg.29 :
+    Eq
+      (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 a._@.DynamicTraversal.2266194639._hygCtx._hyg.22
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.24)
+      (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 a._@.DynamicTraversal.2266194639._hygCtx._hyg.22
+        b._@.DynamicTraversal.2266194639._hygCtx._hyg.25)) :
+  False :=
+  _
+
+theorem DynamicTraversal.instDecidableEqTwoSite.decEq._proof_3 (a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+    a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 :
+    Bool)
+  (a._@.DynamicTraversal.2266194639._hygCtx._hyg.22 a._@.DynamicTraversal.2266194639._hygCtx._hyg.24
+    b._@.DynamicTraversal.2266194639._hygCtx._hyg.23 b._@.DynamicTraversal.2266194639._hygCtx._hyg.25 :
+    Int)
+  (h._@.DynamicTraversal.2266194639._hygCtx._hyg.28 :
+    Not (Eq a._@.DynamicTraversal.2266194639._hygCtx._hyg.22 b._@.DynamicTraversal.2266194639._hygCtx._hyg.23))
+  (n._@.DynamicTraversal.2266194639._hygCtx._hyg.28 :
+    Eq
+      (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 a._@.DynamicTraversal.2266194639._hygCtx._hyg.22
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.24)
+      (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 b._@.DynamicTraversal.2266194639._hygCtx._hyg.23
+        b._@.DynamicTraversal.2266194639._hygCtx._hyg.25)) :
+  False :=
+  _
+
+theorem DynamicTraversal.instDecidableEqTwoSite.decEq._proof_4 (a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+    a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 :
+    Bool) (a._@.DynamicTraversal.2266194639._hygCtx._hyg.22 a._@.DynamicTraversal.2266194639._hygCtx._hyg.24 : Int)
+  (b._@.DynamicTraversal.2266194639._hygCtx._hyg.21 : Bool)
+  (b._@.DynamicTraversal.2266194639._hygCtx._hyg.23 b._@.DynamicTraversal.2266194639._hygCtx._hyg.25 : Int)
+  (h._@.DynamicTraversal.2266194639._hygCtx._hyg.27 :
+    Not (Eq a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 b._@.DynamicTraversal.2266194639._hygCtx._hyg.21))
+  (n._@.DynamicTraversal.2266194639._hygCtx._hyg.27 :
+    Eq
+      (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 a._@.DynamicTraversal.2266194639._hygCtx._hyg.22
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.24)
+      (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+        b._@.DynamicTraversal.2266194639._hygCtx._hyg.21 b._@.DynamicTraversal.2266194639._hygCtx._hyg.23
+        b._@.DynamicTraversal.2266194639._hygCtx._hyg.25)) :
+  False :=
+  _
+
+theorem DynamicTraversal.instDecidableEqTwoSite.decEq._proof_5 (a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+    a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 :
+    Bool) (a._@.DynamicTraversal.2266194639._hygCtx._hyg.22 a._@.DynamicTraversal.2266194639._hygCtx._hyg.24 : Int)
+  (b._@.DynamicTraversal.2266194639._hygCtx._hyg.19 b._@.DynamicTraversal.2266194639._hygCtx._hyg.21 : Bool)
+  (b._@.DynamicTraversal.2266194639._hygCtx._hyg.23 b._@.DynamicTraversal.2266194639._hygCtx._hyg.25 : Int)
+  (h._@.DynamicTraversal.2266194639._hygCtx._hyg.26 :
+    Not (Eq a._@.DynamicTraversal.2266194639._hygCtx._hyg.18 b._@.DynamicTraversal.2266194639._hygCtx._hyg.19))
+  (n._@.DynamicTraversal.2266194639._hygCtx._hyg.26 :
+    Eq
+      (DynamicTraversal.TwoSite.mk a._@.DynamicTraversal.2266194639._hygCtx._hyg.18
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.20 a._@.DynamicTraversal.2266194639._hygCtx._hyg.22
+        a._@.DynamicTraversal.2266194639._hygCtx._hyg.24)
+      (DynamicTraversal.TwoSite.mk b._@.DynamicTraversal.2266194639._hygCtx._hyg.19
+        b._@.DynamicTraversal.2266194639._hygCtx._hyg.21 b._@.DynamicTraversal.2266194639._hygCtx._hyg.23
+        b._@.DynamicTraversal.2266194639._hygCtx._hyg.25)) :
+  False :=
+  _
+
+theorem DynamicTraversal.persistent_no_structure_cycle :
+  forall {Graph : Type 0} (size : Graph → Nat)
+    (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop),
+  (forall (s t : DynamicTraversal.State Graph),
+    step s t → Eq (size (DynamicTraversal.State.graph t))
+      (HAdd.hAdd (size (DynamicTraversal.State.graph s)) (OfNat.ofNat 1))) →
+  (forall (Equivalent : Graph → Graph → Prop),
+  (forall (g h : Graph), Equivalent g h → Eq (size g) (size h)) → (forall (history :
+      Nat → DynamicTraversal.State Graph) (n : Nat),
+  LT.lt (OfNat.ofNat 0) n → (forall (i : Nat),
+    LT.lt i n → step (history i) (history (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Not
+    (Equivalent (DynamicTraversal.State.graph (history n))
+      (DynamicTraversal.State.graph (history (OfNat.ofNat 0)))))) :=
+  _
+
+theorem DynamicTraversal.persistent_no_structure_cycle._proof_1_1 :
+  forall {Graph : Type 0} (size : Graph → Nat) (history : Nat → DynamicTraversal.State Graph) (n : Nat),
+  LT.lt (OfNat.ofNat 0) n → Eq (size (DynamicTraversal.State.graph (history n)))
+      (HAdd.hAdd (size (DynamicTraversal.State.graph (history (OfNat.ofNat 0)))) n) →
+  Eq (size (DynamicTraversal.State.graph (history n)))
+      (size (DynamicTraversal.State.graph (history (OfNat.ofNat 0)))) →
+  False :=
+  _
+
+theorem DynamicTraversal.phase_residue_future_congruence (p q sigma : Int)
+  (same : Eq (HMod.hMod p (OfNat.ofNat 4)) (HMod.hMod q (OfNat.ofNat 4))) :
+  Eq (HMod.hMod (HAdd.hAdd p sigma) (OfNat.ofNat 4)) (HMod.hMod (HAdd.hAdd q sigma) (OfNat.ofNat 4)) :=
+  _
+
+theorem DynamicTraversal.phase_residue_future_congruence._proof_1_1 (p q sigma : Int)
+  (same : Eq (HMod.hMod p (OfNat.ofNat 4)) (HMod.hMod q (OfNat.ofNat 4)))
+  (a._@._internal.0.DynamicTraversal.2524210756._hygCtx._hyg.31 :
+    Not (Eq (HMod.hMod (HAdd.hAdd p sigma) (OfNat.ofNat 4)) (HMod.hMod (HAdd.hAdd q sigma) (OfNat.ofNat 4)))) :
+  False :=
+  _
+
+theorem DynamicTraversal.reversibleUpdate.eq_1 (s : DynamicTraversal.TwoSite) :
+  Eq (DynamicTraversal.reversibleUpdate s)
+    (DynamicTraversal.TwoSite.mk (Bool.not (DynamicTraversal.TwoSite.edge s))
+      (Bool.not (DynamicTraversal.TwoSite.vertex s))
+      (HAdd.hAdd (DynamicTraversal.TwoSite.phase s) (DynamicTraversal.TwoSite.sigma s))
+      (Neg.neg (DynamicTraversal.TwoSite.sigma s))) :=
+  _
+
+theorem DynamicTraversal.reversible_full_state_involution (s : DynamicTraversal.TwoSite) :
+  Eq (DynamicTraversal.reversibleUpdate (DynamicTraversal.reversibleUpdate s)) s :=
+  _
+
+theorem DynamicTraversal.reversible_has_no_fixed_state (s : DynamicTraversal.TwoSite) :
+  Ne (DynamicTraversal.reversibleUpdate s) s :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

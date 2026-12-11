@@ -14,7 +14,9 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
+| Strichter Replay 10.12. | `STRICT_FULL`; 5 Theorem-Einträge | [`fassungen.f80bea535773b.RadialP0`](../../forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/7591362ae382/RadialP0.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-RadialP0__7591362ae382_RadialP0.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-RadialP0__7591362ae382_RadialP0.json) |
 | Strichter Replay 10.12. | `STRICT_FULL`; 5 Theorem-Einträge | [`RadialP0`](../../eigen/ssz-verwandt/radiale-transformation/80bea535773b/RadialP0.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-RadialP0__RadialP0.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-RadialP0__RadialP0.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 5 Theorem-Einträge | [`e1aeb89cd61b.RadialP0`](../../forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/e1aeb89cd61b/RadialP0.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-RadialP0__e1aeb89cd61b_RadialP0.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-RadialP0__e1aeb89cd61b_RadialP0.json) |
 
 ## Fachliche Einordnung
 

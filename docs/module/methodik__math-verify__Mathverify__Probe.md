@@ -14,8 +14,8 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Probe`](../../eigen/methodik/math-verify/Mathverify/Probe.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.Probe`](../../projekte/mathverify/Mathverify/Probe.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Probe`](../../eigen/methodik/math-verify/Mathverify/Probe.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.Probe`](../../projekte/mathverify/Mathverify/Probe.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `ELABORATION_FAILED` | [`Mathverify.Probe`](../../projekte/mathverify/Mathverify/Probe.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.Probe.build.log) |
 
 ## Fachliche Einordnung

@@ -1,0 +1,503 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.baseline_scalars_hold",
+  "type": "∀ (k : ℝ), 4 - 2 * Real.cos k = 0 → Real.cos k ≥ 2 ∧ Real.cos k ≠ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.constant_mode_contrast_baseline",
+  "type": "2 - 2 * Real.cos 0 = 0 ∧ 4 - 2 * Real.cos 0 = 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.cyclicDelta.congr_simp",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u u_1 : Fin n → ℝ),\n  u = u_1 →\n    ∀ (i i_1 : Fin n),\n      i = i_1 → DiscreteLaplacianExact.cyclicDelta hn u i = DiscreteLaplacianExact.cyclicDelta hn u_1 i_1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.cyclicDelta.eq_1",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n),\n  DiscreteLaplacianExact.cyclicDelta hn u i = u (DiscreteLaplacianExact.next hn i) - u i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.cyclic_poisson_source_neutral",
+  "type": "∀ {n : ℕ} (hn : 0 < n) {c κ : ℝ} {u q : Fin n → ℝ},\n  κ ≠ 0 → (∀ (i : Fin n), c * c * DiscreteLaplacianExact.secondDiff hn u i + κ * q i = 0) → ∑ i, q i = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.delta_all_eq",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (d : Fin n → ℝ),\n  (∀ (i : Fin n), d i = d (DiscreteLaplacianExact.prev hn i)) → ∀ (i j : Fin n), d i = d j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.delta_all_eq._proof_1_1",
+  "type": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬0 < ↑i → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.delta_all_eq._proof_1_2",
+  "type": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬↑i - 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.delta_all_eq._proof_1_3",
+  "type": "∀ {n : ℕ},\n  0 < n →\n    ∀ (k : ℕ) (i : Fin n), ↑i = k + 1 → ∀ (hlt : ↑i - 1 < n), ↑⟨↑i - 1, hlt⟩ = ↑i - 1 → ¬↑⟨↑i - 1, hlt⟩ = k → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_1",
+  "type": "∀ {n : ℕ} (i : Fin n), ↑i ≠ 0 ∧ ↑i + 1 ≠ n → ↑i < n → ¬↑i + 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_2",
+  "type": "∀ {n : ℕ} (i : Fin n), ↑i < n → ¬↑i - 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_3",
+  "type": "∀ {n : ℕ} (i : Fin n), ¬(↑i = 0 ∨ ↑i + 1 = n) → ↑i < n → ↑i + 1 < n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_4",
+  "type": "∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i - 1 < n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.dirichlet_const_mode_row",
+  "type": "∀ {n : ℕ} (c : ℝ) (i : Fin n), ↑i = 0 ∨ ↑i + 1 = n → DiscreteLaplacianExact.dirichletRow (fun x => c) i = c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.dirichlet_kernel_no_constants",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (c : ℝ), (∀ (i : Fin n), DiscreteLaplacianExact.dirichletRow (fun x => c) i = 0) → c = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.laplace_symbol_at_zero",
+  "type": "2 - 2 * Real.cos 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.msd2_f1_family",
+  "type": "∀ (c0 cx cy cd : ℝ),\n  c0 + 2 * cx + 2 * cy + 4 * cd = 0 →\n    2 * cx + 4 * cd = 2 * cy + 4 * cd → cy = cx ∧ c0 = -4 * cd - 4 * cy ∧ c0 + 2 * cx + 2 * cy + 4 * cd = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.msd2_family_const_mode",
+  "type": "∀ (c0 cx cy cd c : ℝ), cy = cx → c0 = -4 * cd - 4 * cy → c0 * c + 2 * (cx * c) + 2 * (cy * c) + 4 * (cd * c) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.msd2_s1a_zero",
+  "type": "∀ (c0 cx cy cd : ℝ), c0 * 0 + cx * 1 + cx * -1 + cy * 0 + cy * 0 + cd * 1 + cd * -1 + cd * -1 + cd * 1 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.msd2_s1b_zero",
+  "type": "∀ (c0 cx cy cd : ℝ), c0 * 0 + cx * 0 + cx * 0 + cy * 1 + cy * -1 + cd * 1 + cd * -1 + cd * 1 + cd * -1 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.msd2_s2ab_zero",
+  "type": "∀ (cd : ℝ), cd * (1 * 1) + cd * (-1 * 1) + cd * (1 * -1) + cd * (-1 * -1) = 0"
+ },
+ {
+  "axioms": [],
+  "name": "DiscreteLaplacianExact.next._proof_1",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), (↑i + 1) % n < n"
+ },
+ {
+  "axioms": [],
+  "name": "DiscreteLaplacianExact.next.congr_simp",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.next hn i = DiscreteLaplacianExact.next hn i_1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.next_prev",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), DiscreteLaplacianExact.next hn (DiscreteLaplacianExact.prev hn i) = i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.next_prev._proof_1_1",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ¬n - 1 + 1 = n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.next_prev._proof_1_2",
+  "type": "∀ {n : ℕ} (i : Fin n), ↑i > 0 → ¬↑i - 1 + 1 = ↑i → False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DiscreteLaplacianExact.next_val_lt",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i + 1 < n → ↑(DiscreteLaplacianExact.next hn i) = ↑i + 1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DiscreteLaplacianExact.next_val_wrap",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i + 1 = n → ↑(DiscreteLaplacianExact.next hn i) = 0"
+ },
+ {
+  "axioms": [],
+  "name": "DiscreteLaplacianExact.prev._proof_1",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), (↑i + n - 1) % n < n"
+ },
+ {
+  "axioms": [],
+  "name": "DiscreteLaplacianExact.prev.congr_simp",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.prev hn i = DiscreteLaplacianExact.prev hn i_1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_next",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), DiscreteLaplacianExact.prev hn (DiscreteLaplacianExact.next hn i) = i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_1",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ↑i + 1 < n → ¬↑i + 1 + n - 1 = ↑i + n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_2",
+  "type": "∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ¬↑i + 1 = n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_3",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ¬↑i = n - 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_4",
+  "type": "∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ↑i = n - 1 → ¬n - 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_val_lt",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), 0 < ↑i → ↑(DiscreteLaplacianExact.prev hn i) = ↑i - 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_val_lt._proof_1_1",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), 0 < ↑i → ¬↑i + n - 1 = ↑i - 1 + n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_val_lt._proof_1_2",
+  "type": "∀ {n : ℕ} (i : Fin n), 0 < ↑i → ↑i + n - 1 = ↑i - 1 + n → ¬↑i - 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_val_wrap",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i = 0 → ↑(DiscreteLaplacianExact.prev hn i) = n - 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.prev_val_wrap._proof_1_1",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ¬n - 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff.eq_1",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n),\n  DiscreteLaplacianExact.secondDiff hn u i =\n    u (DiscreteLaplacianExact.next hn i) - 2 * u i + u (DiscreteLaplacianExact.prev hn i)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_const",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (c : ℝ) (i : Fin n), DiscreteLaplacianExact.secondDiff hn (fun x => c) i = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_eq_delta",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n),\n  DiscreteLaplacianExact.secondDiff hn u i =\n    DiscreteLaplacianExact.cyclicDelta hn u i -\n      DiscreteLaplacianExact.cyclicDelta hn u (DiscreteLaplacianExact.prev hn i)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ),\n  (∀ (i : Fin n), DiscreteLaplacianExact.secondDiff hn u i = 0) → ∀ (i j : Fin n), u i = u j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_2",
+  "type": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬0 < ↑i → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_3",
+  "type": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬↑i - 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_4",
+  "type": "∀ {n : ℕ},\n  0 < n →\n    ∀ (k : ℕ) (i : Fin n), ↑i = k + 1 → ∀ (hlt : ↑i - 1 < n), ↑⟨↑i - 1, hlt⟩ = ↑i - 1 → ¬↑⟨↑i - 1, hlt⟩ = k → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_5",
+  "type": "∀ {n : ℕ}, 0 < n → ¬n - 1 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_6",
+  "type": "∀ {n : ℕ}, 0 < n → ¬(n - 1).succ = n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_7",
+  "type": "∀ {n : ℕ}, 0 < n → n = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.stencil_annihilates_const_iff",
+  "type": "∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ],\n  0 < n → ∀ (offs : κ → Fin n) (w : κ → ℝ), ∑ j, w j = 0 ↔ ∀ (c : ℝ) (i : Fin n), ∑ j, w j * (fun x => c) (offs j) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.stencil_const_mode_value",
+  "type": "∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ] (offs : κ → Fin n) (w : κ → ℝ) (c : ℝ),\n  ∑ j, w j * (fun x => c) (offs j) = c * ∑ j, w j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.sum_next",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, u (DiscreteLaplacianExact.next hn i) = ∑ i, u i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.sum_prev",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, u (DiscreteLaplacianExact.prev hn i) = ∑ i, u i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.sum_secondDiff",
+  "type": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, DiscreteLaplacianExact.secondDiff hn u i = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.symbol_eq_zero_iff",
+  "type": "∀ (k : ℝ), 2 - 2 * Real.cos k = 0 ↔ ∃ m, ↑m * (2 * Real.pi) = k"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.symbol_nonneg",
+  "type": "∀ (k : ℝ), 0 ≤ 2 - 2 * Real.cos k"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.walk_gap_at_zero",
+  "type": "∀ (theta eps : ℝ), theta ≠ 0 → eps ≠ 0 → theta / eps ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.wrong_symbol_ne_zero",
+  "type": "∀ (k : ℝ), 4 - 2 * Real.cos k ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DiscreteLaplacianExact.wrong_symbol_strictly_positive",
+  "type": "∀ (k : ℝ), 2 ≤ 4 - 2 * Real.cos k"
+ }
+]

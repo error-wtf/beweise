@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`c1ad6a4538ae.E067_LEAN_B_Reduction`](../../eigen/ssz/ergaenzungen/operatoren/c1ad6a4538ae/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 4 Theorem-Einträge | [`c1ad6a4538ae.E067_LEAN_B_Reduction`](../../eigen/ssz/ergaenzungen/operatoren/c1ad6a4538ae/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Operatoren__c1ad6a4538ae_E067_LEAN_B_Reduction.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Operatoren__c1ad6a4538ae_E067_LEAN_B_Reduction.json) |
 
 ## Fachliche Einordnung
 

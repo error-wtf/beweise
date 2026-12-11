@@ -24,9 +24,35 @@ class VerificationReportTests(unittest.TestCase):
         self.assertTrue(all(not s['fremde_axiome'] for s in k['saetze']))
         a = Counter(s['nanoda'] for s in n['saetze'])
         self.assertEqual(sum(a.values()), len(n['saetze']))
-        self.assertEqual(n['zahlen']['nanoda_laut_quittung'], q['zahlen']['nanoda'])
-        self.assertEqual(q['zahlen']['theoreme'] - n['zahlen']['privat_laut_quittung'], q['zahlen']['nanoda'])
-        self.assertGreaterEqual(a['NANODA_OK'] + q['zahlen']['nanoda'] - n['zahlen']['nanoda_laut_quittung'], 0)
+        # Zwei Zählungen der Quittung, die nicht vermischt werden: `zahlen` zählt nur die gezählten Module (Rollen forschung
+        # und nachtrag; das sind die Zahlen der README). Fassungszeilen bestehen dieselben drei Schichten, stehen aber nicht
+        # in `zahlen`. Der Verifikationsbericht zählt alle Zeilen mit Typprotokoll, also gezählte Module, Fassungen und Basis.
+        zeilen = q['module']
+        status = Counter(r['status'] for r in zeilen)
+        z = q['zahlen']
+        self.assertEqual(len(zeilen), z['module'] + z['basis'] + z['tore'] + z['fassungen'] + z['identisch'] + z['vorlagen'] + z['kontrollen'] + z['ausgenommen'])
+        self.assertEqual((z['module'], z['basis'], z['tore'], z['fassungen'], z['identisch'], z['vorlagen'], z['kontrollen']),
+                         (status['STRENG_NANODA'], status['STRENG_DIAGNOSE'], status['OFFEN_ERWARTET_ROT'], status['STRENG_FASSUNG'],
+                          status['IDENTISCH_STRENG'], status['VORLAGE_GEPRUEFT'], status['KONTROLLE_BESTANDEN']))
+        gezaehlt = [r for r in zeilen if r['rolle'] in ('forschung', 'nachtrag')]
+        self.assertEqual({r['status'] for r in gezaehlt}, {'STRENG_NANODA'})
+        self.assertEqual(sum(r['theoreme'] for r in gezaehlt), z['theoreme'])
+        self.assertEqual(sum(r['nanoda'] for r in gezaehlt), z['nanoda'])
+        self.assertEqual(sum(r['theoreme'] - r['privat'] for r in gezaehlt), z['nanoda'])      # öffentliche Sätze sind die Nanoda-Läufe
+        typ = [r for r in zeilen if 'typen_sha256' in r and r['status'].startswith('STRENG')]
+        for r in typ:
+            r.setdefault('nanoda', 0)                     # Basiszeilen haben keinen Nanoda-Lauf und kein Feld
+        self.assertEqual({r['status'][:6] for r in zeilen if 'typen_sha256' in r}, {'STRENG'})
+        self.assertEqual(len(n['saetze']), sum(r['theoreme'] for r in typ))
+        self.assertEqual(n['zahlen']['nanoda_laut_quittung'], sum(r['nanoda'] for r in typ))
+        self.assertEqual(n['zahlen']['privat_laut_quittung'], sum(r['privat'] for r in typ))
+        basis = [r for r in typ if r['status'] == 'STRENG_DIAGNOSE']
+        nano = [r for r in typ if r['status'] != 'STRENG_DIAGNOSE']
+        self.assertEqual(a['NICHT_GEPRUEFT'], sum(r['theoreme'] for r in basis))                 # Basis: diagnosepflichtig, ohne Nanoda
+        self.assertEqual(a['NANODA_OK'], sum(r['theoreme'] for r in nano if r['nanoda'] >= r['theoreme']))
+        self.assertEqual(a['NANODA_MODUL_TEILGEPRUEFT'], sum(r['theoreme'] for r in nano if r['nanoda'] < r['theoreme']))
+        self.assertEqual(sum(r['nanoda'] + r['privat'] for r in nano), sum(r['theoreme'] for r in nano))
+        self.assertEqual(set(a), {'NANODA_OK', 'NANODA_MODUL_TEILGEPRUEFT', 'NICHT_GEPRUEFT'})
 
 
 if __name__ == '__main__':

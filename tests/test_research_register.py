@@ -99,6 +99,11 @@ class ResearchRegisterTests(unittest.TestCase):
                 ziel = base / row['pfad']
                 ziel.parent.mkdir(parents=True, exist_ok=True)
                 ziel.write_text('x')
+            # Die Quellwurzeln der Liste müssen vorhanden sein: Seit dem 11.12.2026 führen manche Gruppen nur noch Fassungen,
+            # deren Quelle unter forschung/fassungen-korrigiert/ liegt; ihre Wurzel unter eigen/ wäre in der Kopie leer.
+            for g in self.liste['gruppen']:
+                for q in g['quellen']:
+                    (base / q['wurzel']).mkdir(parents=True, exist_ok=True)
             reg.verify_coverage(self.liste, self.receipt, base)
             for pfad in ('forschung/Unregistriert.lean', (Path(eigene).parent / 'Unregistriert.lean').as_posix()):
                 # unregistered under forschung/ and, equally, in an own source root under eigen/

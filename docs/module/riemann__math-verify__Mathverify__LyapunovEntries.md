@@ -14,9 +14,9 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.LyapunovEntries`](../../eigen/riemann/math-verify/Mathverify/LyapunovEntries.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.LyapunovEntries`](../../projekte/mathverify/Mathverify/LyapunovEntries.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`LyapunovEntries`](../../eigen/riemann/lean-bridge/LyapunovEntries.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.LyapunovEntries`](../../eigen/riemann/math-verify/Mathverify/LyapunovEntries.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.LyapunovEntries`](../../projekte/mathverify/Mathverify/LyapunovEntries.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`LyapunovEntries`](../../eigen/riemann/lean-bridge/LyapunovEntries.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 10 Theorem-Einträge | [`Mathverify.LyapunovEntries`](../../projekte/mathverify/Mathverify/LyapunovEntries.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.LyapunovEntries.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.LyapunovEntries.json) |
 
 ## Fachliche Einordnung

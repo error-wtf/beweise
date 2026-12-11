@@ -3921,6 +3921,132 @@
   "korrekturarten": []
  },
  {
+  "name": "SszItem9.betaOf._proof_1",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "(4 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.betaOf._proof_2",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.betaOf.eq_1",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "∀ (p : ℝ), SszItem9.betaOf p = 5 / 2 - p / 2",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.beta_p0_eq_5_half",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "SszItem9.betaOf 0 = 5 / 2",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.beta_p3_eq_1",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "SszItem9.betaOf 3 = 1",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.counterexample_nonzero",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "∀ (a : ℝ), a ≠ 0 → deriv (fun x => 1 + 2 * a * x) 0 ≠ 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.decoupling_slope",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "∀ (b : ℝ), deriv (fun x => Real.exp (b * x ^ 2)) 0 = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.deriv_A2_quadratic_at_zero",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "∀ (b : ℝ), deriv (fun x => Real.exp (b * x ^ 2)) 0 = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.deriv_linear_coupling_at_zero",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "∀ (a : ℝ), deriv (fun x => 1 + 2 * a * x) 0 = 2 * a",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "SszItem9.endpoints_differ",
+  "gruppe": "Mathverify-Vorlagen",
+  "modul": "archiv.abweichend.Mathverify.SszItem9Unterbestimmung",
+  "typ": "SszItem9.betaOf 0 ≠ SszItem9.betaOf 3",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
   "name": "EulerTransfer.endpoint",
   "gruppe": "RH",
   "modul": "EulerTransfer",
@@ -13419,6 +13545,94 @@
   "korrekturarten": []
  },
  {
+  "name": "ClosureEvidence.memberReady.eq_1",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ (expected : String) (receipt : Option String) (priorReady : Bool), ClosureEvidence.memberReady expected receipt priorReady = (decide (receipt = some expected) && priorReady)",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "ClosureEvidence.member_ready_iff",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ (expected : String) (receipt : Option String) (priorReady : Bool), ClosureEvidence.memberReady expected receipt priorReady = true ↔ receipt = some expected ∧ priorReady = true",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "ClosureEvidence.nodeReady.eq_1",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool), ClosureEvidence.nodeReady summary tests deps result prior = ((summary && !tests.isEmpty && tests.all fun key => result key == some true) && deps.all prior)",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "ClosureEvidence.ready_iff",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool), ClosureEvidence.nodeReady summary tests deps result prior = true ↔ summary = true ∧ tests ≠ [] ∧ (∀ (key : α), key ∈ tests → result key = some true) ∧ ∀ (key : α), key ∈ deps → prior key = true",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "ClosureEvidence.ready_iff._simp_1_2",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ {α : Type u_1} {p : α → Bool} {l : List α}, (l.all p = true) = ∀ (x : α), x ∈ l → p x = true",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "ClosureEvidence.ready_iff._simp_1_3",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ {a b c : Prop}, ((a ∧ b) ∧ c) = (a ∧ b ∧ c)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "ClosureEvidence.reject_failed_dependency",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool) {key : α}, key ∈ deps → prior key = false → ClosureEvidence.nodeReady summary tests deps result prior = false",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "ClosureEvidence.reject_missing_test",
+  "gruppe": "SSZ-Abschluss",
+  "modul": "fassungen.f8702c2c14213.ClosureEvidence",
+  "typ": "∀ {α : Type} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool) {key : α}, key ∈ tests → result key = none → ClosureEvidence.nodeReady summary tests deps result prior = false",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
   "name": "RayleighCoverBounds.lower_of_cover",
   "gruppe": "SSZ-ArbeitsFassungen",
   "modul": "RayleighCoverBounds",
@@ -21134,6 +21348,184 @@
   ],
   "status": "STRENG_NANODA",
   "korrekturarten": []
+ },
+ {
+  "name": "RadialCoverCertificate.intervalAspect",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {α β δ : ℝ} {x : Fin (m + 1) → ℝ}, x 0 = α → x (Fin.last m) = β → (∀ (i : Fin m), x i.castSucc ≤ x i.succ ∧ x i.succ - x i.castSucc ≤ δ) → 0 ≤ δ → ∀ {t : ℝ}, α ≤ t → t ≤ β → ∃ i, x i ≤ t ∧ t - x i ≤ δ",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.intervalAspect._proof_1_1",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {x : Fin (m + 1) → ℝ} {t : ℝ} (hne : {i | x i ≤ t}.Nonempty), ¬↑({i | x i ≤ t}.max' hne) = m → ↑({i | x i ≤ t}.max' hne) < m + 1 → ¬↑({i | x i ≤ t}.max' hne) + 1 < m + 1 → False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.intervalAspect._proof_1_2",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {x : Fin (m + 1) → ℝ} {t : ℝ} (hne : {i | x i ≤ t}.Nonempty), ¬↑({i | x i ≤ t}.max' hne) = m → ¬↑({i | x i ≤ t}.max' hne) + 1 < m + 1 → False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.intervalAspect._proof_1_3",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {x : Fin (m + 1) → ℝ} {t : ℝ} (hne : {i | x i ≤ t}.Nonempty), ↑({i | x i ≤ t}.max' hne) + 1 ≤ ↑({i | x i ≤ t}.max' hne) → False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.intervalAspect._proof_1_4",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {x : Fin (m + 1) → ℝ} {t : ℝ} (hne : {i | x i ≤ t}.Nonempty), ¬↑({i | x i ≤ t}.max' hne) = m → ↑({i | x i ≤ t}.max' hne) < m + 1 → ¬↑({i | x i ≤ t}.max' hne) < m → False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.liftToSphere",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {α β : ℝ} {δ : ℝ} {L b : ℝ} {f q : E → ℝ}, 0 < α → α ≤ β → 0 ≤ L → (∀ (w : E), α ≤ ‖w‖ → ‖w‖ ≤ β → f w = q (‖w‖ • RadialCoverCertificate.unit w)) → (∀ (u v : E), ‖u‖ = 1 → ‖v‖ = 1 → ∀ (r s : ℝ), 0 < r → 0 < s → |q (r • u) - q (s • v)| ≤ L * |r - s|) → (∀ (g : E), ‖g‖ = 1 → b ≤ q g) → ∀ {w : E}, α ≤ ‖w‖ → ‖w‖ ≤ β → b - L * |‖w‖ - 1| ≤ f w",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.norm_unit",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {u : E}, u ≠ 0 → ‖RadialCoverCertificate.unit u‖ = 1",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.radialLower",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {α β δ L b : ℝ} {x : Fin (m + 1) → ℝ} {f : ℝ → ℝ}, 0 ≤ α → α ≤ β → 0 ≤ L → x 0 = α → x (Fin.last m) = β → (∀ (i : Fin m), x i.castSucc ≤ x i.succ ∧ x i.succ - x i.castSucc ≤ δ) → 0 ≤ δ → (∀ (u v : ℝ), α ≤ u → u ≤ β → α ≤ v → v ≤ β → |f u - f v| ≤ L * |u - v|) → (∀ (i : Fin (m + 1)), b ≤ f (x i)) → ∀ {t : ℝ}, α ≤ t → t ≤ β → b - L * δ ≤ f t",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "RadialCoverCertificate.unit_mul_norm",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {u : E}, u ≠ 0 → ‖u‖ • RadialCoverCertificate.unit u = u",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "_private.RadialCoverCertificate.0.RadialCoverCertificate.grid_first_le_aux",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {δ : ℝ} {x : Fin (m + 1) → ℝ}, (∀ (i : Fin m), x i.castSucc ≤ x i.succ ∧ x i.succ - x i.castSucc ≤ δ) → ∀ {k : ℕ} (hk : k < m + 1), x 0 ≤ x ⟨k, hk⟩",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "_private.RadialCoverCertificate.0.RadialCoverCertificate.grid_first_le_aux._proof_1_1",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {k : ℕ} (k : ℕ), k + 1 < m + 1 → ¬k < m → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "_private.RadialCoverCertificate.0.RadialCoverCertificate.grid_first_le_aux._proof_1_2",
+  "gruppe": "SSZ-Einzelbezug",
+  "modul": "RadialCoverCertificate",
+  "typ": "∀ {m : ℕ} {k : ℕ} (k : ℕ), k + 1 < m + 1 → ¬k < m + 1 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Aussage"
+  ]
  },
  {
   "name": "SegmentedEnergyExact.geometric_midpoint_sum",
@@ -29908,6 +30300,551 @@
   "korrekturarten": []
  },
  {
+  "name": "bigD._proof_1",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (u r : ℝ), r ≠ 0 → 0 < u / r → HasDerivAt (fun t => bigD t r) (-Real.exp (-u / r) / (r * (2 - Real.exp (-u / r)) ^ 2)) u",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_1",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_2",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_3",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_4",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_5",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_6",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_7",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigN_deriv_w",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (w r : ℝ), HasDerivAt (fun t => bigN t r) (r * Real.exp (-w * r)) w",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_ne_zero",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (u r : ℝ), r ≠ 0 → 0 < u / r → cD u r ≠ 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cN_ne_zero",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (w r : ℝ), r ≠ 0 → cN w r ≠ 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_D",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (rs φ r : ℝ), r ≠ 0 → 0 < φ * rs / r → HasFDerivAt (fun p => bigD (p.2 * p.1) r) (cD (φ * rs) r • prodCovector rs φ) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_DN",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (rs φ r : ℝ), rs ≠ 0 → r ≠ 0 → 0 < φ * rs / r → HasFDerivAt (fun p => (bigD (p.2 * p.1) r, bigN (p.2 / p.1) r)) ((cD (φ * rs) r • prodCovector rs φ).prod (cN (φ / rs) r • wCovector rs φ)) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_N",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (rs φ r : ℝ), rs ≠ 0 → HasFDerivAt (fun p => bigN (p.2 / p.1) r) (cN (φ / rs) r • wCovector rs φ) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "rank2_DN_main",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "chain_v2",
+  "typ": "∀ (rs φ r : ℝ), rs ≠ 0 → φ ≠ 0 → r ≠ 0 → 0 < φ * rs / r → Function.Injective ⇑(fderiv ℝ (fun p => (bigD (p.2 * p.1) r, bigN (p.2 / p.1) r)) (rs, φ))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD._proof_1",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (u r : ℝ), r ≠ 0 → 0 < u / r → HasDerivAt (fun t => bigD t r) (cD u r) u",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_1",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_2",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_3",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_4",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_5",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_6",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigD_deriv_u._simp_1_7",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "bigN_deriv_w",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (w r : ℝ), HasDerivAt (fun t => bigN t r) (cN w r) w",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (u w r : ℝ), r ≠ 0 → 2 - Real.exp (-u / r) ≠ 0 → cD u r * cN w r = -(Real.exp (-u / r - w * r) / (2 - Real.exp (-u / r)) ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN._simp_1_1",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN._simp_1_2",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN._simp_1_3",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN._simp_1_4",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN._simp_1_5",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN._simp_1_6",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "cD_mul_cN._simp_1_7",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "detDN_value",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (rs φ r : ℝ), rs ≠ 0 → φ ≠ 0 → r ≠ 0 → 0 < φ * rs / r → detDN rs φ r ≠ 0 ∧ detDN rs φ r = 2 * φ / rs * (cD (φ * rs) r * cN (φ / rs) r)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "exp_arg_pos_lt_two",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (u r : ℝ), r ≠ 0 → 0 < u / r → 0 < 2 - Real.exp (-u / r)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_D",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (rs φ r : ℝ), r ≠ 0 → 0 < φ * rs / r → HasFDerivAt (fun p => bigD (p.2 * p.1) r) (cD (φ * rs) r • prodCovector rs φ) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_DN",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (rs φ r : ℝ), rs ≠ 0 → r ≠ 0 → 0 < φ * rs / r → HasFDerivAt (fun p => (bigD (p.2 * p.1) r, bigN (p.2 / p.1) r)) ((cD (φ * rs) r • prodCovector rs φ).prod (cN (φ / rs) r • wCovector rs φ)) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_N",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "dn_closure",
+  "typ": "∀ (rs φ r : ℝ), rs ≠ 0 → HasFDerivAt (fun p => bigN (p.2 / p.1) r) (cN (φ / rs) r • wCovector rs φ) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
   "name": "SSZ.column_proportional",
   "gruppe": "SSZ-Identifizierbarkeit",
   "modul": "nogo_rank1",
@@ -30010,6 +30947,174 @@
   ],
   "status": "STRENG_NANODA",
   "korrekturarten": []
+ },
+ {
+  "name": "donly_row_shape",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ (g : ℝ → ℝ) (dgu rs φ : ℝ), HasDerivAt g dgu (φ * rs) → HasFDerivAt (fun p => g (p.2 * p.1)) (dgu • prodCovector rs φ) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "donly_undistinguishable",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ (fs : ℕ → ℝ → ℝ) (rs rs' φ : ℝ), rs ≠ 0 → rs' ≠ 0 → φ * rs = φ * rs' → ∀ (n : ℕ), List.map (fun i => fs i (φ * rs)) (List.range n) = List.map (fun i => fs i (φ * rs')) (List.range n)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_gofu",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ (g : ℝ → ℝ) (dg rs φ : ℝ), HasDerivAt g dg (φ * rs) → HasFDerivAt (fun p => g (p.2 * p.1)) (dg • prodCovector rs φ) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "fderiv_uChannel",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ (rs φ : ℝ), HasFDerivAt (fun p => p.2 * p.1) (prodCovector rs φ) (rs, φ)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {d1 d2 : ℝ} (g1 g2 : ℝ → ℝ) (rs φ : ℝ), HasDerivAt g1 d1 (φ * rs) → HasDerivAt g2 d2 (φ * rs) → d1 ≠ 0 → d2 ≠ 0 → ∃ lam, ∀ (v : ℝ × ℝ), (d2 • prodCovector rs φ) v = lam • (d1 • prodCovector rs φ) v",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional._simp_1_1",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional._simp_1_2",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional._simp_1_3",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional._simp_1_4",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional._simp_1_5",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional._simp_1_6",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "nogo_twoChannel_proportional._simp_1_7",
+  "gruppe": "SSZ-Identifizierbarkeit",
+  "modul": "nogo_stack",
+  "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
  },
  {
   "name": "fderiv_div_direct",
@@ -32734,6 +33839,107 @@
   "korrekturarten": []
  },
  {
+  "name": "ZFactor._proof_1",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "E067A2KonformBedingt",
+  "typ": "(2 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "ZFactor._proof_2",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "E067A2KonformBedingt",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "ZFactor_pos_of_pos",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "E067A2KonformBedingt",
+  "typ": "∀ (F : ℝ), 0 < F → 0 < ZFactor F",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "Z_mutante_differenz",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "E067A2KonformBedingt",
+  "typ": "∀ (F : ℝ), F ≠ 0 → 1 / F + 3 / F ^ 2 - (1 / F + 3 / (2 * F ^ 2)) = 3 / (2 * F ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "Z_mutante_nicht_gleich",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "E067A2KonformBedingt",
+  "typ": "∀ (F : ℝ), F ≠ 0 → 1 / F + 3 / F ^ 2 ≠ 1 / F + 3 / (2 * F ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "alte_formel_falsch_konstantF",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "E067A2KonformBedingt",
+  "typ": "∀ (R Rt F : ℝ), 0 < F → F ≠ 1 → R ≠ 0 → R = Rt / F → Rt = R / F → False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
+  "name": "kinetikkoeffizient_bedingt",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "E067A2KonformBedingt",
+  "typ": "∀ (F : ℝ), F ≠ 0 → -3 / (4 * F ^ 2) - 1 / (2 * F) = -(1 / 2) * ZFactor F",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Aussage"
+  ]
+ },
+ {
   "name": "E067B2A3Radial.F._proof_1",
   "gruppe": "SSZ-Operatoren",
   "modul": "E067B2A3Radial",
@@ -33177,6 +34383,174 @@
    "Quot.sound"
   ],
   "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZNonlinearDecoupling.coupling.eq_1",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "∀ (b x : ℝ), SSZNonlinearDecoupling.coupling b x = Real.exp (b * x ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZNonlinearDecoupling.extrema_by_sign",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "∀ (b x : ℝ), x ≠ 0 → (0 < b → SSZNonlinearDecoupling.coupling b 0 < SSZNonlinearDecoupling.coupling b x) ∧ (b < 0 → SSZNonlinearDecoupling.coupling b x < SSZNonlinearDecoupling.coupling b 0)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZNonlinearDecoupling.extrema_by_sign._simp_1_1",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "∀ {x y : ℝ}, (Real.exp x < Real.exp y) = (x < y)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZNonlinearDecoupling.first_order_not_exact",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "deriv (SSZNonlinearDecoupling.coupling 1) 0 = 0 ∧ SSZNonlinearDecoupling.coupling 1 1 ≠ SSZNonlinearDecoupling.coupling 1 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZNonlinearDecoupling.first_zero",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "∀ (b : ℝ), deriv (SSZNonlinearDecoupling.coupling b) 0 = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZNonlinearDecoupling.hasDerivAt_coupling",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "∀ (b x : ℝ), HasDerivAt (SSZNonlinearDecoupling.coupling b) (2 * b * x * SSZNonlinearDecoupling.coupling b x) x",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZNonlinearDecoupling.second_at_zero",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "∀ (b : ℝ), deriv (deriv (SSZNonlinearDecoupling.coupling b)) 0 = 2 * b",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZNonlinearDecoupling.zero_neighborhood_iff",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "SSZNonlinearDecoupling",
+  "typ": "∀ (b ε : ℝ), 0 < ε → ((∀ (x : ℝ), |x| < ε → SSZNonlinearDecoupling.coupling b x = SSZNonlinearDecoupling.coupling b 0) ↔ b = 0)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "E067LeanB.P22._proof_1",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "c1ad6a4538ae.E067_LEAN_B_Reduction",
+  "typ": "(3 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "E067LeanB.P22_vanishes",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "c1ad6a4538ae.E067_LEAN_B_Reduction",
+  "typ": "∀ (a3 a4 f ell : ℝ), a3 ≠ 0 → f ≠ 0 → ell ≠ 0 → a4 ≠ 0 → E067LeanB.P22 a3 a4 f ell = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "E067LeanB.b1._proof_1",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "c1ad6a4538ae.E067_LEAN_B_Reduction",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "E067LeanB.luminal_instance",
+  "gruppe": "SSZ-Operatoren",
+  "modul": "c1ad6a4538ae.E067_LEAN_B_Reduction",
+  "typ": "∀ (K : Matrix (Fin 3) (Fin 3) ℝ) (fh : ℝ), K.det ≠ 0 → K⁻¹ * fh • K = fh • 1",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
   "korrekturarten": []
  },
  {
@@ -35235,6 +36609,486 @@
   "korrekturarten": []
  },
  {
+  "name": "SSZProfileDisambiguation.directProfile.eq_1",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), SSZProfileDisambiguation.directProfile a r = 1 - Real.exp (-(a * r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.directProfile.eq_1",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), SSZProfileDisambiguation.directProfile a r = 1 - Real.exp (-(a * r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.directProfile.eq_1",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), SSZProfileDisambiguation.directProfile a r = 1 - Real.exp (-(a * r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.direct_deriv",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), HasDerivAt (SSZProfileDisambiguation.directProfile a) (a * Real.exp (-(a * r))) r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.direct_deriv",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), HasDerivAt (SSZProfileDisambiguation.directProfile a) (a * Real.exp (-(a * r))) r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.direct_deriv",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), HasDerivAt (SSZProfileDisambiguation.directProfile a) (a * Real.exp (-(a * r))) r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.direct_increasing",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a : ℝ), 0 < a → StrictMono (SSZProfileDisambiguation.directProfile a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.direct_increasing",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a : ℝ), 0 < a → StrictMono (SSZProfileDisambiguation.directProfile a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.direct_increasing",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a : ℝ), 0 < a → StrictMono (SSZProfileDisambiguation.directProfile a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverseProfile.eq_1",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), SSZProfileDisambiguation.inverseProfile a r = 1 - Real.exp (-(a / r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverseProfile.eq_1",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), SSZProfileDisambiguation.inverseProfile a r = 1 - Real.exp (-(a / r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverseProfile.eq_1",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), SSZProfileDisambiguation.inverseProfile a r = 1 - Real.exp (-(a / r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverse_decreasing",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a : ℝ), 0 < a → StrictAntiOn (SSZProfileDisambiguation.inverseProfile a) (Set.Ioi 0)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverse_decreasing",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a : ℝ), 0 < a → StrictAntiOn (SSZProfileDisambiguation.inverseProfile a) (Set.Ioi 0)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverse_decreasing",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a : ℝ), 0 < a → StrictAntiOn (SSZProfileDisambiguation.inverseProfile a) (Set.Ioi 0)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverse_deriv",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), r ≠ 0 → HasDerivAt (SSZProfileDisambiguation.inverseProfile a) (-(a / r ^ 2) * Real.exp (-(a / r))) r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverse_deriv",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), r ≠ 0 → HasDerivAt (SSZProfileDisambiguation.inverseProfile a) (-(a / r ^ 2) * Real.exp (-(a / r))) r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.inverse_deriv",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a r : ℝ), r ≠ 0 → HasDerivAt (SSZProfileDisambiguation.inverseProfile a) (-(a / r ^ 2) * Real.exp (-(a / r))) r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.physical_inverse_gradient",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < r → deriv (SSZProfileDisambiguation.inverseProfile (phi * rs)) r < 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.physical_inverse_gradient",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < r → deriv (SSZProfileDisambiguation.inverseProfile (phi * rs)) r < 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.physical_inverse_gradient",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < r → deriv (SSZProfileDisambiguation.inverseProfile (phi * rs)) r < 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.same_iff_unit",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a x : ℝ), 0 < a → 0 < x → (SSZProfileDisambiguation.inverseProfile a x = SSZProfileDisambiguation.directProfile a x ↔ x = 1)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.same_iff_unit",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a x : ℝ), 0 < a → 0 < x → (SSZProfileDisambiguation.inverseProfile a x = SSZProfileDisambiguation.directProfile a x ↔ x = 1)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.same_iff_unit",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (a x : ℝ), 0 < a → 0 < x → (SSZProfileDisambiguation.inverseProfile a x = SSZProfileDisambiguation.directProfile a x ↔ x = 1)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.wrong_gradient_positive",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < phi / rs * Real.exp (-(phi * rs / r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.wrong_gradient_positive",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < phi / rs * Real.exp (-(phi * rs / r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SSZProfileDisambiguation.wrong_gradient_positive",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "SSZProfileDisambiguation",
+  "typ": "∀ (phi rs r : ℝ), 0 < phi → 0 < rs → 0 < phi / rs * Real.exp (-(phi * rs / r))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "QNMFluxOrientation.both_ingoing_rejects_right",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "fassungen.f43bab698c77e.QNMFluxOrientation",
+  "typ": "∀ (k : ℂ) (x : ℝ), k ≠ 0 → deriv (QNMFluxOrientation.wave k) x + Complex.I * k * QNMFluxOrientation.wave k x ≠ 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "QNMFluxOrientation.derivative",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "fassungen.f43bab698c77e.QNMFluxOrientation",
+  "typ": "∀ (k : ℂ) (x : ℝ), HasDerivAt (QNMFluxOrientation.wave k) (Complex.I * k * QNMFluxOrientation.wave k x) x",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "QNMFluxOrientation.left_robin",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "fassungen.f43bab698c77e.QNMFluxOrientation",
+  "typ": "∀ (k : ℂ) (x : ℝ), deriv (QNMFluxOrientation.wave (-k)) x + Complex.I * k * QNMFluxOrientation.wave (-k) x = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "QNMFluxOrientation.right_robin",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "fassungen.f43bab698c77e.QNMFluxOrientation",
+  "typ": "∀ (k : ℂ) (x : ℝ), deriv (QNMFluxOrientation.wave k) x - Complex.I * k * QNMFluxOrientation.wave k x = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "QNMFluxOrientation.time_sign",
+  "gruppe": "SSZ-ProfilQNM",
+  "modul": "fassungen.f43bab698c77e.QNMFluxOrientation",
+  "typ": "∀ (k : ℂ) (t : ℝ), (-Complex.I * k * ↑t).re = k.im * t",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
   "name": "RadialP0.lintegral_exp_pullback",
   "gruppe": "SSZ-RadialP0",
   "modul": "RadialP0",
@@ -35296,6 +37150,946 @@
   ],
   "status": "PRIVAT_NUR_LEAN",
   "korrekturarten": []
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e1aeb89cd61b.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e1aeb89cd61b.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e1aeb89cd61b.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.e1aeb89cd61b.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e1aeb89cd61b.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.e1aeb89cd61b.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e1aeb89cd61b.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e25f4c9de876.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e25f4c9de876.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e25f4c9de876.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.e25f4c9de876.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e25f4c9de876.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.e25f4c9de876.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "e25f4c9de876.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "eba77e366e6c.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "eba77e366e6c.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "eba77e366e6c.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.eba77e366e6c.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "eba77e366e6c.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.eba77e366e6c.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "eba77e366e6c.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f01b286538a4.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f01b286538a4.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f01b286538a4.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.f01b286538a4.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f01b286538a4.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.f01b286538a4.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f01b286538a4.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f3c178f173e4.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f3c178f173e4.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f3c178f173e4.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.f3c178f173e4.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f3c178f173e4.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.f3c178f173e4.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "f3c178f173e4.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f668320c8d4ab.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f668320c8d4ab.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f668320c8d4ab.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f80bea535773b.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f80bea535773b.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f80bea535773b.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.f80bea535773b.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f80bea535773b.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.f80bea535773b.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.f80bea535773b.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.lintegral_exp_pullback",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (g : ℝ → ENNReal), Measurable g → ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp x) * g (Real.exp x) = ∫⁻ (r : ℝ) in Set.Ioi 0, g r",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.liouville_isometry",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ (u : ℝ → ℝ), Measurable u → ∫⁻ (x : ℝ), ENNReal.ofReal ((Real.exp (x / 2) * u (Real.exp x)) ^ 2) = ∫⁻ (r : ℝ) in Set.Ioi 0, ENNReal.ofReal (u r ^ 2)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RadialP0.map_exp_volume_eq",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "Measurable fun r => ENNReal.ofReal r⁻¹",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "_private.fassungen.fcb920262202d.RadialP0.0.RadialP0.measurable_rho._simp_1_1",
+  "gruppe": "SSZ-RadialP0",
+  "modul": "fassungen.fcb920262202d.RadialP0",
+  "typ": "∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "SagnacFormal.sagnac_full_holonomy",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "SagnacFormal",
+  "typ": "∀ {θ : ℝ → ℂ} {α : ℂ} {ν : ℂ} {K : Matrix (Fin 3) (Fin 3) ℝ} {fh : ℝ}, MeasureTheory.Integrable (fun y => Complex.exp (Complex.I * α * ↑y) * θ y) MeasureTheory.volume → (∀ (x : ℝ), volterraUminus θ α x - volterraUplus θ α x = 0) → (∀ (a b c d e f x y z : ℝ), 0 < a → 0 < a * c - b * b → 0 < Sylvester3x3.det3 a b c d e f → x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 → 0 < Sylvester3x3.q3 a b c d e f x y z) → (∀ (K' G' : Matrix (Fin 3) (Fin 3) ℝ) (fh' ν' : ℝ), G' = fh' • K' → (ν' ^ 2 • K' - G').det = (ν' ^ 2 - fh') ^ 3 * K'.det) → (∀ (a b c d e f u v : ℝ), 0 < a → b * b < a * c → 0 < a * c - b * b → 0 < a * u * u + 2 * b * u * v + c * v * v) → ∀ (x : ℝ), 0 = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "anti_mono_contradiction",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ (x0 x2 : ℝ), 0 < x0 → x0 < x2 → 2 - Real.exp (-(1 / x0)) = 2 - Real.exp (-(1 / x2)) → False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "const_c_gt_one_false",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ (h : ℝ → ℝ) (c L x : ℝ), 1 < c → 1 < L → 0 < x → (∀ (t : ℝ), 0 < t → h t = c * h (L * t)) → (∀ (t : ℝ), 0 < t → 1 ≤ h t) → h x < 2 → False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "hF_anti_on_pos",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ {a b : ℝ}, 0 < a → a < b → 2 - Real.exp (-(1 / b)) < 2 - Real.exp (-(1 / a))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "iteration_lemma",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ (h : ℝ → ℝ) (c L x : ℝ), (∀ (t : ℝ), 0 < t → h t = c * h (L * t)) → 0 < c → 0 < L → 0 < x → ∀ (n : ℕ), h x = c ^ n * h (L ^ n * x)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "one_div_sub_pos",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ (a b : ℝ), 0 < a → 0 < b → a < b → 0 < 1 / a - 1 / b",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "pow_pos_of_one_lt",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ {L : ℝ}, 1 < L → ∀ (n : ℕ), 0 < L ^ n",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "qF_mono_on_pos",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ {a b : ℝ}, 0 < a → a < b → Real.exp (-(1 / a)) < Real.exp (-(1 / b))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "ratio_gt_one",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "a0_s5_b_nicht_kovariant",
+  "typ": "∀ (x x2 : ℝ), 0 < x → x < x2 → Real.exp (-(1 / x)) < 1 → Real.exp (-(1 / x2)) < 1 → (2 - Real.exp (-(1 / x))) / (2 - Real.exp (-(1 / x2))) > 1",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "kink_energy_full_line_invariant",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "kink_nullmode",
+  "typ": "∀ (g u : ℝ → ℝ) (d : ℝ), True",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "kink_energy_translation_invariant",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "kink_nullmode",
+  "typ": "∀ (g u : ℝ → ℝ) (a b d : ℝ), ∫ (x : ℝ) in a..b, g (u (x - d)) = ∫ (y : ℝ) in a - d..b - d, g (u y)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
  },
  {
   "name": "b5_series_from_beta",
@@ -35387,6 +38181,129 @@
   "korrekturarten": []
  },
  {
+  "name": "t14_theta_freedom",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ (a b b' : ℝ), b ≠ 0 → b' ≠ 0 → radial (a, b) = radial (a * b / b', b') ∧ (a, b) ≠ (a * b / b', b') ∨ b = b'",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_theta_freedom._simp_1_1",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_theta_freedom._simp_1_2",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_theta_freedom._simp_1_3",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_theta_freedom._simp_1_4",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_theta_freedom._simp_1_5",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_theta_freedom._simp_1_6",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_theta_freedom._simp_1_7",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "t14_underdetermination",
+  "gruppe": "SSZ-TransportErg",
+  "modul": "t14_underdetermination",
+  "typ": "∀ (P : ℝ), P ≠ 0 → ∃ p₁ p₂, p₁ ≠ p₂ ∧ radial p₁ = radial p₂ ∧ radial p₁ = P",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
   "name": "RichardsonErrorBound.cancel_and_bound",
   "gruppe": "SSZ-TransportFehler",
   "modul": "RichardsonErrorBound",
@@ -35398,6 +38315,1564 @@
   ],
   "status": "STRENG_NANODA",
   "korrekturarten": []
+ },
+ {
+  "name": "RichardsonErrorBound.cancel_and_bound",
+  "gruppe": "SSZ-TransportFehler",
+  "modul": "fassungen.f556b16668281.RichardsonErrorBound",
+  "typ": "∀ (s exactValue lead ec ef Bc Bf : ℝ), 1 < s → |ec| ≤ Bc → |ef| ≤ Bf → |RichardsonErrorBound.extrapolate s (exactValue + lead + ec) (exactValue + lead / s + ef) - exactValue| ≤ (s * Bf + Bc) / (s - 1)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "RichardsonErrorBound.cancel_and_bound",
+  "gruppe": "SSZ-TransportFehler",
+  "modul": "fassungen.f556b16668281.RichardsonErrorBound",
+  "typ": "∀ (s exactValue lead ec ef Bc Bf : ℝ), 1 < s → |ec| ≤ Bc → |ef| ≤ Bf → |RichardsonErrorBound.extrapolate s (exactValue + lead + ec) (exactValue + lead / s + ef) - exactValue| ≤ (s * Bf + Bc) / (s - 1)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "TraversalKernel.countDP.eq_1",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (x : State), TraversalKernel.countDP next accept 0 x = if accept x = true then 1 else 0",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.countDP.eq_2",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (x : State) (n : Nat), TraversalKernel.countDP next accept n.succ x = (List.map (TraversalKernel.countDP next accept n) (next x)).sum",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.countDP.eq_def",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (x : Nat) (x_1 : State), TraversalKernel.countDP next accept x x_1 = match x, x_1 with | 0, state => if accept state = true then 1 else 0 | n.succ, state => (List.map (TraversalKernel.countDP next accept n) (next state)).sum",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.endpoints.eq_1",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (next : State → List State) (x : State), TraversalKernel.endpoints next 0 x = [x]",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.endpoints.eq_2",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (next : State → List State) (x : State) (n : Nat), TraversalKernel.endpoints next n.succ x = List.flatMap (TraversalKernel.endpoints next n) (next x)",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.endpoints.eq_def",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (next : State → List State) (x : Nat) (x_1 : State), TraversalKernel.endpoints next x x_1 = match x, x_1 with | 0, state => [state] | n.succ, state => List.flatMap (TraversalKernel.endpoints next n) (next state)",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.enumeration_eq_recurrence",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (n : Nat) (state : State), (List.filter accept (TraversalKernel.endpoints next n state)).length = TraversalKernel.countDP next accept n state",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.integer_cycle_not_zero",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "TraversalKernel.phaseClosed 2 2 ∧ 2 ≠ 0",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.phase_concatenation",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ (xs ys : List Int), (xs ++ ys).sum = xs.sum + ys.sum",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "TraversalKernel.vertex_closure_not_phase_closure",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "0 = 0 ∧ ¬TraversalKernel.phaseClosed 1 2",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.lean.TraversalKernel.0.TraversalKernel.endpoints.match_1.eq_1",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (motive : Nat → State → Sort u_1) (state : State) (h_1 : (state : State) → motive 0 state) (h_2 : (n : Nat) → (state : State) → motive n.succ state), (match 0, state with | 0, state => h_1 state | n.succ, state => h_2 n state) = h_1 state",
+  "axiome": [],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.lean.TraversalKernel.0.TraversalKernel.endpoints.match_1.eq_2",
+  "gruppe": "SSZ-TraversalKernel",
+  "modul": "lean.TraversalKernel",
+  "typ": "∀ {State : Type} (motive : Nat → State → Sort u_1) (n : Nat) (state : State) (h_1 : (state : State) → motive 0 state) (h_2 : (n : Nat) → (state : State) → motive n.succ state), (match n.succ, state with | 0, state => h_1 state | n.succ, state => h_2 n state) = h_2 n state",
+  "axiome": [],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "DynamicTraversal.State.mk.inj",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {Graph : Type} {graph : Graph} {vertex : ℕ} {phase sigma : ℤ} {graph_1 : Graph} {vertex_1 : ℕ} {phase_1 sigma_1 : ℤ}, { graph := graph, vertex := vertex, phase := phase, sigma := sigma } = { graph := graph_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 } → graph = graph_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.State.mk.injEq",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {Graph : Type} (graph : Graph) (vertex : ℕ) (phase sigma : ℤ) (graph_1 : Graph) (vertex_1 : ℕ) (phase_1 sigma_1 : ℤ), ({ graph := graph, vertex := vertex, phase := phase, sigma := sigma } = { graph := graph_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 }) = (graph = graph_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.State.mk.sizeOf_spec",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {Graph : Type} [inst : SizeOf Graph] (graph : Graph) (vertex : ℕ) (phase sigma : ℤ), sizeOf { graph := graph, vertex := vertex, phase := phase, sigma := sigma } = 1 + sizeOf graph + sizeOf vertex + sizeOf phase + sizeOf sigma",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.TwoSite.mk.inj",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {edge vertex : Bool} {phase sigma : ℤ} {edge_1 vertex_1 : Bool} {phase_1 sigma_1 : ℤ}, { edge := edge, vertex := vertex, phase := phase, sigma := sigma } = { edge := edge_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 } → edge = edge_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.TwoSite.mk.injEq",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (edge vertex : Bool) (phase sigma : ℤ) (edge_1 vertex_1 : Bool) (phase_1 sigma_1 : ℤ), ({ edge := edge, vertex := vertex, phase := phase, sigma := sigma } = { edge := edge_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 }) = (edge = edge_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.TwoSite.mk.sizeOf_spec",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (edge vertex : Bool) (phase sigma : ℤ), sizeOf { edge := edge, vertex := vertex, phase := phase, sigma := sigma } = 1 + sizeOf edge + sizeOf vertex + sizeOf phase + sizeOf sigma",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop), (∀ (s t : DynamicTraversal.State Graph), step s t → size t.graph = size s.graph + 1) → ∀ (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), (∀ i < n, step (history i) (history (i + 1))) → size (history n).graph = size (history 0).graph + n",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_1",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (n i : ℕ), i < n → ¬i < n + 1 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_2",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (n : ℕ), ¬n < n + 1 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_3",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), size (history (n + 1)).graph = size (history n).graph + 1 → size (history n).graph = size (history 0).graph + n → ¬size (history (n + 1)).graph = size (history 0).graph + (n + 1) → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_1",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ), { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := a_2, sigma := a_3 }",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_2",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 b : ℤ), ¬a_3 = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := a_2, sigma := b } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_3",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 b b_1 : ℤ), ¬a_2 = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := b, sigma := b_1 } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_4",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ) (b : Bool) (b_1 b_2 : ℤ), ¬a_1 = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := b, phase := b_1, sigma := b_2 } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_5",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ) (b b_1 : Bool) (b_2 b_3 : ℤ), ¬a = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := b, vertex := b_1, phase := b_2, sigma := b_3 } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.persistent_no_structure_cycle",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop), (∀ (s t : DynamicTraversal.State Graph), step s t → size t.graph = size s.graph + 1) → ∀ (Equivalent : Graph → Graph → Prop), (∀ (g h : Graph), Equivalent g h → size g = size h) → ∀ (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), 0 < n → (∀ i < n, step (history i) (history (i + 1))) → ¬Equivalent (history n).graph (history 0).graph",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.persistent_no_structure_cycle._proof_1_1",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), 0 < n → size (history n).graph = size (history 0).graph + n → size (history n).graph = size (history 0).graph → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.phase_residue_future_congruence",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (p q sigma : ℤ), p % 4 = q % 4 → (p + sigma) % 4 = (q + sigma) % 4",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.phase_residue_future_congruence._proof_1_1",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (p q sigma : ℤ), p % 4 = q % 4 → ¬(p + sigma) % 4 = (q + sigma) % 4 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.reversibleUpdate.eq_1",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate s = { edge := !s.edge, vertex := !s.vertex, phase := s.phase + s.sigma, sigma := -s.sigma }",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.reversible_full_state_involution",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate (DynamicTraversal.reversibleUpdate s) = s",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.reversible_has_no_fixed_state",
+  "gruppe": "SSZ-TraversalKernelV1",
+  "modul": "lean.DynamicTraversal",
+  "typ": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate s ≠ s",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.baseline_scalars_hold",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (k : ℝ), 4 - 2 * Real.cos k = 0 → Real.cos k ≥ 2 ∧ Real.cos k ≠ 2",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.constant_mode_contrast_baseline",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "2 - 2 * Real.cos 0 = 0 ∧ 4 - 2 * Real.cos 0 = 2",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.cyclicDelta.congr_simp",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u u_1 : Fin n → ℝ), u = u_1 → ∀ (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.cyclicDelta hn u i = DiscreteLaplacianExact.cyclicDelta hn u_1 i_1",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.cyclicDelta.eq_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n), DiscreteLaplacianExact.cyclicDelta hn u i = u (DiscreteLaplacianExact.next hn i) - u i",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.cyclic_poisson_source_neutral",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) {c κ : ℝ} {u q : Fin n → ℝ}, κ ≠ 0 → (∀ (i : Fin n), c * c * DiscreteLaplacianExact.secondDiff hn u i + κ * q i = 0) → ∑ i, q i = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.delta_all_eq",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (d : Fin n → ℝ), (∀ (i : Fin n), d i = d (DiscreteLaplacianExact.prev hn i)) → ∀ (i j : Fin n), d i = d j",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.delta_all_eq._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬0 < ↑i → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.delta_all_eq._proof_1_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬↑i - 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.delta_all_eq._proof_1_3",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (k : ℕ) (i : Fin n), ↑i = k + 1 → ∀ (hlt : ↑i - 1 < n), ↑⟨↑i - 1, hlt⟩ = ↑i - 1 → ¬↑⟨↑i - 1, hlt⟩ = k → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), ↑i ≠ 0 ∧ ↑i + 1 ≠ n → ↑i < n → ¬↑i + 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), ↑i < n → ¬↑i - 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_3",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), ¬(↑i = 0 ∨ ↑i + 1 = n) → ↑i < n → ↑i + 1 < n",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.dirichletRow._proof_4",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i - 1 < n",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.dirichlet_const_mode_row",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (c : ℝ) (i : Fin n), ↑i = 0 ∨ ↑i + 1 = n → DiscreteLaplacianExact.dirichletRow (fun x => c) i = c",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.dirichlet_kernel_no_constants",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (c : ℝ), (∀ (i : Fin n), DiscreteLaplacianExact.dirichletRow (fun x => c) i = 0) → c = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.laplace_symbol_at_zero",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "2 - 2 * Real.cos 0 = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.msd2_f1_family",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (c0 cx cy cd : ℝ), c0 + 2 * cx + 2 * cy + 4 * cd = 0 → 2 * cx + 4 * cd = 2 * cy + 4 * cd → cy = cx ∧ c0 = -4 * cd - 4 * cy ∧ c0 + 2 * cx + 2 * cy + 4 * cd = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.msd2_family_const_mode",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (c0 cx cy cd c : ℝ), cy = cx → c0 = -4 * cd - 4 * cy → c0 * c + 2 * (cx * c) + 2 * (cy * c) + 4 * (cd * c) = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.msd2_s1a_zero",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (c0 cx cy cd : ℝ), c0 * 0 + cx * 1 + cx * -1 + cy * 0 + cy * 0 + cd * 1 + cd * -1 + cd * -1 + cd * 1 = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.msd2_s1b_zero",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (c0 cx cy cd : ℝ), c0 * 0 + cx * 0 + cx * 0 + cy * 1 + cy * -1 + cd * 1 + cd * -1 + cd * 1 + cd * -1 = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.msd2_s2ab_zero",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (cd : ℝ), cd * (1 * 1) + cd * (-1 * 1) + cd * (1 * -1) + cd * (-1 * -1) = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.next._proof_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), (↑i + 1) % n < n",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.next.congr_simp",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.next hn i = DiscreteLaplacianExact.next hn i_1",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.next_prev",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), DiscreteLaplacianExact.next hn (DiscreteLaplacianExact.prev hn i) = i",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.next_prev._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ¬n - 1 + 1 = n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.next_prev._proof_1_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), ↑i > 0 → ¬↑i - 1 + 1 = ↑i → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.next_val_lt",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i + 1 < n → ↑(DiscreteLaplacianExact.next hn i) = ↑i + 1",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.next_val_wrap",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i + 1 = n → ↑(DiscreteLaplacianExact.next hn i) = 0",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev._proof_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), (↑i + n - 1) % n < n",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev.congr_simp",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i i_1 : Fin n), i = i_1 → DiscreteLaplacianExact.prev hn i = DiscreteLaplacianExact.prev hn i_1",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_next",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), DiscreteLaplacianExact.prev hn (DiscreteLaplacianExact.next hn i) = i",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ↑i + 1 < n → ¬↑i + 1 + n - 1 = ↑i + n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ¬↑i + 1 = n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_3",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ¬↑i = n - 1 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_next._proof_1_4",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), ↑i < n → ↑i + 1 ≥ n → ↑i = n - 1 → ¬n - 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_val_lt",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), 0 < ↑i → ↑(DiscreteLaplacianExact.prev hn i) = ↑i - 1",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_val_lt._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), 0 < ↑i → ¬↑i + n - 1 = ↑i - 1 + n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_val_lt._proof_1_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (i : Fin n), 0 < ↑i → ↑i + n - 1 = ↑i - 1 + n → ¬↑i - 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_val_wrap",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (i : Fin n), ↑i = 0 → ↑(DiscreteLaplacianExact.prev hn i) = n - 1",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.prev_val_wrap._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (i : Fin n), ¬n - 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff._proof_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff.eq_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n), DiscreteLaplacianExact.secondDiff hn u i = u (DiscreteLaplacianExact.next hn i) - 2 * u i + u (DiscreteLaplacianExact.prev hn i)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_const",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (c : ℝ) (i : Fin n), DiscreteLaplacianExact.secondDiff hn (fun x => c) i = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_eq_delta",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ) (i : Fin n), DiscreteLaplacianExact.secondDiff hn u i = DiscreteLaplacianExact.cyclicDelta hn u i - DiscreteLaplacianExact.cyclicDelta hn u (DiscreteLaplacianExact.prev hn i)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), (∀ (i : Fin n), DiscreteLaplacianExact.secondDiff hn u i = 0) → ∀ (i j : Fin n), u i = u j",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬0 < ↑i → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_3",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (k : ℕ) (i : Fin n), ↑i = k + 1 → ¬↑i - 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_4",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ∀ (k : ℕ) (i : Fin n), ↑i = k + 1 → ∀ (hlt : ↑i - 1 < n), ↑⟨↑i - 1, hlt⟩ = ↑i - 1 → ¬↑⟨↑i - 1, hlt⟩ = k → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_5",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ¬n - 1 < n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_6",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → ¬(n - 1).succ = n → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.secondDiff_zero_const._proof_1_7",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ}, 0 < n → n = 0 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.stencil_annihilates_const_iff",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ], 0 < n → ∀ (offs : κ → Fin n) (w : κ → ℝ), ∑ j, w j = 0 ↔ ∀ (c : ℝ) (i : Fin n), ∑ j, w j * (fun x => c) (offs j) = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.stencil_const_mode_value",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ] (offs : κ → Fin n) (w : κ → ℝ) (c : ℝ), ∑ j, w j * (fun x => c) (offs j) = c * ∑ j, w j",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.sum_next",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, u (DiscreteLaplacianExact.next hn i) = ∑ i, u i",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.sum_prev",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, u (DiscreteLaplacianExact.prev hn i) = ∑ i, u i",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.sum_secondDiff",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ {n : ℕ} (hn : 0 < n) (u : Fin n → ℝ), ∑ i, DiscreteLaplacianExact.secondDiff hn u i = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.symbol_eq_zero_iff",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (k : ℝ), 2 - 2 * Real.cos k = 0 ↔ ∃ m, ↑m * (2 * Real.pi) = k",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.symbol_nonneg",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (k : ℝ), 0 ≤ 2 - 2 * Real.cos k",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.walk_gap_at_zero",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (theta eps : ℝ), theta ≠ 0 → eps ≠ 0 → theta / eps ≠ 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.wrong_symbol_ne_zero",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (k : ℝ), 4 - 2 * Real.cos k ≠ 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DiscreteLaplacianExact.wrong_symbol_strictly_positive",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DiscreteLaplacianExact",
+  "typ": "∀ (k : ℝ), 2 ≤ 4 - 2 * Real.cos k",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Deklaration"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.State.mk.inj",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {Graph : Type} {graph : Graph} {vertex : ℕ} {phase sigma : ℤ} {graph_1 : Graph} {vertex_1 : ℕ} {phase_1 sigma_1 : ℤ}, { graph := graph, vertex := vertex, phase := phase, sigma := sigma } = { graph := graph_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 } → graph = graph_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.State.mk.injEq",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {Graph : Type} (graph : Graph) (vertex : ℕ) (phase sigma : ℤ) (graph_1 : Graph) (vertex_1 : ℕ) (phase_1 sigma_1 : ℤ), ({ graph := graph, vertex := vertex, phase := phase, sigma := sigma } = { graph := graph_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 }) = (graph = graph_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.State.mk.sizeOf_spec",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {Graph : Type} [inst : SizeOf Graph] (graph : Graph) (vertex : ℕ) (phase sigma : ℤ), sizeOf { graph := graph, vertex := vertex, phase := phase, sigma := sigma } = 1 + sizeOf graph + sizeOf vertex + sizeOf phase + sizeOf sigma",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.TwoSite.mk.inj",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {edge vertex : Bool} {phase sigma : ℤ} {edge_1 vertex_1 : Bool} {phase_1 sigma_1 : ℤ}, { edge := edge, vertex := vertex, phase := phase, sigma := sigma } = { edge := edge_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 } → edge = edge_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.TwoSite.mk.injEq",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (edge vertex : Bool) (phase sigma : ℤ) (edge_1 vertex_1 : Bool) (phase_1 sigma_1 : ℤ), ({ edge := edge, vertex := vertex, phase := phase, sigma := sigma } = { edge := edge_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 }) = (edge = edge_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1)",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.TwoSite.mk.sizeOf_spec",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (edge vertex : Bool) (phase sigma : ℤ), sizeOf { edge := edge, vertex := vertex, phase := phase, sigma := sigma } = 1 + sizeOf edge + sizeOf vertex + sizeOf phase + sizeOf sigma",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop), (∀ (s t : DynamicTraversal.State Graph), step s t → size t.graph = size s.graph + 1) → ∀ (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), (∀ i < n, step (history i) (history (i + 1))) → size (history n).graph = size (history 0).graph + n",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (n i : ℕ), i < n → ¬i < n + 1 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (n : ℕ), ¬n < n + 1 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_3",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), size (history (n + 1)).graph = size (history n).graph + 1 → size (history n).graph = size (history 0).graph + n → ¬size (history (n + 1)).graph = size (history 0).graph + (n + 1) → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ), { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := a_2, sigma := a_3 }",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 b : ℤ), ¬a_3 = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := a_2, sigma := b } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_3",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 b b_1 : ℤ), ¬a_2 = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := b, sigma := b_1 } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_4",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ) (b : Bool) (b_1 b_2 : ℤ), ¬a_1 = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := b, phase := b_1, sigma := b_2 } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_5",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ) (b b_1 : Bool) (b_2 b_3 : ℤ), ¬a = b → { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := b, vertex := b_1, phase := b_2, sigma := b_3 } → False",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.persistent_no_structure_cycle",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop), (∀ (s t : DynamicTraversal.State Graph), step s t → size t.graph = size s.graph + 1) → ∀ (Equivalent : Graph → Graph → Prop), (∀ (g h : Graph), Equivalent g h → size g = size h) → ∀ (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), 0 < n → (∀ i < n, step (history i) (history (i + 1))) → ¬Equivalent (history n).graph (history 0).graph",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.persistent_no_structure_cycle._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ {Graph : Type} (size : Graph → ℕ) (history : ℕ → DynamicTraversal.State Graph) (n : ℕ), 0 < n → size (history n).graph = size (history 0).graph + n → size (history n).graph = size (history 0).graph → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.phase_residue_future_congruence",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (p q sigma : ℤ), p % 4 = q % 4 → (p + sigma) % 4 = (q + sigma) % 4",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.phase_residue_future_congruence._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (p q sigma : ℤ), p % 4 = q % 4 → ¬(p + sigma) % 4 = (q + sigma) % 4 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.reversibleUpdate.eq_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate s = { edge := !s.edge, vertex := !s.vertex, phase := s.phase + s.sigma, sigma := -s.sigma }",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.reversible_full_state_involution",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate (DynamicTraversal.reversibleUpdate s) = s",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "DynamicTraversal.reversible_has_no_fixed_state",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "DynamicTraversal",
+  "typ": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate s ≠ s",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
  },
  {
   "name": "SSZSegmentation.edge.eq_1",
@@ -35696,6 +40171,115 @@
   ],
   "status": "STRENG_NANODA",
   "korrekturarten": []
+ },
+ {
+  "name": "closure_forbidden",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "∀ {S : Type} (Iso : S → S → Prop) (card : S → Nat), (∀ (a b : S), Iso a b → card a = card b) → ∀ (step : S → S), (∀ (s : S), card (step s) ≥ card s) → ∀ (s0 : S) (N : Nat), card (iterateStep step N s0) > card s0 → ¬Iso (iterateStep step N s0) s0",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "closure_forbidden._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "∀ {S : Type} (card : S → Nat) (step : S → S) (s0 : S) (N : Nat), card (iterateStep step N s0) > card s0 → card (iterateStep step N s0) = card s0 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "mono_iterate",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "∀ {S : Type} (card : S → Nat) (step : S → S), (∀ (s : S), card (step s) ≥ card s) → ∀ (t : Nat) (s : S), card (iterateStep step t s) ≥ card s",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "mono_iterate._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "∀ {S : Type} (card : S → Nat) (step : S → S) (n : Nat) (s : S), card (iterateStep step (n + 1) s) ≥ card (iterateStep step n s) → card (iterateStep step n s) ≥ card s → ¬card (iterateStep step (n + 1) s) ≥ card s → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "reversible_cycle_exists",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "∃ a b, a ≠ b ∧ removeEdge (addEdge a) = a ∧ addEdge a ≠ a",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "reversible_cycle_exists._proof_1_1",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "1 = 2 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "reversible_cycle_exists._proof_1_2",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "1 + 1 = 1 → False",
+  "axiome": [
+   "propext",
+   "Quot.sound"
+  ],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
+ },
+ {
+  "name": "reversible_return",
+  "gruppe": "SSZ-Traversalsegmente",
+  "modul": "TraversalKernelV1",
+  "typ": "removeEdge (addEdge 1) = 1",
+  "axiome": [],
+  "status": "STRENG_FASSUNG",
+  "korrekturarten": [
+   "Beweis"
+  ]
  },
  {
   "name": "TraversalRecurrenceScope.conserved_form",

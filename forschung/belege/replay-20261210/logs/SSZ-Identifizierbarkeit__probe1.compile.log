@@ -1,0 +1,29 @@
+Real.hasDerivAt_exp : ∀ (x : ℝ), HasDerivAt Real.exp (Real.exp x) x
+@HasDerivAt.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (x : 𝕜) {𝕜' : Type u_2}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {h : 𝕜 → 𝕜'} {h₂ : 𝕜' → 𝕜'} {h' h₂' : 𝕜'},
+  HasDerivAt h₂ h₂' (h x) → HasDerivAt h h' x → HasDerivAt (h₂ ∘ h) (h₂' * h') x
+@hasDerivAt_inv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜},
+  x ≠ 0 → HasDerivAt (fun y => y⁻¹) (-(x ^ 2)⁻¹) x
+@HasDerivAt.sub : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace 𝕜 F] {f g : 𝕜 → F} {f' g' : F} {x : 𝕜},
+  HasDerivAt f f' x → HasDerivAt g g' x → HasDerivAt (f - g) (f' - g') x
+@HasDerivAt.hasFDerivAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : AddCommGroup F]
+  [inst_2 : Module 𝕜 F] [inst_3 : TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [inst_4 : ContinuousSMul 𝕜 F] {f' : F},
+  HasDerivAt f f' x → HasFDerivAt f (ContinuousLinearMap.toSpanSingleton 𝕜 f') x
+@ContinuousLinearMap.smul_comp : ∀ {R : Type u_1} {R₂ : Type u_2} {R₃ : Type u_3} {S₃ : Type u_4} [inst : Semiring R]
+  [inst_1 : Semiring R₂] [inst_2 : Semiring R₃] {M : Type u_5} [inst_3 : TopologicalSpace M] [inst_4 : AddCommMonoid M]
+  [inst_5 : Module R M] {M₂ : Type u_6} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+  [inst_8 : Module R₂ M₂] {M₃ : Type u_7} [inst_9 : TopologicalSpace M₃] [inst_10 : AddCommMonoid M₃]
+  [inst_11 : Module R₃ M₃] [inst_12 : DistribSMul S₃ M₃] [inst_13 : SMulCommClass R₃ S₃ M₃]
+  [inst_14 : ContinuousConstSMul S₃ M₃] {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃}
+  [inst_15 : RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] (c : S₃) (h : M₂ →SL[σ₂₃] M₃) (f : M →SL[σ₁₂] M₂),
+  (c • h) ∘SL f = c • h ∘SL f
+@Matrix.det_fin_two : ∀ {R : Type u_1} [inst : CommRing R] (A : Matrix (Fin 2) (Fin 2) R),
+  A.det = A 0 0 * A 1 1 - A 0 1 * A 1 0
+Real.exp_ne_zero : ∀ (x : ℝ), Real.exp x ≠ 0
+@HasDerivAt.mul_const : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_2}
+  [inst_1 : NormedRing 𝔸] [inst_2 : NormedAlgebra 𝕜 𝔸] {c : 𝕜 → 𝔸} {c' : 𝔸},
+  HasDerivAt c c' x → ∀ (d : 𝔸), HasDerivAt (fun y => c y * d) (c' * d) x
+@HasDerivAt.const_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_2}
+  [inst_1 : NormedRing 𝔸] [inst_2 : NormedAlgebra 𝕜 𝔸] {d : 𝕜 → 𝔸} {d' : 𝔸} (c : 𝔸),
+  HasDerivAt d d' x → HasDerivAt (fun y => c * d y) (c * d') x

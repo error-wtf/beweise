@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`d5227e195889.Check`](../../eigen/ssz/ergaenzungen/portal-historisch/d5227e195889/Check.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`d5227e195889.Check`](../../eigen/ssz/ergaenzungen/portal-historisch/d5227e195889/Check.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-PortalHistorisch__d5227e195889_Check.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-PortalHistorisch__d5227e195889_Check.json) |
 
 ## Fachliche Einordnung
 

@@ -1,39 +1,39 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-10T22:44:48Z, Beleg `belege/replay-20261210`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-11T00:42:32Z, Beleg `belege/replay-20261210`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**3180 Deklarationen: 2428 NANODA_OK, 737 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 15 nicht geprüft (Basismodule).** Die Quittung zählt 2974 mit Nanoda nachgerechnete und 191 private Sätze.
+**3512 Deklarationen: 2686 NANODA_OK, 811 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 15 nicht geprüft (Basismodule).** Die Quittung zählt 3281 mit Nanoda nachgerechnete und 216 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
 | Mathverify | 302 | 302 | 0 | 0 | 0 |
 | Mathverify-Arbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-SondeArbeitsbestand | 0 | 0 | 0 | 0 | 0 |
-| Mathverify-Vorlagen | 0 | 0 | 0 | 0 | 0 |
+| Mathverify-Vorlagen | 10 | 10 | 0 | 0 | 0 |
 | RH | 129 | 100 | 29 | 0 | 11 |
 | RH-Eigen | 528 | 222 | 306 | 0 | 111 |
 | RH-LeanBruecke | 15 | 1 | 14 | 0 | 4 |
 | SSZ-AbnahmeNegativ | 41 | 41 | 0 | 0 | 0 |
-| SSZ-Abschluss | 51 | 25 | 26 | 0 | 6 |
+| SSZ-Abschluss | 59 | 33 | 26 | 0 | 6 |
 | SSZ-ArbeitsFassungen | 10 | 10 | 0 | 0 | 0 |
 | SSZ-Core | 467 | 467 | 0 | 0 | 0 |
-| SSZ-Einzelbezug | 92 | 78 | 14 | 0 | 2 |
+| SSZ-Einzelbezug | 104 | 78 | 26 | 0 | 5 |
 | SSZ-Fassungen | 0 | 0 | 0 | 0 | 0 |
 | SSZ-GM | 594 | 594 | 0 | 0 | 0 |
-| SSZ-Identifizierbarkeit | 41 | 41 | 0 | 0 | 0 |
+| SSZ-Identifizierbarkeit | 92 | 92 | 0 | 0 | 0 |
 | SSZ-NachtragMason | 114 | 46 | 68 | 0 | 31 |
 | SSZ-NachtragSagnac | 11 | 11 | 0 | 0 | 0 |
-| SSZ-Operatoren | 107 | 107 | 0 | 0 | 0 |
+| SSZ-Operatoren | 126 | 126 | 0 | 0 | 0 |
 | SSZ-Portal | 115 | 81 | 34 | 0 | 6 |
 | SSZ-PortalHistorisch | 4 | 4 | 0 | 0 | 0 |
-| SSZ-ProfilQNM | 48 | 30 | 18 | 0 | 1 |
+| SSZ-ProfilQNM | 80 | 62 | 18 | 0 | 1 |
 | SSZ-Pruefquellen | 0 | 0 | 0 | 0 | 0 |
-| SSZ-RadialP0 | 5 | 0 | 5 | 0 | 2 |
-| SSZ-TransportErg | 7 | 7 | 0 | 0 | 0 |
-| SSZ-TransportFehler | 1 | 1 | 0 | 0 | 0 |
-| SSZ-TraversalKernel | 0 | 0 | 0 | 0 | 0 |
-| SSZ-TraversalKernelV1 | 0 | 0 | 0 | 0 | 0 |
-| SSZ-Traversalsegmente | 32 | 12 | 20 | 0 | 3 |
+| SSZ-RadialP0 | 58 | 3 | 55 | 0 | 22 |
+| SSZ-TransportErg | 27 | 27 | 0 | 0 | 0 |
+| SSZ-TransportFehler | 3 | 3 | 0 | 0 | 0 |
+| SSZ-TraversalKernel | 12 | 0 | 12 | 0 | 2 |
+| SSZ-TraversalKernelV1 | 22 | 22 | 0 | 0 | 0 |
+| SSZ-Traversalsegmente | 123 | 103 | 20 | 0 | 3 |
 | SSZ-Uhr | 321 | 111 | 196 | 14 | 12 |
 | SSZ-V16 | 21 | 21 | 0 | 0 | 0 |
 | SSZ-V17 | 8 | 8 | 0 | 0 | 0 |

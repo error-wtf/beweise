@@ -14,9 +14,9 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Sylvester3x3`](../../eigen/ssz/Mathverify/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Sylvester3x3`](../../projekte/mathverify/Mathverify/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Sylvester3x3`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/historie/weitere_lean_originale/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Sylvester3x3`](../../eigen/ssz/Mathverify/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Sylvester3x3`](../../projekte/mathverify/Mathverify/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Sylvester3x3`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/historie/weitere_lean_originale/Sylvester3x3.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 14 Theorem-Einträge | [`Mathverify.Sylvester3x3`](../../projekte/mathverify/Mathverify/Sylvester3x3.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.Sylvester3x3.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.Sylvester3x3.json) |
 
 ## Fachliche Einordnung

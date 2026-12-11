@@ -14,7 +14,9 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`ca73181f4439.CheckSSZProfileDisambiguation`](../../eigen/ssz/ergaenzungen/profile-qnm/ca73181f4439/CheckSSZProfileDisambiguation.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`ca73181f4439.CheckSSZProfileDisambiguation`](../../eigen/ssz/ergaenzungen/profile-qnm/ca73181f4439/CheckSSZProfileDisambiguation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ProfilQNM__ca73181f4439_CheckSSZProfileDisambiguation%40103b192f5603_SSZProfileDisambiguation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-ProfilQNM__ca73181f4439_CheckSSZProfileDisambiguation%40103b192f5603_SSZProfileDisambiguation.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`ca73181f4439.CheckSSZProfileDisambiguation`](../../eigen/ssz/ergaenzungen/profile-qnm/ca73181f4439/CheckSSZProfileDisambiguation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ProfilQNM__ca73181f4439_CheckSSZProfileDisambiguation%40368a32a2c764_SSZProfileDisambiguation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-ProfilQNM__ca73181f4439_CheckSSZProfileDisambiguation%40368a32a2c764_SSZProfileDisambiguation.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`ca73181f4439.CheckSSZProfileDisambiguation`](../../eigen/ssz/ergaenzungen/profile-qnm/ca73181f4439/CheckSSZProfileDisambiguation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ProfilQNM__ca73181f4439_CheckSSZProfileDisambiguation%403d2d8122a72d_SSZProfileDisambiguation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-ProfilQNM__ca73181f4439_CheckSSZProfileDisambiguation%403d2d8122a72d_SSZProfileDisambiguation.json) |
 
 ## Fachliche Einordnung
 

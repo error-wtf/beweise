@@ -14,7 +14,8 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`axiom_check`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/b310b8524994/axiom_check.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`axiom_check`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/b310b8524994/axiom_check.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Identifizierbarkeit__axiom_check.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Identifizierbarkeit__axiom_check.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`e9cadbc84612.axiom_check`](../../forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/e9cadbc84612/axiom_check.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Identifizierbarkeit__e9cadbc84612_axiom_check.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Identifizierbarkeit__e9cadbc84612_axiom_check.json) |
 
 ## Fachliche Einordnung
 

@@ -1,0 +1,74 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.coupling.eq_1",
+  "type": "∀ (b x : ℝ), SSZNonlinearDecoupling.coupling b x = Real.exp (b * x ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.extrema_by_sign",
+  "type": "∀ (b x : ℝ),\n  x ≠ 0 →\n    (0 < b → SSZNonlinearDecoupling.coupling b 0 < SSZNonlinearDecoupling.coupling b x) ∧\n      (b < 0 → SSZNonlinearDecoupling.coupling b x < SSZNonlinearDecoupling.coupling b 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.extrema_by_sign._simp_1_1",
+  "type": "∀ {x y : ℝ}, (Real.exp x < Real.exp y) = (x < y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.first_order_not_exact",
+  "type": "deriv (SSZNonlinearDecoupling.coupling 1) 0 = 0 ∧\n  SSZNonlinearDecoupling.coupling 1 1 ≠ SSZNonlinearDecoupling.coupling 1 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.first_zero",
+  "type": "∀ (b : ℝ), deriv (SSZNonlinearDecoupling.coupling b) 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.hasDerivAt_coupling",
+  "type": "∀ (b x : ℝ), HasDerivAt (SSZNonlinearDecoupling.coupling b) (2 * b * x * SSZNonlinearDecoupling.coupling b x) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.second_at_zero",
+  "type": "∀ (b : ℝ), deriv (deriv (SSZNonlinearDecoupling.coupling b)) 0 = 2 * b"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZNonlinearDecoupling.zero_neighborhood_iff",
+  "type": "∀ (b ε : ℝ),\n  0 < ε → ((∀ (x : ℝ), |x| < ε → SSZNonlinearDecoupling.coupling b x = SSZNonlinearDecoupling.coupling b 0) ↔ b = 0)"
+ }
+]

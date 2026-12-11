@@ -4,7 +4,8 @@
     (das bindet das Kommentar-Entfernen an das, was der Kernel beim archivierten Lauf aufgelöst hat);
   - ein Import, dessen Name mehrere bauende Zeilen in fremden Gruppen trägt, ist ein Fehler statt stilles Übergehen;
   - ein Modulname mehrerer Gruppen teilt sich das Bauziel: er darf nicht importiert werden und wird einzeln geführt.
-In der aktuellen Liste ist `Audit` der einzige solche Name (SSZ-Core und SSZ-V16), und er wird nirgends importiert."""
+In der aktuellen Liste teilen vier Namen ihr Bauziel: `Audit` (SSZ-Core und SSZ-V16, verschiedener Inhalt), zwei Hilfsnamen
+reparierter Fassungen (mehrere Originale, eine korrigierte Datei) und `lean.NegativeControl` (Tor in zwei Gruppen); keiner wird importiert."""
 import hashlib
 import json
 import runpy
@@ -268,10 +269,29 @@ class AktuelleListe(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_einziger_gleich_gefuehrter_name_ist_audit_und_wird_nicht_importiert(self):
-        # Eine weitere Namensgleichheit oder ein Importeur von `Audit` muss auffallen, nicht still vorbeilaufen.
-        self.assertEqual(namensgleichheiten(self.zeilen),
-                         {(Path(self.tmp.name) / 'bau', 'Audit'): ['SSZ-Core/Audit', 'SSZ-V16/Audit']})
+    def test_gleich_gefuehrte_namen_nur_audit_zwillingsfassungen_und_negativkontrollen(self):
+        # Eine weitere Namensgleichheit oder ein Importeur eines geteilten Namens muss auffallen, nicht still vorbeilaufen.
+        # Geteilt sind die Bauziele von (1) `Audit` (zwei Gruppen, verschiedener Inhalt, nirgends importiert), (2) reparierten
+        # Fassungen, deren verschiedene Originale dieselbe korrigierte Datei erhalten haben (sie bauen dieselbe Quelle unter
+        # demselben Hilfsnamen im Bauordner der Gruppe), (3) der beiden `lean.NegativeControl` (Tore: beide müssen scheitern,
+        # keines wird importiert).
+        tmp=Path(self.tmp.name)
+        gleich=namensgleichheiten(self.zeilen)
+        self.assertEqual({k[1] for k in gleich},{'Audit','fassungen.fcb920262202d.RadialP0','fassungen.f556b16668281.RichardsonErrorBound','lean.NegativeControl'})
+        self.assertEqual(gleich[(tmp / 'bau','Audit')],['SSZ-Core/Audit','SSZ-V16/Audit'])
+        self.assertEqual(gleich[(tmp / 'bau-SSZ-RadialP0','fassungen.fcb920262202d.RadialP0')],
+                         ['SSZ-RadialP0/039bef9441e0.RadialP0','SSZ-RadialP0/5bcff67b4aa2.RadialP0','SSZ-RadialP0/79f4766876d1.RadialP0','SSZ-RadialP0/8c4b56770a20.RadialP0'])
+        self.assertEqual(gleich[(tmp / 'bau-SSZ-TransportFehler','fassungen.f556b16668281.RichardsonErrorBound')],
+                         ['SSZ-TransportFehler/33d38444681b.RichardsonErrorBound','SSZ-TransportFehler/70ed0052feca.RichardsonErrorBound'])
+        self.assertEqual(gleich[(tmp / 'bau','lean.NegativeControl')],['SSZ-TraversalKernel/lean.NegativeControl','SSZ-TraversalKernelV1/lean.NegativeControl'])
+        # Die geteilten Bauziele sind gerechtfertigt: Fassungen mit geteiltem Hilfsnamen bauen bytegleichen Quelltext; `Audit`
+        # und die Tore haben verschiedenen Inhalt und werden nirgends importiert (prüft namensgleichheiten selbst).
+        for (ordner,name),zeilen_ids in gleich.items():
+            quellen={self.zeilen[i]['quelle'].read_bytes() for i in zeilen_ids}
+            if name=='lean.NegativeControl':
+                self.assertEqual(([self.zeilen[i]['rolle'] for i in zeilen_ids],len(quellen)),(['tor','tor'],2))
+            else:
+                self.assertEqual(len(quellen),1 if name!='Audit' else 2,(name,len(quellen)))
 
     def test_importe_wie_in_der_quittung(self):
         for r in self.quittung['module']:

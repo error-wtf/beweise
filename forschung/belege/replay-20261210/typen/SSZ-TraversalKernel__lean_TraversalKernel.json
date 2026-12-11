@@ -1,0 +1,67 @@
+[
+ {
+  "axioms": [],
+  "name": "TraversalKernel.countDP.eq_1",
+  "type": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (x : State),\n  TraversalKernel.countDP next accept 0 x = if accept x = true then 1 else 0"
+ },
+ {
+  "axioms": [],
+  "name": "TraversalKernel.countDP.eq_2",
+  "type": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (x : State) (n : Nat),\n  TraversalKernel.countDP next accept n.succ x = (List.map (TraversalKernel.countDP next accept n) (next x)).sum"
+ },
+ {
+  "axioms": [],
+  "name": "TraversalKernel.countDP.eq_def",
+  "type": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (x : Nat) (x_1 : State),\n  TraversalKernel.countDP next accept x x_1 =\n    match x, x_1 with\n    | 0, state => if accept state = true then 1 else 0\n    | n.succ, state => (List.map (TraversalKernel.countDP next accept n) (next state)).sum"
+ },
+ {
+  "axioms": [],
+  "name": "TraversalKernel.endpoints.eq_1",
+  "type": "∀ {State : Type} (next : State → List State) (x : State), TraversalKernel.endpoints next 0 x = [x]"
+ },
+ {
+  "axioms": [],
+  "name": "TraversalKernel.endpoints.eq_2",
+  "type": "∀ {State : Type} (next : State → List State) (x : State) (n : Nat),\n  TraversalKernel.endpoints next n.succ x = List.flatMap (TraversalKernel.endpoints next n) (next x)"
+ },
+ {
+  "axioms": [],
+  "name": "TraversalKernel.endpoints.eq_def",
+  "type": "∀ {State : Type} (next : State → List State) (x : Nat) (x_1 : State),\n  TraversalKernel.endpoints next x x_1 =\n    match x, x_1 with\n    | 0, state => [state]\n    | n.succ, state => List.flatMap (TraversalKernel.endpoints next n) (next state)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "TraversalKernel.enumeration_eq_recurrence",
+  "type": "∀ {State : Type} (next : State → List State) (accept : State → Bool) (n : Nat) (state : State),\n  (List.filter accept (TraversalKernel.endpoints next n state)).length = TraversalKernel.countDP next accept n state"
+ },
+ {
+  "axioms": [],
+  "name": "TraversalKernel.integer_cycle_not_zero",
+  "type": "TraversalKernel.phaseClosed 2 2 ∧ 2 ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "TraversalKernel.phase_concatenation",
+  "type": "∀ (xs ys : List Int), (xs ++ ys).sum = xs.sum + ys.sum"
+ },
+ {
+  "axioms": [],
+  "name": "TraversalKernel.vertex_closure_not_phase_closure",
+  "type": "0 = 0 ∧ ¬TraversalKernel.phaseClosed 1 2"
+ },
+ {
+  "axioms": [],
+  "name": "_private.lean.TraversalKernel.0.TraversalKernel.endpoints.match_1.eq_1",
+  "type": "∀ {State : Type} (motive : Nat → State → Sort u_1) (state : State) (h_1 : (state : State) → motive 0 state)\n  (h_2 : (n : Nat) → (state : State) → motive n.succ state),\n  (match 0, state with\n    | 0, state => h_1 state\n    | n.succ, state => h_2 n state) =\n    h_1 state"
+ },
+ {
+  "axioms": [],
+  "name": "_private.lean.TraversalKernel.0.TraversalKernel.endpoints.match_1.eq_2",
+  "type": "∀ {State : Type} (motive : Nat → State → Sort u_1) (n : Nat) (state : State) (h_1 : (state : State) → motive 0 state)\n  (h_2 : (n : Nat) → (state : State) → motive n.succ state),\n  (match n.succ, state with\n    | 0, state => h_1 state\n    | n.succ, state => h_2 n state) =\n    h_2 n state"
+ }
+]

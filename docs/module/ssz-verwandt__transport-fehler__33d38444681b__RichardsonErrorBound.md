@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`33d38444681b.RichardsonErrorBound`](../../eigen/ssz-verwandt/transport-fehler/33d38444681b/RichardsonErrorBound.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`fassungen.f556b16668281.RichardsonErrorBound`](../../eigen/ssz-verwandt/transport-fehler/33d38444681b/RichardsonErrorBound.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

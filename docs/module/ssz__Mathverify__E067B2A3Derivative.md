@@ -14,8 +14,8 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.E067B2A3Derivative`](../../eigen/ssz/Mathverify/E067B2A3Derivative.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.E067B2A3Derivative`](../../projekte/mathverify/Mathverify/E067B2A3Derivative.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.E067B2A3Derivative`](../../eigen/ssz/Mathverify/E067B2A3Derivative.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.E067B2A3Derivative`](../../projekte/mathverify/Mathverify/E067B2A3Derivative.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `ELABORATION_FAILED` | [`Mathverify.E067B2A3Derivative`](../../projekte/mathverify/Mathverify/E067B2A3Derivative.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.E067B2A3Derivative.build.log) |
 
 ## Fachliche Einordnung

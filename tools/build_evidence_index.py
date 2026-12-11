@@ -82,10 +82,26 @@ def strict_rows():
                    named_axiom_queries=None,theorem_inventory=row.get('theoreme'),receipt=rel(receipt),log=log,auditor=typen)
 
 
+def vorlagen_reparatur():
+    """Originale der seit dem 11.12.2026 reparierten Fassungen. Sie sind keine Zeile der Modulliste, sondern über die
+    Herkunftsliste (original, sha256_original) an die im selben Lauf streng geprüfte Fassung gebunden; die Prüfung der Liste
+    (build_research_register.verify_provenanz) verlangt, dass jede Replay-Quelle mit Korrektur einen Eintrag hat und das
+    Original noch den festgehaltenen Hash. Wie die Vorlagen der Modulliste haben sie keinen eigenen Lauf. Die Originale der
+    Vorlagenzeilen selbst liefern schon strict_rows(); hier stehen nur diejenigen, deren korrigierte Fassung als Fassung
+    (STRENG_FASSUNG) geführt ist."""
+    herkunft=load(ROOT/load(ROOT/'forschung/module.json')['herkunft'])['dateien']
+    fassungen={r['pfad']:r for r in load(ROOT/'forschung/belege/quittung.json')['module'] if r['status']=='STRENG_FASSUNG'}
+    for e in herkunft:
+        if e['repo'] in fassungen and (ROOT/e['original']).is_file():
+            yield dict(run='forschung-replay',title='Strichter Replay 10.12.',module=fassungen[e['repo']]['modul'],
+                       checked_source=e['original'],sha256=e['sha256_original'],status='VORLAGE_GEPRUEFT',
+                       named_axiom_queries=None,theorem_inventory=None,receipt='forschung/belege/quittung.json',log=None,auditor=None)
+
 def evidence_rows():
     # Validate raw receipts first; a graph or tag is not a substitute for one.
     run_path(str(ROOT/'tools/verify_archive.py'))['verify_evidence']()
     yield from strict_rows()
+    yield from vorlagen_reparatur()
     v=run_path(str(ROOT/'tools/verify_mathverify.py'))
     p=load(MV/'PROVENIENZ.json')
     v['verify_replay'](p['files'],p['zip'],MV_EVIDENCE)
@@ -165,6 +181,7 @@ def main():
     files.update({rel(MV/n):r['sha256'] for n,r in mv['files'].items() if r['kind']=='lean'})
     files.update({rel(MV/'archiv/abweichend'/n):mv['zip']['members'][n]['sha256'] for n in mv['zip']['variant_files']})
     files.update({r['checked_source']:r['sha256'] for r in strict_rows()})   # auch forschung/ und die eigenen Quellsaetze
+    files.update({r['checked_source']:r['sha256'] for r in vorlagen_reparatur()})   # Originale der reparierten Fassungen
     runs=defaultdict(list)
     for row in evidence_rows():
         source=ROOT/str(row['checked_source']); key=(source.name,row['sha256'])

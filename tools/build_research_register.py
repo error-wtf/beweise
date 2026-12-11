@@ -133,7 +133,9 @@ def verify_receipt(receipt, liste, listen_hash=None):
     need(receipt.get('modulliste_sha256') == aktueller, 'module.json changed after the replay')
     need(receipt.get('replay_sha256') == sha((ROOT / 'forschung/replay.py').read_bytes()), 'replay tool changed after the replay')
     erwartet = erwartete(liste)
-    ist = {row['id']: row['rolle'] for row in receipt['module']}
+    # Ein Pruefstueck mit `gegen` steht je Gegenstand einmal in der Quittung (Kennung `Gruppe/Name@Gegenstand`); Liste ist der Name.
+    ist = {row['id'].split('@')[0]: row['rolle'] for row in receipt['module']}
+    need(all(row['rolle'] == ist[row['id'].split('@')[0]] for row in receipt['module']), 'a check script is listed with different roles')
     need(ist == erwartet, f'replay/list drift: missing from receipt {sorted(set(erwartet) - set(ist))[:6]}, '
                           f'not in list {sorted(set(ist) - set(erwartet))[:6]}, role differs '
                           f'{sorted(k for k in set(ist) & set(erwartet) if ist[k] != erwartet[k])[:6]}')
@@ -144,7 +146,13 @@ def verify_receipt(receipt, liste, listen_hash=None):
                  and 0 <= row.get('quelldatei_saetze', 0) <= row.get('theoreme', 0), f'theorem/Nanoda counts inconsistent: {row["id"]}')
     for row in receipt['module']:
         if row['rolle'] in MIT_GRUND:
-            need(isinstance(row.get('grund'), str) and row['grund'].strip(), f'gate, excluded module, version, twin, template or control without a reason: {row["id"]}')
+            grund = row.get('grund')
+            if row['rolle'] == 'kontrolle' and grund is None:
+                # Der Lauf 13 schreibt die Begruendung eines Pruefaufbaus nicht in die Zeile; sie steht im Listeneintrag,
+                # an den die Quittung ueber den Hash der Modulliste gebunden ist.
+                eintrag = next(g for g in liste['gruppen'] if g['id'] == row['gruppe'])['kontrollen'][row['name']]
+                grund = eintrag['grund']
+            need(isinstance(grund, str) and grund.strip(), f'gate, excluded module, version, twin, template or control without a reason: {row["id"]}')
         need(isinstance(row.get('korrekturen', []), list) and all(k['art'] in ('Aussage', 'Deklaration', 'Beweis', 'Sonde') and k['text'].strip()
                                                                 for k in row.get('korrekturen', [])), f'invalid correction entry: {row["id"]}')
     tore = [row for row in receipt['module'] if row['rolle'] == 'tor']
@@ -290,7 +298,9 @@ def verify_coverage(liste, receipt, root=ROOT):
     quellen = quellmodule(liste, root)
     gefuehrte_module = {}
     for row in receipt['module']:
-        gefuehrte_module.setdefault(row['gruppe'], set()).add(row['modul'])
+        # Massgebend ist der Name in der Liste (Pfad unter der Quellwurzel), nicht der Bau- und Diagnosename, unter dem
+        # Fassungen mit Hilfsname und Pruefstuecke mit `gegen` gebaut werden.
+        gefuehrte_module.setdefault(row['gruppe'], set()).add(row.get('name') or row['modul'])
     for gid, module in quellen.items():
         fehlt = sorted(set(module) - gefuehrte_module.get(gid, set()))
         need(not fehlt, f'unregistered Lean file in a source root of group {gid}: {fehlt[:4]}')

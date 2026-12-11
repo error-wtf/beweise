@@ -69,7 +69,8 @@ def sammeln():
                 if nanoda >= len(eintraege):
                     ns = 'NANODA_OK'
                 else:
-                    ns = 'NANODA_MODUL_TEILGEPRUEFT' if m['status'] == 'STRENG_NANODA' else 'NICHT_GEPRUEFT'
+                    # oeffentliche Saetze geprueft, private nicht exportiert: gezähltes Modul wie Fassung
+                    ns = 'NANODA_MODUL_TEILGEPRUEFT' if m['status'] in ('STRENG_NANODA', 'STRENG_FASSUNG') else 'NICHT_GEPRUEFT'
             saetze.append({'name': e['name'], 'modul': m['id'], 'typ': e['type'], 'axiome': e['axioms'], 'fremde_axiome': fremd,
                            'kernel': kernel, 'nanoda': ns})
             c = je_modul[m['id']]

@@ -28,7 +28,38 @@ class StatementCompareTests(unittest.TestCase):
         z = bericht['zahlen']
         self.assertGreater(z['nur_beweisintern'], 30)
         self.assertEqual(z['entfernt'], 1)
-        self.assertEqual(z['hinzugefuegt'], 2)
+        self.assertEqual(z['hinzugefuegt'], 3)
+        # Hinzugefügte, entfernte und abweichende Deklarationen stehen namentlich fest: Eine neue muss berichtet und hier
+        # eingetragen werden, statt still vorbeizulaufen. Die drei Abweichungen in SSZ-Einzelbezug/RadialCoverCertificate und die
+        # zwei in SSZ-Operatoren/E067A2KonformBedingt sind dokumentierte Aussagekorrekturen vom 11.12.2026 (die Originale waren
+        # nicht kompilierbar bzw. hatten falsche Aussagen; Originale, Grund und Gegenbeispiel stehen im Kopf der Fassungen);
+        # SSZ-Traversalsegmente/DiscreteLaplacianExact ändert nur die Taktik im Rumpf von `dirichletRow`, nicht seinen Wert.
+        dateien = bericht['dateien']
+        self.assertEqual(sorted((d['modul'], n) for d in dateien for n in d['hinzugefuegt']),
+                         [('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_original_claim_is_false'),
+                          ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies_quarter_mass'),
+                          ('SSZ-Einzelbezug/RadialCoverCertificate', 'grid_first_le_aux')])
+        self.assertEqual(sorted((d['modul'], n) for d in dateien for n in d['entfernt']),
+                         [('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies')])
+        self.assertEqual(sorted((d['modul'], a['name'], a['art']) for d in dateien for a in d['abweichungen']), [
+            ('Mathverify/Mathverify.E067RH_Volterra', 'uMinus', 'Definition'),
+            ('Mathverify/Mathverify.E067RH_Volterra', 'uPlus', 'Definition'),
+            ('Mathverify/Mathverify.SpectralDiagnostics', 'neff_two_mode_bound', 'Aussage'),
+            ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3', 'Definition'),
+            ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_initial', 'Aussage'),
+            ('RH/VaughanIdentity', 'moebius_mul_moebius_mul_zeta', 'Aussage'),
+            ('SSZ-Core/CarmenCore.RapidityChart', 'chart_measured_inverse', 'Aussage'),
+            ('SSZ-Core/CarmenCore.RapidityChart', 'chart_reconstruct_common_scale', 'Aussage'),
+            ('SSZ-Einzelbezug/RadialCoverCertificate', 'intervalAspect', 'Aussage'),
+            ('SSZ-Einzelbezug/RadialCoverCertificate', 'liftToSphere', 'Aussage'),
+            ('SSZ-Einzelbezug/RadialCoverCertificate', 'radialLower', 'Aussage'),
+            ('SSZ-GM/SSZAnalyticTargets', 'matterDistanceSq', 'Definition'),
+            ('SSZ-GM/SSZAnalyticTargets', 'matterGradientSq', 'Definition'),
+            ('SSZ-Operatoren/E067A2KonformBedingt', 'example 1', 'Aussage'),
+            ('SSZ-Operatoren/E067A2KonformBedingt', 'example 2', 'Aussage'),
+            ('SSZ-Traversalsegmente/DiscreteLaplacianExact', 'dirichletRow', 'Definition'),
+            ('SSZ-V21/PhaseMass', 'massSq', 'Definition')])
+        self.assertEqual((z['mit_abweichung'], z['abweichungen']), (10, 17))
 
     def test_only_proof_changes_are_silent(self):
         a = 'theorem foo (x : ℕ) : x + 0 = x := by\n  simp\n'

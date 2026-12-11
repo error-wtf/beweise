@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`e9cadbc84612.axiom_check`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/e9cadbc84612/axiom_check.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`e9cadbc84612.axiom_check`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/e9cadbc84612/axiom_check.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

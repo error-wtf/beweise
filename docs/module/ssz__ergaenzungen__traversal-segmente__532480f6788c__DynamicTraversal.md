@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`DynamicTraversal`](../../eigen/ssz/ergaenzungen/traversal-segmente/532480f6788c/DynamicTraversal.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`DynamicTraversal`](../../eigen/ssz/ergaenzungen/traversal-segmente/532480f6788c/DynamicTraversal.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

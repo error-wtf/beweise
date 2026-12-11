@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`CheckNonlinear`](../../eigen/ssz/ergaenzungen/operatoren/ebb7304335a0/CheckNonlinear.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`CheckNonlinear`](../../eigen/ssz/ergaenzungen/operatoren/ebb7304335a0/CheckNonlinear.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Operatoren__CheckNonlinear.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Operatoren__CheckNonlinear.json) |
 
 ## Fachliche Einordnung
 

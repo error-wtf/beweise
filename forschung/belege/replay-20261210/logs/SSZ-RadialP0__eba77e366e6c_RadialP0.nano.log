@@ -1,0 +1,32 @@
+theorem RadialP0.lintegral_exp_pullback (g : Real → ENNReal) (hg : Measurable g) :
+  Eq
+    (MeasureTheory.lintegral MeasureTheory.MeasureSpace.volume
+      (fun (x : Real) => HMul.hMul (ENNReal.ofReal (Real.exp x)) (g (Real.exp x))))
+    (MeasureTheory.lintegral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+      (fun (R : Real) => g R)) :=
+  _
+
+theorem RadialP0.liouville_isometry (u : Real → Real) (hu : Measurable u) :
+  Eq
+    (MeasureTheory.lintegral MeasureTheory.MeasureSpace.volume
+      (fun (x : Real) =>
+      ENNReal.ofReal (HPow.hPow (HMul.hMul (Real.exp (HDiv.hDiv x (OfNat.ofNat 2))) (u (Real.exp x))) (OfNat.ofNat 2))))
+    (MeasureTheory.lintegral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+      (fun (r : Real) => ENNReal.ofReal (HPow.hPow (u r) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RadialP0.map_exp_volume_eq :
+  Eq (MeasureTheory.Measure.map Real.exp MeasureTheory.MeasureSpace.volume)
+    (MeasureTheory.Measure.withDensity
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+      (fun (r : Real) => ENNReal.ofReal (Inv.inv r))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

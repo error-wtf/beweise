@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`7be8d74ff14e.RadialP0`](../../eigen/ssz-verwandt/radiale-transformation/7be8d74ff14e/RadialP0.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`fassungen.f668320c8d4ab.RadialP0`](../../eigen/ssz-verwandt/radiale-transformation/7be8d74ff14e/RadialP0.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

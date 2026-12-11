@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`E067A2KonformBedingt`](../../eigen/ssz/ergaenzungen/operatoren/92e21a8ac474/E067A2KonformBedingt.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`E067A2KonformBedingt`](../../eigen/ssz/ergaenzungen/operatoren/92e21a8ac474/E067A2KonformBedingt.lean) | [Quittung](../../forschung/belege/quittung.json) |
 
 ## Fachliche Einordnung
 

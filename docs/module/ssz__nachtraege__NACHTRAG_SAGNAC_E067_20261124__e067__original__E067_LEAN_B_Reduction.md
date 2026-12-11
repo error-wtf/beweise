@@ -14,9 +14,9 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.E067_LEAN_B_Reduction`](../../eigen/ssz/Mathverify/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`Mathverify.E067_LEAN_B_Reduction`](../../projekte/mathverify/Mathverify/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) |
-| Strichter Replay 10.12. | `AUSGENOMMEN` | [`original.E067_LEAN_B_Reduction`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/e067/original/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.E067_LEAN_B_Reduction`](../../eigen/ssz/Mathverify/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`Mathverify.E067_LEAN_B_Reduction`](../../projekte/mathverify/Mathverify/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) |
+| Strichter Replay 10.12. | `VORLAGE_GEPRUEFT` | [`original.E067_LEAN_B_Reduction`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/e067/original/E067_LEAN_B_Reduction.lean) | [Quittung](../../forschung/belege/quittung.json) |
 | Mathverify-Replay 03.12. | `ELABORATION_FAILED` | [`Mathverify.E067_LEAN_B_Reduction`](../../projekte/mathverify/Mathverify/E067_LEAN_B_Reduction.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.E067_LEAN_B_Reduction.build.log) |
 
 ## Fachliche Einordnung

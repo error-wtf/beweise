@@ -8,6 +8,7 @@ from collections import Counter
 
 ROOT=Path(__file__).resolve().parents[1]
 LISTENSCHLUESSEL=('tore','ausgenommen','fassungen','vorlagen','identisch','kontrollen')
+TORE_L12=10   # Tore des zwoelften Laufs (Quittung zu e52942b); die drei neuen Tore gehoeren zu den 105 Dateien
 
 
 def modulzeilen(liste):
@@ -29,7 +30,7 @@ class ReadmeNumbers(unittest.TestCase):
 
     def zahl(self,muster):
         m=re.search(muster,self.text)
-        self.assertIsNotNone(muster and m,'README nennt die Zahl nicht mehr: '+muster)
+        self.assertIsNotNone(m,'README nennt die Zahl nicht mehr: '+muster)
         return tuple(int(x) for x in m.groups())
 
     def test_replay_zahlen(self):
@@ -41,10 +42,44 @@ class ReadmeNumbers(unittest.TestCase):
         status=Counter(r['status'] for r in self.quittung['module'])
         self.assertEqual(self.zahl(r'führt (\d+) Modulzeilen in (\d+) Gruppen'),
                          (modulzeilen(self.liste),len(self.liste['gruppen'])))
-        self.assertEqual(self.zahl(r'(\d+) gezählte Module, (\d+) Abhängigkeiten, (\d+) bewusst rote Tore, (\d+) ausgenommene'),
-                         (status['STRENG_NANODA'],status['STRENG_DIAGNOSE'],status['OFFEN_ERWARTET_ROT'],status['AUSGENOMMEN']))
-        # Jede Zeile der Quittung ist ein Eintrag der Modulliste – Modul, Tor oder eine Ausnahme – und umgekehrt.
-        self.assertEqual(sum(status.values()),modulzeilen(self.liste))
+        self.assertEqual(self.zahl(r'(\d+) gezählte Module, (\d+) Abhängigkeiten, (\d+) bewusst rote Tore'),
+                         (status['STRENG_NANODA'],status['STRENG_DIAGNOSE'],status['OFFEN_ERWARTET_ROT']))
+        # Seit dem 11.12.2026 ist keine Datei mehr ausgenommen: die 105 vom 10.12.2026 ausgeschlossenen stehen als Fassung,
+        # Vorlage, Doppelgabe, Pruefaufbau oder Tor in der Liste (Lauf 12 hatte 10 Tore).
+        z=self.quittung['zahlen']
+        self.assertIn('keine ausgenommene Datei mehr',self.text)
+        self.assertEqual(status['AUSGENOMMEN'],0)
+        fassungen=sum(len(g.get('fassungen') or {}) for g in self.liste['gruppen'])
+        self.assertEqual(self.zahl(r'(\d+) streng geprüfte Fassungszeilen für (\d+) Dateien'),
+                         (status['STRENG_FASSUNG'],fassungen))
+        self.assertIn('selbst nicht kompiliert, per Hash an die geprüfte Fassung gebunden',self.text)   # Vorlagen bestehen selbst keinen Compile
+        # Die 79 Dateien der Fassungszeilen, gemessen an Quittung und Aussagen-Abgleich: reparierte Fassungen (Quelle unter
+        # forschung/fassungen-korrigiert/), darunter solche mit geänderter Aussage oder Definitionsrumpf; unveränderte
+        # Dateien unter Hilfsname oder eigenem Bauordner; Prüfskripte, die je Gegenstand eine Zeile haben.
+        zeilen=[r for r in self.quittung['module'] if r['rolle']=='fassung']
+        repariert={r['pfad'] for r in zeilen if r['pfad'].startswith('forschung/fassungen-korrigiert/')}
+        pruefstuecke={r['id'].split('@')[0] for r in zeilen if '@' in r['id']}
+        unveraendert={r['id'] for r in zeilen if '@' not in r['id'] and r['pfad'] not in repariert}
+        unveraendert_pfade={r['pfad'] for r in zeilen if '@' not in r['id'] and r['pfad'] not in repariert}
+        abgleich=json.loads((ROOT/'forschung/belege/aussagen-abgleich-20261210.json').read_text(encoding='utf-8'))['dateien']
+        mit_abweichung={d['repo'] for d in abgleich if d['abweichungen']} & repariert
+        self.assertEqual(self.zahl(r'– (\d+) separat versionierte reparierte Fassungen \((\d+) davon mit dokumentierter Aussageänderung\), '
+                                   r'(\d+) unveränderte Dateien unter Hilfsname oder eigenem Bauordner, (\d+) Prüfskripte je gegen drei Fassungen –'),
+                         (len(repariert),len(mit_abweichung),len(unveraendert),len(pruefstuecke)))
+        self.assertEqual(len(repariert|unveraendert_pfade)+len(pruefstuecke),fassungen)   # 35 + 42 + 2 = 79 Dateien
+        self.assertTrue(all(len(v['gegen'])==3 for g in self.liste['gruppen'] for v in (g.get('fassungen') or {}).values()
+                            if isinstance(v,dict) and v.get('gegen')),'„je gegen drei Fassungen“ gilt nicht für jedes Prüfskript')
+        self.assertEqual(self.zahl(r'(\d+) Vorlagen \(Originale dokumentierter Korrekturen: '), (status['VORLAGE_GEPRUEFT'],))
+        self.assertEqual(self.zahl(r'(\d+) bytegleiche Doppelgaben, (\d+) bestandener Axiom-Prüfaufbau – zusammen mit den (\d+) neuen bewusst roten Toren die (\d+) am 10\.12\.2026 ausgeschlossenen Dateien'),
+                         (status['IDENTISCH_STRENG'],status['KONTROLLE_BESTANDEN'],status['OFFEN_ERWARTET_ROT']-TORE_L12,105))
+        # 105 Dateien: die 79 der Fassungszeilen plus Vorlagen, Doppelgaben, Prüfaufbau und die drei neuen Tore.
+        self.assertEqual(fassungen+status['VORLAGE_GEPRUEFT']+status['IDENTISCH_STRENG']+status['KONTROLLE_BESTANDEN']
+                         +status['OFFEN_ERWARTET_ROT']-TORE_L12,105)
+        # Jede Zeile der Quittung ist ein Eintrag der Modulliste – Modul, Abhaengigkeit, Tor, Fassung, Vorlage, Doppelgabe oder
+        # Pruefaufbau – und umgekehrt. Ein Pruefstueck mit `gegen` steht je Gegenstand einmal in der Quittung (Kennung mit `@`).
+        ids=[r['id'] for r in self.quittung['module']]
+        self.assertEqual(len(ids),len(set(ids)))
+        self.assertEqual(len({i.split('@')[0] for i in ids}),modulzeilen(self.liste))
 
 class DokuNenntWerkzeuge(unittest.TestCase):
     """Die Pflegeanleitung muss jedes Werkzeug des Release-Tors nennen (am 10.12.2026 fehlten dort neun der 21)."""

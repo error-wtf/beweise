@@ -3299,6 +3299,20 @@
    ]
   },
   {
+   "id": "KORR-L-SSZ-Einzelbezug-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Aussage: SSZ-Einzelbezug/RadialCoverCertificate",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Der Entwurf war nicht kompilierbar und enthielt eine falsche Aussage. Berichtigt: (1) `hstep` in `intervalAspect` und `radialLower` war ill-typisiert (`x i` mit `i : Fin m`, aber `x : Fin (m + 1) → ℝ`) – jetzt über `Fin.castSucc`; (2) beide Sätze bekommen die Hypothese `hδ : 0 ≤ δ`; ohne sie ist `intervalAspect` falsch (m = 0 verlangt `0 ≤ −1`); (3) der Schluss von `liftToSphere` lautete `b - L * |‖w‖ - α|` und ist `b - L * |‖w‖ - 1|` (Gegenbeispiel mit E = ℝ, q x = 2 - |x|, α = 2, β = 3, L = 1, b = 1, w = 3 kernelgeprüft); (4) der nicht geschlossene Kommentar ist geschlossen; (5) ein privates Hilfslemma `grid_first_le_aux` ist hinzugekommen. Die im Kopf der Vorlage versprochenen, aber fehlenden Deklarationen (`lowerOfCompat`, `directionOnly`) und `#print axioms`-Zeilen sind nicht ergänzt; die Fassung erhebt darauf keinen Anspruch. Die Beweise sind neu.",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
    "id": "KORR-L-SSZ-GM-01",
    "art": "LEAN_QUELLE",
    "status": "UMGESETZT",
@@ -3320,6 +3334,482 @@
    "gegenstand": "Beweis: SSZ-GM/SSZAnalyticTargets, SSZ-GM/SSZClosureLogic, SSZ-GM/SSZCriticalEndpoint, SSZ-GM/SSZDirectedGeometry, SSZ-GM/SSZEnergyBridges, SSZ-GM/SSZInverseSagnac, SSZ-GM/SSZMatterEnergy, SSZ-GM/SSZMetricReconstruction, SSZ-GM/SSZOrientationAverage, SSZ-GM/SSZPotential, SSZ-GM/SSZQuarticGlobal, SSZ-GM/SSZQuarticPlateau, SSZ-GM/SSZRegularization, SSZ-GM/SSZRotationDynamics, SSZ-GM/SSZSegmentationCore, SSZ-GM/SSZTensorNewtonV12, SSZ-GM/SSZTraversalDensity, SSZ-GM/SSZVariationalLogic, SSZ-GM/SSZWalkDynamics",
    "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
    "nachher": "Nur Beweisinternes: überzählige und unerreichbare Taktiken, `rw`-Muster bei Integralen mit mehr als zwei Summanden, `positivity` ohne Zugriff auf die Hypothesen, ein fehlender Existenzzeuge, Linter-Hinweise. Alle Deklarationen gegen die Archivfassung abgeglichen: Namen und Aussagen unverändert.",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Identifizierbarkeit-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Identifizierbarkeit/chain_v2",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `fderiv_D`, `fderiv_N`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Identifizierbarkeit-02",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Identifizierbarkeit/dn_closure",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `cN`, `detDN`, `fderiv_D`, `fderiv_N`; 2 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/107cd7d527d4/dn_closure.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Identifizierbarkeit-03",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Identifizierbarkeit/e9cadbc84612.axiom_check",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`; Import `dn_closure` → `chain_v2`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/e9cadbc84612/axiom_check.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Identifizierbarkeit-04",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Identifizierbarkeit/nogo_stack",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `donly_row_shape`, `fderiv_gofu`, `nogo_twoChannel_proportional`; 2 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/4729d786aead/nogo_stack.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Identifizierbarkeit-05",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Identifizierbarkeit/probe1",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in <Dateikopf>; Importe: weg , neu `Mathlib.Analysis.Calculus.Deriv.Inv`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/0ede83fedc94/probe1.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Identifizierbarkeit-06",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Identifizierbarkeit/probe2",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in <Dateikopf>; Importe: weg , neu `Mathlib.Analysis.Calculus.Deriv.Inv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/e793a7e9b0bc/probe2.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Identifizierbarkeit-07",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Identifizierbarkeit/probe3",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`; Importe: weg , neu `Mathlib.Analysis.Calculus.Deriv.Inv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/b3c61017e818/probe3.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Operatoren-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Aussage: SSZ-Operatoren/E067A2KonformBedingt",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Zwei `example`-Aussagen der Datei waren falsch und sind berichtigt: `ZFactor (3 / 2 : ℝ) = 13 / 6` → `= 4 / 3` und `(1 / (3 / 2 : ℝ) + 3 / (3 / 2 : ℝ) ^ 2) = 10 / 3` → `= 2` (Definition `ZFactor F = 1 / F + 3 / (2 * F ^ 2)`: 1/(3/2) + 3/(2·(9/4)) = 2/3 + 2/3 = 4/3; die Mutante 1/F + 3/F² ergibt 2/3 + 4/3 = 2). Der Docstring der Examples ist entsprechend berichtigt. Unverändert sind die vier benannten Theoreme, die Definition `ZFactor` und das wahre Example `(10 / 3 : ℝ) ≠ 13 / 6`. Kein Theorem stützte sich auf die falschen Werte. Kernel-Beleg: Sonde des Reparaturauftrags (`ZFactor (3 / 2) = 4 / 3`, `≠ 13 / 6`, Mutante `= 2`, `≠ 10 / 3`). Rechnung und Zeilen stehen im Kopfkommentar der Fassung.",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Operatoren-02",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Operatoren/SSZNonlinearDecoupling",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-03, unabhängig geprüft): Geänderte Zeilen in `hasDerivAt_coupling`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/operatoren/6c1521b49d59/SSZNonlinearDecoupling.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-ProfilQNM-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-ProfilQNM/103b192f5603.SSZProfileDisambiguation",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `inverse_deriv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/103b192f5603/SSZProfileDisambiguation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-ProfilQNM-02",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-ProfilQNM/368a32a2c764.SSZProfileDisambiguation",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `direct_deriv`, `inverse_deriv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/368a32a2c764/SSZProfileDisambiguation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-ProfilQNM-03",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-ProfilQNM/3d2d8122a72d.SSZProfileDisambiguation",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `direct_deriv`, `inverse_deriv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/3d2d8122a72d/SSZProfileDisambiguation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-ProfilQNM-04",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-ProfilQNM/7f50b4033502.QNMFluxOrientation",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `derivative`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/7f50b4033502/QNMFluxOrientation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/039bef9441e0.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/039bef9441e0/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-02",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/5bcff67b4aa2.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/5bcff67b4aa2/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-03",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/7591362ae382.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/7591362ae382/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-04",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/79f4766876d1.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-05",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/7be8d74ff14e.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `lintegral_exp_pullback`, `liouville_isometry`, `map_exp_volume_eq`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/7be8d74ff14e/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-06",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/8c4b56770a20.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/8c4b56770a20/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-07",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/e1aeb89cd61b.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/e1aeb89cd61b/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-08",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/e25f4c9de876.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `lintegral_exp_pullback`, `liouville_isometry`, `map_exp_volume_eq`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/e25f4c9de876/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-09",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/eba77e366e6c.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/eba77e366e6c/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-10",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/f01b286538a4.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `lintegral_exp_pullback`, `liouville_isometry`, `map_exp_volume_eq`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/f01b286538a4/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-RadialP0-11",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-RadialP0/f3c178f173e4.RadialP0",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/f3c178f173e4/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-TransportErg-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-TransportErg/SagnacFormal",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `sagnac_full_holonomy`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/2b102047e8f6/SagnacFormal.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-TransportErg-02",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-TransportErg/a0_s5_b_nicht_kovariant",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `hF_anti_on_pos`, `pow_pos_of_one_lt`; 2 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/4f6f28b13a2a/a0_s5_b_nicht_kovariant.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-TransportErg-03",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-TransportErg/kink_nullmode",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `kink_energy_translation_invariant`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/8ef5005a0f04/kink_nullmode.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-TransportErg-04",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-TransportErg/t14_underdetermination",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `radial`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/b82cbbe03478/t14_underdetermination.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-TransportFehler-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-TransportFehler/33d38444681b.RichardsonErrorBound",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `cancel_and_bound`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/transport-fehler/33d38444681b/RichardsonErrorBound.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-TransportFehler-02",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-TransportFehler/70ed0052feca.RichardsonErrorBound",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `cancel_and_bound`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/transport-fehler/70ed0052feca/RichardsonErrorBound.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-TraversalKernelV1-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-TraversalKernelV1/lean.DynamicTraversal",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-06, unabhängig geprüft): Geänderte Zeilen in `cardinality_along_valid_history`, `reversible_full_state_involution`; Import `Std` → `Mathlib`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/DynamicTraversal.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Traversalsegmente-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Deklaration: SSZ-Traversalsegmente/DiscreteLaplacianExact",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Definition `dirichletRow` hat einen Taktikblock als Rumpf; dort `push_neg at h` → `push Not at h` (Mathlib-Drift). Der definierte Wert ist unverändert: Die Terme der Fallunterscheidung stehen wörtlich in Vorlage und Fassung, die geänderte Taktik betrifft nur den Beweis einer Nebenbedingung. Geänderte Zeilen in `dirichletRow`, `dirichlet_const_mode_row`, `stencil_const_mode_value`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/traversal-segmente/0db6382a76b1/DiscreteLaplacianExact.lean`.",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Traversalsegmente-02",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Traversalsegmente/DynamicTraversal",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-06, unabhängig geprüft): Geänderte Zeilen in `cardinality_along_valid_history`, `reversible_full_state_involution`; Import `Std` → `Mathlib`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/traversal-segmente/532480f6788c/DynamicTraversal.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
+   "id": "KORR-L-SSZ-Traversalsegmente-03",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Beweis: SSZ-Traversalsegmente/TraversalKernelV1",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-06, unabhängig geprüft): Geänderte Zeilen in `mono_iterate`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/traversal-segmente/643f7519fabc/TraversalKernelV1.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).",
    "belege": [
     "forschung/module.json",
     "forschung/REGISTER.md",
@@ -3508,7 +3998,7 @@
  "zahlen": {
   "AUDIT": 205,
   "DOKUMENTATION": 1,
-  "LEAN_QUELLE": 20,
+  "LEAN_QUELLE": 55,
   "MANUSKRIPT": 1,
   "PRUEFSTAND": 3,
   "WERKZEUG": 3

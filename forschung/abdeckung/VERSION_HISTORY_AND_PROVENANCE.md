@@ -180,7 +180,7 @@ Keine belegbaren Kanten dieser Art zwischen den Einheiten; siehe „Ungeklärte 
 | `RH-Eigen` | 53 | 0 | – | – |
 | `SSZ-Core` | 14 | 2 | – | D019, D022, D027, D076 |
 | `SSZ-Fassungen` | 10 | 0 | – | – |
-| `SSZ-GM` | 26 | 2 | SSZExactClosureGate, SSZPlateauGate | D005, D012 |
+| `SSZ-GM` | 25 | 2 | SSZExactClosureGate, SSZPlateauGate | D005, D012 |
 | `SSZ-Portal` | 10 | 0 | – | – |
 | `SSZ-Uhr` | 14 | 1 | – | – |
 | `SSZ-V16` | 2 | 1 | – | D025, D026 |
@@ -199,9 +199,9 @@ Lean-Gruppen ohne Kante zu einem Manuskriptknoten: `LEAN:Mathverify`, `LEAN:RH`,
 
 ## Herkunft, Abgleich und Prüfung des Replays
 
-- **Herkunft:** forschung/belege/herkunft-20261210.json nennt je Datei die unveränderte Vorlage mit SHA-256; die Vorlagen liegen im Repo und sind dort bytegleich geprüft. Korrekturen je Gruppe: RH 2, Mathverify 8, SSZ-Uhr 1, SSZ-GM 2, SSZ-Core 2, SSZ-V16 1, SSZ-V21 1, SSZ-V22 1, SSZ-V23 1, SSZ-V24 1.
+- **Herkunft:** forschung/belege/herkunft-20261210.json nennt je Datei die unveränderte Vorlage mit SHA-256; die Vorlagen liegen im Repo und sind dort bytegleich geprüft. Korrekturen je Gruppe: RH 2, Mathverify 8, SSZ-Uhr 1, SSZ-GM 2, SSZ-Core 2, SSZ-V16 1, SSZ-V21 1, SSZ-V22 1, SSZ-V23 1, SSZ-V24 1, SSZ-RadialP0 11, SSZ-ProfilQNM 4, SSZ-TransportFehler 2, SSZ-Einzelbezug 1, SSZ-Operatoren 2, SSZ-Traversalsegmente 3, SSZ-TraversalKernelV1 1, SSZ-TransportErg 4, SSZ-Identifizierbarkeit 7.
 - **Fassungsabgleich V1–V11:** quellen/ssz-vorlagen/fassungen-v1-bis-v11/ABGLEICH.json (Stand 2026-12-10): 24 Ortsordner, 285 Vorkommen, 57 verschiedene Lean-Dateien; 21 davon selbst Quelle des strikten Replays, 36 Vorlagen, deren korrigierte Fassung Quelle ist.
-- **Striktes Replay:** forschung/belege/quittung.json (ABGESCHLOSSEN, Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)): 34 Gruppen, 267 Module, 3165 Theoreme, 10 erwartete Tore.
+- **Striktes Replay:** forschung/belege/quittung.json (ABGESCHLOSSEN, Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)): 34 Gruppen, 267 Module, 3165 Theoreme, 13 erwartete Tore.
 - **Originalarbeiten:** 24 Dateien laut ORIGINALPAPIER_REGISTER.json (21 in SSZ_PROOF.txt genannte Titel, 4 weitere). D022 nennt „26 Originaldateien" – der Unterschied ist ungeklärt.
 
 ## Ungeklärte Punkte
