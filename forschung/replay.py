@@ -13,7 +13,9 @@ Je Modul, in Abhaengigkeitsreihenfolge:
      Schnittstelle, Abfragen fremder Theoreme (Audit-Dateien) muessen am Laufende in der Vereinigung
      aller diagnostizierten Theoreme vorkommen.
   3. Nanoda: alle oeffentlichen Theoreme exportieren (leanexport) und mit nanoda_bin nachrechnen lassen.
-Tore bleiben rot: ein als "tore" gefuehrtes Modul MUSS scheitern; kompiliert es, bricht der Lauf ab.
+Tore bleiben rot: ein als "tore" gefuehrtes Modul MUSS scheitern; kompiliert es, bricht der Lauf ab. Seit dem 11.12.2026
+genuegt Rot nicht: Jedes Tor muss aus dem in der Liste vorgesehenen Grund rot sein (tore_erwartet), sonst ist der Lauf rot
+(TOR_FALSCHES_FEHLERBILD) – ein Tor, das schon an einem Import scheitert, prueft naemlich nichts.
 Vorab drei Negativkontrollen: eingeschmuggeltes Axiom, `sorry`, Nanoda-Ablehnung.
 Rollen neben module/tore/ausgenommen (je Gruppe, alle mit Angabe in der Liste):
   fassungen  {Name: Text} oder {Name: {grund: Text, als: Name, gegen: [Name, …]}}
@@ -31,6 +33,12 @@ Rollen neben module/tore/ausgenommen (je Gruppe, alle mit Angabe in der Liste):
   kontrollen {Name: {erwartet: {Satz: [Axiome]}, grund: Text}}   Pruefaufbau mit eigener Axiomdeklaration: Compile und
                              Volldiagnose muessen genau die erwartete Axiombasis je Satz zeigen (volle Namen; die Kurznamen der
                              `#print axioms`-Zeilen werden an den deklarierten Axiomen aufgeloest) (KONTROLLE_BESTANDEN).
+  tore_erwartet {Name: Text | [Text, …] | {axiome: [Name, …]}}   der vorgesehene Grund des Rotseins je Tor: Text (oder
+                             jeder Text der Liste) muss in einer Fehlerzeile des Compile-Protokolls stehen; {axiome: […]}
+                             heißt: Das Tor kompiliert gegen die Negativbasis, und die Volldiagnose findet genau diese Axiome
+                             außerhalb der erlaubten. Fehlt die Angabe oder passt das Fehlerbild, ist der Lauf rot.
+  tore_basis   [Name, …]     Tore, die nachsichtig gebaut werden (ohne warningAsError, in negativ-<Gruppe>): ihre .olean
+                             stehen Kettengliedern zum Import bereit, die sonst schon am Import scheitern würden.
 `#print axioms` zaehlt nur ausserhalb von Kommentaren (ohne_kommentare). Teilen sich mehrere Zeilen ein Bauziel
 (Bauverzeichnis und Name), darf ihn kein anderes Modul importieren, und diese Zeilen laufen nacheinander
 (namensgleichheiten): sonst erhielten Importe je nach Laufreihenfolge eine fremde Fassung.
@@ -246,6 +254,19 @@ def tabelle(data, out):
         korrekturen = gruppe.get('korrekturen', [])
         need(all(k['art'] in KORREKTURARTEN and k['modul'] and set(k['modul']) <= set(rollen) and k['text'].strip() for k in korrekturen),
              f"ungueltige Korrektur in Gruppe {gid}")
+        # Jedes Tor nennt den Grund, aus dem es rot sein muss; Tore ohne Angabe scheitern womoeglich an etwas anderem.
+        tore = gruppe.get('tore', [])
+        tore_erwartet = gruppe.get('tore_erwartet', {})
+        need(set(tore_erwartet) == set(tore), f"tore_erwartet muss jedes Tor genau einmal nennen: {gid} "
+             f"{sorted(set(tore_erwartet) ^ set(tore))}")
+        for name, e in tore_erwartet.items():
+            text = lambda x: isinstance(x, str) and x.strip()
+            gut = text(e) or (isinstance(e, list) and e and all(text(x) for x in e)) \
+                or (isinstance(e, dict) and set(e) == {'axiome'} and isinstance(e['axiome'], list) and e['axiome']
+                    and all(text(a) for a in e['axiome']))
+            need(gut, f"tore_erwartet ungueltig (Text, Liste von Texten oder axiome): {gid}/{name}")
+        tore_basis = gruppe.get('tore_basis', [])
+        need(len(set(tore_basis)) == len(tore_basis) and set(tore_basis) <= set(tore), f"tore_basis nennt kein Tor: {gid}")
 
         def eigener_ordner(name):
             """Bauverzeichnis einer Fassung mit Alias (Anbieter) und der gegen sie gebauten Pruefstuecke."""
@@ -263,6 +284,8 @@ def tabelle(data, out):
             elif rollen[name] in ('fassung', 'vorlage', 'identisch'):
                 eintrag = gruppe[{'fassung': 'fassungen', 'vorlage': 'vorlagen', 'identisch': 'identisch'}[rollen[name]]][name]
                 grund = eintrag['grund'] if isinstance(eintrag, dict) else eintrag
+            elif rollen[name] == 'kontrolle':
+                grund = gruppe['kontrollen'][name]['grund']
             else:
                 grund = None
             need(grund is None or isinstance(grund, str) and grund.strip(), f"ohne Begruendung: {gid}/{name}")
@@ -296,7 +319,9 @@ def tabelle(data, out):
                 zeilen[rid] = {'id': rid, 'gruppe': gid, 'modul': bauname, 'name': name, 'rolle': rollen[name], 'pfad': rel,
                                'wurzel': wurzel, 'quelle': quelle, 'ordner': ordner_, 'gruppenordner': gruppenordner,
                                'korrekturen': [k for k in korrekturen if name in k['modul']], 'grund': grund,
-                               'ziel': ziele.get(name), 'gegen': gegen}
+                               'ziel': ziele.get(name), 'gegen': gegen,
+                               'tor_erwartet': tore_erwartet.get(name) if rollen[name] == 'tor' else None,
+                               'negativbasis': name in tore_basis, 'negativ': []}
         fehlt = sorted(set(rollen) - set(herkunft))
         need(not fehlt, f"gefuehrte, aber fehlende Module in {gid}: {fehlt}")
     return zeilen
@@ -358,6 +383,28 @@ def namensgleichheiten(zeilen):
     return gleich
 
 
+def negativkette(zeilen, out):
+    """Tore der Negativbasis und ihre Kettenglieder. Ein Tor in tore_basis wird nachsichtig gebaut; jede Zeile, die ein
+    solches Tor unmittelbar oder ueber ein anderes Kettenglied importiert, gehoert zur Kette und bekommt die nachsichtig
+    gebauten .olean (negativ-<Gruppe>) vorangestellt. Eine nicht als Tor gefuehrte Zeile darf eine Kette nicht importieren:
+    Sie koennte nie bestehen. `negativ` je Zeile nennt ihre Negativverzeichnisse."""
+    for z in zeilen.values():
+        z['negativ'] = []
+    while True:
+        neu = 0
+        for z in zeilen.values():
+            # Das eigene Verzeichnis gehoert dazu: Ein Tor der Basis sieht seines auch, wenn es selbst nichts importiert.
+            eigen = {out / f"negativ-{z['gruppe']}"} if z['negativbasis'] else set()
+            sichtbar = sorted(eigen | {n for b in z['importe'] for n in zeilen[b]['negativ']}, key=str)
+            if sichtbar != z['negativ']:
+                z['negativ'], neu = sichtbar, neu + 1
+        if not neu:
+            break
+    falsch = sorted(i for i, z in zeilen.items() if z['negativ'] and z['rolle'] != 'tor')
+    need(not falsch, "eine Zeile, die kein Tor ist, importiert die Negativbasis: " + ', '.join(falsch))
+    return {i for i, z in zeilen.items() if z['negativ']}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ('bin', 'packages', 'out'):
@@ -392,14 +439,17 @@ def main():
 
     def umgebung(zeile=None):
         """LEAN_PATH einer Zeile: Eine Fassung sieht ihr Bauverzeichnis und das ihrer Gruppe vor dem gemeinsamen;
-        jede andere Zeile (und die Negativkontrollen) nur das gemeinsame. Strenge Module sehen Fassungen nie."""
-        if zeile is None or zeile['ordner'] == out / 'bau':
+        jede andere Zeile (und die Negativkontrollen) nur das gemeinsame. Strenge Module sehen Fassungen nie. Ein
+        Kettenglied einer Negativbasis sieht deren Verzeichnisse zuerst."""
+        if zeile is None or (zeile['ordner'] == out / 'bau' and not zeile['negativ']):
             return env
-        pfad = [zeile['ordner']] + ([zeile['gruppenordner']] if zeile['ordner'] != zeile['gruppenordner'] else []) + [out / 'bau', *libs]
+        pfad = [*zeile['negativ']] + ([zeile['ordner']] if zeile['ordner'] != out / 'bau' else [])
+        pfad += ([zeile['gruppenordner']] if zeile['ordner'] != zeile['gruppenordner'] else []) + [out / 'bau', *libs]
         return dict(env, LEAN_PATH=os.pathsep.join(map(str, pfad)))
     zeilen = tabelle(data, out)
     abhaengigkeiten(zeilen)
     gleich = namensgleichheiten(zeilen)
+    negativkette(zeilen, out)
     namensschloss = {name: threading.Lock() for name in gleich}
     gruppen = {g['id'] for g in data['gruppen']}
     need(set(args.nur) <= gruppen, f'unbekannte Gruppe: {sorted(set(args.nur) - gruppen)}')
@@ -442,6 +492,54 @@ def main():
         ok = code == 0 and ende == [str(len(saetze))] and len({s['name'] for s in saetze}) == len(saetze)
         return ok, saetze, axiome
 
+    def tor_pruefen(zeile, row):
+        """Ein Tor besteht nur dann als rot, wenn es aus dem in der Liste vorgesehenen Grund rot ist (tore_erwartet).
+        Ein Tor der Negativbasis (tore_basis) wird zusaetzlich nachsichtig gebaut, damit Kettenglieder es importieren
+        koennen; seine eigene Pruefung schreibt deshalb an einen anderen Ort und raeumt die Basis nicht weg."""
+        modul, erwartet = zeile['modul'], zeile['tor_erwartet']
+        rel = Path(*modul.split('.')).with_suffix('.olean')
+        umg = umgebung(zeile)
+        if zeile['negativbasis']:
+            ziel = zeile['negativ'][0] / rel
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            log = out / 'logs' / f"{zeile['kennung']}.basis.log"
+            start = time.time()
+            code = laufen([lean, '-j1', '-R', zeile['wurzel'], '-o', ziel, zeile['quelle']], log, umg=umg)
+            row.update(basis_exit=code, basis_log_sha256=sha(log.read_bytes()), basis_sekunden=round(time.time() - start, 1))
+            if code != 0 or not ziel.is_file():
+                return row | {'status': 'NEGATIVBASIS_NICHT_GEBAUT', 'tor_erwartet': erwartet}
+        wohnort = out / 'torpruefung' if zeile['negativbasis'] else (zeile['negativ'][0] if zeile['negativ'] else out / 'bau')
+        ziel = wohnort / rel
+        for alt in (ziel, ziel.with_suffix('.ilean')):
+            alt.unlink(missing_ok=True)
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        log = out / 'logs' / f"{zeile['kennung']}.compile.log"
+        start = time.time()
+        code = laufen([lean, '-j1', '-DwarningAsError=true', '-R', zeile['wurzel'], '-o', ziel, zeile['quelle']], log, umg=umg)
+        row.update(exit=code, compile_log_sha256=sha(log.read_bytes()), olean_sha256=None,
+                   sekunden=round(time.time() - start, 1), tor_erwartet=erwartet)
+        bild = [re.sub(r'^.*?\.lean:', '', z)[:240] for z in log.read_text(encoding='utf-8', errors='replace').splitlines()
+                if ': error' in z]
+        row['fehlerbild'] = bild[:8]
+        if isinstance(erwartet, dict):
+            # Das Rot liegt in der Axiombasis: Das Tor kompiliert gegen die Negativbasis, und die Volldiagnose findet
+            # genau die genannten Axiome ausserhalb der erlaubten.
+            if code != 0:
+                return row | {'status': 'TOR_FALSCHES_FEHLERBILD', 'abweichung': 'kompiliert gegen die Negativbasis nicht'}
+            audit_log, sonde = out / 'logs' / f"{zeile['kennung']}.audit.log", out / 'sonden' / f"{zeile['kennung']}.lean"
+            ok, saetze, axiome = diagnostizieren(modul, audit_log, sonde, umg=umg)
+            fremd = sorted({a for s in saetze for a in s['axioms']} - erlaubt)
+            row.update(audit_log_sha256=sha(audit_log.read_bytes()), axiome=fremd, theoreme=len(saetze))
+            if not ok or fremd != sorted(set(erwartet['axiome'])):
+                return row | {'status': 'TOR_FALSCHES_FEHLERBILD', 'abweichung': f'Axiome außerhalb der erlaubten: {fremd}' if ok else 'Volldiagnose scheitert'}
+            return row | {'status': 'OFFEN_ERWARTET_ROT', 'fehlerbild': [f"Axiome außerhalb der erlaubten Menge: {', '.join(fremd)}"]}
+        if code == 0:
+            raise RuntimeError(f"Tor ist gruen geworden und gehoert geprueft: {zeile['id']}")
+        fehlend = [t for t in (erwartet if isinstance(erwartet, list) else [erwartet]) if not any(t in z for z in bild)]
+        if fehlend:
+            return row | {'status': 'TOR_FALSCHES_FEHLERBILD', 'fehlende_teile': fehlend}
+        return row | {'status': 'OFFEN_ERWARTET_ROT'}
+
     def verarbeiten(zeile):
         modul, rolle = zeile['modul'], zeile['rolle']
         kennung = zeile['kennung']
@@ -454,6 +552,8 @@ def main():
         if rolle in ('identisch', 'vorlage'):
             # vorlaeufig; der Nachlauf am Laufende vergleicht den Hash mit dem streng geprueften Ziel (oder der Herkunftsliste)
             return row | {'status': 'IDENTISCH_STRENG' if rolle == 'identisch' else 'VORLAGE_GEPRUEFT', 'ziel': zeile['ziel']}
+        if rolle == 'tor':
+            return tor_pruefen(zeile, row)
         for alt in (olean, olean.with_suffix('.ilean')):
             alt.unlink(missing_ok=True)
         olean.parent.mkdir(parents=True, exist_ok=True)
@@ -462,12 +562,6 @@ def main():
         code = laufen([lean, '-j1', '-DwarningAsError=true', '-R', zeile['wurzel'], '-o', olean, quelle], log, umg=umgebung(zeile))
         row.update(exit=code, compile_log_sha256=sha(log.read_bytes()), olean_sha256=sha(olean.read_bytes()) if olean.is_file() else None,
                    sekunden=round(time.time() - start, 1))
-        if rolle == 'tor':
-            if code == 0 or olean.is_file():
-                raise RuntimeError(f"Tor ist gruen geworden und gehoert geprueft: {zeile['id']}")
-            # Das Fehlerbild gehoert in die Quittung: Ein Tor muss aus der vorgesehenen Gruendung rot sein.
-            bild = [re.sub(r'^.*?\.lean:', '', z)[:240] for z in log.read_text(encoding='utf-8', errors='replace').splitlines() if ': error' in z]
-            return row | {'status': 'OFFEN_ERWARTET_ROT', 'fehlerbild': bild[:3], 'compile_log_sha256': row['compile_log_sha256']}
         if rolle == 'kontrolle':
             audit_log, sonde = out / 'logs' / f'{kennung}.audit.log', out / 'sonden' / f'{kennung}.lean'
             ok, saetze, axiome = diagnostizieren(modul, audit_log, sonde)
@@ -481,8 +575,8 @@ def main():
             row.update(audit_log_sha256=sha(audit_log.read_bytes()), deklarierte_axiome=axiome, abfrage_axiome=gedruckt,
                        kernel_abfragen=kernel)
             if code != 0 or not ok or frei or gedruckt != erwartet or kernel != erwartet:
-                return row | {'status': 'KONTROLLE_ABGELEHNT', 'freie_axiome': frei}
-            return row | {'status': 'KONTROLLE_BESTANDEN', 'theoreme': len(saetze)}
+                return row | {'status': 'KONTROLLE_ABGELEHNT', 'freie_axiome': frei, 'ziel': zeile['ziel']}
+            return row | {'status': 'KONTROLLE_BESTANDEN', 'theoreme': len(saetze), 'ziel': zeile['ziel']}
         if code != 0 or not olean.is_file():
             return row | {'status': 'FEHLGESCHLAGEN'}
         audit_log, sonde = out / 'logs' / f'{kennung}.audit.log', out / 'sonden' / f'{kennung}.lean'

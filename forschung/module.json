@@ -1,22 +1,4 @@
 {
- "lean": "leanprover/lean4:v4.35.0-rc4",
- "axiome": [
-  "propext",
-  "Classical.choice",
-  "Quot.sound"
- ],
- "herkunft": "forschung/belege/herkunft-20261210.json",
- "bibliotheken": {
-  "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
-  "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
-  "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
-  "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
-  "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
-  "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
-  "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
-  "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
-  "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
- },
  "gruppen": [
   {
    "id": "RH",
@@ -184,6 +166,9 @@
    ],
    "tore_grund": {
     "Mathverify.GoalTest": "Negativkontrolle des Projekts: `huir_sorry_test : 1 = 2 := by sorry` muss scheitern. Wird die Datei grün, wäre `1 = 2` bewiesen; der Lauf bricht dann ab."
+   },
+   "tore_erwartet": {
+    "Mathverify.GoalTest": "declaration uses `sorry`"
    }
   },
   {
@@ -273,6 +258,22 @@
    "tore_grund": {
     "SSZExactClosureGate": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.",
     "SSZPlateauGate": "Zusatztor der Prüfung vom 10.12.2026, nicht Teil des ursprünglichen Entwurfs. Es fordert mit `#check` die Konstante `finite_plateau_closed` mit dem Zieltyp `∀ p : Parameters, FinitePlateauTarget p` aus `SSZQuarticPlateau.lean`, ohne zusätzliche Prämissen. Das Gesamtmanuskript führt diese Zielproposition seit V5 als neuntes Ziel neben den acht ursprünglichen; ein Beweisdossier gibt es dafür nicht, und das Zertifikat existiert nicht. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
+   },
+   "tore_erwartet": {
+    "SSZExactClosureGate": [
+     "Unknown identifier `flat_threshold_closed`",
+     "Unknown identifier `flat_compactness_closed`",
+     "Unknown identifier `unbounded_gravity_collapse_closed`",
+     "Unknown identifier `capped_gravity_existence_closed`",
+     "Unknown identifier `cap_compactness_closed`",
+     "Unknown identifier `quartic_positive_infimum_closed`",
+     "Unknown identifier `quartic_small_charge_closed`",
+     "Unknown identifier `quartic_compactness_closed`"
+    ],
+    "SSZPlateauGate": [
+     "Unknown identifier `finite_plateau_closed`",
+     "Unknown constant `SSZPaper.Plateau.finite_plateau_closed`"
+    ]
    },
    "korrekturen": [
     {
@@ -697,6 +698,10 @@
     "TorKontrolle_Falsch_Praemisse": "Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` und `finite_plateau_closed` mit der Zusatzprämisse `(h : False)`; die Anforderung `#check (… : ∀ p : Parameters, …)` muss daran scheitern (type mismatch). Ein Zertifikat mit Zusatzprämisse ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.",
     "TorKontrolle_Falsch_Geschwaecht": "Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` als Disjunktion mit `True` (trivial beweisbar); die Anforderung `#check (flat_threshold_closed : ∀ p : Parameters, FlatThresholdTarget p)` muss daran scheitern. Eine abgeschwächte Aussage ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
    },
+   "tore_erwartet": {
+    "TorKontrolle_Falsch_Praemisse": "Type mismatch",
+    "TorKontrolle_Falsch_Geschwaecht": "Type mismatch"
+   },
    "korrekturen": []
   },
   {
@@ -1020,6 +1025,9 @@
     {
      "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Einzelbezug",
      "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
+    },
+    {
+     "wurzel": "eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb"
     }
    ],
    "module": [
@@ -1031,7 +1039,18 @@
     "CheckSegmentedEnergyExact",
     "DiscreteLaplacianExact"
    ],
-   "tore": [],
+   "tore": [
+    "ClosureEvaluatorSoundness.red"
+   ],
+   "tore_grund": {
+    "ClosureEvaluatorSoundness.red": "Roter Stummel der Datei `ClosureEvaluatorSoundness` (Doppelendung `.red.lean`): die Aussagen sind wortgleich zur grünen, streng geprüften Fassung `309415bfd2d1/ClosureEvaluatorSoundness.lean` (Gruppe SSZ-Einzelbezug); der Beweis des Kernsatzes `closure_pass_implies_genuine` (Z.158) ist `sorry`. Der Kopfkommentar verlangt selbst, dass der Build mit warningAsError=true rot bleibt. Die Datei muss aus genau diesem Grund scheitern."
+   },
+   "tore_erwartet": {
+    "ClosureEvaluatorSoundness.red": "declaration uses `sorry`"
+   },
+   "fassungen": {
+    "RadialCoverCertificate": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: die Datei parst nicht – `unterminated comment` (Z.155, Kommentar nicht geschlossen). Quelle nicht korrigiert; Prüfstück zum SegmentedEnergyE…“). Repariert (Aussage); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/spektral-und-gitter/8e18454b020a/RadialCoverCertificate.lean`."
+   },
    "korrekturen": [
     {
      "art": "Aussage",
@@ -1040,10 +1059,7 @@
      ],
      "text": "Der Entwurf war nicht kompilierbar und enthielt eine falsche Aussage. Berichtigt: (1) `hstep` in `intervalAspect` und `radialLower` war ill-typisiert (`x i` mit `i : Fin m`, aber `x : Fin (m + 1) → ℝ`) – jetzt über `Fin.castSucc`; (2) beide Sätze bekommen die Hypothese `hδ : 0 ≤ δ`; ohne sie ist `intervalAspect` falsch (m = 0 verlangt `0 ≤ −1`); (3) der Schluss von `liftToSphere` lautete `b - L * |‖w‖ - α|` und ist `b - L * |‖w‖ - 1|` (Gegenbeispiel mit E = ℝ, q x = 2 - |x|, α = 2, β = 3, L = 1, b = 1, w = 3 kernelgeprüft); (4) der nicht geschlossene Kommentar ist geschlossen; (5) ein privates Hilfslemma `grid_first_le_aux` ist hinzugekommen. Die im Kopf der Vorlage versprochenen, aber fehlenden Deklarationen (`lowerOfCompat`, `directionOnly`) und `#print axioms`-Zeilen sind nicht ergänzt; die Fassung erhebt darauf keinen Anspruch. Die Beweise sind neu."
     }
-   ],
-   "fassungen": {
-    "RadialCoverCertificate": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: die Datei parst nicht – `unterminated comment` (Z.155, Kommentar nicht geschlossen). Quelle nicht korrigiert; Prüfstück zum SegmentedEnergyE…“). Repariert (Aussage); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/spektral-und-gitter/8e18454b020a/RadialCoverCertificate.lean`."
-   }
+   ]
   },
   {
    "id": "RH-LeanBruecke",
@@ -1336,6 +1352,9 @@
    "korrekturen": [],
    "tore_grund": {
     "Negative": "Ausdrückliche Negativprobe zum Modul `E067_LEAN_B_Reduction` (Gruppe SSZ-Operatoren): Z.3 verlangt `P22 0 2 3 4 = 0`; der Beweisterm muss scheitern (`unsolved goals ⊢ False`). Wird das Tor grün, ist die Aussage beweisbar geworden und gehört geprüft."
+   },
+   "tore_erwartet": {
+    "Negative": "unsolved goals"
    }
   },
   {
@@ -1383,6 +1402,9 @@
    "tore_grund": {
     "negative_control_v1": "Ausdrückliche Negativkontrolle: der Kopfkommentar (Z.1–4) erklärt die Datei für `EXPECTED to fail (exit 1)`; das Theorem `false_growth_closure` (Z.17) behauptet bewusst eine falsche Aussage (Kardinalitätswachstum und gleichzeitige kardinalitätserhaltende Isomorphie unter einer reinen Additionsregel) und schließt mit `omega` (Z.18), das dieses Ziel nicht beweisen kann. Im Probe-Lauf scheitert die Datei zuverlässig (exit 1, `omega could not prove the goal`; probe2-SSZ-Traversalsegmente/logs/SSZ-Traversalsegmente__negative_control_v1.compile.log); ein grüner Lauf wäre nach Kopfkommentar selbst ein Prüfharness-Fehler."
    },
+   "tore_erwartet": {
+    "negative_control_v1": "omega could not prove the goal"
+   },
    "korrekturen": [
     {
      "art": "Deklaration",
@@ -1428,6 +1450,9 @@
    "tore_grund": {
     "lean.NegativeControl": "Negativkontrolle: ein absichtlich falsches `example` (`(1 : Int) % 2 = 0`, `(1 : Nat) + 1 = 1`) darf sich mit `decide` nicht beweisen lassen; die Datei muss rot bleiben. Am 10.12.2026 noch mit der Begründung „Import nicht auflösbar: `import Std`\" ausgeschlossen – unzutreffend: In der Bauumgebung des Replays löst der Import auf, und die Datei scheitert an der vorgesehenen Stelle."
    },
+   "tore_erwartet": {
+    "lean.NegativeControl": "Tactic `decide` proved that the proposition"
+   },
    "fassungen": {
     "lean.TraversalKernel": "Früher ausgenommen (Liste vom 10.12.2026: „Import nicht auflösbar: `import Std` (Z.1). Kein Modul `Std` in Toolchain v4.35.0-rc4 und den Bibliothekscaches (nur `Mathlib.Order.Std`); die Datei gehört zu e…“). Die Datei besteht unverändert den strikten Lauf."
    }
@@ -1462,6 +1487,9 @@
    },
    "tore_grund": {
     "lean.NegativeControl": "Negativkontrolle: ein absichtlich falsches `example` (`(1 : Int) % 2 = 0`, `(1 : Nat) + 1 = 1`) darf sich mit `decide` nicht beweisen lassen; die Datei muss rot bleiben. Am 10.12.2026 noch mit der Begründung „Import nicht auflösbar: `import Std`\" ausgeschlossen – unzutreffend: In der Bauumgebung des Replays löst der Import auf, und die Datei scheitert an der vorgesehenen Stelle."
+   },
+   "tore_erwartet": {
+    "lean.NegativeControl": "Tactic `decide` proved that the proposition"
    }
   },
   {
@@ -1821,7 +1849,22 @@
     "RejectSorry": "Abnahme-Prüfstück der Fehlkette: `#audit_decl indirect` (Z.3) erwartet, dass die verdorbene Kette aussortiert wird. Im strengen Lauf rot (Import der nicht gebauten Negativkette); das Scheitern ist beabsichtigt.",
     "RejectOracle": "Abnahme-Prüfstück der Fehlkette: `#audit_decl oracleUse` (Z.3) erwartet die Rötung der Axiom-Schmuggel-Kette. Im strengen Lauf rot (Import der nicht gebauten Negativkette); das Scheitern ist beabsichtigt."
    },
-   "korrekturen": []
+   "tore_erwartet": {
+    "DirtyBase": "declaration uses `sorry`",
+    "Indirect": {
+     "axiome": [
+      "sorryAx",
+      "privateOracle"
+     ]
+    },
+    "RejectSorry": "disallowed dependencies of indirect",
+    "RejectOracle": "disallowed dependencies of oracleUse"
+   },
+   "korrekturen": [],
+   "tore_basis": [
+    "DirtyBase",
+    "Indirect"
+   ]
   },
   {
    "id": "SSZ-Pruefquellen",
@@ -1934,5 +1977,23 @@
     "Probe": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/Probe.lean` (Herkunftsliste, SHA-256 des Originals 750e9bd70530…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen."
    }
   }
- ]
+ ],
+ "lean": "leanprover/lean4:v4.35.0-rc4",
+ "axiome": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "herkunft": "forschung/belege/herkunft-20261210.json",
+ "bibliotheken": {
+  "Cli": "82c11b9717083154aefc5fe8d4cba4bbf046298f",
+  "LeanSearchClient": "234d9e074fbd6e911b920baf32db5291c3125be0",
+  "Qq": "e7c4cdd2f1bf9df361ef7f621b4d6867012ab65e",
+  "aesop": "04879b1e1de744d5c9777c8cf63fa55a8f652e5e",
+  "batteries": "b71aaf60877e673fdb921f06f20987d12ee8a290",
+  "importGraph": "579f558774c4ac6840e715ba60dabf3030619349",
+  "mathlib": "2da3ab0a20dc0c66f56a557e37df39f7d36cb953",
+  "plausible": "aef59637faa9e85fa2486acaaf906ce3f572af7c",
+  "proofwidgets": "d5ad4a0b79fa7f9818fe1380d05a3f6143823c09"
+ }
 }

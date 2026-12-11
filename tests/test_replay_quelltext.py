@@ -156,6 +156,7 @@ class HilfsnamenUndRollen(unittest.TestCase):
         self.assertEqual(z['G/C']['ziel'], 'G/A')
         self.assertEqual(z['G/D']['grund'], 'Vorlage der korrigierten Fassung')
         self.assertEqual(z['G/5fee10c2b4a6.K']['ziel']['erwartet'], {'t': []})
+        self.assertEqual(z['G/5fee10c2b4a6.K']['grund'], 'Prüfaufbau')        # seit dem 14. Lauf steht der Grund auch in der Quittung
 
     def test_fassung_mit_gueltigem_namen_baut_unter_diesem_im_gruppenordner(self):
         (self.root / 'q' / 'E.lean').write_text('theorem e : True := by trivial\n', encoding='utf-8')
@@ -254,6 +255,48 @@ class HilfsnamenUndRollen(unittest.TestCase):
         self.data['gruppen'][0]['tore_grund'] = {'A': 'muss rot bleiben'}
         with self.assertRaisesRegex(SystemExit, 'Modul doppelt gefuehrt: G/A'):
             tabelle(self.data, self.out)
+
+    def test_tor_muss_seinen_grund_nennen(self):
+        # Seit dem 11.12.2026 genuegt Rot nicht: Jedes Tor nennt das erwartete Fehlerbild (Text, Liste oder Axiome).
+        (self.root / 'q' / 'T.lean').write_text('theorem t : False := by sorry\n', encoding='utf-8')
+        g = self.data['gruppen'][0]
+        g['tore'] = ['T']
+        g['tore_grund'] = {'T': 'muss rot bleiben'}
+        with self.assertRaisesRegex(SystemExit, 'tore_erwartet muss jedes Tor genau einmal nennen: G .*T'):
+            tabelle(self.data, self.out)
+        for schlecht in ({'T': ''}, {'T': []}, {'T': ['ok', '']}, {'T': {'axiome': []}}, {'T': {'axiome': ['a'], 'text': 'x'}}, {'T': 5}, {'A': 'x', 'T': 'x'}):
+            g['tore_erwartet'] = schlecht
+            with self.subTest(schlecht=schlecht), self.assertRaises(SystemExit):
+                tabelle(self.data, self.out)
+        g['tore_erwartet'] = {'T': 'declaration uses `sorry`'}
+        z = tabelle(self.data, self.out)
+        self.assertEqual((z['G/T']['tor_erwartet'], z['G/A']['tor_erwartet']), ('declaration uses `sorry`', None))
+        g['tore_basis'] = ['X']
+        with self.assertRaisesRegex(SystemExit, 'tore_basis nennt kein Tor'):
+            tabelle(self.data, self.out)
+
+    def test_negativkette(self):
+        # Tore der Negativbasis werden nachsichtig gebaut; Kettenglieder sehen ihr Verzeichnis, andere Zeilen nicht.
+        # Eine Zeile, die kein Tor ist, darf die Kette nicht importieren (sie koennte nie bestehen).
+        for name, text in (('Dirty.lean', 'theorem bad : False := by sorry\n'), ('Chain.lean', 'import Dirty\ntheorem c : False := bad\n')):
+            (self.root / 'q' / name).write_text(text, encoding='utf-8')
+        g = self.data['gruppen'][0]
+        g['tore'] = ['Dirty', 'Chain']
+        g['tore_grund'] = {'Dirty': 'sorry', 'Chain': 'schlechtes Axiom'}
+        g['tore_erwartet'] = {'Dirty': 'declaration uses `sorry`', 'Chain': {'axiome': ['sorryAx']}}
+        g['tore_basis'] = ['Dirty']
+        z = tabelle(self.data, self.out)
+        abhaengigkeiten(z)
+        self.assertEqual(sorted(rp['negativkette'](z, self.out)), ['G/Chain', 'G/Dirty'])
+        self.assertEqual(z['G/Dirty']['negativ'], [self.out / 'negativ-G'])
+        self.assertEqual(z['G/Chain']['negativ'], [self.out / 'negativ-G'])        # erbt das Verzeichnis ueber den Import
+        self.assertEqual((z['G/A']['negativ'], z['G/C']['negativ']), ([], []))
+        (self.root / 'q' / 'Strict.lean').write_text('import Chain\ntheorem s : True := by trivial\n', encoding='utf-8')
+        g['module'].append('Strict')
+        z = tabelle(self.data, self.out)
+        abhaengigkeiten(z)
+        with self.assertRaisesRegex(SystemExit, 'kein Tor ist, importiert die Negativbasis: G/Strict'):
+            rp['negativkette'](z, self.out)
 
 
 class AktuelleListe(unittest.TestCase):
