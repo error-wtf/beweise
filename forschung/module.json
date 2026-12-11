@@ -42,7 +42,6 @@
     "Multilinear"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "art": "Deklaration",
@@ -122,10 +121,9 @@
      "rolle": "basis"
     }
    ],
-   "tore": [],
-   "ausgenommen": {
-    "Mathverify.GoalTest": "`GoalTest.lean` enthält mit `huir_sorry_test : 1 = 2 := by sorry` eine beabsichtigte Lücke: die Negativkontrolle des Projekts, von keinem Modul importiert. Ein absichtlich unvollständiges Prüfziel zählt nicht als Beweis; unter `-DwarningAsError=true` ist die Datei rot und wird nicht kompiliert."
-   },
+   "tore": [
+    "Mathverify.GoalTest"
+   ],
    "korrekturen": [
     {
      "art": "Aussage",
@@ -183,7 +181,10 @@
       "Mathverify.Sylvester3x3"
      ]
     }
-   ]
+   ],
+   "tore_grund": {
+    "Mathverify.GoalTest": "Negativkontrolle des Projekts: `huir_sorry_test : 1 = 2 := by sorry` muss scheitern. Wird die Datei grün, wäre `1 = 2` bewiesen; der Lauf bricht dann ab."
+   }
   },
   {
    "id": "SSZ-Uhr",
@@ -219,7 +220,6 @@
     }
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "modul": [
@@ -270,7 +270,6 @@
     "SSZExactClosureGate",
     "SSZPlateauGate"
    ],
-   "ausgenommen": {},
    "tore_grund": {
     "SSZExactClosureGate": "Das Tor fordert mit `#check` acht Konstanten `*_closed` mit den acht ursprünglichen analytischen Zieltypen aus `SSZAnalyticTargets.lean` (flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit) ohne zusätzliche Prämissen. Diese Zertifikate existieren nicht: Die Ziele sind im Dossier begründet, aber nicht formalisiert. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.",
     "SSZPlateauGate": "Zusatztor der Prüfung vom 10.12.2026, nicht Teil des ursprünglichen Entwurfs. Es fordert mit `#check` die Konstante `finite_plateau_closed` mit dem Zieltyp `∀ p : Parameters, FinitePlateauTarget p` aus `SSZQuarticPlateau.lean`, ohne zusätzliche Prämissen. Das Gesamtmanuskript führt diese Zielproposition seit V5 als neuntes Ziel neben den acht ursprünglichen; ein Beweisdossier gibt es dafür nicht, und das Zertifikat existiert nicht. Das Modul ist bewusst rot; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
@@ -335,7 +334,6 @@
     "Audit"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "modul": [
@@ -377,7 +375,6 @@
     "Correlation"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "modul": [
@@ -399,8 +396,7 @@
    "module": [
     "PhaseRelations"
    ],
-   "tore": [],
-   "ausgenommen": {}
+   "tore": []
   },
   {
    "id": "SSZ-V18",
@@ -413,8 +409,7 @@
    "module": [
     "AlternatingMode"
    ],
-   "tore": [],
-   "ausgenommen": {}
+   "tore": []
   },
   {
    "id": "SSZ-V19",
@@ -427,8 +422,7 @@
    "module": [
     "PhaseStress"
    ],
-   "tore": [],
-   "ausgenommen": {}
+   "tore": []
   },
   {
    "id": "SSZ-V20",
@@ -441,8 +435,7 @@
    "module": [
     "CausalPhase"
    ],
-   "tore": [],
-   "ausgenommen": {}
+   "tore": []
   },
   {
    "id": "SSZ-V21",
@@ -456,7 +449,6 @@
     "PhaseMass"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "art": "Deklaration",
@@ -479,7 +471,6 @@
     "PhaseBinding"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "modul": [
@@ -502,7 +493,6 @@
     "IntrinsicPhaseBinding"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "modul": [
@@ -525,7 +515,6 @@
     "DiscretePhaseResonance"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": [
     {
      "modul": [
@@ -600,7 +589,6 @@
     "VolterraCore"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": []
   },
   {
@@ -624,7 +612,6 @@
     "SSZCanonicalRegularity"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": []
   },
   {
@@ -663,7 +650,6 @@
     "FLRWLapseEquivalence"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": []
   },
   {
@@ -687,7 +673,6 @@
     "lean.SSZPaperAll"
    ],
    "tore": [],
-   "ausgenommen": {},
    "korrekturen": []
   },
   {
@@ -708,7 +693,6 @@
     "TorKontrolle_Falsch_Praemisse",
     "TorKontrolle_Falsch_Geschwaecht"
    ],
-   "ausgenommen": {},
    "tore_grund": {
     "TorKontrolle_Falsch_Praemisse": "Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` und `finite_plateau_closed` mit der Zusatzprämisse `(h : False)`; die Anforderung `#check (… : ∀ p : Parameters, …)` muss daran scheitern (type mismatch). Ein Zertifikat mit Zusatzprämisse ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.",
     "TorKontrolle_Falsch_Geschwaecht": "Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` als Disjunktion mit `True` (trivial beweisbar); die Anforderung `#check (flat_threshold_closed : ∀ p : Parameters, FlatThresholdTarget p)` muss daran scheitern. Eine abgeschwächte Aussage ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird."
@@ -732,6 +716,10 @@
       "eigen/ssz-verwandt/radiale-transformation/80bea535773b",
       "eigen/ssz-verwandt/radiale-transformation/3c70bb37cf40"
      ]
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
@@ -739,20 +727,98 @@
     "AxiomCheck"
    ],
    "tore": [],
-   "ausgenommen": {
-    "039bef9441e0.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt 039bef9441e0) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: `rewrite` findet die Integraldarstellung `volume.withDensity …` nicht mehr (Z.109); Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 039bef9441e0). Quelle nicht korrigiert.",
-    "5bcff67b4aa2.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt 5bcff67b4aa2) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: `if_true`/`if_false` deprecated; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 5bcff67b4aa2). Quelle nicht korrigiert.",
-    "7591362ae382.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt 7591362ae382) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: unsolved goals; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 7591362ae382). Quelle nicht korrigiert.",
-    "79f4766876d1.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt 79f4766876d1) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: `rewrite` failed, unsolved goals; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 79f4766876d1). Quelle nicht korrigiert.",
-    "7be8d74ff14e.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt 7be8d74ff14e) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: expected token, Application type mismatch; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 7be8d74ff14e). Quelle nicht korrigiert.",
-    "8c4b56770a20.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt 8c4b56770a20) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: `rewrite` failed, `rfl` failed; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 8c4b56770a20). Quelle nicht korrigiert.",
-    "e1aeb89cd61b.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt e1aeb89cd61b) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: unsolved goals; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt e1aeb89cd61b). Quelle nicht korrigiert.",
-    "e25f4c9de876.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt e25f4c9de876) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: expected token, `(↥)` must have a function type; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt e25f4c9de876). Quelle nicht korrigiert.",
-    "eba77e366e6c.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt eba77e366e6c) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: Application type mismatch, `rewrite` failed; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt eba77e366e6c). Quelle nicht korrigiert.",
-    "f01b286538a4.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt f01b286538a4) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: expected token, `(↥)` must have a function type; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt f01b286538a4). Quelle nicht korrigiert.",
-    "f3c178f173e4.RadialP0": "Byte-verschiedene Fassung (SHA-256 beginnt f3c178f173e4) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: Compile scheitert (Ende ungleich 0); Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt f3c178f173e4). Quelle nicht korrigiert."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Beweis",
+     "modul": [
+      "039bef9441e0.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/039bef9441e0/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "5bcff67b4aa2.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/5bcff67b4aa2/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "7591362ae382.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/7591362ae382/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "79f4766876d1.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "7be8d74ff14e.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `lintegral_exp_pullback`, `liouville_isometry`, `map_exp_volume_eq`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/7be8d74ff14e/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "8c4b56770a20.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/8c4b56770a20/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "e1aeb89cd61b.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/e1aeb89cd61b/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "e25f4c9de876.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `lintegral_exp_pullback`, `liouville_isometry`, `map_exp_volume_eq`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/e25f4c9de876/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "eba77e366e6c.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/eba77e366e6c/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "f01b286538a4.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `lintegral_exp_pullback`, `liouville_isometry`, `map_exp_volume_eq`, `measurable_rho`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/f01b286538a4/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "f3c178f173e4.RadialP0"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/f3c178f173e4/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "039bef9441e0.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 039bef9441e0) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/039bef9441e0/RadialP0.lean`.",
+    "5bcff67b4aa2.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 5bcff67b4aa2) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/5bcff67b4aa2/RadialP0.lean`.",
+    "7591362ae382.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 7591362ae382) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/7591362ae382/RadialP0.lean`.",
+    "79f4766876d1.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 79f4766876d1) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/79f4766876d1/RadialP0.lean`.",
+    "7be8d74ff14e.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 7be8d74ff14e) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/7be8d74ff14e/RadialP0.lean`.",
+    "8c4b56770a20.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 8c4b56770a20) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/8c4b56770a20/RadialP0.lean`.",
+    "e1aeb89cd61b.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt e1aeb89cd61b) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/e1aeb89cd61b/RadialP0.lean`.",
+    "e25f4c9de876.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt e25f4c9de876) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/e25f4c9de876/RadialP0.lean`.",
+    "eba77e366e6c.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt eba77e366e6c) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/eba77e366e6c/RadialP0.lean`.",
+    "f01b286538a4.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt f01b286538a4) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/f01b286538a4/RadialP0.lean`.",
+    "f3c178f173e4.RadialP0": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt f3c178f173e4) des Moduls `RadialP0`, das mit der Fassung 80bea535773b in der Gruppe SSZ-RadialP0 geführt ist. Der fla…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/radiale-transformation/f3c178f173e4/RadialP0.lean`."
+   }
   },
   {
    "id": "SSZ-ProfilQNM",
@@ -794,6 +860,10 @@
       "eigen/ssz/ergaenzungen/profile-qnm/d0c16cefe4e3",
       "eigen/ssz/ergaenzungen/profile-qnm/ba54d22ea38c"
      ]
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-ProfilQNM",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
@@ -807,16 +877,68 @@
     "CheckQNMFluxOrientation"
    ],
    "tore": [],
-   "ausgenommen": {
-    "103b192f5603.SSZProfileDisambiguation": "Byte-verschiedene Fassung (SHA-256 beginnt 103b192f5603) des Moduls `SSZProfileDisambiguation`, das mit der Fassung — in der Gruppe SSZ-ProfilQNM geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: Typ-Mismatch nach simp (Z.11); Probe-Lauf probe-SSZ-ProfilQNM; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 103b192f5603). Quelle nicht korrigiert.",
-    "368a32a2c764.SSZProfileDisambiguation": "Byte-verschiedene Fassung (SHA-256 beginnt 368a32a2c764) des Moduls `SSZProfileDisambiguation`, das mit der Fassung — in der Gruppe SSZ-ProfilQNM geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: unsolved goals in inverse_deriv/direct_deriv (`convert`/`simp`-Drift, Z.9/16); Probe-Lauf probe-SSZ-ProfilQNM; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 368a32a2c764). Quelle nicht korrigiert.",
-    "7f50b4033502.QNMFluxOrientation": "Byte-verschiedene Fassung (SHA-256 beginnt 7f50b4033502) des Moduls `QNMFluxOrientation`, das mit der Fassung dd976e7a27cb in der Gruppe SSZ-ProfilQNM geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: Typ-Mismatch nach simp (Z.11); Probe-Lauf probe-SSZ-ProfilQNM; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 7f50b4033502). Quelle nicht korrigiert.",
-    "3d2d8122a72d.SSZProfileDisambiguation": "Byte-verschiedene Fassung (SHA-256 beginnt 3d2d8122a72d) des Moduls `SSZProfileDisambiguation`, das mit der Fassung — in der Gruppe SSZ-ProfilQNM geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt.",
-    "ca73181f4439.CheckSSZProfileDisambiguation": "Prüfstück mit Import `SSZProfileDisambiguation`. Alle drei Fassungen des Zielmoduls sind KORREKTURBEDÜRFTIG (Mathlib-Drift, siehe die drei Fassungseinträge); ein baubares Ziel existiert nicht, daher kann das Prüfstück im strengen Lauf nicht laufen und wird nicht als Modul geführt.",
-    "cbd6b8712c4e.CheckSSZProfileDisambiguation": "Byte-verschiedene Fassung (SHA-256 beginnt cbd6b8712c4e) des Moduls `CheckSSZProfileDisambiguation`, das mit der Fassung ca73181f4439 in der Gruppe SSZ-ProfilQNM geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt.",
-    "d3664f00e4ee.CheckQNMFluxOrientation": "Byte-verschiedene Fassung (SHA-256 beginnt d3664f00e4ee) des Moduls `CheckQNMFluxOrientation`, das mit der Fassung ba54d22ea38c in der Gruppe SSZ-ProfilQNM geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Beweis",
+     "modul": [
+      "103b192f5603.SSZProfileDisambiguation"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `inverse_deriv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/103b192f5603/SSZProfileDisambiguation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "368a32a2c764.SSZProfileDisambiguation"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `direct_deriv`, `inverse_deriv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/368a32a2c764/SSZProfileDisambiguation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "3d2d8122a72d.SSZProfileDisambiguation"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `direct_deriv`, `inverse_deriv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/3d2d8122a72d/SSZProfileDisambiguation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "7f50b4033502.QNMFluxOrientation"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `derivative`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/profile-qnm/7f50b4033502/QNMFluxOrientation.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "103b192f5603.SSZProfileDisambiguation": {
+     "grund": "Früher ausgenommen. Fassung mit Hash-Präfix, gebaut unter dem Namen `SSZProfileDisambiguation` in einem eigenen Bauverzeichnis; die Prüfstücke der Gruppe werden gegen sie gebaut (`gegen`). Repariert (nur Beweisinneres, Auftrag rep-05); Original unverändert unter `eigen/ssz/ergaenzungen/profile-qnm/103b192f5603/SSZProfileDisambiguation.lean`.",
+     "als": "SSZProfileDisambiguation"
+    },
+    "368a32a2c764.SSZProfileDisambiguation": {
+     "grund": "Früher ausgenommen. Fassung mit Hash-Präfix, gebaut unter dem Namen `SSZProfileDisambiguation` in einem eigenen Bauverzeichnis; die Prüfstücke der Gruppe werden gegen sie gebaut (`gegen`). Repariert (nur Beweisinneres, Auftrag rep-05); Original unverändert unter `eigen/ssz/ergaenzungen/profile-qnm/368a32a2c764/SSZProfileDisambiguation.lean`.",
+     "als": "SSZProfileDisambiguation"
+    },
+    "3d2d8122a72d.SSZProfileDisambiguation": {
+     "grund": "Früher ausgenommen. Fassung mit Hash-Präfix, gebaut unter dem Namen `SSZProfileDisambiguation` in einem eigenen Bauverzeichnis; die Prüfstücke der Gruppe werden gegen sie gebaut (`gegen`). Repariert (nur Beweisinneres, Auftrag rep-05); Original unverändert unter `eigen/ssz/ergaenzungen/profile-qnm/3d2d8122a72d/SSZProfileDisambiguation.lean`.",
+     "als": "SSZProfileDisambiguation"
+    },
+    "7f50b4033502.QNMFluxOrientation": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 7f50b4033502) des Moduls `QNMFluxOrientation`, das mit der Fassung dd976e7a27cb in der Gruppe SSZ-ProfilQNM geführt i…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/profile-qnm/7f50b4033502/QNMFluxOrientation.lean`.",
+    "ca73181f4439.CheckSSZProfileDisambiguation": {
+     "grund": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfstück mit Import `SSZProfileDisambiguation`. Alle drei Fassungen des Zielmoduls sind KORREKTURBEDÜRFTIG (Mathlib-Drift, siehe die drei Fassungseinträge); ei…“). Die Datei besteht unverändert den strikten Lauf. Prüfstück: importiert `SSZProfileDisambiguation` und wird gegen jede der drei Fassungen der Gruppe gebaut; alle drei deklarieren dieselben neun Namen (Auftrag rep-05).",
+     "gegen": [
+      "103b192f5603.SSZProfileDisambiguation",
+      "368a32a2c764.SSZProfileDisambiguation",
+      "3d2d8122a72d.SSZProfileDisambiguation"
+     ]
+    },
+    "cbd6b8712c4e.CheckSSZProfileDisambiguation": {
+     "grund": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt cbd6b8712c4e) des Moduls `CheckSSZProfileDisambiguation`, das mit der Fassung ca73181f4439 in der Gruppe SSZ-ProfilQN…“). Die Datei besteht unverändert den strikten Lauf. Prüfstück: importiert `SSZProfileDisambiguation` und wird gegen jede der drei Fassungen der Gruppe gebaut; alle drei deklarieren dieselben neun Namen (Auftrag rep-05).",
+     "gegen": [
+      "103b192f5603.SSZProfileDisambiguation",
+      "368a32a2c764.SSZProfileDisambiguation",
+      "3d2d8122a72d.SSZProfileDisambiguation"
+     ]
+    },
+    "d3664f00e4ee.CheckQNMFluxOrientation": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt d3664f00e4ee) des Moduls `CheckQNMFluxOrientation`, das mit der Fassung ba54d22ea38c in der Gruppe SSZ-ProfilQNM gefü…“). Die Datei besteht unverändert den strikten Lauf."
+   }
   },
   {
    "id": "SSZ-TransportFehler",
@@ -834,6 +956,10 @@
       "eigen/ssz-verwandt/transport-fehler/556b16668281",
       "eigen/ssz-verwandt/transport-fehler/38f06f733e2e"
      ]
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportFehler",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
@@ -841,12 +967,27 @@
     "CheckRichardsonErrorBound"
    ],
    "tore": [],
-   "ausgenommen": {
-    "33d38444681b.RichardsonErrorBound": "Byte-verschiedene Fassung (SHA-256 beginnt 33d38444681b) des Moduls `RichardsonErrorBound`, das mit der Fassung 556b16668281 in der Gruppe SSZ-TransportFehler geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: Z.17: Linter `unnecessarySeqFocus` (`tac1 <;> tac2`) unter warningAsError; Probe-Lauf probe-P1-rest, logs/SSZ-TransportFehler__RichardsonErrorBound.compile.log; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 33d38444681b). Quelle nicht korrigiert.",
-    "70ed0052feca.RichardsonErrorBound": "Byte-verschiedene Fassung (SHA-256 beginnt 70ed0052feca) des Moduls `RichardsonErrorBound`, das mit der Fassung 556b16668281 in der Gruppe SSZ-TransportFehler geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt. KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift (Fehlerbild: Typ-Mismatch (Z.21); Probe-Lauf probe-P1-rest; Probe-Lauf probe-SSZ-RadialP0/logs, SHA-256 beginnt 70ed0052feca). Quelle nicht korrigiert.",
-    "640911706a83.CheckRichardsonErrorBound": "Byte-verschiedene Fassung (SHA-256 beginnt 640911706a83) des Moduls `CheckRichardsonErrorBound`, das mit der Fassung 38f06f733e2e in der Gruppe SSZ-TransportFehler geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Beweis",
+     "modul": [
+      "33d38444681b.RichardsonErrorBound"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `cancel_and_bound`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/transport-fehler/33d38444681b/RichardsonErrorBound.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "70ed0052feca.RichardsonErrorBound"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-05, unabhängig geprüft): Geänderte Zeilen in `cancel_and_bound`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/transport-fehler/70ed0052feca/RichardsonErrorBound.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "33d38444681b.RichardsonErrorBound": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 33d38444681b) des Moduls `RichardsonErrorBound`, das mit der Fassung 556b16668281 in der Gruppe SSZ-TransportFehler g…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/transport-fehler/33d38444681b/RichardsonErrorBound.lean`.",
+    "640911706a83.CheckRichardsonErrorBound": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 640911706a83) des Moduls `CheckRichardsonErrorBound`, das mit der Fassung 38f06f733e2e in der Gruppe SSZ-TransportFeh…“). Die Datei besteht unverändert den strikten Lauf.",
+    "70ed0052feca.RichardsonErrorBound": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 70ed0052feca) des Moduls `RichardsonErrorBound`, das mit der Fassung 556b16668281 in der Gruppe SSZ-TransportFehler g…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/transport-fehler/70ed0052feca/RichardsonErrorBound.lean`."
+   }
   },
   {
    "id": "SSZ-Einzelbezug",
@@ -875,6 +1016,10 @@
     },
     {
      "wurzel": "eigen/ssz-verwandt/spektral-und-gitter/ffe7067a3a1f"
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Einzelbezug",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
@@ -887,10 +1032,18 @@
     "DiscreteLaplacianExact"
    ],
    "tore": [],
-   "ausgenommen": {
-    "RadialCoverCertificate": "KORREKTURBEDÜRFTIG: die Datei parst nicht – `unterminated comment` (Z.155, Kommentar nicht geschlossen). Quelle nicht korrigiert; Prüfstück zum SegmentedEnergyExact-Zertifikat, das in dieser Gruppe als Modul geführt ist."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Aussage",
+     "modul": [
+      "RadialCoverCertificate"
+     ],
+     "text": "Der Entwurf war nicht kompilierbar und enthielt eine falsche Aussage. Berichtigt: (1) `hstep` in `intervalAspect` und `radialLower` war ill-typisiert (`x i` mit `i : Fin m`, aber `x : Fin (m + 1) → ℝ`) – jetzt über `Fin.castSucc`; (2) beide Sätze bekommen die Hypothese `hδ : 0 ≤ δ`; ohne sie ist `intervalAspect` falsch (m = 0 verlangt `0 ≤ −1`); (3) der Schluss von `liftToSphere` lautete `b - L * |‖w‖ - α|` und ist `b - L * |‖w‖ - 1|` (Gegenbeispiel mit E = ℝ, q x = 2 - |x|, α = 2, β = 3, L = 1, b = 1, w = 3 kernelgeprüft); (4) der nicht geschlossene Kommentar ist geschlossen; (5) ein privates Hilfslemma `grid_first_le_aux` ist hinzugekommen. Die im Kopf der Vorlage versprochenen, aber fehlenden Deklarationen (`lowerOfCompat`, `directionOnly`) und `#print axioms`-Zeilen sind nicht ergänzt; die Fassung erhebt darauf keinen Anspruch. Die Beweise sind neu."
+    }
+   ],
+   "fassungen": {
+    "RadialCoverCertificate": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: die Datei parst nicht – `unterminated comment` (Z.155, Kommentar nicht geschlossen). Quelle nicht korrigiert; Prüfstück zum SegmentedEnergyE…“). Repariert (Aussage); siehe Korrektureintrag. Original unverändert unter `eigen/ssz-verwandt/spektral-und-gitter/8e18454b020a/RadialCoverCertificate.lean`."
+   }
   },
   {
    "id": "RH-LeanBruecke",
@@ -910,10 +1063,10 @@
     "VolterraSourceMatching"
    ],
    "tore": [],
-   "ausgenommen": {
-    "LyapunovEntries": "KORREKTURBEDÜRFTIG: Linter-Fehler `Variable name 'hJ' is not explicitly referenced` (Z.44); unter `-DwarningAsError=true` rot (Probe-Lauf probe-P1-rest). Genau dieser Punkt ist im Korrektur-Overlay `forschung/mathverify-korrektur` nachgebessert (Korrektureintrag `have _hJ := hJ`); das Satzbando läuft im Replay unter `Mathverify.LyapunovEntries` (Gruppe Mathverify) streng."
-   },
-   "korrekturen": []
+   "korrekturen": [],
+   "vorlagen": {
+    "LyapunovEntries": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/LyapunovEntries.lean` (Herkunftsliste, SHA-256 des Originals ea9373918c1a…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen."
+   }
   },
   {
    "id": "Mathverify-Vorlagen",
@@ -941,18 +1094,20 @@
    ],
    "module": [],
    "tore": [],
-   "ausgenommen": {
-    "Mathverify.E067B2A3Derivative": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.E067B2A3Derivative`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Beweis-Korrekturen in `P22_vanishes` und `Matrix.nonsing_inv_mul`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.E067RH_Volterra": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.E067RH_Volterra`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Deklarations-Korrekturen an `uMinus`/`uPlus` und der ℝ-Einschränkung von `hPhase`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.E067_LEAN_B_Reduction": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.E067_LEAN_B_Reduction`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Beweis-Korrekturen an Nenner und Matrixinversion); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.LyapunovEntries": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.LyapunovEntries`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Beweis-Korrektur `have _hJ := hJ`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.SpectralDiagnostics": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.SpectralDiagnostics`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Deklarations-Korrektur an `neff_two_mode_bound`/`ipr_lower_bound`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.SszItem9Unterbestimmung": "Vorlage-Fassung aus dem Projektschnappschuss math-verify. Das strenge Replay führt dasselbe Modul als `Mathverify.SszItem9Unterbestimmung` (Gruppe Mathverify) und prüft dort die mit dem Korrektur-Overlay `forschung/mathverify-korrektur` nachgebesserte Fassung (Korrekturart Aussage: Exponent `^ ((1 : ℝ) / 2)` statt Natürliche-Division; die Vorlage SHA-256 a28a7010ad28183a… trägt die ursprüngliche, widerlegte Fassung mit `sorry`). Eine Zweitführung ist unmöglich: der Modulname `Mathverify.SszItem9Unterbestimmung` ist im Replay belegt, ein gleichnamiges zweites Modul würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.Probe": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.Probe`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Sonden-Korrektur: `#check (Complex.conj)` → `star` bei `open scoped ComplexConjugate`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Sylvester3x3": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.Sylvester3x3`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: `push_neg` → `push Not`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "archiv.abweichend.Mathverify.SszItem9Unterbestimmung": "Abweichende Archivfassung (Verzeichnis `archiv/abweichend`, SHA-256 beginnt d0b3c3611237, byte-verschieden zur Vorlage a28a7010ad2818). Der Quellfilter der Replay-Gruppe Mathverify schließt `archiv` bewusst aus; der Modulname `Mathverify.SszItem9Unterbestimmung` ist durch die geprüfte, nachgebesserte Fassung belegt. Kein eigenes Dossier; die Abweichung ist nicht dokumentiert, daher keine Modulführung."
+   "korrekturen": [],
+   "vorlagen": {
+    "Mathverify.E067B2A3Derivative": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean` (Herkunftsliste, SHA-256 des Originals 3195a7bce959…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.E067RH_Volterra": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/E067RH_Volterra.lean` (Herkunftsliste, SHA-256 des Originals 4770890177e3…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.E067_LEAN_B_Reduction": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/E067_LEAN_B_Reduction.lean` (Herkunftsliste, SHA-256 des Originals e5dbd272afa6…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.LyapunovEntries": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/LyapunovEntries.lean` (Herkunftsliste, SHA-256 des Originals ea9373918c1a…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.Probe": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/Probe.lean` (Herkunftsliste, SHA-256 des Originals 750e9bd70530…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.SpectralDiagnostics": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/SpectralDiagnostics.lean` (Herkunftsliste, SHA-256 des Originals 26c0385e7d18…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.SszItem9Unterbestimmung": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean` (Herkunftsliste, SHA-256 des Originals a28a7010ad28…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Sylvester3x3": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/Sylvester3x3.lean` (Herkunftsliste, SHA-256 des Originals 43934630b766…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen."
    },
-   "korrekturen": []
+   "fassungen": {
+    "archiv.abweichend.Mathverify.SszItem9Unterbestimmung": "Früher ausgenommen (Liste vom 10.12.2026: „Abweichende Archivfassung (Verzeichnis `archiv/abweichend`, SHA-256 beginnt d0b3c3611237, byte-verschieden zur Vorlage a28a7010ad2818). Der Quellfilter der Repl…“). Die Datei besteht unverändert den strikten Lauf."
+   }
   },
   {
    "id": "Mathverify-Arbeitsbestand",
@@ -983,16 +1138,16 @@
    ],
    "module": [],
    "tore": [],
-   "ausgenommen": {
-    "Mathverify.E067B2A3Derivative": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.E067B2A3Derivative`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Beweis-Korrekturen in `P22_vanishes` und `Matrix.nonsing_inv_mul`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.E067_LEAN_B_Reduction": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.E067_LEAN_B_Reduction`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Beweis-Korrekturen an Nenner und Matrixinversion); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.SpectralDiagnostics": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.SpectralDiagnostics`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Deklarations-Korrektur an `neff_two_mode_bound`/`ipr_lower_bound`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.SszItem9Unterbestimmung": "Vorlage-Fassung aus dem Projektschnappschuss math-verify. Das strenge Replay führt dasselbe Modul als `Mathverify.SszItem9Unterbestimmung` (Gruppe Mathverify) und prüft dort die mit dem Korrektur-Overlay `forschung/mathverify-korrektur` nachgebesserte Fassung (Korrekturart Aussage: Exponent `^ ((1 : ℝ) / 2)` statt Natürliche-Division; die Vorlage SHA-256 a28a7010ad28183a… trägt die ursprüngliche, widerlegte Fassung mit `sorry`). Eine Zweitführung ist unmöglich: der Modulname `Mathverify.SszItem9Unterbestimmung` ist im Replay belegt, ein gleichnamiges zweites Modul würde dasselbe Olean-Ziel doppelt belegen.",
-    "Sylvester3x3": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.Sylvester3x3`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: `push_neg` → `push Not`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.E067RH_Volterra": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.E067RH_Volterra`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Deklarations-Korrekturen an `uMinus`/`uPlus` und der ℝ-Einschränkung von `hPhase`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen.",
-    "Mathverify.LyapunovEntries": "Vorlage-Fassung aus dem Arbeitsbestand math-verify zum im Replay streng geprüften Modul ``Mathverify.LyapunovEntries`` (Gruppe Mathverify, Projektschnappschuss mit Korrektur-Overlay `forschung/mathverify-korrektur`). Die geprüfte Fassung ist byte-verschieden (Korrektureintrag: Beweis-Korrektur `have _hJ := hJ`); der Modulname ist im Replay belegt, eine Zweitführung würde dasselbe Olean-Ziel doppelt belegen."
-   },
-   "korrekturen": []
+   "korrekturen": [],
+   "vorlagen": {
+    "Mathverify.E067B2A3Derivative": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/E067B2A3Derivative.lean` (Herkunftsliste, SHA-256 des Originals 3195a7bce959…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.E067RH_Volterra": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/E067RH_Volterra.lean` (Herkunftsliste, SHA-256 des Originals 4770890177e3…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.E067_LEAN_B_Reduction": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/E067_LEAN_B_Reduction.lean` (Herkunftsliste, SHA-256 des Originals e5dbd272afa6…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.LyapunovEntries": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/LyapunovEntries.lean` (Herkunftsliste, SHA-256 des Originals ea9373918c1a…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.SpectralDiagnostics": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/SpectralDiagnostics.lean` (Herkunftsliste, SHA-256 des Originals 26c0385e7d18…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Mathverify.SszItem9Unterbestimmung": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean` (Herkunftsliste, SHA-256 des Originals a28a7010ad28…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Sylvester3x3": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/Sylvester3x3.lean` (Herkunftsliste, SHA-256 des Originals 43934630b766…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen."
+   }
   },
   {
    "id": "SSZ-Operatoren",
@@ -1070,6 +1225,10 @@
       "eigen/ssz/ergaenzungen/operatoren/eecd7b34b3b4",
       "eigen/ssz/ergaenzungen/operatoren/fcaea9c8aa32"
      ]
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Operatoren",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
@@ -1089,13 +1248,28 @@
     "E067_LEAN_B_Consumer"
    ],
    "tore": [],
-   "ausgenommen": {
-    "SSZNonlinearDecoupling": "KORREKTURBEDÜRFTIG: Compile scheitert (unsolved goals, Z.8:90) am Beweis von `theorem hasDerivAt_coupling (b x : ℝ) : HasDerivAt (coupling b) (2*b*x*coupling b x) x` (`have h := ((hasDerivAt_pow 2 x).const_mul b).exp; convert h using 1; ring_nf` schließt unter der gepinnten Toolchain/Mathlib 2da3ab0a20dc nicht; Probe-Lauf probe2-SSZ-Operatoren/logs/SSZ-Operatoren__SSZNonlinearDecoupling.compile.log). Quelle nicht korrigiert.",
-    "E067A2KonformBedingt": "KORREKTURBEDÜRFTIG: Compile scheitert mit zwei `unsolved goals` (Z.105:42 und Z.108:62) an den Zahlen-Examples `ZFactor (3/2) = 13/6` und `(1/(3/2) + 3/(3/2)^2) = 10/3` (`norm_num` schließt nicht; Probe-Lauf probe2-SSZ-Operatoren/logs/SSZ-Operatoren__E067A2KonformBedingt.compile.log). Quelle nicht korrigiert.",
-    "CheckNonlinear": "Prüfstück zum Modul `SSZNonlinearDecoupling`: Z.1 `import SSZNonlinearDecoupling`. Der Import ist ausgenommen (dort: KORREKTURBEDÜRFTIG, unsolved goals Z.8:90) und baut daher kein Olean; das Prüfstück ist ohne das gebaute Modul nicht kompilierbar und folgt dessen Disposition. Quelle nicht korrigiert.",
-    "c1ad6a4538ae.E067_LEAN_B_Reduction": "Zweite, byte-verschiedene Fassung (SHA-256 beginnt c1ad6a4538ae) des Reduktionsmoduls. Der flache Modulname `E067_LEAN_B_Reduction` ist an die Fassung 5e6fd39e4928 gebunden (Modul); zwei Fassungen desselben Namens können nicht gleichzeitig geführt werden (dasselbe Bauziel). Eine Dokumentation, welche Fassung die Consumer meinen, fehlt. Quelle nicht korrigiert."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Aussage",
+     "modul": [
+      "E067A2KonformBedingt"
+     ],
+     "text": "Zwei `example`-Aussagen der Datei waren falsch und sind berichtigt: `ZFactor (3 / 2 : ℝ) = 13 / 6` → `= 4 / 3` und `(1 / (3 / 2 : ℝ) + 3 / (3 / 2 : ℝ) ^ 2) = 10 / 3` → `= 2` (Definition `ZFactor F = 1 / F + 3 / (2 * F ^ 2)`: 1/(3/2) + 3/(2·(9/4)) = 2/3 + 2/3 = 4/3; die Mutante 1/F + 3/F² ergibt 2/3 + 4/3 = 2). Der Docstring der Examples ist entsprechend berichtigt. Unverändert sind die vier benannten Theoreme, die Definition `ZFactor` und das wahre Example `(10 / 3 : ℝ) ≠ 13 / 6`. Kein Theorem stützte sich auf die falschen Werte. Kernel-Beleg: Sonde des Reparaturauftrags (`ZFactor (3 / 2) = 4 / 3`, `≠ 13 / 6`, Mutante `= 2`, `≠ 10 / 3`). Rechnung und Zeilen stehen im Kopfkommentar der Fassung."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "SSZNonlinearDecoupling"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-03, unabhängig geprüft): Geänderte Zeilen in `hasDerivAt_coupling`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/operatoren/6c1521b49d59/SSZNonlinearDecoupling.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "CheckNonlinear": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfstück zum Modul `SSZNonlinearDecoupling`: Z.1 `import SSZNonlinearDecoupling`. Der Import ist ausgenommen (dort: KORREKTURBEDÜRFTIG, unsolved goals Z.8:90) …“). Die Datei besteht unverändert den strikten Lauf.",
+    "E067A2KonformBedingt": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert mit zwei `unsolved goals` (Z.105:42 und Z.108:62) an den Zahlen-Examples `ZFactor (3/2) = 13/6` und `(1/(3/2) + 3/(3/2)^2)…“). Repariert (Aussage); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/operatoren/92e21a8ac474/E067A2KonformBedingt.lean`.",
+    "SSZNonlinearDecoupling": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert (unsolved goals, Z.8:90) am Beweis von `theorem hasDerivAt_coupling (b x : ℝ) : HasDerivAt (coupling b) (2*b*x*coupling b …“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/operatoren/6c1521b49d59/SSZNonlinearDecoupling.lean`.",
+    "c1ad6a4538ae.E067_LEAN_B_Reduction": "Früher ausgenommen (Liste vom 10.12.2026: „Zweite, byte-verschiedene Fassung (SHA-256 beginnt c1ad6a4538ae) des Reduktionsmoduls. Der flache Modulname `E067_LEAN_B_Reduction` ist an die Fassung 5e6fd39e4…“). Die Datei besteht unverändert den strikten Lauf."
+   }
   },
   {
    "id": "SSZ-Abschluss",
@@ -1125,10 +1299,10 @@
     "RecursiveOperatorClosure"
    ],
    "tore": [],
-   "ausgenommen": {
-    "8702c2c14213.ClosureEvidence": "Byte-verschiedene Fassung (SHA-256 beginnt 8702c2c14213) des Moduls `ClosureEvidence`, das mit der Fassung 497d7a3da03d in der Gruppe SSZ-Abschluss geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt."
-   },
-   "korrekturen": []
+   "korrekturen": [],
+   "fassungen": {
+    "8702c2c14213.ClosureEvidence": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 8702c2c14213) des Moduls `ClosureEvidence`, das mit der Fassung 497d7a3da03d in der Gruppe SSZ-Abschluss geführt ist.…“). Die Datei besteht unverändert den strikten Lauf."
+   }
   },
   {
    "id": "SSZ-ArbeitsFassungen",
@@ -1159,7 +1333,6 @@
    "tore": [
     "Negative"
    ],
-   "ausgenommen": {},
    "korrekturen": [],
    "tore_grund": {
     "Negative": "Ausdrückliche Negativprobe zum Modul `E067_LEAN_B_Reduction` (Gruppe SSZ-Operatoren): Z.3 verlangt `P22 0 2 3 4 = 0`; der Beweisterm muss scheitern (`unsolved goals ⊢ False`). Wird das Tor grün, ist die Aussage beweisbar geworden und gehört geprüft."
@@ -1192,6 +1365,10 @@
     },
     {
      "wurzel": "eigen/ssz/ergaenzungen/traversal-segmente/d78129b673a9"
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Traversalsegmente",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
@@ -1206,12 +1383,34 @@
    "tore_grund": {
     "negative_control_v1": "Ausdrückliche Negativkontrolle: der Kopfkommentar (Z.1–4) erklärt die Datei für `EXPECTED to fail (exit 1)`; das Theorem `false_growth_closure` (Z.17) behauptet bewusst eine falsche Aussage (Kardinalitätswachstum und gleichzeitige kardinalitätserhaltende Isomorphie unter einer reinen Additionsregel) und schließt mit `omega` (Z.18), das dieses Ziel nicht beweisen kann. Im Probe-Lauf scheitert die Datei zuverlässig (exit 1, `omega could not prove the goal`; probe2-SSZ-Traversalsegmente/logs/SSZ-Traversalsegmente__negative_control_v1.compile.log); ein grüner Lauf wäre nach Kopfkommentar selbst ein Prüfharness-Fehler."
    },
-   "ausgenommen": {
-    "DynamicTraversal": "Import nicht auflösbar: `import Std` (Z.1). Die Toolchain v4.35.0-rc4 und die gebauten Bibliothekscaches unter math-verify/.lake/packages enthalten kein Modul `Std` (nur `Mathlib.Order.Std`); die Datei stammt aus einer Umgebung mit eigener Std-Bibliothek und löst im Replay ohne Lake nicht auf.",
-    "TraversalKernelV1": "KORREKTURBEDÜRFTIG: Compile scheitert an einem Linter-Fehler unter warningAsError – `Variable name `h_mono` is not explicitly referenced` (Z.43:5); Probe-Lauf probe2-SSZ-Traversalsegmente/logs/SSZ-Traversalsegmente__TraversalKernelV1.compile.log. Quelle nicht korrigiert. Die byte-verschiedenen Fassungen des Kernels sind in den Gruppen SSZ-TraversalKernel und SSZ-TraversalKernelV1 ausgenommen geführt (Std-Umgebung, Import nicht auflösbar).",
-    "DiscreteLaplacianExact": "Byte-verschiedene Fassung (SHA-256 beginnt 0db6382a76b1) des Moduls `DiscreteLaplacianExact`, das mit der Fassung ffe7067a3a1f in der Gruppe SSZ-Einzelbezug geführt ist. Der flache Modulname ist einmalig vergeben: Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen, und ein Hash-Präfix ist als Lean-Modulname unbrauchbar, weil die Diagnose-Sonde den Namen importiert und ein mit Ziffer beginnender Bezeichner nicht parst (Probe-Lauf probe-SSZ-RadialP0). Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Deklaration",
+     "modul": [
+      "DiscreteLaplacianExact"
+     ],
+     "text": "Definition `dirichletRow` hat einen Taktikblock als Rumpf; dort `push_neg at h` → `push Not at h` (Mathlib-Drift). Der definierte Wert ist unverändert: Die Terme der Fallunterscheidung stehen wörtlich in Vorlage und Fassung, die geänderte Taktik betrifft nur den Beweis einer Nebenbedingung. Geänderte Zeilen in `dirichletRow`, `dirichlet_const_mode_row`, `stencil_const_mode_value`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/traversal-segmente/0db6382a76b1/DiscreteLaplacianExact.lean`."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "DynamicTraversal"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-06, unabhängig geprüft): Geänderte Zeilen in `cardinality_along_valid_history`, `reversible_full_state_involution`; Import `Std` → `Mathlib`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/traversal-segmente/532480f6788c/DynamicTraversal.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "TraversalKernelV1"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-06, unabhängig geprüft): Geänderte Zeilen in `mono_iterate`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/traversal-segmente/643f7519fabc/TraversalKernelV1.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "DiscreteLaplacianExact": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt 0db6382a76b1) des Moduls `DiscreteLaplacianExact`, das mit der Fassung ffe7067a3a1f in der Gruppe SSZ-Einzelbezug gef…“). Repariert (Deklaration); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/traversal-segmente/0db6382a76b1/DiscreteLaplacianExact.lean`.",
+    "DynamicTraversal": "Früher ausgenommen (Liste vom 10.12.2026: „Import nicht auflösbar: `import Std` (Z.1). Die Toolchain v4.35.0-rc4 und die gebauten Bibliothekscaches unter math-verify/.lake/packages enthalten kein Modul `…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/traversal-segmente/532480f6788c/DynamicTraversal.lean`.",
+    "TraversalKernelV1": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an einem Linter-Fehler unter warningAsError – `Variable name `h_mono` is not explicitly referenced` (Z.43:5); Probe-Lauf p…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/traversal-segmente/643f7519fabc/TraversalKernelV1.lean`."
+   }
   },
   {
    "id": "SSZ-TraversalKernel",
@@ -1222,12 +1421,16 @@
     }
    ],
    "module": [],
-   "tore": [],
-   "ausgenommen": {
-    "lean.TraversalKernel": "Import nicht auflösbar: `import Std` (Z.1). Kein Modul `Std` in Toolchain v4.35.0-rc4 und den Bibliothekscaches (nur `Mathlib.Order.Std`); die Datei gehört zu einer Umgebung mit eigener Std-Bibliothek (Verzeichnis `lean/` eines Lake-Projekts) und ist im Replay ohne Lake nicht baubar.",
-    "lean.NegativeControl": "Import nicht auflösbar: `import Std` (Z.1); Negativkontrolle aus derselben Std-Umgebung wie `lean.TraversalKernel`. Da die Zielbibliothek fehlt, ist weder eine Modulführung noch ein belegtes erwartetes Tor-Fehlerbild möglich; Disposition als Ausnahme mit der Std-Fundstelle."
+   "tore": [
+    "lean.NegativeControl"
+   ],
+   "korrekturen": [],
+   "tore_grund": {
+    "lean.NegativeControl": "Negativkontrolle: ein absichtlich falsches `example` (`(1 : Int) % 2 = 0`, `(1 : Nat) + 1 = 1`) darf sich mit `decide` nicht beweisen lassen; die Datei muss rot bleiben. Am 10.12.2026 noch mit der Begründung „Import nicht auflösbar: `import Std`\" ausgeschlossen – unzutreffend: In der Bauumgebung des Replays löst der Import auf, und die Datei scheitert an der vorgesehenen Stelle."
    },
-   "korrekturen": []
+   "fassungen": {
+    "lean.TraversalKernel": "Früher ausgenommen (Liste vom 10.12.2026: „Import nicht auflösbar: `import Std` (Z.1). Kein Modul `Std` in Toolchain v4.35.0-rc4 und den Bibliothekscaches (nur `Mathlib.Order.Std`); die Datei gehört zu e…“). Die Datei besteht unverändert den strikten Lauf."
+   }
   },
   {
    "id": "SSZ-TraversalKernelV1",
@@ -1235,15 +1438,31 @@
    "quellen": [
     {
      "wurzel": "eigen/ssz/traversal/traversal_kernel_v1_20261106"
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TraversalKernelV1",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [],
-   "tore": [],
-   "ausgenommen": {
-    "lean.DynamicTraversal": "Import nicht auflösbar: `import Std` (Z.1); siehe Gruppe SSZ-TraversalKernel. Kein Modul `Std` in Toolchain und Bibliothekscaches; ohne Lake nicht baubar.",
-    "lean.NegativeControl": "Import nicht auflösbar: `import Std` (Z.1); Negativkontrolle derselben Std-Umgebung, siehe SSZ-TraversalKernel."
+   "tore": [
+    "lean.NegativeControl"
+   ],
+   "korrekturen": [
+    {
+     "art": "Beweis",
+     "modul": [
+      "lean.DynamicTraversal"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-06, unabhängig geprüft): Geänderte Zeilen in `cardinality_along_valid_history`, `reversible_full_state_involution`; Import `Std` → `Mathlib`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/DynamicTraversal.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "lean.DynamicTraversal": "Früher ausgenommen (Liste vom 10.12.2026: „Import nicht auflösbar: `import Std` (Z.1); siehe Gruppe SSZ-TraversalKernel. Kein Modul `Std` in Toolchain und Bibliothekscaches; ohne Lake nicht baubar.…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/traversal/traversal_kernel_v1_20261106/lean/DynamicTraversal.lean`."
    },
-   "korrekturen": []
+   "tore_grund": {
+    "lean.NegativeControl": "Negativkontrolle: ein absichtlich falsches `example` (`(1 : Int) % 2 = 0`, `(1 : Nat) + 1 = 1`) darf sich mit `decide` nicht beweisen lassen; die Datei muss rot bleiben. Am 10.12.2026 noch mit der Begründung „Import nicht auflösbar: `import Std`\" ausgeschlossen – unzutreffend: In der Bauumgebung des Replays löst der Import auf, und die Datei scheitert an der vorgesehenen Stelle."
+   }
   },
   {
    "id": "SSZ-NachtragMason",
@@ -1286,11 +1505,11 @@
     "ClaimSnapshot"
    ],
    "tore": [],
-   "ausgenommen": {
-    "formal.E067MasonAlgebra": "Bytegleiche Doppelgabe (SHA-256 beginnt 96fe7a29b3b0) der in dieser Gruppe geführten Fassung `E067MasonAlgebra` aus NACHTRAG_MASON_ZERTIFIKAT_20261124 (vom 24.11.2026 fortgeschrieben); das Replay kann denselben Modulnamen nicht doppelt auf dasselbe Olean-Ziel führen. Der strenge Beleg läuft über die Zertifikats-Fassung dieser Gruppe.",
-    "formal.CheckE067MasonAlgebra": "Bytegleiche Doppelgabe (SHA-256 beginnt f2205587fb14) des in dieser Gruppe geführten Prüfstücks `CheckE067MasonAlgebra` aus NACHTRAG_MASON_ZERTIFIKAT_20261124; Modulname dort belegt."
-   },
-   "korrekturen": []
+   "korrekturen": [],
+   "identisch": {
+    "formal.CheckE067MasonAlgebra": "SSZ-NachtragMason/CheckE067MasonAlgebra",
+    "formal.E067MasonAlgebra": "SSZ-NachtragMason/E067MasonAlgebra"
+   }
   },
   {
    "id": "SSZ-NachtragSagnac",
@@ -1325,12 +1544,12 @@
     "CheckSagnac"
    ],
    "tore": [],
-   "ausgenommen": {
-    "SpectralDiagnostics": "KORREKTURBEDÜRFTIG: Compile scheitert an Linter-Fehlern unter warningAsError – `Variable name `ha` is not explicitly referenced` (Z.26:37) und `Variable name `hb` is not explicitly referenced` (Z.26:50); Probe-Lauf probe2-SSZ-NachtragSagnac/logs/SSZ-NachtragSagnac__SpectralDiagnostics.compile.log. Quelle nicht korrigiert.",
-    "Sylvester3x3": "KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – Z.82:4 `push_neg` has been deprecated, prefer using `push Not` instead (unter warningAsError ein Fehler); die Namensdublette `Mathverify.Sylvester3x3` ist in der Gruppe Mathverify als Modul geführt und dort streng geprüft (byte-verschiedene Sagnac-Fassung); Probe-Lauf probe2-SSZ-NachtragSagnac/logs/SSZ-NachtragSagnac__Sylvester3x3.compile.log. Quelle nicht korrigiert.",
-    "original.E067_LEAN_B_Reduction": "KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – Z.40:76 `Application type mismatch`, Z.40:63 `unsolved goals`; die nachgebesserte Fassung `E067_LEAN_B_Reduction_v2` ist in dieser Gruppe als Modul geführt und streng geprüft (4 Sätze); Probe-Lauf probe2-SSZ-NachtragSagnac/logs/SSZ-NachtragSagnac__original_E067_LEAN_B_Reduction.compile.log. Quelle nicht korrigiert."
-   },
-   "korrekturen": []
+   "korrekturen": [],
+   "vorlagen": {
+    "SpectralDiagnostics": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/SpectralDiagnostics.lean` (Herkunftsliste, SHA-256 des Originals 26c0385e7d18…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "Sylvester3x3": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/Sylvester3x3.lean` (Herkunftsliste, SHA-256 des Originals 43934630b766…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.",
+    "original.E067_LEAN_B_Reduction": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/E067_LEAN_B_Reduction.lean` (Herkunftsliste, SHA-256 des Originals e5dbd272afa6…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen."
+   }
   },
   {
    "id": "SSZ-TransportErg",
@@ -1350,19 +1569,52 @@
     },
     {
      "wurzel": "eigen/ssz/ergaenzungen/transport/b82cbbe03478"
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-TransportErg",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
     "ppn_beta_extraction"
    ],
    "tore": [],
-   "ausgenommen": {
-    "SagnacFormal": "KORREKTURBEDÜRFTIG: Compile scheitert an Syntaxfehlern – Z.17:0 `unexpected identifier; expected command` (das Kommando `environment` existiert in Lean 4 nicht), danach `unknown namespace `Mathverify`` (Z.19) und `Function expected` (Z.31); Probe-Lauf probe2-SSZ-TransportErg/logs/SSZ-TransportErg__SagnacFormal.compile.log. Quelle nicht korrigiert.",
-    "a0_s5_b_nicht_kovariant": "KORREKTURBEDÜRFTIG: Compile scheitert an Linter-Fehlern unter warningAsError – `Variable name `hq1` is not explicitly referenced` (Z.32:5), `Variable name `hc` is not explicitly referenced` (Z.107:5); Probe-Lauf probe2-SSZ-TransportErg/logs. Quelle nicht korrigiert.",
-    "kink_nullmode": "KORREKTURBEDÜRFTIG: Compile scheitert an Linter-Fehlern unter warningAsError – `Variable name `g` is not explicitly referenced` und `Variable name `u` is not explicitly referenced` (je Z.59); Probe-Lauf probe2-SSZ-TransportErg/logs. Quelle nicht korrigiert.",
-    "t14_underdetermination": "KORREKTURBEDÜRFTIG: Compile scheitert an einem Linter-Fehler unter warningAsError – `Variable name `hP` is not explicitly referenced` (Z.32:40); Probe-Lauf probe2-SSZ-TransportErg/logs. Quelle nicht korrigiert."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Beweis",
+     "modul": [
+      "SagnacFormal"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`, `sagnac_full_holonomy`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/2b102047e8f6/SagnacFormal.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "a0_s5_b_nicht_kovariant"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `hF_anti_on_pos`, `pow_pos_of_one_lt`; 2 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/4f6f28b13a2a/a0_s5_b_nicht_kovariant.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "kink_nullmode"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `kink_energy_translation_invariant`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/8ef5005a0f04/kink_nullmode.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "t14_underdetermination"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-02, unabhängig geprüft): Geänderte Zeilen in `radial`; 1 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/transport/b82cbbe03478/t14_underdetermination.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "SagnacFormal": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Syntaxfehlern – Z.17:0 `unexpected identifier; expected command` (das Kommando `environment` existiert in Lean 4 nicht)…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/transport/2b102047e8f6/SagnacFormal.lean`.",
+    "a0_s5_b_nicht_kovariant": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Linter-Fehlern unter warningAsError – `Variable name `hq1` is not explicitly referenced` (Z.32:5), `Variable name `hc` …“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/transport/4f6f28b13a2a/a0_s5_b_nicht_kovariant.lean`.",
+    "kink_nullmode": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Linter-Fehlern unter warningAsError – `Variable name `g` is not explicitly referenced` und `Variable name `u` is not ex…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/transport/8ef5005a0f04/kink_nullmode.lean`.",
+    "t14_underdetermination": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an einem Linter-Fehler unter warningAsError – `Variable name `hP` is not explicitly referenced` (Z.32:40); Probe-Lauf prob…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/transport/b82cbbe03478/t14_underdetermination.lean`."
+   }
   },
   {
    "id": "SSZ-Identifizierbarkeit",
@@ -1428,6 +1680,10 @@
       "eigen/ssz/ergaenzungen/identifizierbarkeit/e793a7e9b0bc",
       "eigen/ssz/ergaenzungen/identifizierbarkeit/f420d90eb8da"
      ]
+    },
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit",
+     "hinweis": "reparierte Fassungen vom 11.12.2026 (Überschreiben der früheren Quelle)"
     }
    ],
    "module": [
@@ -1439,18 +1695,68 @@
     "nogo_axiom_check"
    ],
    "tore": [],
-   "ausgenommen": {
-    "dn_closure": "KORREKTURBEDÜRFTIG: Compile scheitert an Linter-Fehler unter warningAsError (`Variable name `hr` is not explicitly referenced`, Z.40:36) und Mathlib-Drift (`ext did not consume the patterns `v1` and `v2``, Z.90:9); Probe-Lauf probe2-SSZ-Identifizierbarkeit/logs/SSZ-Identifizierbarkeit__dn_closure.compile.log. Quelle nicht korrigiert.",
-    "chain_v2": "KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `ext did not consume the patterns `v1` and `v2`` (Z.109:9 und Z.125:9); Probe-Lauf probe2-SSZ-Identifizierbarkeit/logs/SSZ-Identifizierbarkeit__chain_v2.compile.log. Quelle nicht korrigiert.",
-    "nogo_stack": "Import eines ausgenommenen Moduls: Z.-Quelle importiert `dn_closure` (dort: KORREKTURBEDÜRFTIG, Linter/Mathlib-Drift) und `rank2_main` (Modul); ohne gebautes Olean von dn_closure ist die Datei nicht kompilierbar und folgt dessen Disposition. Quelle nicht korrigiert.",
-    "axiom_check": "Import eines ausgenommenen Moduls: importiert `chain_v2` (dort: KORREKTURBEDÜRFTIG, Mathlib-Drift); ohne gebautes Olean nicht kompilierbar, folgt dessen Disposition. Quelle nicht korrigiert.",
-    "axiom_check_nogo": "Import eines ausgenommenen Moduls: importiert `nogo_stack` (dort: Import des ausgenommenen dn_closure); ohne gebautes Olean nicht kompilierbar, folgt dessen Disposition. Quelle nicht korrigiert.",
-    "probe1": "KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `Unknown constant Real.hasDerivAt_exp` (Z.3:8) und `Unknown identifier hasDerivAt_inv` (Z.5:8); Probe-Lauf probe2-SSZ-Identifizierbarkeit/logs/SSZ-Identifizierbarkeit__probe1.compile.log. Quelle nicht korrigiert.",
-    "probe2": "KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `Unknown constant HasDerivAt.inv` (Z.8:8); Probe-Lauf probe2-SSZ-Identifizierbarkeit/logs/SSZ-Identifizierbarkeit__probe2.compile.log. Quelle nicht korrigiert.",
-    "probe3": "KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `Unknown identifier hasDerivAt_inv'` (Z.7:8); Probe-Lauf probe2-SSZ-Identifizierbarkeit/logs/SSZ-Identifizierbarkeit__probe3.compile.log. Quelle nicht korrigiert.",
-    "e9cadbc84612.axiom_check": "Byte-verschiedene Fassung (SHA-256 beginnt e9cadbc84612; Referenz ist b310b8524994, die selbst ausgenommen ist) des Prüfstücks `axiom_check`. Keine der beiden Fassungen ist geführt: der flache Modulname `axiom_check` wird an keine Fassung gebunden, weil die Referenz-Fassung das ausgenommene Modul `chain_v2` importiert; Module mit gleichem Namen würden dasselbe Olean-Ziel doppelt belegen. Ohne Dossier ist keine kanonische Auswahl der Fassungen belegt."
-   },
-   "korrekturen": []
+   "korrekturen": [
+    {
+     "art": "Beweis",
+     "modul": [
+      "chain_v2"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `fderiv_D`, `fderiv_N`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "dn_closure"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `cN`, `detDN`, `fderiv_D`, `fderiv_N`; 2 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/107cd7d527d4/dn_closure.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "e9cadbc84612.axiom_check"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`; Import `dn_closure` → `chain_v2`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/e9cadbc84612/axiom_check.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "nogo_stack"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `donly_row_shape`, `fderiv_gofu`, `nogo_twoChannel_proportional`; 2 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/4729d786aead/nogo_stack.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "probe1"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in <Dateikopf>; Importe: weg , neu `Mathlib.Analysis.Calculus.Deriv.Inv`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/0ede83fedc94/probe1.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "probe2"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in <Dateikopf>; Importe: weg , neu `Mathlib.Analysis.Calculus.Deriv.Inv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/e793a7e9b0bc/probe2.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "probe3"
+     ],
+     "text": "Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-01, unabhängig geprüft): Geänderte Zeilen in `<Dateikopf>`; Importe: weg , neu `Mathlib.Analysis.Calculus.Deriv.Inv`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz/ergaenzungen/identifizierbarkeit/b3c61017e818/probe3.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich)."
+    }
+   ],
+   "fassungen": {
+    "axiom_check": "Früher ausgenommen (Liste vom 10.12.2026: „Import eines ausgenommenen Moduls: importiert `chain_v2` (dort: KORREKTURBEDÜRFTIG, Mathlib-Drift); ohne gebautes Olean nicht kompilierbar, folgt dessen Disposi…“). Die Datei besteht unverändert den strikten Lauf.",
+    "axiom_check_nogo": "Früher ausgenommen (Liste vom 10.12.2026: „Import eines ausgenommenen Moduls: importiert `nogo_stack` (dort: Import des ausgenommenen dn_closure); ohne gebautes Olean nicht kompilierbar, folgt dessen Dis…“). Die Datei besteht unverändert den strikten Lauf.",
+    "chain_v2": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `ext did not consume the patterns `v1` and `v2`` (Z.109:9 und Z.125:9); Probe-Lauf probe2-SSZ-Identifiz…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean`.",
+    "dn_closure": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Linter-Fehler unter warningAsError (`Variable name `hr` is not explicitly referenced`, Z.40:36) und Mathlib-Drift (`ext…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/identifizierbarkeit/107cd7d527d4/dn_closure.lean`.",
+    "e9cadbc84612.axiom_check": "Früher ausgenommen (Liste vom 10.12.2026: „Byte-verschiedene Fassung (SHA-256 beginnt e9cadbc84612; Referenz ist b310b8524994, die selbst ausgenommen ist) des Prüfstücks `axiom_check`. Keine der beiden F…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/identifizierbarkeit/e9cadbc84612/axiom_check.lean`.",
+    "nogo_stack": "Früher ausgenommen (Liste vom 10.12.2026: „Import eines ausgenommenen Moduls: Z.-Quelle importiert `dn_closure` (dort: KORREKTURBEDÜRFTIG, Linter/Mathlib-Drift) und `rank2_main` (Modul); ohne gebautes Ol…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/identifizierbarkeit/4729d786aead/nogo_stack.lean`.",
+    "probe1": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `Unknown constant Real.hasDerivAt_exp` (Z.3:8) und `Unknown identifier hasDerivAt_inv` (Z.5:8); Probe-L…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/identifizierbarkeit/0ede83fedc94/probe1.lean`.",
+    "probe2": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `Unknown constant HasDerivAt.inv` (Z.8:8); Probe-Lauf probe2-SSZ-Identifizierbarkeit/logs/SSZ-Identifiz…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/identifizierbarkeit/e793a7e9b0bc/probe2.lean`.",
+    "probe3": "Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – `Unknown identifier hasDerivAt_inv'` (Z.7:8); Probe-Lauf probe2-SSZ-Identifizierbarkeit/logs/SSZ-Identi…“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/identifizierbarkeit/b3c61017e818/probe3.lean`."
+   }
   },
   {
    "id": "SSZ-AbnahmeNegativ",
@@ -1515,7 +1821,6 @@
     "RejectSorry": "Abnahme-Prüfstück der Fehlkette: `#audit_decl indirect` (Z.3) erwartet, dass die verdorbene Kette aussortiert wird. Im strengen Lauf rot (Import der nicht gebauten Negativkette); das Scheitern ist beabsichtigt.",
     "RejectOracle": "Abnahme-Prüfstück der Fehlkette: `#audit_decl oracleUse` (Z.3) erwartet die Rötung der Axiom-Schmuggel-Kette. Im strengen Lauf rot (Import der nicht gebauten Negativkette); das Scheitern ist beabsichtigt."
    },
-   "ausgenommen": {},
    "korrekturen": []
   },
   {
@@ -1541,40 +1846,50 @@
     "NamedAxiomReadback"
    ],
    "tore": [],
-   "ausgenommen": {
-    "6eb6796203e3.KernelIndependenceFixture": "MIT_AXIOMDEKLARATION: erklärt ein eigenes `axiom`. Deklarierte Axiome sind im strikten Replay verboten; die Fixture ist ein Prüfaufbau, kein Beweis.",
-    "074f75565a3f.E067_LEAN_A_Cone": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067_LEAN_A_Cone` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.E067_LEAN_A_Cone` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "09fbfd5b63f9.SszP0Isotropic": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Isotropic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszP0Isotropic` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "0f3a27ce5f38.SszItem9Unterbestimmung": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszItem9Unterbestimmung` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszItem9Unterbestimmung` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "0f6764c78318.OperatorEquiv": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.OperatorEquiv` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.OperatorEquiv` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "128518df8d39.SszFinal": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszFinal` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "190ef21b069a.ConstraintElim": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.ConstraintElim` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.ConstraintElim` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "276b86ca6f86.SszP0Isotropic": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Isotropic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszP0Isotropic` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "2a2d577ceab8.SagnacFormal": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SagnacFormal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SagnacFormal` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "2a83f22469cd.E067A2Kinetic": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067A2Kinetic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.E067A2Kinetic` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "4225ba7dcb8e.Sylvester3x3": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.Sylvester3x3` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.Sylvester3x3` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "4eb08160462d.SszP0Metrics": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Metrics` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszP0Metrics` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "4f995d1ad7f5.SszFinal": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszFinal` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "571117dfe413.LyapunovEntriesHminus": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.LyapunovEntriesHminus` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.LyapunovEntriesHminus` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "57bab3d373c9.SszP0Metrics": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Metrics` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszP0Metrics` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "5f0d2b977204.SSZKineticPos": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SSZKineticPos` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SSZKineticPos` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "6382bb154b91.SszFinal2": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal2` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszFinal2` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "6ea1506103f3.EnergyConservation": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.EnergyConservation` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.EnergyConservation` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "7a2d7b337b18.E067_LEAN_A_Cone": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067_LEAN_A_Cone` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.E067_LEAN_A_Cone` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "7a41979af709.OperatorEquiv": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.OperatorEquiv` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.OperatorEquiv` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "81126719cd10.EnergyConservation": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.EnergyConservation` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.EnergyConservation` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "888725dd8d67.SagnacFormal": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SagnacFormal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SagnacFormal` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "88940bcdfcfe.MasonResolvent": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.MasonResolvent` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.MasonResolvent` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "90ce5e5fff51.Sylvester3x3": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.Sylvester3x3` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.Sylvester3x3` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "bdeab0cbf02a.SszItem9Unterbestimmung": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszItem9Unterbestimmung` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszItem9Unterbestimmung` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "c5fe03d56711.MasonResolvent": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.MasonResolvent` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.MasonResolvent` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "d827c8921387.ConstraintElim": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.ConstraintElim` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.ConstraintElim` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "e39d8bf785ff.LyapunovEntriesHminus": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.LyapunovEntriesHminus` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.LyapunovEntriesHminus` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "ea0d669bf91c.SSZKineticPos": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SSZKineticPos` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SSZKineticPos` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "f8bb1baefd88.E067A2Kinetic": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067A2Kinetic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.E067A2Kinetic` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt.",
-    "fc99370ca07c.SszFinal2": "Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal2` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der Prüfungskontext läuft im Replay über das geführte Modul `Mathverify.SszFinal2` selbst (Volldiagnose und Nanoda); die Sonde wird nicht geführt."
+   "korrekturen": [],
+   "fassungen": {
+    "074f75565a3f.E067_LEAN_A_Cone": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067_LEAN_A_Cone` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bew…“). Die Datei besteht unverändert den strikten Lauf.",
+    "09fbfd5b63f9.SszP0Isotropic": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Isotropic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bewei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "0f3a27ce5f38.SszItem9Unterbestimmung": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszItem9Unterbestimmung` und prüft dessen Sätze/Signaturen zur Laufzeit; k…“). Die Datei besteht unverändert den strikten Lauf.",
+    "0f6764c78318.OperatorEquiv": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.OperatorEquiv` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis…“). Die Datei besteht unverändert den strikten Lauf.",
+    "128518df8d39.SszFinal": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der…“). Die Datei besteht unverändert den strikten Lauf.",
+    "190ef21b069a.ConstraintElim": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.ConstraintElim` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bewei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "276b86ca6f86.SszP0Isotropic": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Isotropic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bewei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "2a2d577ceab8.SagnacFormal": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SagnacFormal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis.…“). Die Datei besteht unverändert den strikten Lauf.",
+    "2a83f22469cd.E067A2Kinetic": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067A2Kinetic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis…“). Die Datei besteht unverändert den strikten Lauf.",
+    "4225ba7dcb8e.Sylvester3x3": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.Sylvester3x3` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis.…“). Die Datei besteht unverändert den strikten Lauf.",
+    "4eb08160462d.SszP0Metrics": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Metrics` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis.…“). Die Datei besteht unverändert den strikten Lauf.",
+    "4f995d1ad7f5.SszFinal": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. Der…“). Die Datei besteht unverändert den strikten Lauf.",
+    "571117dfe413.LyapunovEntriesHminus": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.LyapunovEntriesHminus` und prüft dessen Sätze/Signaturen zur Laufzeit; kei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "57bab3d373c9.SszP0Metrics": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszP0Metrics` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis.…“). Die Datei besteht unverändert den strikten Lauf.",
+    "5f0d2b977204.SSZKineticPos": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SSZKineticPos` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis…“). Die Datei besteht unverändert den strikten Lauf.",
+    "6382bb154b91.SszFinal2": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal2` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. De…“). Die Datei besteht unverändert den strikten Lauf.",
+    "6ea1506103f3.EnergyConservation": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.EnergyConservation` und prüft dessen Sätze/Signaturen zur Laufzeit; kein B…“). Die Datei besteht unverändert den strikten Lauf.",
+    "7a2d7b337b18.E067_LEAN_A_Cone": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067_LEAN_A_Cone` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bew…“). Die Datei besteht unverändert den strikten Lauf.",
+    "7a41979af709.OperatorEquiv": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.OperatorEquiv` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis…“). Die Datei besteht unverändert den strikten Lauf.",
+    "81126719cd10.EnergyConservation": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.EnergyConservation` und prüft dessen Sätze/Signaturen zur Laufzeit; kein B…“). Die Datei besteht unverändert den strikten Lauf.",
+    "888725dd8d67.SagnacFormal": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SagnacFormal` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis.…“). Die Datei besteht unverändert den strikten Lauf.",
+    "88940bcdfcfe.MasonResolvent": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.MasonResolvent` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bewei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "90ce5e5fff51.Sylvester3x3": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.Sylvester3x3` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis.…“). Die Datei besteht unverändert den strikten Lauf.",
+    "bdeab0cbf02a.SszItem9Unterbestimmung": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszItem9Unterbestimmung` und prüft dessen Sätze/Signaturen zur Laufzeit; k…“). Die Datei besteht unverändert den strikten Lauf.",
+    "c5fe03d56711.MasonResolvent": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.MasonResolvent` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bewei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "d827c8921387.ConstraintElim": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.ConstraintElim` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Bewei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "e39d8bf785ff.LyapunovEntriesHminus": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.LyapunovEntriesHminus` und prüft dessen Sätze/Signaturen zur Laufzeit; kei…“). Die Datei besteht unverändert den strikten Lauf.",
+    "ea0d669bf91c.SSZKineticPos": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SSZKineticPos` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis…“). Die Datei besteht unverändert den strikten Lauf.",
+    "f8bb1baefd88.E067A2Kinetic": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.E067A2Kinetic` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis…“). Die Datei besteht unverändert den strikten Lauf.",
+    "fc99370ca07c.SszFinal2": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfskript (Sonde mit Laufzeit-Elaboration) ohne eigene Sätze: importiert `Mathverify.SszFinal2` und prüft dessen Sätze/Signaturen zur Laufzeit; kein Beweis. De…“). Die Datei besteht unverändert den strikten Lauf."
    },
-   "korrekturen": []
+   "kontrollen": {
+    "6eb6796203e3.KernelIndependenceFixture": {
+     "erwartet": {
+      "KernelIndependenceFixture.publicIdentity": [],
+      "KernelIndependenceFixture.tainted": [
+       "KernelIndependenceFixture.contamination"
+      ]
+     },
+     "grund": "Prüfaufbau der Axiomprüfung: `publicIdentity` trägt kein Axiom, `tainted` hängt am deklarierten `contamination : False`. Maßgebend sind die vollen Namen aus der Volldiagnose (je Satz die Axiombasis); die `#print axioms`-Zeilen des Compile-Protokolls müssen nach Auflösung der Kurznamen dasselbe zeigen. Der Lauf prüft genau dieses Ergebnis; ein Beweis ist die Datei nicht."
+    }
+   }
   },
   {
    "id": "SSZ-PortalHistorisch",
@@ -1594,12 +1909,12 @@
     "RegularArealCenterNoGo"
    ],
    "tore": [],
-   "ausgenommen": {
-    "10cca1b0b9dc.Check": "Prüfstück (Axiom-Gate, Importe HermiteBridgeExact/RegularArealCenterNoGo/SSZCanonicalModel). Der flache Name `Check` ist im Replay durch das Prüfstück der SSZ-Portal-Gruppe belegt; ein Hash-Präfix ist als Lean-Modulname unbrauchbar (Diagnose-Sonde parst Ziffern-Bezeichner nicht, Probe-Lauf probe-SSZ-RadialP0). Byte-verschieden zu d5227e195889 und b78ee50a52cd.",
-    "d5227e195889.Check": "Prüfstück, byte-verschieden zu 10cca1b0b9dc; siehe dort: Modulname `Check` belegt, Hash-Präfix als Identifier unbrauchbar.",
-    "b78ee50a52cd.Check": "Prüfstück (Importe ResearchClaimRegistry/SSZCanonicalRegularity), byte-verschieden zu den übrigen zwei Fassungen; siehe dort: Modulname `Check` belegt, Hash-Präfix als Identifier unbrauchbar."
-   },
-   "korrekturen": []
+   "korrekturen": [],
+   "fassungen": {
+    "10cca1b0b9dc.Check": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfstück (Axiom-Gate, Importe HermiteBridgeExact/RegularArealCenterNoGo/SSZCanonicalModel). Der flache Name `Check` ist im Replay durch das Prüfstück der SSZ-P…“). Die Datei besteht unverändert den strikten Lauf.",
+    "b78ee50a52cd.Check": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfstück (Importe ResearchClaimRegistry/SSZCanonicalRegularity), byte-verschieden zu den übrigen zwei Fassungen; siehe dort: Modulname `Check` belegt, Hash-Prä…“). Die Datei besteht unverändert den strikten Lauf.",
+    "d5227e195889.Check": "Früher ausgenommen (Liste vom 10.12.2026: „Prüfstück, byte-verschieden zu 10cca1b0b9dc; siehe dort: Modulname `Check` belegt, Hash-Präfix als Identifier unbrauchbar.…“). Die Datei besteht unverändert den strikten Lauf."
+   }
   },
   {
    "id": "Mathverify-SondeArbeitsbestand",
@@ -1614,10 +1929,10 @@
    ],
    "module": [],
    "tore": [],
-   "ausgenommen": {
-    "Probe": "Prüfskript (Sonde, nur `#check` und ein `example`, kein benannter Satz und kein Beweis). KORREKTURBEDÜRFTIG: Compile scheitert an Mathlib-Drift – Z.3 `#check @conj` und Z.4 `#check (Complex.conj)` melden `unknown identifier conj` bzw. `unknown constant Complex.conj`, Z.5 `example : (0:ℂ) = conj (0:ℂ)` scheitert mit Folgefehlern und `unsolved goals` (Probe-Lauf probe2-Mathverify-SondeArbeitsbestand/logs/Mathverify-SondeArbeitsbestand__Probe.compile.log). Quelle nicht korrigiert."
-   },
-   "korrekturen": []
+   "korrekturen": [],
+   "vorlagen": {
+    "Probe": "Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/Probe.lean` (Herkunftsliste, SHA-256 des Originals 750e9bd70530…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen."
+   }
   }
  ]
 }

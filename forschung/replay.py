@@ -29,7 +29,8 @@ Rollen neben module/tore/ausgenommen (je Gruppe, alle mit Angabe in der Liste):
   vorlagen   {Name: Text}    Original einer dokumentierten Korrektur: per Herkunftsliste (sha256_original) an die korrigierte,
                              streng gepruefte Fassung gebunden.
   kontrollen {Name: {erwartet: {Satz: [Axiome]}, grund: Text}}   Pruefaufbau mit eigener Axiomdeklaration: Compile und
-                             Volldiagnose muessen genau die erwartete Axiombasis je Abfrage zeigen (KONTROLLE_BESTANDEN).
+                             Volldiagnose muessen genau die erwartete Axiombasis je Satz zeigen (volle Namen; die Kurznamen der
+                             `#print axioms`-Zeilen werden an den deklarierten Axiomen aufgeloest) (KONTROLLE_BESTANDEN).
 `#print axioms` zaehlt nur ausserhalb von Kommentaren (ohne_kommentare). Teilen sich mehrere Zeilen ein Bauziel
 (Bauverzeichnis und Name), darf ihn kein anderes Modul importieren, und diese Zeilen laufen nacheinander
 (namensgleichheiten): sonst erhielten Importe je nach Laufreihenfolge eine fremde Fassung.
@@ -470,11 +471,16 @@ def main():
         if rolle == 'kontrolle':
             audit_log, sonde = out / 'logs' / f'{kennung}.audit.log', out / 'sonden' / f'{kennung}.lean'
             ok, saetze, axiome = diagnostizieren(modul, audit_log, sonde)
+            # `#print axioms` druckt ein Axiom mit kurzem Namen, wenn sein Namensraum offen ist; erwartet sind volle Namen.
+            # Die Volldiagnose fuehrt je Satz die volle Axiombasis; auch sie muss der Erwartung genau entsprechen.
+            vollauf = lambda a: next((d for d in axiome if d.endswith('.' + a)), a)
             erwartet = {n: sorted(a) for n, a in zeile['ziel']['erwartet'].items()}
-            gedruckt = {n: a for n, a in aufgeloest(log.read_text(encoding='utf-8', errors='replace'))}
+            gedruckt = {n: sorted(vollauf(a) for a in liste_) for n, liste_ in aufgeloest(log.read_text(encoding='utf-8', errors='replace'))}
+            kernel = {s['name']: sorted(s['axioms']) for s in saetze}
             frei = sorted(set(axiome) - erlaubt - {a for w in erwartet.values() for a in w})
-            row.update(audit_log_sha256=sha(audit_log.read_bytes()), deklarierte_axiome=axiome, abfrage_axiome=gedruckt)
-            if code != 0 or not ok or frei or gedruckt != erwartet:
+            row.update(audit_log_sha256=sha(audit_log.read_bytes()), deklarierte_axiome=axiome, abfrage_axiome=gedruckt,
+                       kernel_abfragen=kernel)
+            if code != 0 or not ok or frei or gedruckt != erwartet or kernel != erwartet:
                 return row | {'status': 'KONTROLLE_ABGELEHNT', 'freie_axiome': frei}
             return row | {'status': 'KONTROLLE_BESTANDEN', 'theoreme': len(saetze)}
         if code != 0 or not olean.is_file():
@@ -636,8 +642,9 @@ def main():
             for s in json.loads((out / 'typen' / f"{kennung(r['id'])}.json").read_text(encoding='utf-8')):
                 bekannt[s['name']] = sorted(s['axioms'])
     for r in rows:
-        if r['status'] in ERLAUBT and 'abfrage_axiome' in r:
+        if r['status'] in ERLAUBT and 'abfrage_axiome' in r and r['rolle'] != 'kontrolle':
             # Jede Abfrage muss vom Kernel aufgeloest worden sein und dieselbe Axiombasis zeigen wie die Volldiagnose
+            # (ein Pruefaufbau hat keine Typdatei; seine Abfragen sind beim Pruefen gegen die Erwartung geprueft worden)
             falsch = sorted(n for n, a in r['abfrage_axiome'].items() if bekannt.get(n) != sorted(a))
             if len(r['abfrage_axiome']) != r['abfragen'] or falsch or len(r['deklarationen']) + len(r['fremdabfragen']) != r['abfragen']:
                 r.update(status='AXIOMABFRAGE_UNBEKANNT', unbekannte_abfragen=falsch)
