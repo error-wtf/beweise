@@ -1,6 +1,6 @@
 # Blocker
 
-Stand 2026-12-11T07:18:09Z.
+Stand 2026-12-11T10:48:58Z.
 
 | ID | Was | Warum blockiert | Wer kann lösen | Zustand |
 |---|---|---|---|---|
@@ -15,3 +15,6 @@ Stand 2026-12-11T07:18:09Z.
 | BL-09 | Release-Tor auf dem GitHub-Runner rot seit dem Push am Abend (drei Teilprüfungen setzen örtliche Forschungsbestände voraus: Berechtigungs-Vorprüfung, Zitatnachprüfung, Originalregister, Toolchain-Hashes) | Das Tor war nur auf dem Rechner mit Beständen geprüft worden | ZCode | **behoben** am 10.12.2026, 20:41 UTC: Commit `09ec756` veröffentlicht; das Release-Tor ist auf dem Runner auf beiden Zweigen grün (Lauf 48642668924 auf `main`, 48642663122 auf dem Forschungszweig). Die Nachstellung in einem frischen Klon ohne Heimatverzeichnis besteht mit 21 von 22 Teilprüfungen und nennt jeden übergangenen Teil |
 | BL-10 | Schritt „Gegenproben“ des Release-Tor-Workflows auf dem Runner rot für `433881e` (drei Fälle von `tests/test_check_modes.py` setzen örtliche Bestände voraus; das Tor selbst besteht) | Push ohne Nachstellung im Klon ohne Heimatverzeichnis – die Festlegung von 20:40 UTC wurde nicht eingehalten | ZCode | **behoben** am 10.12.2026, 22:02 UTC: Commit `8c1e12c` (22:00:27 UTC auf beide Zweige gepusht); der Release-Tor-Workflow ist auf dem Runner grün auf `main` (Lauf 48657654653, beendet 22:01:37 UTC) und auf dem Forschungszweig (Lauf 48657650464, beendet 22:02:00 UTC). Vor dem Push bestand die Nachstellung des Commits ohne Heimatverzeichnis (Tor 21 von 22 Teilprüfungen, 84 Gegenproben) |
 | BL-11 | Nutzungslimit des Modellanbieters: sechs Arbeiter am 11.12.2026 zwischen 00:58:56 und 01:00:24 UTC gestoppt (Gegenprüfungen T06 und T07, Dossier-Korrektur T09, Pilotteile D016 und D069, Erweiterungsgruppe A); „Your limit will reset at 2026-12-11 11:19:13“ (Zeitangabe des Anbieters) | Kontingent des 5-Stunden-Fensters erschöpft | Anbieter (Reset); ZCode (Fortsetzung) | offen; Zwischenstände lokal gesichert (STATE.json, laufende_arbeiter), nichts geprüft oder veröffentlicht; siehe LIM-01 |
+| BL-12 | Kein Übergabedokument von Codex (HANDOVER_ZCODE_AFTER_CODEX, CODEX_REPAIR_REPORT fehlen); Codex’ letzte Schreibzugriffe 08:39–09:05 UTC | Tokenbudget von Codex erschöpft | ZCode (arbeitet aus den vorhandenen Dateien) | umgangen am 11.12.2026: Bestand gesichert (10:22 UTC, 152 Codex-Dateien mit Prüfsummen), Koordinationsjournal angelegt (10:27:50 UTC), Stand für Codex beschrieben |
+| BL-13 | Platte `/home/error` zu 99 % belegt (1,7 TB von 1,8 TB belegt, 18 GB frei; gemessen 10:32:55 UTC) | Neue Mathlib-Bauten und große Exporte sind nicht möglich | Lino Casu (Platz schaffen) | offen; bestehende Bauausgaben (Lauf 13, Lauf 14) werden weiter benutzt |
+| BL-14 | Beabsichtigtes Modell M1 nicht abgenommen: Codex’ Grundlage `M1Grund.lean` kompiliert nicht (Zeile 58: `HasCompactSupport.mul_right`) | Vorarbeit fehlt; keine unabhängige Prüfung | ZCode | offen; eigener Entwurf und Gegenprüfung sind der nächste P0-Schritt |
