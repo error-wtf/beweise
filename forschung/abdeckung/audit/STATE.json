@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-10T23:07:31Z",
+ "stand": "2026-12-11T07:18:09Z",
  "auftrag": "/home/error/Dokumente/SSZ_ZCODE_FULL_MASTERPROMPT_2026-12-10.txt (sha256 6e365af4826b97c45509c6e6c7e1153e08cf0bcb74b32ca42cfbc5356e51c25e) und /home/error/Dokumente/SSZ_PROOF.txt (sha256 e3a76e7af9fdb6b3a96fb23668daa7d4a245655de49877587e426977b9962513)",
- "phase": "Phase 2 (Coverage-Audit: 22 Einheiten auditiert, 21 gegengeprüft; Lauf 12 archiviert: 40 Gruppen, 267 gezählte Module, 3165 Theoreme, 0 fehlgeschlagen; AUS-01 in Arbeit: 39 Fassungen mit echten Fehlern, 14 repariert, 2 Befunde mit falschen Aussagen, 21 in drei Aufträgen; Dossiers T01, T02, T04 geprüft, T03 geschrieben, nicht im Repo (Axiomzeilen fehlen), T05/T08 ungeprüft, T06/T07/T09 ohne Text; Erweiterung: Gruppen B und C fertig, A läuft; veröffentlicht ist 8c1e12c, CI auf beiden Zweigen grün)",
+ "phase": "Phase 2 (Lauf 13 archiviert und lokal committet: keine ausgenommene Datei mehr, 40 Gruppen, 267 gezählte Module, 3165 Theoreme, 83 Fassungszeilen, 0 fehlgeschlagen; Veröffentlichung läuft. Coverage-Audit: 23 Einheiten auditiert und gegengeprüft, 28 offen. Dossiers: T01, T02, T04 geprüft und veröffentlicht; T03, T05, T08 korrigiert, nicht veröffentlicht; T06 mit ungeprüftem Widerlegungsbefund, T07 geschrieben, T09 in Korrektur – Gegenprüfungen offen. TEILE-01 (Lean-Datei je Teil) aufgenommen, zwei Pilotteile angefangen. Erweiterung: Gruppen B und C fertig, A angefangen. Sechs Arbeiter am Nutzungslimit gestoppt.)",
  "phase_titel": "Bestandsaufnahme und Baseline (read-only)",
  "abschlusskriterien": {
   "A_Audit": "OFFEN",
@@ -9,14 +9,14 @@
  },
  "git": {
   "zweig_lokal": "research/prime-inversion-traversal",
-  "kopf_lokal": "8c1e12c veröffentlicht (22:00:27 UTC, main und Forschungszweig); Release-Tor-Workflow auf dem Runner grün (beendet 22:01:37 und 22:02:00 UTC); strikte Replay-Läufe aus dem Klon mit Erfolg beendet: main 48657654567 (22:41:21 UTC), Forschungszweig 48657650452 (22:55:12 UTC). Nicht veröffentlicht: Lauf 12 (Quittung, Rohbelege, Doku), D043/D049, Dossier T03, Korrekturen an Gegenproben",
-  "origin_main": "8c1e12ce5e1675c39811ec4abc01f967776fc2d9",
-  "origin_research": "8c1e12ce5e1675c39811ec4abc01f967776fc2d9",
-  "ungesicherte_aenderungen": "Arbeitsbaum vor dem nächsten Snapshot: module.json mit 40 Gruppen, forschung/replay.py gehärtet, tests/test_replay_quelltext.py; dazu Dossierdateien T03 und Auditdateien D043/D049 laufender Arbeiter",
+  "kopf_lokal": "f03de60 lokal im Hauptbaum (Arbeitszweig aus-105: 8245b4d Integration, ehemals 5b896c5 mit berichtigter Urheberangabe; f03de60 Lauf 13); nicht veröffentlicht. Veröffentlicht ist e52942b (10.12.2026, 23:32 UTC, beide Zweige; CI grün: Replay aus dem Klon main 00:15:25 UTC, Forschungszweig 00:24:11 UTC am 11.12.). Release-Tor auf diesem Rechner rot (USR-03, offen beim Nutzer).",
+  "origin_main": "e52942bd5eda1e85b75197982e1f04e4215fa16d",
+  "origin_research": "e52942bd5eda1e85b75197982e1f04e4215fa16d",
+  "ungesicherte_aenderungen": "Arbeitsbaum: nicht im Commit und nicht veröffentlicht sind (a) forschung/teile/ (Pilotteile D016_V17 leer, D069_V18 mit zwei angefangenen, nicht kompilierten Dateien), (b) Dossiers T03, T06, T07, T09 und die korrigierten Dossiers T05, T08 mit ihren Beweisversuchen und Gegenprüfungsprotokollen (T03, T05, T08, T09), (c) das Journal selbst bis zum nächsten Commit.",
   "hinweis": "Snapshot-Commits entstehen im sauberen Checkout (Erzeuger, 21 Gegenproben, Torkontrollen, Tests, gitleaks, Manifest); seit 2026-12-10T21:56Z zusätzlich mit Runner-Nachstellung des fertigen Commits (tools/simulate_runner.sh)."
  },
  "replay": {
-  "status": "ABGESCHLOSSEN (Lauf 12, 2026-12-10T22:11:04Z–22:44:48Z)",
+  "status": "ABGESCHLOSSEN (Lauf 13, 2026-12-11T00:13:31Z–2026-12-11T00:42:32Z)",
   "zahlen": {
    "gruppen": 34,
    "module": 267,
@@ -25,9 +25,15 @@
    "nanoda": 2974,
    "quelldatei_saetze": 1539,
    "basis": 4,
-   "tore": 10
+   "tore": 13,
+   "fassungen": 83,
+   "identisch": 2,
+   "vorlagen": 20,
+   "kontrollen": 1,
+   "ausgenommen": 0
   },
   "tore": [
+   "Mathverify/Mathverify.GoalTest",
    "SSZ-AbnahmeNegativ/DirtyBase",
    "SSZ-AbnahmeNegativ/Indirect",
    "SSZ-AbnahmeNegativ/RejectOracle",
@@ -35,12 +41,14 @@
    "SSZ-ArbeitsFassungen/Negative",
    "SSZ-GM/SSZExactClosureGate",
    "SSZ-GM/SSZPlateauGate",
+   "SSZ-TraversalKernel/lean.NegativeControl",
+   "SSZ-TraversalKernelV1/lean.NegativeControl",
    "SSZ-Traversalsegmente/negative_control_v1",
    "Tor-Kontrollen/TorKontrolle_Falsch_Geschwaecht",
    "Tor-Kontrollen/TorKontrolle_Falsch_Praemisse"
   ],
   "belegverzeichnis": "forschung/belege/replay-20261210",
-  "hinweis": "Lauf 12 erfasst 40 Gruppen (21 neue unter eigen/ und projekte/): 386 Zeilen, davon 267 gezählte Module in 34 Gruppen, 4 Basismodule, 10 Tore, 105 Ausnahmen mit Grund. Alle 194 Zeilen von Lauf 11 sind unverändert. Quittung und Rohbelege ersetzen die von Lauf 11. Jede Änderung an module.json oder replay.py erzwingt einen vollen Lauf (34 Minuten)."
+  "hinweis": "Lauf 13 führt 40 Gruppen, 386 Modulzeilen (390 Quittungszeilen: zwei Prüfskripte je gegen drei Fassungen): 267 gezählte Module, 4 Basismodule, 13 Tore, 83 Fassungszeilen für 79 Dateien, 20 Vorlagen, 2 Doppelgaben, 1 Prüfaufbau, 0 Ausnahmen. Die 281 gemeinsamen Zeilen von Lauf 12 ohne Ausnahme sind inhaltsgleich. Jede Änderung an module.json oder replay.py erzwingt einen vollen Lauf (29 Minuten)."
  },
  "toolchain": {
   "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -68,7 +76,7 @@
  ],
  "entscheidungen": "forschung/abdeckung/audit/DECISIONS.md",
  "warteschlange": "forschung/abdeckung/audit/QUEUE.jsonl",
- "naechster_schritt": "1) Zwischenstand veröffentlichen: Trockenlauf-Snapshot, Snapshot mit Runner-Nachstellung, Push (CI für 8c1e12c ist auf beiden Zweigen grün). 2) AUS-01: Werkzeug erweitern (Fassungen je Gruppe unter ursprünglichem Namen, Vorlagen nicht als bauend, SSZPlateauGate nur unter tore), Lieferungen rep-04/05/06 prüfen, Rollen und Herkunft in module.json, Probelauf, Lauf 13. 3) Gesamtmanuskript lesen (vom Nutzer zweimal aufgetragen; Notizen unter ssz-abdeckung/2026-12-10/lesenotizen/). 4) Gruppe A auswerten, Gruppe H (unabhängige Prüfung) starten; Dossier T03 gegengeprüfen lassen; Dossiers T06/T07/T09 und Auditoren für 28 offene Einheiten.",
+ "naechster_schritt": "1) Snapshot (ohne forschung/teile und die Dossiers T03, T05 bis T09), Runner-Nachstellung, Push beider Zweige ohne Force, CI prüfen und eintragen. 2) Die sechs am Limit gestoppten Arbeiter fortsetzen (T09-Korrektur abschließen; T06-G: sechs Fehlerstellen beheben lassen, dann Gegenprüfung; T07-G; Pilot D016, Pilot D069; Gruppe A). 3) Pilotteile: teile_pruef.py, Gegenprüfung der Formalisierung, coverage upgrades, Gruppe Teile in der Modulliste, Lauf 14 (mit AUS-02); vor dem Push Freigabe für die neue Dateiklasse einholen. 4) Auditoren für 28 offene Einheiten mit Gegenprüfern. 5) Erweiterung: Gruppe A auswerten, Gruppe H, Integration, Manuskript.",
  "befunde": {
   "inventur": "61091 einzeln erfasste Fundorte, 8080 verschiedene Inhalte, 0 unlesbar; 51 große Archive, 5 große Ordner, 161 Projektordner als Übersicht; Lean-Inhalte außerhalb des Repos: 253 (einzeln erfasst) sowie 514 in Projektarbeitsbäumen",
   "grosse_archive": "LEAN_RESEARCH_COMPLETE_2026-11-25.zip: 208087 Inhalte; nach Archivindex 182790 aus alpoge-lean-rh (fremd), 25291 aus physics, davon 23485 mit fremder Urhebervermerk-Kopfzeile; LEAN_OWN_SOURCES ist Teilmenge davon; LEAN_FLACH.zip: 428 Inhalte, 232 im Repo, 196 nicht im Repo. Eigene Lean-Inhalte außerhalb des Repos: 245 (125 mit Sätzen, 504), 105 ohne Datei gleichen Namens im Repo (EIGENE_LEAN_INHALTE_AUSSERHALB.md).",
@@ -89,26 +97,32 @@
    "V16: Keine der 19 als bewiesen geführten Aussagen hat im Manuskript eine ausgeführte Herleitung.",
    "V20: 17 Abgrenzungs- und Deutungssätze waren als PHYSICAL_POSTULATE geführt (jetzt NOT_APPLICABLE); nur eine Aussage (Produktregelzerlegung) ist im Manuskript bewiesen.",
    "Muster über alle zehn Einheiten: Die Auditor-Nachrechnung erweist Behauptungen als zutreffend, aber das Manuskript führt die Schritte meist nicht; „im Manuskript bewiesen\" gilt nur bei ausgeführter Herleitung."
-  ]
+  ],
+  "lauf13": "Die 105 am 10.12. ausgeschlossenen Dateien sind genau die 105 heute geführten (Pfadmengen identisch). 35 reparierte Fassungen (drei mit dokumentierter Aussageänderung: RadialCoverCertificate, E067A2KonformBedingt, DiscreteLaplacianExact), 42 unveränderte Dateien unter Hilfsname oder eigenem Bauordner, 2 Prüfskripte, 20 Vorlagen (nicht kompiliert), 2 bytegleiche Doppelgaben, 1 Prüfaufbau, 3 Tore. 13 Linter-Zeilen (set_option linter.unusedVariables false) in 9 reparierten Fassungen; drei SSZ-AbnahmeNegativ-Tore scheitern am Import, nicht an der eigenen Abfrage; eine Datei (ClosureEvaluatorSoundness.red.lean) ohne Laufzeile.",
+  "t06_ungeprueft": "Das Dossier T06 (lokal, Gegenprüfung ohne Urteil) behauptet auf Grund von Lean-Sonden unter beweisversuche/T06 (B01_profil_kollaps, B02_widerlegung): Die Zielformulierung QuarticPositiveInfimumTarget ist über die Bochner-Integraldefinition WeakGradient so gefasst, dass nicht integrierbare Profile den Wert 0 liefern und das Infimum kollabiert. Ungeprüft; nicht veröffentlicht; kein Ergebnis, bis eine unabhängige Gegenprüfung es bestätigt."
  },
  "laufende_arbeiter": {
-  "hinweis": "Unabhängige Arbeiter (Subagenten) am 10.12.2026; höchstens sechs gleichzeitig. Stand 23:15 UTC.",
-  "laufend": {
-   "Reparatur rep-04": "elf Fassungen RadialP0 (Auftrag ssz-korrekturen-2026-12-10/auftraege/rep-04.md)",
-   "Reparatur rep-05": "ProfilQNM (6), RichardsonErrorBound (2), zweite axiom_check (rep-05.md)",
-   "Reparatur rep-06": "Traversalsegmente (3), Korrekturvorschläge E067A2KonformBedingt und RadialCoverCertificate (rep-06.md)",
-   "Erweiterung Gruppe A": "Michelson–Morley (Arbeitsbereich ssz-beobachtung-2026-12-10)",
-   "T03-N": "Nacharbeit (Axiomzeilen) und Gegenprüfung Dossier T03",
-   "T05/T08-P": "Gegenprüfung der Dossiers T05 und T08"
+  "hinweis": "Unabhängige Arbeiter (Subagenten); höchstens sechs gleichzeitig. Am 11.12.2026 zwischen 00:58:56 und 01:00:24 UTC sind alle sechs durch das Nutzungslimit des Anbieters gestoppt („Usage limit reached for 5 hour“); keine läuft. Stand 2026-12-11T07:18:09Z.",
+  "laufend": {},
+  "gestoppt_am_limit": {
+   "T06-G (Gegenprüfung Dossier T06)": "Sechs Fehlerstellen diagnostiziert (Kopfkommentar in A04_morrey_balance.lean durch „Zelt-/Plateau“ vorzeitig beendet); mitten im Korrigieren gestoppt, kein Protokoll, kein Urteil abgegeben.",
+   "T07-G (Gegenprüfung Dossier T07)": "Prüfte die Berührungsstellen mit T06 (Berührungsabschnitt, REGISTER-NANODA-Angabe); kein Protokoll, kein Urteil.",
+   "T09-K (Dossier-Korrektur T09)": "Selbstprüfung bestanden (Endecodes unverändert: 8× 0, 1× 1; 29 Sätze in 7 Dateien); abschließende Konsistenzdurchsicht offen; die sieben Beanstandungen der Gegenprüfung T09 sind noch nicht bestätigt.",
+   "Pilot D016 (V17)": "Sondiert Lean-Mittel (EuclideanSpace, finrank_span_eq_card, sign_swap); keine Datei im Ordner forschung/teile/D016_V17.",
+   "Pilot D069 (V18)": "Grundlagen.lean und Detektor.lean angefangen, nicht kompiliert; C016 (vierter Konjunkt „A (A y) = y“) im Manuskript nach erster Prüfung falsch, noch nicht rapportiert.",
+   "Erweiterung Gruppe A (Michelson–Morley)": "Modell A fertig im Arbeitsbereich außerhalb des Repos; Modell B (LorentzAetherEquivalence.lean) angefangen; nichts geprüft."
   },
   "fertig": {
    "rep-01": "8 Dateien repariert",
    "rep-02": "TransportErg 4 Dateien repariert; Vorlagen mit registrierter Korrektur bestätigt",
    "rep-03": "SSZNonlinearDecoupling repariert, CheckNonlinear ohne eigenen Fehler; 2 Befunde mit falschen Aussagen",
    "Gruppe B": "SagnacMichelsonComparison.lean, 58 Sätze",
-   "Gruppe C": "3 Module, 66 Sätze"
-  },
-  "gegenpruefer": "keine; D043 ist eingetragen (21 der 22 auditierten Einheiten gegengeprüft)"
+   "Gruppe C": "3 Module, 66 Sätze",
+   "rep-04": "elf Fassungen RadialP0 repariert (Bericht rep-04.md); Lieferung ungeprüft",
+   "rep-05": "neun Dateien: sieben repariert, drei bestehen bytegleich (Bericht rep-05.md); Lieferung ungeprüft",
+   "rep-06": "drei Fassungen repariert; zwei falsche Aussagen mit berichtigten Vorschlagsfassungen (Bericht rep-06.md); Lieferung ungeprüft",
+   "T03-N": "Axiomzeilen ergänzt (T03ProfilBasis 18, T03Bindung 13), Protokolle neu gebaut, 57 Sätze geprüft; Gegenprüfung FEHLERHAFT, fünf Beanstandungen (gegenpruefung/T03.md)"
+  }
  },
  "werkzeuge_neu": [
   "forschung/abdeckung/CLAIM_SCHEMA.json",
@@ -116,11 +130,17 @@
   "forschung/abdeckung/ORIGINALTITEL.json",
   "forschung/abdeckung/RELEASE_PRIVACY_AND_RIGHTS_CHECK.md (statisch)",
   "forschung/replay.py (--liste)",
+  "forschung/replay.py (Rollen fassungen mit als und gegen, vorlagen, identisch, kontrollen)",
+  "teile_bau.sh, teile_pruef.py (außerhalb des Repos, für TEILE-01)",
+  "tests/test_readme_numbers.py (Aufschlüsselung der 105)",
   "tools/build_correction_register.py",
+  "tools/build_evidence_index.py (Originale reparierter Fassungen gebunden)",
   "tools/build_research_register.py (Axiomprüfung der Beweisversuche)",
+  "tools/build_research_register.py (Ids mit @, Kontrollzeilen)",
   "tools/build_research_register.py (Kategorie Beweisversuche)",
   "tools/build_toolchain_locks.py",
   "tools/build_verification.py",
+  "tools/build_verification.py (Fassungen gezählt)",
   "tools/check_coverage.py (Beleg bei OPEN, berichtigter Beleg nach Herabstufung)",
   "tools/check_coverage.py (erweitert)",
   "tools/check_release.py (6 neue Teilprüfungen)",
@@ -128,5 +148,6 @@
   "tools/register_originals.py",
   "tools/run_gate_controls.sh"
  ],
- "abdeckung_stand": "Zweiundzwanzig Einheiten auditiert (1407 Aussagen; 21 davon gegengeprüft; Aufschlüsselung in MANUSCRIPT_PROOF_COVERAGE.json). Stand 22:23 UTC: einundzwanzig Einheiten mit 1368 Aussagen: vollständig formalisiert 153, teilweise 209, nicht 598, nicht anwendbar 408; 88 als bewiesen geführt (davon 86 Satzart-Aussagen: 40/24/22), 90 nur in Lean bewiesen, 6 als widerlegt geführt. Dazu D043 (39) und D049 (35)."
+ "abdeckung_stand": "Zweiundzwanzig Einheiten auditiert (1407 Aussagen; 21 davon gegengeprüft; Aufschlüsselung in MANUSCRIPT_PROOF_COVERAGE.json). Stand 22:23 UTC: einundzwanzig Einheiten mit 1368 Aussagen: vollständig formalisiert 153, teilweise 209, nicht 598, nicht anwendbar 408; 88 als bewiesen geführt (davon 86 Satzart-Aussagen: 40/24/22), 90 nur in Lean bewiesen, 6 als widerlegt geführt. Dazu D043 (39) und D049 (35).",
+ "teile_programm": "Auftrag TEILE-01 (Nutzer, 11.12.2026, wörtlich: „wenn nun alles grün ist mache aus allen einzelnen teilen jeweils auch lean dateien“). Umsetzung: forschung/teile/<D0xx_Kurzname>/ mit Lean-Dateien je Teil; bewiesene Aussagen als Sätze, Unbewiesenes als Offen.<Nummer> : Prop; kein sorry, kein axiom, keine abgeschwächten Ersatzsätze; ABDECKUNG.json je Aussage; Werkzeug teile_pruef.py; Gegenprüfung der Formalisierung (TEILE-G); Eintrag als Gruppe in der Modulliste und strikter Replay vor jeder Veröffentlichung. Voraussetzung: geprüfter Audit der Aussagen (28 Einheiten fehlen). Stand: zwei Pilotteile angefangen (D016_V17, D069_V18), nichts im Repo."
 }

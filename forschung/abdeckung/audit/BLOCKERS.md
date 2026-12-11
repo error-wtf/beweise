@@ -1,6 +1,6 @@
 # Blocker
 
-Stand 2026-12-10T22:11:34Z.
+Stand 2026-12-11T07:18:09Z.
 
 | ID | Was | Warum blockiert | Wer kann lösen | Zustand |
 |---|---|---|---|---|
@@ -14,3 +14,4 @@ Stand 2026-12-10T22:11:34Z.
 | BL-08 | Automation BINGSI² pausiert | Eigene Regel der Automation (vier Läufe ohne ausführbare Einheit, `consecutive_idle` 4) | Lino Casu | pausiert am 10.12.2026, 19:37 UTC mit CronPauseSelf; läuft nach Fortsetzen durch den Nutzer; Entscheidungen des Nutzers stehen in /home/error/BINGSI2_EXECUTION/state/state.json |
 | BL-09 | Release-Tor auf dem GitHub-Runner rot seit dem Push am Abend (drei Teilprüfungen setzen örtliche Forschungsbestände voraus: Berechtigungs-Vorprüfung, Zitatnachprüfung, Originalregister, Toolchain-Hashes) | Das Tor war nur auf dem Rechner mit Beständen geprüft worden | ZCode | **behoben** am 10.12.2026, 20:41 UTC: Commit `09ec756` veröffentlicht; das Release-Tor ist auf dem Runner auf beiden Zweigen grün (Lauf 48642668924 auf `main`, 48642663122 auf dem Forschungszweig). Die Nachstellung in einem frischen Klon ohne Heimatverzeichnis besteht mit 21 von 22 Teilprüfungen und nennt jeden übergangenen Teil |
 | BL-10 | Schritt „Gegenproben“ des Release-Tor-Workflows auf dem Runner rot für `433881e` (drei Fälle von `tests/test_check_modes.py` setzen örtliche Bestände voraus; das Tor selbst besteht) | Push ohne Nachstellung im Klon ohne Heimatverzeichnis – die Festlegung von 20:40 UTC wurde nicht eingehalten | ZCode | **behoben** am 10.12.2026, 22:02 UTC: Commit `8c1e12c` (22:00:27 UTC auf beide Zweige gepusht); der Release-Tor-Workflow ist auf dem Runner grün auf `main` (Lauf 48657654653, beendet 22:01:37 UTC) und auf dem Forschungszweig (Lauf 48657650464, beendet 22:02:00 UTC). Vor dem Push bestand die Nachstellung des Commits ohne Heimatverzeichnis (Tor 21 von 22 Teilprüfungen, 84 Gegenproben) |
+| BL-11 | Nutzungslimit des Modellanbieters: sechs Arbeiter am 11.12.2026 zwischen 00:58:56 und 01:00:24 UTC gestoppt (Gegenprüfungen T06 und T07, Dossier-Korrektur T09, Pilotteile D016 und D069, Erweiterungsgruppe A); „Your limit will reset at 2026-12-11 11:19:13“ (Zeitangabe des Anbieters) | Kontingent des 5-Stunden-Fensters erschöpft | Anbieter (Reset); ZCode (Fortsetzung) | offen; Zwischenstände lokal gesichert (STATE.json, laufende_arbeiter), nichts geprüft oder veröffentlicht; siehe LIM-01 |
