@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f7a2d7b337b18.E067_LEAN_A_Cone`](../../eigen/ssz/ergaenzungen/pruefquellen/7a2d7b337b18/E067_LEAN_A_Cone.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__7a2d7b337b18_E067_LEAN_A_Cone.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__7a2d7b337b18_E067_LEAN_A_Cone.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f7a2d7b337b18.E067_LEAN_A_Cone`](../../eigen/ssz/ergaenzungen/pruefquellen/7a2d7b337b18/E067_LEAN_A_Cone.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__7a2d7b337b18_E067_LEAN_A_Cone.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Pruefquellen__7a2d7b337b18_E067_LEAN_A_Cone.json) |
 
 ## Fachliche Einordnung
 

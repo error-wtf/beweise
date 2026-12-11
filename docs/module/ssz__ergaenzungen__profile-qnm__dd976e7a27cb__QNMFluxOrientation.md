@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 5 Theorem-Einträge | [`QNMFluxOrientation`](../../eigen/ssz/ergaenzungen/profile-qnm/dd976e7a27cb/QNMFluxOrientation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ProfilQNM__QNMFluxOrientation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-ProfilQNM__QNMFluxOrientation.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 5 Theorem-Einträge | [`QNMFluxOrientation`](../../eigen/ssz/ergaenzungen/profile-qnm/dd976e7a27cb/QNMFluxOrientation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-ProfilQNM__QNMFluxOrientation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-ProfilQNM__QNMFluxOrientation.json) |
 
 ## Fachliche Einordnung
 

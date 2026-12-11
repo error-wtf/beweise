@@ -16,7 +16,7 @@ Dieses Dossier veraendert keine andere Datei als sich selbst und die eigenen Bew
 | Definition | `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`, Zeilen 143–150 (`def FlatThresholdTarget (p : Parameters) : Prop`) |
 | SHA-256 der Definitionsdatei | `be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5` (SSZAnalyticTargets.lean) |
 | Torzeile | `SSZExactClosureGate.lean`, Zeile 13: `#check (flat_threshold_closed : ∀ p : Parameters, FlatThresholdTarget p)`; SHA-256 der Gate-Datei `eeaac1ec78e174d3c46b6568bf2978ab8e614f5a7e22f3eaa2e636566ca1bb8a` |
-| Torstatus | **Nicht uebersetzt.** Das Symbol `flat_threshold_closed` existiert im Quellbestand nicht; das strikte Replay (Lauf 8/9) bricht an Zeile 13 mit `error(lean.unknownIdentifier): Unknown identifier 'flat_threshold_closed'` ab (`forschung/belege/replay-20261210/logs/SSZ-GM__SSZExactClosureGate.compile.log`; gleichlautend die Umgebungskontrolle `beweisversuche/T01/Kontrolle.lean`, ENDE 1) |
+| Torstatus | **Nicht uebersetzt.** Das Symbol `flat_threshold_closed` existiert im Quellbestand nicht; das strikte Replay (Lauf 8/9) bricht an Zeile 13 mit `error(lean.unknownIdentifier): Unknown identifier 'flat_threshold_closed'` ab (`forschung/belege/replay-20261211/logs/SSZ-GM__SSZExactClosureGate.compile.log`; gleichlautend die Umgebungskontrolle `beweisversuche/T01/Kontrolle.lean`, ENDE 1) |
 | Status mathematisch | **CONDITIONAL** — ein vollstaendiger analytischer Beweisplan liegt im Sammeldossier (Abschnitte 1, 2.1, 4, 5, 6, 7); er ruht aber auf der identifizierten Uebertragung der Standard-Analysis-Werkzeuge (Sobolev, Rellich, konzentrierte Kompaktheit, affine Massetransformation, schwache Kettenregel) auf die formal definierte Koordinatenraum-Messstruktur und ist fuer die formale Zielformulierung nicht vollzogen. Weder ein formal widerlegter noch ein formal bewiesener Sachverhalt. |
 | Status formal | **PARTIALLY_FORMALIZED** — Zielaussage und alle abhaengigen Definitionen sind vollstaendig in Lean formalisiert und kompilieren (Bestandteil des geprueften Replays); von den fuenf Zielklauseln ist keine bewiesen. Order-theoretische Huellen fuer Klausel 2/3 (`positive_binding_phase_boundary`) und Klausel 4 (`no_minimizer_below_threshold`) existieren mit sichtbaren, offenen analytischen Hypothesen. |
 | Status Verifikation | **Kein Satz belegt das Ziel** (also kein LEAN_OK fuer T01 selbst). Bruecken- und Teilbeweis-Sätze sind LEAN_OK: alle Sätze der Bestanddateien (Axiombasis durchgaengig `propext, Classical.choice, Quot.sound`, siehe `#print axioms` am Ende jeder Bestanddatei) sowie die fuenf in diesem Dossier neu uebersetzten Module (je ENDE 0, Axiombasis ebenso, s. Abschnitt 6 und 8). |
@@ -483,7 +483,7 @@ das ist Mehrmonatsarbeit, kein Einzellemma.
 wortgetreu): `[propext, Classical.choice, Quot.sound]` — keine eigenen Axiome, kein
 `sorryAx`, fuer alle vierzehn Saetze der fuenf Module.
 
-**Torprotokoll:** `forschung/belege/replay-20261210/logs/SSZ-GM__SSZExactClosureGate.compile.log`,
+**Torprotokoll:** `forschung/belege/replay-20261211/logs/SSZ-GM__SSZExactClosureGate.compile.log`,
 Zeile 1: `error(lean.unknownIdentifier): Unknown identifier 'flat_threshold_closed'` — das
 Haupttor ist und bleibt offen. Keine Aussage dieses Dossiers widerspricht dem.
 

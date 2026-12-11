@@ -1,6 +1,6 @@
 # Status der analytischen Hauptziele
 
-Stand des strikten Replays: 2026-12-11T00:42:32Z, Beleg `belege/replay-20261210`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
+Stand des strikten Replays: 2026-12-11T08:18:36Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
 
 **9 Ziele, 0 formal geschlossen.** Jedes Tor ist bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen; das Protokoll zeigt für jedes, dass die Konstante nicht existiert.
 

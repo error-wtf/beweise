@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `OFFEN_ERWARTET_ROT` | [`RejectSorry`](../../eigen/ssz-verwandt/abnahme-und-negativtests/14fe98f08246/RejectSorry.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-AbnahmeNegativ__RejectSorry.compile.log) |
+| Strichter Replay 10.12. | `OFFEN_ERWARTET_ROT` | [`RejectSorry`](../../eigen/ssz-verwandt/abnahme-und-negativtests/14fe98f08246/RejectSorry.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-AbnahmeNegativ__RejectSorry.compile.log) |
 
 ## Fachliche Einordnung
 

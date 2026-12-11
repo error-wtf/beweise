@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f2a83f22469cd.E067A2Kinetic`](../../eigen/ssz/ergaenzungen/pruefquellen/2a83f22469cd/E067A2Kinetic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__2a83f22469cd_E067A2Kinetic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__2a83f22469cd_E067A2Kinetic.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f2a83f22469cd.E067A2Kinetic`](../../eigen/ssz/ergaenzungen/pruefquellen/2a83f22469cd/E067A2Kinetic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__2a83f22469cd_E067A2Kinetic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Pruefquellen__2a83f22469cd_E067A2Kinetic.json) |
 
 ## Fachliche Einordnung
 

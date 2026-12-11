@@ -94,28 +94,28 @@ Der Versions- und Herkunftshinweis folgt allein aus dem Ablageort. Er ordnet ein
 | `/home/error/SSZ_METRIK_UPGRADE/V9` | 13 | 13 | 0.5 | 13 |
 | `/home/error/SSZ_METRIK_UPGRADE/WICHTIG` | 6 | 6 | 0.0 | 6 |
 | `/home/error/alpoge-lean-rh/(obere Ebene)` | 7 | 7 | 228.5 | 7 |
-| `/home/error/beweise/(obere Ebene)` | 3232 | 814 | 1330.8 | 666 |
+| `/home/error/beweise/(obere Ebene)` | 3232 | 814 | 1330.8 | 665 |
 | `/home/error/beweise/LEAN_RESEARCH_INDEX_TEMP` | 5 | 5 | 189.2 | 5 |
-| `/home/error/beweise/LEAN_VERIFICATION_EVIDENCE_TEMP` | 32 | 32 | 0.0 | 32 |
-| `/home/error/beweise/Master-V1.L18crv8C` | 303 | 170 | 4.6 | 150 |
+| `/home/error/beweise/LEAN_VERIFICATION_EVIDENCE_TEMP` | 32 | 32 | 0.0 | 31 |
+| `/home/error/beweise/Master-V1.L18crv8C` | 303 | 170 | 4.6 | 147 |
 | `/home/error/beweise/Methodenlabor.n4vp7cgX` | 123 | 94 | 30.2 | 47 |
 | `/home/error/beweise/Projektstatus_v2.kdA7i4M0` | 10 | 10 | 0.0 | 10 |
 | `/home/error/beweise/RH_Archiv_Vergleich_v4.gsBQPkD8` | 527 | 314 | 68.8 | 270 |
 | `/home/error/beweise/RH_Green_Routenentscheid_v3.bWQqVRk2` | 10 | 10 | 0.0 | 0 |
-| `/home/error/beweise/RH_RESEARCH` | 1516 | 500 | 364.9 | 394 |
+| `/home/error/beweise/RH_RESEARCH` | 1516 | 500 | 364.9 | 393 |
 | `/home/error/beweise/RH_RESEARCH_EXPORT_2026-12-02_CAUSAL_V5` | 920 | 326 | 9.7 | 203 |
 | `/home/error/beweise/RH_RESEARCH_EXPORT_2026-12-02_VOLterra_V4` | 912 | 320 | 9.6 | 201 |
 | `/home/error/beweise/RH_RESEARCH_TXT_2026-12-02` | 8 | 8 | 3.6 | 8 |
 | `/home/error/beweise/RH_RESEARCH_TXT_2026-12-02_V2` | 14 | 14 | 4.8 | 14 |
 | `/home/error/beweise/RH_RESEARCH_TXT_2026-12-02_V3` | 120 | 88 | 5.6 | 29 |
 | `/home/error/beweise/RH_c2d47d2_Audit_v2.pn0kHm5y` | 192 | 120 | 1.8 | 113 |
-| `/home/error/beweise/VERIFICATION_INFRASTRUCTURE` | 3289 | 807 | 382.0 | 677 |
-| `/home/error/beweise/adjudikation-v4` | 483 | 330 | 14.0 | 224 |
-| `/home/error/beweise/belegbindung-v2` | 2047 | 1834 | 858.0 | 1820 |
+| `/home/error/beweise/VERIFICATION_INFRASTRUCTURE` | 3289 | 807 | 382.0 | 675 |
+| `/home/error/beweise/adjudikation-v4` | 483 | 330 | 14.0 | 201 |
+| `/home/error/beweise/belegbindung-v2` | 2047 | 1834 | 858.0 | 1819 |
 | `/home/error/beweise/belegpruefung-v3` | 2046 | 1831 | 858.0 | 1817 |
 | `/home/error/beweise/lean_extractor` | 10 | 10 | 0.0 | 6 |
-| `/home/error/beweise/nachtraege` | 265 | 207 | 3.3 | 196 |
-| `/home/error/beweise/nachweise` | 24 | 22 | 0.0 | 22 |
+| `/home/error/beweise/nachtraege` | 265 | 207 | 3.3 | 193 |
+| `/home/error/beweise/nachweise` | 24 | 22 | 0.0 | 21 |
 | `/home/error/beweise/own_proof` | 1 | 1 | 0.0 | 1 |
 | `/home/error/beweise/quellen` | 2478 | 344 | 6.9 | 142 |
 | `/home/error/beweise/review` | 2009 | 1802 | 857.8 | 1789 |
@@ -142,8 +142,8 @@ Der Versions- und Herkunftshinweis folgt allein aus dem Ablageort. Er ordnet ein
 | lean | 11685 | 2185 | 253 |
 | manuskript | 3922 | 101 | 101 |
 | programm | 8982 | 1570 | 1564 |
-| protokoll | 9249 | 693 | 634 |
-| sonstiges | 3698 | 721 | 671 |
+| protokoll | 9249 | 693 | 618 |
+| sonstiges | 3698 | 721 | 657 |
 | text | 13560 | 942 | 826 |
 | werkzeug | 1477 | 162 | 150 |
 | link | 2 | 0 | 0 |
@@ -250,27 +250,27 @@ Diese Ordner haben jeweils mehr als 5000 Dateien. Ihre Einzeldateien stehen nur 
 | `/home/error/beweise/LEAN_FLACH.zip` | 11077 | 428 | 232 | 196 |
 | `/home/error/beweise/LEAN_OWN_SOURCES.zip` | 208087 | 208087 | 204 | 207883 |
 | `/home/error/beweise/LEAN_RESEARCH_COMPLETE_2026-11-25.zip` | 208518 | 208171 | 210 | 207961 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1530.zip` | 5129 | 1426 | 10 | 1416 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1720.zip` | 5152 | 1449 | 11 | 1438 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1730.zip` | 5157 | 1454 | 11 | 1443 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1750.zip` | 5166 | 1463 | 11 | 1452 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1820.zip` | 5172 | 1469 | 11 | 1458 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1840.zip` | 5182 | 1479 | 11 | 1468 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1910.zip` | 5195 | 1492 | 11 | 1481 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2000.zip` | 5202 | 1499 | 11 | 1488 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2015.zip` | 5212 | 1507 | 11 | 1496 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2040.zip` | 5223 | 1518 | 11 | 1507 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2045.zip` | 5223 | 1518 | 11 | 1507 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2055.zip` | 5243 | 1538 | 11 | 1527 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2100.zip` | 5248 | 1543 | 11 | 1532 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2130.zip` | 5265 | 1560 | 11 | 1549 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2140.zip` | 5270 | 1565 | 11 | 1554 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2200.zip` | 5270 | 1565 | 11 | 1554 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2210.zip` | 5270 | 1565 | 11 | 1554 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2215.zip` | 5270 | 1565 | 11 | 1554 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2220.zip` | 5270 | 1565 | 11 | 1554 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2225.zip` | 5270 | 1565 | 11 | 1554 |
-| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2230.zip` | 5270 | 1565 | 11 | 1554 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1530.zip` | 5129 | 1426 | 11 | 1415 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1720.zip` | 5152 | 1449 | 12 | 1437 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1730.zip` | 5157 | 1454 | 12 | 1442 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1750.zip` | 5166 | 1463 | 12 | 1451 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1820.zip` | 5172 | 1469 | 12 | 1457 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1840.zip` | 5182 | 1479 | 12 | 1467 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_1910.zip` | 5195 | 1492 | 12 | 1480 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2000.zip` | 5202 | 1499 | 12 | 1487 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2015.zip` | 5212 | 1507 | 12 | 1495 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2040.zip` | 5223 | 1518 | 12 | 1506 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2045.zip` | 5223 | 1518 | 12 | 1506 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2055.zip` | 5243 | 1538 | 12 | 1526 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2100.zip` | 5248 | 1543 | 12 | 1531 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2130.zip` | 5265 | 1560 | 12 | 1548 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2140.zip` | 5270 | 1565 | 12 | 1553 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2200.zip` | 5270 | 1565 | 12 | 1553 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2210.zip` | 5270 | 1565 | 12 | 1553 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2215.zip` | 5270 | 1565 | 12 | 1553 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2220.zip` | 5270 | 1565 | 12 | 1553 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2225.zip` | 5270 | 1565 | 12 | 1553 |
+| `/home/error/physics/SSZ_AUDITS_COMPLETE_v20261108_2230.zip` | 5270 | 1565 | 12 | 1553 |
 | `/home/error/physics/SSZ_AUDIT_DELTA_20261114.zip` | 35 | 33 | 0 | 33 |
 | `/home/error/physics/SSZ_AUDIT_DELTA_20261114_v2.zip` | 44 | 42 | 0 | 42 |
 | `/home/error/physics/SSZ_AUDIT_DELTA_20261114_v3_update.zip` | 5 | 5 | 0 | 5 |
@@ -280,23 +280,23 @@ Diese Ordner haben jeweils mehr als 5000 Dateien. Ihre Einzeldateien stehen nur 
 | `/home/error/physics/SSZ_FINAL_CLOSURE_20261122_FINAL_v3.zip` | 1693 | 1349 | 7 | 1342 |
 | `/home/error/physics/SSZ_FINAL_CLOSURE_20261122_FINAL_v4.zip` | 1693 | 1349 | 7 | 1342 |
 | `/home/error/physics/SSZ_FINAL_CLOSURE_20261122_FINAL_v5.zip` | 1695 | 1351 | 7 | 1344 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105.zip` | 5068 | 1374 | 8 | 1366 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_CHATGPT_REVIEW_20261109_021958.zip` | 5369 | 1550 | 11 | 1539 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_CHATGPT_REVIEW_V2_20261109_025634.zip` | 5384 | 1565 | 11 | 1554 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1045.zip` | 5081 | 1384 | 8 | 1376 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1115.zip` | 5093 | 1393 | 8 | 1385 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1125.zip` | 5104 | 1402 | 8 | 1394 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1205.zip` | 5104 | 1402 | 8 | 1394 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1215.zip` | 5104 | 1402 | 8 | 1394 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1230.zip` | 5110 | 1407 | 8 | 1399 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v2340_e4d_abschluss_20261109_0011.zip` | 5963 | 2138 | 11 | 2127 |
-| `/home/error/physics/SSZ_FULL_AUDIT_ALL_AUDITS_v20261108_1330.zip` | 5112 | 1409 | 8 | 1401 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105.zip` | 5068 | 1374 | 9 | 1365 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_CHATGPT_REVIEW_20261109_021958.zip` | 5369 | 1550 | 12 | 1538 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_CHATGPT_REVIEW_V2_20261109_025634.zip` | 5384 | 1565 | 12 | 1553 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1045.zip` | 5081 | 1384 | 9 | 1375 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1115.zip` | 5093 | 1393 | 9 | 1384 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1125.zip` | 5104 | 1402 | 9 | 1393 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1205.zip` | 5104 | 1402 | 9 | 1393 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1215.zip` | 5104 | 1402 | 9 | 1393 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v20261108_1230.zip` | 5110 | 1407 | 9 | 1398 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105_v2340_e4d_abschluss_20261109_0011.zip` | 5963 | 2138 | 12 | 2126 |
+| `/home/error/physics/SSZ_FULL_AUDIT_ALL_AUDITS_v20261108_1330.zip` | 5112 | 1409 | 9 | 1400 |
 | `/home/error/physics/SSZ_FULL_COMPLETE_CHATGPT_REVIEW.zip` | 758 | 671 | 1 | 670 |
 | `/home/error/physics/SSZ_FULL_COMPLETE_CHATGPT_REVIEW_FULL_20261114.zip` | 13464 | 9112 | 5 | 9107 |
 | `/home/error/physics/SSZ_FULL_COMPLETE_CHATGPT_REVIEW_FULL_20261114_v2.zip` | 13855 | 11621 | 7 | 11614 |
 | `/home/error/physics/SSZ_FULL_COMPLETE_CHATGPT_REVIEW_FULL_20261114_v3.zip` | 13856 | 11622 | 7 | 11615 |
 | `/home/error/physics/SSZ_GESAMTAUDIT_20261108.zip` | 942 | 374 | 3 | 371 |
-| `/home/error/physics/SSZ_MASTER_FINALIZATION_v20261108_1500.zip` | 5123 | 1420 | 8 | 1412 |
+| `/home/error/physics/SSZ_MASTER_FINALIZATION_v20261108_1500.zip` | 5123 | 1420 | 9 | 1411 |
 
 ### `SSZ_REPOS_FULL_20261011.zip`
 
@@ -412,7 +412,7 @@ SHA-256 der Archivdatei: `d4fb84f409d76177d955846cd2d5d7926bb9c8c91f73b066e3f524
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1264 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1263 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -431,7 +431,7 @@ SHA-256 der Archivdatei: `55493166bb2f1559b611eee601ea7bf8bcea88e4be2c94ec885550
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4916 | 1291 | 1284 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4916 | 1291 | 1283 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -450,7 +450,7 @@ SHA-256 der Archivdatei: `6b11fdba3baf3700a8439d9b6eb8019e99f76bff3505e35442ab9c
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4921 | 1296 | 1289 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4921 | 1296 | 1288 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -469,7 +469,7 @@ SHA-256 der Archivdatei: `7ff5cd0e54e1409875c969abeb0e4856c0923ea41ea58dc0d3c727
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4930 | 1305 | 1298 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4930 | 1305 | 1297 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -488,7 +488,7 @@ SHA-256 der Archivdatei: `5a55d4d7da1556fcb60d7ef3a468a46bd6cbc9319c9c1afe045005
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4936 | 1311 | 1304 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4936 | 1311 | 1303 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -507,7 +507,7 @@ SHA-256 der Archivdatei: `49af8e51c23e0249b7e35a1d637fc5b6ffb4677b4c8753dba17b9d
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4946 | 1321 | 1314 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4946 | 1321 | 1313 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -526,7 +526,7 @@ SHA-256 der Archivdatei: `9020f97a3a419d9418029ddbc2fdda4bce682ef3cb796059d6b5ad
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4959 | 1334 | 1327 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4959 | 1334 | 1326 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -545,7 +545,7 @@ SHA-256 der Archivdatei: `01a7bdc7adebe6530dcc6d0cd68c1abec8ca73feb6eec44b7bf955
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4966 | 1341 | 1334 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4966 | 1341 | 1333 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -564,7 +564,7 @@ SHA-256 der Archivdatei: `59b3da6d95d6057a6fe6b210195b1e07ab9f2f7a522042590a67f4
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4974 | 1347 | 1340 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4974 | 1347 | 1339 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -583,7 +583,7 @@ SHA-256 der Archivdatei: `ce6995f6aa3900b12f8d1ef014712ac0db146f8297bc9b85194524
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4983 | 1356 | 1349 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4983 | 1356 | 1348 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -602,7 +602,7 @@ SHA-256 der Archivdatei: `5eeb6e3bae2183257bba38f97b76d4722cabaafe4a1c76ab90932a
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4983 | 1356 | 1349 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4983 | 1356 | 1348 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -621,7 +621,7 @@ SHA-256 der Archivdatei: `f6ba1f581ef6918743f5a81b75ef2e443fa857c1a39263939f283c
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5003 | 1376 | 1369 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5003 | 1376 | 1368 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -640,7 +640,7 @@ SHA-256 der Archivdatei: `257d3a13c081537831a62e2771ad932883f373293d53a5df3f33c1
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5008 | 1381 | 1374 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5008 | 1381 | 1373 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -659,7 +659,7 @@ SHA-256 der Archivdatei: `e0016367865ea91067c490a934c38c4924a26fe3bd518c30f58ae4
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5025 | 1398 | 1391 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5025 | 1398 | 1390 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -678,7 +678,7 @@ SHA-256 der Archivdatei: `7c3bf62086921d9dd4d1dbafd852dbbca24f3f6162cf1356a9d6ab
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1396 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1395 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -697,7 +697,7 @@ SHA-256 der Archivdatei: `7f8c327b879f62f8f139ca3e07544443178ce3fb85986950ed7f31
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1396 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1395 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -716,7 +716,7 @@ SHA-256 der Archivdatei: `74c8eab1f62e37af623edaa5bd7709e3f851cc4fb42c56728006d6
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1396 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1395 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -735,7 +735,7 @@ SHA-256 der Archivdatei: `48631b06a6156bd955597fbb5d6b0c6e19f39c2cd92781570d101f
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1396 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1395 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -754,7 +754,7 @@ SHA-256 der Archivdatei: `c65ac570f4c30c1060681626256f866ba3555f02aa4b177c7f7cb5
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1396 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1395 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -773,7 +773,7 @@ SHA-256 der Archivdatei: `ac94fd224a6506b8ff24d834d628e0271cb9553f19a27a68b8cab9
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1396 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1395 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -792,7 +792,7 @@ SHA-256 der Archivdatei: `01726fb7d3a6b2766c69ec77af263eb6921c744e1bd42146093156
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1396 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5030 | 1403 | 1395 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -970,7 +970,7 @@ SHA-256 der Archivdatei: `bcaf82d87e5da7c708e6d10653f5582b596c0b23b2996c907140b4
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4854 | 1238 | 1231 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4854 | 1238 | 1230 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -989,7 +989,7 @@ SHA-256 der Archivdatei: `3f9eb236dd9c76d93e15acf2ef4393c608eeb704e275e85a893e85
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4985 | 1358 | 1351 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4985 | 1358 | 1350 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_NACHTAUDIT_20261105_V4_stage` | 61 | 7 | 7 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_NACHTAUDIT_20261105_V3_stage` | 51 | 8 | 8 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
@@ -1008,7 +1008,7 @@ SHA-256 der Archivdatei: `64e52ec18cab80243e9505180ab1fa18b99007d6941aa3812f1160
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4991 | 1364 | 1357 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4991 | 1364 | 1356 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_NACHTAUDIT_20261105_V4_stage` | 61 | 7 | 7 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_NACHTAUDIT_20261105_V3_stage` | 51 | 8 | 8 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
@@ -1027,7 +1027,7 @@ SHA-256 der Archivdatei: `c64269b0f0600d12d10c22ad4106537df753301d22722252ce20a6
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4867 | 1248 | 1241 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4867 | 1248 | 1240 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1046,7 +1046,7 @@ SHA-256 der Archivdatei: `56dde8938f96037b2617f7310cc36dec2bc063c3806d9aa2c2d5af
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4879 | 1257 | 1250 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4879 | 1257 | 1249 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1065,7 +1065,7 @@ SHA-256 der Archivdatei: `8e46f03c07c650640dbc24ca27a9d4755e5aac79198667d0dc18af
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4890 | 1266 | 1259 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4890 | 1266 | 1258 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1084,7 +1084,7 @@ SHA-256 der Archivdatei: `f17a9679fb4be7cc60028e663f13ed882fa1c9f2e472b1d564d5d3
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4890 | 1266 | 1259 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4890 | 1266 | 1258 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1103,7 +1103,7 @@ SHA-256 der Archivdatei: `88330c2de49d67ae1e6c5cb5718f0b81a2847f40fe952b33a6f955
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4890 | 1266 | 1259 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4890 | 1266 | 1258 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1122,7 +1122,7 @@ SHA-256 der Archivdatei: `60a7a7d5657062785a6680009c113764b6211302ce8fc8d84122f4
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1264 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1263 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1141,7 +1141,7 @@ SHA-256 der Archivdatei: `e2315ac2245e6d7ba36f604f39b50ecfb57cd816b4cdb98b3d1b3e
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 5571 | 1944 | 1937 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 5571 | 1944 | 1936 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_NACHTAUDIT_20261105_V4_stage` | 63 | 7 | 7 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_NACHTAUDIT_20261105_V3_stage` | 53 | 8 | 8 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 45 | 34 | 33 | 0 |
@@ -1160,7 +1160,7 @@ SHA-256 der Archivdatei: `2ace7bca28f8647be500fe6fc6d5b654b937579f318af2631ab212
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1264 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1263 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1271,7 +1271,7 @@ SHA-256 der Archivdatei: `9ea078dbe3ab998411b708c8d5c3bc711534344ed707326fe37071
 
 | Gruppe | Mitglieder | verschiedene Inhalte | nicht im Repo | fremder Urhebervermerk in der Kopfzeile |
 |---|---:|---:|---:|---:|
-| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1264 | 2 |
+| `SSZ_FULL_AUDIT_20261105/extensions` | 4896 | 1271 | 1263 | 2 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V5_DELTA_stage` | 42 | 6 | 6 | 0 |
 | `SSZ_FULL_AUDIT_20261105/OVERNIGHT_TOTAL_REAUDIT` | 41 | 30 | 29 | 0 |
 | `SSZ_FULL_AUDIT_20261105/SSZ_AUDIT_V6_stage` | 41 | 41 | 41 | 0 |
@@ -1508,7 +1508,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | Datei | Fassungen | verschiedene Inhalte | Bezug |
 |---|---:|---|---|
 | `AbsIntegrallyClosed.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `AcceptGood.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `AcceptGood.lean` | 1 | 1 | strenge Replay-Quelle 1 |
 | `AcceptScoped.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `AcyclicTests.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AdaptedHom.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1568,7 +1568,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `AttachedRepresentations.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Audit.lean` | 112 | 6 | NICHT IM REPO 4, strenge Replay-Quelle 2 |
 | `AuditProbe.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `AuditProbe2.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `AuditProbe2.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `AutCharLFunction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AutomorphicAsAlgebraic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AuxPairVanishing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1581,11 +1581,11 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Average.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `AveragingMap.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AxTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `AxiomCheck.lean` | 4 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `AxiomCheck.lean` | 4 | 2 | strenge Replay-Quelle 2 |
 | `AxiomControl.lean` | 9 | 1 | NICHT IM REPO 1 |
-| `AxiomPolicySoundness.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `AxiomPolicySoundness.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `AxiomReadout.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `AxiomsCheck.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `AxiomsCheck.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `BadShare.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BadTypes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Balanced.lean` | 1 | 1 | NICHT IM REPO 1 |
@@ -1601,11 +1601,11 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `BaseChangeWeight.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BaseLevel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BaseLevelOfLabel.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `Basic.lean` | 47 | 19 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 15, strenge Replay-Quelle 1 |
+| `Basic.lean` | 47 | 19 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 14, strenge Replay-Quelle 2 |
 | `Batch-Audit.WF1RzPym.zip!Consumer.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `Batch-Audit.WF1RzPym.zip!GraphControl.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `Batch-Audit.WF1RzPym.zip!Negative.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Batch-Audit.WF1RzPym.zip!Positive.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `Batch-Audit.WF1RzPym.zip!Positive.lean` | 1 | 1 | strenge Replay-Quelle 1 |
 | `Batch-Audit.WF1RzPym.zip!RadialGrid.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `BdR.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BdRPlus.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1695,39 +1695,39 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ChartedSchemes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Charts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Chebotarev.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Check.lean` | 153 | 9 | NICHT IM REPO 5, im Repo, aber keine Replay-Quelle 3, strenge Replay-Quelle 1 |
+| `Check.lean` | 153 | 9 | NICHT IM REPO 5, strenge Replay-Quelle 4 |
 | `CheckAllSeamScales.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `CheckCertifiedPolynomialPositivity.lean` | 8 | 2 | NICHT IM REPO 2 |
 | `CheckClosure.lean` | 7 | 2 | NICHT IM REPO 2 |
 | `CheckComplexEnergy.lean` | 4 | 1 | NICHT IM REPO 1 |
-| `CheckConditioning.lean` | 7 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `CheckConditioning.lean` | 7 | 1 | strenge Replay-Quelle 1 |
 | `CheckDecayWindow.lean` | 100 | 1 | NICHT IM REPO 1 |
 | `CheckDecayWrongConstant.lean` | 100 | 1 | NICHT IM REPO 1 |
 | `CheckDerivRejected.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `CheckDynamicSchur.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckE067MasonAlgebra.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `CheckDynamicSchur.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckE067MasonAlgebra.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `CheckExchange.lean` | 106 | 1 | NICHT IM REPO 1 |
 | `CheckExchangeWrongFactor.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `CheckMasonCertificate.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckMasonNeumann.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckMasonResolventRefined.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `CheckMasonCertificate.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckMasonNeumann.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckMasonResolventRefined.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `CheckMellin.lean` | 116 | 1 | NICHT IM REPO 1 |
-| `CheckMultiField.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckNonlinear.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckP0.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckQNMFluxOrientation.lean` | 14 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `CheckMultiField.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckNonlinear.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckP0.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckQNMFluxOrientation.lean` | 14 | 2 | strenge Replay-Quelle 2 |
 | `CheckRH.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `CheckRadial.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `CheckRadial.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `CheckReduction.lean` | 118 | 1 | NICHT IM REPO 1 |
-| `CheckReferenceWalk.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckRichardsonErrorBound.lean` | 12 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `CheckReferenceWalk.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `CheckRichardsonErrorBound.lean` | 12 | 2 | strenge Replay-Quelle 2 |
 | `CheckRiemannChallenge.lean` | 6 | 1 | NICHT IM REPO 1 |
-| `CheckSSZProfileComparison.lean` | 6 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckSSZProfileDisambiguation.lean` | 10 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `CheckSagnac.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CheckScope.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `CheckSSZProfileComparison.lean` | 6 | 1 | strenge Replay-Quelle 1 |
+| `CheckSSZProfileDisambiguation.lean` | 10 | 2 | strenge Replay-Quelle 2 |
+| `CheckSagnac.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `CheckScope.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `CheckScopeAndSeams.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `CheckSegmentedEnergyExact.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `CheckSegmentedEnergyExact.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `CheckSeries.lean` | 110 | 1 | NICHT IM REPO 1 |
 | `CheckThetaDifferentiation.lean` | 100 | 1 | NICHT IM REPO 1 |
 | `CheckThetaEndpoints.lean` | 98 | 1 | NICHT IM REPO 1 |
@@ -1751,7 +1751,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ChosenPlaces.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ChowlaSelberg.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CircleMean.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ClaimSnapshot.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ClaimSnapshot.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `ClassCount.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ClassCountBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ClassGaussSums.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1765,10 +1765,10 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Climbing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Clock.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `ClosedClasses.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ClosureEvaluatorSoundness.lean` | 7 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ClosureEvaluatorSoundness.lean` | 7 | 1 | strenge Replay-Quelle 1 |
 | `ClosureEvaluatorSoundness.red.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ClosureEvidence.lean` | 11 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `ClosureReference.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ClosureEvidence.lean` | 11 | 2 | strenge Replay-Quelle 2 |
+| `ClosureReference.lean` | 1 | 1 | strenge Replay-Quelle 1 |
 | `CocompactIntegrable.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CocycleContinuity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CocycleCounts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1817,13 +1817,13 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ConstantFunctions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ConstantLineFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ConstantTerm.lean` | 3 | 3 | im Repo, aber keine Replay-Quelle 3 |
-| `ConstraintConditioning.lean` | 10 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ConstraintElim.lean` | 28 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
+| `ConstraintConditioning.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `ConstraintElim.lean` | 28 | 3 | strenge Replay-Quelle 3 |
 | `Consumer.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `ContinuationAtOne.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ContinuityAtlas.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ContinuousCocycles.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `ContinuousSpectralCertificate.lean` | 10 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ContinuousSpectralCertificate.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `Contraction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Convergence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CoprimeFactors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1938,7 +1938,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `DimensionFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DirichletTheta.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DirtyBase.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `DiscreteLaplacianExact.lean` | 6 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `DiscreteLaplacianExact.lean` | 6 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `DiscretePhaseResonance.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `DiscretePrimeTorus.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `DiscreteTorusContract.lean` | 3 | 1 | NICHT IM REPO 1 |
@@ -1954,20 +1954,20 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Dual.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DualWeights.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DualityInequality.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `DynamicSchurEquivalence.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `DynamicTraversal.lean` | 54 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `E067A2Kinetic.lean` | 33 | 4 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
-| `E067A2KonformBedingt.lean` | 5 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `DynamicSchurEquivalence.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `DynamicTraversal.lean` | 54 | 2 | Vorlage einer korrigierten Quelle 2 |
+| `E067A2Kinetic.lean` | 33 | 4 | NICHT IM REPO 1, strenge Replay-Quelle 3 |
+| `E067A2KonformBedingt.lean` | 5 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `E067B2A3Derivative.lean` | 29 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `E067B2A3Radial.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `E067MasonAlgebra.lean` | 6 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `E067NeutralMaxwell.lean` | 3 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `E067P5ActionBlock.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `E067B2A3Radial.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `E067MasonAlgebra.lean` | 6 | 1 | strenge Replay-Quelle 1 |
+| `E067NeutralMaxwell.lean` | 3 | 1 | strenge Replay-Quelle 1 |
+| `E067P5ActionBlock.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `E067RH_Volterra.lean` | 26 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `E067_LEAN_A_Cone.lean` | 32 | 4 | im Repo, aber keine Replay-Quelle 3, strenge Replay-Quelle 1 |
-| `E067_LEAN_B_Consumer.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `E067_LEAN_B_Reduction.lean` | 38 | 3 | Vorlage einer korrigierten Quelle 1, im Repo, aber keine Replay-Quelle 2 |
-| `E067_LEAN_B_Reduction_v2.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `E067_LEAN_A_Cone.lean` | 32 | 4 | strenge Replay-Quelle 4 |
+| `E067_LEAN_B_Consumer.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `E067_LEAN_B_Reduction.lean` | 38 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
+| `E067_LEAN_B_Reduction_v2.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `Edge.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EdgePair.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EdgePairEvaluation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1988,7 +1988,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `EndpointBounds.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `EndpointContract.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `EndpointLimitFull.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `EnergyConservation.lean` | 28 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
+| `EnergyConservation.lean` | 28 | 3 | strenge Replay-Quelle 3 |
 | `EnergyEstimate.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EnergyReduction.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `EntireLFunction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2013,7 +2013,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Existence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExistenceTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExpSurjective.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ExpectedFailureSemantics.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `ExpectedFailureSemantics.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `ExplicitBandExportAudit_ni5s1vhp.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ExplicitBandMissingAxiom_xq_j1fvf.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ExplicitBandReorderedAxioms_xq_j1fvf.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -2194,7 +2194,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `GramSection.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `GramSectionBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GraphControl.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `GraphParity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `GraphParity.lean` | 1 | 1 | strenge Replay-Quelle 1 |
 | `GreenAnalysis.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `GreenAudit.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `GreenOrientation.lean` | 27 | 1 | strenge Replay-Quelle 1 |
@@ -2470,14 +2470,14 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `LongExactSequences.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LongForms.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `LongGap.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `Loop.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `Loop.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `LowRankIdentity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LyapunovEntries.lean` | 31 | 3 | NICHT IM REPO 2, Vorlage einer korrigierten Quelle 1 |
-| `LyapunovEntriesHminus.lean` | 31 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
+| `LyapunovEntriesHminus.lean` | 31 | 3 | strenge Replay-Quelle 3 |
 | `MackeyFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Magnitudes.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `MahlerForms.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Main.lean` | 19 | 9 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 5, strenge Replay-Quelle 1 |
+| `Main.lean` | 19 | 9 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 4, strenge Replay-Quelle 2 |
 | `MainConclusion.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `MainInequality.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MainSummands.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2490,10 +2490,10 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `MarkedPairs.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `MarkedPrimeType.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MarkedPrimes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MasonFinite.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MasonResolvent.lean` | 33 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
-| `MasonResolventRefined.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MasonSingular.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `MasonFinite.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `MasonResolvent.lean` | 33 | 3 | strenge Replay-Quelle 3 |
+| `MasonResolventRefined.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `MasonSingular.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `Mass.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MassBasic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MassRatio.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2549,7 +2549,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `MomentTransport.lean` | 22 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `Moments.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `MonomialCoefficientVector.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MoreResults.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `MoreResults.lean` | 1 | 1 | strenge Replay-Quelle 1 |
 | `MovedVacuumComb.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MovingKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MovingTheQuotient.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2561,12 +2561,12 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `MultivariatePolynomials.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MutantResidual.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `MutantSchur.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `MutationTestSoundness.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `MutationTestSoundness.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `Nabla.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Naht.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `NameModulus.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NameWeilAction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `NamedAxiomReadback.lean` | 12 | 5 | NICHT IM REPO 4, im Repo, aber keine Replay-Quelle 1 |
+| `NamedAxiomReadback.lean` | 12 | 5 | NICHT IM REPO 4, strenge Replay-Quelle 1 |
 | `NamedData.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Names.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NamesAtSplitLevel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2617,7 +2617,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `OpenCellPairing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OpenOrbitIntegral.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OpenSubfunctors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `OperatorEquiv.lean` | 28 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
+| `OperatorEquiv.lean` | 28 | 3 | strenge Replay-Quelle 3 |
 | `OrbitClassSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OrbitSize.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OrbitalUnfolding.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2699,7 +2699,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `PolynomialVectors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PositionGroup.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Positions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Positive.lean` | 3 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `Positive.lean` | 3 | 1 | strenge Replay-Quelle 1 |
 | `PositiveType.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PrimeCompensator.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `PrimeDecomposition.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2723,7 +2723,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ProductsAndTransport.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProductsSpan.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProfileConsumerLimit.lean` | 3 | 2 | NICHT IM REPO 2 |
-| `ProfileOrigin.lean` | 6 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ProfileOrigin.lean` | 6 | 1 | strenge Replay-Quelle 1 |
 | `ProfiniteCharacters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProfiniteGalois.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Project.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -2743,7 +2743,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `PsiDecay.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PsiKTypes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PsiSmooth.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `QNMFluxOrientation.lean` | 12 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `QNMFluxOrientation.lean` | 12 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `QuadField.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `QuadFieldSplitting.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `QuadraticRelation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2769,9 +2769,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RHUniformBetaControl.lean` | 9 | 1 | NICHT IM REPO 1 |
 | `RHVolterraTailEstimates.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `RHXiSeam.lean` | 22 | 1 | strenge Replay-Quelle 1 |
-| `RadialCoverCertificate.lean` | 5 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `RadialCoverCertificate.lean` | 5 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `RadialGrid.lean` | 5 | 2 | NICHT IM REPO 2 |
-| `RadialP0.lean` | 26 | 12 | im Repo, aber keine Replay-Quelle 12 |
+| `RadialP0.lean` | 26 | 12 | Vorlage einer korrigierten Quelle 11, strenge Replay-Quelle 1 |
 | `RadialSchrodingerTransform.lean` | 3 | 1 | strenge Replay-Quelle 1 |
 | `RadiusLemma.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RallisFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2782,7 +2782,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RatModInt.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RationalPoints.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `RationalRep.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RayleighCoverBounds.lean` | 8 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `RayleighCoverBounds.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `RayleighDirection.lean` | 5 | 2 | NICHT IM REPO 2 |
 | `RealAndFinitePoints.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RealBandLimits.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2800,7 +2800,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RecTExistsPartial.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `ReciprocityComponentBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReciprocityLaw.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RecursiveOperatorClosure.lean` | 3 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `RecursiveOperatorClosure.lean` | 3 | 1 | strenge Replay-Quelle 1 |
 | `RedSkeleton.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ReducedClosure.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReducedGroups.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2809,7 +2809,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ReductionModP.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReferenceQuantumWalk.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `Reflection.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `RegularArealCenterNoGo.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `RegularArealCenterNoGo.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `RegularParameters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RegularRepL2.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Regularity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2822,7 +2822,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RelativeChains.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `RelativeContract.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `RelativePhase.lean` | 88 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `ReleaseAuthorizationSoundness.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `ReleaseAuthorizationSoundness.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `RemovingPlanes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RendererDiscrepancy.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `RepresentationDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2844,7 +2844,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RibetLemma.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RibetMatrices.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RibetMethod.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RichardsonErrorBound.lean` | 10 | 3 | im Repo, aber keine Replay-Quelle 3 |
+| `RichardsonErrorBound.lean` | 10 | 3 | Vorlage einer korrigierten Quelle 2, strenge Replay-Quelle 1 |
 | `RiemannChallenge.lean` | 28 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `RiemannChallengeAdapter.lean` | 26 | 1 | strenge Replay-Quelle 1 |
 | `RiemannFormAdelic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2876,7 +2876,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SSZCanonicalModel.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `SSZCanonicalRegularity.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `SSZClosureLogic.lean` | 104 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZCounterexamples.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `SSZCounterexamples.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `SSZCriticalEndpoint.lean` | 86 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZDiamondBackreaction.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `SSZDiamondFeedback.lean` | 54 | 1 | strenge Replay-Quelle 1 |
@@ -2887,25 +2887,25 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SSZFull.lean` | 114 | 1 | strenge Replay-Quelle 1 |
 | `SSZGravityIdentities.lean` | 114 | 1 | strenge Replay-Quelle 1 |
 | `SSZInverseSagnac.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZKineticPos.lean` | 39 | 4 | im Repo, aber keine Replay-Quelle 3, strenge Replay-Quelle 1 |
+| `SSZKineticPos.lean` | 39 | 4 | strenge Replay-Quelle 4 |
 | `SSZMatterEnergy.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZMetricReconstruction.lean` | 68 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZMultiFieldSpectral.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SSZNonlinearDecoupling.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `SSZMultiFieldSpectral.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `SSZNonlinearDecoupling.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZOrientationAverage.lean` | 80 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZP0CircularOrbits.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SSZP0ExactIsotropic.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `SSZP0CircularOrbits.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `SSZP0ExactIsotropic.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `SSZPaperAll.lean` | 114 | 13 | NICHT IM REPO 2, strenge Replay-Quelle 11 |
 | `SSZPotential.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZProfileComparison.lean` | 6 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SSZProfileDisambiguation.DRAFT.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SSZProfileDisambiguation.lean` | 8 | 3 | im Repo, aber keine Replay-Quelle 3 |
+| `SSZProfileComparison.lean` | 6 | 1 | strenge Replay-Quelle 1 |
+| `SSZProfileDisambiguation.DRAFT.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `SSZProfileDisambiguation.lean` | 8 | 3 | Vorlage einer korrigierten Quelle 3 |
 | `SSZQuarticGlobal.lean` | 98 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZQuarticPlateau.lean` | 92 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZRegularization.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZRotationDynamics.lean` | 74 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZSegmentationCore.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZSegmentationMeasure.lean` | 3 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `SSZSegmentationMeasure.lean` | 3 | 1 | strenge Replay-Quelle 1 |
 | `SSZTensorNewtonV12.lean` | 49 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZTraversalDensity.lean` | 62 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `SSZVariationalLogic.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
@@ -2913,8 +2913,8 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SUnitsAndClassNumber.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SafeMoves.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Sagnac.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SagnacFormal.lean` | 33 | 4 | im Repo, aber keine Replay-Quelle 3, strenge Replay-Quelle 1 |
-| `Sagnac_Emitter_Receiver_Kinematics.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `SagnacFormal.lean` | 33 | 4 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
+| `Sagnac_Emitter_Receiver_Kinematics.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `Sandwich.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Scale.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SchurBound.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2928,15 +2928,15 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SchurOrthogonality.lean` | 3 | 3 | im Repo, aber keine Replay-Quelle 3 |
 | `SchurTest.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `SchwartzBruhat.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ScientificVerdictSeparation.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `ScientificVerdictSeparation.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `SectionLifts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SectorBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SeedRepresentation.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Seesaw.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SeesawIdentity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SeesawTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SegmentationControls.lean` | 3 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SegmentedEnergyExact.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `SegmentationControls.lean` | 3 | 1 | strenge Replay-Quelle 1 |
+| `SegmentedEnergyExact.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `SelmerBasic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SelmerData.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SelmerDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2997,7 +2997,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SobolevBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SobolevCell.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SortedExponents.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `SourceArtifactBinding.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `SourceArtifactBinding.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `SourceCompare.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `SourceContract.lean` | 6 | 1 | NICHT IM REPO 1 |
 | `SpaceBasic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3030,11 +3030,11 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SquareIntegrability.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SquareLaw.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SquareLawFourier.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SszFinal.lean` | 34 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
-| `SszFinal2.lean` | 34 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
-| `SszItem9Unterbestimmung.lean` | 30 | 4 | Vorlage einer korrigierten Quelle 1, im Repo, aber keine Replay-Quelle 3 |
-| `SszP0Isotropic.lean` | 34 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
-| `SszP0Metrics.lean` | 34 | 3 | im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
+| `SszFinal.lean` | 34 | 3 | strenge Replay-Quelle 3 |
+| `SszFinal2.lean` | 34 | 3 | strenge Replay-Quelle 3 |
+| `SszItem9Unterbestimmung.lean` | 30 | 4 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
+| `SszP0Isotropic.lean` | 34 | 3 | strenge Replay-Quelle 3 |
+| `SszP0Metrics.lean` | 34 | 3 | strenge Replay-Quelle 3 |
 | `StableCells.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `StableLattice.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `StableSpaces.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3068,7 +3068,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SumOverUnits.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Supervisor.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `SylowReduction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Sylvester3x3.lean` | 41 | 7 | NICHT IM REPO 3, Vorlage einer korrigierten Quelle 1, im Repo, aber keine Replay-Quelle 2, strenge Replay-Quelle 1 |
+| `Sylvester3x3.lean` | 41 | 7 | NICHT IM REPO 3, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
 | `TFourBetaDiscriminant.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `TailBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TameActions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3181,9 +3181,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `TraceRelations.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TrackF-Befund01.zip!Margin.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `Traversal.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `TraversalKernel.lean` | 8 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `TraversalKernelV1.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `TraversalRecurrenceScope.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `TraversalKernel.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `TraversalKernelV1.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `TraversalRecurrenceScope.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `TriangleArrows.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TriangleLevelExponent.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TriangleLifts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3242,7 +3242,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ValuedMatrix.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `VanishingDescends.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `VectorKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `VerificationTrustBoundary.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `VerificationTrustBoundary.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `VirtualCharacters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `VolterraBoundaryUniqueness.lean` | 12 | 1 | NICHT IM REPO 1 |
 | `VolterraBridge.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -3251,8 +3251,8 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `VolterraOde.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `VolterraScopeControl.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `VolterraSourceControl.failed.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `VolterraSourceControl.lean` | 6 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
-| `VolterraSourceMatching.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `VolterraSourceControl.lean` | 6 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `VolterraSourceMatching.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `VolumeKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Voronoi.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `WarningAsError.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -3296,42 +3296,42 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ZetaRectangleSymmetry.lean` | 9 | 1 | NICHT IM REPO 1 |
 | `ZetaTrivial.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ZpowSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `a0_s5_b_nicht_kovariant.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `a0_s5_b_nicht_kovariant.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `anthropic-paper-index.lean` | 4 | 1 | NICHT IM REPO 1 |
 | `anthropic-solution.lean` | 4 | 1 | NICHT IM REPO 1 |
 | `apex-probe.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `api-probe.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `axiom_check.lean` | 13 | 3 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 2 |
-| `axiom_check_nogo.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `axiom_check.lean` | 13 | 3 | NICHT IM REPO 1, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `axiom_check_nogo.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `axiom_check_repro.lean` | 5 | 1 | NICHT IM REPO 1 |
-| `chain_v1.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `chain_v2.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `chain_v1.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `chain_v2.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `check_axioms.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `consumer_freeze_green.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `dn_closure.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `dn_closure.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `energy_conservation_1d.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `export-audit.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `first.lean` | 2 | 2 | NICHT IM REPO 2 |
 | `gaussian_counterexample_v0_draft.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `gaussian_counterexample_v1.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `kink_nullmode.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `kink_nullmode.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `negative_control_v1.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `nogo_axiom_check.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `nogo_rank1.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `nogo_stack.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `nogo_axiom_check.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `nogo_rank1.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `nogo_stack.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
 | `openai-final.lean` | 4 | 1 | NICHT IM REPO 1 |
 | `openai-statement.lean` | 4 | 1 | NICHT IM REPO 1 |
-| `ppn_beta_extraction.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `probe1.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `probe2.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `probe3.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `probe4.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `probe_api_20261025.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ppn_beta_extraction.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `probe1.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `probe2.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `probe3.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `probe4.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `probe_api_20261025.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `probe_mul.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `rank2_axiom_check.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `rank2_main.lean` | 4 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `rank2_axiom_check.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `rank2_main.lean` | 4 | 1 | strenge Replay-Quelle 1 |
 | `second.lean` | 2 | 2 | NICHT IM REPO 2 |
 | `strict-seam-negative.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `t14_underdetermination.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `t14_underdetermination.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
 
 Pfade, Hashes und Ablageorte jeder Fassung stehen in der Maschinenfassung unter `lean_fassungen` und `dateien`.

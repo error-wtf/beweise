@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 4 Theorem-Einträge | [`ThetaMellinHeight`](../../eigen/riemann/replay/src/ThetaMellinHeight.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/RH-Eigen__ThetaMellinHeight.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/RH-Eigen__ThetaMellinHeight.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 4 Theorem-Einträge | [`ThetaMellinHeight`](../../eigen/riemann/replay/src/ThetaMellinHeight.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/RH-Eigen__ThetaMellinHeight.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/RH-Eigen__ThetaMellinHeight.json) |
 | RH-Replay 03.12. | `RH_BUILD_ONLY` | [`ThetaMellinHeight`](../../eigen/riemann/replay/src/ThetaMellinHeight.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/ThetaMellinHeight.log) |
 | RH-Replay 02.12. | `RH_BUILD_ONLY` | [`ThetaMellinHeight`](../../eigen/riemann/replay/src/ThetaMellinHeight.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/ThetaMellinHeight.log) |
 

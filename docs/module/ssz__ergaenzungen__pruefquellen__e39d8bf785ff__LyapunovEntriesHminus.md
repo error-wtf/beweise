@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`e39d8bf785ff.LyapunovEntriesHminus`](../../eigen/ssz/ergaenzungen/pruefquellen/e39d8bf785ff/LyapunovEntriesHminus.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__e39d8bf785ff_LyapunovEntriesHminus.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__e39d8bf785ff_LyapunovEntriesHminus.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`e39d8bf785ff.LyapunovEntriesHminus`](../../eigen/ssz/ergaenzungen/pruefquellen/e39d8bf785ff/LyapunovEntriesHminus.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__e39d8bf785ff_LyapunovEntriesHminus.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Pruefquellen__e39d8bf785ff_LyapunovEntriesHminus.json) |
 
 ## Fachliche Einordnung
 

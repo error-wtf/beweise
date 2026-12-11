@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 9 Theorem-Einträge | [`SourceArtifactBinding`](../../eigen/ssz-verwandt/abnahme-und-negativtests/c4dc8d2306b1/SourceArtifactBinding.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-AbnahmeNegativ__SourceArtifactBinding.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-AbnahmeNegativ__SourceArtifactBinding.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 9 Theorem-Einträge | [`SourceArtifactBinding`](../../eigen/ssz-verwandt/abnahme-und-negativtests/c4dc8d2306b1/SourceArtifactBinding.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-AbnahmeNegativ__SourceArtifactBinding.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-AbnahmeNegativ__SourceArtifactBinding.json) |
 
 ## Fachliche Einordnung
 

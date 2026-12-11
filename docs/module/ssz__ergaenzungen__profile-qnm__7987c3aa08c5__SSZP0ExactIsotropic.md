@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 12 Theorem-Einträge | [`SSZP0ExactIsotropic`](../../eigen/ssz/ergaenzungen/profile-qnm/7987c3aa08c5/SSZP0ExactIsotropic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ProfilQNM__SSZP0ExactIsotropic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-ProfilQNM__SSZP0ExactIsotropic.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 12 Theorem-Einträge | [`SSZP0ExactIsotropic`](../../eigen/ssz/ergaenzungen/profile-qnm/7987c3aa08c5/SSZP0ExactIsotropic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-ProfilQNM__SSZP0ExactIsotropic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-ProfilQNM__SSZP0ExactIsotropic.json) |
 
 ## Fachliche Einordnung
 

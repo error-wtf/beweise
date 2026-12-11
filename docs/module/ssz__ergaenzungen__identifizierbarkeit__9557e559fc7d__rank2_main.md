@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 23 Theorem-Einträge | [`rank2_main`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/9557e559fc7d/rank2_main.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Identifizierbarkeit__rank2_main.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Identifizierbarkeit__rank2_main.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 23 Theorem-Einträge | [`rank2_main`](../../eigen/ssz/ergaenzungen/identifizierbarkeit/9557e559fc7d/rank2_main.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Identifizierbarkeit__rank2_main.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Identifizierbarkeit__rank2_main.json) |
 
 ## Fachliche Einordnung
 

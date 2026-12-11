@@ -1,6 +1,6 @@
 # Kernel-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-11T00:42:32Z, Beleg `belege/replay-20261210` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
+Stand des strikten Replays: 2026-12-11T08:18:36Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
 Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokollen; Maschinenfassung [LEAN_KERNEL_VERIFICATION.json](LEAN_KERNEL_VERIFICATION.json).
 
 **3512 Einträge im Typprotokoll (3296 verschiedene Namen): 3512 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
@@ -50,7 +50,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 
 ## Abweichungen und Ausnahmen
 
-- Nicht im strengen Lauf: 36 Module (identisch, kontrolle, tor, vorlage). Die zwei Tore sind bewusst rot; ihre Gründe stehen in der Quittung.
+- Nicht im strengen Lauf: 37 Module (identisch, kontrolle, tor, vorlage). Die zwei Tore sind bewusst rot; ihre Gründe stehen in der Quittung.
 - Im Quelltext deklarierte Axiome: 1.
 - Module mit `#print axioms`-Abfragen zu Konstanten anderer Module: 36 (`SSZ-ArbeitsFassungen/CheckScope`, `SSZ-Core/Audit`, `SSZ-Einzelbezug/AxiomsCheck`, `SSZ-Einzelbezug/CheckConditioning`, `SSZ-Einzelbezug/CheckSegmentedEnergyExact`, `SSZ-Identifizierbarkeit/axiom_check`, `SSZ-Identifizierbarkeit/axiom_check_nogo`, `SSZ-Identifizierbarkeit/e9cadbc84612.axiom_check`, `SSZ-Identifizierbarkeit/nogo_axiom_check`, `SSZ-Identifizierbarkeit/rank2_axiom_check`, `SSZ-NachtragMason/CheckE067MasonAlgebra`, `SSZ-NachtragMason/CheckMasonCertificate`, `SSZ-NachtragMason/CheckMasonNeumann`, `SSZ-NachtragMason/CheckMasonResolventRefined`, `SSZ-NachtragMason/MasonGeneral.Main`, `SSZ-NachtragMason/Neumann.AxiomCheck`, `SSZ-Operatoren/CheckDynamicSchur`, `SSZ-Operatoren/CheckMultiField`, `SSZ-Operatoren/CheckNonlinear`, `SSZ-Operatoren/CheckRadial`, `SSZ-Operatoren/E067_LEAN_B_Consumer`, `SSZ-Portal/Check`, `SSZ-PortalHistorisch/10cca1b0b9dc.Check`, `SSZ-PortalHistorisch/b78ee50a52cd.Check`, `SSZ-PortalHistorisch/d5227e195889.Check`, `SSZ-ProfilQNM/CheckP0`, `SSZ-ProfilQNM/CheckQNMFluxOrientation`, `SSZ-ProfilQNM/CheckSSZProfileComparison`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@103b192f5603.SSZProfileDisambiguation`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@368a32a2c764.SSZProfileDisambiguation`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@3d2d8122a72d.SSZProfileDisambiguation`, `SSZ-Pruefquellen/NamedAxiomReadback`, `SSZ-RadialP0/AxiomCheck`, `SSZ-TransportFehler/640911706a83.CheckRichardsonErrorBound`, `SSZ-Traversalsegmente/CheckReferenceWalk`, `SSZ-V16/Audit`).
 - Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}.

@@ -1,12 +1,12 @@
 # Erklärung der Zählungen
 
-Alle Zahlen stammen aus der Quittung und den Typprotokollen des aktuellen Laufs (2026-12-11T00:42:32Z). Erzeugt von `tools/build_verification.py`; Tabellen in [ZAEHLUNGEN.json](ZAEHLUNGEN.json).
+Alle Zahlen stammen aus der Quittung und den Typprotokollen des aktuellen Laufs (2026-12-11T08:18:36Z). Erzeugt von `tools/build_verification.py`; Tabellen in [ZAEHLUNGEN.json](ZAEHLUNGEN.json).
 
 ## Die verschiedenen Zahlen des Laufs
 
 | Zahl | Bedeutung |
 |---|---|
-| 390 | geführte Einträge in der Quittung: 267 gezählte Forschungsmodule, 4 Basismodule, 13 Tore und 0 Ausnahmen; die Modulliste `forschung/module.json` führt jede Lean-Datei einmal |
+| 391 | geführte Einträge in der Quittung: 267 gezählte Forschungsmodule, 4 Basismodule, 14 Tore und 0 Ausnahmen; die Modulliste `forschung/module.json` führt jede Lean-Datei einmal |
 | 3165 | Theoreme in den gezählten Forschungsmodulen: Diagnose jedes Theorems im Lauf, einschließlich automatisch erzeugter Hilfssätze der Taktiken und als `private` erklärter Sätze |
 | 3512 | Einträge im Typprotokoll aller Gruppen: die 3165 Theoreme der Forschungsmodule plus 347 Theoreme der Basismodule. Vier Namen stehen in zwei Gruppen: `VolterraCore.*` in Mathverify und in den eigenen Quellsätzen (gleiche Quelle an zwei Orten, bytegleich) |
 | 2974 | öffentliche Sätze, die Nanoda zusätzlich nachgerechnet hat: 3165 abzüglich 191 privater Deklarationen der Forschungsmodule |

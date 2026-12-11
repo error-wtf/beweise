@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f888725dd8d67.SagnacFormal`](../../eigen/ssz/ergaenzungen/pruefquellen/888725dd8d67/SagnacFormal.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__888725dd8d67_SagnacFormal.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__888725dd8d67_SagnacFormal.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f888725dd8d67.SagnacFormal`](../../eigen/ssz/ergaenzungen/pruefquellen/888725dd8d67/SagnacFormal.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__888725dd8d67_SagnacFormal.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Pruefquellen__888725dd8d67_SagnacFormal.json) |
 
 ## Fachliche Einordnung
 

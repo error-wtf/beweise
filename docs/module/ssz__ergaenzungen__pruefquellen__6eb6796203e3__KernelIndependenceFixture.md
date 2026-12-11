@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `KONTROLLE_BESTANDEN`; 2 Theorem-Einträge | [`fassungen.f6eb6796203e3.KernelIndependenceFixture`](../../eigen/ssz/ergaenzungen/pruefquellen/6eb6796203e3/KernelIndependenceFixture.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__6eb6796203e3_KernelIndependenceFixture.compile.log) |
+| Strichter Replay 10.12. | `KONTROLLE_BESTANDEN`; 2 Theorem-Einträge | [`fassungen.f6eb6796203e3.KernelIndependenceFixture`](../../eigen/ssz/ergaenzungen/pruefquellen/6eb6796203e3/KernelIndependenceFixture.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__6eb6796203e3_KernelIndependenceFixture.compile.log) |
 
 ## Fachliche Einordnung
 

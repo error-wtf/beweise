@@ -142,7 +142,7 @@ vermeiden. Die Berichte zählen die Fälle „nur in Lean bewiesen“ gesondert 
 ### Beziehung zwischen Manuskriptaussage und Lean-Satz
 
 Der zitierte Name muss vollständig sein und genau so im Typprotokoll des strikten Replays stehen
-(`forschung/belege/replay-20261210/typen/`, lesbar aufbereitet je Gruppe im Arbeitsbereich unter `lean/typen/`).
+(`forschung/belege/replay-20261211/typen/`, lesbar aufbereitet je Gruppe im Arbeitsbereich unter `lean/typen/`).
 Der Auditor liest den Lean-Quelltext (`forschung/ssz/…`) und die dortigen Definitionen, nicht nur den Typ.
 
 Definitionen (`def`, `structure`, `abbrev`, `class`, `inductive`, `instance`) stehen nicht im Typprotokoll, das nur

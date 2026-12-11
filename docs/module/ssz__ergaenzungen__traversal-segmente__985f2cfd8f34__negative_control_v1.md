@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `OFFEN_ERWARTET_ROT` | [`negative_control_v1`](../../eigen/ssz/ergaenzungen/traversal-segmente/985f2cfd8f34/negative_control_v1.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Traversalsegmente__negative_control_v1.compile.log) |
+| Strichter Replay 10.12. | `OFFEN_ERWARTET_ROT` | [`negative_control_v1`](../../eigen/ssz/ergaenzungen/traversal-segmente/985f2cfd8f34/negative_control_v1.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Traversalsegmente__negative_control_v1.compile.log) |
 
 ## Fachliche Einordnung
 

@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`Positive`](../../eigen/ssz/ergaenzungen/arbeitsfassungen/7f25b30974f7/Positive.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ArbeitsFassungen__Positive.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-ArbeitsFassungen__Positive.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`Positive`](../../eigen/ssz/ergaenzungen/arbeitsfassungen/7f25b30974f7/Positive.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-ArbeitsFassungen__Positive.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-ArbeitsFassungen__Positive.json) |
 
 ## Fachliche Einordnung
 

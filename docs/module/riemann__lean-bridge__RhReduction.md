@@ -15,7 +15,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 6 Theorem-Einträge | [`Mathverify.RhReduction`](../../projekte/mathverify/Mathverify/RhReduction.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_RhReduction.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_RhReduction.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 6 Theorem-Einträge | [`Mathverify.RhReduction`](../../projekte/mathverify/Mathverify/RhReduction.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/Mathverify__Mathverify_RhReduction.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/Mathverify__Mathverify_RhReduction.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 6 Theorem-Einträge | [`Mathverify.RhReduction`](../../projekte/mathverify/Mathverify/RhReduction.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.RhReduction.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.RhReduction.json) |
 
 ## Fachliche Einordnung

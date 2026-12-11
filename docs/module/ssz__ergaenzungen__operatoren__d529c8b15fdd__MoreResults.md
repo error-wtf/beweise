@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 2 Theorem-Einträge | [`MoreResults`](../../eigen/ssz/ergaenzungen/operatoren/d529c8b15fdd/MoreResults.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Operatoren__MoreResults.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Operatoren__MoreResults.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 2 Theorem-Einträge | [`MoreResults`](../../eigen/ssz/ergaenzungen/operatoren/d529c8b15fdd/MoreResults.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Operatoren__MoreResults.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Operatoren__MoreResults.json) |
 
 ## Fachliche Einordnung
 

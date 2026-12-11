@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`CheckSSZProfileComparison`](../../eigen/ssz/ergaenzungen/profile-qnm/507c148b5d10/CheckSSZProfileComparison.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ProfilQNM__CheckSSZProfileComparison.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-ProfilQNM__CheckSSZProfileComparison.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`CheckSSZProfileComparison`](../../eigen/ssz/ergaenzungen/profile-qnm/507c148b5d10/CheckSSZProfileComparison.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-ProfilQNM__CheckSSZProfileComparison.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-ProfilQNM__CheckSSZProfileComparison.json) |
 
 ## Fachliche Einordnung
 

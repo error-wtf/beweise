@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 7 Theorem-Einträge | [`RadialSchrodingerTransform`](../../eigen/ssz-verwandt/radiale-transformation/7fa3bd7b5730/RadialSchrodingerTransform.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Verwandt__RadialSchrodingerTransform.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Verwandt__RadialSchrodingerTransform.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 7 Theorem-Einträge | [`RadialSchrodingerTransform`](../../eigen/ssz-verwandt/radiale-transformation/7fa3bd7b5730/RadialSchrodingerTransform.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Verwandt__RadialSchrodingerTransform.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Verwandt__RadialSchrodingerTransform.json) |
 | SSZ-verwandter Quellreplay | `SSZ_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`RadialSchrodingerTransform`](../../eigen/ssz-verwandt/radiale-transformation/7fa3bd7b5730/RadialSchrodingerTransform.lean) | [Quittung](../../evidence/ssz-verwandt/receipt.json) · [Rohlog](../../evidence/ssz-verwandt/RadialSchrodingerTransform.log) |
 
 Benannte transitive Axiome im Replay der SSZ-verwandten Quellen (kein Ersatz für die Signaturprüfung):

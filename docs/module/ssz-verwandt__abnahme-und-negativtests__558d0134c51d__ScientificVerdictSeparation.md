@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 10 Theorem-Einträge | [`ScientificVerdictSeparation`](../../eigen/ssz-verwandt/abnahme-und-negativtests/558d0134c51d/ScientificVerdictSeparation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-AbnahmeNegativ__ScientificVerdictSeparation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-AbnahmeNegativ__ScientificVerdictSeparation.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 10 Theorem-Einträge | [`ScientificVerdictSeparation`](../../eigen/ssz-verwandt/abnahme-und-negativtests/558d0134c51d/ScientificVerdictSeparation.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-AbnahmeNegativ__ScientificVerdictSeparation.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-AbnahmeNegativ__ScientificVerdictSeparation.json) |
 
 ## Fachliche Einordnung
 

@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `OFFEN_ERWARTET_ROT` | [`Negative`](../../eigen/ssz/ergaenzungen/arbeitsfassungen/e73b79cbf7a7/Negative.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-ArbeitsFassungen__Negative.compile.log) |
+| Strichter Replay 10.12. | `OFFEN_ERWARTET_ROT` | [`Negative`](../../eigen/ssz/ergaenzungen/arbeitsfassungen/e73b79cbf7a7/Negative.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-ArbeitsFassungen__Negative.compile.log) |
 
 ## Fachliche Einordnung
 

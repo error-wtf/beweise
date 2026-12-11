@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 20 Theorem-Einträge | [`DynamicSchurEquivalence`](../../eigen/ssz/ergaenzungen/operatoren/de4908455f14/DynamicSchurEquivalence.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Operatoren__DynamicSchurEquivalence.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Operatoren__DynamicSchurEquivalence.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 20 Theorem-Einträge | [`DynamicSchurEquivalence`](../../eigen/ssz/ergaenzungen/operatoren/de4908455f14/DynamicSchurEquivalence.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Operatoren__DynamicSchurEquivalence.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Operatoren__DynamicSchurEquivalence.json) |
 
 ## Fachliche Einordnung
 

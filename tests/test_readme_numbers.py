@@ -70,11 +70,19 @@ class ReadmeNumbers(unittest.TestCase):
         self.assertTrue(all(len(v['gegen'])==3 for g in self.liste['gruppen'] for v in (g.get('fassungen') or {}).values()
                             if isinstance(v,dict) and v.get('gegen')),'„je gegen drei Fassungen“ gilt nicht für jedes Prüfskript')
         self.assertEqual(self.zahl(r'(\d+) Vorlagen \(Originale dokumentierter Korrekturen: '), (status['VORLAGE_GEPRUEFT'],))
+        # Seit dem vierzehnten Lauf kommt ein Tor hinzu, das nie zu den 105 gehörte: der rote Stummel mit Doppelendung
+        # `.red.lean` (eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb). Er bleibt aus der Summe heraus und ist in
+        # der README mit Namen genannt.
+        tore=[r for r in self.quittung['module'] if r['status']=='OFFEN_ERWARTET_ROT']
+        zusatz=sorted(r['id'].split('/',1)[1] for r in tore if r['id'].endswith('.red'))
+        self.assertEqual(zusatz,['ClosureEvaluatorSoundness.red'])
+        for name in zusatz:
+            self.assertIn('`'+name+'`',self.text)
         self.assertEqual(self.zahl(r'(\d+) bytegleiche Doppelgaben, (\d+) bestandener Axiom-Prüfaufbau – zusammen mit den (\d+) neuen bewusst roten Toren die (\d+) am 10\.12\.2026 ausgeschlossenen Dateien'),
-                         (status['IDENTISCH_STRENG'],status['KONTROLLE_BESTANDEN'],status['OFFEN_ERWARTET_ROT']-TORE_L12,105))
+                         (status['IDENTISCH_STRENG'],status['KONTROLLE_BESTANDEN'],status['OFFEN_ERWARTET_ROT']-TORE_L12-len(zusatz),105))
         # 105 Dateien: die 79 der Fassungszeilen plus Vorlagen, Doppelgaben, Prüfaufbau und die drei neuen Tore.
         self.assertEqual(fassungen+status['VORLAGE_GEPRUEFT']+status['IDENTISCH_STRENG']+status['KONTROLLE_BESTANDEN']
-                         +status['OFFEN_ERWARTET_ROT']-TORE_L12,105)
+                         +status['OFFEN_ERWARTET_ROT']-TORE_L12-len(zusatz),105)
         # Jede Zeile der Quittung ist ein Eintrag der Modulliste – Modul, Abhaengigkeit, Tor, Fassung, Vorlage, Doppelgabe oder
         # Pruefaufbau – und umgekehrt. Ein Pruefstueck mit `gegen` steht je Gegenstand einmal in der Quittung (Kennung mit `@`).
         ids=[r['id'] for r in self.quittung['module']]

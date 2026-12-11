@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 2 Theorem-Einträge | [`RindlerFrequencyCounterexample`](../../eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Verwandt__RindlerFrequencyCounterexample.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Verwandt__RindlerFrequencyCounterexample.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 2 Theorem-Einträge | [`RindlerFrequencyCounterexample`](../../eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Verwandt__RindlerFrequencyCounterexample.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Verwandt__RindlerFrequencyCounterexample.json) |
 | SSZ-verwandter Quellreplay | `SSZ_BUILD_WITH_QUERIES`; 2 Axiomabfragen | [`RindlerFrequencyCounterexample`](../../eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean) | [Quittung](../../evidence/ssz-verwandt/receipt.json) · [Rohlog](../../evidence/ssz-verwandt/RindlerFrequencyCounterexample.log) |
 
 Benannte transitive Axiome im Replay der SSZ-verwandten Quellen (kein Ersatz für die Signaturprüfung):

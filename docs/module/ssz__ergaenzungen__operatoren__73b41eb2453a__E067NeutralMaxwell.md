@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 14 Theorem-Einträge | [`E067NeutralMaxwell`](../../eigen/ssz/ergaenzungen/operatoren/73b41eb2453a/E067NeutralMaxwell.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Operatoren__E067NeutralMaxwell.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Operatoren__E067NeutralMaxwell.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 14 Theorem-Einträge | [`E067NeutralMaxwell`](../../eigen/ssz/ergaenzungen/operatoren/73b41eb2453a/E067NeutralMaxwell.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Operatoren__E067NeutralMaxwell.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Operatoren__E067NeutralMaxwell.json) |
 
 ## Fachliche Einordnung
 

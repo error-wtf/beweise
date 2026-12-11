@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f0f3a27ce5f38.SszItem9Unterbestimmung`](../../eigen/ssz/ergaenzungen/pruefquellen/0f3a27ce5f38/SszItem9Unterbestimmung.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__0f3a27ce5f38_SszItem9Unterbestimmung.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__0f3a27ce5f38_SszItem9Unterbestimmung.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f0f3a27ce5f38.SszItem9Unterbestimmung`](../../eigen/ssz/ergaenzungen/pruefquellen/0f3a27ce5f38/SszItem9Unterbestimmung.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__0f3a27ce5f38_SszItem9Unterbestimmung.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Pruefquellen__0f3a27ce5f38_SszItem9Unterbestimmung.json) |
 
 ## Fachliche Einordnung
 

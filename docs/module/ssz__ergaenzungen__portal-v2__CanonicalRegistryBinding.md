@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 4 Theorem-Einträge | [`CanonicalRegistryBinding`](../../eigen/ssz/ergaenzungen/portal-v2/CanonicalRegistryBinding.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Portal__CanonicalRegistryBinding.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Portal__CanonicalRegistryBinding.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 4 Theorem-Einträge | [`CanonicalRegistryBinding`](../../eigen/ssz/ergaenzungen/portal-v2/CanonicalRegistryBinding.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Portal__CanonicalRegistryBinding.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Portal__CanonicalRegistryBinding.json) |
 | SSZ-Portal-V2-Replay | `SSZ_BUILD_WITH_QUERIES`; 3 Axiomabfragen | [`CanonicalRegistryBinding`](../../eigen/ssz/ergaenzungen/portal-v2/CanonicalRegistryBinding.lean) | [Quittung](../../evidence/ssz-portal-v2/receipt.json) · [Rohlog](../../evidence/ssz-portal-v2/logs/CanonicalRegistryBinding.log) |
 
 Benannte transitive Axiome im SSZ-Portal-V2-Replay (kein Ersatz für die Signaturprüfung):

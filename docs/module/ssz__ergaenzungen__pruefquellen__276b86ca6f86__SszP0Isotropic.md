@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f276b86ca6f86.SszP0Isotropic`](../../eigen/ssz/ergaenzungen/pruefquellen/276b86ca6f86/SszP0Isotropic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__276b86ca6f86_SszP0Isotropic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__276b86ca6f86_SszP0Isotropic.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`fassungen.f276b86ca6f86.SszP0Isotropic`](../../eigen/ssz/ergaenzungen/pruefquellen/276b86ca6f86/SszP0Isotropic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__276b86ca6f86_SszP0Isotropic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Pruefquellen__276b86ca6f86_SszP0Isotropic.json) |
 
 ## Fachliche Einordnung
 

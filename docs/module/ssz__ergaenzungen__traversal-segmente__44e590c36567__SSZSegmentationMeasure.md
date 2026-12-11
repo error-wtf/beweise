@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 20 Theorem-Einträge | [`SSZSegmentationMeasure`](../../eigen/ssz/ergaenzungen/traversal-segmente/44e590c36567/SSZSegmentationMeasure.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Traversalsegmente__SSZSegmentationMeasure.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Traversalsegmente__SSZSegmentationMeasure.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 20 Theorem-Einträge | [`SSZSegmentationMeasure`](../../eigen/ssz/ergaenzungen/traversal-segmente/44e590c36567/SSZSegmentationMeasure.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Traversalsegmente__SSZSegmentationMeasure.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Traversalsegmente__SSZSegmentationMeasure.json) |
 
 ## Fachliche Einordnung
 

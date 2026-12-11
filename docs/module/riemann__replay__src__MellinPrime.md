@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 9 Theorem-Einträge | [`MellinPrime`](../../eigen/riemann/replay/src/MellinPrime.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/RH-Eigen__MellinPrime.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/RH-Eigen__MellinPrime.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 9 Theorem-Einträge | [`MellinPrime`](../../eigen/riemann/replay/src/MellinPrime.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/RH-Eigen__MellinPrime.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/RH-Eigen__MellinPrime.json) |
 | RH-Replay 03.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`MellinPrime`](../../eigen/riemann/replay/src/MellinPrime.lean) | [Quittung](../../evidence/replay-rh/receipt.json) · [Rohlog](../../evidence/replay-rh/MellinPrime.log) |
 | RH-Replay 02.12. | `RH_BUILD_WITH_QUERIES`; 4 Axiomabfragen | [`MellinPrime`](../../eigen/riemann/replay/src/MellinPrime.lean) | [Quittung](../../evidence/rh-20261202/receipt.json) · [Rohlog](../../evidence/rh-20261202/MellinPrime.log) |
 

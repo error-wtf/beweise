@@ -1,6 +1,6 @@
 # Lean-Pfade ohne strengen Replay-Beleg
 
-Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (469 Pfade) und der Quittung des strikten Replays vom 2026-12-11T00:42:32Z. Maschinenlesbar: [PFADE_OHNE_STRENGEN_BELEG.json](PFADE_OHNE_STRENGEN_BELEG.json).
+Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (469 Pfade) und der Quittung des strikten Replays vom 2026-12-11T08:18:36Z. Maschinenlesbar: [PFADE_OHNE_STRENGEN_BELEG.json](PFADE_OHNE_STRENGEN_BELEG.json).
 
 **398 Pfade** tragen den strengen Beleg, **71** nicht (davon 49 ohne jeden erfassten Lauf). Gezählt werden Pfade, nicht Sätze. „Ohne Beleg“ heißt nicht „falsch“, sondern: In keinem erfassten strengen Lauf gewesen.
 
@@ -8,13 +8,13 @@ Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (469 Pfade) und de
 
 | Klasse | Pfade | davon nur ältere Läufe | eigene Sätze | Definitionen | `example` | Bedeutung |
 |---|---:|---:|---:|---:|---:|---|
-| `TOR_BEWUSST_ROT` | 14 | 2 | 12 | 1 | 5 | Tor oder Ausnahme des strikten Replays: bewusst rot, kein Beweis |
+| `TOR_BEWUSST_ROT` | 15 | 2 | 19 | 7 | 5 | Tor oder Ausnahme des strikten Replays: bewusst rot, kein Beweis |
 | `BYTEGLEICH_MIT_STRENGER_QUELLE` | 0 | 0 | 0 | 0 | 0 | SHA-256 wie eine Quelle des strikten Replays |
 | `VORLAGE_STRENG_GEPRUEFTER_KORREKTUR` | 55 | 20 | 262 | 81 | 5 | Original einer korrigierten Fassung, die im selben Lauf streng geprüft ist (Herkunftsliste) |
 | `KONTROLLE_BESTANDEN` | 1 | 0 | 2 | 0 | 0 | Prüfaufbau mit Axiomdeklaration: Compile und Volldiagnose zeigen genau die erwartete Axiombasis |
 | `NEGATIVKONTROLLE` | 0 | 0 | 0 | 0 | 0 | Abnahme- und Negativtests; die Datei soll scheitern oder ein Scheitern prüfen |
 | `MIT_AXIOMDEKLARATION` | 0 | 0 | 0 | 0 | 0 | erklärt mindestens ein `axiom`; kann den strikten Replay nicht bestehen |
-| `MIT_SORRY` | 1 | 0 | 7 | 6 | 0 | enthält `sorry` außerhalb von Kommentaren; kann den strikten Replay nicht bestehen |
+| `MIT_SORRY` | 0 | 0 | 0 | 0 | 0 | enthält `sorry` außerhalb von Kommentaren; kann den strikten Replay nicht bestehen |
 | `SONDE` | 0 | 0 | 0 | 0 | 0 | Prüfskript (`run_cmd`/`run_meta`) ohne eigene Sätze |
 | `PRUEFSTUECK` | 0 | 0 | 0 | 0 | 0 | nur Importe, `example`, `#check`, `#print`; keine benannte Deklaration |
 | `NUR_DEFINITIONEN` | 0 | 0 | 0 | 0 | 0 | Definitionen oder `example`, aber kein benannter Satz |
@@ -22,7 +22,7 @@ Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (469 Pfade) und de
 
 Die erste passende Regel gewinnt. `private`-Sätze sind in den Sätzen enthalten. Ältere Läufe sind Builds mit Axiomabfragen oder Modulaudits vom 2. und 3.12.2026; sie bleiben als Historie sichtbar und ersetzen den strikten Replay nicht.
 
-## `TOR_BEWUSST_ROT` (14 Pfade)
+## `TOR_BEWUSST_ROT` (15 Pfade)
 
 | Pfad | Sätze | Def. | `example` | ältere Läufe |
 |---|---:|---:|---:|---|
@@ -31,6 +31,7 @@ Die erste passende Regel gewinnt. `private`-Sätze sind in den Sätzen enthalten
 | `eigen/ssz-verwandt/abnahme-und-negativtests/670d97f6c8bd/Indirect.lean` | 2 | 0 | 0 | — |
 | `eigen/ssz-verwandt/abnahme-und-negativtests/6f4ec5a70cf3/DirtyBase.lean` | 2 | 0 | 0 | — |
 | `eigen/ssz-verwandt/abnahme-und-negativtests/916e6a1cc9b8/RejectOracle.lean` | 0 | 0 | 0 | — |
+| `eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb/ClosureEvaluatorSoundness.red.lean` | 7 | 6 | 0 | — |
 | `eigen/ssz/ergaenzungen/arbeitsfassungen/e73b79cbf7a7/Negative.lean` | 0 | 0 | 1 | — |
 | `eigen/ssz/ergaenzungen/traversal-segmente/985f2cfd8f34/negative_control_v1.lean` | 1 | 1 | 0 | — |
 | `eigen/ssz/traversal/traversal_kernel_20261106/lean/NegativeControl.lean` | 0 | 0 | 1 | — |
@@ -106,9 +107,3 @@ Die erste passende Regel gewinnt. `private`-Sätze sind in den Sätzen enthalten
 | Pfad | Sätze | Def. | `example` | ältere Läufe |
 |---|---:|---:|---:|---|
 | `eigen/ssz/ergaenzungen/pruefquellen/6eb6796203e3/KernelIndependenceFixture.lean` | 2 | 0 | 0 | — |
-
-## `MIT_SORRY` (1 Pfade)
-
-| Pfad | Sätze | Def. | `example` | ältere Läufe |
-|---|---:|---:|---:|---|
-| `eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb/ClosureEvaluatorSoundness.red.lean` | 7 | 6 | 0 | — |

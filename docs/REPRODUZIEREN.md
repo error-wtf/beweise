@@ -67,7 +67,7 @@ Seit dem 10.12.2026 (Abend) liest das Werkzeug den Quelltext kommentarbewusst (`
 
 Voraussetzungen: Toolchain `leanprover/lean4:v4.35.0-rc4` mit `lean`, `leanexport` und `nanoda_bin`; die neun in der Modulliste gepinnten Bibliotheken auf genau diesen Git-Revisionen, mit bereits gebauten Oleans. Kein Lake, kein Netz, kein Download; die Bibliothekscaches werden nur gelesen. Ein vorhandener Cache ist kein Nachweis eines Bibliotheks-Builds aus dem Quelltext. `--nur GRUPPE` läuft nur über diese Gruppe und ihre Importe und ersetzt keine volle Quittung.
 
-Die archivierte Quittung ist [belege/quittung.json](../forschung/belege/quittung.json), die Rohbelege (Laufprotokolle, elaborierte Typen) liegen unter [belege/replay-20261210/](../forschung/belege/replay-20261210/). Daraus erzeugt `python3 -IB tools/build_research_register.py` das [Modulregister](../forschung/REGISTER.md) und das [Satzregister](../forschung/SATZREGISTER.md) (jeder Satz mit Typ und Axiombasis). `--check` davon ist Teil des Release-Tors und baut kein Lean; er vergleicht Quittung, Modulliste, Quellhashes, Rohbelege, Herkunftsliste, aufgelöste Axiom-Abfragen und die Zählung im [Prüfstand](../forschung/PRUEFSTAND.md). Stand bis zum 08.12.2026 war der Forschungszweig allein (26 Module, 144 exportierte Deklarationen, Quittung `belege/nanoda.json`); er ist als Gruppe `RH` und `SSZ-Uhr` Teil desselben Laufs. Die endlichen und symbolischen Kontrollskripte beider Linien stehen neben den Modulen, ihre Ausgaben im [Kontrollprotokoll](../forschung/belege/kontrollen.txt). Stand, Grenzen und dokumentierte Korrekturen: [Prüfstand](../forschung/PRUEFSTAND.md) sowie [Innere Segmentierung](../forschung/ssz/traversal-uhr/INNERE_SEGMENTIERUNG.md).
+Die archivierte Quittung ist [belege/quittung.json](../forschung/belege/quittung.json), die Rohbelege (Laufprotokolle, elaborierte Typen) liegen unter [belege/replay-20261211/](../forschung/belege/replay-20261211/). Daraus erzeugt `python3 -IB tools/build_research_register.py` das [Modulregister](../forschung/REGISTER.md) und das [Satzregister](../forschung/SATZREGISTER.md) (jeder Satz mit Typ und Axiombasis). `--check` davon ist Teil des Release-Tors und baut kein Lean; er vergleicht Quittung, Modulliste, Quellhashes, Rohbelege, Herkunftsliste, aufgelöste Axiom-Abfragen und die Zählung im [Prüfstand](../forschung/PRUEFSTAND.md). Stand bis zum 08.12.2026 war der Forschungszweig allein (26 Module, 144 exportierte Deklarationen, Quittung `belege/nanoda.json`); er ist als Gruppe `RH` und `SSZ-Uhr` Teil desselben Laufs. Die endlichen und symbolischen Kontrollskripte beider Linien stehen neben den Modulen, ihre Ausgaben im [Kontrollprotokoll](../forschung/belege/kontrollen.txt). Stand, Grenzen und dokumentierte Korrekturen: [Prüfstand](../forschung/PRUEFSTAND.md) sowie [Innere Segmentierung](../forschung/ssz/traversal-uhr/INNERE_SEGMENTIERUNG.md).
 
 ## Aus einem frischen Klon und in der CI
 
@@ -79,7 +79,7 @@ cd beweise
 python3 -IB tools/check_release.py
 python3 -IB forschung/replay.py --bin /pfad/zur/toolchain/bin \
   --packages /pfad/zu/mathlib-projekt/.lake/packages --out /pfad/außerhalb/des/klons \
-  --belegverzeichnis belege/replay-20261210
+  --belegverzeichnis belege/replay-20261211
 python3 -IB tools/compare_receipt.py /pfad/außerhalb/des/klons/quittung.json
 ```
 

@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 14 Theorem-Einträge | [`ClosureReference`](../../eigen/ssz-verwandt/abschluss-und-kondition/6c8dc8aa32f6/ClosureReference.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Einzelbezug__ClosureReference.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Einzelbezug__ClosureReference.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 14 Theorem-Einträge | [`ClosureReference`](../../eigen/ssz-verwandt/abschluss-und-kondition/6c8dc8aa32f6/ClosureReference.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Einzelbezug__ClosureReference.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Einzelbezug__ClosureReference.json) |
 
 ## Fachliche Einordnung
 

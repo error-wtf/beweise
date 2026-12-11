@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 7 Theorem-Einträge | [`Sagnac_Emitter_Receiver_Kinematics`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/sagnac/Sagnac_Emitter_Receiver_Kinematics.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-NachtragSagnac__Sagnac_Emitter_Receiver_Kinematics.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-NachtragSagnac__Sagnac_Emitter_Receiver_Kinematics.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 7 Theorem-Einträge | [`Sagnac_Emitter_Receiver_Kinematics`](../../eigen/ssz/nachtraege/NACHTRAG_SAGNAC_E067_20261124/sagnac/Sagnac_Emitter_Receiver_Kinematics.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-NachtragSagnac__Sagnac_Emitter_Receiver_Kinematics.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-NachtragSagnac__Sagnac_Emitter_Receiver_Kinematics.json) |
 
 ## Fachliche Einordnung
 

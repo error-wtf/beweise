@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 13 Theorem-Einträge | [`Mathverify.SszP0Isotropic`](../../projekte/mathverify/Mathverify/SszP0Isotropic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_SszP0Isotropic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_SszP0Isotropic.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 13 Theorem-Einträge | [`Mathverify.SszP0Isotropic`](../../projekte/mathverify/Mathverify/SszP0Isotropic.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/Mathverify__Mathverify_SszP0Isotropic.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/Mathverify__Mathverify_SszP0Isotropic.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 13 Theorem-Einträge | [`Mathverify.SszP0Isotropic`](../../projekte/mathverify/Mathverify/SszP0Isotropic.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.SszP0Isotropic.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.SszP0Isotropic.json) |
 
 ## Fachliche Einordnung

@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 2 Theorem-Einträge | [`MutationTestSoundness`](../../eigen/ssz-verwandt/abnahme-und-negativtests/84c250ce0656/MutationTestSoundness.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-AbnahmeNegativ__MutationTestSoundness.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-AbnahmeNegativ__MutationTestSoundness.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 2 Theorem-Einträge | [`MutationTestSoundness`](../../eigen/ssz-verwandt/abnahme-und-negativtests/84c250ce0656/MutationTestSoundness.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-AbnahmeNegativ__MutationTestSoundness.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-AbnahmeNegativ__MutationTestSoundness.json) |
 
 ## Fachliche Einordnung
 

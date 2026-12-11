@@ -341,6 +341,30 @@ class AktuelleListe(unittest.TestCase):
             with self.subTest(modul=r['id']):
                 self.assertEqual(sorted(self.zeilen[r['id']]['importe']), sorted(r['importe']))
 
+    def test_tore_und_kontrolle_wie_in_der_quittung(self):
+        # Seit dem vierzehnten Lauf genuegt fuer ein Tor nicht jedes Rot: Die Quittung traegt den vorgesehenen
+        # Erwartungstext (tore_erwartet der Liste) und das gemessene Fehlerbild; ein Tor der Negativbasis (tore_basis) ist
+        # nachsichtig gebaut worden, damit die Kettenglieder es importieren koennen. Die Kontrollzeile nennt Grund und Ziel.
+        tore={i for i,z in self.zeilen.items() if z['rolle']=='tor'}
+        self.assertEqual({r['id'] for r in self.quittung['module'] if r['status']=='OFFEN_ERWARTET_ROT'},tore)
+        basis={i for i,z in self.zeilen.items() if z['negativbasis']}
+        self.assertTrue(basis<=tore,basis)
+        for r in self.quittung['module']:
+            if r['id'] in tore:
+                with self.subTest(modul=r['id']):
+                    self.assertEqual(r['tor_erwartet'],self.zeilen[r['id']]['tor_erwartet'])
+                    self.assertTrue(r['fehlerbild'],'Tor ohne Fehlerbild')
+                    self.assertNotEqual(r['status'],'TOR_FALSCHES_FEHLERBILD')
+                    self.assertEqual(r.get('basis_exit',0) if r['id'] in basis else None,0 if r['id'] in basis else None)
+            elif r['rolle']=='kontrolle':
+                with self.subTest(modul=r['id']):
+                    self.assertEqual(r['status'],'KONTROLLE_BESTANDEN')
+                    self.assertEqual((r['grund'],r['ziel']),(self.zeilen[r['id']]['grund'],self.zeilen[r['id']]['ziel']))
+        # Eine Zeile, die eine Negativbasis sieht, ist selbst ein Tor (prueft negativkette); die Basis wird nur nachsichtig gebaut.
+        for i,z in self.zeilen.items():
+            if z['negativ']:
+                self.assertIn(i,tore,i)
+
 
 if __name__ == '__main__':
     unittest.main()

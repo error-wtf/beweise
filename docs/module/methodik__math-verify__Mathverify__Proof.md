@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 4 Theorem-Einträge | [`Mathverify.Proof`](../../projekte/mathverify/Mathverify/Proof.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/Mathverify__Mathverify_Proof.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/Mathverify__Mathverify_Proof.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 4 Theorem-Einträge | [`Mathverify.Proof`](../../projekte/mathverify/Mathverify/Proof.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/Mathverify__Mathverify_Proof.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/Mathverify__Mathverify_Proof.json) |
 | Mathverify-Replay 03.12. | `BUILT_AND_AUDITED`; 4 Theorem-Einträge | [`Mathverify.Proof`](../../projekte/mathverify/Mathverify/Proof.lean) | [Quittung](../../evidence/mathverify-20261203/receipt.json) · [Rohlog](../../evidence/mathverify-20261203/logs/Mathverify.Proof.build.log) · [Theorem-Typen](../../evidence/mathverify-20261203/declarations/Mathverify.Proof.json) |
 
 ## Fachliche Einordnung

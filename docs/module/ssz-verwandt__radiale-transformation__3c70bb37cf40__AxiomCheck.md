@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`AxiomCheck`](../../eigen/ssz-verwandt/radiale-transformation/3c70bb37cf40/AxiomCheck.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-RadialP0__AxiomCheck.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-RadialP0__AxiomCheck.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`AxiomCheck`](../../eigen/ssz-verwandt/radiale-transformation/3c70bb37cf40/AxiomCheck.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-RadialP0__AxiomCheck.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-RadialP0__AxiomCheck.json) |
 
 ## Fachliche Einordnung
 

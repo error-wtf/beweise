@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`d827c8921387.ConstraintElim`](../../eigen/ssz/ergaenzungen/pruefquellen/d827c8921387/ConstraintElim.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261210/logs/SSZ-Pruefquellen__d827c8921387_ConstraintElim.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261210/typen/SSZ-Pruefquellen__d827c8921387_ConstraintElim.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`d827c8921387.ConstraintElim`](../../eigen/ssz/ergaenzungen/pruefquellen/d827c8921387/ConstraintElim.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Pruefquellen__d827c8921387_ConstraintElim.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Pruefquellen__d827c8921387_ConstraintElim.json) |
 
 ## Fachliche Einordnung
 
