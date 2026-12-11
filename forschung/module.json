@@ -311,6 +311,43 @@
    ]
   },
   {
+   "id": "SSZ-GM-Korrektur",
+   "titel": "SSZ: Korrekturfassung (M1) der produktiven Analytik – Testklasse C^∞ statt analytisch; eigene Grundlagen, Faltungsbeweis, Skalierung und Gravitationskollaps (T02)",
+   "quellen": [
+    {
+     "wurzel": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur",
+     "hinweis": "Korrekturfassung vom 11.12.2026 mit eigenen Modulnamen korrektur.*; die historische Gruppe SSZ-GM bleibt unverändert (Archiv)"
+    }
+   ],
+   "module": [
+    "korrektur.SSZAnalyticTargets",
+    "korrektur.SSZEnergyBridges",
+    "korrektur.SSZClosureLogic",
+    "korrektur.SSZQuarticGlobal",
+    "korrektur.SSZQuarticPlateau",
+    "korrektur.SSZCriticalEndpoint",
+    "korrektur.M1Grund",
+    "korrektur.M1Faltung",
+    "korrektur.M1Skalierung",
+    "korrektur.M1T02",
+    "korrektur.M1Vergleich"
+   ],
+   "korrekturen": [
+    {
+     "modul": [
+      "korrektur.SSZAnalyticTargets",
+      "korrektur.SSZEnergyBridges",
+      "korrektur.SSZClosureLogic",
+      "korrektur.SSZQuarticGlobal",
+      "korrektur.SSZQuarticPlateau",
+      "korrektur.SSZCriticalEndpoint"
+     ],
+     "art": "Deklaration",
+     "text": "Korrektur der Testklasse in `WeakGradient` (`korrektur/SSZAnalyticTargets.lean`): Die historische Fassung testete gegen `ContDiff ℝ ⊤ test`; in der gepinnten Mathlib ist `⊤ = ω : WithTop ℕ∞` die analytische Stufe, und jede kompakt getragene analytische Funktion auf ℝ³ ist 0. Die Testklasse bestand damit nur aus der Nullfunktion, und die Relation setzte Feld und Gradient nicht in Beziehung (formal verifiziertes Gegenmodell: `SSZ.M1.legacy_accepts_false_gradient`). Jetzt: `ContDiff ℝ ∞ test` (C^∞), wie der Manuskriptkommentar („smooth“) es vorsieht. Alle Zieltypen, Domänen, Funktionale und Energien sind unverändert übernommen; die übrigen fünf übernommenen Module sind mechanische Umbenennungen (Modul- und Namensraumpräfix), ihre Beweise sind unverändert."
+    }
+   ]
+  },
+  {
    "id": "SSZ-Core",
    "titel": "SSZ: Carmen Core 0.4 (zeitlich-phasenbezogener Kern)",
    "quellen": [

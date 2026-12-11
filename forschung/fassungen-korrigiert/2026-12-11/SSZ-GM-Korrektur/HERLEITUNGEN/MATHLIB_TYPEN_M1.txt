@@ -1,0 +1,210 @@
+# Mathlib-Protokoll der M1-Module – elaborierte Typen (Ausgabe von lean, 2026-12-11T12:17:44Z)
+Quelle der Abfragen: m1/sonden/ssz/korrektur/MATHLIB_TYPEN.lean; Toolchain leanprover--lean4---v4.35.0-rc4; die Abfragedatei kompiliert mit ENDE 0 (keine Fehlerzeilen unten).
+
+@exists_contDiff_tsupport_subset : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {s : Set E} {x : E} {n : ℕ∞},
+  s ∈ 𝓝 x → ∃ f, tsupport f ⊆ s ∧ HasCompactSupport f ∧ ContDiff ℝ (↑n) f ∧ range f ⊆ Icc 0 1 ∧ f x = 1
+@contDiff_omega_iff_analyticOnNhd : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {f : E → F}, ContDiff 𝕜 ω f ↔ AnalyticOnNhd 𝕜 f univ
+@AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3}
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {f : E → F} {U : Set E},
+  AnalyticOnNhd 𝕜 f U → IsPreconnected U → ∀ {z₀ : E}, z₀ ∈ U → f =ᶠ[𝓝 z₀] 0 → EqOn f 0 U
+@ContDiffBump.hasCompactSupport : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : HasContDiffBump E] {c : E} (f : ContDiffBump c) [FiniteDimensional ℝ E], HasCompactSupport ↑f
+@ContDiffBump.one_of_mem_closedBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : HasContDiffBump E] {c : E} (f : ContDiffBump c) {x : E}, x ∈ Metric.closedBall c f.rIn → ↑f x = 1
+@ContDiffBump.support_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : HasContDiffBump E] {c : E} (f : ContDiffBump c), Function.support ↑f = Metric.ball c f.rOut
+@ContDiffBump.contDiff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : HasContDiffBump E] {c : E} (f : ContDiffBump c) {n : ℕ∞}, ContDiff ℝ ↑n ↑f
+@Continuous.memLp_of_hasCompactSupport : ∀ {E : Type u_1} {p : ENNReal} [inst : NormedAddCommGroup E] {X : Type u_2}
+  [inst_1 : TopologicalSpace X] [inst_2 : MeasurableSpace X] {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
+  [OpensMeasurableSpace X] {f : X → E}, Continuous f → HasCompactSupport f → MemLp f p μ
+@integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] {μ : Measure E} [BorelSpace E] [FiniteDimensional ℝ E]
+  [μ.IsAddHaarMeasure] {𝕜 : Type u_2} [inst_6 : NormedField 𝕜] [inst_7 : NormedAlgebra ℝ 𝕜] {f g : E → 𝕜} {v : E},
+  Integrable (fun x => (fderiv ℝ f x) v * g x) μ →
+    Integrable (fun x => f x * (fderiv ℝ g x) v) μ →
+      Integrable (fun x => f x * g x) μ →
+        (∀ x ∈ tsupport g, DifferentiableAt ℝ f x) →
+          (∀ x ∈ tsupport f, DifferentiableAt ℝ g x) →
+            ∫ (x : E), f x * (fderiv ℝ g x) v ∂μ = -∫ (x : E), (fderiv ℝ f x) v * g x ∂μ
+@LocallyIntegrable.integrableOn_isCompact : ∀ {X : Type u_1} {ε : Type u_2} [inst : MeasurableSpace X]
+  [inst_1 : TopologicalSpace X] [inst_2 : TopologicalSpace ε] [inst_3 : ContinuousENorm ε] {f : X → ε} {μ : Measure X}
+  [TopologicalSpace.PseudoMetrizableSpace ε] {k : Set X}, LocallyIntegrable f μ → IsCompact k → IntegrableOn f k μ
+@IntegrableOn.mul_continuousOn : ∀ {X : Type u_1} {R : Type u_2} [inst : MeasurableSpace X]
+  [inst_1 : TopologicalSpace X] {μ : Measure X} [OpensMeasurableSpace X] {K : Set X} [inst_3 : NormedRing R]
+  [SecondCountableTopologyEither X R] {g g' : X → R} [T2Space X],
+  IntegrableOn g K μ → ContinuousOn g' K → IsCompact K → IntegrableOn (fun x => g x * g' x) K μ
+@IntegrableOn.congr_fun : ∀ {α : Type u_1} {ε : Type u_2} {mα : MeasurableSpace α} {f g : α → ε} {s : Set α}
+  {μ : Measure α} [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε],
+  IntegrableOn f s μ → EqOn f g s → MeasurableSet s → IntegrableOn g s μ
+@IntegrableOn.union : ∀ {α : Type u_1} {ε : Type u_2} {mα : MeasurableSpace α} {f : α → ε} {s t : Set α} {μ : Measure α}
+  [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε] [TopologicalSpace.PseudoMetrizableSpace ε],
+  IntegrableOn f s μ → IntegrableOn f t μ → IntegrableOn f (s ∪ t) μ
+@integrableOn_univ : ∀ {α : Type u_1} {ε : Type u_2} {mα : MeasurableSpace α} {f : α → ε} {μ : Measure α}
+  [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε], IntegrableOn f univ μ ↔ Integrable f μ
+@ae_eq_zero_of_integral_contDiff_smul_eq_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : Type u_2} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace ℝ F] [CompleteSpace F] [inst_6 : MeasurableSpace E] [BorelSpace E] {f : E → F} {μ : Measure E},
+  LocallyIntegrable f μ →
+    (∀ (g : E → ℝ), ContDiff ℝ ∞ g → HasCompactSupport g → ∫ (x : E), g x • f x ∂μ = 0) → ∀ᵐ (x : E) ∂μ, f x = 0
+@ae_eq_of_integral_contDiff_smul_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {F : Type u_2} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [CompleteSpace F]
+  [inst_6 : MeasurableSpace E] [BorelSpace E] {f f' : E → F} {μ : Measure E},
+  LocallyIntegrable f μ →
+    LocallyIntegrable f' μ →
+      (∀ (g : E → ℝ), ContDiff ℝ ∞ g → HasCompactSupport g → ∫ (x : E), g x • f x ∂μ = ∫ (x : E), g x • f' x ∂μ) →
+        ∀ᵐ (x : E) ∂μ, f x = f' x
+@MemLp.locallyIntegrable : ∀ {X : Type u_1} {ε : Type u_2} [inst : MeasurableSpace X] [inst_1 : TopologicalSpace X]
+  [inst_2 : TopologicalSpace ε] [inst_3 : ContinuousENorm ε] {f : X → ε} {μ : Measure X} [IsLocallyFiniteMeasure μ]
+  {p : ENNReal}, MemLp f p μ → 1 ≤ p → LocallyIntegrable f μ
+@LocallyIntegrable.sub : ∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : TopologicalSpace X]
+  [inst_2 : NormedAddCommGroup E] {μ : Measure X} {f g : X → E},
+  LocallyIntegrable f μ → LocallyIntegrable g μ → LocallyIntegrable (f - g) μ
+@integral_congr_ae : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G}, f =ᵐ[μ] g → ∫ (a : α), f a ∂μ = ∫ (a : α), g a ∂μ
+@integral_sub : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G},
+  Integrable f μ → Integrable g μ → ∫ (a : α), f a - g a ∂μ = ∫ (a : α), f a ∂μ - ∫ (a : α), g a ∂μ
+@integral_pos_of_integrable_nonneg_nonzero : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  [inst : TopologicalSpace α] [μ.IsOpenPosMeasure] {f : α → ℝ} {x : α},
+  Continuous f → Integrable f μ → 0 ≤ f → f x ≠ 0 → 0 < ∫ (x : α), f x ∂μ
+@Integrable.mono' : ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [inst : NormedAddCommGroup β] {f : α → β} {g : α → ℝ},
+  Integrable g μ → AEStronglyMeasurable f μ → (∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) → Integrable f μ
+@Integrable.const_mul : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_2} [inst : NormedRing 𝕜]
+  {f : α → 𝕜}, Integrable f μ → ∀ (c : 𝕜), Integrable (fun x => c * f x) μ
+@Continuous.integrable_of_hasCompactSupport : ∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X]
+  [inst_1 : TopologicalSpace X] [inst_2 : NormedAddCommGroup E] {μ : Measure X} [OpensMeasurableSpace X] {f : X → E}
+  [IsFiniteMeasureOnCompacts μ], Continuous f → HasCompactSupport f → Integrable f μ
+@integrable_finsetSum' : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {ε' : Type u_2}
+  [inst : TopologicalSpace ε'] [inst_1 : ESeminormedAddCommMonoid ε'] [ContinuousAdd ε'] {ι : Type u_3} (s : Finset ι)
+  {f : ι → α → ε'}, (∀ i ∈ s, Integrable (f i) μ) → Integrable (∑ i ∈ s, f i) μ
+@Measure.integral_comp_inv_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
+  {F : Type u_2} [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F] (f : E → F) (R : ℝ),
+  ∫ (x : E), f (R⁻¹ • x) ∂μ = |R ^ Module.finrank ℝ E| • ∫ (x : E), f x ∂μ
+@Measure.measurePreserving_sub_left : ∀ {G : Type u_1} [inst : MeasurableSpace G] [inst_1 : SubtractionMonoid G]
+  [MeasurableAdd G] [MeasurableNeg G] (μ : Measure G) [μ.IsNegInvariant] [μ.IsAddLeftInvariant] (g : G),
+  MeasurePreserving (fun t => g - t) μ μ
+@measurableEmbedding_subLeft : ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : MeasurableSpace G] [MeasurableAdd G]
+  [MeasurableNeg G] (g : G), MeasurableEmbedding fun x => g - x
+@ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable : ∀ {G : Type u_1} {E' : Type u_2}
+  [inst : NormedAddCommGroup E'] {g : G → E'} [inst_1 : MeasurableSpace G] {μ : Measure G} [inst_2 : NormedSpace ℝ E']
+  [inst_3 : NormedAddCommGroup G] [inst_4 : NormedSpace ℝ G] [CompleteSpace E'] [BorelSpace G]
+  [inst_7 : FiniteDimensional ℝ G] [μ.IsAddHaarMeasure] {ι : Type u_3} {φ : ι → ContDiffBump 0} {l : Filter ι} {K : ℝ},
+  Filter.Tendsto (fun i => (φ i).rOut) l (𝓝 0) →
+    (∀ᶠ (i : ι) in l, (φ i).rOut ≤ K * (φ i).rIn) →
+      LocallyIntegrable g μ →
+        ∀ᵐ (x₀ : G) ∂μ,
+          Filter.Tendsto (fun i => convolution ((φ i).normed μ) g (ContinuousLinearMap.lsmul ℝ ℝ) μ x₀) l (𝓝 (g x₀))
+@ContDiffBump.contDiff_normed : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : HasContDiffBump E] [inst_3 : MeasurableSpace E] {c : E} (f : ContDiffBump c) {μ : Measure E} {n : ℕ∞},
+  ContDiff ℝ (↑n) (f.normed μ)
+@ContDiffBump.support_normed_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : HasContDiffBump E] [inst_3 : MeasurableSpace E] {c : E} (f : ContDiffBump c) {μ : Measure E} [BorelSpace E]
+  [FiniteDimensional ℝ E] [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure],
+  Function.support (f.normed μ) = Metric.ball c f.rOut
+@convolution_def : ∀ {𝕜 : Type u_1} {G : Type u_2} {E : Type u_3} {E' : Type u_4} {F : Type u_5}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup E'] [inst_2 : NormedAddCommGroup F] {f : G → E}
+  {g : G → E'} {x : G} [inst_3 : NontriviallyNormedField 𝕜] [inst_4 : NormedSpace 𝕜 E] [inst_5 : NormedSpace 𝕜 E']
+  [inst_6 : NormedSpace 𝕜 F] (L : E →L[𝕜] E' →L[𝕜] F) [inst_7 : MeasurableSpace G] {μ : Measure G}
+  [inst_8 : NormedSpace ℝ F] [inst_9 : Sub G], convolution f g L μ x = ∫ (t : G), (L (f t)) (g (x - t)) ∂μ
+@tendsto_one_div_add_atTop_nhds_zero_nat : ∀ {𝕜 : Type u_1} [inst : DivisionSemiring 𝕜] [inst_1 : CharZero 𝕜]
+  [inst_2 : TopologicalSpace 𝕜] [ContinuousSMul ℚ≥0 𝕜], Filter.Tendsto (fun n => 1 / (↑n + 1)) Filter.atTop (𝓝 0)
+@ContDiff.const_smul : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] {E : Type u_1}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_2} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {n : ℕ∞ω} {R : Type u_4} [inst_5 : DistribSMul R F] [SMulCommClass 𝕜 R F]
+  [ContinuousConstSMul R F] {f : E → F} (c : R), ContDiff 𝕜 n f → ContDiff 𝕜 n fun y => c • f y
+@ContDiff.mul : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {E : Type u_1} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {n : ℕ∞ω} {𝔸 : Type u_3} [inst_3 : NormedRing 𝔸] [inst_4 : NormedAlgebra 𝕜 𝔸]
+  {f g : E → 𝔸}, ContDiff 𝕜 n f → ContDiff 𝕜 n g → ContDiff 𝕜 n fun x => f x * g x
+@HasFDerivAt.const_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x : E} {𝔸 : Type u_3} [inst_3 : NormedRing 𝔸]
+  [inst_4 : NormedAlgebra 𝕜 𝔸] {a : E → 𝔸} {a' : E →L[𝕜] 𝔸},
+  HasFDerivAt a a' x → ∀ (b : 𝔸), HasFDerivAt (fun y => b * a y) (b • a') x
+@ContinuousLinearMap.hasFDerivAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : AddCommGroup E] [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F]
+  [inst_5 : Module 𝕜 F] [inst_6 : TopologicalSpace F] (f : E →L[𝕜] F) {x : E}, HasFDerivAt (⇑f) f x
+Module.finrank_fintype_fun_eq_card : ∀ (R : Type u_1) {η : Type u_2} [inst : Semiring R] [StrongRankCondition R]
+  [inst_2 : Fintype η], Module.finrank R (η → R) = Fintype.card η
+Real.tendsto_exp_neg_atTop_nhds_zero : Filter.Tendsto (fun x => Real.exp (-x)) Filter.atTop (𝓝 0)
+Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero : ∀ (n : ℕ),
+  Filter.Tendsto (fun x => x ^ n * Real.exp (-x)) Filter.atTop (𝓝 0)
+@tendsto_natCast_atTop_atTop : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : PartialOrder R] [IsOrderedRing R]
+  [Archimedean R], Filter.Tendsto Nat.cast Filter.atTop Filter.atTop
+Real.exp_nat_mul : ∀ (x : ℝ) (n : ℕ), Real.exp (↑n * x) = Real.exp x ^ n
+Real.exp_add : ∀ (x y : ℝ), Real.exp (x + y) = Real.exp x * Real.exp y
+Real.exp_neg : ∀ (x : ℝ), Real.exp (-x) = (Real.exp x)⁻¹
+Real.exp_ne_zero : ∀ (x : ℝ), Real.exp x ≠ 0
+Real.exp_pos : ∀ (x : ℝ), 0 < Real.exp x
+def SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget : Parameters → Prop :=
+fun p =>
+  ∀ Q > 0, SSZPaper.InfimumWitness (gravityFunctional p Q) 0 ∧ ¬∃ u, SSZPaper.GlobalMinimum (gravityFunctional p Q) u
+SSZ.M1.unbounded_gravity_collapse : ∀ (p : Parameters), UnboundedGravityCollapseTarget p
+SSZ.M1.kollaps_energy : ∀ (p : Parameters) (D : SSZ.M1.KollapsDaten) {R : ℝ} (hR : 0 < R) (a Q : ℝ),
+  gravityEnergy p Q (SSZ.M1.kollapsMatter D R hR) (SSZ.M1.kollapsSegment D R hR a) =
+    ((Q ^ 2 / (4 * (R ^ 3 * Real.exp (-4 * a) * ∫ (x : Space), D.h x ^ 2)) + R * ∫ (x : Space), SSZ.M1.gradSq D.h x) +
+        R ^ 3 * Real.exp (-2 * a) * ∫ (x : Space), potential p (D.h x ^ 2)) +
+      (a ^ 2 * R * ∫ (x : Space), SSZ.M1.gradSq D.Θ x) / (8 * Real.pi * p.G)
+SSZ.M1.kollaps_energy_exp : ∀ (p : Parameters) (D : SSZ.M1.KollapsDaten) (Q t : ℝ),
+  gravityEnergy p Q (SSZ.M1.kollapsMatter D (Real.exp (-t)) ⋯) (SSZ.M1.kollapsSegment D (Real.exp (-t)) ⋯ (-t)) =
+    ((Q ^ 2 / (4 * (Real.exp t * ∫ (x : Space), D.h x ^ 2)) + Real.exp (-t) * ∫ (x : Space), SSZ.M1.gradSq D.h x) +
+        Real.exp (-t) * ∫ (x : Space), potential p (D.h x ^ 2)) +
+      (t ^ 2 * Real.exp (-t) * ∫ (x : Space), SSZ.M1.gradSq D.Θ x) / (8 * Real.pi * p.G)
+SSZ.M1.kollaps_admissible : ∀ (p : Parameters) (D : SSZ.M1.KollapsDaten) {R : ℝ} (hR : 0 < R) (a : ℝ),
+  GravityAdmissible p (SSZ.M1.kollapsMatter D R hR) (SSZ.M1.kollapsSegment D R hR a)
+@SSZ.M1.weakGradient_unique : ∀ {f : Space → ℝ} {g h : Fin 3 → Space → ℝ},
+  (∀ (i : Fin 3), LocallyIntegrable (g i) volume) →
+    (∀ (i : Fin 3), LocallyIntegrable (h i) volume) →
+      WeakGradient f g → WeakGradient f h → ∀ (i : Fin 3), ∀ᵐ (x : Space), g i x = h i x
+@SSZ.M1.ae_eq_zero_of_forall_integral_mul_eq_zero : ∀ {u : Space → ℝ},
+  LocallyIntegrable u volume →
+    (∀ (test : Space → ℝ), ContDiff ℝ ∞ test → HasCompactSupport test → ∫ (x : Space), u x * test x = 0) →
+      ∀ᵐ (x : Space), u x = 0
+@SSZ.M1.ae_eq_zero_of_forall_integral_mul_eq_zero_conv : ∀ {u : Space → ℝ},
+  LocallyIntegrable u volume →
+    (∀ (test : Space → ℝ), ContDiff ℝ ∞ test → HasCompactSupport test → ∫ (x : Space), u x * test x = 0) →
+      ∀ᵐ (x : Space), u x = 0
+SSZ.M1.legacy_accepts_false_gradient : ∃ b,
+  ContDiff ℝ ∞ b ∧
+    HasCompactSupport b ∧
+      b 0 = 1 ∧ (SSZPaper.Analytic.WeakGradient (fun x => 0) fun x => b) ∧ ¬WeakGradient (fun x => 0) fun x => b
+SSZ.M1.nonempty_gravityDomain : ∀ (p : Parameters), Nonempty (GravityDomain p)
+def SSZPaper.Korrektur.Analytic.WeakGradient : (Space → ℝ) → (Fin 3 → Space → ℝ) → Prop :=
+fun f g =>
+  ∀ (i : Fin 3) (test : Space → ℝ),
+    ContDiff ℝ ∞ test →
+      HasCompactSupport test → ∫ (x : Space), f x * (fderiv ℝ test x) (Pi.single i 1) = -∫ (x : Space), g i x * test x
+structure SSZPaper.Korrektur.Analytic.RealProfile : Type
+number of parameters: 0
+fields:
+  SSZPaper.Korrektur.Analytic.RealProfile.f : Space → ℝ
+  SSZPaper.Korrektur.Analytic.RealProfile.grad : Fin 3 → Space → ℝ
+  SSZPaper.Korrektur.Analytic.RealProfile.fL2 : MemLp self.f 2 volume
+  SSZPaper.Korrektur.Analytic.RealProfile.gradL2 : ∀ (i : Fin 3), MemLp (self.grad i) 2 volume
+  SSZPaper.Korrektur.Analytic.RealProfile.weak : WeakGradient self.f self.grad
+constructor:
+  SSZPaper.Korrektur.Analytic.RealProfile.mk (f : Space → ℝ) (grad : Fin 3 → Space → ℝ) (fL2 : MemLp f 2 volume)
+    (gradL2 : ∀ (i : Fin 3), MemLp (grad i) 2 volume) (weak : WeakGradient f grad) : RealProfile
+structure SSZPaper.Korrektur.Analytic.SegmentProfile : Type
+number of parameters: 0
+fields:
+  SSZPaper.Korrektur.Analytic.SegmentProfile.y : Space → ℝ
+  SSZPaper.Korrektur.Analytic.SegmentProfile.grad : Fin 3 → Space → ℝ
+  SSZPaper.Korrektur.Analytic.SegmentProfile.yL6 : MemLp self.y 6 volume
+  SSZPaper.Korrektur.Analytic.SegmentProfile.gradL2 : ∀ (i : Fin 3), MemLp (self.grad i) 2 volume
+  SSZPaper.Korrektur.Analytic.SegmentProfile.weak : WeakGradient self.y self.grad
+constructor:
+  SSZPaper.Korrektur.Analytic.SegmentProfile.mk (y : Space → ℝ) (grad : Fin 3 → Space → ℝ) (yL6 : MemLp y 6 volume)
+    (gradL2 : ∀ (i : Fin 3), MemLp (grad i) 2 volume) (weak : WeakGradient y grad) : SegmentProfile
+def SSZPaper.Korrektur.Analytic.GravityAdmissible : Parameters → MatterProfile → SegmentProfile → Prop :=
+fun p f y =>
+  FlatAdmissible p f ∧
+    0 < weightedNorm f y ∧
+      Integrable (fun x => Real.exp (-4 * y.y x) * density f x) volume ∧
+        Integrable (fun x => Real.exp (-2 * y.y x) * potential p (density f x)) volume ∧
+          Integrable (fieldGradientSq y) volume
