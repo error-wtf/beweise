@@ -1,0 +1,37 @@
+theorem SSZ.M1.cappedHalfExp._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.cappedHalfExp.eq_1 (b t : Real) :
+  Eq (SSZ.M1.cappedHalfExp b t) (HSub.hSub (Real.exp (HDiv.hDiv (Min.min t b) (OfNat.ofNat 2))) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.M1.cappedHalfExp_lipschitz (b : Real) :
+  LipschitzWith (Subtype.mk (HDiv.hDiv (Real.exp (HDiv.hDiv b (OfNat.ofNat 2))) (OfNat.ofNat 2)) _)
+    (SSZ.M1.cappedHalfExp b) :=
+  _
+
+theorem SSZ.M1.cappedHalfExp_weakGradient (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (b : Real)
+  (hb : LE.le (OfNat.ofNat 0) b) :
+  SSZPaper.Korrektur.Analytic.WeakGradient
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    SSZ.M1.cappedHalfExp b (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul (SSZ.M1.cappedSlope b (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+      (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x)) :=
+  _
+
+theorem SSZ.M1.cappedSlope.eq_1 (b t : Real) :
+  Eq (SSZ.M1.cappedSlope b t)
+    (ite (LT.lt t b) (HDiv.hDiv (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 2)) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.integral_cappedSlope (b : Real) (hb : LE.le (OfNat.ofNat 0) b) (t : Real) :
+  Eq (intervalIntegral (fun (s : Real) => SSZ.M1.cappedSlope b s) (OfNat.ofNat 0) t MeasureTheory.MeasureSpace.volume)
+    (SSZ.M1.cappedHalfExp b t) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

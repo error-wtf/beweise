@@ -1,0 +1,105 @@
+@HasDerivAt.comp_hasFDerivAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {𝕜' : Type u_3} [inst_3 : NontriviallyNormedField 𝕜']
+  [inst_4 : NormedAlgebra 𝕜 𝕜'] {h₂ : 𝕜' → 𝕜'} {h₂' : 𝕜'} {f : E → 𝕜'} {f' : E →L[𝕜] 𝕜'} (x : E),
+  HasDerivAt h₂ h₂' (f x) → HasFDerivAt f f' x → HasFDerivAt (h₂ ∘ f) (h₂' • f') x
+@tendsto_integral_of_dominated_convergence : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G]
+  [inst_1 : NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {F : ℕ → α → G} {f : α → G} (bound : α → ℝ),
+  (∀ (n : ℕ), AEStronglyMeasurable (F n) μ) →
+    Integrable bound μ →
+      (∀ (n : ℕ), ∀ᵐ (a : α) ∂μ, ‖F n a‖ ≤ bound a) →
+        (∀ᵐ (a : α) ∂μ, Tendsto (fun n => F n a) atTop (nhds (f a))) →
+          Tendsto (fun n => ∫ (a : α), F n a ∂μ) atTop (nhds (∫ (a : α), f a ∂μ))
+@intervalIntegral.integral_hasDerivAt_right : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [CompleteSpace E] {f : ℝ → E} {a b : ℝ},
+  IntervalIntegrable f volume a b →
+    StronglyMeasurableAtFilter f (nhds b) volume →
+      ContinuousAt f b → HasDerivAt (fun u => ∫ (x : ℝ) in a..u, f x) (f b) b
+@intervalIntegral.tendsto_integral_filter_of_dominated_convergence : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E} {μ : Measure ℝ} {ι : Type u_2} {l : Filter ι}
+  [l.IsCountablyGenerated] {F : ι → ℝ → E} (bound : ℝ → ℝ),
+  (∀ᶠ (n : ι) in l, AEStronglyMeasurable (F n) (μ.restrict (uIoc a b))) →
+    (∀ᶠ (n : ι) in l, ∀ᵐ (x : ℝ) ∂μ, x ∈ uIoc a b → ‖F n x‖ ≤ bound x) →
+      IntervalIntegrable bound μ a b →
+        (∀ᵐ (x : ℝ) ∂μ, x ∈ uIoc a b → Tendsto (fun n => F n x) l (nhds (f x))) →
+          Tendsto (fun n => ∫ (x : ℝ) in a..b, F n x ∂μ) l (nhds (∫ (x : ℝ) in a..b, f x ∂μ))
+@intervalIntegral.integral_eq_sub_of_hasDerivAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {a b : ℝ} [CompleteSpace E] {f f' : ℝ → E},
+  (∀ x ∈ uIcc a b, HasDerivAt f (f' x) x) → IntervalIntegrable f' volume a b → ∫ (y : ℝ) in a..b, f' y = f b - f a
+@intervalIntegral.integral_congr_uIoo : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {a b : ℝ} {f g : ℝ → E} {μ : Measure ℝ} [NullSingletonClass μ],
+  EqOn f g (uIoo a b) → ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+@intervalIntegral.integral_indicator : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {f : ℝ → E} {μ : Measure ℝ} {a₁ a₂ a₃ : ℝ},
+  a₂ ∈ Icc a₁ a₃ → ∫ (x : ℝ) in a₁..a₃, {x | x ≤ a₂}.indicator f x ∂μ = ∫ (x : ℝ) in a₁..a₂, f x ∂μ
+@intervalIntegral.integral_congr_ae : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {a b : ℝ} {f g : ℝ → E} {μ : Measure ℝ},
+  (∀ᵐ (x : ℝ) ∂μ, x ∈ uIoc a b → f x = g x) → ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+@Measurable.ite : ∀ {α : Type u_1} {β : Type u_2} {f g : α → β} {m : MeasurableSpace α} {mβ : MeasurableSpace β}
+  {p : α → Prop} {x : DecidablePred p},
+  MeasurableSet {a | p a} → Measurable f → Measurable g → Measurable fun x_1 => if p x_1 then f x_1 else g x_1
+@MemLp.mono : ∀ {α : Type u_1} {E : Type u_2} {F : Type u_3} {m0 : MeasurableSpace α} {p : ENNReal} {μ : Measure α}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup F] {f : α → E} {g : α → F},
+  MemLp g p μ → AEStronglyMeasurable f μ → (∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ ‖g x‖) → MemLp f p μ
+@ae_all_iff : ∀ {α : Type u_1} {F : Type u_2} [inst : FunLike F (Set α) ENNReal] [inst_1 : OuterMeasureClass F α]
+  {μ : F} {ι : Sort u_3} [Countable ι] {p : α → ι → Prop},
+  (∀ᵐ (a : α) ∂μ, ∀ (i : ι), p a i) ↔ ∀ (i : ι), ∀ᵐ (a : α) ∂μ, p a i
+@Rat.denseRange_cast : ∀ {𝕜 : Type u_1} [inst : Field 𝕜] [inst_1 : LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [inst_3 : TopologicalSpace 𝕜] [OrderTopology 𝕜] [Archimedean 𝕜], DenseRange Rat.cast
+@DenseRange.induction_on : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace β] {e : α → β},
+  DenseRange e → ∀ {p : β → Prop} (b₀ : β), IsClosed {b | p b} → (∀ (a : α), p (e a)) → p b₀
+@Real.le_sqrt : ∀ {x y : ℝ}, 0 ≤ x → 0 ≤ y → (x ≤ √y ↔ x ^ 2 ≤ y)
+@Real.log_le_log : ∀ {x y : ℝ}, 0 < x → x ≤ y → Real.log x ≤ Real.log y
+@eventually_atTop : ∀ {α : Type u_1} [inst : Preorder α] [IsDirectedOrder α] {p : α → Prop} [Nonempty α],
+  (∀ᶠ (x : α) in atTop, p x) ↔ ∃ a, ∀ (b : α), a ≤ b → p b
+@gt_mem_nhds : ∀ {α : Type u_1} [ts : TopologicalSpace α] [inst : Preorder α] [OrderTopology α] {a b : α},
+  b < a → ∀ᶠ (x : α) in nhds b, x < a
+@self_mem_nhdsWithin : ∀ {α : Type u_1} [inst : TopologicalSpace α] {a : α} {s : Set α}, s ∈ nhdsWithin a s
+@Metric.eventually_nhds_iff : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] {x : α} {p : α → Prop},
+  (∀ᶠ (y : α) in nhds x, p y) ↔ ∃ ε > 0, ∀ ⦃y : α⦄, dist y x < ε → p y
+SSZ.M1.morreyMixed : ∀ (v : SSZPaper.Korrektur.Analytic.Space → ℝ) (g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ),
+  SSZ.M1.MorreyMixed v g
+SSZ.M1.integral_le_const_mul_of_ae_le : ∀ (A B : SSZPaper.Korrektur.Analytic.Space → ℝ) (c : ℝ),
+  AEStronglyMeasurable A volume →
+    Integrable B volume →
+      (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ A x) →
+        (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), A x ≤ c * B x) →
+          Integrable A volume ∧
+            ∫ (x : SSZPaper.Korrektur.Analytic.Space), A x ≤ c * ∫ (x : SSZPaper.Korrektur.Analytic.Space), B x
+SSZ.M1.kollaps_admissible : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten) {R : ℝ}
+  (hR : 0 < R) (a : ℝ),
+  SSZPaper.Korrektur.Analytic.GravityAdmissible p (SSZ.M1.kollapsMatter D R hR) (SSZ.M1.kollapsSegment D R hR a)
+@SSZ.M1.integral_scale : ∀ {R : ℝ},
+  0 < R →
+    ∀ (F : SSZPaper.Korrektur.Analytic.Space → ℝ),
+      ∫ (x : SSZPaper.Korrektur.Analytic.Space), F (R⁻¹ • x) = R ^ 3 * ∫ (x : SSZPaper.Korrektur.Analytic.Space), F x
+SSZPaper.Korrektur.Analytic.flatToQuartic_energy : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ)
+  (f : SSZPaper.Korrektur.Analytic.FlatDomain p),
+  SSZPaper.Korrektur.Analytic.quarticFunctional p Q (SSZPaper.Korrektur.Analytic.flatToQuartic p f) =
+    SSZPaper.Korrektur.Analytic.flatFunctional p Q f
+Real.add_one_le_exp : ∀ (x : ℝ), x + 1 ≤ Real.exp x
+@pow_le_pow_of_le_one : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : Preorder M₀] {a : M₀} [PosMulMono M₀],
+  0 ≤ a → a ≤ 1 → ∀ {m n : ℕ}, m ≤ n → a ^ n ≤ a ^ m
+fderiv_of_notMem_tsupport : ∀ (𝕜 : Type u_1) [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F] [inst_5 : Module 𝕜 F]
+  [inst_6 : TopologicalSpace F] {f : E → F} {x : E}, x ∉ tsupport f → fderiv 𝕜 f x = 0
+@HasCompactSupport.intro' : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : Zero β] {f : α → β}
+  {K : Set α}, IsCompact K → IsClosed K → (∀ x ∉ K, f x = 0) → HasCompactSupport f
+@ContDiffBump.nonneg : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : HasContDiffBump E] {c : E} (f : ContDiffBump c) {x : E}, 0 ≤ ↑f x
+@integral_mono : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E}, Integrable f μ → Integrable g μ → f ≤ g → ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+@Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+@tendsto_one_div_add_atTop_nhds_zero_nat : ∀ {𝕜 : Type u_1} [inst : DivisionSemiring 𝕜] [inst_1 : CharZero 𝕜]
+  [inst_2 : TopologicalSpace 𝕜] [ContinuousSMul ℚ≥0 𝕜], Tendsto (fun n => 1 / (↑n + 1)) atTop (nhds 0)
+@tendsto_of_tendsto_of_tendsto_of_le_of_le : ∀ {α : Type u_1} {β : Type u_2} [ts : TopologicalSpace α]
+  [inst : Preorder α] [OrderTopology α] {f g h : β → α} {b : Filter β} {a : α},
+  Tendsto g b (nhds a) → Tendsto h b (nhds a) → g ≤ f → f ≤ h → Tendsto f b (nhds a)
+SSZPaper.potential_upper : ∀ (m2 lam b u : ℝ),
+  0 ≤ lam → 0 < b → 0 ≤ u → SSZPaper.saturatingPotential m2 lam b u ≤ (m2 + lam) * u
+SSZ.M1.quartic_positive_infimum : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters),
+  SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p
+SSZ.M1.quartic_strict_binding : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ},
+  0 < Q → ∃ e, SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e ∧ 0 < e ∧ e < p.m * Q
+SSZ.M1.quartic_small_charge_of_compactness : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters),
+  SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p → SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p

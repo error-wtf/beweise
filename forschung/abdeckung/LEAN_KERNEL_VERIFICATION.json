@@ -1,5 +1,5 @@
 {
- "stand_vom": "2026-12-11T23:57:57Z",
+ "stand_vom": "2026-12-12T14:19:49Z",
  "replay": "belege/replay-20261211",
  "status": "ABGESCHLOSSEN",
  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -23,7 +23,7 @@
   "/home/error/math-verify/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean": "df3d148854c615417c004f53b2137f4ca0ebf3f9aa91645ddfb270d79ed6d94a"
  },
  "replay_sha256": "e7ef328f6dcb49da966654b074707dd6321853d7bfd87afd23fd7a73dbe5adee",
- "modulliste_sha256": "f640b3efbb73e873abe590bb92eab51ed78b2d158c3836bf648914f1fd7100da",
+ "modulliste_sha256": "e6df355b91761940ba5a57417353def1f853d28c143399c0082fefec72ec4445",
  "negativkontrollen": {
   "axiom_sichtbar": true,
   "sorry_rot": true,
@@ -36,9 +36,9 @@
   "propext"
  ],
  "zahlen": {
-  "saetze_im_typprotokoll": 4211,
-  "verschiedene_namen": 3995,
-  "LEAN_OK": 4211
+  "saetze_im_typprotokoll": 4293,
+  "verschiedene_namen": 4077,
+  "LEAN_OK": 4293
  },
  "in_mehreren_gruppen": [
   {
@@ -21579,6 +21579,678 @@
    "nanoda": "NANODA_OK"
   },
   {
+   "name": "SSZ.M1.cutoffRamp.eq_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Abschneiden",
+   "typ": "∀ (n : ℕ) (b t : ℝ), SSZ.M1.cutoffRamp n b t = min 1 (max 0 (↑n * (b - t)))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cutoffRamp_bounds",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Abschneiden",
+   "typ": "∀ (n : ℕ) (b t : ℝ), 0 ≤ SSZ.M1.cutoffRamp n b t ∧ SSZ.M1.cutoffRamp n b t ≤ 1",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cutoffRamp_lip",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Abschneiden",
+   "typ": "∀ (n : ℕ) (b s t : ℝ), |SSZ.M1.cutoffRamp n b s - SSZ.M1.cutoffRamp n b t| ≤ ↑n * |s - t|",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cutoffRamp_tendsto",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Abschneiden",
+   "typ": "∀ (b t : ℝ), Filter.Tendsto (fun n => SSZ.M1.cutoffRamp n b t) Filter.atTop (nhds (if t < b then 1 else 0))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.weak_gradient_cut_primitive",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Abschneiden",
+   "typ": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (b : ℝ) {B : ℝ → ℝ} {C K : NNReal},\n  LipschitzWith K B →\n    (∀ (t : ℝ), |B t| ≤ ↑C) →\n      SSZPaper.Korrektur.Analytic.WeakGradient (fun x => ∫ (s : ℝ) in 0..y.y x, if s < b then B s else 0) fun i x =>\n        (if y.y x < b then B (y.y x) else 0) * y.grad i x",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.balanced_terms",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (m Q z : ℝ),\n  0 < m →\n    0 < Q →\n      have N := Q / (2 * m) * Real.exp (-3 * z);\n      Q ^ 2 / (4 * (Real.exp (-4 * -z) * N)) + Real.exp (-2 * -z) * (m ^ 2 * N) = m * Q * Real.exp (-z)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.binding_of_trial_family",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q A B D : ℝ},\n  0 < Q →\n    0 ≤ A →\n      0 ≤ B →\n        0 ≤ D →\n          (∀ (t : ℝ),\n              0 < t →\n                t ≤ 1 →\n                  ∃ u,\n                    SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤\n                      p.m * Q * Real.exp (-t ^ 4) + A * t ^ 6 + B * t ^ 5 + D * t ^ 19) →\n            ∃ e, SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e ∧ 0 < e ∧ e < p.m * Q",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (D : SSZ.M1.KollapsDaten) {R : ℝ} (hR : 0 < R) (a : ℝ),\n  have y := SSZ.M1.kollapsSegment D R hR a;\n  MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2) MeasureTheory.volume ∧\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2 =\n      a ^ 4 / R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.Θ x ^ 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling._simp_1_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling._simp_1_3",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling._simp_1_4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling._simp_1_5",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling._simp_1_6",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fourth_scaling._simp_1_7",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_minimizing_sequence",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q e : ℝ},\n  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →\n    ∃ seq, SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e seq",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_small_charge_of_compactness",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p → SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ},\n  0 < Q → ∃ e, SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e ∧ 0 < e ∧ e < p.m * Q",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding._simp_1_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding._simp_1_3",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding._simp_1_4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding._simp_1_5",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding._simp_1_6",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quartic_strict_binding._simp_1_7",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.trial_W4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten),\n  (∀ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ D.Θ x) →\n    ∀ {R a : ℝ} (hR : 0 < R),\n      a ≤ 0 →\n        have y := SSZ.M1.kollapsSegment D R hR a;\n        MeasureTheory.Integrable (fun x => Real.exp (2 * y.y x) * SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2)\n            MeasureTheory.volume ∧\n          SSZPaper.Korrektur.Analytic.W4 p y ≤\n            p.ell ^ 2 / (8 * Real.pi * p.G) *\n              (a ^ 4 / R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.Θ x ^ 2)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.trial_profile",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten),\n  (∀ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ D.Θ x) →\n    ∀ {R a c : ℝ},\n      0 < R →\n        a ≤ 0 →\n          0 < c →\n            ∀ (Q : ℝ),\n              have N := c ^ 2 * (R ^ 3 * ∫ (x : SSZPaper.Korrektur.Analytic.Space), D.h x ^ 2);\n              ∃ u,\n                SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤\n                  Q ^ 2 / (4 * (Real.exp (-4 * a) * N)) + Real.exp (-2 * a) * (p.m ^ 2 * N) +\n                        c ^ 2 * (R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.h x) +\n                      (a ^ 2 * R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.Θ x) /\n                        (8 * Real.pi * p.G) +\n                    p.ell ^ 2 / (8 * Real.pi * p.G) *\n                      (a ^ 4 / R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.Θ x ^ 2)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (b : ℝ),\n  0 ≤ b →\n    ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),\n      |SSZ.M1.cappedHalfExp b ((↑u).2.y x)| ^ 3 ≤\n        Real.exp (b / 2) * SSZ.M1.directC p *\n          (SSZPaper.Korrektur.Analytic.W2 p (↑u).2 + SSZPaper.Korrektur.Analytic.W4 p (↑u).2)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube._simp_1_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube._simp_1_3",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube._simp_1_4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube._simp_1_5",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube._simp_1_6",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_cube._simp_1_7",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedSlope_abs",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (b t : ℝ), |SSZ.M1.cappedSlope b t| ≤ Real.exp (b / 2) / 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedSlope_fourth",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (b t : ℝ), SSZ.M1.cappedSlope b t ^ 4 ≤ 1 / 16 * Real.exp (2 * t)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.directC._proof_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "(80 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.directC._proof_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "(2 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.directC._proof_3",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "(31 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.directC_pos",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), 0 < SSZ.M1.directC p",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ},\n  0 < Q →\n    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      min (4 * p.ell / (81 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ≤\n        SSZPaper.Korrektur.Analytic.quarticFunctional p Q u",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap._simp_1_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap._simp_1_3",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap._simp_1_4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap._simp_1_5",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap._simp_1_6",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_energy_gap._simp_1_7",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_lapse_cube",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZ.M1.LapseCubeEstimate p (SSZ.M1.directC p)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_low_energy_two_sided",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ 1 / (8 * (2 * SSZ.M1.directC p)) →\n    ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), 1 / 4 ≤ Real.exp ((↑u).2.y x) ∧ Real.exp ((↑u).2.y x) ≤ 9 / 4",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.direct_two_sided",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ),\n  SSZPaper.Korrektur.Analytic.TwoSidedMorreyCubeBound p Q (2 * SSZ.M1.directC p)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.global_field_upper",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q E : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →\n    ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ≤ 2 * Real.log (2 + √(2 * SSZ.M1.directC p * E))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.global_positive_lapse",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),\n    SSZ.M1.positiveLapse ((↑u).2.y x) ^ 3 / (1 + SSZ.M1.positiveLapse ((↑u).2.y x)) ≤\n      SSZ.M1.directC p * (SSZPaper.Korrektur.Analytic.W2 p (↑u).2 + SSZPaper.Korrektur.Analytic.W4 p (↑u).2)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.positiveLapse._proof_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "(1 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.positiveLapse.eq_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1DirekteSchranke",
+   "typ": "∀ (t : ℝ), SSZ.M1.positiveLapse t = max 0 (Real.exp (t / 2) - 1)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
    "name": "SSZ.M1.ae_eq_zero_of_forall_integral_mul_eq_zero_conv",
    "modul": "SSZ-GM-Korrektur/korrektur.M1Faltung",
    "typ": "∀ {u : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  MeasureTheory.LocallyIntegrable u MeasureTheory.volume →\n    (∀ (test : SSZPaper.Korrektur.Analytic.Space → ℝ),\n        ContDiff ℝ (↑⊤) test → HasCompactSupport test → ∫ (x : SSZPaper.Korrektur.Analytic.Space), u x * test x = 0) →\n      ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), u x = 0",
@@ -23196,6 +23868,326 @@
     "Classical.choice",
     "Quot.sound"
    ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ 1 / (8 * (2 * SSZ.M1.directC p)) →\n    MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (↑u).2 x ^ 2) MeasureTheory.volume ∧\n      ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.fieldGradientSq (↑u).2 x ^ 2 ≤\n        16 * (8 * Real.pi * p.G / p.ell ^ 2) * SSZPaper.Korrektur.Analytic.quarticFunctional p Q u",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth._simp_1_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth._simp_1_3",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth._simp_1_4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth._simp_1_5",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth._simp_1_6",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.low_energy_fourth._simp_1_7",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.minimizing_tail_fourth",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q e : ℝ),\n  e < 1 / (8 * (2 * SSZ.M1.directC p)) →\n    ∀ (seq : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e seq →\n        ∃ N,\n          ∀ n ≥ N,\n            (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),\n                1 / 4 ≤ Real.exp ((↑(seq n)).2.y x) ∧ Real.exp ((↑(seq n)).2.y x) ≤ 9 / 4) ∧\n              MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (↑(seq n)).2 x ^ 2)\n                  MeasureTheory.volume ∧\n                ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                    SSZPaper.Korrektur.Analytic.fieldGradientSq (↑(seq n)).2 x ^ 2 ≤\n                  16 * (8 * Real.pi * p.G / p.ell ^ 2) * (1 / (8 * (2 * SSZ.M1.directC p)))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.small_charge_fourth",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∀ (e : ℝ) (seq : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n            SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e seq →\n              ∃ N,\n                ∀ n ≥ N,\n                  (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),\n                      1 / 4 ≤ Real.exp ((↑(seq n)).2.y x) ∧ Real.exp ((↑(seq n)).2.y x) ≤ 9 / 4) ∧\n                    MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (↑(seq n)).2 x ^ 2)\n                        MeasureTheory.volume ∧\n                      ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                          SSZPaper.Korrektur.Analytic.fieldGradientSq (↑(seq n)).2 x ^ 2 ≤\n                        16 * (8 * Real.pi * p.G / p.ell ^ 2) * (1 / (8 * (2 * SSZ.M1.directC p)))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.small_charge_trial",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1Kompaktheit",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (E : ℝ),\n  0 < E → ∃ Q₀ > 0, ∃ u, ∀ (Q : ℝ), 0 < Q → Q < Q₀ → SSZPaper.Korrektur.Analytic.quarticFunctional p Q u < E",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp._proof_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseClip",
+   "typ": "(1 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp.eq_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseClip",
+   "typ": "∀ (b t : ℝ), SSZ.M1.cappedHalfExp b t = Real.exp (min t b / 2) - 1",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_lipschitz",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseClip",
+   "typ": "∀ (b : ℝ), LipschitzWith ⟨Real.exp (b / 2) / 2, ⋯⟩ (SSZ.M1.cappedHalfExp b)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedHalfExp_weakGradient",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseClip",
+   "typ": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (b : ℝ),\n  0 ≤ b →\n    SSZPaper.Korrektur.Analytic.WeakGradient (fun x => SSZ.M1.cappedHalfExp b (y.y x)) fun i x =>\n      SSZ.M1.cappedSlope b (y.y x) * y.grad i x",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.cappedSlope.eq_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseClip",
+   "typ": "∀ (b t : ℝ), SSZ.M1.cappedSlope b t = if t < b then Real.exp (t / 2) / 2 else 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.integral_cappedSlope",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseClip",
+   "typ": "∀ (b : ℝ), 0 ≤ b → ∀ (t : ℝ), ∫ (s : ℝ) in 0..t, SSZ.M1.cappedSlope b s = SSZ.M1.cappedHalfExp b t",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.abs_lipschitz_le",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {ψ : ℝ → ℝ} {L : ℝ}, (∀ (s t : ℝ), |ψ s - ψ t| ≤ L * |s - t|) → ∀ (t : ℝ), |ψ t| ≤ |ψ 0| + L * |t|",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.integrable_lipschitz_comp_moll_mul_compact",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {ψ : ℝ → ℝ},\n  Continuous ψ →\n    ∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : ℕ) {test : SSZPaper.Korrektur.Analytic.Space → ℝ},\n      Continuous test →\n        HasCompactSupport test →\n          MeasureTheory.Integrable\n            (fun x => ψ (SSZ.M1.moll y.y ((SSZ.M1.kern n).normed MeasureTheory.volume) x) * test x) MeasureTheory.volume",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.integrable_lipschitz_comp_mul_compact",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {ψ : ℝ → ℝ} {L : ℝ},\n  (∀ (s t : ℝ), |ψ s - ψ t| ≤ L * |s - t|) →\n    Continuous ψ →\n      ∀ {u : SSZPaper.Korrektur.Analytic.Space → ℝ},\n        MeasureTheory.MemLp u 6 MeasureTheory.volume →\n          ∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ},\n            Continuous test →\n              HasCompactSupport test → MeasureTheory.Integrable (fun x => ψ (u x) * test x) MeasureTheory.volume",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.integrable_tendsto_integral_bdd_mul_sub",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {B g : SSZPaper.Korrektur.Analytic.Space → ℝ} {c : ℝ},\n  MeasureTheory.MemLp g 2 MeasureTheory.volume →\n    (∀ (x : SSZPaper.Korrektur.Analytic.Space), |B x| ≤ c) →\n      MeasureTheory.AEStronglyMeasurable B MeasureTheory.volume →\n        ∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ},\n          Continuous test →\n            HasCompactSupport test →\n              (∀ (n : ℕ),\n                  MeasureTheory.Integrable\n                    (fun x => B x * (SSZ.M1.moll g ((SSZ.M1.kern n).normed MeasureTheory.volume) x - g x) * test x)\n                    MeasureTheory.volume) ∧\n                Filter.Tendsto\n                  (fun n =>\n                    ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                      B x * (SSZ.M1.moll g ((SSZ.M1.kern n).normed MeasureTheory.volume) x - g x) * test x)\n                  Filter.atTop (nhds 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.integral_psi_moll_eq_neg",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {ψ d : ℝ → ℝ} {L c : ℝ},\n  Continuous ψ →\n    (∀ (s t : ℝ), |ψ s - ψ t| ≤ L * |s - t|) →\n      (∀ (t : ℝ), HasDerivAt ψ (d t) t) →\n        Continuous d →\n          (∀ (t : ℝ), |d t| ≤ c) →\n            ∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : ℕ) (i : Fin 3)\n              {test : SSZPaper.Korrektur.Analytic.Space → ℝ},\n              ContDiff ℝ (↑⊤) test →\n                HasCompactSupport test →\n                  ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                      ψ (SSZ.M1.moll y.y ((SSZ.M1.kern n).normed MeasureTheory.volume) x) *\n                        (fderiv ℝ test x) (Pi.single i 1) =\n                    -∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                        d (SSZ.M1.moll y.y ((SSZ.M1.kern n).normed MeasureTheory.volume) x) *\n                            SSZ.M1.moll (y.grad i) ((SSZ.M1.kern n).normed MeasureTheory.volume) x *\n                          test x",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.partialD_comp_of_hasDerivAt",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {ψ d : ℝ → ℝ} {u : SSZPaper.Korrektur.Analytic.Space → ℝ} {x : SSZPaper.Korrektur.Analytic.Space} (i : Fin 3),\n  (∀ (t : ℝ), HasDerivAt ψ (d t) t) →\n    DifferentiableAt ℝ u x → SSZ.M1.partialD (fun z => ψ (u z)) i x = d (u x) * SSZ.M1.partialD u i x",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.smooth_chain_rule",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {ψ d : ℝ → ℝ} {L c Ld : ℝ},\n  Continuous ψ →\n    (∀ (s t : ℝ), |ψ s - ψ t| ≤ L * |s - t|) →\n      (∀ (t : ℝ), HasDerivAt ψ (d t) t) →\n        Continuous d →\n          (∀ (t : ℝ), |d t| ≤ c) →\n            (∀ (s t : ℝ), |d s - d t| ≤ Ld * |s - t|) →\n              ∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n                SSZPaper.Korrektur.Analytic.WeakGradient (fun x => ψ (y.y x)) fun i x => d (y.y x) * y.grad i x",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.weak_gradient_of_approx",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) {A D : ℕ → ℝ → ℝ} {a d : ℝ → ℝ} {L C : ℝ},\n  (∀ (n : ℕ), Continuous (A n)) →\n    (∀ (n : ℕ), Continuous (D n)) →\n      (∀ (n : ℕ) (t : ℝ), |A n t| ≤ L * |t|) →\n        (∀ (n : ℕ) (t : ℝ), |D n t| ≤ C) →\n          (∀ (t : ℝ), Filter.Tendsto (fun n => A n t) Filter.atTop (nhds (a t))) →\n            (∀ (t : ℝ), Filter.Tendsto (fun n => D n t) Filter.atTop (nhds (d t))) →\n              (∀ (n : ℕ),\n                  SSZPaper.Korrektur.Analytic.WeakGradient (fun x => A n (y.y x)) fun i x => D n (y.y x) * y.grad i x) →\n                SSZPaper.Korrektur.Analytic.WeakGradient (fun x => a (y.y x)) fun i x => d (y.y x) * y.grad i x",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.weak_gradient_of_approx._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1LapseKette",
+   "typ": "∀ {G : Type u_1} [inst : Semigroup G] (a b c : G), a * (b * c) = a * b * c",
+   "axiome": [],
    "fremde_axiome": [],
    "kernel": "LEAN_OK",
    "nanoda": "NANODA_OK"

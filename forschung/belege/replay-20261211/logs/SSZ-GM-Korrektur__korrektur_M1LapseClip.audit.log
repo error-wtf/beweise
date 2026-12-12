@@ -1,0 +1,7 @@
+MV_ROW {"axioms":["propext"],"name":"SSZ.M1.cappedHalfExp._proof_1","type":"(1 + 1).AtLeastTwo"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"SSZ.M1.cappedHalfExp_lipschitz","type":"∀ (b : ℝ), LipschitzWith ⟨Real.exp (b / 2) / 2, ⋯⟩ (SSZ.M1.cappedHalfExp b)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"SSZ.M1.cappedHalfExp_weakGradient","type":"∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (b : ℝ),\n  0 ≤ b →\n    SSZPaper.Korrektur.Analytic.WeakGradient (fun x => SSZ.M1.cappedHalfExp b (y.y x)) fun i x =>\n      SSZ.M1.cappedSlope b (y.y x) * y.grad i x"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"SSZ.M1.integral_cappedSlope","type":"∀ (b : ℝ), 0 ≤ b → ∀ (t : ℝ), ∫ (s : ℝ) in 0..t, SSZ.M1.cappedSlope b s = SSZ.M1.cappedHalfExp b t"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"SSZ.M1.cappedSlope.eq_1","type":"∀ (b t : ℝ), SSZ.M1.cappedSlope b t = if t < b then Real.exp (t / 2) / 2 else 0"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"SSZ.M1.cappedHalfExp.eq_1","type":"∀ (b t : ℝ), SSZ.M1.cappedHalfExp b t = Real.exp (min t b / 2) - 1"}
+MV_END 6
