@@ -43,6 +43,140 @@
    "bytegleich": false
   },
   {
+   "modul": "SSZ-GM-Korrektur/korrektur.SSZAnalyticTargets",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean",
+   "original": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "sha256_original": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "sha256": "93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05",
+   "korrekturarten": [
+    "Deklaration"
+   ],
+   "deklarationen": 46,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "WeakGradient",
+     "art": "Definition",
+     "vorlage": "def WeakGradient (f : Space → ℝ) (g : Fin 3 → Space → ℝ) : Prop := ∀ (i : Fin 3) (test : Space → ℝ), ContDiff ℝ ⊤ test → HasCompactSupport test → (∫ x, f x * (fderiv ℝ test x) (Pi.single i (1:ℝ))) = -(∫ x, g i x * test x)",
+     "fassung": "def WeakGradient (f : Space → ℝ) (g : Fin 3 → Space → ℝ) : Prop := ∀ (i : Fin 3) (test : Space → ℝ), ContDiff ℝ ∞ test → HasCompactSupport test → (∫ x, f x * (fderiv ℝ test x) (Pi.single i (1:ℝ))) = -(∫ x, g i x * test x)"
+    },
+    {
+     "name": "QuarticCompactnessTarget",
+     "art": "Definition",
+     "vorlage": "def QuarticCompactnessTarget (p : Parameters) : Prop := ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 → ∀ e : ℝ, ∀ seq : ℕ → QuarticDomain p, MinimizingSequence (quarticFunctional p Q) e seq → ∃ (u : QuarticDomain p) (index : ℕ → ℕ) (shift : ℕ → Space), StrictMono index ∧ SSZPaper.GlobalMinimum (quarticFunctional p Q) u ∧ Filter.Tendsto (fun n => matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) + fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n) + fieldDistanceFourth (seq (index n)).1.2 u.1.2 (shift n)) Filter.atTop (nhds 0) ∧ FieldUniformConvergence (fun n => (seq (index n)).1.2) u.1.2 shift end SSZPap",
+     "fassung": "def QuarticCompactnessTarget (p : Parameters) : Prop := ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 → ∀ e : ℝ, ∀ seq : ℕ → QuarticDomain p, MinimizingSequence (quarticFunctional p Q) e seq → ∃ (u : QuarticDomain p) (index : ℕ → ℕ) (shift : ℕ → Space), StrictMono index ∧ SSZPaper.GlobalMinimum (quarticFunctional p Q) u ∧ Filter.Tendsto (fun n => matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) + fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n) + fieldDistanceFourth (seq (index n)).1.2 u.1.2 (shift n)) Filter.atTop (nhds 0) ∧ FieldUniformConvergence (fun n => (seq (index n)).1.2) u.1.2 shift end SSZPap"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-GM-Korrektur/korrektur.SSZClosureLogic",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZClosureLogic.lean",
+   "original": "forschung/ssz/gesamtmanuskript/SSZClosureLogic.lean",
+   "sha256_original": "ba9528f6421186b20a9cbe25ca4351fe03a38470bb89c42fc038e5f6414440e9",
+   "sha256": "1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e",
+   "korrekturarten": [
+    "Deklaration"
+   ],
+   "deklarationen": 11,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-GM-Korrektur/korrektur.SSZCriticalEndpoint",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZCriticalEndpoint.lean",
+   "original": "forschung/ssz/gesamtmanuskript/SSZCriticalEndpoint.lean",
+   "sha256_original": "fc0745c4c2f5e56bec5da961c9e11408f3eb25cf1df08c90062034570bdcfc81",
+   "sha256": "fa3cee385b0a4c87c1013c8cca688fdc81c099eb7477f225098361ea560bc158",
+   "korrekturarten": [
+    "Deklaration"
+   ],
+   "deklarationen": 16,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-GM-Korrektur/korrektur.SSZEnergyBridges",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZEnergyBridges.lean",
+   "original": "forschung/ssz/gesamtmanuskript/SSZEnergyBridges.lean",
+   "sha256_original": "567d82ddca3e24cca86575f071c50744773f270a05f33842038711dcedc90da9",
+   "sha256": "f6a494961cb1dffbc329b10340ee845190aa09ef990f8e1cc1b48601921ddafa",
+   "korrekturarten": [
+    "Deklaration"
+   ],
+   "deklarationen": 45,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-GM-Korrektur/korrektur.SSZQuarticGlobal",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZQuarticGlobal.lean",
+   "original": "forschung/ssz/gesamtmanuskript/SSZQuarticGlobal.lean",
+   "sha256_original": "b4bc2832a0f2f7db7d804ffa528a09ee0f00da9ea175815289ca4f4e95ae966f",
+   "sha256": "30728cb846bf419c53d9ecfee9d120944d06dcf1fb9bcd46bb8b300e15e3af29",
+   "korrekturarten": [
+    "Deklaration"
+   ],
+   "deklarationen": 7,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-GM-Korrektur/korrektur.SSZQuarticPlateau",
+   "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZQuarticPlateau.lean",
+   "original": "forschung/ssz/gesamtmanuskript/SSZQuarticPlateau.lean",
+   "sha256_original": "88baa4ab740f6c721b1fcc434c34a569bed2703e7dce7a059210665e7df61e8d",
+   "sha256": "75491e2ba449995406cf877436f73e3831ea6079e9e6b3b004e382582ab0dfa0",
+   "korrekturarten": [
+    "Deklaration"
+   ],
+   "deklarationen": 19,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "FinitePlateauTarget",
+     "art": "Definition",
+     "vorlage": "def FinitePlateauTarget (p : Parameters) : Prop := ∃ EStar > 0, ∃ QStar > 0, ∃ e : ℝ → ℝ, (∀ Q > 0, InfimumWitness (quarticFunctional p Q) (e Q)) ∧ (EStar / p.m < QStar) ∧ (∀ Q, 0 < Q → Q < QStar → e Q < EStar ∧ ∃ u, GlobalMinimum (quarticFunctional p Q) u) ∧ (∀ Q, QStar ≤ Q → e Q = EStar) ∧ (∀ Q, QStar < Q → ¬ ∃ u, GlobalMinimum (quarticFunctional p Q) u) end SSZPaper.Plateau #print axioms SSZPaper.Plateau.affine_energy #print axioms SSZPaper.Plateau.infimum_monotone #print axioms SSZPaper.Plateau.infimum_concave #print axioms SSZPaper.Plateau.secant_controls_charge_term #print axioms SSZPape",
+     "fassung": "def FinitePlateauTarget (p : Parameters) : Prop := ∃ EStar > 0, ∃ QStar > 0, ∃ e : ℝ → ℝ, (∀ Q > 0, InfimumWitness (quarticFunctional p Q) (e Q)) ∧ (EStar / p.m < QStar) ∧ (∀ Q, 0 < Q → Q < QStar → e Q < EStar ∧ ∃ u, GlobalMinimum (quarticFunctional p Q) u) ∧ (∀ Q, QStar ≤ Q → e Q = EStar) ∧ (∀ Q, QStar < Q → ¬ ∃ u, GlobalMinimum (quarticFunctional p Q) u) end SSZPaper.Korrektur.Plateau #print axioms SSZPaper.Korrektur.Plateau.affine_energy #print axioms SSZPaper.Korrektur.Plateau.infimum_monotone #print axioms SSZPaper.Korrektur.Plateau.infimum_concave #print axioms SSZPaper.Korrektur.Plateau"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
    "modul": "SSZ-Identifizierbarkeit/chain_v2",
    "repo": "forschung/fassungen-korrigiert/2026-12-11/SSZ-Identifizierbarkeit/chain_v2.lean",
    "original": "eigen/ssz/ergaenzungen/identifizierbarkeit/66f63284d434/chain_v2.lean",
@@ -2035,12 +2169,12 @@
   }
  ],
  "zahlen": {
-  "dateien": 102,
+  "dateien": 108,
   "bytegleich": 14,
-  "geaendert": 88,
+  "geaendert": 94,
   "nur_beweisintern": 77,
-  "mit_abweichung": 10,
-  "abweichungen": 17,
+  "mit_abweichung": 12,
+  "abweichungen": 20,
   "entfernt": 1,
   "hinzugefuegt": 3
  }

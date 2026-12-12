@@ -1,0 +1,211 @@
+theorem SSZ.M1.EsqS_eq (ε : Real) (y : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZ.M1.EsqS ε y) (HDiv.hDiv (SSZ.M1.Esq y) (HPow.hPow ε (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.Gpot._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.Gpot_sq_mul (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) (y : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le
+    (HMul.hMul
+      (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.M1.Gpot ε i y) (OfNat.ofNat 2)))
+      (HPow.hPow (SSZ.M1.Esq y) (OfNat.ofNat 2)))
+    (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 4) Real.pi)) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.Grow.eq_1 (ε : Real) (i : Fin (OfNat.ofNat 3)) (y v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZ.M1.Grow ε i y v)
+    (HMul.hMul (Inv.inv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (HPow.hPow ε (OfNat.ofNat 3))))
+      (HAdd.hAdd (HMul.hMul (SSZ.M1.psi (SSZ.M1.EsqS ε y)) (v i))
+        (HMul.hMul (y i)
+          (HMul.hMul (SSZ.M1.psiDer (SSZ.M1.EsqS ε y))
+            (HMul.hMul (Inv.inv (HPow.hPow ε (OfNat.ofNat 2)))
+              (Finset.sum Finset.univ
+                (fun (j : Fin (OfNat.ofNat 3)) => HMul.hMul (HMul.hMul (OfNat.ofNat 2) (y j)) (v j)))))))) :=
+  _
+
+theorem SSZ.M1.GrowCLM._proof_1 : SMulCommClass Real Real Real := _
+
+theorem SSZ.M1.GrowCLM._proof_2 : ContinuousConstSMul Real Real := _
+
+theorem SSZ.M1.GrowCLM._proof_3 : ContinuousAdd Real := _
+
+theorem SSZ.M1.GrowCLM._proof_4 : RingHomCompTriple (RingHom.id Real) (RingHom.id Real) (RingHom.id Real) := _
+
+theorem SSZ.M1.GrowCLM._proof_5 : ContinuousSMul Real Real := _
+
+theorem SSZ.M1.GrowCLM.eq_1 (ε : Real) (i : Fin (OfNat.ofNat 3)) (y : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZ.M1.GrowCLM ε i y)
+    (HSMul.hSMul (Inv.inv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (HPow.hPow ε (OfNat.ofNat 3))))
+      (HAdd.hAdd (HSMul.hSMul (SSZ.M1.psi (SSZ.M1.EsqS ε y)) (ContinuousLinearMap.proj i))
+        (HSMul.hSMul (y i)
+          (ContinuousLinearMap.comp (ContinuousLinearMap.toSpanSingleton Real (SSZ.M1.psiDer (SSZ.M1.EsqS ε y)))
+            (HSMul.hSMul (Inv.inv (HPow.hPow ε (OfNat.ofNat 2)))
+              (Finset.sum Finset.univ
+                (fun (j : Fin (OfNat.ofNat 3)) =>
+                HSMul.hSMul (HMul.hMul (OfNat.ofNat 2) (y j)) (ContinuousLinearMap.proj j)))))))) :=
+  _
+
+theorem SSZ.M1.GrowCLM_apply (ε : Real) (i : Fin (OfNat.ofNat 3)) (y v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (DFunLike.coe (SSZ.M1.GrowCLM ε i y) v) (SSZ.M1.Grow ε i y v) :=
+  _
+
+theorem SSZ.M1.abs_moll_sub_le_of_memLp_six :
+  forall {F κ : SSZPaper.Korrektur.Analytic.Space → Real},
+  Continuous κ → HasCompactSupport κ → (forall (z : SSZPaper.Korrektur.Analytic.Space),
+    LE.le (OfNat.ofNat 0) (κ z)) →
+  Eq (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (z : SSZPaper.Korrektur.Analytic.Space) => κ z))
+      (OfNat.ofNat 1) →
+  (forall {r : Real},
+  (forall (z : SSZPaper.Korrektur.Analytic.Space), LT.lt r (Norm.norm z) → Eq (κ z) (OfNat.ofNat 0)) →
+  MeasureTheory.MemLp F (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume → (forall (x :
+      SSZPaper.Korrektur.Analytic.Space) {η : Real},
+  (forall (y : SSZPaper.Korrektur.Analytic.Space),
+    LE.le (Norm.norm (HSub.hSub x y)) r → LE.le (abs (HSub.hSub (F y) (F x))) η) →
+  LE.le (abs (HSub.hSub (SSZ.M1.moll F κ x) (F x))) η)) :=
+  _
+
+theorem SSZ.M1.clm_add_apply (T₁ T₂ : ContinuousLinearMap (RingHom.id Real) SSZPaper.Korrektur.Analytic.Space Real)
+  (v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (DFunLike.coe (HAdd.hAdd T₁ T₂) v) (HAdd.hAdd (DFunLike.coe T₁ v) (DFunLike.coe T₂ v)) :=
+  _
+
+theorem SSZ.M1.clm_comp_apply (M : ContinuousLinearMap (RingHom.id Real) Real Real)
+  (T : ContinuousLinearMap (RingHom.id Real) SSZPaper.Korrektur.Analytic.Space Real)
+  (v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (DFunLike.coe (ContinuousLinearMap.comp M T) v) (DFunLike.coe M (DFunLike.coe T v)) :=
+  _
+
+theorem SSZ.M1.clm_projSum_apply (c : Fin (OfNat.ofNat 3) → Real) (v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq
+    (DFunLike.coe
+      (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 3)) => HSMul.hSMul (c j) (ContinuousLinearMap.proj j))) v)
+    (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 3)) => HMul.hMul (c j) (v j))) :=
+  _
+
+theorem SSZ.M1.clm_proj_apply (i : Fin (OfNat.ofNat 3)) (v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (DFunLike.coe (ContinuousLinearMap.proj i) v) (v i) :=
+  _
+
+theorem SSZ.M1.clm_smul_apply (c : Real)
+  (T : ContinuousLinearMap (RingHom.id Real) SSZPaper.Korrektur.Analytic.Space Real)
+  (v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (DFunLike.coe (HSMul.hSMul c T) v) (HMul.hMul c (DFunLike.coe T v)) :=
+  _
+
+theorem SSZ.M1.clm_toSpanSingleton_apply (c v : Real) :
+  Eq (DFunLike.coe (ContinuousLinearMap.toSpanSingleton Real c) v) (HMul.hMul c v) :=
+  _
+
+theorem SSZ.M1.coneK._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 14) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.coneK._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 7) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.coneK_eq_zero_of_norm_gt :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → (forall {y : SSZPaper.Korrektur.Analytic.Space},
+  LT.lt ε (Norm.norm y) → Eq (SSZ.M1.coneK ε y) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.coneK_hasCompactSupport (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  HasCompactSupport (SSZ.M1.coneK ε) :=
+  _
+
+theorem SSZ.M1.coneK_nonneg (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) (y : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le (OfNat.ofNat 0) (SSZ.M1.coneK ε y) :=
+  _
+
+theorem SSZ.M1.continuous_EsqS (ε : Real) : Continuous (SSZ.M1.EsqS ε) := _
+
+theorem SSZ.M1.continuous_coneK (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) : Continuous (SSZ.M1.coneK ε) := _
+
+theorem SSZ.M1.differentiable_Gpot (ε : Real) (i : Fin (OfNat.ofNat 3)) : Differentiable Real (SSZ.M1.Gpot ε i) := _
+
+theorem SSZ.M1.div_Gpot (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) (y : SSZPaper.Korrektur.Analytic.Space) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) => DFunLike.coe (fderiv Real (SSZ.M1.Gpot ε i) y) (Pi.single i (OfNat.ofNat 1))))
+    (SSZ.M1.coneK ε y) :=
+  _
+
+theorem SSZ.M1.esq_gt_of_norm_gt :
+  forall {ε : Real} {y : SSZPaper.Korrektur.Analytic.Space},
+  LT.lt (abs ε) (Norm.norm y) → LT.lt (HPow.hPow ε (OfNat.ofNat 2)) (SSZ.M1.Esq y) :=
+  _
+
+theorem SSZ.M1.fderiv_Gpot (ε : Real) (i : Fin (OfNat.ofNat 3)) (y v : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (DFunLike.coe (fderiv Real (SSZ.M1.Gpot ε i) y) v) (SSZ.M1.Grow ε i y v) :=
+  _
+
+theorem SSZ.M1.hasDerivAt_antideriv_poly (E t : Real) :
+  HasDerivAt
+    (fun (t : Real) =>
+    HSub.hSub (HDiv.hDiv (HMul.hMul E (HPow.hPow t (OfNat.ofNat 3))) (OfNat.ofNat 3))
+      (HDiv.hDiv (HPow.hPow t (OfNat.ofNat 5)) (OfNat.ofNat 5)))
+    (HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (HSub.hSub E (HPow.hPow t (OfNat.ofNat 2)))) t :=
+  _
+
+theorem SSZ.M1.hasDerivAt_psi (s : Real) : HasDerivAt SSZ.M1.psi (SSZ.M1.psiDer s) s := _
+
+theorem SSZ.M1.hasFDerivAt_Esq (y : SSZPaper.Korrektur.Analytic.Space) :
+  HasFDerivAt SSZ.M1.Esq
+    (Finset.sum Finset.univ
+      (fun (j : Fin (OfNat.ofNat 3)) => HSMul.hSMul (HMul.hMul (OfNat.ofNat 2) (y j)) (ContinuousLinearMap.proj j)))
+    y :=
+  _
+
+theorem SSZ.M1.hasFDerivAt_Gpot (ε : Real) (i : Fin (OfNat.ofNat 3)) (y : SSZPaper.Korrektur.Analytic.Space) :
+  HasFDerivAt (SSZ.M1.Gpot ε i) (SSZ.M1.GrowCLM ε i y) y :=
+  _
+
+theorem SSZ.M1.integral_coneK (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (y : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.coneK ε y)) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.M1.integral_scaled_cone_mass (ε : Real) :
+  Eq
+    (intervalIntegral
+      (fun (t : Real) =>
+      HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (HSub.hSub (HPow.hPow ε (OfNat.ofNat 2)) (HPow.hPow t (OfNat.ofNat 2))))
+      (OfNat.ofNat 0) ε MeasureTheory.MeasureSpace.volume)
+    (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow ε (OfNat.ofNat 5))) (OfNat.ofNat 15)) :=
+  _
+
+theorem SSZ.M1.psi._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.psi._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.psi._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.psi_sq_mul_cube_le_one :
+  forall {s : Real},
+  LE.le (OfNat.ofNat 0) s → LE.le (HMul.hMul (HPow.hPow (SSZ.M1.psi s) (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 3)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.M1.sum_Grow_diag (ε : Real) (y : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => SSZ.M1.Grow ε i y (Pi.single i (OfNat.ofNat 1))))
+    (HMul.hMul (Inv.inv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (HPow.hPow ε (OfNat.ofNat 3))))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (SSZ.M1.psi (SSZ.M1.EsqS ε y)))
+        (HMul.hMul (SSZ.M1.EsqS ε y) (HMul.hMul (OfNat.ofNat 2) (SSZ.M1.psiDer (SSZ.M1.EsqS ε y)))))) :=
+  _
+
+theorem SSZ.M1.sum_Grow_diag._simp_1_1.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Data.Fintype.Defs.2807319826._hygCtx._hyg.4 : Fintype α] (x : α),
+  Eq (Membership.mem Finset.univ x) True :=
+  _
+
+theorem SSZ.M1.sum_Grow_diag._simp_1_2.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

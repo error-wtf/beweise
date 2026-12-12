@@ -1,0 +1,296 @@
+theorem ContDiffBump.mk.congr_simp.{u_1} :
+  forall {E : Type u_1} {c : E} (rIn rIn : Real) (e_rIn : Eq rIn rIn) (rOut rOut : Real) (e_rOut : Eq rOut rOut)
+    (rIn_pos : LT.lt (OfNat.ofNat 0) rIn) (rIn_lt_rOut : LT.lt rIn rOut),
+  Eq (ContDiffBump.mk rIn rOut _ _) (ContDiffBump.mk rIn rOut _ _) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.hEins (self : SSZ.M1.KollapsDaten) :
+  Eq (SSZ.M1.KollapsDaten.h self (OfNat.ofNat 0)) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.hSmooth (self : SSZ.M1.KollapsDaten) :
+  ContDiff Real (WithTop.some Top.top) (SSZ.M1.KollapsDaten.h self) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.hSupp (self : SSZ.M1.KollapsDaten) : HasCompactSupport (SSZ.M1.KollapsDaten.h self) := _
+
+theorem SSZ.M1.KollapsDaten.mk.inj :
+  forall {h Θ : SSZPaper.Korrektur.Analytic.Space → Real} {hSmooth : ContDiff Real (WithTop.some Top.top) h}
+    {hSupp : HasCompactSupport h} {hEins : Eq (h (OfNat.ofNat 0)) (OfNat.ofNat 1)}
+    {ΘSmooth : ContDiff Real (WithTop.some Top.top) Θ} {ΘSupp : HasCompactSupport Θ}
+    {ΘEins : (forall (z : SSZPaper.Korrektur.Analytic.Space), Ne (h z) (OfNat.ofNat 0) → Eq (Θ z) (OfNat.ofNat 1))}
+    {h Θ : SSZPaper.Korrektur.Analytic.Space → Real} {hSmooth : ContDiff Real (WithTop.some Top.top) h}
+    {hSupp : HasCompactSupport h} {hEins : Eq (h (OfNat.ofNat 0)) (OfNat.ofNat 1)}
+    {ΘSmooth : ContDiff Real (WithTop.some Top.top) Θ} {ΘSupp : HasCompactSupport Θ}
+    {ΘEins : (forall (z : SSZPaper.Korrektur.Analytic.Space), Ne (h z) (OfNat.ofNat 0) → Eq (Θ z) (OfNat.ofNat 1))},
+  Eq (SSZ.M1.KollapsDaten.mk h Θ _ _ _ _ _ _) (SSZ.M1.KollapsDaten.mk h Θ _ _ _ _ _ _) → And (Eq h h) (Eq Θ Θ) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.mk.injEq (h Θ : SSZPaper.Korrektur.Analytic.Space → Real)
+  (hSmooth : ContDiff Real (WithTop.some Top.top) h) (hSupp : HasCompactSupport h)
+  (hEins : Eq (h (OfNat.ofNat 0)) (OfNat.ofNat 1)) (ΘSmooth : ContDiff Real (WithTop.some Top.top) Θ)
+  (ΘSupp : HasCompactSupport Θ)
+  (ΘEins : (forall (z : SSZPaper.Korrektur.Analytic.Space), Ne (h z) (OfNat.ofNat 0) → Eq (Θ z) (OfNat.ofNat 1)))
+  (h Θ : SSZPaper.Korrektur.Analytic.Space → Real) (hSmooth : ContDiff Real (WithTop.some Top.top) h)
+  (hSupp : HasCompactSupport h) (hEins : Eq (h (OfNat.ofNat 0)) (OfNat.ofNat 1))
+  (ΘSmooth : ContDiff Real (WithTop.some Top.top) Θ) (ΘSupp : HasCompactSupport Θ)
+  (ΘEins : (forall (z : SSZPaper.Korrektur.Analytic.Space), Ne (h z) (OfNat.ofNat 0) → Eq (Θ z) (OfNat.ofNat 1))) :
+  Eq (Eq (SSZ.M1.KollapsDaten.mk h Θ _ _ _ _ _ _) (SSZ.M1.KollapsDaten.mk h Θ _ _ _ _ _ _))
+    (And (Eq h h) (Eq Θ Θ)) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.mk.sizeOf_spec (h Θ : SSZPaper.Korrektur.Analytic.Space → Real)
+  (hSmooth : ContDiff Real (WithTop.some Top.top) h) (hSupp : HasCompactSupport h)
+  (hEins : Eq (h (OfNat.ofNat 0)) (OfNat.ofNat 1)) (ΘSmooth : ContDiff Real (WithTop.some Top.top) Θ)
+  (ΘSupp : HasCompactSupport Θ)
+  (ΘEins : (forall (z : SSZPaper.Korrektur.Analytic.Space), Ne (h z) (OfNat.ofNat 0) → Eq (Θ z) (OfNat.ofNat 1))) :
+  Eq (SizeOf.sizeOf (SSZ.M1.KollapsDaten.mk h Θ _ _ _ _ _ _))
+    (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf _)) (SizeOf.sizeOf _)) (SizeOf.sizeOf _)) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.ΘEins (self : SSZ.M1.KollapsDaten) :
+  forall (z : SSZPaper.Korrektur.Analytic.Space),
+  Ne (SSZ.M1.KollapsDaten.h self z) (OfNat.ofNat 0) → Eq (SSZ.M1.KollapsDaten.Θ self z) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.ΘSmooth (self : SSZ.M1.KollapsDaten) :
+  ContDiff Real (WithTop.some Top.top) (SSZ.M1.KollapsDaten.Θ self) :=
+  _
+
+theorem SSZ.M1.KollapsDaten.ΘSupp (self : SSZ.M1.KollapsDaten) : HasCompactSupport (SSZ.M1.KollapsDaten.Θ self) := _
+
+theorem SSZ.M1.continuous_potential_sq (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {g : SSZPaper.Korrektur.Analytic.Space → Real},
+  Continuous g → Continuous
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    SSZPaper.Korrektur.Analytic.potential p (HPow.hPow (g x) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.hBump._proof_1 : LT.lt (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) := _
+
+theorem SSZ.M1.hBump._proof_2 : LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (OfNat.ofNat 1) := _
+
+theorem SSZ.M1.hBump.eq_1 :
+  Eq SSZ.M1.hBump (ContDiffBump.mk (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (OfNat.ofNat 1) _ _) :=
+  _
+
+theorem SSZ.M1.hasCompactSupport_const_mul :
+  forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  HasCompactSupport u → (forall (a : Real),
+  HasCompactSupport (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul a (u x))) :=
+  _
+
+theorem SSZ.M1.kollapsDaten._proof_1 : HasContDiffBump SSZPaper.Korrektur.Analytic.Space := _
+
+theorem SSZ.M1.kollapsDaten._proof_2 : ContDiff Real (WithTop.some Top.top) (ContDiffBump.toFun SSZ.M1.hBump) := _
+
+theorem SSZ.M1.kollapsDaten._proof_3 : HasCompactSupport (ContDiffBump.toFun SSZ.M1.hBump) := _
+
+theorem SSZ.M1.kollapsDaten._proof_4 : Eq (ContDiffBump.toFun SSZ.M1.hBump (OfNat.ofNat 0)) (OfNat.ofNat 1) := _
+
+theorem SSZ.M1.kollapsDaten._proof_5 : ContDiff Real (WithTop.some Top.top) (ContDiffBump.toFun SSZ.M1.ΘBump) := _
+
+theorem SSZ.M1.kollapsDaten._proof_6 : HasCompactSupport (ContDiffBump.toFun SSZ.M1.ΘBump) := _
+
+theorem SSZ.M1.kollapsDaten._proof_7 (z : SSZPaper.Korrektur.Analytic.Space)
+  (hz : Ne (ContDiffBump.toFun SSZ.M1.hBump z) (OfNat.ofNat 0)) :
+  Eq (ContDiffBump.toFun SSZ.M1.ΘBump z) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.M1.kollapsMatter._proof_1 (D : SSZ.M1.KollapsDaten) (R : Real) :
+  ContDiff Real (WithTop.some Top.top)
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.KollapsDaten.h D (HSMul.hSMul (Inv.inv R) x)) :=
+  _
+
+theorem SSZ.M1.kollapsMatter._proof_2 (D : SSZ.M1.KollapsDaten) (R : Real) (hR : LT.lt (OfNat.ofNat 0) R) :
+  HasCompactSupport
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.KollapsDaten.h D (HSMul.hSMul (Inv.inv R) x)) :=
+  _
+
+theorem SSZ.M1.kollapsMatter_density (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  Eq (SSZPaper.Korrektur.Analytic.density (SSZ.M1.kollapsMatter D R _))
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HPow.hPow (SSZ.M1.KollapsDaten.h D (HSMul.hSMul (Inv.inv R) x)) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.kollapsMatter_gradientSq (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  Eq (SSZPaper.Korrektur.Analytic.matterGradientSq (SSZ.M1.kollapsMatter D R _))
+    (SSZ.M1.gradSq
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.KollapsDaten.h D (HSMul.hSMul (Inv.inv R) x))) :=
+  _
+
+theorem SSZ.M1.kollapsMatter_matterT (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  Eq (SSZPaper.Korrektur.Analytic.matterT (SSZ.M1.kollapsMatter D R _))
+    (HMul.hMul R
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gradSq (SSZ.M1.KollapsDaten.h D) x))) :=
+  _
+
+theorem SSZ.M1.kollapsMatter_normSq (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  Eq (SSZPaper.Korrektur.Analytic.normSq (SSZ.M1.kollapsMatter D R _))
+    (HMul.hMul (HPow.hPow R (OfNat.ofNat 3))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (SSZ.M1.KollapsDaten.h D x) (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.M1.kollapsSegment._proof_1 (D : SSZ.M1.KollapsDaten) (R a : Real) :
+  ContDiff Real (WithTop.some Top.top)
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul a (SSZ.M1.KollapsDaten.Θ D (HSMul.hSMul (Inv.inv R) x))) :=
+  _
+
+theorem SSZ.M1.kollapsSegment._proof_2 (D : SSZ.M1.KollapsDaten) (R : Real) (hR : LT.lt (OfNat.ofNat 0) R) (a : Real) :
+  HasCompactSupport
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul a (SSZ.M1.KollapsDaten.Θ D (HSMul.hSMul (Inv.inv R) x))) :=
+  _
+
+theorem SSZ.M1.kollapsSegment_fieldGradientSq (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (a : Real),
+  Eq (SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.M1.kollapsSegment D R _ a))
+    (SSZ.M1.gradSq
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul a (SSZ.M1.KollapsDaten.Θ D (HSMul.hSMul (Inv.inv R) x)))) :=
+  _
+
+theorem SSZ.M1.kollapsSegment_y (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (a : Real),
+  Eq (SSZPaper.Korrektur.Analytic.SegmentProfile.y (SSZ.M1.kollapsSegment D R _ a))
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul a (SSZ.M1.KollapsDaten.Θ D (HSMul.hSMul (Inv.inv R) x))) :=
+  _
+
+theorem SSZ.M1.kollaps_W2 (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (a : Real),
+  Eq (SSZPaper.Korrektur.Analytic.W2 p (SSZ.M1.kollapsSegment D R _ a))
+    (HDiv.hDiv
+      (HMul.hMul (HMul.hMul (HPow.hPow a (OfNat.ofNat 2)) R)
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gradSq (SSZ.M1.KollapsDaten.Θ D) x)))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 8) Real.pi) (SSZPaper.Korrektur.Analytic.Parameters.G p))) :=
+  _
+
+theorem SSZ.M1.kollaps_admissible (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (a : Real),
+  SSZPaper.Korrektur.Analytic.GravityAdmissible p (SSZ.M1.kollapsMatter D R _) (SSZ.M1.kollapsSegment D R _ a) :=
+  _
+
+theorem SSZ.M1.kollaps_energy (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (a Q : Real),
+  Eq (SSZPaper.Korrektur.Analytic.gravityEnergy p Q (SSZ.M1.kollapsMatter D R _) (SSZ.M1.kollapsSegment D R _ a))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2))
+            (HMul.hMul (OfNat.ofNat 4)
+              (HMul.hMul (HMul.hMul (HPow.hPow R (OfNat.ofNat 3)) (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) a)))
+                (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                  (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+                  HPow.hPow (SSZ.M1.KollapsDaten.h D x) (OfNat.ofNat 2))))))
+          (HMul.hMul R
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gradSq (SSZ.M1.KollapsDaten.h D) x))))
+        (HMul.hMul (HMul.hMul (HPow.hPow R (OfNat.ofNat 3)) (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) a)))
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            SSZPaper.Korrektur.Analytic.potential p (HPow.hPow (SSZ.M1.KollapsDaten.h D x) (OfNat.ofNat 2))))))
+      (HDiv.hDiv
+        (HMul.hMul (HMul.hMul (HPow.hPow a (OfNat.ofNat 2)) R)
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gradSq (SSZ.M1.KollapsDaten.Θ D) x)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 8) Real.pi) (SSZPaper.Korrektur.Analytic.Parameters.G p)))) :=
+  _
+
+theorem SSZ.M1.kollaps_energy_exp (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten) (Q t : Real) :
+  Eq
+    (SSZPaper.Korrektur.Analytic.gravityEnergy p Q (SSZ.M1.kollapsMatter D (Real.exp (Neg.neg t)) _)
+      (SSZ.M1.kollapsSegment D (Real.exp (Neg.neg t)) _ (Neg.neg t)))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2))
+            (HMul.hMul (OfNat.ofNat 4)
+              (HMul.hMul (Real.exp t)
+                (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                  (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+                  HPow.hPow (SSZ.M1.KollapsDaten.h D x) (OfNat.ofNat 2))))))
+          (HMul.hMul (Real.exp (Neg.neg t))
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gradSq (SSZ.M1.KollapsDaten.h D) x))))
+        (HMul.hMul (Real.exp (Neg.neg t))
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            SSZPaper.Korrektur.Analytic.potential p (HPow.hPow (SSZ.M1.KollapsDaten.h D x) (OfNat.ofNat 2))))))
+      (HDiv.hDiv
+        (HMul.hMul (HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (Real.exp (Neg.neg t)))
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gradSq (SSZ.M1.KollapsDaten.Θ D) x)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 8) Real.pi) (SSZPaper.Korrektur.Analytic.Parameters.G p)))) :=
+  _
+
+theorem SSZ.M1.kollaps_energy_flat (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten) (Q : Real) :
+  Eq
+    (SSZPaper.Korrektur.Analytic.gravityEnergy p Q (SSZ.M1.kollapsMatter D (OfNat.ofNat 1) _)
+      (SSZ.M1.kollapsSegment D (OfNat.ofNat 1) _ (OfNat.ofNat 0)))
+    (SSZPaper.Korrektur.Analytic.flatEnergy p Q (SSZ.M1.kollapsMatter D (OfNat.ofNat 1) _)) :=
+  _
+
+theorem SSZ.M1.kollaps_weightedNorm (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (a : Real),
+  Eq (SSZPaper.Korrektur.Analytic.weightedNorm (SSZ.M1.kollapsMatter D R _) (SSZ.M1.kollapsSegment D R _ a))
+    (HMul.hMul (HMul.hMul (HPow.hPow R (OfNat.ofNat 3)) (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) a)))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (SSZ.M1.KollapsDaten.h D x) (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.M1.kollaps_weightedV (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (a : Real),
+  Eq (SSZPaper.Korrektur.Analytic.weightedV p (SSZ.M1.kollapsMatter D R _) (SSZ.M1.kollapsSegment D R _ a))
+    (HMul.hMul (HMul.hMul (HPow.hPow R (OfNat.ofNat 3)) (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) a)))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        SSZPaper.Korrektur.Analytic.potential p (HPow.hPow (SSZ.M1.KollapsDaten.h D x) (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.M1.potential_zero (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Eq (SSZPaper.Korrektur.Analytic.potential p (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.M1.smoothSegmentProfile._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.smoothSegmentProfile._proof_2 (y : SSZPaper.Korrektur.Analytic.Space → Real)
+  (hy : ContDiff Real (WithTop.some Top.top) y) (hs : HasCompactSupport y) :
+  MeasureTheory.MemLp y (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.smoothSegmentProfile._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.smoothSegmentProfile._proof_4 (y : SSZPaper.Korrektur.Analytic.Space → Real)
+  (hy : ContDiff Real (WithTop.some Top.top) y) (hs : HasCompactSupport y) (i : Fin (OfNat.ofNat 3)) :
+  MeasureTheory.MemLp (SSZ.M1.partialD y i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.unbounded_gravity_collapse (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p :=
+  _
+
+theorem SSZ.M1.ΘBump._proof_1 : LT.lt (OfNat.ofNat 0) (OfNat.ofNat 1) := _
+
+theorem SSZ.M1.ΘBump._proof_2 : LT.lt (OfNat.ofNat 1) (OfNat.ofNat 2) := _
+
+theorem SSZPaper.Korrektur.Analytic.matterT.eq_1 (f : SSZPaper.Korrektur.Analytic.MatterProfile) :
+  Eq (SSZPaper.Korrektur.Analytic.matterT f)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZPaper.Korrektur.Analytic.matterGradientSq f x)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

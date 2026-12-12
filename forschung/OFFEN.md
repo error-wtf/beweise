@@ -1,13 +1,13 @@
 # Offene Verpflichtungen – was verifiziert ist und was nicht
 
-Stand 10. Dezember 2026. Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
+Stand 11. Dezember 2026 (fünfzehnter strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
 offen bleibt. Sie ändert kein Prüfurteil; sie bündelt es. Maßgeblich sind [Prüfstand](PRUEFSTAND.md) und
 [Satzregister](SATZREGISTER.md).
 
 ## Verifiziert
 
 Jeder Satz in [SATZINDEX.json](SATZINDEX.json) und [SATZREGISTER.md](SATZREGISTER.md) ist mit seinem elaborierten Typ
-und seiner Axiombasis festgehalten: 2586 Theoreme in 185 Modulen, 2444 öffentliche zusätzlich mit Nanoda
+und seiner Axiombasis festgehalten: 3864 Theoreme in 287 Modulen, 3673 öffentliche zusätzlich mit Nanoda
 nachgerechnet, nur `propext`, `Classical.choice`, `Quot.sound`, kein `sorry`, keine deklarierten Axiome. Das gilt
 für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind, steht im jeweiligen Typ. Seit dem zweiten Lauf
 vom 10. Dezember 2026 gehören die eigenen Quellsätze dazu (RH-Replay, Portal V2, verwandte Beweise); was davon nicht gedeckt ist,
@@ -17,8 +17,8 @@ steht unten in der Tabelle.
 
 | Offen | Wo | Was fehlt |
 |---|---|---|
-| Acht analytische Hauptziele: flacher Schwellwert, flache Kompaktheit, Gravitationskollaps, Deckel-Existenz, Deckel-Kompaktheit, quartisches positives Infimum, quartische kleine Ladung, quartische Kompaktheit | [SSZExactClosureGate.lean](ssz/gesamtmanuskript/SSZExactClosureGate.lean) | Formale Beweise der Zieltypen aus [SSZAnalyticTargets.lean](ssz/gesamtmanuskript/SSZAnalyticTargets.lean). Im Dossier begründet, nicht formalisiert. Das Tor ist bewusst rot. |
-| Neuntes analytisches Hauptziel `FinitePlateauTarget` (seit V5): positives Energieplateau `EStar` oberhalb einer Ladung `QStar`, darunter Minimierer mit Energie unterhalb des Plateaus, auf dem Plateau konstante Infima, darüber kein Minimierer | [SSZPlateauGate.lean](ssz/gesamtmanuskript/SSZPlateauGate.lean) | Formaler Beweis von `FinitePlateauTarget` aus [SSZQuarticPlateau.lean](ssz/gesamtmanuskript/SSZQuarticPlateau.lean). Weder durch ein Dossier begründet noch formalisiert; bis zum 10.12.2026 in keinem Tor erfasst. Das Tor ist bewusst rot. |
+| Sieben analytische Hauptziele: flacher Schwellwert, flache Kompaktheit, Deckel-Existenz, Deckel-Kompaktheit, quartische kleine Ladung, quartische Kompaktheit – dazu im historischen Modell Gravitationskollaps und quartisches positives Infimum | [SSZExactClosureGate.lean](ssz/gesamtmanuskript/SSZExactClosureGate.lean) | Formale Beweise der Zieltypen aus [SSZAnalyticTargets.lean](ssz/gesamtmanuskript/SSZAnalyticTargets.lean). Im Dossier begründet, nicht formalisiert. Das Tor ist bewusst rot. In der [Korrekturfassung M1](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/) (glatte Testfunktionen in `WeakGradient`, gleiche Zieltypen) sind zwei der neun Ziele bewiesen und kernel- wie Nanoda-geprüft: T02 (Gravitationskollaps, `SSZ.M1.unbounded_gravity_collapse`) und T06 (quartisches positives Infimum, `SSZ.M1.quartic_positive_infimum`); die sieben anderen sind dort ebenso offen ([Zielstatus](abdeckung/ANALYTIC_TARGETS_STATUS.md)). |
+| Neuntes analytisches Hauptziel `FinitePlateauTarget` (seit V5): positives Energieplateau `EStar` oberhalb einer Ladung `QStar`, darunter Minimierer mit Energie unterhalb des Plateaus, auf dem Plateau konstante Infima, darüber kein Minimierer | [SSZPlateauGate.lean](ssz/gesamtmanuskript/SSZPlateauGate.lean) | Formaler Beweis von `FinitePlateauTarget` aus [SSZQuarticPlateau.lean](ssz/gesamtmanuskript/SSZQuarticPlateau.lean). Weder durch ein Dossier begründet noch formalisiert; bis zum 10.12.2026 in keinem Tor erfasst. Das Tor ist bewusst rot; in der Korrekturfassung M1 ist das Ziel (T09) ebenfalls offen. |
 | Ohne formalen Zieltyp: kritischer Endpunkttyp, fundamentale Traversal, kovariante Gravitation | [Formalisierungsregister der Entwurfsfassung](ssz/gesamtmanuskript/hintergrund/FORMALISIERUNGSREGISTER.md) | Laut Register „zusätzlich offen“. Es gibt noch keine Zielproposition in Lean; sie muss zuerst mit dem ursprünglichen Aussagegehalt formuliert werden. |
 | CC-B01 Eigenzeit aus strukturellen Übergängen | [Carmen Core](ssz/carmen-core/README.md) | Keine unabhängig bestimmte Übergangsdauer; Phase allein nicht monoton. |
 | CC-B02 Notwendigkeit genau vier Phasen | Carmen Core | Vierzahl ist Postulat; beliebige zyklische Perioden sind möglich. |
@@ -35,7 +35,7 @@ steht unten in der Tabelle.
 | Partielle Differentialgleichungen, Metrik aus Phasen | [Phasenmodelle V16–V24](ssz/phasemodelle/README.md) | Algebraische Vergleichsmodelle; keine Herleitung der Metrik aus den Phasen. |
 | Eindeutigkeit der Lösung für `p = 3` | [Item 9](mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean) | Nur als Skizze im Kommentar (Picard–Lindelöf); nicht formalisiert. |
 | `huir_sorry_test : 1 = 2` | `GoalTest.lean` im Mathverify-Schnappschuss | Bewusste Lücke (Negativkontrolle); ausgenommen, zählt nicht als Beweis. |
-| 171 eigene Dateipfade ohne jeden Laufbeleg, zwölf nur mit älteren Belegen | [Prüfstatus je Datei](../docs/PRUEFSTATUS.md) | Historische Fassungen in Hash-Ordnern, Prüf- und Gegenprobedateien unter `eigen/`. Nicht Teil der Quittung, nicht als geprüft gezählt; 48 bestehen einen strengen Compile auch isoliert. |
+| 71 Lean-Pfade ohne strengen Replay-Beleg (15 bewusst rote Tore oder Ausnahmen, 55 Originale streng geprüfter Korrekturen, 1 bestandener Axiom-Prüfaufbau; 49 davon ohne jeden erfassten Lauf) | [Prüfstatus je Datei](../docs/PRUEFSTATUS.md), [Pfade ohne strengen Beleg](abdeckung/PFADE_OHNE_STRENGEN_BELEG.md) | Historische Fassungen in Hash-Ordnern, Prüf- und Gegenprobedateien unter `eigen/`. Nicht Teil der gezählten Quittung, nicht als geprüft gezählt; ältere Läufe bleiben als Historie sichtbar. |
 
 ## Was die Verifikation nicht aussagt
 

@@ -1,0 +1,925 @@
+{
+ "schema": "ssz-analytik-manifest/1",
+ "stand_utc": "2026-12-11T22:57:23Z",
+ "zweck": "Eindeutige Versions- und Herkunftsverwaltung (D-AUF-09): maßgeblich sind nur die unter produktiv.module registrierten Quellen; historisch sind ausschließlich Archiv. Zuordnung der Prüfbelege über source_sha256.",
+ "autorschaft": "Lean-Quellen: Lino Casu und Carmen Casu mit Hilfe von Hermes, ZCode und Codex",
+ "produktiv": {
+  "wurzel": "/home/error/.local/share/ssz-abdeckung/2026-12-11/m1/ssz",
+  "modellversion": "M1",
+  "testklasse": "ContDiff ℝ ∞ test",
+  "module": [
+   {
+    "modul": "korrektur.SSZAnalyticTargets",
+    "datei": "m1/ssz/korrektur/SSZAnalyticTargets.lean",
+    "sha256": "93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05",
+    "zeilen": 244,
+    "testklasse": "∞",
+    "modellversion": "M1",
+    "imports": [
+     "Mathlib",
+     "SSZPotential",
+     "SSZVariationalLogic"
+    ],
+    "erklärte_theoreme": 0,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.SSZEnergyBridges",
+    "datei": "m1/ssz/korrektur/SSZEnergyBridges.lean",
+    "sha256": "f6a494961cb1dffbc329b10340ee845190aa09ef990f8e1cc1b48601921ddafa",
+    "zeilen": 458,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.SSZAnalyticTargets",
+     "SSZMatterEnergy",
+     "SSZRegularization"
+    ],
+    "erklärte_theoreme": 40,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.SSZClosureLogic",
+    "datei": "m1/ssz/korrektur/SSZClosureLogic.lean",
+    "sha256": "1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e",
+    "zeilen": 233,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.SSZEnergyBridges"
+    ],
+    "erklärte_theoreme": 10,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.SSZQuarticGlobal",
+    "datei": "m1/ssz/korrektur/SSZQuarticGlobal.lean",
+    "sha256": "30728cb846bf419c53d9ecfee9d120944d06dcf1fb9bcd46bb8b300e15e3af29",
+    "zeilen": 142,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.SSZClosureLogic"
+    ],
+    "erklärte_theoreme": 6,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.SSZQuarticPlateau",
+    "datei": "m1/ssz/korrektur/SSZQuarticPlateau.lean",
+    "sha256": "75491e2ba449995406cf877436f73e3831ea6079e9e6b3b004e382582ab0dfa0",
+    "zeilen": 236,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.SSZQuarticGlobal",
+     "SSZVariationalLogic"
+    ],
+    "erklärte_theoreme": 15,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.SSZCriticalEndpoint",
+    "datei": "m1/ssz/korrektur/SSZCriticalEndpoint.lean",
+    "sha256": "fa3cee385b0a4c87c1013c8cca688fdc81c099eb7477f225098361ea560bc158",
+    "zeilen": 192,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.SSZQuarticPlateau"
+    ],
+    "erklärte_theoreme": 13,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Grund",
+    "datei": "m1/ssz/korrektur/M1Grund.lean",
+    "sha256": "fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f",
+    "zeilen": 440,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.SSZEnergyBridges"
+    ],
+    "erklärte_theoreme": 35,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Faltung",
+    "datei": "m1/ssz/korrektur/M1Faltung.lean",
+    "sha256": "c62d3b2dc95c3bcddac368b9a307e8b335ea3cb6610e953200a770b36cadc700",
+    "zeilen": 127,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Grund"
+    ],
+    "erklärte_theoreme": 7,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1T06",
+    "datei": "m1/ssz/korrektur/M1T06.lean",
+    "sha256": "7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b",
+    "zeilen": 60,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Grund"
+    ],
+    "erklärte_theoreme": 3,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Morrey",
+    "datei": "m1/ssz/korrektur/M1Morrey.lean",
+    "sha256": "ba4550ca0add95d8011097594bd01db4b0601a151410386852903d6bc8e73716",
+    "zeilen": 718,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1T06"
+    ],
+    "erklärte_theoreme": 44,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Moll",
+    "datei": "m1/ssz/korrektur/M1Moll.lean",
+    "sha256": "aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00",
+    "zeilen": 722,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Faltung"
+    ],
+    "erklärte_theoreme": 27,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Kette",
+    "datei": "m1/ssz/korrektur/M1Kette.lean",
+    "sha256": "0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c",
+    "zeilen": 746,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Moll",
+     "korrektur.M1Morrey"
+    ],
+    "erklärte_theoreme": 33,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Kern",
+    "datei": "m1/ssz/korrektur/M1Kern.lean",
+    "sha256": "5d0625caa92d3711a062c95159383825f2948384d9073b8bcbbc19868a5b5254",
+    "zeilen": 266,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Kette"
+    ],
+    "erklärte_theoreme": 20,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Potential",
+    "datei": "m1/ssz/korrektur/M1Potential.lean",
+    "sha256": "28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5",
+    "zeilen": 486,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Kern"
+    ],
+    "erklärte_theoreme": 27,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1MorreyMixed",
+    "datei": "m1/ssz/korrektur/M1MorreyMixed.lean",
+    "sha256": "867d21d6040d7d1736c784c168cd4829e2024cee5d1c53cc8058bf7b3a1716a2",
+    "zeilen": 2281,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Morrey",
+     "korrektur.M1Potential"
+    ],
+    "erklärte_theoreme": 140,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Skalierung",
+    "datei": "m1/ssz/korrektur/M1Skalierung.lean",
+    "sha256": "4d1482a8630af8b5cf4d732e2919c241c620bae543b4fb06897fe5b55f092b80",
+    "zeilen": 111,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Grund"
+    ],
+    "erklärte_theoreme": 12,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1T02",
+    "datei": "m1/ssz/korrektur/M1T02.lean",
+    "sha256": "2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a",
+    "zeilen": 346,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1Skalierung"
+    ],
+    "erklärte_theoreme": 17,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1Vergleich",
+    "datei": "m1/ssz/korrektur/M1Vergleich.lean",
+    "sha256": "05af0c0c7235597df19346dc250855018d7749846f192c512c69d3b8a602d0cc",
+    "zeilen": 86,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "SSZAnalyticTargets",
+     "korrektur.M1Grund"
+    ],
+    "erklärte_theoreme": 5,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1MorreyMixedNichtVakuum",
+    "datei": "m1/ssz/korrektur/M1MorreyMixedNichtVakuum.lean",
+    "sha256": "5494ec9e2770df31dec05d5a480ad5210819bd7cb5106b237b800992e2fc4326",
+    "zeilen": 136,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1MorreyMixed"
+    ],
+    "erklärte_theoreme": 1,
+    "status": "GEPRUEFT"
+   },
+   {
+    "modul": "korrektur.M1T06Schranke",
+    "datei": "m1/ssz/korrektur/M1T06Schranke.lean",
+    "sha256": "63ad9bc926668b35d1d75ade324bb5a376ecf4ae04128d3e00d3ace7d8603222",
+    "zeilen": 67,
+    "testklasse": null,
+    "modellversion": "M1",
+    "imports": [
+     "korrektur.M1MorreyMixed"
+    ],
+    "erklärte_theoreme": 5,
+    "status": "GEPRUEFT"
+   }
+  ],
+  "hauptsaetze": {
+   "korrektur.M1T02": [
+    "SSZ.M1.unbounded_gravity_collapse"
+   ],
+   "korrektur.M1MorreyMixed": [
+    "SSZ.M1.morreyMixed",
+    "SSZ.M1.quartic_positive_infimum"
+   ],
+   "korrektur.M1MorreyMixedNichtVakuum": [
+    "SSZ.M1.morreyMixed_nicht_vakuum"
+   ]
+  }
+ },
+ "basis_repo": {
+  "SSZPotential": {
+   "repo": "forschung/ssz/gesamtmanuskript/SSZPotential.lean",
+   "sha256": "61dc9de941e718db3a4243360e68af6fe804cf82310fe347d1f99ff430072a4a"
+  },
+  "SSZVariationalLogic": {
+   "repo": "forschung/ssz/gesamtmanuskript/SSZVariationalLogic.lean",
+   "sha256": "fdc116093f46a897437704a5a9622cef2c39a631e673591de76730c3ffd9a160"
+  },
+  "SSZMatterEnergy": {
+   "repo": "forschung/ssz/gesamtmanuskript/SSZMatterEnergy.lean",
+   "sha256": "80468d108d4a93fe6124718d1b7310b091044d860d192ad9dd05f157d40b85d1"
+  },
+  "SSZRegularization": {
+   "repo": "forschung/ssz/gesamtmanuskript/SSZRegularization.lean",
+   "sha256": "96dd61140fc7a03f534cdb5e88c133cf0109a0b140eb62aa872cdb9bfe9f8a29"
+  }
+ },
+ "ausnahmen": [
+  {
+   "modul": "korrektur.M1Vergleich",
+   "importiert": "SSZAnalyticTargets",
+   "quelle_repo": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
+   "zweck": "Vergleichs- und Brückenmodul (to_legacy, legacy_accepts_false_gradient, Umwandlungen von Parametern und Profilen): weist den Fehler der historischen Testklasse formal nach; steht nicht auf dem Beweisweg von T02 oder T06"
+  }
+ ],
+ "historisch": [
+  {
+   "sha256": "be6627781317c1c363a60c2fdb6009e006fe7774e3798931028d0232456fecf5",
+   "modellversion": "M0",
+   "testklasse": "⊤",
+   "anzahl": 42,
+   "vorkommen": [
+    "2026-12-10/lean/quellen/SSZ-GM/SSZAnalyticTargets.lean",
+    "2026-12-10/modell-sondierung/quelle/SSZAnalyticTargets.original.lean",
+    "2026-12-10/numerik/replay-out/quellen/SSZ-GM/SSZAnalyticTargets.lean",
+    "2026-12-10/replay-erweiterung/probe-P1-rest/quellen/SSZ-GM/SSZAnalyticTargets.lean",
+    "2026-12-10/replay-erweiterung/probe-SSZ-ProfilQNM/quellen/SSZ-GM/SSZAnalyticTargets.lean",
+    "2026-12-10/replay-erweiterung/probe-SSZ-RadialP0/quellen/SSZ-GM/SSZAnalyticTargets.lean"
+   ],
+   "id": "M0-SSZAnalyticTargets-gesamtmanuskript",
+   "status": "FEHLERHAFT: In der gepinnten Mathlib ist ⊤ = ω (analytisch); kompakt getragene analytische Funktionen auf ℝ³ sind 0; die Gradientenrelation ist vakuös (formal nachgewiesen in korrektur.M1Vergleich)",
+   "nutzung": "nur Archiv und Vergleich; nicht importieren"
+  },
+  {
+   "sha256": "b2231d17740abc4834fce30af83daea74a5a10308682a09d1e5a5a94fd649581",
+   "modellversion": "M1-Kandidat",
+   "testklasse": "((⊤ : ℕ∞) : WithTop ℕ∞)",
+   "anzahl": 1,
+   "vorkommen": [
+    "2026-12-10/modell-sondierung/quelle/SSZAnalyticTargets.lean"
+   ],
+   "id": "M1-Kandidat-MOD-01-Sondierung",
+   "status": "Korrekturvorschlag der Modellsondierung MOD-01: Testklasse ((⊤ : ℕ∞) : WithTop ℕ∞) = C^∞, semantisch gleichwertig zur produktiven Fassung, aber Sondierungskopie – nicht produktiv",
+   "nutzung": "nur Archiv und Vergleich; nicht importieren"
+  }
+ ],
+ "pruefbelege": [
+  {
+   "lauf": "pruefung-korrektur-2",
+   "ergebnis_json": "m1/pruefung-korrektur-2/ergebnis.json",
+   "sha256": "6c3040b3712ee63cd1844e9e28b514c32de803febe5fbc5ff31671755f038e5f",
+   "start_utc": "2026-12-11T21:47:14Z",
+   "ende_utc": "2026-12-11T21:59:14Z",
+   "module": {
+    "korrektur.SSZAnalyticTargets": {
+     "source_sha256": "93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05",
+     "status": "STRENG_NANODA",
+     "nanoda": 28,
+     "theoreme": 28
+    },
+    "korrektur.SSZEnergyBridges": {
+     "source_sha256": "f6a494961cb1dffbc329b10340ee845190aa09ef990f8e1cc1b48601921ddafa",
+     "status": "STRENG_NANODA",
+     "nanoda": 61,
+     "theoreme": 61
+    },
+    "korrektur.SSZClosureLogic": {
+     "source_sha256": "1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e",
+     "status": "STRENG_NANODA",
+     "nanoda": 19,
+     "theoreme": 19
+    },
+    "korrektur.SSZQuarticGlobal": {
+     "source_sha256": "30728cb846bf419c53d9ecfee9d120944d06dcf1fb9bcd46bb8b300e15e3af29",
+     "status": "STRENG_NANODA",
+     "nanoda": 8,
+     "theoreme": 8
+    },
+    "korrektur.SSZQuarticPlateau": {
+     "source_sha256": "75491e2ba449995406cf877436f73e3831ea6079e9e6b3b004e382582ab0dfa0",
+     "status": "STRENG_NANODA",
+     "nanoda": 23,
+     "theoreme": 23
+    },
+    "korrektur.SSZCriticalEndpoint": {
+     "source_sha256": "fa3cee385b0a4c87c1013c8cca688fdc81c099eb7477f225098361ea560bc158",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1Grund": {
+     "source_sha256": "fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f",
+     "status": "STRENG_NANODA",
+     "nanoda": 51,
+     "theoreme": 51
+    },
+    "korrektur.M1Faltung": {
+     "source_sha256": "c62d3b2dc95c3bcddac368b9a307e8b335ea3cb6610e953200a770b36cadc700",
+     "status": "STRENG_NANODA",
+     "nanoda": 10,
+     "theoreme": 10
+    },
+    "korrektur.M1T06": {
+     "source_sha256": "7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b",
+     "status": "STRENG_NANODA",
+     "nanoda": 5,
+     "theoreme": 5
+    },
+    "korrektur.M1Morrey": {
+     "source_sha256": "ba4550ca0add95d8011097594bd01db4b0601a151410386852903d6bc8e73716",
+     "status": "STRENG_NANODA",
+     "nanoda": 74,
+     "theoreme": 74
+    },
+    "korrektur.M1Moll": {
+     "source_sha256": "aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00",
+     "status": "STRENG_NANODA",
+     "nanoda": 40,
+     "theoreme": 40
+    },
+    "korrektur.M1Kette": {
+     "source_sha256": "0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1Kern": {
+     "source_sha256": "db925ecf1f27a5910f8f7f3d471e2a187b35d47f9b32ac1da10ad291e6d9614d",
+     "status": "STRENG_NANODA",
+     "nanoda": 24,
+     "theoreme": 24
+    },
+    "korrektur.M1Potential": {
+     "source_sha256": "28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1MorreyMixed": {
+     "source_sha256": "89ed4baa8c737c1f07b64c6ce02c4a193b4fab68d2c141750176501343f224f7",
+     "status": "STRENG_NANODA",
+     "nanoda": 160,
+     "theoreme": 160
+    },
+    "korrektur.M1Skalierung": {
+     "source_sha256": "4d1482a8630af8b5cf4d732e2919c241c620bae543b4fb06897fe5b55f092b80",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1T02": {
+     "source_sha256": "2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a",
+     "status": "STRENG_NANODA",
+     "nanoda": 48,
+     "theoreme": 48
+    },
+    "korrektur.M1Vergleich": {
+     "source_sha256": "05af0c0c7235597df19346dc250855018d7749846f192c512c69d3b8a602d0cc",
+     "status": "STRENG_NANODA",
+     "nanoda": 7,
+     "theoreme": 7
+    }
+   }
+  },
+  {
+   "lauf": "pruefung-korrektur-4",
+   "ergebnis_json": "m1/pruefung-korrektur-4/ergebnis.json",
+   "sha256": "414408226fda013b55c972dfbe55e5ee66c29ed8ce6d9b50d7ca728038c77763",
+   "start_utc": "2026-12-11T22:03:10Z",
+   "ende_utc": "2026-12-11T22:15:39Z",
+   "module": {
+    "korrektur.SSZAnalyticTargets": {
+     "source_sha256": "93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05",
+     "status": "STRENG_NANODA",
+     "nanoda": 28,
+     "theoreme": 28
+    },
+    "korrektur.SSZEnergyBridges": {
+     "source_sha256": "f6a494961cb1dffbc329b10340ee845190aa09ef990f8e1cc1b48601921ddafa",
+     "status": "STRENG_NANODA",
+     "nanoda": 61,
+     "theoreme": 61
+    },
+    "korrektur.SSZClosureLogic": {
+     "source_sha256": "1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e",
+     "status": "STRENG_NANODA",
+     "nanoda": 19,
+     "theoreme": 19
+    },
+    "korrektur.SSZQuarticGlobal": {
+     "source_sha256": "30728cb846bf419c53d9ecfee9d120944d06dcf1fb9bcd46bb8b300e15e3af29",
+     "status": "STRENG_NANODA",
+     "nanoda": 8,
+     "theoreme": 8
+    },
+    "korrektur.SSZQuarticPlateau": {
+     "source_sha256": "75491e2ba449995406cf877436f73e3831ea6079e9e6b3b004e382582ab0dfa0",
+     "status": "STRENG_NANODA",
+     "nanoda": 23,
+     "theoreme": 23
+    },
+    "korrektur.SSZCriticalEndpoint": {
+     "source_sha256": "fa3cee385b0a4c87c1013c8cca688fdc81c099eb7477f225098361ea560bc158",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1Grund": {
+     "source_sha256": "fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f",
+     "status": "STRENG_NANODA",
+     "nanoda": 51,
+     "theoreme": 51
+    },
+    "korrektur.M1Faltung": {
+     "source_sha256": "c62d3b2dc95c3bcddac368b9a307e8b335ea3cb6610e953200a770b36cadc700",
+     "status": "STRENG_NANODA",
+     "nanoda": 10,
+     "theoreme": 10
+    },
+    "korrektur.M1T06": {
+     "source_sha256": "7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b",
+     "status": "STRENG_NANODA",
+     "nanoda": 5,
+     "theoreme": 5
+    },
+    "korrektur.M1Morrey": {
+     "source_sha256": "ba4550ca0add95d8011097594bd01db4b0601a151410386852903d6bc8e73716",
+     "status": "STRENG_NANODA",
+     "nanoda": 74,
+     "theoreme": 74
+    },
+    "korrektur.M1Moll": {
+     "source_sha256": "aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00",
+     "status": "STRENG_NANODA",
+     "nanoda": 40,
+     "theoreme": 40
+    },
+    "korrektur.M1Kette": {
+     "source_sha256": "0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1Kern": {
+     "source_sha256": "db925ecf1f27a5910f8f7f3d471e2a187b35d47f9b32ac1da10ad291e6d9614d",
+     "status": "STRENG_NANODA",
+     "nanoda": 24,
+     "theoreme": 24
+    },
+    "korrektur.M1Potential": {
+     "source_sha256": "28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1MorreyMixed": {
+     "source_sha256": "89ed4baa8c737c1f07b64c6ce02c4a193b4fab68d2c141750176501343f224f7",
+     "status": "STRENG_NANODA",
+     "nanoda": 160,
+     "theoreme": 160
+    },
+    "korrektur.M1Skalierung": {
+     "source_sha256": "4d1482a8630af8b5cf4d732e2919c241c620bae543b4fb06897fe5b55f092b80",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1T02": {
+     "source_sha256": "2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a",
+     "status": "STRENG_NANODA",
+     "nanoda": 48,
+     "theoreme": 48
+    },
+    "korrektur.M1Vergleich": {
+     "source_sha256": "05af0c0c7235597df19346dc250855018d7749846f192c512c69d3b8a602d0cc",
+     "status": "STRENG_NANODA",
+     "nanoda": 7,
+     "theoreme": 7
+    },
+    "korrektur.M1MorreyMixedNichtVakuum": {
+     "source_sha256": "5494ec9e2770df31dec05d5a480ad5210819bd7cb5106b237b800992e2fc4326",
+     "status": "STRENG_NANODA",
+     "nanoda": 3,
+     "theoreme": 3
+    }
+   }
+  },
+  {
+   "lauf": "pruefung-korrektur-5",
+   "ergebnis_json": "m1/pruefung-korrektur-5/ergebnis.json",
+   "sha256": "6213f9be4add3c67a7efb622b140671e0f6391357548fe04220a25ea15a66029",
+   "start_utc": "2026-12-11T22:25:13Z",
+   "ende_utc": "2026-12-11T22:38:58Z",
+   "module": {
+    "korrektur.SSZAnalyticTargets": {
+     "source_sha256": "93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05",
+     "status": "STRENG_NANODA",
+     "nanoda": 28,
+     "theoreme": 28
+    },
+    "korrektur.SSZEnergyBridges": {
+     "source_sha256": "f6a494961cb1dffbc329b10340ee845190aa09ef990f8e1cc1b48601921ddafa",
+     "status": "STRENG_NANODA",
+     "nanoda": 61,
+     "theoreme": 61
+    },
+    "korrektur.SSZClosureLogic": {
+     "source_sha256": "1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e",
+     "status": "STRENG_NANODA",
+     "nanoda": 19,
+     "theoreme": 19
+    },
+    "korrektur.SSZQuarticGlobal": {
+     "source_sha256": "30728cb846bf419c53d9ecfee9d120944d06dcf1fb9bcd46bb8b300e15e3af29",
+     "status": "STRENG_NANODA",
+     "nanoda": 8,
+     "theoreme": 8
+    },
+    "korrektur.SSZQuarticPlateau": {
+     "source_sha256": "75491e2ba449995406cf877436f73e3831ea6079e9e6b3b004e382582ab0dfa0",
+     "status": "STRENG_NANODA",
+     "nanoda": 23,
+     "theoreme": 23
+    },
+    "korrektur.SSZCriticalEndpoint": {
+     "source_sha256": "fa3cee385b0a4c87c1013c8cca688fdc81c099eb7477f225098361ea560bc158",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1Grund": {
+     "source_sha256": "fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f",
+     "status": "STRENG_NANODA",
+     "nanoda": 51,
+     "theoreme": 51
+    },
+    "korrektur.M1Faltung": {
+     "source_sha256": "c62d3b2dc95c3bcddac368b9a307e8b335ea3cb6610e953200a770b36cadc700",
+     "status": "STRENG_NANODA",
+     "nanoda": 10,
+     "theoreme": 10
+    },
+    "korrektur.M1T06": {
+     "source_sha256": "7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b",
+     "status": "STRENG_NANODA",
+     "nanoda": 5,
+     "theoreme": 5
+    },
+    "korrektur.M1Morrey": {
+     "source_sha256": "ba4550ca0add95d8011097594bd01db4b0601a151410386852903d6bc8e73716",
+     "status": "STRENG_NANODA",
+     "nanoda": 74,
+     "theoreme": 74
+    },
+    "korrektur.M1Moll": {
+     "source_sha256": "aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00",
+     "status": "STRENG_NANODA",
+     "nanoda": 40,
+     "theoreme": 40
+    },
+    "korrektur.M1Kette": {
+     "source_sha256": "0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1Kern": {
+     "source_sha256": "db925ecf1f27a5910f8f7f3d471e2a187b35d47f9b32ac1da10ad291e6d9614d",
+     "status": "STRENG_NANODA",
+     "nanoda": 24,
+     "theoreme": 24
+    },
+    "korrektur.M1Potential": {
+     "source_sha256": "28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1MorreyMixed": {
+     "source_sha256": "89ed4baa8c737c1f07b64c6ce02c4a193b4fab68d2c141750176501343f224f7",
+     "status": "STRENG_NANODA",
+     "nanoda": 160,
+     "theoreme": 160
+    },
+    "korrektur.M1Skalierung": {
+     "source_sha256": "4d1482a8630af8b5cf4d732e2919c241c620bae543b4fb06897fe5b55f092b80",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1T02": {
+     "source_sha256": "2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a",
+     "status": "STRENG_NANODA",
+     "nanoda": 48,
+     "theoreme": 48
+    },
+    "korrektur.M1Vergleich": {
+     "source_sha256": "05af0c0c7235597df19346dc250855018d7749846f192c512c69d3b8a602d0cc",
+     "status": "STRENG_NANODA",
+     "nanoda": 7,
+     "theoreme": 7
+    },
+    "korrektur.M1MorreyMixedNichtVakuum": {
+     "source_sha256": "5494ec9e2770df31dec05d5a480ad5210819bd7cb5106b237b800992e2fc4326",
+     "status": "STRENG_NANODA",
+     "nanoda": 3,
+     "theoreme": 3
+    },
+    "korrektur.M1T06Schranke": {
+     "source_sha256": "63ad9bc926668b35d1d75ade324bb5a376ecf4ae04128d3e00d3ace7d8603222",
+     "status": "STRENG_NANODA",
+     "nanoda": 12,
+     "theoreme": 12
+    }
+   }
+  },
+  {
+   "lauf": "pruefung-korrektur-6",
+   "ergebnis_json": "m1/pruefung-korrektur-6/ergebnis.json",
+   "sha256": "e66abee127ba6382c7b770441b5aeb13cabc3c70d76811f66488e45c3ca89c9e",
+   "start_utc": "2026-12-11T22:42:15Z",
+   "ende_utc": "2026-12-11T22:57:21Z",
+   "module": {
+    "korrektur.SSZAnalyticTargets": {
+     "source_sha256": "93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05",
+     "status": "STRENG_NANODA",
+     "nanoda": 28,
+     "theoreme": 28
+    },
+    "korrektur.SSZEnergyBridges": {
+     "source_sha256": "f6a494961cb1dffbc329b10340ee845190aa09ef990f8e1cc1b48601921ddafa",
+     "status": "STRENG_NANODA",
+     "nanoda": 61,
+     "theoreme": 61
+    },
+    "korrektur.SSZClosureLogic": {
+     "source_sha256": "1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e",
+     "status": "STRENG_NANODA",
+     "nanoda": 19,
+     "theoreme": 19
+    },
+    "korrektur.SSZQuarticGlobal": {
+     "source_sha256": "30728cb846bf419c53d9ecfee9d120944d06dcf1fb9bcd46bb8b300e15e3af29",
+     "status": "STRENG_NANODA",
+     "nanoda": 8,
+     "theoreme": 8
+    },
+    "korrektur.SSZQuarticPlateau": {
+     "source_sha256": "75491e2ba449995406cf877436f73e3831ea6079e9e6b3b004e382582ab0dfa0",
+     "status": "STRENG_NANODA",
+     "nanoda": 23,
+     "theoreme": 23
+    },
+    "korrektur.SSZCriticalEndpoint": {
+     "source_sha256": "fa3cee385b0a4c87c1013c8cca688fdc81c099eb7477f225098361ea560bc158",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1Grund": {
+     "source_sha256": "fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f",
+     "status": "STRENG_NANODA",
+     "nanoda": 51,
+     "theoreme": 51
+    },
+    "korrektur.M1Faltung": {
+     "source_sha256": "c62d3b2dc95c3bcddac368b9a307e8b335ea3cb6610e953200a770b36cadc700",
+     "status": "STRENG_NANODA",
+     "nanoda": 10,
+     "theoreme": 10
+    },
+    "korrektur.M1T06": {
+     "source_sha256": "7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b",
+     "status": "STRENG_NANODA",
+     "nanoda": 5,
+     "theoreme": 5
+    },
+    "korrektur.M1Morrey": {
+     "source_sha256": "ba4550ca0add95d8011097594bd01db4b0601a151410386852903d6bc8e73716",
+     "status": "STRENG_NANODA",
+     "nanoda": 74,
+     "theoreme": 74
+    },
+    "korrektur.M1Moll": {
+     "source_sha256": "aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00",
+     "status": "STRENG_NANODA",
+     "nanoda": 40,
+     "theoreme": 40
+    },
+    "korrektur.M1Kette": {
+     "source_sha256": "0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1Kern": {
+     "source_sha256": "5d0625caa92d3711a062c95159383825f2948384d9073b8bcbbc19868a5b5254",
+     "status": "STRENG_NANODA",
+     "nanoda": 24,
+     "theoreme": 24
+    },
+    "korrektur.M1Potential": {
+     "source_sha256": "28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5",
+     "status": "STRENG_NANODA",
+     "nanoda": 42,
+     "theoreme": 42
+    },
+    "korrektur.M1MorreyMixed": {
+     "source_sha256": "867d21d6040d7d1736c784c168cd4829e2024cee5d1c53cc8058bf7b3a1716a2",
+     "status": "STRENG_NANODA",
+     "nanoda": 160,
+     "theoreme": 160
+    },
+    "korrektur.M1Skalierung": {
+     "source_sha256": "4d1482a8630af8b5cf4d732e2919c241c620bae543b4fb06897fe5b55f092b80",
+     "status": "STRENG_NANODA",
+     "nanoda": 21,
+     "theoreme": 21
+    },
+    "korrektur.M1T02": {
+     "source_sha256": "2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a",
+     "status": "STRENG_NANODA",
+     "nanoda": 48,
+     "theoreme": 48
+    },
+    "korrektur.M1Vergleich": {
+     "source_sha256": "05af0c0c7235597df19346dc250855018d7749846f192c512c69d3b8a602d0cc",
+     "status": "STRENG_NANODA",
+     "nanoda": 7,
+     "theoreme": 7
+    },
+    "korrektur.M1MorreyMixedNichtVakuum": {
+     "source_sha256": "5494ec9e2770df31dec05d5a480ad5210819bd7cb5106b237b800992e2fc4326",
+     "status": "STRENG_NANODA",
+     "nanoda": 3,
+     "theoreme": 3
+    },
+    "korrektur.M1T06Schranke": {
+     "source_sha256": "63ad9bc926668b35d1d75ade324bb5a376ecf4ae04128d3e00d3ace7d8603222",
+     "status": "STRENG_NANODA",
+     "nanoda": 12,
+     "theoreme": 12
+    }
+   }
+  }
+ ],
+ "kategorien": [
+  {
+   "name": "00_ORIGINALPAPERS",
+   "inhalt": "Carmens unveränderte Originalarbeiten",
+   "pfade": [
+    "Repo forschung/ssz/carmen-core, quellen/ssz-vorlagen (unverändert; hier nur Referenz, nicht im Arbeitsbereich)"
+   ]
+  },
+  {
+   "name": "01_HISTORICAL",
+   "inhalt": "Historische Formalisierungen einschließlich M0",
+   "pfade": [
+    "2026-12-10/**/quellen/SSZ-GM/ (Replay-Sonden; SHA-256 be662778…)",
+    "2026-12-10/modell-sondierung/quelle/",
+    "2026-12-11/m1/replay-korrektur-*/quellen/SSZ-GM/",
+    "2026-12-11/m0-pruefung*",
+    "2026-12-11/sicherung-*"
+   ]
+  },
+  {
+   "name": "02_CURRENT",
+   "inhalt": "Aktuelle korrigierte produktive Lean-Quellen (M1)",
+   "pfade": [
+    "2026-12-11/m1/ssz/korrektur/ (nur hier)"
+   ]
+  },
+  {
+   "name": "03_VERIFICATION",
+   "inhalt": "Lean, Nanoda, Hashes und Quittungen",
+   "pfade": [
+    "2026-12-11/m1/pruefung-*/ergebnis.json, logs/, sonden/",
+    "2026-12-11/sicherung-*/"
+   ]
+  },
+  {
+   "name": "04_ANALYTICAL_PROOFS",
+   "inhalt": "Vollständige mathematische Herleitungen",
+   "pfade": [
+    "2026-12-11/m1/HERLEITUNGEN/*.md, MATHLIB_TYPEN_*.txt"
+   ]
+  },
+  {
+   "name": "05_RESEARCH",
+   "inhalt": "Aktive neue Forschungsarbeiten",
+   "pfade": [
+    "2026-12-11/m1/parts/",
+    "2026-12-11/m1/sonden/ssz/",
+    "2026-12-11/m1/replay-korrektur-*/"
+   ]
+  },
+  {
+   "name": "06_EXPERIMENTS",
+   "inhalt": "Numerik und Gegenmodelle",
+   "pfade": [
+    "2026-12-10/numerik/",
+    "2026-12-10/modell-sondierung/"
+   ]
+  },
+  {
+   "name": "07_MANUSCRIPTS",
+   "inhalt": "SSZ und TOA",
+   "pfade": [
+    "Repo forschung/ssz/gesamtmanuskript (historische Fassung der Zieldefinitionen: nur Archiv)"
+   ]
+  },
+  {
+   "name": "08_HANDOVER",
+   "inhalt": "Arbeitsregister und Folgeprompts",
+   "pfade": [
+    "research-control/ (STATE, NEXT_PROMPT, Register, Checkpoints)",
+    "2026-12-11/handover-chatgpt/",
+    "~/.local/share/ssz-coordination/JOURNAL.jsonl"
+   ]
+  }
+ ]
+}

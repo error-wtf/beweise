@@ -3341,6 +3341,20 @@
    ]
   },
   {
+   "id": "KORR-L-SSZ-GM-Korrektur-01",
+   "art": "LEAN_QUELLE",
+   "status": "UMGESETZT",
+   "datum": null,
+   "gegenstand": "Deklaration: SSZ-GM-Korrektur/korrektur.SSZAnalyticTargets, SSZ-GM-Korrektur/korrektur.SSZEnergyBridges, SSZ-GM-Korrektur/korrektur.SSZClosureLogic, SSZ-GM-Korrektur/korrektur.SSZQuarticGlobal, SSZ-GM-Korrektur/korrektur.SSZQuarticPlateau, SSZ-GM-Korrektur/korrektur.SSZCriticalEndpoint",
+   "vorher": "Vorlage laut Herkunftsliste (Original mit Hash dort festgehalten)",
+   "nachher": "Korrektur der Testklasse in `WeakGradient` (`korrektur/SSZAnalyticTargets.lean`): Die historische Fassung testete gegen `ContDiff ℝ ⊤ test`; in der gepinnten Mathlib ist `⊤ = ω : WithTop ℕ∞` die analytische Stufe, und jede kompakt getragene analytische Funktion auf ℝ³ ist 0. Die Testklasse bestand damit nur aus der Nullfunktion, und die Relation setzte Feld und Gradient nicht in Beziehung (formal verifiziertes Gegenmodell: `SSZ.M1.legacy_accepts_false_gradient`). Jetzt: `ContDiff ℝ ∞ test` (C^∞), wie der Manuskriptkommentar („smooth“) es vorsieht. Alle Zieltypen, Domänen, Funktionale und Energien sind unverändert übernommen; die übrigen fünf übernommenen Module sind mechanische Umbenennungen (Modul- und Namensraumpräfix), ihre Beweise sind unverändert.",
+   "belege": [
+    "forschung/module.json",
+    "forschung/REGISTER.md",
+    "forschung/belege/herkunft-20261210.json"
+   ]
+  },
+  {
    "id": "KORR-L-SSZ-Identifizierbarkeit-01",
    "art": "LEAN_QUELLE",
    "status": "UMGESETZT",
@@ -3998,7 +4012,7 @@
  "zahlen": {
   "AUDIT": 205,
   "DOKUMENTATION": 1,
-  "LEAN_QUELLE": 55,
+  "LEAN_QUELLE": 56,
   "MANUSKRIPT": 1,
   "PRUEFSTAND": 3,
   "WERKZEUG": 3

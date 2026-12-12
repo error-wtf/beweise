@@ -53,13 +53,19 @@ class StatementCompareTests(unittest.TestCase):
             ('SSZ-Einzelbezug/RadialCoverCertificate', 'intervalAspect', 'Aussage'),
             ('SSZ-Einzelbezug/RadialCoverCertificate', 'liftToSphere', 'Aussage'),
             ('SSZ-Einzelbezug/RadialCoverCertificate', 'radialLower', 'Aussage'),
+            # Korrekturfassung M1 (11.12.2026) gegen ihre historische Vorlage: `WeakGradient` ist die beabsichtigte
+            # Korrektur der Testklasse (ein Token, `⊤` -> `∞`); die beiden Zieldefinitionen unterscheiden sich im
+            # auschnittsweise verglichenen Rumpf nur durch den Namensraum `SSZPaper.Korrektur.`.
+            ('SSZ-GM-Korrektur/korrektur.SSZAnalyticTargets', 'QuarticCompactnessTarget', 'Definition'),
+            ('SSZ-GM-Korrektur/korrektur.SSZAnalyticTargets', 'WeakGradient', 'Definition'),
+            ('SSZ-GM-Korrektur/korrektur.SSZQuarticPlateau', 'FinitePlateauTarget', 'Definition'),
             ('SSZ-GM/SSZAnalyticTargets', 'matterDistanceSq', 'Definition'),
             ('SSZ-GM/SSZAnalyticTargets', 'matterGradientSq', 'Definition'),
             ('SSZ-Operatoren/E067A2KonformBedingt', 'example 1', 'Aussage'),
             ('SSZ-Operatoren/E067A2KonformBedingt', 'example 2', 'Aussage'),
             ('SSZ-Traversalsegmente/DiscreteLaplacianExact', 'dirichletRow', 'Definition'),
             ('SSZ-V21/PhaseMass', 'massSq', 'Definition')])
-        self.assertEqual((z['mit_abweichung'], z['abweichungen']), (10, 17))
+        self.assertEqual((z['mit_abweichung'], z['abweichungen']), (12, 20))
 
     def test_only_proof_changes_are_silent(self):
         a = 'theorem foo (x : ℕ) : x + 0 = x := by\n  simp\n'

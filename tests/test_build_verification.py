@@ -54,6 +54,28 @@ class VerificationReportTests(unittest.TestCase):
         self.assertEqual(sum(r['nanoda'] + r['privat'] for r in nano), sum(r['theoreme'] for r in nano))
         self.assertEqual(set(a), {'NANODA_OK', 'NANODA_MODUL_TEILGEPRUEFT', 'NICHT_GEPRUEFT'})
 
+    def test_corrected_implementation_is_separate(self):
+        # Der historische Stand (M0) und die Korrekturfassung (M1) werden getrennt geführt: Jedes in ANALYTISCHE_ZIELE.json mit
+        # `korrekturfassung_m1` geführte Ziel ist im Replay belegt (Zieltyp wortgleich, STRENG_NANODA, Standardaxiome), jedes andere
+        # führt keinen M1-Eintrag; die Tore des historischen Standes bleiben rot.
+        ziele = json.loads((ROOT / 'forschung/abdeckung/ANALYTIC_TARGETS_STATUS.json').read_text(encoding='utf-8'))['ziele']
+        q = json.loads((ROOT / 'forschung/belege/quittung.json').read_text(encoding='utf-8'))
+        erlaubt = {'propext', 'Classical.choice', 'Quot.sound'}
+        m1 = [z for z in ziele if z['korrekturfassung_m1']]
+        self.assertEqual(sorted(z['id'] for z in m1), ['T02', 'T06'])
+        for z in ziele:
+            k = z['korrekturfassung_m1']
+            if k is None:
+                self.assertEqual(z['verifikation'], 'NONE')
+                continue
+            self.assertEqual(k['status'], 'BEWIESEN')
+            self.assertTrue(k['zieltyp_wortgleich'])
+            self.assertEqual(k['modul_status'], 'STRENG_NANODA')
+            self.assertTrue(set(k['axioms']) <= erlaubt, k['axioms'])
+            self.assertTrue(k['typ'].rstrip().endswith(z['name'] + ' p'))
+            zeile = next(r for r in q['module'] if r['gruppe'] == 'SSZ-GM-Korrektur' and r['modul'] == k['modul'])
+            self.assertEqual(zeile['source_sha256'], k['quelle_sha256'])
+
 
 if __name__ == '__main__':
     unittest.main()

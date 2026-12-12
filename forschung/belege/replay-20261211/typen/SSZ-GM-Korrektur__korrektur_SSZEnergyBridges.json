@@ -1,0 +1,545 @@
+[
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.LowEnergyLapse._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.LowEnergyLapse._proof_2",
+  "type": "MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)\n  SSZPaper.Korrektur.Analytic.Space"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.SegmentProfile.mk.congr_simp",
+  "type": "∀ (y y_1 : SSZPaper.Korrektur.Analytic.Space → ℝ) (e_y : y = y_1)\n  (grad grad_1 : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ) (e_grad : grad = grad_1)\n  (yL6 : MeasureTheory.MemLp y 6 MeasureTheory.volume)\n  (gradL2 : ∀ (i : Fin 3), MeasureTheory.MemLp (grad i) 2 MeasureTheory.volume)\n  (weak : SSZPaper.Korrektur.Analytic.WeakGradient y grad),\n  { y := y, grad := grad, yL6 := yL6, gradL2 := gradL2, weak := weak } =\n    { y := y_1, grad := grad_1, yL6 := ⋯, gradL2 := ⋯, weak := ⋯ }"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.W2.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.W2 p y =\n    (∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.fieldGradientSq y x) / (8 * Real.pi * p.G)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.W2_nonnegative",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  0 ≤ SSZPaper.Korrektur.Analytic.W2 p y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.W4.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.W4 p y =\n    p.ell ^ 2 / (8 * Real.pi * p.G) *\n      ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n        Real.exp (2 * y.y x) * SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.W4_nonnegative",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  0 ≤ SSZPaper.Korrektur.Analytic.W4 p y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.capped_functional_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (cap Q : ℝ) (u : SSZPaper.Korrektur.Analytic.CapDomain p cap),\n  SSZPaper.Korrektur.Analytic.mstar p * Real.exp (-cap) * Q + SSZPaper.Korrektur.Analytic.matterT (↑u).1 +\n      SSZPaper.Korrektur.Analytic.W2 p (↑u).2 ≤\n    SSZPaper.Korrektur.Analytic.capFunctional p cap Q u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.capped_functional_positive",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (cap Q : ℝ),\n  0 < Q → ∀ (u : SSZPaper.Korrektur.Analytic.CapDomain p cap), 0 < SSZPaper.Korrektur.Analytic.capFunctional p cap Q u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.capped_infimum_le_flat",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (cap Q eC eF : ℝ),\n  0 ≤ cap →\n    SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.capFunctional p cap Q) eC →\n      SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.flatFunctional p Q) eF → eC ≤ eF"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.capped_infimum_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (cap Q : ℝ),\n  Nonempty (SSZPaper.Korrektur.Analytic.CapDomain p cap) →\n    ∃ e ≥ SSZPaper.Korrektur.Analytic.mstar p * Real.exp (-cap) * Q,\n      SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.capFunctional p cap Q) e"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.collapse_target_from_profiles",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  (∀ Q > 0, ∀ eps > 0, ∃ u, SSZPaper.Korrektur.Analytic.gravityFunctional p Q u < eps) →\n    SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.collapse_target_from_sequence",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (seq : ℝ → ℕ → SSZPaper.Korrektur.Analytic.GravityDomain p),\n  (∀ Q > 0,\n      Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.gravityFunctional p Q (seq Q n)) Filter.atTop (nhds 0)) →\n    SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.concrete_potential_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : ℝ),\n  0 ≤ u → SSZPaper.Korrektur.Analytic.mstar p ^ 2 * u ≤ SSZPaper.Korrektur.Analytic.potential p u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.concrete_potential_nonnegative",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : ℝ), 0 ≤ u → 0 ≤ SSZPaper.Korrektur.Analytic.potential p u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.concrete_potential_upper",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : ℝ), 0 ≤ u → SSZPaper.Korrektur.Analytic.potential p u ≤ p.m ^ 2 * u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.density_nonnegative",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  0 ≤ SSZPaper.Korrektur.Analytic.density f x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.fieldGradientSq.eq_1",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.fieldGradientSq y x = ∑ i, y.grad i x ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.fieldGradient_nonnegative",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  0 ≤ SSZPaper.Korrektur.Analytic.fieldGradientSq y x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flatEnergy.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  SSZPaper.Korrektur.Analytic.flatEnergy p Q f =\n    Q ^ 2 / (4 * SSZPaper.Korrektur.Analytic.normSq f) + SSZPaper.Korrektur.Analytic.matterT f +\n      SSZPaper.Korrektur.Analytic.matterV p f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flatToCap._proof_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (cap : ℝ),\n  0 ≤ cap →\n    ∀ (f : SSZPaper.Korrektur.Analytic.FlatDomain p),\n      SSZPaper.Korrektur.Analytic.GravityAdmissible p (↑f, SSZPaper.Korrektur.Analytic.vacuum).1\n          (↑f, SSZPaper.Korrektur.Analytic.vacuum).2 ∧\n        ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),\n          -cap ≤ (↑f, SSZPaper.Korrektur.Analytic.vacuum).2.y x ∧ (↑f, SSZPaper.Korrektur.Analytic.vacuum).2.y x ≤ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flatToCap_energy",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (cap Q : ℝ) (hc : 0 ≤ cap)\n  (f : SSZPaper.Korrektur.Analytic.FlatDomain p),\n  SSZPaper.Korrektur.Analytic.capFunctional p cap Q (SSZPaper.Korrektur.Analytic.flatToCap p cap hc f) =\n    SSZPaper.Korrektur.Analytic.flatFunctional p Q f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flatToQuartic._proof_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.FlatDomain p),\n  SSZPaper.Korrektur.Analytic.GravityAdmissible p (↑f, SSZPaper.Korrektur.Analytic.vacuum).1\n      (↑f, SSZPaper.Korrektur.Analytic.vacuum).2 ∧\n    MeasureTheory.Integrable\n      (fun x =>\n        Real.exp (2 * (↑f, SSZPaper.Korrektur.Analytic.vacuum).2.y x) *\n          SSZPaper.Korrektur.Analytic.fieldGradientSq (↑f, SSZPaper.Korrektur.Analytic.vacuum).2 x ^ 2)\n      MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flatToQuartic_energy",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (f : SSZPaper.Korrektur.Analytic.FlatDomain p),\n  SSZPaper.Korrektur.Analytic.quarticFunctional p Q (SSZPaper.Korrektur.Analytic.flatToQuartic p f) =\n    SSZPaper.Korrektur.Analytic.flatFunctional p Q f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flat_functional_coercive",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (f : SSZPaper.Korrektur.Analytic.FlatDomain p),\n  SSZPaper.Korrektur.Analytic.mstar p * Q + SSZPaper.Korrektur.Analytic.matterT ↑f ≤\n    SSZPaper.Korrektur.Analytic.flatFunctional p Q f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flat_infimum_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ),\n  Nonempty (SSZPaper.Korrektur.Analytic.FlatDomain p) →\n    ∃ e ≥ SSZPaper.Korrektur.Analytic.mstar p * Q,\n      SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.flatFunctional p Q) e"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flat_integrated_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  SSZPaper.Korrektur.Analytic.FlatAdmissible p f →\n    SSZPaper.Korrektur.Analytic.mstar p ^ 2 * SSZPaper.Korrektur.Analytic.normSq f ≤\n      SSZPaper.Korrektur.Analytic.matterV p f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.flat_integrated_upper",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  SSZPaper.Korrektur.Analytic.FlatAdmissible p f →\n    SSZPaper.Korrektur.Analytic.matterV p f ≤ p.m ^ 2 * SSZPaper.Korrektur.Analytic.normSq f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.gravityEnergy.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.gravityEnergy p Q f y =\n    Q ^ 2 / (4 * SSZPaper.Korrektur.Analytic.weightedNorm f y) + SSZPaper.Korrektur.Analytic.matterT f +\n        SSZPaper.Korrektur.Analytic.weightedV p f y +\n      SSZPaper.Korrektur.Analytic.W2 p y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.gravity_energy_lower_of_lapse",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (d Q : ℝ) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.GravityAdmissible p f y →\n    0 < d →\n      (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), d ≤ Real.exp (y.y x)) →\n        SSZPaper.Korrektur.Analytic.mstar p * d * Q + SSZPaper.Korrektur.Analytic.matterT f +\n            SSZPaper.Korrektur.Analytic.W2 p y ≤\n          SSZPaper.Korrektur.Analytic.gravityEnergy p Q f y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.gravity_energy_strict_positive",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ),\n  0 < Q →\n    ∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n      SSZPaper.Korrektur.Analytic.GravityAdmissible p f y → 0 < SSZPaper.Korrektur.Analytic.gravityEnergy p Q f y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.infimum_witness_from_lower_bound",
+  "type": "∀ {X : Type u_1} (E : X → ℝ), Nonempty X → ∀ (a : ℝ), (∀ (x : X), a ≤ E x) → ∃ e ≥ a, SSZPaper.InfimumWitness E e"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.lapse_from_cube_bound",
+  "type": "∀ (y : ℝ), max 0 (1 - Real.exp (y / 2)) ^ 3 ≤ 1 / 8 → 1 / 4 ≤ Real.exp y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.matterT_nonnegative",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile), 0 ≤ SSZPaper.Korrektur.Analytic.matterT f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.matterV.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  SSZPaper.Korrektur.Analytic.matterV p f =\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n      SSZPaper.Korrektur.Analytic.potential p (SSZPaper.Korrektur.Analytic.density f x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.morrey_cube_yields_lapse",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q C : ℝ),\n  0 < C →\n    SSZPaper.Korrektur.Analytic.MorreyCubeBound p Q C → SSZPaper.Korrektur.Analytic.LowEnergyLapse p Q (1 / (8 * C))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.mstar_positive",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), 0 < SSZPaper.Korrektur.Analytic.mstar p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.mstar_square",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.mstar p ^ 2 = p.m ^ 2 - p.lam"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.normSq.eq_1",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  SSZPaper.Korrektur.Analytic.normSq f =\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.density f x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.quarticEnergy.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.quarticEnergy p Q f y =\n    SSZPaper.Korrektur.Analytic.gravityEnergy p Q f y + SSZPaper.Korrektur.Analytic.W4 p y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.quartic_functional_gap",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q E0 : ℝ),\n  SSZPaper.Korrektur.Analytic.LowEnergyLapse p Q E0 →\n    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      min E0 (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ≤ SSZPaper.Korrektur.Analytic.quarticFunctional p Q u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.quartic_functional_positive_bound",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q E0 : ℝ),\n  0 < Q →\n    0 < E0 →\n      SSZPaper.Korrektur.Analytic.LowEnergyLapse p Q E0 →\n        ∃ a > 0,\n          ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p), a ≤ SSZPaper.Korrektur.Analytic.quarticFunctional p Q u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.quartic_infimum_le_flat",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q eR eF : ℝ),\n  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) eR →\n    SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.flatFunctional p Q) eF → eR ≤ eF"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.quartic_positive_infimum_from_lapse",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  Nonempty (SSZPaper.Korrektur.Analytic.QuarticDomain p) →\n    (∀ Q > 0, ∃ E0 > 0, SSZPaper.Korrektur.Analytic.LowEnergyLapse p Q E0) →\n      SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.quartic_positive_infimum_from_morrey",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  Nonempty (SSZPaper.Korrektur.Analytic.QuarticDomain p) →\n    (∀ Q > 0, ∃ C > 0, SSZPaper.Korrektur.Analytic.MorreyCubeBound p Q C) →\n      SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum._proof_1",
+  "type": "(5 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum._proof_2",
+  "type": "MeasureTheory.MemLp (fun x => 0) 6 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum._proof_3",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum._proof_4",
+  "type": "∀ (i : Fin 3), MeasureTheory.MemLp (fun x => 0) 2 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum._proof_5",
+  "type": "∀ (i : Fin 3) (test : SSZPaper.Korrektur.Analytic.Space → ℝ),\n  ContDiff ℝ (↑⊤) test →\n    HasCompactSupport test →\n      ∫ (x : SSZPaper.Korrektur.Analytic.Space), 0 * (fderiv ℝ test x) (Pi.single i 1) =\n        -∫ (x : SSZPaper.Korrektur.Analytic.Space), 0 * test x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum.eq_1",
+  "type": "SSZPaper.Korrektur.Analytic.vacuum =\n  { y := fun x => 0, grad := fun x x_1 => 0, yL6 := SSZPaper.Korrektur.Analytic.vacuum._proof_2,\n    gradL2 := SSZPaper.Korrektur.Analytic.vacuum._proof_4, weak := SSZPaper.Korrektur.Analytic.vacuum._proof_5 }"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum_field_energy",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  SSZPaper.Korrektur.Analytic.W2 p SSZPaper.Korrektur.Analytic.vacuum = 0 ∧\n    SSZPaper.Korrektur.Analytic.W4 p SSZPaper.Korrektur.Analytic.vacuum = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum_gravity_admissible",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.FlatDomain p),\n  SSZPaper.Korrektur.Analytic.GravityAdmissible p (↑f) SSZPaper.Korrektur.Analytic.vacuum"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum_weighted_norm",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  SSZPaper.Korrektur.Analytic.weightedNorm f SSZPaper.Korrektur.Analytic.vacuum = SSZPaper.Korrektur.Analytic.normSq f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.vacuum_weighted_potential",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  SSZPaper.Korrektur.Analytic.weightedV p f SSZPaper.Korrektur.Analytic.vacuum = SSZPaper.Korrektur.Analytic.matterV p f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.weightedNorm.eq_1",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.weightedNorm f y =\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space), Real.exp (-4 * y.y x) * SSZPaper.Korrektur.Analytic.density f x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.weightedV.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.weightedV p f y =\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n      Real.exp (-2 * y.y x) * SSZPaper.Korrektur.Analytic.potential p (SSZPaper.Korrektur.Analytic.density f x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.weightedV_nonnegative",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile), 0 ≤ SSZPaper.Korrektur.Analytic.weightedV p f y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.weighted_integrand_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (d : ℝ) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  0 < d →\n    d ≤ Real.exp (y.y x) →\n      (SSZPaper.Korrektur.Analytic.mstar p * d) ^ 2 *\n          (Real.exp (-4 * y.y x) * SSZPaper.Korrektur.Analytic.density f x) ≤\n        Real.exp (-2 * y.y x) * SSZPaper.Korrektur.Analytic.potential p (SSZPaper.Korrektur.Analytic.density f x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.weighted_integrand_nonnegative",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  0 ≤ Real.exp (-2 * y.y x) * SSZPaper.Korrektur.Analytic.potential p (SSZPaper.Korrektur.Analytic.density f x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.weighted_integrated_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (d : ℝ) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.GravityAdmissible p f y →\n    0 < d →\n      (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), d ≤ Real.exp (y.y x)) →\n        (SSZPaper.Korrektur.Analytic.mstar p * d) ^ 2 * SSZPaper.Korrektur.Analytic.weightedNorm f y ≤\n          SSZPaper.Korrektur.Analytic.weightedV p f y"
+ }
+]

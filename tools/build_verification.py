@@ -87,6 +87,31 @@ def sha(pfad):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
+def korrekturfassung(z, q, module, zieltyp):
+    """Stand eines Ziels in der Korrekturfassung (Modell M1, Testklasse C^∞) für Ziele mit Eintrag `korrekturfassung_m1` in
+    ANALYTISCHE_ZIELE.json. BEWIESEN verlangt: Der Zieltyp steht in korrektur.SSZAnalyticTargets wortgleich, das Modul ist im
+    Replay STRENG_NANODA, der Satz ist im Modul deklariert, und sein elaborierter Typ ist ∀ p, <Zielname> p. Typ und Axiombasis
+    stammen aus dem Typprotokoll des Replays. Der historische Stand (M0) bleibt in den übrigen Feldern getrennt geführt."""
+    k = z.get('korrekturfassung_m1')
+    if not k:
+        return None
+    zeile = module['SSZ-GM-Korrektur/' + k['modul']]
+    zeilen = (ROOT / module['SSZ-GM-Korrektur/korrektur.SSZAnalyticTargets']['pfad']).read_text(encoding='utf-8').split('\n')
+    a = next(i for i, x in enumerate(zeilen) if x.startswith(f'def {z["name"]} (p : Parameters) : Prop'))
+    e = a + 1
+    while e < len(zeilen) and zeilen[e].startswith(' '):
+        e += 1
+    wortgleich = '\n'.join(zeilen[a:e]) == zieltyp
+    typen = load(ROOT / 'forschung' / q['belegverzeichnis'] / 'typen' / (zeile['id'].replace('/', '__').replace('.', '_') + '.json'))
+    satz = next((x for x in typen if x['name'] == k['satz']), None)
+    ok = (wortgleich and zeile['status'] == 'STRENG_NANODA' and k['satz'] in zeile['deklarationen'] and satz is not None
+          and satz['type'].rstrip().endswith(z['name'] + ' p'))
+    return {'modul': k['modul'], 'satz': k['satz'], 'status': 'BEWIESEN' if ok else 'UNBELEGT', 'zieltyp_wortgleich': wortgleich,
+            'modul_status': zeile['status'], 'typ': satz['type'] if satz else None, 'axioms': satz['axioms'] if satz else None,
+            'datei': zeile['pfad'], 'quelle_sha256': zeile['source_sha256'], 'nanoda': zeile.get('nanoda'),
+            'theoreme': zeile.get('theoreme')}
+
+
 def ziele_status(q, module):
     """Die neun analytischen Hauptziele mit belegten Statuswerten: Zieltyp aus dem Quelltext (Zeile, Hash, Abgleich mit der
     Quittung), Zertifikatanforderung des Tors, Fehlerzeile aus dem Torprotokoll, Torstatus."""
@@ -109,37 +134,61 @@ def ziele_status(q, module):
         fehler = [x.split(': error', 1)[0].rsplit('/', 1)[-1] + ': error' for x in protokoll.read_text(encoding='utf-8').split('\n')
                   if f'Unknown identifier `{z["zertifikat"]}`' in x]
         h = sha(quelle)
-        ziele.append({**z, 'datei': zielmodul['pfad'], 'zeile': start + 1, 'zieltyp_quelltext': '\n'.join(zeilen[start:ende]),
+        m1 = korrekturfassung(z, q, module, '\n'.join(zeilen[start:ende]))
+        ziele.append({**z, 'korrekturfassung_m1': m1, 'datei': zielmodul['pfad'], 'zeile': start + 1, 'zieltyp_quelltext': '\n'.join(zeilen[start:ende]),
                       'quelle_sha256': h, 'quelle_sha256_laut_quittung': zielmodul['source_sha256'],
                       'quelle_stimmt_mit_quittung': h == zielmodul['source_sha256'],
                       'tor': {'id': tor['id'], 'pfad': tor['pfad'], 'zeile': zeile_check, 'status': tor['status'], 'grund': tor.get('grund')},
                       'zertifikat_fehlt_beleg': fehler[:1], 'verifikation': 'NONE' if fehler else 'UNBELEGT'})
     need(all(z['quelle_stimmt_mit_quittung'] and z['tor']['zeile'] and z['zertifikat_fehlt_beleg'] for z in ziele),
          'analytic targets: source, gate line or missing-certificate evidence not consistent')
+    need(all(z['korrekturfassung_m1'] is None or z['korrekturfassung_m1']['status'] == 'BEWIESEN' for z in ziele),
+         'analytic targets, Korrekturfassung (M1): Zieltyp wortgleich, Modul STRENG_NANODA und deklarierter Satz nicht belegt')
     bericht = {'stand_vom': q['beendet_utc'], 'replay': q['belegverzeichnis'],
-               'zahlen': {'ziele': len(ziele), 'formal_geschlossen': sum(z['verifikation'] != 'NONE' for z in ziele)},
+               'zahlen': {'ziele': len(ziele), 'formal_geschlossen': sum(z['verifikation'] != 'NONE' for z in ziele),
+                          'm1_bewiesen': sum(z['korrekturfassung_m1'] is not None and z['korrekturfassung_m1']['status'] == 'BEWIESEN'
+                                             for z in ziele)},
                'ziele': ziele, 'ohne_formale_zieldefinition': eingabe['ohne_formale_zieldefinition'],
                'grenze': ('NONE heißt: Das Tor verlangt das Zertifikat, das Torprotokoll zeigt, dass die Konstante nicht existiert. '
                           'NOT_FORMALIZED bezieht sich auf die Zielproposition selbst. Welche Beweisschritte des Dossiers in Lean '
-                          'vorliegen, ist gesondert je Ziel zu prüfen (Einzeldossiers).')}
+                          'vorliegen, ist gesondert je Ziel zu prüfen (Einzeldossiers). Die Felder ohne Zusatz geben den historischen '
+                          'Stand wieder (Modell M0: analyticity test class, die Gradientenrelation ist dort vakuös). '
+                          'korrekturfassung_m1 führt den Stand der Korrekturfassung (M1, Testklasse C^∞) getrennt: BEWIESEN heißt, der '
+                          'wortgleich übernommene Zieltyp ist in der korrigierten Implementierung kernelgeprüft und von Nanoda '
+                          'nachgerechnet. M0-Ergebnisse werden nicht auf M1 übertragen.')}
     md = ['# Status der analytischen Hauptziele', '',
           f'Stand des strikten Replays: {q["beendet_utc"]}, Beleg `{q["belegverzeichnis"]}`. Erzeugt von '
           '`tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung '
           '[ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).', '',
-          f'**{bericht["zahlen"]["ziele"]} Ziele, {bericht["zahlen"]["formal_geschlossen"]} formal geschlossen.** Jedes Tor ist '
-          'bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen; das Protokoll zeigt für jedes, dass die Konstante '
-          'nicht existiert.', '',
-          '| ID | Ziel | Mathematik | Abdeckung | Verifikation | Zertifikat fehlt (Torprotokoll) | Dossier |', '|---|---|---|---|---|---|---|']
+          f'**{bericht["zahlen"]["ziele"]} Ziele.** Die Spalten M0 geben den historischen Stand wieder (Gruppe SSZ-GM): dort ist kein '
+          f'Ziel formal geschlossen ({bericht["zahlen"]["formal_geschlossen"]}); jedes Tor ist bewusst rot und verlangt ein Zertifikat '
+          'ohne zusätzliche Prämissen, das Torprotokoll zeigt, dass die Konstante nicht existiert. '
+          f'**In der Korrekturfassung M1 (Testklasse C^∞, Gruppe SSZ-GM-Korrektur) sind {bericht["zahlen"]["m1_bewiesen"]} von '
+          f'{bericht["zahlen"]["ziele"]} Zielen bewiesen: '
+          + (', '.join(z['id'] for z in ziele if z['korrekturfassung_m1'] and z['korrekturfassung_m1']['status'] == 'BEWIESEN') or 'keine')
+          + '.** Der Zieltyp ist wortgleich übernommen, der Satz im Replay STRENG_NANODA. Die übrigen Ziele sind in M1 offen; '
+          'M0-Ergebnisse werden nicht auf M1 übertragen.', '',
+          '| ID | Ziel | Mathematik (M0) | Abdeckung (M0) | Verifikation (M0) | Zertifikat fehlt (Torprotokoll, M0) | Korrekturfassung M1 | Dossier |',
+          '|---|---|---|---|---|---|---|---|']
     md += [f'| {z["id"]} | `{z["name"]}` ({z["zeile"]}. Zeile in `{z["datei"].rsplit("/", 1)[-1]}`) | {z["status_mathematik"]} | '
            f'{z["abdeckung"]} | {z["verifikation"]} | `{Path(z["zertifikat_fehlt_beleg"][0]).name}` | '
-           f'{z["dossier"] if z["dossier"] else "kein Dossier"} |' for z in ziele]
+           + (f'**{z["korrekturfassung_m1"]["status"]}** – `{z["korrekturfassung_m1"]["satz"]}` in `{z["korrekturfassung_m1"]["modul"]}` '
+              f'({z["korrekturfassung_m1"]["modul_status"]}, {z["korrekturfassung_m1"]["nanoda"]}/{z["korrekturfassung_m1"]["theoreme"]} '
+              'Nanoda)' if z['korrekturfassung_m1'] else 'offen')
+           + f' | {z["dossier"] if z["dossier"] else "kein Dossier"} |' for z in ziele]
     md += ['', 'Ohne formalen Zieltyp (laut Formalisierungsregister „zusätzlich offen“): '
            + ', '.join(f'**{x["name"]}**' for x in eingabe['ohne_formale_zieldefinition']) + '.', '',
           '## Zieltypen (Quelltext, unverändert)', '']
     for z in ziele:
         md += [f'### {z["id"]} `{z["name"]}` – Zeilen {z["zeile"]} ff. in `{z["datei"]}`', '', '```lean', z['zieltyp_quelltext'],
                '```', '', f'Inhalt: {z["inhalt"]}', '',
-               f'Beleg: {z["beleg_mathematik"]} Tor `{z["tor"]["id"]}`, Status `{z["tor"]["status"]}`.', '']
+               f'Beleg: {z["beleg_mathematik"]} Tor `{z["tor"]["id"]}`, Status `{z["tor"]["status"]}.', '']
+    for z in ziele:
+        if z['korrekturfassung_m1']:
+            k = z['korrekturfassung_m1']
+            md += [f'Korrekturfassung M1: `{k["satz"]}` in `{k["datei"]}` ({k["quelle_sha256"][:16]}…), Modulstatus `{k["modul_status"]}`, '
+                   f'Zieltyp wortgleich: {k["zieltyp_wortgleich"]}. Axiombasis: {", ".join(k["axioms"] or [])}. Typ:', '', '```lean',
+                   k['typ'], '```', '']
     md += ['## Grenze', '', bericht['grenze'], '']
     return {'ANALYTIC_TARGETS_STATUS.json': text(bericht), 'ANALYTIC_TARGETS_STATUS.md': '\n'.join(md)}
 

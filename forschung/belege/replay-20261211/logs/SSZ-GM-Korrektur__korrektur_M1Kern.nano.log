@@ -1,0 +1,178 @@
+theorem SSZ.M1.Esq.eq_1 (y : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZ.M1.Esq y) (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (y i) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.Esq_nonneg (y : SSZPaper.Korrektur.Analytic.Space) : LE.le (OfNat.ofNat 0) (SSZ.M1.Esq y) := _
+
+theorem SSZ.M1.continuous_Esq : Continuous SSZ.M1.Esq := _
+
+theorem SSZ.M1.euc_norm (z : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (Norm.norm (DFunLike.coe (MeasurableEquiv.toLp (OfNat.ofNat 2) SSZPaper.Korrektur.Analytic.Space) z))
+    (Real.sqrt (SSZ.M1.Esq z)) :=
+  _
+
+theorem SSZ.M1.indicator_inter_smul (S T : Set Real) (a f : Real → Real) (x : Real) :
+  Eq (Set.indicator (Inter.inter S T) (fun (t : Real) => HSMul.hSMul (a t) (f t)) x)
+    (Set.indicator S (fun (t : Real) => HSMul.hSMul (a t) (Set.indicator T f t)) x) :=
+  _
+
+theorem SSZ.M1.integral_EuBall_kernel (c : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall c r))
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZ.M1.Esq (HSub.hSub z c)) (Neg.neg (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 12) Real.pi) (HPow.hPow r (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)))) :=
+  _
+
+theorem SSZ.M1.integral_EuBall_radial (c : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (f : Real → Real),
+  Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall c r))
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) => f (Real.sqrt (SSZ.M1.Esq (HSub.hSub z c)))))
+    (HSMul.hSMul (HMul.hMul (OfNat.ofNat 4) Real.pi)
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioo (OfNat.ofNat 0) r))
+        (fun (t : Real) => HSMul.hSMul (HPow.hPow t (OfNat.ofNat 2)) (f t))))) :=
+  _
+
+theorem SSZ.M1.integral_EuBall_radial_mul (c : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (f : Real → Real),
+  Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall c r))
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) => f (Real.sqrt (SSZ.M1.Esq (HSub.hSub z c)))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi)
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioo (OfNat.ofNat 0) r))
+        (fun (t : Real) => HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (f t))))) :=
+  _
+
+theorem SSZ.M1.integral_Ioi_rpow_neg_two :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi r))
+      (fun (t : Real) => HPow.hPow t (Neg.neg (OfNat.ofNat 2)))) (HDiv.hDiv (OfNat.ofNat 1) r) :=
+  _
+
+theorem SSZ.M1.integral_Ioo_cone_mass :
+  Eq
+    (MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1)))
+      (fun (t : Real) =>
+      HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 2)))))
+    (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 15)) :=
+  _
+
+theorem SSZ.M1.integral_Ioo_rpow_neg_two_thirds :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Eq
+    (MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioo (OfNat.ofNat 0) r))
+      (fun (t : Real) => HPow.hPow t (Neg.neg (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)))))
+    (HMul.hMul (OfNat.ofNat 3) (HPow.hPow r (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)))) :=
+  _
+
+theorem SSZ.M1.integral_compl_EuBall_kernel (c : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Eq
+    (MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Compl.compl (SSZ.M1.EuBall c r)))
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (SSZ.M1.Esq (HSub.hSub z c)) (Neg.neg (OfNat.ofNat 2))))
+    (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) r) :=
+  _
+
+theorem SSZ.M1.integral_compl_EuBall_radial (c : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (f : Real → Real),
+  Eq
+    (MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Compl.compl (SSZ.M1.EuBall c r)))
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) => f (Real.sqrt (SSZ.M1.Esq (HSub.hSub z c)))))
+    (HSMul.hSMul (HMul.hMul (OfNat.ofNat 4) Real.pi)
+      (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi r))
+        (fun (t : Real) => HSMul.hSMul (HPow.hPow t (OfNat.ofNat 2)) (f t))))) :=
+  _
+
+theorem SSZ.M1.integral_compl_EuBall_radial._simp_1_1.{u} :
+  forall {α : Type u} (x : α) (a b : Set α),
+  Eq (Membership.mem (Inter.inter a b) x) (And (Membership.mem a x) (Membership.mem b x)) :=
+  _
+
+theorem SSZ.M1.integral_compl_EuBall_radial._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.4236658391._hygCtx._hyg.3 : Preorder α] {b x : α},
+  Eq (Membership.mem (Set.Ioi b) x) (LT.lt b x) :=
+  _
+
+theorem SSZ.M1.integral_compl_EuBall_radial._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.550739672._hygCtx._hyg.3 : Preorder α] {b x : α},
+  Eq (Membership.mem (Set.Ici b) x) (LE.le b x) :=
+  _
+
+theorem SSZ.M1.integral_compl_EuBall_radial_mul (c : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (f : Real → Real),
+  Eq
+    (MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Compl.compl (SSZ.M1.EuBall c r)))
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) => f (Real.sqrt (SSZ.M1.Esq (HSub.hSub z c)))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi)
+      (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi r))
+        (fun (t : Real) => HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (f t))))) :=
+  _
+
+theorem SSZ.M1.integral_euclid (F : EuclideanSpace Real (Fin (OfNat.ofNat 3)) → Real) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (y : EuclideanSpace Real (Fin (OfNat.ofNat 3))) => F y))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+      F (DFunLike.coe (MeasurableEquiv.toLp (OfNat.ofNat 2) SSZPaper.Korrektur.Analytic.Space) z))) :=
+  _
+
+theorem SSZ.M1.integral_radial (c : SSZPaper.Korrektur.Analytic.Space) (f : Real → Real) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) => f (Real.sqrt (SSZ.M1.Esq (HSub.hSub z c)))))
+    (HSMul.hSMul (HMul.hMul (OfNat.ofNat 4) Real.pi)
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+        (fun (t : Real) => HSMul.hSMul (HPow.hPow t (OfNat.ofNat 2)) (f t)))) :=
+  _
+
+theorem SSZ.M1.integral_radial_zero (f : Real → Real) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) => f (Real.sqrt (SSZ.M1.Esq z))))
+    (HSMul.hSMul (HMul.hMul (OfNat.ofNat 4) Real.pi)
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+        (fun (t : Real) => HSMul.hSMul (HPow.hPow t (OfNat.ofNat 2)) (f t)))) :=
+  _
+
+theorem SSZ.M1.intervalIntegral_eq_integral_Ioo :
+  forall {f : Real → Real} {a b : Real},
+  LT.lt a b → Eq (intervalIntegral (fun (x : Real) => f x) a b MeasureTheory.MeasureSpace.volume)
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioo a b))
+      (fun (x : Real) => f x)) :=
+  _
+
+theorem SSZ.M1.measurableSet_EuBall (c : SSZPaper.Korrektur.Analytic.Space) (r : Real) :
+  MeasurableSet (SSZ.M1.EuBall c r) :=
+  _
+
+theorem SSZ.M1.measurable_Esq : Measurable SSZ.M1.Esq := _
+
+theorem SSZ.M1.mem_EuBall_iff_sqrt :
+  forall {c : SSZPaper.Korrektur.Analytic.Space} {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall {z : SSZPaper.Korrektur.Analytic.Space},
+  Iff (Membership.mem (SSZ.M1.EuBall c r) z) (LT.lt (Real.sqrt (SSZ.M1.Esq (HSub.hSub z c))) r)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

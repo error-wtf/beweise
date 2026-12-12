@@ -1,0 +1,236 @@
+# MATHLIB_TYPEN_STUFE_N2 – elaborierte Typen der in Stufe N Teil 2 (SondeM33, Bausteine 01–07) verwendeten Mathlib-Sätze
+# Erzeugt 2026-12-11T21:00:48Z (UTC, gemessen) mit: bash /home/error/.local/share/ssz-abdeckung/2026-12-11/werkzeug/sonde.sh korrektur/MATHLIB_TYPEN_N2.lean (ENDE 0, -DwarningAsError=true, Toolchain leanprover--lean4---v4.35.0-rc4)
+# Quelle: /home/error/.local/share/ssz-abdeckung/2026-12-11/m1/sonden/ssz/korrektur/MATHLIB_TYPEN_N2.lean  SHA256 bfa1ab329da068498ce044fbefbb33e4d3db4f7f415196fa3149ef65486a63d5
+# Arbeitsquelle (Bausteine 01–07): /home/error/.local/share/ssz-abdeckung/2026-12-11/m1/parts/holder_a.lean  SHA256 f1cef49b03a7bc2dc1d98f0bbd86097ac768246eaf1e88e3e7d8966efe6f099e
+# Bausteine:
+64b63d9c6b2fdf270d15a80d5135af12f385cff91bcbdfe8103157a0e7eb7528  parts/M1MM_01_holder.lean
+79e1d2728e5715523765969661bc0ff51dc3fdebe8bde9ec46a2673fb2dc3af0  parts/M1MM_02_cut.lean
+3ec52d290e5a33f0805ae0e1bd6db6f7979af6166d8608a609ef18287c99a94e  parts/M1MM_03_hilf.lean
+0403084b56a20311fedb2dfddfc2bbbac27eb7ba18f21c1d277e287dfab11363  parts/M1MM_04_grad.lean
+6f1e5a557d974faf9eff3829c2e1d491afe417d87bc1c8e71007acdc65edb2bc  parts/M1MM_05_ring.lean
+1c235b2581b0f024258a5997d4b6f38f410fbb2ab85c6d69258a7acf7daadd3d  parts/M1MM_06_abs.lean
+479b33e28c22ccdcd5d467d9bc6093d381ccf6f2d13b9cadfc07fa6b420f2746  parts/M1MM_07_haupt.lean
+# Module:
+db925ecf1f27a5910f8f7f3d471e2a187b35d47f9b32ac1da10ad291e6d9614d  ssz/korrektur/M1Kern.lean
+28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5  ssz/korrektur/M1Potential.lean
+ba4550ca0add95d8011097594bd01db4b0601a151410386852903d6bc8e73716  ssz/korrektur/M1Morrey.lean
+aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00  ssz/korrektur/M1Moll.lean
+0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c  ssz/korrektur/M1Kette.lean
+
+@integral_mul_le_Lp_mul_Lq_of_nonneg : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {p q : ℝ},
+  p.HolderConjugate q →
+    ∀ {f g : α → ℝ},
+      0 ≤ᵐ[μ] f →
+        0 ≤ᵐ[μ] g →
+          MemLp f (ENNReal.ofReal p) μ →
+            MemLp g (ENNReal.ofReal q) μ →
+              ∫ (a : α), f a * g a ∂μ ≤ (∫ (a : α), f a ^ p ∂μ) ^ (1 / p) * (∫ (a : α), g a ^ q ∂μ) ^ (1 / q)
+@MemLp.integrable_mul : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_2} [inst : NormedRing 𝕜]
+  {p q : ℝ≥0∞} {f g : α → 𝕜}, MemLp f p μ → MemLp g q μ → ∀ [p.HolderTriple q 1], Integrable (f * g) μ
+@setIntegral_nonneg : ∀ {X : Type u_1} {mX : MeasurableSpace X} {μ : Measure X} {f : X → ℝ} {s : Set X},
+  MeasurableSet s → (∀ x ∈ s, 0 ≤ f x) → 0 ≤ ∫ (x : X) in s, f x ∂μ
+@integral_indicator : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X},
+  MeasurableSet s → ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+@Integrable.of_integral_ne_zero : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G]
+  [inst_1 : NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {f : α → G}, ∫ (a : α), f a ∂μ ≠ 0 → Integrable f μ
+@Real.holderConjugate_iff : ∀ {p q : ℝ}, p.HolderConjugate q ↔ 1 < p ∧ p⁻¹ + q⁻¹ = 1
+@Real.HolderConjugate.ennrealOfReal : ∀ {p q : ℝ},
+  p.HolderConjugate q → (ENNReal.ofReal p).HolderConjugate (ENNReal.ofReal q)
+Real.rpow_natCast : ∀ (x : ℝ) (n : ℕ), x ^ ↑n = x ^ n
+@Real.rpow_mul : ∀ {x : ℝ}, 0 ≤ x → ∀ (y z : ℝ), x ^ (y * z) = (x ^ y) ^ z
+@Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+@integral_add_compl : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X},
+  MeasurableSet s → Integrable f μ → ∫ (x : X) in s, f x ∂μ + ∫ (x : X) in sᶜ, f x ∂μ = ∫ (x : X), f x ∂μ
+@measurable_pow : ∀ {β : Type u_1} {γ : Type u_2} {inst : MeasurableSpace β} {inst_1 : MeasurableSpace γ}
+  {inst_2 : Pow β γ} [self : MeasurablePow β γ], Measurable fun p => p.1 ^ p.2
+@Finset.aestronglyMeasurable_sum : ∀ {α : Type u_1} {m₀ : MeasurableSpace α} {μ : Measure α} {M : Type u_2}
+  [inst : AddCommMonoid M] [inst_1 : TopologicalSpace M] [ContinuousAdd M] {ι : Type u_3} {f : ι → α → M}
+  (s : Finset ι), (∀ i ∈ s, AEStronglyMeasurable (f i) μ) → AEStronglyMeasurable (∑ i ∈ s, f i) μ
+Real.continuous_sqrt : Continuous fun x => √x
+@integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] {μ : Measure E} [BorelSpace E] [FiniteDimensional ℝ E]
+  [μ.IsAddHaarMeasure] {𝕜 : Type u_2} [inst_6 : NormedField 𝕜] [inst_7 : NormedAlgebra ℝ 𝕜] {f g : E → 𝕜} {v : E},
+  Integrable (fun x => (fderiv ℝ f x) v * g x) μ →
+    Integrable (fun x => f x * (fderiv ℝ g x) v) μ →
+      Integrable (fun x => f x * g x) μ →
+        (∀ x ∈ tsupport g, DifferentiableAt ℝ f x) →
+          (∀ x ∈ tsupport f, DifferentiableAt ℝ g x) →
+            ∫ (x : E), f x * (fderiv ℝ g x) v ∂μ = -∫ (x : E), (fderiv ℝ f x) v * g x ∂μ
+@HasFDerivAt.mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {x : E} {𝔸' : Type u_3} [inst_3 : NormedCommRing 𝔸'] [inst_4 : NormedAlgebra 𝕜 𝔸']
+  {c d : E → 𝔸'} {c' d' : E →L[𝕜] 𝔸'},
+  HasFDerivAt c c' x → HasFDerivAt d d' x → HasFDerivAt (c * d) (c x • d' + d x • c') x
+@HasFDerivAt.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {G : Type u_4}
+  [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] {f : E → F} {f' : E →L[𝕜] F} (x : E) {g : F → G}
+  {g' : F →L[𝕜] G}, HasFDerivAt g g' (f x) → HasFDerivAt f f' x → HasFDerivAt (g ∘ f) (g' ∘SL f') x
+@HasFDerivAt.congr_fderiv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F] [inst_5 : Module 𝕜 F]
+  [inst_6 : TopologicalSpace F] {f : E → F} {f' g' : E →L[𝕜] F} {x : E},
+  HasFDerivAt f f' x → f' = g' → HasFDerivAt f g' x
+@HasFDerivAt.fderiv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F] [inst_5 : Module 𝕜 F]
+  [inst_6 : TopologicalSpace F] {f : E → F} {f' : E →L[𝕜] F} {x : E} [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+  [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F], HasFDerivAt f f' x → fderiv 𝕜 f x = f'
+@hasFDerivAt_const : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F] [inst_5 : Module 𝕜 F]
+  [inst_6 : TopologicalSpace F] (c : F) (x : E), HasFDerivAt (fun x => c) 0 x
+@hasFDerivAt_id : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] (x : E), HasFDerivAt id (ContinuousLinearMap.id 𝕜 E) x
+@HasCompactSupport.intro' : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : Zero β] {f : α → β}
+  {K : Set α}, IsCompact K → IsClosed K → (∀ x ∉ K, f x = 0) → HasCompactSupport f
+@isClosed_tsupport : ∀ {X : Type u_1} {α : Type u_2} [inst : Zero α] [inst_1 : TopologicalSpace X] (f : X → α),
+  IsClosed (tsupport f)
+@image_eq_zero_of_notMem_tsupport : ∀ {X : Type u_1} {α : Type u_2} [inst : Zero α] [inst_1 : TopologicalSpace X]
+  {f : X → α} {x : X}, x ∉ tsupport f → f x = 0
+HasCompactSupport.fderiv_apply : ∀ (𝕜 : Type u_1) [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : AddCommGroup E] [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F]
+  [inst_5 : Module 𝕜 F] [inst_6 : TopologicalSpace F] {f : E → F},
+  HasCompactSupport f → ∀ (v : E), HasCompactSupport fun x => (fderiv 𝕜 f x) v
+@IsCompact.bddAbove_image : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] [inst_1 : TopologicalSpace α]
+  [inst_2 : TopologicalSpace β] [ClosedIciTopology α] [Nonempty α] {f : β → α} {K : Set β},
+  IsCompact K → ContinuousOn f K → BddAbove (f '' K)
+@integrable_of_abs_le : ∀ {F g : Space → ℝ},
+  AEStronglyMeasurable F volume → Integrable g volume → (∀ (x : Space), |F x| ≤ g x) → Integrable F volume
+@Finset.sum_mul_sq_le_sq_mul_sq : ∀ {ι : Type u_1} {R : Type u_2} [inst : CommSemiring R] [inst_1 : LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f g : ι → R),
+  (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2
+@integrable_congr : ∀ {α : Type u_1} {ε : Type u_2} {m : MeasurableSpace α} {μ : Measure α} [inst : TopologicalSpace ε]
+  [inst_1 : ContinuousENorm ε] {f g : α → ε}, f =ᵐ[μ] g → (Integrable f μ ↔ Integrable g μ)
+@integral_congr_ae : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G}, f =ᵐ[μ] g → ∫ (a : α), f a ∂μ = ∫ (a : α), g a ∂μ
+@setIntegral_congr_ae : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f g : X → E} {s : Set X} {μ : Measure X},
+  MeasurableSet s → (∀ᵐ (x : X) ∂μ, x ∈ s → f x = g x) → ∫ (x : X) in s, f x ∂μ = ∫ (x : X) in s, g x ∂μ
+@Real.sqrt_sq : ∀ {x : ℝ}, 0 ≤ x → √(x ^ 2) = x
+@Real.sqrt_mul : ∀ {x : ℝ}, 0 ≤ x → ∀ (y : ℝ), √(x * y) = √x * √y
+@integrable_norm_rpow_iff : ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [inst : NormedAddCommGroup β] {f : α → β} {p : ℝ≥0∞},
+  AEStronglyMeasurable f μ → p ≠ 0 → p ≠ ∞ → (Integrable (fun x => ‖f x‖ ^ p.toReal) μ ↔ MemLp f p μ)
+@integrable_const : ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [inst : NormedAddCommGroup β] [IsFiniteMeasure μ] (c : β), Integrable (fun x => c) μ
+@isFiniteMeasure_restrict : ∀ {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α},
+  IsFiniteMeasure (μ.restrict s) ↔ μ s ≠ ∞
+@pi_norm_le_iff_of_nonneg : ∀ {ι : Type u_1} {G : ι → Type u_2} [inst : Fintype ι]
+  [inst_1 : (i : ι) → SeminormedAddGroup (G i)] {x : (i : ι) → G i} {r : ℝ}, 0 ≤ r → (‖x‖ ≤ r ↔ ∀ (i : ι), ‖x i‖ ≤ r)
+@measure_ball_lt_top : ∀ {α : Type u_1} {m0 : MeasurableSpace α} [inst : PseudoMetricSpace α] [ProperSpace α]
+  {μ : Measure α} [IsFiniteMeasureOnCompacts μ] {x : α} {r : ℝ}, μ (ball x r) < ∞
+@measure_mono : ∀ {α : Type u_1} {F : Type u_2} [inst : FunLike F (Set α) ℝ≥0∞] [OuterMeasureClass F α] {μ : F}
+  {s t : Set α}, s ⊆ t → μ s ≤ μ t
+@sq_lt_sq₀ : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀}
+  [MulPosMono M₀], 0 ≤ a → 0 ≤ b → (a ^ 2 < b ^ 2 ↔ a < b)
+@pow_le_pow_left₀ : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : Preorder M₀] {a b : M₀} [PosMulMono M₀]
+  [MulPosMono M₀], 0 ≤ a → a ≤ b → ∀ (n : ℕ), a ^ n ≤ b ^ n
+@Real.le_sqrt : ∀ {x y : ℝ}, 0 ≤ x → 0 ≤ y → (x ≤ √y ↔ x ^ 2 ≤ y)
+@Real.sqrt_le_left : ∀ {x y : ℝ}, 0 ≤ y → (√x ≤ y ↔ x ≤ y ^ 2)
+@Real.sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y
+@Real.sqrt_div : ∀ {x : ℝ}, 0 ≤ x → ∀ (y : ℝ), √(x / y) = √x / √y
+Real.sqrt_eq_rpow : ∀ (x : ℝ), √x = x ^ (1 / 2)
+@Real.rpow_le_rpow : ∀ {x y z : ℝ}, 0 ≤ x → x ≤ y → 0 ≤ z → x ^ z ≤ y ^ z
+@Real.mul_rpow : ∀ {x y z : ℝ}, 0 ≤ x → 0 ≤ y → (x * y) ^ z = x ^ z * y ^ z
+@Real.rpow_neg : ∀ {x : ℝ}, 0 ≤ x → ∀ (y : ℝ), x ^ (-y) = (x ^ y)⁻¹
+Real.rpow_one : ∀ (x : ℝ), x ^ 1 = x
+@Real.rpow_nonneg : ∀ {x : ℝ}, 0 ≤ x → ∀ (y : ℝ), 0 ≤ x ^ y
+Real.rpow_two : ∀ (x : ℝ), x ^ 2 = x ^ 2
+@integral_rpow : ∀ {a b r : ℝ},
+  -1 < r ∨ r ≠ -1 ∧ 0 ∉ uIcc a b → ∫ (x : ℝ) in a..b, x ^ r = (b ^ (r + 1) - a ^ (r + 1)) / (r + 1)
+@integral_mono_ae : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E},
+  Integrable f μ → Integrable g μ → f ≤ᵐ[μ] g → ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+@integral_mono : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E}, Integrable f μ → Integrable g μ → f ≤ g → ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+@setIntegral_le_integral : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] {μ : Measure X}
+  {f : X → E} {s : Set X} [OrderClosedTopology E],
+  Integrable f μ → 0 ≤ᵐ[μ] f → ∫ (x : X) in s, f x ∂μ ≤ ∫ (x : X), f x ∂μ
+@continuous_abs : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : AddCommGroup G] [inst_2 : LinearOrder G]
+  [IsOrderedAddMonoid G] [OrderTopology G], Continuous abs
+@Continuous.comp_aestronglyMeasurable : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : TopologicalSpace β]
+  [inst_1 : TopologicalSpace γ] {m m₀ : MeasurableSpace α} {μ : Measure α} {g : β → γ} {f : α → β},
+  Continuous g → AEStronglyMeasurable f μ → AEStronglyMeasurable (fun x => g (f x)) μ
+@AEStronglyMeasurable.congr : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace β] {m m₀ : MeasurableSpace α}
+  {μ : Measure α} {f g : α → β}, AEStronglyMeasurable f μ → f =ᵐ[μ] g → AEStronglyMeasurable g μ
+@AEStronglyMeasurable.indicator : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace β] {m₀ : MeasurableSpace α}
+  {μ : Measure α} {f : α → β} [inst_1 : Zero β],
+  AEStronglyMeasurable f μ → ∀ {s : Set α}, MeasurableSet s → AEStronglyMeasurable (s.indicator f) μ
+@Real.continuous_rpow_const : ∀ {q : ℝ},
+  autoParam (0 ≤ q) Real.continuous_rpow_const._auto_1 → Continuous fun x => x ^ q
+@Finset.single_le_sum : ∀ {ι : Type u_1} {N : Type u_2} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N}
+  {s : Finset ι} [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → ∀ {a : ι}, a ∈ s → f a ≤ ∑ x ∈ s, f x
+@Finset.sum_eq_zero_iff_of_nonneg : ∀ {ι : Type u_1} {N : Type u_2} [inst : AddCommMonoid N] [inst_1 : PartialOrder N]
+  {f : ι → N} {s : Finset ι} [IsOrderedAddMonoid N], (∀ i ∈ s, 0 ≤ f i) → (∑ i ∈ s, f i = 0 ↔ ∀ i ∈ s, f i = 0)
+@integrable_finsetSum : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {ε' : Type u_2}
+  [inst : TopologicalSpace ε'] [inst_1 : ESeminormedAddCommMonoid ε'] [ContinuousAdd ε'] {ι : Type u_3} (s : Finset ι)
+  {f : ι → α → ε'}, (∀ i ∈ s, Integrable (f i) μ) → Integrable (fun a => ∑ i ∈ s, f i a) μ
+@integral_finsetSum : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {ι : Type u_3} (s : Finset ι) {f : ι → α → G},
+  (∀ i ∈ s, Integrable (f i) μ) → ∫ (a : α), ∑ i ∈ s, f i a ∂μ = ∑ i ∈ s, ∫ (a : α), f i a ∂μ
+@integral_const_mul : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_2} [inst : RCLike L] (r : L)
+  (f : α → L), ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+@integral_add : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G},
+  Integrable f μ → Integrable g μ → ∫ (a : α), f a + g a ∂μ = ∫ (a : α), f a ∂μ + ∫ (a : α), g a ∂μ
+@integral_neg : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} (f : α → G), ∫ (a : α), -f a ∂μ = -∫ (a : α), f a ∂μ
+@integral_nonneg : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f : α → E}, 0 ≤ f → 0 ≤ ∫ (x : α), f x ∂μ
+@norm_integral_le_integral_norm : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G]
+  [inst_1 : NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} (f : α → G),
+  ‖∫ (a : α), f a ∂μ‖ ≤ ∫ (a : α), ‖f a‖ ∂μ
+Real.norm_eq_abs : ∀ (r : ℝ), ‖r‖ = |r|
+@Integrable.mono' : ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [inst : NormedAddCommGroup β] {f : α → β} {g : α → ℝ},
+  Integrable g μ → AEStronglyMeasurable f μ → (∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) → Integrable f μ
+@Integrable.abs : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {β : Type u_2} [inst : NormedAddCommGroup β]
+  [inst_1 : Lattice β] [HasSolidNorm β] [IsOrderedAddMonoid β] {f : α → β},
+  Integrable f μ → Integrable (fun a => |f a|) μ
+@Integrable.const_mul : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_2} [inst : NormedRing 𝕜]
+  {f : α → 𝕜}, Integrable f μ → ∀ (c : 𝕜), Integrable (fun x => c * f x) μ
+@integrable_indicator_iff : ∀ {α : Type u_1} {ε' : Type u_2} {mα : MeasurableSpace α} {s : Set α} {μ : Measure α}
+  [inst : TopologicalSpace ε'] [inst_1 : ESeminormedAddMonoid ε'] {f : α → ε'},
+  MeasurableSet s → (Integrable (s.indicator f) μ ↔ IntegrableOn f s μ)
+@IntegrableOn.mono_set : ∀ {α : Type u_1} {ε : Type u_2} {mα : MeasurableSpace α} {f : α → ε} {s t : Set α}
+  {μ : Measure α} [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε],
+  IntegrableOn f t μ → s ⊆ t → IntegrableOn f s μ
+@le_of_forall_pos_le_add : ∀ {α : Type u_1} [inst : LinearOrder α] [DenselyOrdered α] [inst_2 : AddMonoid α]
+  [ExistsAddOfLE α] [AddLeftReflectLT α] {a b : α}, (∀ (ε : α), 0 < ε → a ≤ b + ε) → a ≤ b
+@continuousAt_iff : ∀ {α : Type u_1} {β : Type u_2} [inst : PseudoMetricSpace α] [inst_1 : PseudoMetricSpace β]
+  {f : α → β} {a : α}, ContinuousAt f a ↔ ∀ ε > 0, ∃ δ > 0, ∀ ⦃x : α⦄, dist x a < δ → dist (f x) (f a) < ε
+Real.dist_eq : ∀ (x y : ℝ), dist x y = |x - y|
+@dist_eq_norm : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E] (a b : E), dist a b = ‖a - b‖
+@dist_comm : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] (x y : α), dist x y = dist y x
+@abs_sub : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G] (a b : G),
+  |a - b| ≤ |a| + |b|
+@sub_sub_cancel : ∀ {G : Type u_1} [inst : AddCommGroup G] (a b : G), a - (a - b) = b
+@le_max_left : ∀ {α : Type u_1} [inst : LinearOrder α] (a b : α), a ≤ max a b
+@le_max_right : ∀ {α : Type u_1} [inst : LinearOrder α] (a b : α), b ≤ max a b
+@div_le_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (b / c ≤ a ↔ b ≤ a * c)
+@le_div_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (a ≤ b / c ↔ a * c ≤ b)
+@div_le_one : ∀ {α : Type u_1} [inst : Semifield α] [inst_1 : PartialOrder α] [PosMulReflectLT α] {a b : α},
+  0 < b → (a / b ≤ 1 ↔ a ≤ b)
+@div_lt_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (b / c < a ↔ b < a * c)
+@indicator_nonneg : ∀ {α : Type u_1} {M : Type u_2} [inst : Preorder M] [inst_1 : Zero M] {s : Set α} {f : α → M},
+  (∀ a ∈ s, 0 ≤ f a) → ∀ (a : α), 0 ≤ s.indicator f a
+@indicator_of_mem : ∀ {α : Type u_1} {M : Type u_2} [inst : Zero M] {s : Set α} {a : α},
+  a ∈ s → ∀ (f : α → M), s.indicator f a = f a
+@indicator_of_notMem : ∀ {α : Type u_1} {M : Type u_2} [inst : Zero M] {s : Set α} {a : α},
+  a ∉ s → ∀ (f : α → M), s.indicator f a = 0
+@mul_le_mul : ∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c d : α} [PosMulMono α]
+  [MulPosMono α], a ≤ b → c ≤ d → 0 ≤ c → 0 ≤ b → a * c ≤ b * d
+@mul_le_mul_of_nonneg_left : ∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α}
+  [PosMulMono α], b ≤ c → 0 ≤ a → a * b ≤ a * c
+@mul_le_mul_of_nonneg_right : ∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α}
+  [MulPosMono α], b ≤ c → 0 ≤ a → b * a ≤ c * a
+@div_pos : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [PosMulReflectLT G₀] {a b : G₀},
+  0 < a → 0 < b → 0 < a / b
+@sq_pos_of_pos : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : PartialOrder M₀] {a : M₀} [PosMulStrictMono M₀],
+  0 < a → 0 < a ^ 2
+@Real.sqrt_pos : ∀ {x : ℝ}, 0 < √x ↔ 0 < x

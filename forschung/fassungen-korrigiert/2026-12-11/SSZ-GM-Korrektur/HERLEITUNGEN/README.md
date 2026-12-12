@@ -1,0 +1,19 @@
+# Herleitungen (Ebene A) der Korrekturfassung – Stand 2026-12-11T22:58:59Z
+
+Verfasser der Herleitungen: ZCode im Auftrag von Lino und Carmen Casu. Jedes Dokument gehört zu den Modulen unter `../korrektur/`;
+die Mathlib-Protokolle (`MATHLIB_TYPEN_*.txt`) führen die elaborierten Typen der verwendeten Mathlib-Sätze.
+
+| Dokument | Gegenstand | Stand |
+|---|---|---|
+| `M1_Grundlagen.md`, `MATHLIB_TYPEN_M1.txt` | Sobolev-Grundlagen, Faltungsbeweis, Skalierung | Abschluss 12:16Z |
+| `M1_T02_Kollaps.md` | T02: ungekappter Gravitationskollaps (bewiesen) | Abschluss 12:22Z |
+| `M1_T06_Morrey.md` | Stufe R: radiale Integraldarstellung, Kernnormen 12π·r^(1/3) und 4π/r | Zwischenstand 17:48Z |
+| `M1_T06_StufeS_Kettenregel.md` | Stufe H-a: schwache Kettenregel des Majoranten (`majorantChainRule`) | Zwischenstand 21:02Z |
+| `M1_T06_MorreyMixed.md` | Gesamtherleitung der Stufen R/N/H für die Morrey-Abschätzung | Zwischenstand 20:12Z; Abschnitte 0, 3, 5, 6 sind durch StufeH_b überholt |
+| `M1_T06_StufeN2_Darstellungsformel.md`, `MATHLIB_TYPEN_STUFE_N2.txt` | Stufe N Teil 2: Darstellungsformel mit Abschneider, Satz N (Punktversion) | Zwischenstand 21:03Z; die dort als offen vermerkte Stufe H-b ist seither bewiesen |
+| **`M1_T06_StufeH_b_MorreyMixed.md`**, `MATHLIB_TYPEN_STUFE_HB.txt` | **Stufe H-b: Mollifikation, Optimierung, exakte Konstante 81√3/(16π), Grenzübergang – `morreyMixed`, `quartic_positive_infimum` (T06), Nichtvakuität** | **maßgeblich (2026-12-11T22:58:59Z)** |
+| `M1_T06_Schranke.md` | Korollar: ausdrückliche Schranke min{ℓ/(288√3·G), m*·Q/4} ≤ E_Q⁽⁴⁾ | maßgeblich (2026-12-11T22:58:59Z) |
+
+Die Zwischenstände bleiben mit ihrem Datum unverändert erhalten; wo sie „nicht bewiesen“ oder „offen“ schreiben, gilt der spätere
+maßgebliche Stand. Prüfebenen (Kernel, Axiomaudit, Nanoda, Semantik, Nichtvakuität) stehen je Dokument im Abschnitt „Prüfstand“;
+Quittungen und Manifest liegen unter `../PRUEFUNG/`.

@@ -1,8 +1,8 @@
 # Lean-Pfade ohne strengen Replay-Beleg
 
-Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (469 Pfade) und der Quittung des strikten Replays vom 2026-12-11T08:18:36Z. Maschinenlesbar: [PFADE_OHNE_STRENGEN_BELEG.json](PFADE_OHNE_STRENGEN_BELEG.json).
+Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (489 Pfade) und der Quittung des strikten Replays vom 2026-12-11T23:57:57Z. Maschinenlesbar: [PFADE_OHNE_STRENGEN_BELEG.json](PFADE_OHNE_STRENGEN_BELEG.json).
 
-**398 Pfade** tragen den strengen Beleg, **71** nicht (davon 49 ohne jeden erfassten Lauf). Gezählt werden Pfade, nicht Sätze. „Ohne Beleg“ heißt nicht „falsch“, sondern: In keinem erfassten strengen Lauf gewesen.
+**418 Pfade** tragen den strengen Beleg, **71** nicht (davon 49 ohne jeden erfassten Lauf). Gezählt werden Pfade, nicht Sätze. „Ohne Beleg“ heißt nicht „falsch“, sondern: In keinem erfassten strengen Lauf gewesen.
 
 ## Klassen
 

@@ -1,20 +1,20 @@
 # Status der analytischen Hauptziele
 
-Stand des strikten Replays: 2026-12-11T08:18:36Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
+Stand des strikten Replays: 2026-12-11T23:57:57Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
 
-**9 Ziele, 0 formal geschlossen.** Jedes Tor ist bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen; das Protokoll zeigt für jedes, dass die Konstante nicht existiert.
+**9 Ziele.** Die Spalten M0 geben den historischen Stand wieder (Gruppe SSZ-GM): dort ist kein Ziel formal geschlossen (0); jedes Tor ist bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen, das Torprotokoll zeigt, dass die Konstante nicht existiert. **In der Korrekturfassung M1 (Testklasse C^∞, Gruppe SSZ-GM-Korrektur) sind 2 von 9 Zielen bewiesen: T02, T06.** Der Zieltyp ist wortgleich übernommen, der Satz im Replay STRENG_NANODA. Die übrigen Ziele sind in M1 offen; M0-Ergebnisse werden nicht auf M1 übertragen.
 
-| ID | Ziel | Mathematik | Abdeckung | Verifikation | Zertifikat fehlt (Torprotokoll) | Dossier |
-|---|---|---|---|---|---|---|
-| T01 | `FlatThresholdTarget` (143. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:13:8: error` | Abschnitte 1, 2, 4, 5, 6, 7 |
-| T02 | `UnboundedGravityCollapseTarget` (152. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:15:8: error` | Abschnitte 1, 3 |
-| T03 | `CappedGravityExistenceTarget` (157. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:16:8: error` | Abschnitte 1, 2, 4, 5, 6 |
-| T04 | `FlatCompactnessTarget` (197. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:14:8: error` | Abschnitte 1, 4, 5, 6 |
-| T05 | `CapCompactnessTarget` (206. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:17:8: error` | Abschnitte 4, 5, 6 |
-| T06 | `QuarticPositiveInfimumTarget` (163. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:18:8: error` | Abschnitte 1, 8 |
-| T07 | `QuarticSmallChargeTarget` (167. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:19:8: error` | Abschnitte 1, 2, 4, 5, 6, 8 |
-| T08 | `QuarticCompactnessTarget` (216. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:20:8: error` | Abschnitte 4, 5, 6, 8 |
-| T09 | `FinitePlateauTarget` (210. Zeile in `SSZQuarticPlateau.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZPlateauGate.lean:17:8: error` | kein Dossier |
+| ID | Ziel | Mathematik (M0) | Abdeckung (M0) | Verifikation (M0) | Zertifikat fehlt (Torprotokoll, M0) | Korrekturfassung M1 | Dossier |
+|---|---|---|---|---|---|---|---|
+| T01 | `FlatThresholdTarget` (143. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:13:8: error` | offen | Abschnitte 1, 2, 4, 5, 6, 7 |
+| T02 | `UnboundedGravityCollapseTarget` (152. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:15:8: error` | **BEWIESEN** – `SSZ.M1.unbounded_gravity_collapse` in `korrektur.M1T02` (STRENG_NANODA, 48/48 Nanoda) | Abschnitte 1, 3 |
+| T03 | `CappedGravityExistenceTarget` (157. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:16:8: error` | offen | Abschnitte 1, 2, 4, 5, 6 |
+| T04 | `FlatCompactnessTarget` (197. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:14:8: error` | offen | Abschnitte 1, 4, 5, 6 |
+| T05 | `CapCompactnessTarget` (206. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:17:8: error` | offen | Abschnitte 4, 5, 6 |
+| T06 | `QuarticPositiveInfimumTarget` (163. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:18:8: error` | **BEWIESEN** – `SSZ.M1.quartic_positive_infimum` in `korrektur.M1MorreyMixed` (STRENG_NANODA, 160/160 Nanoda) | Abschnitte 1, 8 |
+| T07 | `QuarticSmallChargeTarget` (167. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:19:8: error` | offen | Abschnitte 1, 2, 4, 5, 6, 8 |
+| T08 | `QuarticCompactnessTarget` (216. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:20:8: error` | offen | Abschnitte 4, 5, 6, 8 |
+| T09 | `FinitePlateauTarget` (210. Zeile in `SSZQuarticPlateau.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZPlateauGate.lean:17:8: error` | offen | kein Dossier |
 
 Ohne formalen Zieltyp (laut Formalisierungsregister „zusätzlich offen“): **kritischer Endpunkttyp**, **fundamentale Traversal**, **kovariante Gravitation**.
 
@@ -35,7 +35,7 @@ def FlatThresholdTarget (p : Parameters) : Prop :=
 
 Inhalt: Es gibt eine kritische Ladung Qc > 0 und einen Infimumszeugen e des flachen Funktionals für jede Ladung Q: für Q ≤ Qc ist e(Q) = m·Q, für Q > Qc liegt es streng darunter; unterhalb der Schwelle gibt es keinen Minimierer, ab der Schwelle (einschließlich des kritischen Punkts) einen.
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T02 `UnboundedGravityCollapseTarget` – Zeilen 152 ff. in `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`
 
@@ -48,7 +48,7 @@ def UnboundedGravityCollapseTarget (p : Parameters) : Prop :=
 
 Inhalt: Für das Gravitationsfunktional (ohne Deckel) ist für jede Ladung Q > 0 die Null Infimumszeuge, und es existiert kein Minimierer: Kollaps.
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T03 `CappedGravityExistenceTarget` – Zeilen 157 ff. in `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`
 
@@ -62,7 +62,7 @@ def CappedGravityExistenceTarget (p : Parameters) : Prop :=
 
 Inhalt: Mit Deckel cap > 0 gibt es für jede Ladung Q > 0 einen Infimum e zwischen m*·exp(−cap)·Q und m·Q und dazu einen Minimierer.
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T04 `FlatCompactnessTarget` – Zeilen 197 ff. in `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`
 
@@ -79,7 +79,7 @@ def FlatCompactnessTarget (p : Parameters) : Prop :=
 
 Inhalt: Für das flache Funktional trägt jede Minimierungsfolge zu e < m·Q eine Teilfolge, die nach Verschiebung gegen einen Minimierer konvergiert (Abstand im H¹-Sinn).
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T05 `CapCompactnessTarget` – Zeilen 206 ff. in `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`
 
@@ -97,7 +97,7 @@ def CapCompactnessTarget (p : Parameters) : Prop :=
 
 Inhalt: Für das gedeckelte Funktional trägt jede Minimierungsfolge eine Teilfolge, die nach Verschiebung gegen einen Minimierer konvergiert (Materie und Feld).
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T06 `QuarticPositiveInfimumTarget` – Zeilen 163 ff. in `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`
 
@@ -109,7 +109,7 @@ def QuarticPositiveInfimumTarget (p : Parameters) : Prop :=
 
 Inhalt: Für das quartische (quartisch regularisierte) Funktional ist das Infimum für jede Ladung Q > 0 positiv.
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T07 `QuarticSmallChargeTarget` – Zeilen 167 ff. in `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`
 
@@ -123,7 +123,7 @@ def QuarticSmallChargeTarget (p : Parameters) : Prop :=
 
 Inhalt: Für hinreichend kleine Ladung ist das Infimum des quartischen Funktionals positiv, liegt unter m·Q und wird angenommen.
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T08 `QuarticCompactnessTarget` – Zeilen 216 ff. in `forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean`
 
@@ -144,7 +144,7 @@ def QuarticCompactnessTarget (p : Parameters) : Prop :=
 
 Inhalt: Für hinreichend kleine Ladung trägt jede Minimierungsfolge des quartischen Funktionals eine Teilfolge, die nach Verschiebung gegen einen Minimierer konvergiert, auch gleichmäßig im Feld.
 
-Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Dossier V3 vom 9.12.2026 begründet das Ziel analytisch im Sobolev-Rahmen und beansprucht keine Kernelzertifikate; sein Abschluss (Abschnitt 10): „Die acht Lean-Theoreme sind noch offen.“ Tor `SSZ-GM/SSZExactClosureGate`, Status `OFFEN_ERWARTET_ROT.
 
 ### T09 `FinitePlateauTarget` – Zeilen 210 ff. in `forschung/ssz/gesamtmanuskript/SSZQuarticPlateau.lean`
 
@@ -161,8 +161,20 @@ def FinitePlateauTarget (p : Parameters) : Prop :=
 
 Inhalt: Es gibt eine Plateauenergie E* > 0 und eine Ladung Q* > E*/m sowie einen Infimumszeugen e des quartischen Funktionals: unterhalb Q* liegt e unter E* (mit Minimierer), ab Q* ist e konstant E*, oberhalb eines weiteren Schwellwerts gibt es keinen Minimierer.
 
-Beleg: Kein Beweisdossier. Die Quelldatei selbst sagt: „Additional target, not a proof or an axiom. Does not replace the original eight analytic targets.“ Tor `SSZ-GM/SSZPlateauGate`, Status `OFFEN_ERWARTET_ROT`.
+Beleg: Kein Beweisdossier. Die Quelldatei selbst sagt: „Additional target, not a proof or an axiom. Does not replace the original eight analytic targets.“ Tor `SSZ-GM/SSZPlateauGate`, Status `OFFEN_ERWARTET_ROT.
+
+Korrekturfassung M1: `SSZ.M1.unbounded_gravity_collapse` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T02.lean` (2be5c831342f7ff8…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:
+
+```lean
+∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p
+```
+
+Korrekturfassung M1: `SSZ.M1.quartic_positive_infimum` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1MorreyMixed.lean` (867d21d6040d7d17…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:
+
+```lean
+∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p
+```
 
 ## Grenze
 
-NONE heißt: Das Tor verlangt das Zertifikat, das Torprotokoll zeigt, dass die Konstante nicht existiert. NOT_FORMALIZED bezieht sich auf die Zielproposition selbst. Welche Beweisschritte des Dossiers in Lean vorliegen, ist gesondert je Ziel zu prüfen (Einzeldossiers).
+NONE heißt: Das Tor verlangt das Zertifikat, das Torprotokoll zeigt, dass die Konstante nicht existiert. NOT_FORMALIZED bezieht sich auf die Zielproposition selbst. Welche Beweisschritte des Dossiers in Lean vorliegen, ist gesondert je Ziel zu prüfen (Einzeldossiers). Die Felder ohne Zusatz geben den historischen Stand wieder (Modell M0: analyticity test class, die Gradientenrelation ist dort vakuös). korrekturfassung_m1 führt den Stand der Korrekturfassung (M1, Testklasse C^∞) getrennt: BEWIESEN heißt, der wortgleich übernommene Zieltyp ist in der korrigierten Implementierung kernelgeprüft und von Nanoda nachgerechnet. M0-Ergebnisse werden nicht auf M1 übertragen.

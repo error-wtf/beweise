@@ -1,0 +1,33 @@
+theorem SSZ.M1.LapseCubeEstimate._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.LapseCubeEstimate._proof_2 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)
+    SSZPaper.Korrektur.Analytic.Space :=
+  _
+
+theorem SSZ.M1.morreyCubeBound_of_lapse_cube (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {C : Real},
+  LE.le (OfNat.ofNat 0) C → SSZ.M1.LapseCubeEstimate p C → (forall (Q : Real),
+  GT.gt Q (OfNat.ofNat 0) → SSZPaper.Korrektur.Analytic.MorreyCubeBound p Q C) :=
+  _
+
+theorem SSZ.M1.quartic_energy_ge (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : Real)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  LE.le
+    (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p (Prod.snd (Subtype.val u)))
+      (SSZPaper.Korrektur.Analytic.W4 p (Prod.snd (Subtype.val u))))
+    (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) :=
+  _
+
+theorem SSZ.M1.quartic_positive_infimum_of_lapse_cube (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {C : Real},
+  LT.lt (OfNat.ofNat 0) C → SSZ.M1.LapseCubeEstimate p C → SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget
+    p :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

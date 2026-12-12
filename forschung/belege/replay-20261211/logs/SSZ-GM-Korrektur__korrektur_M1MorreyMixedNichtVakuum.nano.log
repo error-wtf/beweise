@@ -1,0 +1,42 @@
+theorem SSZ.M1.gradCut.eq_1 (x : SSZPaper.Korrektur.Analytic.Space) (R : Real) (z : SSZPaper.Korrektur.Analytic.Space)
+  (i : Fin (OfNat.ofNat 3)) :
+  Eq (SSZ.M1.gradCut x R z i) (DFunLike.coe (fderiv Real (SSZ.M1.cut x R) z) (Pi.single i (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZ.M1.morreyMixed_nicht_vakuum :
+  Exists
+    (fun (v : SSZPaper.Korrektur.Analytic.Space → Real) =>
+    Exists
+      (fun (g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real) =>
+      And (MeasureTheory.AEStronglyMeasurable v MeasureTheory.MeasureSpace.volume)
+        (And
+          (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.AEStronglyMeasurable (g i) MeasureTheory.MeasureSpace.volume)
+          (And
+            (MeasureTheory.Integrable
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (abs (v x)) (OfNat.ofNat 6))
+              MeasureTheory.MeasureSpace.volume)
+            (And
+              (MeasureTheory.Integrable (fun (z : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gnormSq g z)
+                MeasureTheory.MeasureSpace.volume)
+              (And
+                (MeasureTheory.Integrable
+                  (fun (z : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (SSZ.M1.gnormSq g z) (OfNat.ofNat 2))
+                  MeasureTheory.MeasureSpace.volume)
+                (And (SSZPaper.Korrektur.Analytic.WeakGradient v g)
+                  (And (Eq (v (OfNat.ofNat 0)) (OfNat.ofNat 1)) (Ne g (OfNat.ofNat 0)))))))))) :=
+  _
+
+theorem SSZ.M1.thetaDer.eq_1 (s : Real) :
+  Eq (SSZ.M1.thetaDer s)
+    (ite (LE.le s (OfNat.ofNat 1)) (OfNat.ofNat 0)
+      (ite (LE.le s (OfNat.ofNat 2))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (HSub.hSub (OfNat.ofNat 2) s)) (HSub.hSub (OfNat.ofNat 1) s))
+        (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

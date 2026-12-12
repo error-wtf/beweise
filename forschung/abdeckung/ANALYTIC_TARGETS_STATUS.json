@@ -1,9 +1,10 @@
 {
- "stand_vom": "2026-12-11T08:18:36Z",
+ "stand_vom": "2026-12-11T23:57:57Z",
  "replay": "belege/replay-20261211",
  "zahlen": {
   "ziele": 9,
-  "formal_geschlossen": 0
+  "formal_geschlossen": 0,
+  "m1_bewiesen": 2
  },
  "ziele": [
   {
@@ -25,6 +26,7 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": null,
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 143,
    "zieltyp_quelltext": "def FlatThresholdTarget (p : Parameters) : Prop :=\n  ∃ Qc > 0, ∃ e : ℝ → ℝ,\n    (∀ Q > 0, SSZPaper.InfimumWitness (flatFunctional p Q) (e Q)) ∧\n    (∀ Q, 0 < Q → Q ≤ Qc → e Q=p.m*Q) ∧\n    (∀ Q, Qc < Q → e Q<p.m*Q) ∧\n    (∀ Q, 0 < Q → Q < Qc →\n      ¬ ∃ f, SSZPaper.GlobalMinimum (flatFunctional p Q) f) ∧\n    (∀ Q, Qc ≤ Q → ∃ f, SSZPaper.GlobalMinimum (flatFunctional p Q) f)",
@@ -55,6 +57,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1T02",
+    "satz": "SSZ.M1.unbounded_gravity_collapse",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T02.lean",
+    "quelle_sha256": "2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a",
+    "nanoda": 48,
+    "theoreme": 48
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 152,
    "zieltyp_quelltext": "def UnboundedGravityCollapseTarget (p : Parameters) : Prop :=\n  ∀ Q > 0,\n    SSZPaper.InfimumWitness (gravityFunctional p Q) 0 ∧\n      ¬ ∃ u, SSZPaper.GlobalMinimum (gravityFunctional p Q) u",
@@ -85,6 +104,7 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": null,
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 157,
    "zieltyp_quelltext": "def CappedGravityExistenceTarget (p : Parameters) : Prop :=\n  ∀ cap > 0, ∀ Q > 0, ∃ e : ℝ,\n    SSZPaper.InfimumWitness (capFunctional p cap Q) e ∧\n    mstar p*Real.exp (-cap)*Q ≤ e ∧ e < p.m*Q ∧\n    ∃ u, SSZPaper.GlobalMinimum (capFunctional p cap Q) u",
@@ -115,6 +135,7 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": null,
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 197,
    "zieltyp_quelltext": "def FlatCompactnessTarget (p : Parameters) : Prop :=\n  ∀ Q > 0, ∀ e < p.m*Q, ∀ seq : ℕ → FlatDomain p,\n    MinimizingSequence (flatFunctional p Q) e seq →\n    ∃ (f : FlatDomain p) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (flatFunctional p Q) f ∧\n      Filter.Tendsto\n        (fun n => matterDistanceSq (seq (index n)).1 f.1 (shift n))\n        Filter.atTop (nhds 0)",
@@ -145,6 +166,7 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": null,
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 206,
    "zieltyp_quelltext": "def CapCompactnessTarget (p : Parameters) : Prop :=\n  ∀ cap > 0, ∀ Q > 0, ∀ e : ℝ, ∀ seq : ℕ → CapDomain p cap,\n    MinimizingSequence (capFunctional p cap Q) e seq →\n    ∃ (u : CapDomain p cap) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (capFunctional p cap Q) u ∧\n      Filter.Tendsto (fun n =>\n        matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) +\n        fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n))\n        Filter.atTop (nhds 0)",
@@ -175,6 +197,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1MorreyMixed",
+    "satz": "SSZ.M1.quartic_positive_infimum",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1MorreyMixed.lean",
+    "quelle_sha256": "867d21d6040d7d1736c784c168cd4829e2024cee5d1c53cc8058bf7b3a1716a2",
+    "nanoda": 160,
+    "theoreme": 160
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 163,
    "zieltyp_quelltext": "def QuarticPositiveInfimumTarget (p : Parameters) : Prop :=\n  ∀ Q > 0, ∃ e > 0,\n    SSZPaper.InfimumWitness (quarticFunctional p Q) e",
@@ -205,6 +244,7 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": null,
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 167,
    "zieltyp_quelltext": "def QuarticSmallChargeTarget (p : Parameters) : Prop :=\n  ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 →\n    ∃ e, SSZPaper.InfimumWitness (quarticFunctional p Q) e ∧\n    0 < e ∧ e < p.m*Q ∧\n    ∃ u, SSZPaper.GlobalMinimum (quarticFunctional p Q) u",
@@ -235,6 +275,7 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
+   "korrekturfassung_m1": null,
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 216,
    "zieltyp_quelltext": "def QuarticCompactnessTarget (p : Parameters) : Prop :=\n  ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 → ∀ e : ℝ,\n    ∀ seq : ℕ → QuarticDomain p,\n    MinimizingSequence (quarticFunctional p Q) e seq →\n    ∃ (u : QuarticDomain p) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (quarticFunctional p Q) u ∧\n      Filter.Tendsto (fun n =>\n        matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) +\n        fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n) +\n        fieldDistanceFourth (seq (index n)).1.2 u.1.2 (shift n))\n        Filter.atTop (nhds 0) ∧\n      FieldUniformConvergence (fun n => (seq (index n)).1.2) u.1.2 shift",
@@ -265,6 +306,7 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "Seit V5 im Gesamtmanuskript als neunte Zielproposition; bis zum 10.12.2026 in keinem Tor erfasst.",
+   "korrekturfassung_m1": null,
    "datei": "forschung/ssz/gesamtmanuskript/SSZQuarticPlateau.lean",
    "zeile": 210,
    "zieltyp_quelltext": "def FinitePlateauTarget (p : Parameters) : Prop :=\n  ∃ EStar > 0, ∃ QStar > 0, ∃ e : ℝ → ℝ,\n    (∀ Q > 0, InfimumWitness (quarticFunctional p Q) (e Q)) ∧\n    (EStar / p.m < QStar) ∧\n    (∀ Q, 0 < Q → Q < QStar →\n      e Q < EStar ∧ ∃ u, GlobalMinimum (quarticFunctional p Q) u) ∧\n    (∀ Q, QStar ≤ Q → e Q = EStar) ∧\n    (∀ Q, QStar < Q → ¬ ∃ u, GlobalMinimum (quarticFunctional p Q) u)",
@@ -291,5 +333,5 @@
    "beleg": "dort"
   }
  ],
- "grenze": "NONE heißt: Das Tor verlangt das Zertifikat, das Torprotokoll zeigt, dass die Konstante nicht existiert. NOT_FORMALIZED bezieht sich auf die Zielproposition selbst. Welche Beweisschritte des Dossiers in Lean vorliegen, ist gesondert je Ziel zu prüfen (Einzeldossiers)."
+ "grenze": "NONE heißt: Das Tor verlangt das Zertifikat, das Torprotokoll zeigt, dass die Konstante nicht existiert. NOT_FORMALIZED bezieht sich auf die Zielproposition selbst. Welche Beweisschritte des Dossiers in Lean vorliegen, ist gesondert je Ziel zu prüfen (Einzeldossiers). Die Felder ohne Zusatz geben den historischen Stand wieder (Modell M0: analyticity test class, die Gradientenrelation ist dort vakuös). korrekturfassung_m1 führt den Stand der Korrekturfassung (M1, Testklasse C^∞) getrennt: BEWIESEN heißt, der wortgleich übernommene Zieltyp ist in der korrigierten Implementierung kernelgeprüft und von Nanoda nachgerechnet. M0-Ergebnisse werden nicht auf M1 übertragen."
 }

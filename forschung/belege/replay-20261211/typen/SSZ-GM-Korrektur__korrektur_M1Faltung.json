@@ -1,0 +1,90 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.ae_eq_zero_of_forall_integral_mul_eq_zero_conv",
+  "type": "∀ {u : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  MeasureTheory.LocallyIntegrable u MeasureTheory.volume →\n    (∀ (test : SSZPaper.Korrektur.Analytic.Space → ℝ),\n        ContDiff ℝ (↑⊤) test → HasCompactSupport test → ∫ (x : SSZPaper.Korrektur.Analytic.Space), u x * test x = 0) →\n      ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), u x = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.integral_sub_left_eq",
+  "type": "∀ (x₀ : SSZPaper.Korrektur.Analytic.Space) (F : SSZPaper.Korrektur.Analytic.Space → ℝ),\n  ∫ (t : SSZPaper.Korrektur.Analytic.Space), F (x₀ - t) = ∫ (s : SSZPaper.Korrektur.Analytic.Space), F s"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.kern._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.kern._proof_2",
+  "type": "∀ (n : ℕ), 0 < 1 / (↑n + 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.kern._proof_3",
+  "type": "∀ (n : ℕ), 1 / (↑n + 2) < 1 / (↑n + 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.kern_ratio",
+  "type": "∀ (n : ℕ), (SSZ.M1.kern n).rOut ≤ 2 * (SSZ.M1.kern n).rIn"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.kern_tendsto",
+  "type": "Filter.Tendsto (fun n => (SSZ.M1.kern n).rOut) Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.kern_test_compact",
+  "type": "∀ (n : ℕ) (x₀ : SSZPaper.Korrektur.Analytic.Space),\n  HasCompactSupport fun s => (SSZ.M1.kern n).normed MeasureTheory.volume (x₀ - s)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.kern_test_smooth",
+  "type": "∀ (n : ℕ) (x₀ : SSZPaper.Korrektur.Analytic.Space),\n  ContDiff ℝ ↑⊤ fun s => (SSZ.M1.kern n).normed MeasureTheory.volume (x₀ - s)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.weakGradient_unique_conv",
+  "type": "∀ {f : SSZPaper.Korrektur.Analytic.Space → ℝ} {g h : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ},\n  (∀ (i : Fin 3), MeasureTheory.LocallyIntegrable (g i) MeasureTheory.volume) →\n    (∀ (i : Fin 3), MeasureTheory.LocallyIntegrable (h i) MeasureTheory.volume) →\n      SSZPaper.Korrektur.Analytic.WeakGradient f g →\n        SSZPaper.Korrektur.Analytic.WeakGradient f h →\n          ∀ (i : Fin 3), ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), g i x = h i x"
+ }
+]

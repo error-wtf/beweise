@@ -1,0 +1,73 @@
+theorem SSZ.M1.legacy_accepts_false_gradient :
+  Exists
+    (fun (b : SSZPaper.Korrektur.Analytic.Space → Real) =>
+    And (ContDiff Real (WithTop.some Top.top) b)
+      (And (HasCompactSupport b)
+        (And (Eq (b (OfNat.ofNat 0)) (OfNat.ofNat 1))
+          (And
+            (SSZPaper.Analytic.WeakGradient
+              (fun (x._@.korrektur.M1Vergleich.2157608173._hygCtx._hyg.60 : SSZPaper.Analytic.Space) => OfNat.ofNat 0)
+              (fun (x._@.korrektur.M1Vergleich.2157608173._hygCtx._hyg.67 : Fin (OfNat.ofNat 3)) => b))
+            (Not
+              (SSZPaper.Korrektur.Analytic.WeakGradient
+                (fun (x._@.korrektur.M1Grund.3511918507._hygCtx._hyg.304 : SSZPaper.Korrektur.Analytic.Space) =>
+                OfNat.ofNat 0)
+                (fun (x._@.korrektur.M1Vergleich.2157608173._hygCtx._hyg.67 : Fin (OfNat.ofNat 3)) => b))))))) :=
+  _
+
+theorem SSZ.M1.ofLegacyFlat_mem (p : SSZPaper.Analytic.Parameters) (u : SSZPaper.Analytic.MatterProfile)
+  (hu : SSZPaper.Analytic.FlatAdmissible p u)
+  (hwr :
+    SSZPaper.Korrektur.Analytic.WeakGradient (SSZPaper.Analytic.RealProfile.f (SSZPaper.Analytic.MatterProfile.re u))
+      (SSZPaper.Analytic.RealProfile.grad (SSZPaper.Analytic.MatterProfile.re u)))
+  (hwi :
+    SSZPaper.Korrektur.Analytic.WeakGradient (SSZPaper.Analytic.RealProfile.f (SSZPaper.Analytic.MatterProfile.im u))
+      (SSZPaper.Analytic.RealProfile.grad (SSZPaper.Analytic.MatterProfile.im u))) :
+  SSZPaper.Korrektur.Analytic.FlatAdmissible (SSZ.M1.ofLegacyParams p)
+    (SSZPaper.Korrektur.Analytic.MatterProfile.mk (SSZ.M1.ofLegacyReal (SSZPaper.Analytic.MatterProfile.re u) _)
+      (SSZ.M1.ofLegacyReal (SSZPaper.Analytic.MatterProfile.im u) _)) :=
+  _
+
+theorem SSZ.M1.toLegacyFlat_mem (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (f : SSZPaper.Korrektur.Analytic.FlatDomain p) :
+  And (SSZPaper.Analytic.FlatAdmissible (SSZ.M1.toLegacyParams p) (SSZ.M1.toLegacyMatter (Subtype.val f)))
+    (And
+      (SSZPaper.Korrektur.Analytic.WeakGradient
+        (SSZPaper.Analytic.RealProfile.f (SSZPaper.Analytic.MatterProfile.re (SSZ.M1.toLegacyMatter (Subtype.val f))))
+        (SSZPaper.Analytic.RealProfile.grad
+          (SSZPaper.Analytic.MatterProfile.re (SSZ.M1.toLegacyMatter (Subtype.val f)))))
+      (SSZPaper.Korrektur.Analytic.WeakGradient
+        (SSZPaper.Analytic.RealProfile.f (SSZPaper.Analytic.MatterProfile.im (SSZ.M1.toLegacyMatter (Subtype.val f))))
+        (SSZPaper.Analytic.RealProfile.grad
+          (SSZPaper.Analytic.MatterProfile.im (SSZ.M1.toLegacyMatter (Subtype.val f)))))) :=
+  _
+
+theorem SSZ.M1.toLegacyReal._proof_1 (u : SSZPaper.Korrektur.Analytic.RealProfile) :
+  SSZPaper.Analytic.WeakGradient (SSZPaper.Korrektur.Analytic.RealProfile.f u)
+    (SSZPaper.Korrektur.Analytic.RealProfile.grad u) :=
+  _
+
+theorem SSZ.M1.toLegacySegment._proof_1 (y : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  SSZPaper.Analytic.WeakGradient (SSZPaper.Korrektur.Analytic.SegmentProfile.y y)
+    (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y) :=
+  _
+
+theorem SSZ.M1.toLegacy_ofLegacy (u : SSZPaper.Analytic.RealProfile)
+  (hw :
+    SSZPaper.Korrektur.Analytic.WeakGradient (SSZPaper.Analytic.RealProfile.f u)
+      (SSZPaper.Analytic.RealProfile.grad u)) :
+  Eq (SSZ.M1.toLegacyReal (SSZ.M1.ofLegacyReal u _)) u :=
+  _
+
+theorem SSZ.M1.to_legacy :
+  forall {f : SSZPaper.Korrektur.Analytic.Space → Real}
+    {g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real},
+  SSZPaper.Korrektur.Analytic.WeakGradient f g → SSZPaper.Analytic.WeakGradient f g :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
