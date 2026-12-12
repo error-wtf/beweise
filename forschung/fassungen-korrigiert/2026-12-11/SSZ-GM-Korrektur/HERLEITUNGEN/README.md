@@ -21,3 +21,7 @@ Quittungen und Manifest liegen unter `../PRUEFUNG/`.
 ## Ergänzung vom 12. Dezember 2026 durch Codex
 
 [Strikte Skalierung und Subadditivität für alle positiven Ladungen](M1_Subadditivitaet.md) · [Elaborierte Typen](MATHLIB_TYPEN_SUBADDITIVITAET.txt)
+
+[Ladungsaufteilung und gemeinsames Abschneiden](M1_Schnitt.md) · [Elaborierte Typen](MATHLIB_TYPEN_SCHNITT.txt)
+
+[Gemeinsame Dichte, Ringabschätzungen und Entfernung einer Restkomponente](M1_Konzentration.md)

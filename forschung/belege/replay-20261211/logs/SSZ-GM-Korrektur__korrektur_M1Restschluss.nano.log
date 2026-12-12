@@ -1,0 +1,54 @@
+theorem SSZ.M1.shell_mass_removal (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Exists
+    (fun (Q₀ : Real) =>
+    And (GT.gt Q₀ (OfNat.ofNat 0))
+      (forall (Q : Real),
+      LT.lt (OfNat.ofNat 0) Q → LT.lt Q Q₀ → (forall (e : Real)
+        (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+      (forall (m k : Nat → SSZ.M1.Mask) (D S : Nat → Set SSZPaper.Korrektur.Analytic.Space) (r : Nat → Real)
+        (B : Real),
+      LT.lt (OfNat.ofNat 0) B → Filter.Tendsto
+          (fun (n : Nat) =>
+          MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (D n))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.jSite (s n) x)) Filter.atTop
+          (nhds (OfNat.ofNat 0)) →
+      Filter.Tendsto
+          (fun (n : Nat) =>
+          MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (S n))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (s n) x)) Filter.atTop
+          (nhds (OfNat.ofNat 0)) →
+      Filter.Eventually
+          (fun (n : Nat) =>
+          And (MeasurableSet (D n))
+            (And (MeasurableSet (S n))
+              (And (Ne (DFunLike.coe MeasureTheory.MeasureSpace.volume (S n)) Top.top)
+                (And (LE.le (OfNat.ofNat 0) (r n))
+                  (And (LE.le (r n) (OfNat.ofNat 1))
+                    (And
+                      (LE.le
+                        (HMul.hMul (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume (S n))
+                          (HPow.hPow (r n) (OfNat.ofNat 3))) B)
+                      (And (SSZ.M1.Erase (m n) (D n) (S n) (r n))
+                        (Filter.Eventually
+                          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+                          And (Not (Membership.mem (D n) x) → SSZ.M1.FlatMask (k n) x (OfNat.ofNat 0))
+                            (And
+                              (Membership.mem (D n) x → Not (Membership.mem (S n) x) → SSZ.M1.FlatMask (k n) x
+                                (OfNat.ofNat 1))
+                              (Membership.mem (S n) x → (forall (i : Fin (OfNat.ofNat 3)),
+                              LE.le (abs (SSZ.M1.partialD (SSZ.M1.Mask.a (k n)) i x)) (r n)))))
+                          (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))))))))) Filter.atTop →
+      Filter.Tendsto
+        (fun (n : Nat) =>
+        MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (D n))
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (s n) x)) Filter.atTop
+        (nhds (OfNat.ofNat 0)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

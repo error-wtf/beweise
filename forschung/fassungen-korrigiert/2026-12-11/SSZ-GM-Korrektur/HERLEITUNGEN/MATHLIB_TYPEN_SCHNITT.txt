@@ -1,0 +1,98 @@
+@fderiv_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {x : E} {𝔸' : Type u_3} [inst_3 : NormedCommRing 𝔸'] [inst_4 : NormedAlgebra 𝕜 𝔸']
+  {c d : E → 𝔸'},
+  DifferentiableAt 𝕜 c x → DifferentiableAt 𝕜 d x → fderiv 𝕜 (c * d) x = c x • fderiv 𝕜 d x + d x • fderiv 𝕜 c x
+@MemLp.mul : ∀ {α : Type u_1} {x : MeasurableSpace α} {𝕜 : Type u_2} [inst : NormedRing 𝕜] {μ : Measure α}
+  {p q r : ENNReal} {f φ : α → 𝕜}, MemLp φ p μ → MemLp f q μ → ∀ [hpqr : p.HolderTriple q r], MemLp (φ * f) r μ
+@memLp_finsetSum : ∀ {α : Type u_1} {ε' : Type u_2} {m : MeasurableSpace α} [inst : TopologicalSpace ε']
+  [inst_1 : ESeminormedAddCommMonoid ε'] {p : ENNReal} {μ : Measure α} [ContinuousAdd ε'] {ι : Type u_3} (s : Finset ι)
+  {f : ι → α → ε'}, (∀ i ∈ s, MemLp (f i) p μ) → MemLp (fun a => ∑ i ∈ s, f i a) p μ
+@integrable_indicator_iff : ∀ {α : Type u_1} {ε' : Type u_2} {mα : MeasurableSpace α} {s : Set α} {μ : Measure α}
+  [inst : TopologicalSpace ε'] [inst_1 : ESeminormedAddMonoid ε'] {f : α → ε'},
+  MeasurableSet s → (Integrable (s.indicator f) μ ↔ IntegrableOn f s μ)
+@tendsto_zero_iff_norm_tendsto_zero : ∀ {α : Type u_1} {E : Type u_2} [inst : SeminormedAddGroup E] {f : α → E}
+  {a : Filter α}, Filter.Tendsto f a (nhds 0) ↔ Filter.Tendsto (fun x => ‖f x‖) a (nhds 0)
+charge_remainder : ∀ (Q q : ℝ) {a b : ℝ},
+  0 < a →
+    0 < b →
+      SSZPaper.chargeTerm q a + SSZPaper.chargeTerm (Q - q) b - SSZPaper.chargeTerm Q (a + b) =
+        (a + b) / (4 * a * b) * (q - portion Q a b) ^ 2
+portion_optimal : ∀ (Q q : ℝ) {a b : ℝ},
+  0 < a →
+    0 < b →
+      SSZPaper.chargeTerm Q (a + b) ≤ SSZPaper.chargeTerm q a + SSZPaper.chargeTerm (Q - q) b ∧
+        (SSZPaper.chargeTerm q a + SSZPaper.chargeTerm (Q - q) b = SSZPaper.chargeTerm Q (a + b) ↔ q = portion Q a b)
+no_local_split : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q e a b : ℝ},
+  0 < Q →
+    0 < a →
+      0 < b →
+        ∀ (s u v : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+          SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+            Filter.Tendsto (fun n => massJ (s n)) Filter.atTop (nhds (a + b)) →
+              Filter.Tendsto (fun n => massJ (u n)) Filter.atTop (nhds a) →
+                Filter.Tendsto (fun n => massJ (v n)) Filter.atTop (nhds b) →
+                  ∀ {err : ℕ → ℝ},
+                    Filter.Tendsto err Filter.atTop (nhds 0) →
+                      (∀ᶠ (n : ℕ) in Filter.atTop, localPart p (u n) + localPart p (v n) ≤ localPart p (s n) + err n) →
+                        False
+mask_weak : ∀ (m : Mask) {f : SSZPaper.Korrektur.Analytic.Space → ℝ}
+  {g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ},
+  LocallyIntegrable f volume →
+    (∀ (i : Fin 3), LocallyIntegrable (g i) volume) →
+      SSZPaper.Korrektur.Analytic.WeakGradient f g →
+        SSZPaper.Korrektur.Analytic.WeakGradient (m.a * f) fun i x => m.a x * g i x + partialD m.a i x * f x
+mask_fourth : ∀ (m : Mask) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),
+  SafeField y →
+    Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2) volume →
+      Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (maskedField m y) x ^ 2) volume
+safe_admissible : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile)
+  (y : SSZPaper.Korrektur.Analytic.SegmentProfile),
+  SafeField y →
+    Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2) volume →
+      0 < SSZPaper.Korrektur.Analytic.weightedNorm f y → SSZPaper.Korrektur.Analytic.QuarticAdmissible p f y
+@shell_vanishes : ∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (S : ℕ → Set SSZPaper.Korrektur.Analytic.Space) (r : ℕ → ℝ) {B : ℝ},
+  0 < B →
+    Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in S n, shellData (u n) x) Filter.atTop
+        (nhds 0) →
+      (∀ᶠ (n : ℕ) in Filter.atTop,
+          MeasurableSet (S n) ∧
+            volume (S n) ≠ ⊤ ∧
+              IntegrableOn (shellData (u n)) (S n) volume ∧ 0 ≤ r n ∧ r n ≤ 1 ∧ volume.real (S n) * r n ^ 3 ≤ B) →
+        Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), shellError (u n) (S n) (r n) x) Filter.atTop
+          (nhds 0)
+no_mask_split : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters),
+  ∃ Q₀ > 0,
+    ∀ (Q : ℝ),
+      0 < Q →
+        Q < Q₀ →
+          ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+            SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+              ∀ (m k : ℕ → Mask) (a b : ℝ),
+                0 < a →
+                  0 < b →
+                    Filter.Tendsto (fun n => maskJ (m n) (s n)) Filter.atTop (nhds a) →
+                      Filter.Tendsto (fun n => maskJ (k n) (s n)) Filter.atTop (nhds b) →
+                        ∀ (S : ℕ → Set SSZPaper.Korrektur.Analytic.Space) (r : ℕ → ℝ) (B : ℝ),
+                          0 < B →
+                            Filter.Tendsto
+                                (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in S n, shellData (s n) x)
+                                Filter.atTop (nhds 0) →
+                              (∀ᶠ (n : ℕ) in Filter.atTop,
+                                  MeasurableSet (S n) ∧
+                                    volume (S n) ≠ ⊤ ∧
+                                      0 ≤ r n ∧
+                                        r n ≤ 1 ∧ volume.real (S n) * r n ^ 3 ≤ B ∧ MaskPair (m n) (k n) (S n) (r n)) →
+                                False
+def SSZ.M1.MaskPair : Mask → Mask → Set SSZPaper.Korrektur.Analytic.Space → ℝ → Prop :=
+fun m k S r =>
+  ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),
+    (x ∈ S → (∀ (i : Fin 3), |partialD m.a i x| ≤ r) ∧ ∀ (i : Fin 3), |partialD k.a i x| ≤ r) ∧
+      (x ∉ S → FlatMask m x 1 ∧ FlatMask k x 0 ∨ FlatMask k x 1 ∧ FlatMask m x 0)
+def SSZ.M1.shellData : {p : SSZPaper.Korrektur.Analytic.Parameters} →
+  SSZPaper.Korrektur.Analytic.QuarticDomain p → SSZPaper.Korrektur.Analytic.Space → ℝ :=
+fun {p} u x =>
+  SSZPaper.Korrektur.Analytic.matterGradientSq (↑u).1 x + SSZPaper.Korrektur.Analytic.density (↑u).1 x +
+        SSZPaper.Korrektur.Analytic.fieldGradientSq (↑u).2 x +
+      SSZPaper.Korrektur.Analytic.fieldGradientSq (↑u).2 x ^ 2 +
+    (↑u).2.y x ^ 6
