@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 39 Gruppen, 4293 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 3946 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 40 Gruppen, 4462 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 4115 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -3753,6 +3753,180 @@ Stand des Laufs: 39 Gruppen, 4293 diagnostizierte Theoreme, davon 15 in der Basi
 | `RadialP0.map_exp_volume_eq` | `f3c178f173e4.RadialP0` | `MeasureTheory.Measure.map Real.exp MeasureTheory.volume = (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r⁻¹` | propext, Classical.choice, Quot.sound |
 | `_private.f3c178f173e4.RadialP0.0.RadialP0.measurable_rho` | `f3c178f173e4.RadialP0` | `Measurable fun r => ENNReal.ofReal r⁻¹` | propext, Classical.choice, Quot.sound |
 | `_private.f3c178f173e4.RadialP0.0.RadialP0.measurable_rho._simp_1_1` | `f3c178f173e4.RadialP0` | `∀ {α : Type u_1} [inst : Preorder α] {b x : α}, (x ∈ Set.Ioi b) = (b < x)` | propext |
+
+## SSZ-Teile – SSZ – Teilbeweise zu V17 und V18 (D016 und D069)
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `Teil.D016_V17.Cmval` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Cm i j = Teil.D016_V17.E fun k => Teil.D016_V17.Y i k * Teil.D016_V17.Y j k` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C001` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm.rank = 3 ∧ (∀ (i j : Fin 4), i ≠ j → Teil.D016_V17.Gm i j = -1 / 3) ∧ ∀ (i : Fin 4), Teil.D016_V17.Gm i i = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C002` | `D016_V17.Grundlagen` | `(∀ (i j : Fin 4), Teil.D016_V17.X i j = if j = i then 1 else 0) ∧ ∀ (f : Fin 4 → ℝ), Teil.D016_V17.E f = (∑ j, f j) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C003` | `D016_V17.Grundlagen` | `(∀ (j : Fin 4), ∑ i, Teil.D016_V17.X i j = 1) ∧ (∀ (i j k : Fin 4), i ≠ j → Teil.D016_V17.X i k * Teil.D016_V17.X j k = 0) ∧ (∀ (i k : Fin 4), Teil.D016_V17.X i k * Teil.D016_V17.X i k = Teil.D016_V17.X i k) ∧ ∀ (i : Fin 4), Teil.D016_V17.E (Teil.D016_V17.X i) = 1 / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C006` | `D016_V17.Grundlagen` | `(∀ (i j : Fin 4), Teil.D016_V17.Y i j = Teil.D016_V17.X i j - 1 / 4) ∧ ∀ (i : Fin 4), ∑ j, Teil.D016_V17.Y i j = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C007` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Cm i j = (if i = j then 1 / 4 else 0) - 1 / 16` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C008` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Gm i j = Teil.D016_V17.Cm i j / (3 / 16) ∧ Teil.D016_V17.Gm i i = 1 ∧ (i ≠ j → Teil.D016_V17.Gm i j = -1 / 3)` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C009` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm = (4 / 3) • Teil.D016_V17.Pm ∧ (∀ (i j : Fin 4), Teil.D016_V17.Pm i j = Teil.D016_V17.Pm j i) ∧ Teil.D016_V17.Pm * Teil.D016_V17.Pm = Teil.D016_V17.Pm ∧ (∀ (v : Fin 4 → ℝ), Teil.D016_V17.Pm.mulVec v = fun i => v i - (∑ j, v j) / 4) ∧ (∀ (v : Fin 4 → ℝ), ∑ j, v j = 0 → Teil.D016_V17.Pm.mulVec v = v) ∧ ∀ (v : Fin 4 → ℝ), Teil.D016_V17.Pm.mulVec v = v → ∑ j, v j = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C010` | `D016_V17.Grundlagen` | `(Teil.D016_V17.Gm.mulVec fun x => 1) = 0 ∧ (fun x => 1) ≠ 0 ∧ Teil.D016_V17.Gm * Teil.D016_V17.Gm = (4 / 3) • Teil.D016_V17.Gm ∧ (∀ (lam : ℂ) (v : Fin 4 → ℂ), (Teil.D016_V17.Gm.map Complex.ofReal).mulVec v = lam • v → v ≠ 0 → lam = 0 ∨ lam = ↑4 / 3) ∧ (∀ (v : Fin 4 → ℝ), Teil.D016_V17.Gm.mulVec v = 0 ↔ ∃ c, v = fun x => c) ∧ (∀ (v : Fin 4 → ℝ), Teil.D016_V17.Gm.mulVec v = (4 / 3) • v ↔ ∑ j, v j = 0) ∧ (∃ v, v ≠ 0 ∧ Teil.D016_V17.Gm.mulVec v = (4 / 3) • v) ∧ Module.finrank ℝ ↥Teil.D016_V17.Kontra = 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C011` | `D016_V17.Grundlagen` | `(∀ (i : Fin 4), Teil.D016_V17.Einnder (Teil.D016_V17.usimp i) (Teil.D016_V17.usimp i) = 1) ∧ ∀ (i j : Fin 4), i ≠ j → Teil.D016_V17.Einnder (Teil.D016_V17.usimp i) (Teil.D016_V17.usimp j) = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.D016_C042` | `D016_V17.Grundlagen` | `Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 ∧ (∀ (i : Fin 4), ‖Teil.D016_V17.u42 i‖ = 1) ∧ ∀ (i j : Fin 4), inner ℝ (Teil.D016_V17.u42 i) (Teil.D016_V17.u42 j) = Teil.D016_V17.Gm i j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.E._proof_1` | `D016_V17.Grundlagen` | `(3 + 1).AtLeastTwo` | propext |
+| `Teil.D016_V17.EY` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), (Teil.D016_V17.E fun k => Teil.D016_V17.Y i k * Teil.D016_V17.Y j k) = if i = j then 3 / 16 else -1 / 16` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Einnder_usimp` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Einnder (Teil.D016_V17.usimp i) (Teil.D016_V17.usimp j) = Teil.D016_V17.Gm i j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Eval` | `D016_V17.Grundlagen` | `∀ (f : Fin 4 → ℝ), Teil.D016_V17.E f = (∑ j, f j) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm._proof_1` | `D016_V17.Grundlagen` | `(2 + 1).AtLeastTwo` | propext |
+| `Teil.D016_V17.Gm._proof_2` | `D016_V17.Grundlagen` | `(15 + 1).AtLeastTwo` | propext |
+| `Teil.D016_V17.Gm.eq_1` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm = Matrix.of fun i j => Teil.D016_V17.Cm i j / (3 / 16)` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_01` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm 0 1 = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_02` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm 0 2 = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_03` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm 0 3 = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_12` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm 1 2 = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_13` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm 1 3 = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_23` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm 2 3 = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_diag` | `D016_V17.Grundlagen` | `∀ (i : Fin 4), Teil.D016_V17.Gm i i = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_mulVec` | `D016_V17.Grundlagen` | `∀ (v : Fin 4 → ℝ) (i : Fin 4), Teil.D016_V17.Gm.mulVec v i = 4 / 3 * v i - 1 / 3 * ∑ j, v j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_mulVecLin` | `D016_V17.Grundlagen` | `∀ (v : Fin 4 → ℝ) (i : Fin 4), Teil.D016_V17.Gm.mulVecLin v i = 4 / 3 * v i - 1 / 3 * ∑ j, v j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gm_off` | `D016_V17.Grundlagen` | `∀ {i j : Fin 4}, i ≠ j → Teil.D016_V17.Gm i j = -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Gmval` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Gm i j = (if i = j then 4 / 3 else 0) - 1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Pm_mulVec` | `D016_V17.Grundlagen` | `∀ (v : Fin 4 → ℝ) (i : Fin 4), Teil.D016_V17.Pm.mulVec v i = v i - (∑ j, v j) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Pmval` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Pm i j = if i = j then 3 / 4 else -1 / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.X.eq_1` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.X i j = if j = i then 1 else 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Xval` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.X i j = if j = i then 1 else 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Y.eq_1` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Y i j = Teil.D016_V17.X i j - 1 / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Y_app` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Y i j = Teil.D016_V17.X i j - 1 / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.Yval` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), Teil.D016_V17.Y i j = if j = i then 3 / 4 else -1 / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.eucl_inner` | `D016_V17.Grundlagen` | `∀ (a b c d e f : ℝ), inner ℝ !₂[a, b, c] !₂[d, e, f] = a * d + b * e + c * f` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.exp_div` | `D016_V17.Grundlagen` | `∀ (f g : Fin 4 → ℝ) (s : ℝ), s ≠ 0 → (Teil.D016_V17.E fun k => f k / s * (g k / s)) = (Teil.D016_V17.E fun k => f k * g k) / s ^ 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.exp_div._simp_1_1` | `D016_V17.Grundlagen` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `Teil.D016_V17.exp_div._simp_1_2` | `D016_V17.Grundlagen` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `Teil.D016_V17.exp_div._simp_1_3` | `D016_V17.Grundlagen` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `Teil.D016_V17.exp_div._simp_1_4` | `D016_V17.Grundlagen` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `Teil.D016_V17.exp_div._simp_1_5` | `D016_V17.Grundlagen` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `Teil.D016_V17.exp_div._simp_1_6` | `D016_V17.Grundlagen` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.exp_div._simp_1_7` | `D016_V17.Grundlagen` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `Teil.D016_V17.finrank_Kontra` | `D016_V17.Grundlagen` | `Module.finrank ℝ ↥Teil.D016_V17.Kontra = 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.gram42` | `D016_V17.Grundlagen` | `∀ (i j : Fin 4), inner ℝ (Teil.D016_V17.u42 i) (Teil.D016_V17.u42 j) = Teil.D016_V17.Gm i j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.inner_real` | `D016_V17.Grundlagen` | `∀ (x y : ℝ), inner ℝ x y = x * y` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.mem_Kontra` | `D016_V17.Grundlagen` | `∀ (v : Fin 4 → ℝ), v ∈ Teil.D016_V17.Kontra ↔ ∑ j, v j = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.mulM_app` | `D016_V17.Grundlagen` | `∀ (M N : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4), (M * N) i j = ∑ k, M i k * N k j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.smulM_app` | `D016_V17.Grundlagen` | `∀ (r : ℝ) (M : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4), (r • M) i j = r * M i j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.sqrt13` | `D016_V17.Grundlagen` | `√(1 / 3) * √(1 / 3) = 1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.sqrt23` | `D016_V17.Grundlagen` | `√(2 / 3) * √(2 / 3) = 2 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.sumLm._proof_1` | `D016_V17.Grundlagen` | `∀ (v w : Fin 4 → ℝ), ∑ j, (v + w) j = ∑ x, v x + ∑ x, w x` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.sumLm._proof_2` | `D016_V17.Grundlagen` | `∀ (c : ℝ) (v : Fin 4 → ℝ), ∑ j, (c • v) j = (RingHom.id ℝ) c • ∑ j, v j` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.sumLm.eq_1` | `D016_V17.Grundlagen` | `Teil.D016_V17.sumLm = { toFun := fun v => ∑ j, v j, map_add' := Teil.D016_V17.sumLm._proof_1, map_smul' := Teil.D016_V17.sumLm._proof_2 }` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.sum_ite_const` | `D016_V17.Grundlagen` | `∀ (i : Fin 4) (a b : ℝ), (∑ j, if j = i then a else b) = a + 3 * b` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.u42._proof_1` | `D016_V17.Grundlagen` | `(1 + 1).AtLeastTwo` | propext |
+| `Teil.D016_V17.u42.eq_1` | `D016_V17.Grundlagen` | `∀ (i : Fin 4), Teil.D016_V17.u42 i = if i = 0 then !₂[√(2 / 3), 0, √(1 / 3)] else if i = 1 then !₂[0, √(2 / 3), -√(1 / 3)] else if i = 2 then !₂[-√(2 / 3), 0, √(1 / 3)] else !₂[0, -√(2 / 3), -√(1 / 3)]` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.u42_0` | `D016_V17.Grundlagen` | `Teil.D016_V17.u42 0 = !₂[√(2 / 3), 0, √(1 / 3)]` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.u42_1` | `D016_V17.Grundlagen` | `Teil.D016_V17.u42 1 = !₂[0, √(2 / 3), -√(1 / 3)]` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.u42_2` | `D016_V17.Grundlagen` | `Teil.D016_V17.u42 2 = !₂[-√(2 / 3), 0, √(1 / 3)]` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.u42_3` | `D016_V17.Grundlagen` | `Teil.D016_V17.u42 3 = !₂[0, -√(2 / 3), -√(1 / 3)]` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.usimpval` | `D016_V17.Grundlagen` | `∀ (i k : Fin 4), Teil.D016_V17.usimp i k = Teil.D016_V17.Y i k / √(3 / 16)` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.w42._proof_1` | `D016_V17.Grundlagen` | `NeZero (3 + 1)` | propext |
+| `Teil.D016_V17.w42.eq_1` | `D016_V17.Grundlagen` | `∀ (i : Fin 4), Teil.D016_V17.w42 i = if i = 0 then 1 else if i = 1 then -1 else 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.w42_eig` | `D016_V17.Grundlagen` | `Teil.D016_V17.Gm.mulVec Teil.D016_V17.w42 = (4 / 3) • Teil.D016_V17.w42` | propext, Classical.choice, Quot.sound |
+| `Teil.D016_V17.w42_neq0` | `D016_V17.Grundlagen` | `Teil.D016_V17.w42 ≠ 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C001` | `D069_V18.Detektor` | `∀ (m a b : ℝ), (Teil.D069_V18.cVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j) = 0 ∧ Teil.D069_V18.cVon (Teil.D069_V18.quadratSignal fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j) = (a ^ 2 - b ^ 2) / 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C007_widerlegt` | `D069_V18.Detektor` | `¬Teil.D069_V18.matrixZeilen * Teil.D069_V18.matrixZeilen.transpose = (4 / 3) • ((Matrix.diagonal fun x => 1) - (1 / 4) • Matrix.of fun x x_1 => 1)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C008` | `D069_V18.Detektor` | `(∀ (j : Fin 4), Teil.D069_V18.h j = Real.cos (2 * ↑↑j * Real.pi / 2)) ∧ (∀ (s t : ℝ), Teil.D069_V18.kurve s = Teil.D069_V18.kurve t → ∃ k, s = t + 2 * Real.pi * ↑k) ∧ ∀ (A B C : ℝ), (∀ (θ : ℝ), A * Real.cos θ + B * Real.sin θ + C * Real.cos (2 * θ) = 0) → A = 0 ∧ B = 0 ∧ C = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C011` | `D069_V18.Detektor` | `∀ (δy : Fin 4 → ℝ) (ε : ℝ), (∀ (j : Fin 4), \|δy j\| ≤ ε) → \|Teil.D069_V18.cVon δy\| ≤ ε ∧ (0 ≤ ε → ∃ δ', (∀ (j : Fin 4), \|δ' j\| ≤ ε) ∧ Teil.D069_V18.cVon δ' = ε)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C012` | `D069_V18.Detektor` | `∀ {Ω : Type} (δy : Ω → Fin 4 → ℝ) (er : (Ω → ℝ) → ℝ), (∀ (p q : Ω → ℝ), er (p + q) = er p + er q) → (∀ (s : ℝ) (p : Ω → ℝ), er (s • p) = s * er p) → Teil.D069_V18.varianz er (Teil.D069_V18.deltaCv δy) = (∑ j, ∑ k, Teil.D069_V18.h j * Teil.D069_V18.h k * Teil.D069_V18.kovMatrix er δy j k) / 16` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C013` | `D069_V18.Detektor` | `∀ {Ω : Type} (δy : Ω → Fin 4 → ℝ) (er : (Ω → ℝ) → ℝ), (∀ (p q : Ω → ℝ), er (p + q) = er p + er q) → (∀ (s : ℝ) (p : Ω → ℝ), er (s • p) = s * er p) → ∀ (σ : ℝ), (∀ (j k : Fin 4), Teil.D069_V18.kovMatrix er δy j k = if j = k then σ ^ 2 else 0) → Teil.D069_V18.varianz er (Teil.D069_V18.deltaCv δy) = σ ^ 2 / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C014` | `D069_V18.Detektor` | `∀ (y : Fin 4 → ℝ) (k : ℝ), (Teil.D069_V18.cVon fun j => y j + k) = Teil.D069_V18.cVon y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C015` | `D069_V18.Detektor` | `∀ (y : Fin 4 → ℝ), Teil.D069_V18.mVon (Teil.D069_V18.shiftOperator y) = Teil.D069_V18.mVon y ∧ Teil.D069_V18.aVon (Teil.D069_V18.shiftOperator y) = -Teil.D069_V18.bVon y ∧ Teil.D069_V18.bVon (Teil.D069_V18.shiftOperator y) = Teil.D069_V18.aVon y ∧ Teil.D069_V18.cVon (Teil.D069_V18.shiftOperator y) = -Teil.D069_V18.cVon y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C016` | `D069_V18.Detektor` | `∀ (y : Fin 4 → ℝ), ∃ y', Teil.D069_V18.werte y' = Teil.D069_V18.werte y ∧ Teil.D069_V18.cVon y' = -Teil.D069_V18.cVon y ∧ \|Teil.D069_V18.cVon y'\| = \|Teil.D069_V18.cVon y\|` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C016._proof_1_1` | `D069_V18.Detektor` | `∀ (k : Fin 4), ¬(↑k + 1) % 4 < 4 → False` | propext, Quot.sound |
+| `Teil.D069_V18.D069_C016._proof_1_2` | `D069_V18.Detektor` | `∀ (k : Fin 4), ¬((↑k + 1) % 4 + 3) % 4 = ↑k → False` | propext, Quot.sound |
+| `Teil.D069_V18.D069_C017` | `D069_V18.Detektor` | `Teil.D069_V18.shiftOperator Teil.D069_V18.f = Teil.D069_V18.g ∧ Teil.D069_V18.shiftOperator Teil.D069_V18.g = -Teil.D069_V18.f ∧ Teil.D069_V18.shiftOperator Teil.D069_V18.h = -Teil.D069_V18.h` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C018` | `D069_V18.Detektor` | `∀ (m a b : ℝ), (Teil.D069_V18.cVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j) = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C019` | `D069_V18.Detektor` | `∀ (m a b : ℝ), Teil.D069_V18.cVon (Teil.D069_V18.quadratSignal fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j) = (a ^ 2 - b ^ 2) / 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C020` | `D069_V18.Detektor` | `∃ y, Teil.D069_V18.cVon y = 0 ∧ Teil.D069_V18.cVon (Teil.D069_V18.quadratSignal y) ≠ 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C021_korrigiert` | `D069_V18.Detektor` | `Teil.D069_V18.cVon Teil.D069_V18.zweiteHarmonische = 1 ∧ (Teil.D069_V18.cVon fun j => 1 + Teil.D069_V18.f j) = 0 ∧ Teil.D069_V18.cVon (Teil.D069_V18.kubischeVerstaerkung fun j => 1 + Teil.D069_V18.f j) = 3 / 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C021_widerlegt` | `D069_V18.Detektor` | `¬(Teil.D069_V18.cVon Teil.D069_V18.zweiteHarmonische ≠ 0 ∧ Teil.D069_V18.cVon Teil.D069_V18.f = 0 ∧ Teil.D069_V18.cVon (Teil.D069_V18.kubischeVerstaerkung Teil.D069_V18.f) ≠ 0)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.deltaCv._proof_1` | `D069_V18.Detektor` | `NeZero (3 + 1)` | propext |
+| `Teil.D069_V18.deltaCv._proof_2` | `D069_V18.Detektor` | `(3 + 1).AtLeastTwo` | propext |
+| `Teil.D069_V18.deltaCv.eq_1` | `D069_V18.Detektor` | `∀ {Ω : Type} (δy : Ω → Fin 4 → ℝ) (ω : Ω), Teil.D069_V18.deltaCv δy ω = (δy ω 0 - δy ω 1 + δy ω 2 - δy ω 3) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.divSqrt3` | `D069_V18.Detektor` | `∀ (x y : ℝ), x / √3 * (y / √3) = x * y / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.erwartung_summe` | `D069_V18.Detektor` | `∀ {Ω : Type} (er : (Ω → ℝ) → ℝ), (∀ (p q : Ω → ℝ), er (p + q) = er p + er q) → (∀ (s : ℝ) (p : Ω → ℝ), er (s • p) = s * er p) → ∀ (s : Finset (Fin 4)) (u : Fin 4 → Ω → ℝ), er (∑ i ∈ s, u i) = ∑ i ∈ s, er (u i)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.gramEintrag` | `D069_V18.Detektor` | `∀ (j k : Fin 4), (Teil.D069_V18.matrixSpalten * Teil.D069_V18.matrixSpalten.transpose) j k = if j = k then 1 else -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.gramRHS3` | `D069_V18.Detektor` | `∀ (i j : Fin 3), ((4 / 3) • ((Matrix.diagonal fun x => 1) - (1 / 4) • Matrix.of fun x x_1 => 1)) i j = if i = j then 1 else -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.gramRHS4` | `D069_V18.Detektor` | `∀ (i j : Fin 4), ((4 / 3) • ((Matrix.diagonal fun x => 1) - (1 / 4) • Matrix.of fun x x_1 => 1)) i j = if i = j then 1 else -1 / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.gramSpaltenLesart` | `D069_V18.Detektor` | `Teil.D069_V18.matrixSpalten * Teil.D069_V18.matrixSpalten.transpose = (4 / 3) • ((Matrix.diagonal fun x => 1) - (1 / 4) • Matrix.of fun x x_1 => 1)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.kubischeVerstaerkung.eq_1` | `D069_V18.Detektor` | `∀ (v : Fin 4 → ℝ) (j : Fin 4), Teil.D069_V18.kubischeVerstaerkung v j = v j ^ 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.kurve.eq_1` | `D069_V18.Detektor` | `∀ (θ : ℝ), Teil.D069_V18.kurve θ = (Real.cos θ, Real.sin θ, Real.cos (2 * θ))` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.matrixSpalten_0` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.matrixSpalten j 0 = √2 * Teil.D069_V18.f j / √3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.matrixSpalten_1` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.matrixSpalten j 1 = √2 * Teil.D069_V18.g j / √3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.matrixSpalten_2` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.matrixSpalten j 2 = Teil.D069_V18.h j / √3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.matrixZeilen._proof_1` | `D069_V18.Detektor` | `(2 + 1).AtLeastTwo` | propext |
+| `Teil.D069_V18.matrixZeilen_0` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.matrixZeilen 0 j = √2 * Teil.D069_V18.f j / √3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.matrixZeilen_1` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.matrixZeilen 1 j = √2 * Teil.D069_V18.g j / √3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.matrixZeilen_2` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.matrixZeilen 2 j = Teil.D069_V18.h j / √3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.quadratSignal.eq_1` | `D069_V18.Detektor` | `∀ (v : Fin 4 → ℝ) (j : Fin 4), Teil.D069_V18.quadratSignal v j = v j ^ 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.quadratSqrt23` | `D069_V18.Detektor` | `∀ (x y : ℝ), √2 * x / √3 * (√2 * y / √3) = 2 * (x * y) / 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.rotEins._proof_1` | `D069_V18.Detektor` | `∀ (j : Fin 4), ¬(↑j + 3) % 4 < 4 → False` | propext, Quot.sound |
+| `Teil.D069_V18.rotEins._proof_2` | `D069_V18.Detektor` | `∀ (j : Fin 4), (↑j + 3) % 4 < 4` | propext, Quot.sound |
+| `Teil.D069_V18.rotEins.eq_1` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.rotEins j = ⟨(↑j + 3) % 4, ⋯⟩` | propext, Quot.sound |
+| `Teil.D069_V18.shiftOperator.eq_1` | `D069_V18.Detektor` | `∀ (v : Fin 4 → ℝ) (j : Fin 4), Teil.D069_V18.shiftOperator v j = v (Teil.D069_V18.rotEins j)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.shift_wert_0` | `D069_V18.Detektor` | `∀ (v : Fin 4 → ℝ), Teil.D069_V18.shiftOperator v 0 = v 3` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.shift_wert_1` | `D069_V18.Detektor` | `∀ (v : Fin 4 → ℝ), Teil.D069_V18.shiftOperator v 1 = v 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.shift_wert_2` | `D069_V18.Detektor` | `∀ (v : Fin 4 → ℝ), Teil.D069_V18.shiftOperator v 2 = v 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.shift_wert_3` | `D069_V18.Detektor` | `∀ (v : Fin 4 → ℝ), Teil.D069_V18.shiftOperator v 3 = v 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.summeDiagonal` | `D069_V18.Detektor` | `∀ (v : Fin 4 → Fin 4 → ℝ), (∑ j, ∑ k, if j = k then v j k else 0) = ∑ j, v j j` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.summe_apply_allg` | `D069_V18.Detektor` | `∀ {Ω : Type} (G : Fin 4 → Ω → ℝ) (ω : Ω), (∑ j, G j) ω = ∑ j, G j ω` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.varianz.eq_1` | `D069_V18.Detektor` | `∀ {Ω : Type} (er : (Ω → ℝ) → ℝ) (X : Ω → ℝ), Teil.D069_V18.varianz er X = er (Teil.D069_V18.zentriert er X ^ 2)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.verschiebungVier` | `D069_V18.Detektor` | `∀ (y : Fin 4 → ℝ), Teil.D069_V18.shiftOperator (Teil.D069_V18.shiftOperator (Teil.D069_V18.shiftOperator (Teil.D069_V18.shiftOperator y))) = y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.zeilenVektor._proof_1` | `D069_V18.Detektor` | `(1 + 1).AtLeastTwo` | propext |
+| `Teil.D069_V18.zentriert.eq_1` | `D069_V18.Detektor` | `∀ {Ω : Type} (er : (Ω → ℝ) → ℝ) (X : Ω → ℝ) (ω : Ω), Teil.D069_V18.zentriert er X ω = X ω - er X` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.zweiteHarmonische.eq_1` | `D069_V18.Detektor` | `∀ (j : Fin 4), Teil.D069_V18.zweiteHarmonische j = Real.cos (2 * ↑↑j * Real.pi / 2)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.zweiteHarmonische_wert_0` | `D069_V18.Detektor` | `Teil.D069_V18.zweiteHarmonische 0 = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.zweiteHarmonische_wert_1` | `D069_V18.Detektor` | `Teil.D069_V18.zweiteHarmonische 1 = -1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.zweiteHarmonische_wert_2` | `D069_V18.Detektor` | `Teil.D069_V18.zweiteHarmonische 2 = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.zweiteHarmonische_wert_3` | `D069_V18.Detektor` | `Teil.D069_V18.zweiteHarmonische 3 = -1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C002` | `D069_V18.Grundlagen` | `(∀ (j : Fin 4), Teil.D069_V18.f j = Real.cos (↑↑j * Real.pi / 2)) ∧ (∀ (j : Fin 4), Teil.D069_V18.g j = Real.sin (↑↑j * Real.pi / 2)) ∧ (∀ (j : Fin 4), Teil.D069_V18.h j = (-1) ^ ↑j) ∧ Teil.D069_V18.f = ![1, 0, -1, 0] ∧ Teil.D069_V18.g = ![0, 1, 0, -1] ∧ Teil.D069_V18.h = ![1, -1, 1, -1]` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C003` | `D069_V18.Grundlagen` | `∀ (j : Fin 4), Teil.D069_V18.h j = Teil.D069_V18.f j ^ 2 - Teil.D069_V18.g j ^ 2 ∧ Teil.D069_V18.f j * Teil.D069_V18.g j = 0 ∧ Teil.D069_V18.f j ^ 2 + Teil.D069_V18.g j ^ 2 = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C004` | `D069_V18.Grundlagen` | `∀ (x y : Fin 4 → ℝ), Teil.D069_V18.skalar x y = (x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C005` | `D069_V18.Grundlagen` | `Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.f = 0 ∧ Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.g = 0 ∧ Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.h = 0 ∧ Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.g = 0 ∧ Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.h = 0 ∧ Teil.D069_V18.skalar Teil.D069_V18.g Teil.D069_V18.h = 0 ∧ Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.eins = 1 ∧ Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.f = 1 / 2 ∧ Teil.D069_V18.skalar Teil.D069_V18.g Teil.D069_V18.g = 1 / 2 ∧ Teil.D069_V18.skalar Teil.D069_V18.h Teil.D069_V18.h = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C006` | `D069_V18.Grundlagen` | `LinearIndependent ℝ Teil.D069_V18.basisFamilie ∧ Submodule.span ℝ (Set.range Teil.D069_V18.basisFamilie) = ⊤` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C009` | `D069_V18.Grundlagen` | `∀ (y : Fin 4 → ℝ), (y = fun j => Teil.D069_V18.mVon y + Teil.D069_V18.aVon y * Teil.D069_V18.f j + Teil.D069_V18.bVon y * Teil.D069_V18.g j + Teil.D069_V18.cVon y * Teil.D069_V18.h j) ∧ ∀ (m a b c : ℝ), (y = fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) → m = Teil.D069_V18.mVon y ∧ a = Teil.D069_V18.aVon y ∧ b = Teil.D069_V18.bVon y ∧ c = Teil.D069_V18.cVon y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.D069_C010` | `D069_V18.Grundlagen` | `∀ (y : Fin 4 → ℝ), Teil.D069_V18.cVon y = 0 ↔ ∃ m a b, y = fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.aVon.eq_1` | `D069_V18.Grundlagen` | `∀ (y : Fin 4 → ℝ), Teil.D069_V18.aVon y = (y 0 - y 2) / 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.aVonSchar` | `D069_V18.Grundlagen` | `∀ (m a b c : ℝ), (Teil.D069_V18.aVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = a` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.aVon_add` | `D069_V18.Grundlagen` | `∀ (x y : Fin 4 → ℝ), Teil.D069_V18.aVon (x + y) = Teil.D069_V18.aVon x + Teil.D069_V18.aVon y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.aVon_smul` | `D069_V18.Grundlagen` | `∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.aVon (s • x) = s * Teil.D069_V18.aVon x` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.bVon.eq_1` | `D069_V18.Grundlagen` | `∀ (y : Fin 4 → ℝ), Teil.D069_V18.bVon y = (y 1 - y 3) / 2` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.bVonSchar` | `D069_V18.Grundlagen` | `∀ (m a b c : ℝ), (Teil.D069_V18.bVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = b` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.bVon_add` | `D069_V18.Grundlagen` | `∀ (x y : Fin 4 → ℝ), Teil.D069_V18.bVon (x + y) = Teil.D069_V18.bVon x + Teil.D069_V18.bVon y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.bVon_smul` | `D069_V18.Grundlagen` | `∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.bVon (s • x) = s * Teil.D069_V18.bVon x` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.basisFamilie.eq_1` | `D069_V18.Grundlagen` | `Teil.D069_V18.basisFamilie = ![Teil.D069_V18.eins, Teil.D069_V18.f, Teil.D069_V18.g, Teil.D069_V18.h]` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.cVon.eq_1` | `D069_V18.Grundlagen` | `∀ (y : Fin 4 → ℝ), Teil.D069_V18.cVon y = (y 0 - y 1 + y 2 - y 3) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.cVonSchar` | `D069_V18.Grundlagen` | `∀ (m a b c : ℝ), (Teil.D069_V18.cVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = c` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.cVon_add` | `D069_V18.Grundlagen` | `∀ (x y : Fin 4 → ℝ), Teil.D069_V18.cVon (x + y) = Teil.D069_V18.cVon x + Teil.D069_V18.cVon y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.cVon_smul` | `D069_V18.Grundlagen` | `∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.cVon (s • x) = s * Teil.D069_V18.cVon x` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.eins.eq_1` | `D069_V18.Grundlagen` | `∀ (x : Fin 4), Teil.D069_V18.eins x = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.f._proof_1` | `D069_V18.Grundlagen` | `(1 + 1).AtLeastTwo` | propext |
+| `Teil.D069_V18.f.eq_1` | `D069_V18.Grundlagen` | `∀ (j : Fin 4), Teil.D069_V18.f j = Real.cos (↑↑j * Real.pi / 2)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.f_wert_0` | `D069_V18.Grundlagen` | `Teil.D069_V18.f 0 = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.f_wert_1` | `D069_V18.Grundlagen` | `Teil.D069_V18.f 1 = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.f_wert_2` | `D069_V18.Grundlagen` | `Teil.D069_V18.f 2 = -1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.f_wert_3` | `D069_V18.Grundlagen` | `Teil.D069_V18.f 3 = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.g.eq_1` | `D069_V18.Grundlagen` | `∀ (j : Fin 4), Teil.D069_V18.g j = Real.sin (↑↑j * Real.pi / 2)` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.g_wert_0` | `D069_V18.Grundlagen` | `Teil.D069_V18.g 0 = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.g_wert_1` | `D069_V18.Grundlagen` | `Teil.D069_V18.g 1 = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.g_wert_2` | `D069_V18.Grundlagen` | `Teil.D069_V18.g 2 = 0` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.g_wert_3` | `D069_V18.Grundlagen` | `Teil.D069_V18.g 3 = -1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.h.eq_1` | `D069_V18.Grundlagen` | `∀ (j : Fin 4), Teil.D069_V18.h j = (-1) ^ ↑j` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.h_wert_0` | `D069_V18.Grundlagen` | `Teil.D069_V18.h 0 = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.h_wert_1` | `D069_V18.Grundlagen` | `Teil.D069_V18.h 1 = -1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.h_wert_2` | `D069_V18.Grundlagen` | `Teil.D069_V18.h 2 = 1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.h_wert_3` | `D069_V18.Grundlagen` | `Teil.D069_V18.h 3 = -1` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.mVon._proof_1` | `D069_V18.Grundlagen` | `NeZero (3 + 1)` | propext |
+| `Teil.D069_V18.mVon.eq_1` | `D069_V18.Grundlagen` | `∀ (y : Fin 4 → ℝ), Teil.D069_V18.mVon y = (y 0 + y 1 + y 2 + y 3) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.mVonSchar` | `D069_V18.Grundlagen` | `∀ (m a b c : ℝ), (Teil.D069_V18.mVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = m` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.mVon_add` | `D069_V18.Grundlagen` | `∀ (x y : Fin 4 → ℝ), Teil.D069_V18.mVon (x + y) = Teil.D069_V18.mVon x + Teil.D069_V18.mVon y` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.mVon_smul` | `D069_V18.Grundlagen` | `∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.mVon (s • x) = s * Teil.D069_V18.mVon x` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.skalar._proof_1` | `D069_V18.Grundlagen` | `(3 + 1).AtLeastTwo` | propext |
+| `Teil.D069_V18.skalar.eq_1` | `D069_V18.Grundlagen` | `∀ (x y : Fin 4 → ℝ), Teil.D069_V18.skalar x y = (∑ j, x j * y j) / 4` | propext, Classical.choice, Quot.sound |
+| `Teil.D069_V18.zerlegungLabel` | `D069_V18.Grundlagen` | `∀ (y : Fin 4 → ℝ) (j : Fin 4), y j = Teil.D069_V18.mVon y + Teil.D069_V18.aVon y * Teil.D069_V18.f j + Teil.D069_V18.bVon y * Teil.D069_V18.g j + Teil.D069_V18.cVon y * Teil.D069_V18.h j` | propext, Classical.choice, Quot.sound |
 
 ## SSZ-TransportErg – SSZ-Ergänzung: Transport (PPN-Beta, Sagnac-Formalisierung, Kovarianz-Nein, Kink, Unterbestimmung); vier der fünf Dateien sind KORREKTURBEDÜRFTIG und werden nur ausgenommen geführt
 

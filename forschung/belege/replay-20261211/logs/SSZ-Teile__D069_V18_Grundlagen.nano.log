@@ -1,0 +1,253 @@
+theorem Teil.D069_V18.D069_C002 :
+  And
+    (forall (j : Fin (OfNat.ofNat 4)),
+    Eq (Teil.D069_V18.f j) (Real.cos (HDiv.hDiv (HMul.hMul (Nat.cast (Fin.val j)) Real.pi) (OfNat.ofNat 2))))
+    (And
+      (forall (j : Fin (OfNat.ofNat 4)),
+      Eq (Teil.D069_V18.g j) (Real.sin (HDiv.hDiv (HMul.hMul (Nat.cast (Fin.val j)) Real.pi) (OfNat.ofNat 2))))
+      (And (forall (j : Fin (OfNat.ofNat 4)), Eq (Teil.D069_V18.h j) (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (Fin.val j)))
+        (And
+          (Eq Teil.D069_V18.f
+            (Matrix.vecCons (OfNat.ofNat 1)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+          (And
+            (Eq Teil.D069_V18.g
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1)
+                  (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty)))))
+            (Eq Teil.D069_V18.h
+              (Matrix.vecCons (OfNat.ofNat 1)
+                (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+                  (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))))))))) :=
+  _
+
+theorem Teil.D069_V18.D069_C003 (j : Fin (OfNat.ofNat 4)) :
+  And
+    (Eq (Teil.D069_V18.h j)
+      (HSub.hSub (HPow.hPow (Teil.D069_V18.f j) (OfNat.ofNat 2)) (HPow.hPow (Teil.D069_V18.g j) (OfNat.ofNat 2))))
+    (And (Eq (HMul.hMul (Teil.D069_V18.f j) (Teil.D069_V18.g j)) (OfNat.ofNat 0))
+      (Eq (HAdd.hAdd (HPow.hPow (Teil.D069_V18.f j) (OfNat.ofNat 2)) (HPow.hPow (Teil.D069_V18.g j) (OfNat.ofNat 2)))
+        (OfNat.ofNat 1))) :=
+  _
+
+theorem Teil.D069_V18.D069_C004 (x y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.skalar x y)
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HMul.hMul (x (OfNat.ofNat 0)) (y (OfNat.ofNat 0)))
+            (HMul.hMul (x (OfNat.ofNat 1)) (y (OfNat.ofNat 1)))) (HMul.hMul (x (OfNat.ofNat 2)) (y (OfNat.ofNat 2))))
+        (HMul.hMul (x (OfNat.ofNat 3)) (y (OfNat.ofNat 3)))) (OfNat.ofNat 4)) :=
+  _
+
+theorem Teil.D069_V18.D069_C005 :
+  And (Eq (Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.f) (OfNat.ofNat 0))
+    (And (Eq (Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.g) (OfNat.ofNat 0))
+      (And (Eq (Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.h) (OfNat.ofNat 0))
+        (And (Eq (Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.g) (OfNat.ofNat 0))
+          (And (Eq (Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.h) (OfNat.ofNat 0))
+            (And (Eq (Teil.D069_V18.skalar Teil.D069_V18.g Teil.D069_V18.h) (OfNat.ofNat 0))
+              (And (Eq (Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.eins) (OfNat.ofNat 1))
+                (And
+                  (Eq (Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.f)
+                    (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+                  (And
+                    (Eq (Teil.D069_V18.skalar Teil.D069_V18.g Teil.D069_V18.g)
+                      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+                    (Eq (Teil.D069_V18.skalar Teil.D069_V18.h Teil.D069_V18.h) (OfNat.ofNat 1)))))))))) :=
+  _
+
+theorem Teil.D069_V18.D069_C006 :
+  And (LinearIndependent Real Teil.D069_V18.basisFamilie)
+    (Eq (Submodule.span Real (Set.range Teil.D069_V18.basisFamilie)) Top.top) :=
+  _
+
+theorem Teil.D069_V18.D069_C009 (y : Fin (OfNat.ofNat 4) → Real) :
+  And
+    (Eq y
+      (fun (j : Fin (OfNat.ofNat 4)) =>
+      HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (Teil.D069_V18.mVon y) (HMul.hMul (Teil.D069_V18.aVon y) (Teil.D069_V18.f j)))
+          (HMul.hMul (Teil.D069_V18.bVon y) (Teil.D069_V18.g j)))
+        (HMul.hMul (Teil.D069_V18.cVon y) (Teil.D069_V18.h j))))
+    (forall (m a b c : Real),
+    Eq y
+        (fun (j : Fin (OfNat.ofNat 4)) =>
+        HAdd.hAdd (HAdd.hAdd (HAdd.hAdd m (HMul.hMul a (Teil.D069_V18.f j))) (HMul.hMul b (Teil.D069_V18.g j)))
+          (HMul.hMul c (Teil.D069_V18.h j))) →
+    And (Eq m (Teil.D069_V18.mVon y))
+      (And (Eq a (Teil.D069_V18.aVon y)) (And (Eq b (Teil.D069_V18.bVon y)) (Eq c (Teil.D069_V18.cVon y))))) :=
+  _
+
+theorem Teil.D069_V18.D069_C010 (y : Fin (OfNat.ofNat 4) → Real) :
+  Iff (Eq (Teil.D069_V18.cVon y) (OfNat.ofNat 0))
+    (Exists
+      (fun (m : Real) =>
+      Exists
+        (fun (a : Real) =>
+        Exists
+          (fun (b : Real) =>
+          Eq y
+            (fun (j : Fin (OfNat.ofNat 4)) =>
+            HAdd.hAdd (HAdd.hAdd m (HMul.hMul a (Teil.D069_V18.f j))) (HMul.hMul b (Teil.D069_V18.g j))))))) :=
+  _
+
+theorem Teil.D069_V18.aVon.eq_1 (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.aVon y) (HDiv.hDiv (HSub.hSub (y (OfNat.ofNat 0)) (y (OfNat.ofNat 2))) (OfNat.ofNat 2)) :=
+  _
+
+theorem Teil.D069_V18.aVonSchar (m a b c : Real) :
+  Eq
+    (Teil.D069_V18.aVon
+      (fun (j : Fin (OfNat.ofNat 4)) =>
+      HAdd.hAdd (HAdd.hAdd (HAdd.hAdd m (HMul.hMul a (Teil.D069_V18.f j))) (HMul.hMul b (Teil.D069_V18.g j)))
+        (HMul.hMul c (Teil.D069_V18.h j)))) a :=
+  _
+
+theorem Teil.D069_V18.aVon_add (x y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.aVon (HAdd.hAdd x y)) (HAdd.hAdd (Teil.D069_V18.aVon x) (Teil.D069_V18.aVon y)) :=
+  _
+
+theorem Teil.D069_V18.aVon_smul (s : Real) (x : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.aVon (HSMul.hSMul s x)) (HMul.hMul s (Teil.D069_V18.aVon x)) :=
+  _
+
+theorem Teil.D069_V18.bVon.eq_1 (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.bVon y) (HDiv.hDiv (HSub.hSub (y (OfNat.ofNat 1)) (y (OfNat.ofNat 3))) (OfNat.ofNat 2)) :=
+  _
+
+theorem Teil.D069_V18.bVonSchar (m a b c : Real) :
+  Eq
+    (Teil.D069_V18.bVon
+      (fun (j : Fin (OfNat.ofNat 4)) =>
+      HAdd.hAdd (HAdd.hAdd (HAdd.hAdd m (HMul.hMul a (Teil.D069_V18.f j))) (HMul.hMul b (Teil.D069_V18.g j)))
+        (HMul.hMul c (Teil.D069_V18.h j)))) b :=
+  _
+
+theorem Teil.D069_V18.bVon_add (x y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.bVon (HAdd.hAdd x y)) (HAdd.hAdd (Teil.D069_V18.bVon x) (Teil.D069_V18.bVon y)) :=
+  _
+
+theorem Teil.D069_V18.bVon_smul (s : Real) (x : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.bVon (HSMul.hSMul s x)) (HMul.hMul s (Teil.D069_V18.bVon x)) :=
+  _
+
+theorem Teil.D069_V18.basisFamilie.eq_1 :
+  Eq Teil.D069_V18.basisFamilie
+    (Matrix.vecCons Teil.D069_V18.eins
+      (Matrix.vecCons Teil.D069_V18.f
+        (Matrix.vecCons Teil.D069_V18.g (Matrix.vecCons Teil.D069_V18.h Matrix.vecEmpty)))) :=
+  _
+
+theorem Teil.D069_V18.cVon.eq_1 (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.cVon y)
+    (HDiv.hDiv
+      (HSub.hSub (HAdd.hAdd (HSub.hSub (y (OfNat.ofNat 0)) (y (OfNat.ofNat 1))) (y (OfNat.ofNat 2)))
+        (y (OfNat.ofNat 3))) (OfNat.ofNat 4)) :=
+  _
+
+theorem Teil.D069_V18.cVonSchar (m a b c : Real) :
+  Eq
+    (Teil.D069_V18.cVon
+      (fun (j : Fin (OfNat.ofNat 4)) =>
+      HAdd.hAdd (HAdd.hAdd (HAdd.hAdd m (HMul.hMul a (Teil.D069_V18.f j))) (HMul.hMul b (Teil.D069_V18.g j)))
+        (HMul.hMul c (Teil.D069_V18.h j)))) c :=
+  _
+
+theorem Teil.D069_V18.cVon_add (x y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.cVon (HAdd.hAdd x y)) (HAdd.hAdd (Teil.D069_V18.cVon x) (Teil.D069_V18.cVon y)) :=
+  _
+
+theorem Teil.D069_V18.cVon_smul (s : Real) (x : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.cVon (HSMul.hSMul s x)) (HMul.hMul s (Teil.D069_V18.cVon x)) :=
+  _
+
+theorem Teil.D069_V18.eins.eq_1 (x._@.D069_V18.Grundlagen.2280790053._hygCtx._hyg.10 : Fin (OfNat.ofNat 4)) :
+  Eq (Teil.D069_V18.eins x._@.D069_V18.Grundlagen.2280790053._hygCtx._hyg.10) (OfNat.ofNat 1) :=
+  _
+
+theorem Teil.D069_V18.f._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem Teil.D069_V18.f.eq_1 (j : Fin (OfNat.ofNat 4)) :
+  Eq (Teil.D069_V18.f j) (Real.cos (HDiv.hDiv (HMul.hMul (Nat.cast (Fin.val j)) Real.pi) (OfNat.ofNat 2))) :=
+  _
+
+theorem Teil.D069_V18.f_wert_0 : Eq (Teil.D069_V18.f (OfNat.ofNat 0)) (OfNat.ofNat 1) := _
+
+theorem Teil.D069_V18.f_wert_1 : Eq (Teil.D069_V18.f (OfNat.ofNat 1)) (OfNat.ofNat 0) := _
+
+theorem Teil.D069_V18.f_wert_2 : Eq (Teil.D069_V18.f (OfNat.ofNat 2)) (Neg.neg (OfNat.ofNat 1)) := _
+
+theorem Teil.D069_V18.f_wert_3 : Eq (Teil.D069_V18.f (OfNat.ofNat 3)) (OfNat.ofNat 0) := _
+
+theorem Teil.D069_V18.g.eq_1 (j : Fin (OfNat.ofNat 4)) :
+  Eq (Teil.D069_V18.g j) (Real.sin (HDiv.hDiv (HMul.hMul (Nat.cast (Fin.val j)) Real.pi) (OfNat.ofNat 2))) :=
+  _
+
+theorem Teil.D069_V18.g_wert_0 : Eq (Teil.D069_V18.g (OfNat.ofNat 0)) (OfNat.ofNat 0) := _
+
+theorem Teil.D069_V18.g_wert_1 : Eq (Teil.D069_V18.g (OfNat.ofNat 1)) (OfNat.ofNat 1) := _
+
+theorem Teil.D069_V18.g_wert_2 : Eq (Teil.D069_V18.g (OfNat.ofNat 2)) (OfNat.ofNat 0) := _
+
+theorem Teil.D069_V18.g_wert_3 : Eq (Teil.D069_V18.g (OfNat.ofNat 3)) (Neg.neg (OfNat.ofNat 1)) := _
+
+theorem Teil.D069_V18.h.eq_1 (j : Fin (OfNat.ofNat 4)) :
+  Eq (Teil.D069_V18.h j) (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (Fin.val j)) :=
+  _
+
+theorem Teil.D069_V18.h_wert_0 : Eq (Teil.D069_V18.h (OfNat.ofNat 0)) (OfNat.ofNat 1) := _
+
+theorem Teil.D069_V18.h_wert_1 : Eq (Teil.D069_V18.h (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1)) := _
+
+theorem Teil.D069_V18.h_wert_2 : Eq (Teil.D069_V18.h (OfNat.ofNat 2)) (OfNat.ofNat 1) := _
+
+theorem Teil.D069_V18.h_wert_3 : Eq (Teil.D069_V18.h (OfNat.ofNat 3)) (Neg.neg (OfNat.ofNat 1)) := _
+
+theorem Teil.D069_V18.mVon._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem Teil.D069_V18.mVon.eq_1 (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.mVon y)
+    (HDiv.hDiv
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (y (OfNat.ofNat 0)) (y (OfNat.ofNat 1))) (y (OfNat.ofNat 2)))
+        (y (OfNat.ofNat 3))) (OfNat.ofNat 4)) :=
+  _
+
+theorem Teil.D069_V18.mVonSchar (m a b c : Real) :
+  Eq
+    (Teil.D069_V18.mVon
+      (fun (j : Fin (OfNat.ofNat 4)) =>
+      HAdd.hAdd (HAdd.hAdd (HAdd.hAdd m (HMul.hMul a (Teil.D069_V18.f j))) (HMul.hMul b (Teil.D069_V18.g j)))
+        (HMul.hMul c (Teil.D069_V18.h j)))) m :=
+  _
+
+theorem Teil.D069_V18.mVon_add (x y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.mVon (HAdd.hAdd x y)) (HAdd.hAdd (Teil.D069_V18.mVon x) (Teil.D069_V18.mVon y)) :=
+  _
+
+theorem Teil.D069_V18.mVon_smul (s : Real) (x : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.mVon (HSMul.hSMul s x)) (HMul.hMul s (Teil.D069_V18.mVon x)) :=
+  _
+
+theorem Teil.D069_V18.skalar._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem Teil.D069_V18.skalar.eq_1 (x y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Teil.D069_V18.skalar x y)
+    (HDiv.hDiv (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 4)) => HMul.hMul (x j) (y j))) (OfNat.ofNat 4)) :=
+  _
+
+theorem Teil.D069_V18.zerlegungLabel (y : Fin (OfNat.ofNat 4) → Real) (j : Fin (OfNat.ofNat 4)) :
+  Eq (y j)
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (Teil.D069_V18.mVon y) (HMul.hMul (Teil.D069_V18.aVon y) (Teil.D069_V18.f j)))
+        (HMul.hMul (Teil.D069_V18.bVon y) (Teil.D069_V18.g j)))
+      (HMul.hMul (Teil.D069_V18.cVon y) (Teil.D069_V18.h j))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

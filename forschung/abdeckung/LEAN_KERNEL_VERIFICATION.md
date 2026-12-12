@@ -1,9 +1,9 @@
 # Kernel-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-12T14:19:49Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
+Stand des strikten Replays: 2026-12-12T15:57:36Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
 Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokollen; Maschinenfassung [LEAN_KERNEL_VERIFICATION.json](LEAN_KERNEL_VERIFICATION.json).
 
-**4293 Einträge im Typprotokoll (4077 verschiedene Namen): 4293 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
+**4462 Einträge im Typprotokoll (4246 verschiedene Namen): 4462 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
 
 | Gruppe | Module | gezählt | Theoreme (Quittung) | Typprotokoll | davon LEAN_OK |
 |---|---:|---:|---:|---:|---:|
@@ -31,6 +31,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 | SSZ-ProfilQNM | 12 | 8 | 80 | 80 | 80 |
 | SSZ-Pruefquellen | 2 | 2 | 0 | 0 | 0 |
 | SSZ-RadialP0 | 13 | 2 | 58 | 58 | 58 |
+| SSZ-Teile | 3 | 3 | 169 | 169 | 169 |
 | SSZ-TransportErg | 5 | 1 | 27 | 27 | 27 |
 | SSZ-TransportFehler | 4 | 2 | 3 | 3 | 3 |
 | SSZ-TraversalKernel | 1 | 0 | 12 | 12 | 12 |

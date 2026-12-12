@@ -1,8 +1,8 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-12T14:19:49Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-12T15:57:36Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**4293 Deklarationen: 3467 NANODA_OK, 811 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 15 nicht geprüft (Basismodule).** Die Quittung zählt 4062 mit Nanoda nachgerechnete und 216 private Sätze.
+**4462 Deklarationen: 3636 NANODA_OK, 811 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 15 nicht geprüft (Basismodule).** Die Quittung zählt 4231 mit Nanoda nachgerechnete und 216 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
@@ -30,6 +30,7 @@ Stand des strikten Replays: 2026-12-12T14:19:49Z, Beleg `belege/replay-20261211`
 | SSZ-ProfilQNM | 80 | 62 | 18 | 0 | 1 |
 | SSZ-Pruefquellen | 0 | 0 | 0 | 0 | 0 |
 | SSZ-RadialP0 | 58 | 3 | 55 | 0 | 22 |
+| SSZ-Teile | 169 | 169 | 0 | 0 | 0 |
 | SSZ-TransportErg | 27 | 27 | 0 | 0 | 0 |
 | SSZ-TransportFehler | 3 | 3 | 0 | 0 | 0 |
 | SSZ-TraversalKernel | 12 | 0 | 12 | 0 | 2 |

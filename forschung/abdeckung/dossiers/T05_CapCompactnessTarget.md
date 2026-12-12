@@ -76,9 +76,9 @@ Alle Definitionen bis zu den Mathlib-Objekten. Pfade relativ zu
 | `Parameters` | `m, lam, b, G, ell : ℝ` mit `0 < m, 0 < lam, lam < m², 0 < b, 0 < G, 0 < ell` | SSZAnalyticTargets.lean:48–59 |
 | `Space` | `abbrev Space := Fin 3 → ℝ` (Koordinaten-ℝ³, Produkt-Lebesgue-`volume`) | SSZAnalyticTargets.lean:16 |
 | `WeakGradient f grad` | schwache Ableitung getestet gegen `ContDiff ℝ ⊤`-Testfunktionen mit kompaktem Träger | SSZAnalyticTargets.lean:20–24 |
-| `RealProfile` | `f`-Komponente: Funktion + 3 Felder + `MemLp · 2 volume` ×4 + `WeakGradient` | SSZAnalyticTargets.lean:27–33 |
-| `MatterProfile` | Real/Imaginärteil je `RealProfile` (komplexes H¹-Feld) | SSZAnalyticTargets.lean:36–38 |
-| `SegmentProfile` | Feld `y`: `MemLp y 6 volume`, 3 Gradienten in L², `WeakGradient` | SSZAnalyticTargets.lean:41–47 |
+| `RealProfile` | `f`-Komponente: Funktion + 3 Felder + `MemLp · 2 volume` ×4 + `WeakGradient` | SSZAnalyticTargets.lean:27–32 |
+| `MatterProfile` | Real/Imaginärteil je `RealProfile` (komplexes H¹-Feld) | SSZAnalyticTargets.lean:35–37 |
+| `SegmentProfile` | Feld `y`: `MemLp y 6 volume`, 3 Gradienten in L², `WeakGradient` | SSZAnalyticTargets.lean:41–46 |
 | `mstar p` | `√(m² − lam)` > 0 | SSZAnalyticTargets.lean:61 |
 | `saturatingPotential m2 lam b u` | `m2·u + (lam/b)·log(1 + b·u)` | SSZPotential.lean:10–11 |
 | `potential p u` | `saturatingPotential (m²−lam) lam b u`; Schranken `(m* )²·u ≤ P(u) ≤ m²·u` für `u ≥ 0` | SSZAnalyticTargets.lean:63–64; SSZPotential.lean:16–37 |
@@ -104,11 +104,11 @@ Alle Definitionen bis zu den Mathlib-Objekten. Pfade relativ zu
 | `fieldDistanceSq y z a` | `∫ Σᵢ (y.grad i(·+a) − z.grad i)²` (nur Gradienten, kein y-Wert!) | SSZAnalyticTargets.lean:180–181 |
 | `capFunctional`-Schranke | `mstar p · e^{−cap} · Q + matterT + W2 ≤ E(u)` für alle `u ∈ CapDomain` | SSZEnergyBridges.lean:162–171 (`capped_functional_lower`) |
 
-Nicht Teil von T05 (aber Schwesterziel T07): `fieldDistanceFourth` (Zeile 183) und
+Nicht Teil von T05 (aber Schwesterziel T08): `fieldDistanceFourth` (Zeile 183) und
 `FieldUniformConvergence` (Zeile 188–191) treten nur im
 `QuarticCompactnessTarget` auf.
 
-Zur Admissibilität im Detail: `GravityAdmissible p f y` verlangt fünf
+Zur Admissibilität im Detail: `GravityAdmissible p f y` verlangt sechs
 Integrabilitätszertifikate (`density f`, `matterGradientSq f`,
 `potential p ∘ density f`, `exp(−4y)·density f`, `exp(−2y)·potential ∘ density`,
 `fieldGradientSq y` — sechs insgesamt, aufgeteilt auf `FlatAdmissible` und den
@@ -181,16 +181,16 @@ Last liegt in der Existenz von `u` und `shift`.
 **Beobachtungen zur Stärke/Schiefe der Formulierung.**
 
 1. `fieldDistanceSq` kontrolliert **nur die Gradienten** von `y`, nicht `y`
-   selbst. T05 fordert keine Wertekonvergenz des Feldes (anders als T07, das
+   selbst. T05 fordert keine Wertekonvergenz des Feldes (anders als T08, das
    zusätzlich `FieldUniformConvergence` verlangt). Im Cap-Modell ist das
    unschädlich (dort ist `e^y ∈ [e^{−cap}, 1]` beschränkt), aber es zeigt:
    die Aussage ist schwächer als volle Feldkonvergenz; als Schwäche des
    Ziels, nicht als Überstrenge.
-2. T05 impliziert den Minimiererexistenzteil von T04: bewiesen als
+2. T05 impliziert den Minimiererexistenzteil von T03: bewiesen als
    `T05Basis.cap_minimum_from_compactness` (Abschnitt 6). Mit der
    Bindungs-Testprofil-Aussage aus Sammeldossier §2.2 und der Domänen-Nichtleere
-   §1 ergibt das `cap_existence_from_compactness` die ganze T04. Umgekehrt
-   gilt nicht T04 ⇒ T05; die Konvergenz der Folgen ist der harte Kern.
+   §1 ergibt das `cap_existence_from_compactness` die ganze T03. Umgekehrt
+   gilt nicht T03 ⇒ T05; die Konvergenz der Folgen ist der harte Kern.
 3. Wäre die Dichotomie nicht ausgeschlossen (Teilmasse driftet davon), wäre
    die Aussage **falsch**, nicht nur unbewiesen: der Tendsto-Teil würde
    scheitern, während `GlobalMinimum` noch rettbar wäre. Die Wahrheit des
@@ -221,8 +221,11 @@ hinaus verifiziert.
 
 Quelle: Typlisten `SSZ-GM.txt` und `SSZ-Core.txt` (vollständige Namen
 abgeschrieben; mit `Compact`, `Cap`, `Split`, `Vanish`, `Dichotomy`, `Field`,
-`Distance`, `Shift`, `Minim`, `Tendsto` durchsucht — Treffer nur in den unten
-genannten Ordnungstheorie- und Brücken-Sätzen; **kein** Korpus-Satz erwähnt
+`Distance`, `Shift`, `Minim`, `Tendsto` durchsucht — Treffer in den unten
+genannten Ordnungstheorie- und Brücken-Sätzen sowie in den drei skalaren
+Hilfslemmata `SSZPaper.cap_energy_lower` (SSZ-GM.txt:1903),
+`SSZPaper.cap_energy_positive` (:1907) und `SSZPaper.cap_scaling_energy`
+(:1912), die für T05 nicht tragend sind; **kein** Korpus-Satz erwähnt
 `matterDistanceSq` oder `fieldDistanceSq`, und `Vanish`, `Dichotomy`, `Split`,
 `Rellich` treten in keiner Typliste auf).
 
@@ -248,11 +251,11 @@ Brücken am Cap-Funktional (`SSZPaper.Analytic`):
 | `capped_infimum_lower` | `Nonempty (CapDomain p cap) → ∃ e ≥ mstar p * exp(−cap) * Q, InfimumWitness (capFunctional p cap Q) e` | fixiert `e_cap(Q)` und seine Schranke |
 | `capped_infimum_le_flat` | `0 ≤ cap → InfimumWitness (capFunctional …) eC → InfimumWitness (flatFunctional …) eF → eC ≤ eF` | Vergleich Cap/flat (Testprofileinschub) |
 | `flatToCap_energy` | `capFunctional p cap Q (flatToCap p cap hc f) = flatFunctional p Q f` | Ober Schranke durch das flache Infimum |
-| `cap_existence_from_compactness` | `(∀ cap > 0, Nonempty (CapDomain p cap)) → (∀ cap > 0, ∀ Q > 0, ∃ u, capFunctional p cap Q u < p.m * Q) → CapCompactnessTarget p → CappedGravityExistenceTarget p` | **T05 ⇒ T04**: die offizielle Weiterverwendung dieses Ziels |
+| `cap_existence_from_compactness` | `(∀ cap > 0, Nonempty (CapDomain p cap)) → (∀ cap > 0, ∀ Q > 0, ∃ u, capFunctional p cap Q u < p.m * Q) → CapCompactnessTarget p → CappedGravityExistenceTarget p` | **T05 ⇒ T03**: die offizielle Weiterverwendung dieses Ziels |
 
 Damit abgedeckt sind: untere Energie- und Infimumschranken, Existenz und
 Eindeutigkeit des Infimumswerts bei Nichtleere der Domäne, Positivität,
-Ordnungstheorie der minimizing sequences und die Brücke T05 ⇒ T04.
+Ordnungstheorie der minimizing sequences und die Brücke T05 ⇒ T03.
 **Nicht abgedeckt** (die eigentliche Lücke, Abschnitt 5): jegliche Aussage
 über Konvergenz von Profilfolgen — es gibt im Korpus keinen Satz über
 `matterDistanceSq`, `fieldDistanceSq`, schwache Teilfolgen, Rellich-Kompaktheit,
@@ -406,7 +409,7 @@ Enthält sechs Sätze, alle nicht in den Typlisten:
 5. `T05Basis.cap_minimum_from_compactness : 0 < cap → 0 < Q →
    InfimumWitness (capFunctional p cap Q) e → CapCompactnessTarget p →
    ∃ u, GlobalMinimum (capFunctional p cap Q) u` — **T05 liefert die
-   Minimiererexistenz von T04** (über `minimizing_sequence_from_witness`).
+   Minimiererexistenz-Klausel (K4) von T03** (über `minimizing_sequence_from_witness`).
 6. `T05Basis.minimizing_sequence_determines_e : MinimizingSequence E e seq →
    MinimizingSequence E d seq' → e = d`.
 
@@ -586,3 +589,30 @@ wird in diesem Dossier **nicht** als bewiesen ausgegeben.
 (ii) Ob Mathlibs uniforme Konvexitäts-API für konkrete `L^p`-Räume ausreicht
 (L5), wurde nicht verifiziert. (iii) Die Nichtleere der Cap-Domäne ist
 unbewiesen; alle Aussagen über das nicht-vakuume `e` sind bedingt darauf.
+
+---
+
+## 9. Nachtrag der Koordination nach der Gegenprüfung
+
+Die Gegenprüfung (`gegenpruefung/T05.md`, Urteil FEHLERHAFT, 5 Beanstandungen)
+wurde am 11. Dezember 2026 Eintrag für Eintrag am Quelltext und an den
+Typlisten nachgeprüft; alle fünf trafen zu. Keine Änderung an den drei
+Statusachsen, am Zähler „0 von 9 Zielen geschlossen" oder an der Bewertung der
+Beweisversuche.
+
+| Nr. | Was stand | Was steht jetzt | Beleg |
+|---|---|---|---|
+| 1 | Ziel-ID „T04" für das Ziel hinter `cap_existence_from_compactness` (Abschnitt 3 Punkt 2, Abschnitt 4 Tabelle und Fazit) | „T03" an allen drei Stellen — der zitierte Typ endet in `CappedGravityExistenceTarget p`, das Dossier dafür ist `T03_CappedGravityExistenceTarget.md`; T04 ist `FlatCompactnessTarget` | SSZClosureLogic.lean:187–199 (`… CapCompactnessTarget p → CappedGravityExistenceTarget p`); SSZAnalyticTargets.lean:157–161 und 197–204 |
+| 2 | Ziel-ID „T07" für das Ziel mit `fieldDistanceFourth`/`FieldUniformConvergence` (Abschnitt 2 Ende, Abschnitt 3 Punkt 1) | „T08" an beiden Stellen — `QuarticSmallChargeTarget` (T07, Zeilen 167–171) benutzt diese Begriffe nicht; nur `QuarticCompactnessTarget` (Zeilen 216–227) tut es | SSZAnalyticTargets.lean:167–171 und 216–227 |
+| 3 | Abschnitt 2: „verlangt fünf Integrabilitätszertifikate … — sechs insgesamt" (selbstwidersprüchlich) | „verlangt sechs Integrabilitätszertifikate" | SSZAnalyticTargets.lean:92–101 (3 Zertifikate in `FlatAdmissible`, 3 im gravitativen Zusatz) |
+| 4 | Abschnitt 4: Suchbehauptung „Treffer **nur** in den unten genannten … Sätzen" | „nur" gestrichen; die drei skalaren Cap-Treffer `SSZPaper.cap_energy_lower` (SSZ-GM.txt:1903), `cap_energy_positive` (:1907), `cap_scaling_energy` (:1912) mit dem Vermerk „für T05 nicht tragend" aufgenommen | Typliste SSZ-GM.txt, Zeilen 1903/1907/1912 |
+| 5 | Strukturbereiche um je eine Zeile zu weit: RealProfile 27–33, MatterProfile 36–38, SegmentProfile 41–47 | RealProfile 27–32, MatterProfile 35–37, SegmentProfile 41–46 | SSZAnalyticTargets.lean:27–32, 35–37, 41–46 |
+
+Daneben wurde dieselbe falsche Ziel-ID, die Beanstandung 1 betrifft, an einer
+vierten, von der Gegenprüfung nicht eigens genannten Stelle mitberichtigt:
+Abschnitt 6, V1 Pos. 5 („T05 liefert die Minimiererexistenz von T04") nennt
+jetzt die Minimiererexistenz-Klausel (K4) **von T03**, da
+`T05Basis.cap_minimum_from_compactness` in `GlobalMinimum (capFunctional
+p cap Q) u` mündet (T05Basis.lean:65–72, nachgeprüft). Die lockere
+Kontrastbemerkung in der Tabelle zu `collapse_no_global_minimum` (Abschnitt 4)
+blieb unverändert, da die Gegenprüfung sie ausdrücklich nicht beanstandet hat.

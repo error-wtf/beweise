@@ -6,8 +6,8 @@ RH- und SSZ-Abfragen betreffen die aufgeführten Deklarationen. Ein Build ohne p
 
 | Einordnung anhand vorhandener Belege | Dateipfade |
 |---|---:|
-| Mindestens ein passender Lauf | 495 |
-| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | 424 |
+| Mindestens ein passender Lauf | 498 |
+| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | 427 |
 | Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | 15 |
 | Davon als Doppelgabe, Vorlage oder Prüfaufbau nachgewiesen (ohne eigenen strengen Lauf) | 56 |
 
@@ -463,6 +463,9 @@ Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spi
 | [forschung/ssz/traversal-uhr/SegmentationInertia.lean](../forschung/ssz/traversal-uhr/SegmentationInertia.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/SSZ-Uhr__SegmentationInertia.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/traversal-uhr/TraversalClock.lean](../forschung/ssz/traversal-uhr/TraversalClock.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/SSZ-Uhr__TraversalClock.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/traversal-uhr/TwoComponentTransfer.lean](../forschung/ssz/traversal-uhr/TwoComponentTransfer.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/SSZ-Uhr__TwoComponentTransfer.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
+| [forschung/teile/D016_V17/Grundlagen.lean](../forschung/teile/D016_V17/Grundlagen.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/SSZ-Teile__D016_V17_Grundlagen.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
+| [forschung/teile/D069_V18/Detektor.lean](../forschung/teile/D069_V18/Detektor.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/SSZ-Teile__D069_V18_Detektor.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
+| [forschung/teile/D069_V18/Grundlagen.lean](../forschung/teile/D069_V18/Grundlagen.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/SSZ-Teile__D069_V18_Grundlagen.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [projekte/mathverify/Main.lean](../projekte/mathverify/Main.lean) | [Modulseite](../docs/mathverify-nachweise/Main.md) | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/Mathverify__Main.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda; [Mathverify-Replay 03.12.](../evidence/mathverify-20261203/receipt.json): Mathverify: durch lokalen Import blockiert |
 | [projekte/mathverify/Mathverify.lean](../projekte/mathverify/Mathverify.lean) | [Modulseite](../docs/mathverify-nachweise/Mathverify.md) | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/Mathverify__Mathverify.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda; [Mathverify-Replay 03.12.](../evidence/mathverify-20261203/receipt.json): Mathverify: durch lokalen Import blockiert |
 | [projekte/mathverify/Mathverify/Basic.lean](../projekte/mathverify/Mathverify/Basic.lean) | [Modulseite](../docs/mathverify-nachweise/Mathverify.Basic.md) | [Strichter Replay 10.12.](../forschung/belege/replay-20261211/logs/Mathverify__Mathverify_Basic.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda; [Mathverify-Replay 03.12.](../evidence/mathverify-20261203/logs/Mathverify.Basic.build.log): Mathverify: Modul-Audit |

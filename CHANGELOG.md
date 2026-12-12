@@ -1,5 +1,9 @@
 # Änderungen am Archiv
 
+## 12.12.2026 – Teilbeweise V17/V18 und Dossiers
+
+**Siebzehnter Lauf vom 12. Dezember 2026.** Geprüft von 2026-12-12T15:22:39Z bis 2026-12-12T15:57:36Z. Der [Replay](forschung/belege/quittung.json) umfasst 296 gezählte Module in 36 Gruppen mit 4115 diagnostizierten Theoremen einschließlich Hilfssätzen und 3924 öffentlichen Theoremen im Nanoda-Lauf. Die drei [Teilmodule zu V17 und V18](forschung/teile/README.md) behandeln die Simplexgeometrie, die Alternanz und die Korrektur des kubischen Beispiels. Die [neun Einzeldossiers samt Gegenprüfungen](forschung/abdeckung/dossiers/README.md) führen ältere Versuche getrennt vom strikten Replay. Die 14 erwarteten roten Tore bleiben bestehen.
+
 ## 12.12.2026 – Quartische Bindung im Modell M1
 
 **Sechzehnter Lauf vom 12. Dezember 2026.** Geprüft von 2026-12-12T13:48:16Z bis 2026-12-12T14:19:49Z. Der [vollständige Replay](forschung/belege/quittung.json) umfasst 293 gezählte Module in 35 Gruppen. Lean diagnostizierte 3946 Theoreme einschließlich Hilfssätzen, Nanoda prüfte 3755 öffentliche Theoreme. 14 Tore bleiben erwartungsgemäß rot. Sechs neue Module erweitern die Gruppe SSZ-GM-Korrektur auf 26 Module. [Herleitung und Grenzen](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Direkte_Schranke.md) dokumentieren die direkte Lapse-Schranke, die L⁴-Kontrolle minimierender Folgen und die strikte Bindung für jedes Q > 0. T08 würde T07 implizieren. Existenz und Kompaktheit bleiben offen.

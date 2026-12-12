@@ -1,0 +1,124 @@
+QUELLE faa1b80ceaf95a9dd3da9f70ac0242491e214423960964280b9e4f8950b36820
+MITMODUL Bruecken 379740c884770805891e730dcf0400cb68e1ad851b811633c4e1b86291cd9f86
+MITMODUL ReproUntereSchranke 92d1b50cdfe395060c38827a74ac8ddbf3daaf505b740bc0630a89c03ed65bc7
+MITMODUL T03AnalytischeTests a071c7c3fe732c5dd1a71ea9c1243b1bf2bab092e4e6bf1d51ec777cc855ea5a
+MITMODUL T03Bindung c0520a59028ddeae3436b69aa85a1b55c7accd27702a4553beb1f6603ed219d0
+MITMODUL T03Kombination 294b2e23ecb17c26d2feadc35919e0227b3e23a5ee90008d0ec023ced9643915
+MITMODUL T03ProfilBasis 71d178a0ced7d00384fd3aaba7ff9f3c1d33d04237820d322cd63176b7b6e1e8
+MITMODUL T03Zeugen fcc7dc97fd51a9ff476f7d387e7798d40d51fb45a294f1bbfb1c9d29c19ee7fc
+@contDiff_omega_iff_analyticOnNhd : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {f : E → F}, ContDiff 𝕜 ⊤ f ↔ AnalyticOnNhd 𝕜 f univ
+@AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3}
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {f : E → F} {U : Set E},
+  AnalyticOnNhd 𝕜 f U → IsPreconnected U → ∀ {z₀ : E}, z₀ ∈ U → f =ᶠ[𝓝 z₀] 0 → EqOn f 0 U
+@isPreconnected_univ : ∀ {α : Type u_1} {inst : TopologicalSpace α} [self : PreconnectedSpace α], IsPreconnected univ
+@image_eq_zero_of_notMem_tsupport : ∀ {X : Type u_1} {α : Type u_2} [inst : Zero α] [inst_1 : TopologicalSpace X]
+  {f : X → α} {x : X}, x ∉ tsupport f → f x = 0
+@isClosed_tsupport : ∀ {X : Type u_1} {α : Type u_2} [inst : Zero α] [inst_1 : TopologicalSpace X] (f : X → α),
+  IsClosed (tsupport f)
+@HasCompactSupport.isCompact : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : Zero β]
+  {f : α → β}, HasCompactSupport f → IsCompact (tsupport f)
+@fderiv_const : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F] [inst_5 : Module 𝕜 F]
+  [inst_6 : TopologicalSpace F] (c : F), fderiv 𝕜 (Function.const E c) = 0
+Sonde.lean:25:8: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.pos_of_mem_nhds`
+Sonde.lean:26:8: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_pos_of_mem_nhds`
+@setIntegral_le_integral : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] {μ : Measure X}
+  {f : X → E} {s : Set X} [OrderClosedTopology E],
+  Integrable f μ → 0 ≤ᵐ[μ] f → ∫ (x : X) in s, f x ∂μ ≤ ∫ (x : X), f x ∂μ
+@setIntegral_mono_on : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] {μ : Measure X}
+  {f g : X → E} {s : Set X} [ClosedIciTopology E],
+  IntegrableOn f s μ →
+    IntegrableOn g s μ → MeasurableSet s → (∀ x ∈ s, f x ≤ g x) → ∫ (x : X) in s, f x ∂μ ≤ ∫ (x : X) in s, g x ∂μ
+@setIntegral_const : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {s : Set X} {μ : Measure X} [CompleteSpace E] (c : E), ∫ (x : X) in s, c ∂μ = μ.real s • c
+@integral_nonneg : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f : α → E}, 0 ≤ f → 0 ≤ ∫ (x : α), f x ∂μ
+@integral_sub : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G},
+  Integrable f μ → Integrable g μ → ∫ (a : α), f a - g a ∂μ = ∫ (a : α), f a ∂μ - ∫ (a : α), g a ∂μ
+@integral_const_mul : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_2} [inst : RCLike L] (r : L)
+  (f : α → L), ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+@integral_mono_ae : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E},
+  Integrable f μ → Integrable g μ → f ≤ᵐ[μ] g → ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+@integral_congr_ae : ∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G}, f =ᵐ[μ] g → ∫ (a : α), f a ∂μ = ∫ (a : α), g a ∂μ
+integral_zero : ∀ (α : Type u_1) (G : Type u_2) [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α}, ∫ (x : α), 0 ∂μ = 0
+Sonde.lean:42:8: error(lean.unknownIdentifier): Unknown constant `Continuous.isOpen_lt`
+@Continuous.measurable : ∀ {α : Type u_1} {γ : Type u_2} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α]
+  [OpensMeasurableSpace α] [inst_3 : TopologicalSpace γ] [inst_4 : MeasurableSpace γ] [BorelSpace γ] {f : α → γ},
+  Continuous f → Measurable f
+@Continuous.aestronglyMeasurable : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace β] {m₀ : MeasurableSpace α}
+  {μ : Measure α} {f : α → β} [inst_1 : TopologicalSpace α] [OpensMeasurableSpace α]
+  [TopologicalSpace.PseudoMetrizableSpace β] [SecondCountableTopologyEither α β],
+  Continuous f → AEStronglyMeasurable f μ
+@Continuous.log : ∀ {α : Type u_1} [inst : TopologicalSpace α] {f : α → ℝ},
+  Continuous f → (∀ (x : α), f x ≠ 0) → Continuous fun x => log (f x)
+@Continuous.const_mul : ∀ {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : Mul M] [SeparatelyContinuousMul M]
+  {X : Type u_2} [inst_3 : TopologicalSpace X] {f : X → M}, Continuous f → ∀ (b : M), Continuous fun x => b * f x
+@Continuous.pow : ∀ {M : Type u_1} {X : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace M]
+  [inst_2 : Monoid M] [ContinuousMul M] {f : X → M}, Continuous f → ∀ (n : ℕ), Continuous (f ^ n)
+@Continuous.abs : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : AddCommGroup G] [inst_2 : LinearOrder G]
+  [IsOrderedAddMonoid G] [OrderTopology G] {X : Type u_2} [inst_5 : TopologicalSpace X] {f : X → G},
+  Continuous f → Continuous fun x => |f x|
+@continuous_abs : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : AddCommGroup G] [inst_2 : LinearOrder G]
+  [IsOrderedAddMonoid G] [OrderTopology G], Continuous abs
+@continuous_finsetProd : ∀ {ι : Type u_1} {M : Type u_2} {X : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace M] [inst_2 : CommMonoid M] [ContinuousMul M] {f : ι → X → M} (s : Finset ι),
+  (∀ i ∈ s, Continuous (f i)) → Continuous fun a => ∏ i ∈ s, f i a
+@Continuous.comp : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : X → Y} {g : Y → Z},
+  Continuous g → Continuous f → Continuous (g ∘ f)
+Sonde.lean:52:8: error(lean.unknownIdentifier): Unknown constant `Measurable.comp_continuous`
+@Continuous.integrable_of_hasCompactSupport : ∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X]
+  [inst_1 : TopologicalSpace X] [inst_2 : NormedAddCommGroup E] {μ : Measure X} [OpensMeasurableSpace X] {f : X → E}
+  [IsFiniteMeasureOnCompacts μ], Continuous f → HasCompactSupport f → Integrable f μ
+@HasCompactSupport.intro' : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : Zero β] {f : α → β}
+  {K : Set α}, IsCompact K → IsClosed K → (∀ x ∉ K, f x = 0) → HasCompactSupport f
+@Integrable.mono' : ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [inst : NormedAddCommGroup β] {f : α → β} {g : α → ℝ},
+  Integrable g μ → AEStronglyMeasurable f μ → (∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) → Integrable f μ
+@Integrable.const_mul : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_2} [inst : NormedRing 𝕜]
+  {f : α → 𝕜}, Integrable f μ → ∀ (c : 𝕜), Integrable (fun x => c * f x) μ
+Sonde.lean:59:8: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integrable_const_mul`
+integrable_zero : ∀ (α : Type u_1) {m : MeasurableSpace α} (ε' : Type u_2) [inst : TopologicalSpace ε']
+  [inst_1 : ESeminormedAddMonoid ε'] (μ : Measure α), Integrable 0 μ
+@memLp_two_iff_integrable_sq : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ},
+  AEStronglyMeasurable f μ → (MemLp f 2 μ ↔ Integrable (fun x => f x ^ 2) μ)
+@isCompact_univ_pi : ∀ {ι : Type u_1} {X : ι → Type u_2} [inst : (i : ι) → TopologicalSpace (X i)]
+  {s : (i : ι) → Set (X i)}, (∀ (i : ι), IsCompact (s i)) → IsCompact (univ.pi s)
+@isClosed_set_pi : ∀ {ι : Type u_1} {A : ι → Type u_2} [T : (i : ι) → TopologicalSpace (A i)] {i : Set ι}
+  {s : (a : ι) → Set (A a)}, (∀ a ∈ i, IsClosed (s a)) → IsClosed (i.pi s)
+@Set.mem_pi : ∀ {ι : Type u_1} {α : ι → Type u_2} {s : Set ι} {t : (i : ι) → Set (α i)} {f : (i : ι) → α i},
+  f ∈ s.pi t ↔ ∀ i ∈ s, f i ∈ t i
+@Finset.prod_eq_zero : ∀ {ι : Type u_1} {M₀ : Type u_2} [inst : CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  {i : ι}, i ∈ s → f i = 0 → ∏ j ∈ s, f j = 0
+@Finset.prod_const : ∀ {ι : Type u_1} {M : Type u_2} {s : Finset ι} [inst : CommMonoid M] (b : M),
+  ∏ _x ∈ s, b = b ^ s.card
+@log_le_sub_one_of_pos : ∀ {x : ℝ}, 0 < x → log x ≤ x - 1
+@log_nonneg : ∀ {x : ℝ}, 1 ≤ x → 0 ≤ log x
+@sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+@sqrt_pos : ∀ {x : ℝ}, 0 < √x ↔ 0 < x
+exp_pos : ∀ (x : ℝ), 0 < rexp x
+@abs_nonneg : ∀ {α : Type u_1} [inst : Lattice α] [inst_1 : AddGroup α] [AddLeftMono α] [AddRightMono α] (a : α),
+  0 ≤ |a|
+@abs_lt : ∀ {α : Type u_1} [inst : AddGroup α] [inst_1 : LinearOrder α] [AddLeftMono α] {a b : α} [AddRightMono α],
+  |a| < b ↔ -b < a ∧ a < b
+@max_eq_left : ∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, b ≤ a → max a b = a
+@max_le_iff : ∀ {α : Type u_1} [inst : LinearOrder α] {a b c : α}, max a b ≤ c ↔ a ≤ c ∧ b ≤ c
+@le_max_left : ∀ {α : Type u_1} [inst : LinearOrder α] (a b : α), a ≤ max a b
+@le_of_forall_pos_le_add : ∀ {α : Type u_1} [inst : LinearOrder α] [DenselyOrdered α] [inst_2 : AddMonoid α]
+  [ExistsAddOfLE α] [AddLeftReflectLT α] {a b : α}, (∀ (ε : α), 0 < ε → a ≤ b + ε) → a ≤ b
+@div_pos : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [PosMulReflectLT G₀] {a b : G₀},
+  0 < a → 0 < b → 0 < a / b
+@mul_pos : ∀ {α : Type u_1} [inst : MulZeroClass α] {a b : α} [inst_1 : Preorder α] [PosMulStrictMono α],
+  0 < a → 0 < b → 0 < a * b
+ENDE 1
