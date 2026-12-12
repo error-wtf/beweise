@@ -1,0 +1,142 @@
+theorem SSZ.M1.compactH.eq_1 (f : SSZPaper.Korrektur.Analytic.RealProfile) (n : Nat) :
+  Eq (SSZ.M1.compactH f n)
+    (HMul.hMul (SSZ.M1.cut (OfNat.ofNat 0) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)))
+      (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.RealProfile.f f))) :=
+  _
+
+theorem SSZ.M1.compactH_C1 (f : SSZPaper.Korrektur.Analytic.RealProfile) (n : Nat) :
+  ContDiff Real (OfNat.ofNat 1) (SSZ.M1.compactH f n) :=
+  _
+
+theorem SSZ.M1.compactH_L6 (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  forall {B : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 2))) B →
+  (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x) (OfNat.ofNat 2))) B) →
+  (forall (n : Nat),
+  LE.le (MeasureTheory.eLpNorm (SSZ.M1.compactH f n) (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume)
+    (SSZ.M1.sobBound B)) :=
+  _
+
+theorem SSZ.M1.compactH_ae (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  Exists
+    (fun (ns : Nat → Nat) =>
+    Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => SSZ.M1.compactH f (ns n) x) Filter.atTop
+        (nhds (SSZPaper.Korrektur.Analytic.RealProfile.f f x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem SSZ.M1.compactH_bound (f : SSZPaper.Korrektur.Analytic.RealProfile) (n : Nat)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le (Norm.norm (fderiv Real (SSZ.M1.compactH f n) x))
+    (HMul.hMul (OfNat.ofNat 5)
+      (Finset.sum Finset.univ
+        (fun (i : Fin (OfNat.ofNat 3)) =>
+        HAdd.hAdd (Norm.norm (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.RealProfile.grad f i) x))
+          (Norm.norm (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.RealProfile.f f) x))))) :=
+  _
+
+theorem SSZ.M1.coord_C1 :
+  forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  Differentiable Real u → (forall (i : Fin (OfNat.ofNat 3)),
+    Continuous
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => DFunLike.coe (fderiv Real u x) (Pi.single i (OfNat.ofNat 1)))) →
+  ContDiff Real (OfNat.ofNat 1) u :=
+  _
+
+theorem SSZ.M1.coord_rep (L : ContinuousLinearMap (RingHom.id Real) SSZPaper.Korrektur.Analytic.Space Real) :
+  Eq L
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      HSMul.hSMul (DFunLike.coe L (Pi.single i (OfNat.ofNat 1))) (ContinuousLinearMap.proj i))) :=
+  _
+
+theorem SSZ.M1.lpSix_identity :
+  forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.AEStronglyMeasurable u MeasureTheory.MeasureSpace.volume → Eq
+    (HPow.hPow (MeasureTheory.eLpNorm u (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume) (OfNat.ofNat 6))
+    (MeasureTheory.lintegral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => ENNReal.ofReal (HPow.hPow (u x) (OfNat.ofNat 6)))) :=
+  _
+
+theorem SSZ.M1.realProfile_six (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  forall {B : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 2))) B →
+  (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x) (OfNat.ofNat 2))) B) →
+  And
+    (MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 6)) MeasureTheory.MeasureSpace.volume)
+    (LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 6)))
+      (ENNReal.toReal (HPow.hPow (SSZ.M1.sobBound B) (OfNat.ofNat 6)))) :=
+  _
+
+theorem SSZ.M1.smoothAt._proof_1 : HasContDiffBump SSZPaper.Korrektur.Analytic.Space := _
+
+theorem SSZ.M1.smoothAt_C1 (f : SSZPaper.Korrektur.Analytic.RealProfile) (n : Nat) :
+  ContDiff Real (OfNat.ofNat 1) (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.RealProfile.f f)) :=
+  _
+
+theorem SSZ.M1.smoothAt_L2 :
+  forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.MemLp u (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume → (forall {B : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (u x) (OfNat.ofNat 2))) B →
+  (forall (n : Nat),
+  LE.le (MeasureTheory.eLpNorm (SSZ.M1.smoothAt n u) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)
+    (ENNReal.ofReal (HAdd.hAdd B (OfNat.ofNat 1))))) :=
+  _
+
+theorem SSZ.M1.smoothAt_L2._simp_1_1 (x : ENNReal) (n : Nat) (z : Real) :
+  Eq (HPow.hPow (HPow.hPow x n) z) (HPow.hPow x (HMul.hMul (Nat.cast n) z)) :=
+  _
+
+theorem SSZ.M1.smoothAt_grad (f : SSZPaper.Korrektur.Analytic.RealProfile) (n : Nat)
+  (x : SSZPaper.Korrektur.Analytic.Space) (i : Fin (OfNat.ofNat 3)) :
+  Eq
+    (DFunLike.coe (fderiv Real (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.RealProfile.f f)) x)
+      (Pi.single i (OfNat.ofNat 1))) (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.RealProfile.grad f i) x) :=
+  _
+
+theorem SSZ.M1.smoothAt_measure (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  MeasureTheory.TendstoInMeasure MeasureTheory.MeasureSpace.volume
+    (fun (n : Nat) => SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.RealProfile.f f)) Filter.atTop
+    (SSZPaper.Korrektur.Analytic.RealProfile.f f) :=
+  _
+
+theorem SSZ.M1.sobBound._proof_1 : BorelSpace (Fin (OfNat.ofNat 3) → Real) := _
+
+theorem SSZ.M1.sobBound._proof_2 : FiniteDimensional Real (Fin (OfNat.ofNat 3) → Real) := _
+
+theorem SSZ.M1.sobBound._proof_3 : MeasureTheory.Measure.IsAddHaarMeasure MeasureTheory.MeasureSpace.volume := _
+
+theorem SSZ.M1.sobBound._proof_4 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.sobBound._proof_5 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.sobBound_finite (B : Real) : Ne (SSZ.M1.sobBound B) Top.top := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

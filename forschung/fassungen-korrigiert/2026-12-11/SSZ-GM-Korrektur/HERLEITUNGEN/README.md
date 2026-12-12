@@ -17,3 +17,7 @@ die Mathlib-Protokolle (`MATHLIB_TYPEN_*.txt`) führen die elaborierten Typen de
 Die Zwischenstände bleiben mit ihrem Datum unverändert erhalten; wo sie „nicht bewiesen“ oder „offen“ schreiben, gilt der spätere
 maßgebliche Stand. Prüfebenen (Kernel, Axiomaudit, Nanoda, Semantik, Nichtvakuität) stehen je Dokument im Abschnitt „Prüfstand“;
 Quittungen und Manifest liegen unter `../PRUEFUNG/`.
+
+## Ergänzung vom 12. Dezember 2026 durch Codex
+
+[Strikte Skalierung und Subadditivität für alle positiven Ladungen](M1_Subadditivitaet.md) · [Elaborierte Typen](MATHLIB_TYPEN_SUBADDITIVITAET.txt)
