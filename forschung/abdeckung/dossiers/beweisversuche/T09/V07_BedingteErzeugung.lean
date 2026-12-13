@@ -39,7 +39,8 @@ theorem ziel_aus_plateau (p : Parameters) (e : ℝ → ℝ) (EStar QStar : ℝ)
   unfold FinitePlateauTarget
   refine ⟨EStar, hE, QStar, hQS, e, hA, hB, ?_, hConst, ?_⟩
   · exact fun Q h0 hlt => ⟨hStr Q h0 hlt, hMin Q h0 hlt⟩
-  · exact T09V02.ausschluss_aus_plateau p EStar QStar e hA hConst hQS
+  · intro Q hQ
+    exact T09V02.ausschluss_aus_plateau p EStar QStar Q e hA hConst hQS hQ
 
 /-- Das quartische Funktional ist fuer Q > 0 punktweise strikt positiv:
     der Ladungsterm Q^2/(4·J4) ist strikt positiv, alle uebrigen Terme
@@ -65,8 +66,8 @@ theorem zeugfunktion_nichtnegativ (p : Parameters) (e : ℝ → ℝ)
   intro Q hQ
   by_contra hn
   have hneg : e Q < 0 := by linarith
-  obtain ⟨u, hu⟩ := hA Q hQ (-e Q/2) (by linarith)
-  have hp := funktional_positiv p hQ u
+  obtain ⟨u, hu⟩ := (hA Q hQ).2 (-e Q/2) (by linarith)
+  have hp := funktional_positiv p Q hQ u
   linarith
 
 /-- Rueckgewinnung: das Ziel liefert eine totale Zeugfunktion;

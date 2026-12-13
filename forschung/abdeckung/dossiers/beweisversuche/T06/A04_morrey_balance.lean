@@ -13,7 +13,14 @@ noncomputable section
     g(R) = c R^(1/4) + d R^(-1/2) wird bei R = (2d/c)^4 angenommen
     (die beiden Summanden stehen dort im Verhaeltnis 2:1, nicht 1:1;
     die in § 8.1 gewaehlte Balance „setze die beiden Terme gleich“
-    ergibt die groessere Konstante 8 statt 27/4 = 6.75). -/
+    ergibt die groessere Konstante 8 statt 27/4 = 6.75).
+
+    Vorarbeit eines frueheren Arbeiters (10.12.2026, Endecode 1); die
+    gescheiterten Zwischenrechnungen in `morrey_balance_core` (hcs: Division
+    statt Multiplikation, `eq_div_of_mul_eq'` existiert in dieser Form
+    nicht; hzz: doppelte rw; hfin: `ring` ohne zusaetzliche Nenner-
+    Voraussetzungen) wurden am 11.12.2026 repariert (`eq_div_iff`,
+    einfache `rw`, `field_simp` mit Nenner-Voraussetzungen). -/
 
 /-- rpow-Hilfslemmata (durchgehend in reellen Potenzen). -/
 theorem rpow_quarter_of_fourth (t : ℝ) (ht : 0 ≤ t) :
@@ -137,20 +144,23 @@ theorem morrey_balance_core (c d v : ℝ) (hc : 0 ≤ c) (hd : 0 ≤ d)
         exact hv0
       have hsne : s ≠ 0 := ne_of_gt hsp
       have hkey : (c * s + d / (s * s)) ^ 3 = (27 / 4 : ℝ) * c ^ 2 * d := by
+        have hcne : c ≠ 0 := ne_of_gt hcpos
         have hcs : c * s = 2 * d / (s * s) := by
-          have h1 : c * s * (s * s) = 2 * d := by
-            have hrw : c * s * (s * s) = c * (s * s * s) := by ring
-            rw [hrw, hs3atom]
-            ring
-          exact eq_div_of_mul_eq' h1
+          have hsne2 : s * s ≠ 0 := mul_ne_zero hsne hsne
+          rw [eq_div_iff hsne2]
+          have hrw : c * s * (s * s) = c * (s * s * s) := by ring
+          rw [hrw, hs3atom]
+          field_simp
         have hsum : (2:ℝ) * d / (s * s) + d / (s * s) = 3 * d / (s * s) := by ring
         have hzz : (s * s) ^ 3 = (2 * d / c) * (2 * d / c) := by
           calc (s * s) ^ 3 = (s * s * s) * (s * s * s) := by ring
-            _ = (2 * d / c) * (2 * d / c) := by rw [hs3atom, hs3atom]
+            _ = (2 * d / c) * (2 * d / c) := by rw [hs3atom]
         have hfin : ((3:ℝ) * d / (s * s)) ^ 3 = (27 / 4 : ℝ) * c ^ 2 * d := by
           have hstep : ((3:ℝ) * d / (s * s)) ^ 3
               = ((3:ℝ) * d) ^ 3 / ((s * s) ^ 3) := div_pow ((3:ℝ) * d) (s * s) 3
+          have hdne : d ≠ 0 := ne_of_gt hdpos
           rw [hstep, hzz]
+          field_simp
           ring
         rw [hcs, hsum, hfin]
       have hwpos : 0 < c * s + d / (s * s) := by

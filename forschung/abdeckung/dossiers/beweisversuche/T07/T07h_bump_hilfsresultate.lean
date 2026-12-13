@@ -16,11 +16,18 @@ open Filter
          kompakter Traeger),
       2. `bumpGrad_hasCompactSupport` - der wahre schwache Gradient
          (fderiv) hat kompakten Traeger: ausserhalb der abgeschlossenen
-         Kugel ist der Fall lokal konstant 0, also verschwindet das fderiv.
+         Kugel ist der Fall lokal konstant 0, also verschwindet das fderiv
+         (konstruiert ueber lokale Konstanz und
+         `HasFDerivAt.congr_of_eventuallyEq`),
+      3. `bumpGrad_memLp` - der Gradient liegt in L^2.
     Diese Resultate sind die kompilierbaren Vorarbeiten zu
-    `Nonempty (QuarticDomain p)`; das verbleibende Feld (`weak`, die
-    schwache Gradientenidentitaet) ist der Gegenstand des gescheiterten
-    Versuchs g. -/
+    `Nonempty (QuarticDomain p)` (einer Wurzel von T07, siehe Versuch c);
+    das verbleibende Feld (`weak`, die schwache Gradientenidentitaet) ist
+    der Gegenstand des gescheiterten Versuchs g. Die fruehere Fassung
+    dieser Datei scheiterte an zwei Schreibfehlern (scoped-Notation `𝓝`
+    statt `nhds`, `continuous_norm'` statt `continuous_norm`) und an einem
+    unannotierten Nullderivat, das die Typklassensuche blockierte; alle
+    drei Stellen sind behoben, kein Satz wurde geschwaecht. -/
 
 namespace SSZPaper.Analytic
 
@@ -47,18 +54,17 @@ theorem bumpGrad_hasCompactSupport (i : Fin 3) :
     hx (Metric.mem_closedBall.mpr h)
   have hout : bumpRaum.rOut < ‖x‖ := by
     simpa [dist_zero_right] using not_le.mp hnb
-  have hnbhd : ∀ᶠ y in 𝓝 x, bumpF y = 0 := by
+  have hnbhd : ∀ᶠ y in nhds x, bumpF y = 0 := by
     have hopen : IsOpen {y : Space | bumpRaum.rOut < ‖y‖} :=
-      isOpen_lt continuous_const continuous_norm'
+      isOpen_lt continuous_const continuous_norm
     have hxin : x ∈ {y : Space | bumpRaum.rOut < ‖y‖} := hout
     exact Filter.eventually_of_mem (hopen.mem_nhds hxin) (fun y hy => by
       have hyd : bumpRaum.rOut ≤ dist y (0 : Space) := by
         rw [dist_zero_right]
         exact le_of_lt hy
       exact bumpRaum.zero_of_le_dist hyd)
-  have hfd : HasFDerivAt bumpF 0 x := by
-    have h0 : bumpF =ᶠ[𝓝 x] (fun _ => (0 : ℝ)) := hnbhd
-    exact h0.hasFDerivAt_iff.mpr (hasFDerivAt_const 0 x)
+  have hfd : HasFDerivAt bumpF (0 : Space →L[ℝ] ℝ) x :=
+    HasFDerivAt.congr_of_eventuallyEq (hasFDerivAt_const 0 x) hnbhd
   show (fderiv ℝ bumpF x) (Pi.single i (1 : ℝ)) = 0
   rw [hfd.fderiv]
   rfl

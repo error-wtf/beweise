@@ -15,7 +15,7 @@
 | Torstatus (Replay Lauf 8) | **FEHLER an Zeile 20**: `unknown identifier 'quartic_compactness_closed'` (Log: `/home/error/.local/share/lean-pruefung/scratch/replay-voll-8/logs/SSZ-GM__SSZExactClosureGate.compile.log`). Es gibt kein Zertifikat; das Tor ist rot, wie erwartet. |
 | Status mathematisch | **CONDITIONAL** – nach Sammeldossier V3 (§4–6, §8.3) in einem Sobolev-Rahmen mit einem noch nicht formalisierten Morrey-Interpolationssatz wahr; kein Kernelbeweis, keine gründliche Unabhängigkeitsprüfung. Nicht PROVEN_ANALYTIC, nicht REFUTED. |
 | Status formal | **NOT_FORMALIZED** – kein Satz der Typlisten berührt die drei Distanzintegrale oder `FieldUniformConvergence` (geprüft per grep über `SSZ-GM.txt`); das Tor kennt den Bezeichner nicht. |
-| Verifikation | **LEAN_OK** für die neun Hilfssätze der Versuche V01–V06 (jeweils `#print axioms` = `propext, Classical.choice, Quot.sound`); NANODA_OK nicht geprüft (kein Nanoda-Lauf in dieser Umgebung für die Versuche). Das **Ziel selbst** ist durch keinen der Versuche verifiziert. |
+| Verifikation | **LEAN_OK** für die 37 öffentlichen Hilfssätze der Versuche V01–V06 nebst dem privaten Hilfslemma `squeeze_zero` in V02 (jeweils `#print axioms` = `propext, Classical.choice, Quot.sound`); NANODA_OK nicht geprüft (kein Nanoda-Lauf in dieser Umgebung für die Versuche). Das **Ziel selbst** ist durch keinen der Versuche verifiziert. |
 | Zählstand | Es bleiben **0 von 9 Zielen geschlossen**; dieses Dossier ändert das nicht (kein übersetzter Zielbeweis vorhanden). |
 
 ## 1. Zielaussage
@@ -72,7 +72,7 @@ Alle Pfadangaben relativ zu `forschung/ssz/gesamtmanuskript/`; Zeilen geprüft a
 | `mstar p` | `√(m² − λ)` | `SSZAnalyticTargets.lean:61` |
 | `potential p u` | `saturatingPotential (m²−λ) λ b u` | `SSZAnalyticTargets.lean:63–64` |
 | `saturatingPotential m2 lam b u` | `m2*u + lam/b*log(1+b*u)` | `SSZPotential.lean:10–11` |
-| `potential_lower` / `potential_upper` | `m2*u ≤ P(u) ≤ (m2+lam)*u` für `u ≥ 0` | `SSZPotential.lean:15–27` bzw. `25–37` |
+| `potential_lower` / `potential_upper` | `m2*u ≤ P(u) ≤ (m2+lam)*u` für `u ≥ 0` | `SSZPotential.lean:16–23` bzw. `25–37` |
 | `density f x` | `(re.f x)² + (im.f x)²` | `SSZAnalyticTargets.lean:66–67` |
 | `matterGradientSq f x`, `fieldGradientSq y x` | Gradientenquadratsummen | `SSZAnalyticTargets.lean:69–73` |
 
@@ -259,9 +259,10 @@ theorem two_sided_morrey_cube_bound (p : Parameters) (Q : ℝ) :
       |min 1 (Real.exp (u.1.2.y x/2) - 1)|^3 ≤ C * quarticFunctional p Q u
 ```
    Kernanalysis: radiale Hölder-Interpolation mit getrennten Exponenten 4/4/3 (innen) und
-   2/2 (außen), konstante `6√3 G/ℓ` (Sammeldossier §8.1, Formel (M)); Erweiterung von
+   2/2 (außen), konstante `6√3 G/ℓ` (Sammeldossier §8.3, dort als `C₊` mit
+   `E* = 1/(8C₊)`; die Formel (M) aus §8.1 trägt die reine Konstante `6√3/π`); Erweiterung von
    `C_c^∞` auf den Profilraum über Abschneiden + Glätten mit den Fehlern aus §5.2.
-3. **Energiebund der Minimierungsfolgen:** aus `e ≤ e(Q) ≤ m*Q < E*` folgt schließlich
+3. **Energiebund der Minimierungsfolgen:** aus `e ≤ e(Q) ≤ mQ < E*` folgt schließlich
    `quarticFunctional p Q (seq n) ≤ E*`, also (per Würfelabschätzung) ein
    beidseitiger Lapse-Bund `1/4 ≤ e^{y_n} ≤ 9/4` a.e., daraus L⁶-/L⁴-Gradientenbünde
    für `y_n` und Normbünde für `f_n` (§4 des Sammeldossiers).
@@ -286,9 +287,15 @@ theorem two_sided_morrey_cube_bound (p : Parameters) (Q : ℝ) :
    Mit **V04** steht die Teilfolgen-Stabilität bereit; der Interpolationsschluss fehlt.
 9. **Verschiebungsinvarianz der Zulässigkeit** (Standardwerkzeug, nicht Teil der Aussage):
    **V05/V06** liefern Integralinvarianz aller fünf Energiebausteine sowie
-   `MemLp`-Erhalt für q = 2 und q = 6; **offen bleibt der schwache Gradient** unter
-   Translation (Kettenregel mit der Testfunktion `test(x−a)` und
-   `ContDiff.fderiv`) sowie der Aufbau verschobener `RealProfile`/`SegmentProfile`-Objekte.
+   `MemLp`-Erhalt für q = 2 und q = 6. Der schwache Gradient unter Translation
+   (Kettenregel mit der substituierten Testfunktion) und der Aufbau
+   verschobener `RealProfile`/`SegmentProfile`-Objekte sind **bereits
+   bewiesen** — in `T05Verschiebung.lean`, dem Beweisversuch V2 des
+   T05-Dossiers (ENDE 0, Standardaxiome): `weakGradient_shift` (ab Zeile 41),
+   `shiftSegment`/`shiftMatter` (Zeilen 78/86, mit `MemLp`-Zertifikaten) und
+   `capAdmissible_shift` (Zeile 142). **Offen bleibt nur die
+   QuarticAdmissible-Invarianz als Gesamtaussage** (Zusammensetzen aus
+   `capAdmissible_shift` und den V05/V06-Bausteinen).
 
 **Warum das schwer ist:** konzentrierte Kompaktheit (Vanishing + Dichotomy) auf
 `ℝ³` mit unbeschränktem Maß, ein Interpolationssatz mit ausgerechneter Konstante,
@@ -307,7 +314,7 @@ Kompilierung mit `-DwarningAsError=true` (Ende 0 = ohne Warnungen, insbesondere 
 | Versuch | Datei (SHA-256, Ende) | Aussagen (Auswahl) | Ergebnis | Kategorie |
 |---|---|---|---|---|
 | V01 | `V01_Grundlagen.lean` `6bfb51ae…bef473119`, **ENDE 0** | `minimizing_sequence_value_unique`, `minimizing_sequence_subsequence`, `minimizing_sequence_eventually_close`, `quartic_functional_nonnegative`, `quartic_functional_strict_positive`, `infimum_nonneg_of_strictly_positive`, `minimizing_value_nonneg`, `quartic_domain_nonempty_of_flat` | 9 Sätze übersetzt; steuert die Nichtleer-Analyse des `∀ e`-Quantors bei (Abschnitt 3, Punkte 1–2) | **(a)** neu (keine der Aussagen in den Typlisten) |
-| V02 | `V02_Summenzerlegung.lean` `50bc2f42…39eb8aad`, **ENDE 0** | `sum_three_tendsto_zero_iff`, `matterDistanceSq_nonneg`, `fieldDistanceSq_nonneg`, `fieldDistanceFourth_nonneg`, `target_distance_decomposition` | Die Summen-Konjunktiv des Ziels ist für nichtnegative Folgen zur getrennten Konvergenz äquivalent; die drei Distanzintegrale sind ohne Integrabilitätsvoraussetzung nichtnegativ – erster überhaupt übersetzter Satz über diese Integrale | **(a)** neu |
+| V02 | `V02_Summenzerlegung.lean` `529f6253…7b7cef`, **ENDE 0** | `sum_three_tendsto_zero_iff`, `matterDistanceSq_nonneg`, `fieldDistanceSq_nonneg`, `fieldDistanceFourth_nonneg`, `target_distance_decomposition` | Die Summen-Konjunktiv des Ziels ist für nichtnegative Folgen zur getrennten Konvergenz äquivalent; die drei Distanzintegrale sind ohne Integrabilitätsvoraussetzung nichtnegativ – erster überhaupt übersetzter Satz über diese Integrale | **(a)** neu |
 | V03 | `V03_Energiegrenzwert.lean` `650748d9…b62168b96e64`, **ENDE 0** | `global_minimum_of_energy_limit` (Hilfslemma: Energiekonvergenz entlang der Teilfolge ⇒ `GlobalMinimum`), `t08_conclusion_of_inputs` (Hilfslemma), `t08_conclusion_from_minimizer` (Hilfslemma) | Der Konvergenz-übergang ist vollständig formal; die Eingabe (Energiekonvergenz) ist als Voraussetzung offen markiert | **(a)** für die Beweisführung; die tragenden Aussagen sind **Hilfslemmata mit Zusatzvoraussetzungen** (so benannt im Dateikopf) |
 | V04 | `V04_Feldkonvergenz.lean` `e02b4d7a…2598`, **ENDE 0** | `strict_mono_id_le`, `fieldUniformConvergence_subsequence`, `fieldUniformConvergence_id`, `fieldUniformConvergence_le_eps` | `FieldUniformConvergence` vererbt sich auf genau die Teilfolgengestalt, die die Zielkonklusion fordert | **(a)** neu |
 | V05 | `V05_Verschiebung.lean` `08e429dd…05760`, **ENDE 0** | `integral_shift_eq`, `integrable_shift`, `weightedNorm_shift`, `weightedV_shift`, `matterGradientSq_shift`, `fieldGradientSq_shift`, `fieldGradientFourth_shift`, `W2_shift_integrand`, `W4_shift_integrand` | Alle fünf Integralbausteine des quartischen Funktionals sind translationsinvariant (über `integral_add_right_eq_self`) | **(a)** neu |
@@ -356,8 +363,11 @@ Realistisch fehlen, geordnet nach Aufwand: (i) die Würfelabschätzung mit Appro
 (des Sammeldossiers §8.1) – ein großes, in sich geschlossenes Projekt; (ii) der
 Vanishing-Block mit Würfelüberdeckung; (iii) der annulare Schnitt mit exakter
 Ladungsaufteilung; (iv) die Uniformkonvexitätsschlüsse inklusive Kettenregel
-`e^{y/2}−1`; (v) der Interpolationschluss zur Feldkonvergenz; (vi) der schwache
-Gradient unter Translation (V06-Nachfolger); (vii) konstruierte nichttriviale
+`e^{y/2}−1`; (v) der Interpolationschluss zur Feldkonvergenz; (vi) die
+QuarticAdmissible-Invarianz unter Translation als Gesamtaussage — der schwache
+Gradient unter Translation und verschobene Profilobjekte stehen bereits in
+`T05Verschiebung.lean` des T05-Dossiers (`weakGradient_shift`,
+`shiftSegment`/`shiftMatter`, `capAdmissible_shift`); (vii) konstruierte nichttriviale
 Testprofile (Nichtleerheit). Sechs bis acht Lemmafamilien mit jeweils starkem
 Maßtheorie-Anteil – grob geschätzt mehrere Tausend Lean-Zeilen. Kurzfristig
 schließbar sind dagegen die Verdrahtungsstücke: mit V03 + V02 + V04 genügt für den
@@ -386,7 +396,7 @@ SHA-256 der Beweisversuche (volle Werte):
 | Datei | SHA-256 |
 |---|---|
 | `beweisversuche/T08/V01_Grundlagen.lean` | `6bfb51ae8e548a70b153501b1df0ef473f2369bdf5f815e76acf260bef473119` |
-| `beweisversuche/T08/V02_Summenzerlegung.lean` | `50bc2f4261e815ad6e5b4a9e48c0ba7dd27f4aa99b9830ee6dbe9d2239eb8aad` |
+| `beweisversuche/T08/V02_Summenzerlegung.lean` | `529f6253ad5a9ead2f9c59a2643b8e7159d2f394f4ed406379aea4aabc7b7cef` |
 | `beweisversuche/T08/V03_Energiegrenzwert.lean` | `650748d9387aca03753c1d8bbcd5d58d132421b48bc0d9f06edba62168b96e64` |
 | `beweisversuche/T08/V04_Feldkonvergenz.lean` | `e02b4d7afeea7071b5abbe11c80c9512d44a767ad3b56a7858b857ac8aed2598` |
 | `beweisversuche/T08/V05_Verschiebung.lean` | `08e429dd09e985c26105be661c900882d75d316f2de99b41b6bb70ea68605760` |
@@ -404,3 +414,22 @@ Tor-Kontrolle: `SSZExactClosureGate.lean` (SHA-256
 Zeile 20 mit `unknown identifier 'quartic_compactness_closed'`
 (`/home/error/.local/share/lean-pruefung/scratch/replay-voll-8/logs/SSZ-GM__SSZExactClosureGate.compile.log`,
 Zeilen 8 und 16 des Logs). Damit ist der Gesamtstand unverändert: **0 von 9 Zielen geschlossen.**
+
+---
+
+## 9. Nachtrag der Koordination nach der Gegenprüfung
+
+Die Gegenprüfung (`gegenpruefung/T08.md`, Urteil FEHLERHAFT, 6 Beanstandungen)
+wurde am 11. Dezember 2026 Eintrag für Eintrag am Quelltext, an den Protokollen
+und am Sammeldossier nachgeprüft; alle sechs trafen zu. Keine Änderung an den
+drei Statusachsen, am Zähler „0 von 9 Zielen geschlossen" oder an der
+Bewertung der Beweisversuche. Es wurde keine `.lean`-Datei geändert.
+
+| Nr. | Was stand | Was steht jetzt | Beleg |
+|---|---|---|---|
+| 1 | Abschnitt 6-Tabelle und Abschnitt 8: V02-Hash `50bc2f42…39eb8aad` | `529f6253…7b7cef` (voll: `529f6253ad5a9ead2f9c59a2643b8e7159d2f394f4ed406379aea4aabc7b7cef`); V02 gemäß Nacharbeitsauftrag in zwei Durchgängen neu übersetzt — alle sieben Protokolle tragen jetzt `QUELLE` = aktueller Datei-Hash, V01–V06 je fünf `MITMODUL`-Zeilen mit aktuellen Hashes, Kontrolle sechs; Endecodes unverändert (V01–V06 ENDE 0, Kontrolle ENDE 1) | `sha256sum beweisversuche/T08/V02_Summenzerlegung.lean`; `V02_Summenzerlegung.compile.log` (QUELLE-Zeile); Bauausgabe `dossier-korrektur/dossier-bau/T08/` |
+| 2 | Kopf §0: „LEAN_OK für die neun Hilfssätze der Versuche V01–V06" | „LEAN_OK für die 37 öffentlichen Hilfssätze der Versuche V01–V06 nebst dem privaten Hilfslemma `squeeze_zero` in V02" | Zählung am Quelltext: V01 9, V02 5+1 privat, V03 3, V04 4, V05 9, V06 7 — Summe 37+1; Axiomzeilen in den `.compile.log`-Dateien |
+| 3 | Abschnitt 5 Punkt 9 und Abschnitt 7 (vi): schwacher Gradient unter Translation und verschobene Profilobjekte als offen erklärt | beide als bereits bewiesen ausgewiesen (`T05Verschiebung.lean` des T05-Dossiers, ENDE 0: `weakGradient_shift` ab Zeile 41, `shiftSegment`/`shiftMatter` Zeilen 78/86, `capAdmissible_shift` Zeile 142); offen bleibt nur die QuarticAdmissible-Invarianz als Gesamtaussage | `beweisversuche/T05/T05Verschiebung.lean` und `T05Verschiebung.compile.log` (ENDE 0) |
+| 4 | Abschnitt 5 Punkt 3: „aus `e ≤ e(Q) ≤ m*Q < E*` folgt …" | „aus `e ≤ e(Q) ≤ mQ < E*` folgt …" (strikte Bindung gegen `mQ`, wie das Sammeldossier §8.3) | Sammeldossier `ACHT_HAUPTVERPFLICHTUNGEN_BEWEISDOSSIER.md` §8.3 (Zeilen 611–622) |
+| 5 | Abschnitt 5 Punkt 2: Konstante `6√3 G/ℓ` mit Quelle „Sammeldossier §8.1, Formel (M)" | Quelle berichtigt: `6√3 G/ℓ` ist §8.3s `C₊` (`E* = 1/(8C₊)`); Formel (M) aus §8.1 trägt die reine Konstante `6√3/π` | Sammeldossier Zeile 552 (`6\sqrt3/\pi`, Formel (M)) und Zeile 611 (`C_+=6\sqrt3 G/\ell`) |
+| 6 | Abschnitt 2.1: `potential_lower` mit „SSZPotential.lean:15–27" | „SSZPotential.lean:16–23" (`potential_upper` 25–37 unverändert) | SSZPotential.lean, Zeilen 16–23 (`theorem potential_lower`) |
