@@ -1,0 +1,44 @@
+theorem SSZ.M1.collar.eq_1 (u : SSZPaper.Korrektur.Analytic.Space → Real) (R : Real) :
+  Eq (SSZ.M1.collar u R)
+    (Set.indicator (SSZ.M1.Ring R)
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul (Inv.inv R) (Norm.norm (u x)))) :=
+  _
+
+theorem SSZ.M1.collar_bound :
+  forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.MemLp u (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume → (forall {R : Real},
+  LE.le (OfNat.ofNat 1) R → LE.le
+      (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.Ring R))
+        (fun (z : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (u z) (OfNat.ofNat 6))) (OfNat.ofNat 1) →
+  LE.le (MeasureTheory.eLpNorm (SSZ.M1.collar u R) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)
+    (ENNReal.ofReal (OfNat.ofNat 132))) :=
+  _
+
+theorem SSZ.M1.collar_bound._simp_1_3 (x : ENNReal) (n : Nat) (z : Real) :
+  Eq (HPow.hPow (HPow.hPow x n) z) (HPow.hPow x (HMul.hMul (Nat.cast n) z)) :=
+  _
+
+theorem SSZ.M1.eventually_in_ball (x : SSZPaper.Korrektur.Analytic.Space) :
+  Filter.Eventually
+    (fun (n : Nat) => Membership.mem (SSZ.M1.EuBall (OfNat.ofNat 0) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1))) x)
+    Filter.atTop :=
+  _
+
+theorem SSZ.M1.ring_six_small :
+  forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.MemLp u (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume → Filter.Eventually
+    (fun (n : Nat) =>
+    LE.le
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+          (SSZ.M1.Ring (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1))))
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (u x) (OfNat.ofNat 6))) (OfNat.ofNat 1))
+    Filter.atTop :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

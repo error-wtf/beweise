@@ -1,0 +1,27 @@
+theorem SSZ.M1.field_six_bound (f : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  forall {B : Real},
+  LE.le (OfNat.ofNat 132) B → (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.grad f i x) (OfNat.ofNat 2))) B) →
+  LE.le
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y f x) (OfNat.ofNat 6)))
+    (ENNReal.toReal (HPow.hPow (SSZ.M1.sobBound B) (OfNat.ofNat 6))) :=
+  _
+
+theorem SSZ.M1.field_six_bound._simp_1_1.{u} :
+  forall {α : Type u}
+    [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.1390266476._hygCtx._hyg.6 : PseudoMetricSpace α] {x y : α}
+    {ε : Real},
+  Eq (Membership.mem (Metric.closedBall x ε) y) (LE.le (Dist.dist y x) ε) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,38 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.Erase._proof_1",
+  "type": "MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)\n  SSZPaper.Korrektur.Analytic.Space"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.erased_local_cost",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p) (m : SSZ.M1.Mask)\n  (h : SSZ.M1.Ready s m) {D S : Set SSZPaper.Korrektur.Analytic.Space} {r : ℝ},\n  MeasurableSet D →\n    r ≤ 1 →\n      SSZ.M1.Erase m D S r →\n        MeasureTheory.Integrable (SSZ.M1.shellError s S r) MeasureTheory.volume →\n          SSZ.M1.localPart p (SSZ.M1.localize s m h) +\n              ∫ (x : SSZPaper.Korrektur.Analytic.Space) in D, SSZ.M1.site p s x ≤\n            SSZ.M1.localPart p s +\n              SSZ.M1.costFactor p * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.shellError s S r x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.no_energy_only_piece",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n            SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n              ∀ (m : ℕ → SSZ.M1.Mask) (D S : ℕ → Set SSZPaper.Korrektur.Analytic.Space) (r : ℕ → ℝ) (B : ℝ),\n                0 < B →\n                  Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in D n, SSZ.M1.jSite (s n) x)\n                      Filter.atTop (nhds 0) →\n                    Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in S n, SSZ.M1.shellData (s n) x)\n                        Filter.atTop (nhds 0) →\n                      (∀ᶠ (n : ℕ) in Filter.atTop,\n                          MeasurableSet (D n) ∧\n                            MeasurableSet (S n) ∧\n                              MeasureTheory.volume (S n) ≠ ⊤ ∧\n                                0 ≤ r n ∧\n                                  r n ≤ 1 ∧\n                                    MeasureTheory.volume.real (S n) * r n ^ 3 ≤ B ∧\n                                      SSZ.M1.Erase (m n) (D n) (S n) (r n)) →\n                        Filter.Tendsto\n                          (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in D n, SSZ.M1.site p (s n) x)\n                          Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.retained_mass",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p) (m : SSZ.M1.Mask),\n  SSZ.M1.SafeField (↑s).2 →\n    ∀ {D S : Set SSZPaper.Korrektur.Analytic.Space} {r : ℝ},\n      MeasurableSet D →\n        SSZ.M1.Erase m D S r →\n          SSZ.M1.massJ s - SSZ.M1.maskJ m s ≤ ∫ (x : SSZPaper.Korrektur.Analytic.Space) in D, SSZ.M1.jSite s x"
+ }
+]

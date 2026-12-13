@@ -59,7 +59,7 @@ lautet die Aussage in mathematischer Schreibweise, Quantoren in exakter Reihenfo
 > * **K3 (strenge Bindung):** `e < m·Q`,
 > * **K4 (Minimierer):** ein zulässiges Paar `u` mit globalem Minimum existiert.
 
-`E_cap[cap,Q](f,y) = Q²/(4J) + T + V_y + W₂` mit `J = ∫ e^(−4y)|f|²`,
+`E_cap(cap,Q; f,y) = Q²/(4J) + T + V_y + W₂` mit `J = ∫ e^(−4y)|f|²`,
 `V_y = ∫ e^(−2y)P(|f|²)`, `W₂ = (∫|∇y|²)/(8πG)`, definiert auf Paaren
 `(f, y) ∈ H¹(ℝ³;ℂ) × Ẑ¹` mit Zulässigkeit `GravityAdmissible` plus der
 Kappenbedingung `−cap ≤ y ≤ 0` fast überall (`CapAdmissible`,

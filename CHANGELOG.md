@@ -1,5 +1,25 @@
 # Änderungen am Archiv
 
+## 13.12.2026 – Ringwahl in M1
+
+**Zweiundzwanzigster Lauf vom 13. Dezember 2026.** Geprüft von 2026-12-12T23:07:38Z bis 2026-12-13T00:06:03Z. Der [Replay](forschung/belege/quittung.json) umfasst 327 gezählte Module in 36 Gruppen mit 4342 diagnostizierten Theoremen einschließlich Hilfssätzen und 4151 öffentlichen Theoremen im Nanoda-Lauf. Die 14 erwarteten roten Tore bleiben bestehen. [Gemeinsame Dichte und Schnittargumente](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Konzentration.md) enthalten jetzt die Auswahl massearmer Ringe ohne Tightness. Die allgemeine Dichotomie und T08 bleiben offen.
+
+## 12.12.2026 – Lokalisierung in M1
+
+**Einundzwanzigster Lauf vom 12. Dezember 2026.** Geprüft von 2026-12-12T22:06:07Z bis 2026-12-12T23:06:56Z. Der [Replay](forschung/belege/quittung.json) umfasst 325 gezählte Module in 36 Gruppen mit 4338 diagnostizierten Theoremen einschließlich Hilfssätzen und 4147 öffentlichen Theoremen im Nanoda-Lauf. Die 14 erwarteten roten Tore bleiben bestehen. [Gemeinsame Dichte und Schnittargumente](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Konzentration.md) liefern eine positive L⁴-Untergrenze und schließen unter Maskenvoraussetzungen auch eine reine Feldabspaltung aus. Die allgemeine Dichotomie und T08 bleiben offen.
+
+## 12.12.2026 – Subadditivität in M1
+
+**Achtzehnter Lauf vom 12. Dezember 2026.** Geprüft von 2026-12-12T16:43:59Z bis 2026-12-12T17:21:22Z. Der [Replay](forschung/belege/quittung.json) umfasst 304 gezählte Module in 36 Gruppen mit 4190 diagnostizierten Theoremen einschließlich Hilfssätzen und 3999 öffentlichen Theoremen im Nanoda-Lauf. Die 14 erwarteten roten Tore bleiben bestehen. [Strikte Skalierung und Subadditivität](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Subadditivitaet.md) gelten im quartischen Modell M1 für alle positiven Ladungen. Die Kompaktheit modulo Translationen und die Existenz eines Minimierers bleiben offen.
+
+## 12.12.2026 – Teilbeweise V17/V18 und Dossiers
+
+**Siebzehnter Lauf vom 12. Dezember 2026.** Geprüft von 2026-12-12T15:22:39Z bis 2026-12-12T15:57:36Z. Der [Replay](forschung/belege/quittung.json) umfasst 296 gezählte Module in 36 Gruppen mit 4115 diagnostizierten Theoremen einschließlich Hilfssätzen und 3924 öffentlichen Theoremen im Nanoda-Lauf. Die drei [Teilmodule zu V17 und V18](forschung/teile/README.md) behandeln die Simplexgeometrie, die Alternanz und die Korrektur des kubischen Beispiels. Die [neun Einzeldossiers samt Gegenprüfungen](forschung/abdeckung/dossiers/README.md) führen ältere Versuche getrennt vom strikten Replay. Die 14 erwarteten roten Tore bleiben bestehen.
+
+## 12.12.2026 – Quartische Bindung im Modell M1
+
+**Sechzehnter Lauf vom 12. Dezember 2026.** Geprüft von 2026-12-12T13:48:16Z bis 2026-12-12T14:19:49Z. Der [vollständige Replay](forschung/belege/quittung.json) umfasst 293 gezählte Module in 35 Gruppen. Lean diagnostizierte 3946 Theoreme einschließlich Hilfssätzen, Nanoda prüfte 3755 öffentliche Theoreme. 14 Tore bleiben erwartungsgemäß rot. Sechs neue Module erweitern die Gruppe SSZ-GM-Korrektur auf 26 Module. [Herleitung und Grenzen](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Direkte_Schranke.md) dokumentieren die direkte Lapse-Schranke, die L⁴-Kontrolle minimierender Folgen und die strikte Bindung für jedes Q > 0. T08 würde T07 implizieren. Existenz und Kompaktheit bleiben offen.
+
 ## 11.12.2026 (23:57 UTC) – Fünfzehnter strikter Replay: Korrekturfassung M1 der SSZ-Analytik; T02 und T06 in dieser Fassung bewiesen
 
 - **Fünfzehnter strikter Replay (23:26:21 bis 23:57:57 UTC; Werkzeug- und Belegstand, kein Abschluss der Forschung).** 41 Gruppen, 407 Modulzeilen (411 Quittungszeilen): 287 gezählte Module (darunter 4 Basismodule) mit 3864 diagnostizierten Theoremen (1999 direkt im Quelltext deklariert), davon 3673 öffentliche zusätzlich mit Nanoda nachgerechnet; 14 Tore, 83 Fassungszeilen, 20 Vorlagen, 2 Doppelgaben, 1 Prüfaufbau, 0 Ausnahmen, 0 fehlgeschlagen. Gegenüber dem vierzehnten Lauf (`tools/compare_receipt.py`) sind alle 391 gemeinsamen Quittungszeilen inhaltsgleich; neu sind die 20 Zeilen der Gruppe `SSZ-GM-Korrektur`.

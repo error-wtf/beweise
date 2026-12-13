@@ -1,0 +1,11 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.shell_mass_removal",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n            SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n              ∀ (m k : ℕ → SSZ.M1.Mask) (D S : ℕ → Set SSZPaper.Korrektur.Analytic.Space) (r : ℕ → ℝ) (B : ℝ),\n                0 < B →\n                  Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in D n, SSZ.M1.jSite (s n) x)\n                      Filter.atTop (nhds 0) →\n                    Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in S n, SSZ.M1.shellData (s n) x)\n                        Filter.atTop (nhds 0) →\n                      (∀ᶠ (n : ℕ) in Filter.atTop,\n                          MeasurableSet (D n) ∧\n                            MeasurableSet (S n) ∧\n                              MeasureTheory.volume (S n) ≠ ⊤ ∧\n                                0 ≤ r n ∧\n                                  r n ≤ 1 ∧\n                                    MeasureTheory.volume.real (S n) * r n ^ 3 ≤ B ∧\n                                      SSZ.M1.Erase (m n) (D n) (S n) (r n) ∧\n                                        ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),\n                                          (x ∉ D n → SSZ.M1.FlatMask (k n) x 0) ∧\n                                            (x ∈ D n → x ∉ S n → SSZ.M1.FlatMask (k n) x 1) ∧\n                                              (x ∈ S n → ∀ (i : Fin 3), |SSZ.M1.partialD (k n).a i x| ≤ r n)) →\n                        Filter.Tendsto\n                          (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in D n, SSZ.M1.shellData (s n) x)\n                          Filter.atTop (nhds 0)"
+ }
+]

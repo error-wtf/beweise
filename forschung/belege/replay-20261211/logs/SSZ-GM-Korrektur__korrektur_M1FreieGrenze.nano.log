@@ -1,0 +1,35 @@
+theorem SSZ.M1.exp_weight_errors :
+  forall {y : Real},
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (Real.exp y) → And
+    (LE.le (abs (HSub.hSub (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) y)) (OfNat.ofNat 1)))
+      (HMul.hMul (OfNat.ofNat 1024) (abs y)))
+    (And
+      (LE.le
+        (HSub.hSub (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) y))
+          (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) y))) (HMul.hMul (OfNat.ofNat 512) (abs y)))
+      (LE.le (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) y)) (OfNat.ofNat 16))) :=
+  _
+
+theorem SSZ.M1.gain_quadratic (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {r : Real},
+  LE.le (OfNat.ofNat 0) r → LE.le
+    (HSub.hSub (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2)) r)
+      (SSZPaper.Korrektur.Analytic.potential p r))
+    (HMul.hMul (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.lam p) (SSZPaper.Korrektur.Analytic.Parameters.b p))
+      (HPow.hPow r (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.mixed_young :
+  forall {a r : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le (OfNat.ofNat 0) r → (forall (y : Real),
+  LE.le (HMul.hMul (abs y) r)
+    (HAdd.hAdd (HMul.hMul a (HAdd.hAdd r (HPow.hPow y (OfNat.ofNat 6))))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow a (OfNat.ofNat 5))) (HPow.hPow r (OfNat.ofNat 2))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

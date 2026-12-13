@@ -1,0 +1,133 @@
+theorem SSZ.M1.abs_lipschitz_le :
+  forall {ψ : Real → Real} {L : Real},
+  (forall (s t : Real), LE.le (abs (HSub.hSub (ψ s) (ψ t))) (HMul.hMul L (abs (HSub.hSub s t)))) → (forall (t :
+      Real),
+  LE.le (abs (ψ t)) (HAdd.hAdd (abs (ψ (OfNat.ofNat 0))) (HMul.hMul L (abs t)))) :=
+  _
+
+theorem SSZ.M1.integrable_lipschitz_comp_moll_mul_compact :
+  forall {ψ : Real → Real},
+  Continuous ψ → (forall (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : Nat)
+    {test : SSZPaper.Korrektur.Analytic.Space → Real},
+  Continuous test → HasCompactSupport test → MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul
+      (ψ
+        (SSZ.M1.moll (SSZPaper.Korrektur.Analytic.SegmentProfile.y y)
+          (ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume) x)) (test x))
+    MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.integrable_lipschitz_comp_mul_compact :
+  forall {ψ : Real → Real} {L : Real},
+  (forall (s t : Real), LE.le (abs (HSub.hSub (ψ s) (ψ t))) (HMul.hMul L (abs (HSub.hSub s t)))) → Continuous ψ →
+  (forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.MemLp u (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume → (forall {test :
+      SSZPaper.Korrektur.Analytic.Space → Real},
+  Continuous test → HasCompactSupport test → MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul (ψ (u x)) (test x))
+    MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem SSZ.M1.integrable_tendsto_integral_bdd_mul_sub :
+  forall {B g : SSZPaper.Korrektur.Analytic.Space → Real} {c : Real},
+  MeasureTheory.MemLp g (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume → (forall (x :
+        SSZPaper.Korrektur.Analytic.Space),
+    LE.le (abs (B x)) c) →
+  MeasureTheory.AEStronglyMeasurable B MeasureTheory.MeasureSpace.volume → (forall {test :
+      SSZPaper.Korrektur.Analytic.Space → Real},
+  Continuous test → HasCompactSupport test → And
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul
+        (HMul.hMul (B x)
+          (HSub.hSub (SSZ.M1.moll g (ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume) x) (g x)))
+        (test x)) MeasureTheory.MeasureSpace.volume)
+    (Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HMul.hMul
+          (HMul.hMul (B x)
+            (HSub.hSub (SSZ.M1.moll g (ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume) x) (g x)))
+          (test x))) Filter.atTop (nhds (OfNat.ofNat 0)))) :=
+  _
+
+theorem SSZ.M1.integral_psi_moll_eq_neg :
+  forall {ψ d : Real → Real} {L c : Real},
+  Continuous ψ → (forall (s t : Real), LE.le (abs (HSub.hSub (ψ s) (ψ t))) (HMul.hMul L (abs (HSub.hSub s t)))) →
+  (forall (t : Real), HasDerivAt ψ (d t) t) → Continuous d → (forall (t : Real), LE.le (abs (d t)) c) →
+  (forall (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : Nat) (i : Fin (OfNat.ofNat 3))
+    {test : SSZPaper.Korrektur.Analytic.Space → Real},
+  ContDiff Real (WithTop.some Top.top) test → HasCompactSupport test → Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul
+        (ψ
+          (SSZ.M1.moll (SSZPaper.Korrektur.Analytic.SegmentProfile.y y)
+            (ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume) x))
+        (DFunLike.coe (fderiv Real test x) (Pi.single i (OfNat.ofNat 1)))))
+    (Neg.neg
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HMul.hMul
+          (HMul.hMul
+            (d
+              (SSZ.M1.moll (SSZPaper.Korrektur.Analytic.SegmentProfile.y y)
+                (ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume) x))
+            (SSZ.M1.moll (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i)
+              (ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume) x)) (test x))))) :=
+  _
+
+theorem SSZ.M1.partialD_comp_of_hasDerivAt :
+  forall {ψ d : Real → Real} {u : SSZPaper.Korrektur.Analytic.Space → Real} {x : SSZPaper.Korrektur.Analytic.Space}
+    (i : Fin (OfNat.ofNat 3)),
+  (forall (t : Real), HasDerivAt ψ (d t) t) → DifferentiableAt Real u x → Eq
+    (SSZ.M1.partialD (fun (z : SSZPaper.Korrektur.Analytic.Space) => ψ (u z)) i x)
+    (HMul.hMul (d (u x)) (SSZ.M1.partialD u i x)) :=
+  _
+
+theorem SSZ.M1.smooth_chain_rule :
+  forall {ψ d : Real → Real} {L c Ld : Real},
+  Continuous ψ → (forall (s t : Real), LE.le (abs (HSub.hSub (ψ s) (ψ t))) (HMul.hMul L (abs (HSub.hSub s t)))) →
+  (forall (t : Real), HasDerivAt ψ (d t) t) → Continuous d → (forall (t : Real), LE.le (abs (d t)) c) →
+  (forall (s t : Real), LE.le (abs (HSub.hSub (d s) (d t))) (HMul.hMul Ld (abs (HSub.hSub s t)))) → (forall (y :
+      SSZPaper.Korrektur.Analytic.SegmentProfile),
+  SSZPaper.Korrektur.Analytic.WeakGradient
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => ψ (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul (d (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+      (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x))) :=
+  _
+
+theorem SSZ.M1.weak_gradient_of_approx (y : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  forall {A D : Nat → Real → Real} {a d : Real → Real} {L C : Real},
+  (forall (n : Nat), Continuous (A n)) → (forall (n : Nat), Continuous (D n)) → (forall (n : Nat) (t : Real),
+    LE.le (abs (A n t)) (HMul.hMul L (abs t))) →
+  (forall (n : Nat) (t : Real), LE.le (abs (D n t)) C) → (forall (t : Real),
+    Filter.Tendsto (fun (n : Nat) => A n t) Filter.atTop (nhds (a t))) →
+  (forall (t : Real), Filter.Tendsto (fun (n : Nat) => D n t) Filter.atTop (nhds (d t))) → (forall (n : Nat),
+    SSZPaper.Korrektur.Analytic.WeakGradient
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => A n (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+      (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul (D n (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+        (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x))) →
+  SSZPaper.Korrektur.Analytic.WeakGradient
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => a (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul (d (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+      (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x)) :=
+  _
+
+theorem SSZ.M1.weak_gradient_of_approx._simp_1_1.{u_1} :
+  forall {G : Type u_1} [inst._@.Mathlib.Algebra.Group.Semigroup.2875213658._hygCtx._hyg.3 : Semigroup G] (a b c : G),
+  Eq (HMul.hMul a (HMul.hMul b c)) (HMul.hMul (HMul.hMul a b) c) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,84 @@
+@HasDerivAt.lhopital_zero_nhdsGT : ∀ {a : ℝ} {l : Filter ℝ} {f f' g g' : ℝ → ℝ},
+  (∀ᶠ (x : ℝ) in nhdsWithin a (Ioi a), HasDerivAt f (f' x) x) →
+    (∀ᶠ (x : ℝ) in nhdsWithin a (Ioi a), HasDerivAt g (g' x) x) →
+      (∀ᶠ (x : ℝ) in nhdsWithin a (Ioi a), g' x ≠ 0) →
+        Tendsto f (nhdsWithin a (Ioi a)) (nhds 0) →
+          Tendsto g (nhdsWithin a (Ioi a)) (nhds 0) →
+            Tendsto (fun x => f' x / g' x) (nhdsWithin a (Ioi a)) l →
+              Tendsto (fun x => f x / g x) (nhdsWithin a (Ioi a)) l
+@monotoneOn_of_deriv_nonneg : ∀ {D : Set ℝ},
+  Convex ℝ D →
+    ∀ {f : ℝ → ℝ},
+      ContinuousOn f D → DifferentiableOn ℝ f (interior D) → (∀ x ∈ interior D, 0 ≤ deriv f x) → MonotoneOn f D
+@eLpNorm_le_eLpNorm_fderiv_of_eq : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]
+  {E : Type u_2} [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E]
+  [inst_5 : BorelSpace E] [inst_6 : FiniteDimensional ℝ E] (μ : Measure E) [inst_7 : μ.IsAddHaarMeasure]
+  [inst_8 : FiniteDimensional ℝ F] {u : E → F},
+  ContDiff ℝ 1 u →
+    HasCompactSupport u →
+      ∀ {p p' : NNReal},
+        1 ≤ p →
+          0 < Module.finrank ℝ E →
+            (↑p')⁻¹ = ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹ →
+              eLpNorm u (↑p') μ ≤ ↑(SNormLESNormFDerivOfEqConst F μ ↑p) * eLpNorm (fderiv ℝ u) (↑p) μ
+@TendstoInMeasure.exists_seq_tendsto_ae : ∀ {α : Type u_1} {E : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [inst : PseudoEMetricSpace E] {f : ℕ → α → E} {g : α → E},
+  TendstoInMeasure μ f atTop g → ∃ ns, StrictMono ns ∧ ∀ᵐ (x : α) ∂μ, Tendsto (fun i => f (ns i) x) atTop (nhds (g x))
+@lintegral_liminf_le : ∀ {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {ι : Type u_2} {f : ι → α → ENNReal}
+  {u : Filter ι} [u.IsCountablyGenerated],
+  (∀ (i : ι), Measurable (f i)) → ∫⁻ (a : α), liminf (fun i => f i a) u ∂μ ≤ liminf (fun i => ∫⁻ (a : α), f i a ∂μ) u
+@integral_mono_ae : ∀ {α : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [inst_2 : PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E},
+  Integrable f μ → Integrable g μ → f ≤ᵐ[μ] g → ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+small_field : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {a : ℝ},
+  0 < a →
+    ∃ δ,
+      0 < δ ∧
+        ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+          SSZPaper.Korrektur.Analytic.W2 p (↑u).2 + SSZPaper.Korrektur.Analytic.W4 p (↑u).2 < δ →
+            ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), |(↑u).2.y x| < a
+density_cube_bound : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {E : ℝ},
+  0 ≤ E →
+    ∃ B,
+      0 < B ∧
+        ∀ (Q : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+          SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →
+            (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), Real.exp ((↑u).2.y x) ≤ 4) →
+              Integrable (fun x => SSZPaper.Korrektur.Analytic.density (↑u).1 x ^ 3) volume ∧
+                ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.density (↑u).1 x ^ 3 ≤ B
+integrated_gain : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {t R : ℝ},
+  1 < t →
+    0 < R →
+      ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+        (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), 1 / 4 ≤ Real.exp ((↑u).2.y x)) →
+          Integrable (fun x => SSZPaper.Korrektur.Analytic.density (↑u).1 x ^ 3) volume →
+            Integrable (gain p u) volume ∧
+              ∫ (x : SSZPaper.Korrektur.Analytic.Space), gain p u x ≤
+                (coeff p t R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), defectDensity p t u x) +
+                  16 * p.lam / R ^ 2 *
+                    ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.density (↑u).1 x ^ 3
+free_threshold : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {t Q e : ℝ} (ht : 1 < t)
+  (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Tendsto (fun n => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (s n)) atTop (nhds e) →
+    Tendsto (fun n => gap p ht Q (s n)) atTop (nhds 0) → p.m * Q ≤ e
+uniform_scaling_gap : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q e t : ℝ},
+  0 < Q →
+    ∀ (ht : 1 < t),
+      SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →
+        ∃ δ,
+          0 < δ ∧
+            ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+              SSZPaper.Korrektur.Analytic.quarticFunctional p Q u < e + δ → δ ≤ gap p ht Q u
+quartic_strict_scaling : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q e t v : ℝ},
+  0 < Q →
+    1 < t →
+      SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →
+        SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p (t * Q)) v → v < t * e
+quartic_subadditivity_all : ∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q P : ℝ},
+  0 < Q →
+    0 < P →
+      ∃ e f v,
+        SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e ∧
+          SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p P) f ∧
+            SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p (Q + P)) v ∧ v < e + f

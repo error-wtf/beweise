@@ -1,23 +1,29 @@
 # Offene Verpflichtungen – was verifiziert ist und was nicht
 
-Stand 11. Dezember 2026 (fünfzehnter strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
+Stand 12. Dezember 2026 (zweiundzwanzigster strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
 offen bleibt. Sie ändert kein Prüfurteil; sie bündelt es. Maßgeblich sind [Prüfstand](PRUEFSTAND.md) und
 [Satzregister](SATZREGISTER.md).
 
 ## Verifiziert
 
 Jeder Satz in [SATZINDEX.json](SATZINDEX.json) und [SATZREGISTER.md](SATZREGISTER.md) ist mit seinem elaborierten Typ
-und seiner Axiombasis festgehalten: 3864 Theoreme in 287 Modulen, 3673 öffentliche zusätzlich mit Nanoda
+und seiner Axiombasis festgehalten: 4342 Theoreme in 327 Modulen, 4151 öffentliche zusätzlich mit Nanoda
 nachgerechnet, nur `propext`, `Classical.choice`, `Quot.sound`, kein `sorry`, keine deklarierten Axiome. Das gilt
 für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind, steht im jeweiligen Typ. Seit dem zweiten Lauf
 vom 10. Dezember 2026 gehören die eigenen Quellsätze dazu (RH-Replay, Portal V2, verwandte Beweise); was davon nicht gedeckt ist,
 steht unten in der Tabelle.
 
+Die [direkte Abschätzung](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Direkte_Schranke.md) enthält in beiden Energieuntergrenzen den Term m* Q/4 mit m*=√(m²−λ). Für jede positive Ladung gilt strikte Bindung. Der Nachweis der Annahme des Infimums fehlt. T08 würde T07 implizieren. Die [Dossiers](abdeckung/dossiers/README.md) trennen M0 von M1. Die [Teilbeweise V17/V18](teile/README.md) schließen keine der folgenden physikalischen Verpflichtungen.
+
+[Strikte Skalierung und Subadditivität](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Subadditivitaet.md) gelten im quartischen Modell M1 für alle positiven Ladungen. Die Kompaktheit modulo Translationen und die Existenz eines Minimierers bleiben offen.
+
+[Gemeinsame Dichte und Schnittargumente](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Konzentration.md) liefern eine positive L⁴-Untergrenze und schließen unter Maskenvoraussetzungen auch eine reine Feldabspaltung aus. Die allgemeine Dichotomie und T08 bleiben offen.
+
 ## Offen
 
 | Offen | Wo | Was fehlt |
 |---|---|---|
-| Sieben analytische Hauptziele: flacher Schwellwert, flache Kompaktheit, Deckel-Existenz, Deckel-Kompaktheit, quartische kleine Ladung, quartische Kompaktheit – dazu im historischen Modell Gravitationskollaps und quartisches positives Infimum | [SSZExactClosureGate.lean](ssz/gesamtmanuskript/SSZExactClosureGate.lean) | Formale Beweise der Zieltypen aus [SSZAnalyticTargets.lean](ssz/gesamtmanuskript/SSZAnalyticTargets.lean). Im Dossier begründet, nicht formalisiert. Das Tor ist bewusst rot. In der [Korrekturfassung M1](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/) (glatte Testfunktionen in `WeakGradient`, gleiche Zieltypen) sind zwei der neun Ziele bewiesen und kernel- wie Nanoda-geprüft: T02 (Gravitationskollaps, `SSZ.M1.unbounded_gravity_collapse`) und T06 (quartisches positives Infimum, `SSZ.M1.quartic_positive_infimum`); die sieben anderen sind dort ebenso offen ([Zielstatus](abdeckung/ANALYTIC_TARGETS_STATUS.md)). |
+| Sechs offene M1-Ziele im ersten Tor – flacher Schwellwert, flache Kompaktheit, Deckel-Existenz, Deckel-Kompaktheit, quartische kleine Ladung, quartische Kompaktheit – dazu im historischen Modell Gravitationskollaps und quartisches positives Infimum | [SSZExactClosureGate.lean](ssz/gesamtmanuskript/SSZExactClosureGate.lean) | Formale Beweise der Zieltypen aus [SSZAnalyticTargets.lean](ssz/gesamtmanuskript/SSZAnalyticTargets.lean). Im Dossier begründet, nicht formalisiert. Das Tor ist bewusst rot. In der [Korrekturfassung M1](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/) (glatte Testfunktionen in `WeakGradient`, gleiche Zieltypen) sind zwei der neun Ziele bewiesen und kernel- wie Nanoda-geprüft: T02 (Gravitationskollaps, `SSZ.M1.unbounded_gravity_collapse`) und T06 (quartisches positives Infimum, `SSZ.M1.quartic_positive_infimum`); die sieben anderen sind dort ebenso offen ([Zielstatus](abdeckung/ANALYTIC_TARGETS_STATUS.md)). |
 | Neuntes analytisches Hauptziel `FinitePlateauTarget` (seit V5): positives Energieplateau `EStar` oberhalb einer Ladung `QStar`, darunter Minimierer mit Energie unterhalb des Plateaus, auf dem Plateau konstante Infima, darüber kein Minimierer | [SSZPlateauGate.lean](ssz/gesamtmanuskript/SSZPlateauGate.lean) | Formaler Beweis von `FinitePlateauTarget` aus [SSZQuarticPlateau.lean](ssz/gesamtmanuskript/SSZQuarticPlateau.lean). Weder durch ein Dossier begründet noch formalisiert; bis zum 10.12.2026 in keinem Tor erfasst. Das Tor ist bewusst rot; in der Korrekturfassung M1 ist das Ziel (T09) ebenfalls offen. |
 | Ohne formalen Zieltyp: kritischer Endpunkttyp, fundamentale Traversal, kovariante Gravitation | [Formalisierungsregister der Entwurfsfassung](ssz/gesamtmanuskript/hintergrund/FORMALISIERUNGSREGISTER.md) | Laut Register „zusätzlich offen“. Es gibt noch keine Zielproposition in Lean; sie muss zuerst mit dem ursprünglichen Aussagegehalt formuliert werden. |
 | CC-B01 Eigenzeit aus strukturellen Übergängen | [Carmen Core](ssz/carmen-core/README.md) | Keine unabhängig bestimmte Übergangsdauer; Phase allein nicht monoton. |

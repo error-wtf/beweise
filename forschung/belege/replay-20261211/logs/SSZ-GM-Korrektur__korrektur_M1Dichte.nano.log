@@ -1,0 +1,48 @@
+theorem SSZ.M1.density_cube_bound (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {E : Real},
+  LE.le (OfNat.ofNat 0) E → Exists
+    (fun (B : Real) =>
+    And (LT.lt (OfNat.ofNat 0) B)
+      (forall (Q : Real) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → Filter.Eventually
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          LE.le (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)) (OfNat.ofNat 4))
+          (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+      And
+        (MeasureTheory.Integrable
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x) (OfNat.ofNat 3))
+          MeasureTheory.MeasureSpace.volume)
+        (LE.le
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            HPow.hPow (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x) (OfNat.ofNat 3))) B))) :=
+  _
+
+theorem SSZ.M1.density_tail (f : SSZPaper.Korrektur.Analytic.MatterProfile) :
+  forall {R : Real},
+  LT.lt (OfNat.ofNat 0) R → MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.density f x) (OfNat.ofNat 3)) MeasureTheory.MeasureSpace.volume →
+  LE.le
+    (MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+        (Set.ofPred (fun (x : SSZPaper.Korrektur.Analytic.Space) => LT.lt R (SSZPaper.Korrektur.Analytic.density f x))))
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZPaper.Korrektur.Analytic.density f x))
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow R (OfNat.ofNat 2)))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.density f x) (OfNat.ofNat 3)))) :=
+  _
+
+theorem SSZ.M1.weight_two (z : Real) :
+  Eq (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) z))
+    (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (Real.exp z) (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

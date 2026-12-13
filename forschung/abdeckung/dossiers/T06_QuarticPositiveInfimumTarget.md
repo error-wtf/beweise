@@ -403,8 +403,12 @@ from pathlib import Path
 r = runpy.run_path('tools/build_research_register.py')
 tmp = Path(tempfile.mkdtemp(prefix='t06-regel-'))
 shutil.copytree('forschung/abdeckung/dossiers/beweisversuche/T06', tmp / r['VERSUCHE'])
-v = r['beweisversuche'](tmp)
-print(v); print(r['versuchsaxiome'](v, set(r['load_liste']()['axiome']), tmp))
+v = pruefen = r['beweisversuche']
+v = pruefen(tmp)
+axiomtest = r['versuchsaxiome']
+liste = r['load_liste']
+print(v)
+print(axiomtest(v, set(liste()['axiome']), tmp))
 EOF
 # => Register-Selbstpruefung: alle 7 Dateien ENDE 0; Saetze: A01:2, A02:2, A03:2,
 #    A04:5, B01:51, B02:4, Kontrolle:0
