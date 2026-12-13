@@ -42,3 +42,9 @@ Wähle a so klein, dass die ersten beiden Terme rechts zusammen unter mQ liegen.
 Bei zwei positiven Grenzmassen greift no_mask_split unter den dort genannten Schnittvoraussetzungen. Im zweiten Fall genügt eine verschwindende gewichtete Masse ∫_D jSite auf der zu entfernenden Region D. M1Restenergie kontrolliert die Kosten des Ladungsterms bei unveränderter Gesamtladung. M1Entfernung zeigt mit einer glatten Maske, dass ∫_D site gegen null geht. M1Restmasse kontrolliert die Gradienten. M1Restschluss beweist mit der Gegenmaske und homogeneous_field auch ∫_D shellData → 0. Das erfasst getrennte Feldkonzentrationen einschließlich des sechsten Moments.
 
 Beide Anwendungen benötigen passende Masken, geringe Übergangsmasse und die geometrische Schranke. Offen bleiben die vollständige Konstruktion aus der Konzentrationsalternative, Tightness nach gemeinsamer Translation, schwache Kompaktheit, Unterhalbstetigkeit und starker Normschluss. Erst anschließend kann die vorhandene Implikation T08 → T07 greifen.
+
+## Auswahl ohne Tightness · 13. Dezember
+
+Für g ≥ 0 mit ∫g ≤ B und beliebiges Zentrum a betrachtet cheap_annulus die N Ringe mit Innenradien 2ⁱR für 0 ≤ i < N. Ihre Massen sind Differenzen geschachtelter Kugelmassen. Wäre jede größer als ε bei Nε > B, so hätte bereits die größte Kugel Masse größer als B.
+
+Für eine Folge mit gleicher Schranke wählt select_annuli N = n+1 und ε = (B+1)/(n+1). Bei jedem vorgegebenen Rₙ → ∞ und beliebigen Zentren aₙ erhält man rₙ zwischen Rₙ und 2ⁿRₙ mit gegen null gehender Ringmasse. Für die Anwendung auf shellData kann man mit dem beschränkten Folgenschwanz beginnen. Die reine Ringwahl bestimmt noch keine Zentren mit positiver Kernmasse und keine äußere Restmasse.

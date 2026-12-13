@@ -1,5 +1,9 @@
 # Änderungen am Archiv
 
+## 13.12.2026 – Ringwahl in M1
+
+**Zweiundzwanzigster Lauf vom 13. Dezember 2026.** Geprüft von 2026-12-12T23:07:38Z bis 2026-12-13T00:06:03Z. Der [Replay](forschung/belege/quittung.json) umfasst 327 gezählte Module in 36 Gruppen mit 4342 diagnostizierten Theoremen einschließlich Hilfssätzen und 4151 öffentlichen Theoremen im Nanoda-Lauf. Die 14 erwarteten roten Tore bleiben bestehen. [Gemeinsame Dichte und Schnittargumente](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Konzentration.md) enthalten jetzt die Auswahl massearmer Ringe ohne Tightness. Die allgemeine Dichotomie und T08 bleiben offen.
+
 ## 12.12.2026 – Lokalisierung in M1
 
 **Einundzwanzigster Lauf vom 12. Dezember 2026.** Geprüft von 2026-12-12T22:06:07Z bis 2026-12-12T23:06:56Z. Der [Replay](forschung/belege/quittung.json) umfasst 325 gezählte Module in 36 Gruppen mit 4338 diagnostizierten Theoremen einschließlich Hilfssätzen und 4147 öffentlichen Theoremen im Nanoda-Lauf. Die 14 erwarteten roten Tore bleiben bestehen. [Gemeinsame Dichte und Schnittargumente](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Konzentration.md) liefern eine positive L⁴-Untergrenze und schließen unter Maskenvoraussetzungen auch eine reine Feldabspaltung aus. Die allgemeine Dichotomie und T08 bleiben offen.

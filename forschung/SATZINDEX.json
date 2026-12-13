@@ -39217,6 +39217,19 @@
   "korrekturarten": []
  },
  {
+  "name": "SSZ.M1.select_annuli",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Ringfolge",
+  "typ": "∀ (a : ℕ → SSZPaper.Korrektur.Analytic.Space) (g : ℕ → SSZPaper.Korrektur.Analytic.Space → ℝ) {B : ℝ}, (∀ (n : ℕ), MeasureTheory.Integrable (g n) MeasureTheory.volume) → (∀ (n : ℕ) (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ g n x) → (∀ (n : ℕ), ∫ (x : SSZPaper.Korrektur.Analytic.Space), g n x ≤ B) → ∀ (R : ℕ → ℝ), (∀ (n : ℕ), 0 < R n) → Filter.Tendsto R Filter.atTop Filter.atTop → ∃ r, Filter.Tendsto r Filter.atTop Filter.atTop ∧ (∀ (n : ℕ), R n ≤ r n ∧ 2 * r n ≤ 2 ^ (n + 1) * R n) ∧ Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.annulus (a n) (r n), g n x) Filter.atTop (nhds 0)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
   "name": "SSZ.M1.ring_local_quad",
   "gruppe": "SSZ-GM-Korrektur",
   "modul": "korrektur.M1Ringlokal",
@@ -39354,6 +39367,42 @@
   "axiome": [
    "propext",
    "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.annulus._proof_1",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Ringwahl",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.cheap_annulus",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Ringwahl",
+  "typ": "∀ (a : SSZPaper.Korrektur.Analytic.Space) {g : SSZPaper.Korrektur.Analytic.Space → ℝ}, MeasureTheory.Integrable g MeasureTheory.volume → (∀ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ g x) → ∀ {B ε : ℝ} (R : ℝ), ∫ (x : SSZPaper.Korrektur.Analytic.Space), g x ≤ B → ∀ (N : ℕ), B < ↑N * ε → ∃ i < N, ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.annulus a (2 ^ i * R), g x ≤ ε",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.cheap_annulus._proof_1_1",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Ringwahl",
+  "typ": "∀ (N i : ℕ), i + 1 ≤ N → ¬i ≤ N → False",
+  "axiome": [
+   "propext",
    "Quot.sound"
   ],
   "status": "STRENG_NANODA",

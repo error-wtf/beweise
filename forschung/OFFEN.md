@@ -1,13 +1,13 @@
 # Offene Verpflichtungen – was verifiziert ist und was nicht
 
-Stand 12. Dezember 2026 (einundzwanzigster strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
+Stand 12. Dezember 2026 (zweiundzwanzigster strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
 offen bleibt. Sie ändert kein Prüfurteil; sie bündelt es. Maßgeblich sind [Prüfstand](PRUEFSTAND.md) und
 [Satzregister](SATZREGISTER.md).
 
 ## Verifiziert
 
 Jeder Satz in [SATZINDEX.json](SATZINDEX.json) und [SATZREGISTER.md](SATZREGISTER.md) ist mit seinem elaborierten Typ
-und seiner Axiombasis festgehalten: 4338 Theoreme in 325 Modulen, 4147 öffentliche zusätzlich mit Nanoda
+und seiner Axiombasis festgehalten: 4342 Theoreme in 327 Modulen, 4151 öffentliche zusätzlich mit Nanoda
 nachgerechnet, nur `propext`, `Classical.choice`, `Quot.sound`, kein `sorry`, keine deklarierten Axiome. Das gilt
 für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind, steht im jeweiligen Typ. Seit dem zweiten Lauf
 vom 10. Dezember 2026 gehören die eigenen Quellsätze dazu (RH-Replay, Portal V2, verwandte Beweise); was davon nicht gedeckt ist,
