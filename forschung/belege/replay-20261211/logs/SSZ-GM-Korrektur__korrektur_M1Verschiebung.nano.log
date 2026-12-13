@@ -1,0 +1,46 @@
+theorem SSZ.M1.integrable_comp_add_right :
+  forall {F : SSZPaper.Korrektur.Analytic.Space → Real} (a : SSZPaper.Korrektur.Analytic.Space),
+  MeasureTheory.Integrable F MeasureTheory.MeasureSpace.volume → MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => F (HAdd.hAdd x a)) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.integrable_comp_sub_right :
+  forall {F : SSZPaper.Korrektur.Analytic.Space → Real} (a : SSZPaper.Korrektur.Analytic.Space),
+  MeasureTheory.Integrable F MeasureTheory.MeasureSpace.volume → MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => F (HSub.hSub x a)) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.integral_comp_add_right :
+  forall {F : SSZPaper.Korrektur.Analytic.Space → Real} (a : SSZPaper.Korrektur.Analytic.Space),
+  MeasureTheory.Integrable F MeasureTheory.MeasureSpace.volume → Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => F (HAdd.hAdd x a)))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : SSZPaper.Korrektur.Analytic.Space) => F x)) :=
+  _
+
+theorem SSZ.M1.integral_comp_sub_right :
+  forall {F : SSZPaper.Korrektur.Analytic.Space → Real} (a : SSZPaper.Korrektur.Analytic.Space),
+  MeasureTheory.Integrable F MeasureTheory.MeasureSpace.volume → Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => F (HSub.hSub x a)))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : SSZPaper.Korrektur.Analytic.Space) => F x)) :=
+  _
+
+theorem SSZ.M1.memLp_comp_add_right :
+  forall {F : SSZPaper.Korrektur.Analytic.Space → Real} {p : ENNReal} (a : SSZPaper.Korrektur.Analytic.Space),
+  MeasureTheory.MemLp F p MeasureTheory.MeasureSpace.volume → MeasureTheory.MemLp
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => F (HAdd.hAdd x a)) p MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.memLp_comp_sub_right :
+  forall {F : SSZPaper.Korrektur.Analytic.Space → Real} {p : ENNReal} (a : SSZPaper.Korrektur.Analytic.Space),
+  MeasureTheory.MemLp F p MeasureTheory.MeasureSpace.volume → MeasureTheory.MemLp
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => F (HSub.hSub x a)) p MeasureTheory.MeasureSpace.volume :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

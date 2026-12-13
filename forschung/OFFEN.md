@@ -1,13 +1,13 @@
 # Offene Verpflichtungen – was verifiziert ist und was nicht
 
-Stand 12. Dezember 2026 (zweiundzwanzigster strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
+Stand 13. Dezember 2026 (dreiundzwanzigster strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
 offen bleibt. Sie ändert kein Prüfurteil; sie bündelt es. Maßgeblich sind [Prüfstand](PRUEFSTAND.md) und
 [Satzregister](SATZREGISTER.md).
 
 ## Verifiziert
 
 Jeder Satz in [SATZINDEX.json](SATZINDEX.json) und [SATZREGISTER.md](SATZREGISTER.md) ist mit seinem elaborierten Typ
-und seiner Axiombasis festgehalten: 4342 Theoreme in 327 Modulen, 4151 öffentliche zusätzlich mit Nanoda
+und seiner Axiombasis festgehalten: 4359 Theoreme in 330 Modulen, 4168 öffentliche zusätzlich mit Nanoda
 nachgerechnet, nur `propext`, `Classical.choice`, `Quot.sound`, kein `sorry`, keine deklarierten Axiome. Das gilt
 für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind, steht im jeweiligen Typ. Seit dem zweiten Lauf
 vom 10. Dezember 2026 gehören die eigenen Quellsätze dazu (RH-Replay, Portal V2, verwandte Beweise); was davon nicht gedeckt ist,
@@ -18,6 +18,8 @@ Die [direkte Abschätzung](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERL
 [Strikte Skalierung und Subadditivität](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Subadditivitaet.md) gelten im quartischen Modell M1 für alle positiven Ladungen. Die Kompaktheit modulo Translationen und die Existenz eines Minimierers bleiben offen.
 
 [Gemeinsame Dichte und Schnittargumente](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Konzentration.md) liefern eine positive L⁴-Untergrenze und schließen unter Maskenvoraussetzungen auch eine reine Feldabspaltung aus. Die allgemeine Dichotomie und T08 bleiben offen.
+
+[Verschiebungsinvarianz und Nichtverschwinden](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_Verschiebung_Nichtverschwunden.md) (13.12., drei neue kernelgeprüfte Module): Translationssinvarianz von Integralen, Integrabilität und L^p; Verschiebungsinvarianz der schwachen Gradientenrelation (`weakGradient_comp_add_right`); Markov-Chebyshev für die Materiedichte und Nichtverschwinden als erster Baustein der T08-Kompaktheitsstraße. Die vollen Lions-Kompaktheit, Tightness und der starke Normschluss für T08/T07 bleiben offen.
 
 ## Offen
 

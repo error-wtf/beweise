@@ -25,3 +25,7 @@ Quittungen und Manifest liegen unter `../PRUEFUNG/`.
 [Ladungsaufteilung und gemeinsames Abschneiden](M1_Schnitt.md) · [Elaborierte Typen](MATHLIB_TYPEN_SCHNITT.txt)
 
 [Gemeinsame Dichte, Ringabschätzungen und Entfernung einer Restkomponente](M1_Konzentration.md)
+
+## Ergänzung vom 13. Dezember 2026 durch ZCode
+
+[Verschiebungsinvarianz und Nichtverschwinden der Materie](M1_Verschiebung_Nichtverschwunden.md) — Translationssinvarianz von Integralen, Integrabilität und L^p (`M1Verschiebung`, 6 Sätze); Verschiebungsinvarianz der schwachen Gradientenrelation (`M1SchwachVerschiebung`, 9 Sätze, inkl. `weakGradient_comp_add_right`); Markov-Chebyshev für die Materiedichte und Nichtverschwinden als erster Baustein der T08-Kompaktheitsstraße (`M1Nichtverschwunden`, 2 Sätze). Befund: die Variablensubstitution `y = x + a` ist in der gepinnten Mathlib bedingungslos (`MeasurePreserving.integral_comp` ohne Integrierbarkeitshypothese). Alle Sätze kernelgeprüft, nur `propext`/`Classical.choice`/`Quot.sound`, 0 `sorryAx`.

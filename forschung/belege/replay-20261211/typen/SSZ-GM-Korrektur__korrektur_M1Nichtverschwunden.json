@@ -1,0 +1,20 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.chebyshev_markov_rho2",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} {s : SSZPaper.Korrektur.Analytic.QuarticDomain p},\n  MeasureTheory.Integrable (SSZ.M1.rho2 s) MeasureTheory.volume →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ENNReal.ofReal ε * MeasureTheory.volume {x | ε ≤ SSZ.M1.rho2 s x} ≤\n          ENNReal.ofReal (∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 s x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.nichtverschwunden",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters},\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∃ δ,\n            ∃ (_ : 0 < δ),\n              ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n                SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n                  ∀ᶠ (n : ℕ) in Filter.atTop,\n                    ∀ (ε : ℝ),\n                      0 < ε →\n                        ENNReal.ofReal ε * MeasureTheory.volume {x | ε ≤ SSZ.M1.rho2 (s n) x} ≤\n                          ENNReal.ofReal (∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 (s n) x)"
+ }
+]

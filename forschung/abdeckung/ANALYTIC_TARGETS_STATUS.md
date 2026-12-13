@@ -1,10 +1,8 @@
 # Status der analytischen Hauptziele
 
-Stand des strikten Replays: 2026-12-13T00:06:03Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
+Stand des strikten Replays: 2026-12-13T14:07:57Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
 
 **9 Ziele.** Die Spalten M0 geben den historischen Stand wieder (Gruppe SSZ-GM): dort ist kein Ziel formal geschlossen (0); jedes Tor ist bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen, das Torprotokoll zeigt, dass die Konstante nicht existiert. **In der Korrekturfassung M1 (Testklasse C^∞, Gruppe SSZ-GM-Korrektur) sind 2 von 9 Zielen bewiesen: T02, T06.** Der Zieltyp ist wortgleich übernommen, der Satz im Replay STRENG_NANODA. Die übrigen Ziele sind in M1 offen; M0-Ergebnisse werden nicht auf M1 übertragen.
-
-**Grundlage Verschiebungsinvarianz (13.12., ZCode, kernelgeprüft, 0 sorryAx):** `korrektur.M1Verschiebung` (6 Sätze: Translationssinvarianz von Integralen, Integrabilität, L^p) und `korrektur.M1SchwachVerschiebung` (9 Sätze, inkl. `weakGradient_comp_add_right`: die schwache Gradientenrelation ist verschiebungsinvariant). Befund: die Variablensubstitution `y = x + a` ist in der gepinnten Mathlib **bedingungslos** (`MeasurePreserving.integral_comp` ohne Integrierbarkeitshypothese); damit ist die Verschiebungsinvarianz eine direkte Konsequenz, kein Research-Obstacle. Die offenen Ziele T01/T03/T04/T05/T07/T08/T09 reduzieren weiterhin auf die Lions-Kompaktheit auf ℝ³ (RelCompaktheit der Sobolev-Einbettung, Tightness/Konzentrations-Kompaktheit, gemeinsame Verschiebung, schwere Unterhalbstetigkeit, starker Normschluss), die in der gepinnten Mathlib **nicht** enthalten ist (eigene Forschungsverpflichtung, siehe `M1_T08_Kompaktheitsstrasse.md`, Schritte S1–S5).
 
 | ID | Ziel | Mathematik (M0) | Abdeckung (M0) | Verifikation (M0) | Zertifikat fehlt (Torprotokoll, M0) | Korrekturfassung M1 | Dossier |
 |---|---|---|---|---|---|---|---|

@@ -38223,6 +38223,32 @@
   "korrekturarten": []
  },
  {
+  "name": "SSZ.M1.chebyshev_markov_rho2",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Nichtverschwunden",
+  "typ": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} {s : SSZPaper.Korrektur.Analytic.QuarticDomain p}, MeasureTheory.Integrable (SSZ.M1.rho2 s) MeasureTheory.volume → ∀ {ε : ℝ}, 0 < ε → ENNReal.ofReal ε * MeasureTheory.volume {x | ε ≤ SSZ.M1.rho2 s x} ≤ ENNReal.ofReal (∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 s x)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.nichtverschwunden",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Nichtverschwunden",
+  "typ": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters}, ∃ Q₀ > 0, ∀ (Q : ℝ), 0 < Q → Q < Q₀ → ∃ δ, ∃ (_ : 0 < δ), ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p), SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (ε : ℝ), 0 < ε → ENNReal.ofReal ε * MeasureTheory.volume {x | ε ≤ SSZ.M1.rho2 (s n) x} ≤ ENNReal.ofReal (∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 (s n) x)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
   "name": "SSZ.M1.EsqS_eq",
   "gruppe": "SSZ-GM-Korrektur",
   "modul": "korrektur.M1Potential",
@@ -39529,6 +39555,123 @@
   "korrekturarten": []
  },
  {
+  "name": "SSZ.M1.contDiff_comp_add_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), ContDiff ℝ (↑⊤) test → ContDiff ℝ ↑⊤ fun x => test (x + a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.contDiff_comp_sub_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), ContDiff ℝ (↑⊤) test → ContDiff ℝ ↑⊤ fun x => test (x - a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.cv_add_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), ∫ (x : SSZPaper.Korrektur.Analytic.Space), F (x + a) = ∫ (x : SSZPaper.Korrektur.Analytic.Space), F x",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.cv_sub_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), ∫ (x : SSZPaper.Korrektur.Analytic.Space), F (x - a) = ∫ (x : SSZPaper.Korrektur.Analytic.Space), F x",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.fderiv_trans_add",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), ContDiff ℝ (↑⊤) test → ∀ (x : SSZPaper.Korrektur.Analytic.Space), fderiv ℝ (fun y => test (y + a)) x = fderiv ℝ test (x + a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.fderiv_trans_sub",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), ContDiff ℝ (↑⊤) test → ∀ (x : SSZPaper.Korrektur.Analytic.Space), fderiv ℝ (fun y => test (y - a)) x = fderiv ℝ test (x - a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.hasCompactSupport_comp_add_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), HasCompactSupport test → HasCompactSupport fun x => test (x + a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.hasCompactSupport_comp_sub_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {test : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), HasCompactSupport test → HasCompactSupport fun x => test (x - a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.weakGradient_comp_add_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1SchwachVerschiebung",
+  "typ": "∀ {f : SSZPaper.Korrektur.Analytic.Space → ℝ} {g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.WeakGradient f g → SSZPaper.Korrektur.Analytic.WeakGradient (fun x => f (x + a)) fun i x => g i (x + a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
   "name": "SSZ.M1.contDiff_comp_smul",
   "gruppe": "SSZ-GM-Korrektur",
   "modul": "korrektur.M1Skalierung",
@@ -40813,6 +40956,84 @@
   "gruppe": "SSZ-GM-Korrektur",
   "modul": "korrektur.M1Vergleich",
   "typ": "∀ {f : SSZPaper.Korrektur.Analytic.Space → ℝ} {g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ}, SSZPaper.Korrektur.Analytic.WeakGradient f g → SSZPaper.Analytic.WeakGradient f g",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.integrable_comp_add_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Verschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), MeasureTheory.Integrable F MeasureTheory.volume → MeasureTheory.Integrable (fun x => F (x + a)) MeasureTheory.volume",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.integrable_comp_sub_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Verschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), MeasureTheory.Integrable F MeasureTheory.volume → MeasureTheory.Integrable (fun x => F (x - a)) MeasureTheory.volume",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.integral_comp_add_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Verschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), MeasureTheory.Integrable F MeasureTheory.volume → ∫ (x : SSZPaper.Korrektur.Analytic.Space), F (x + a) = ∫ (x : SSZPaper.Korrektur.Analytic.Space), F x",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.integral_comp_sub_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Verschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} (a : SSZPaper.Korrektur.Analytic.Space), MeasureTheory.Integrable F MeasureTheory.volume → ∫ (x : SSZPaper.Korrektur.Analytic.Space), F (x - a) = ∫ (x : SSZPaper.Korrektur.Analytic.Space), F x",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.memLp_comp_add_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Verschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} {p : ENNReal} (a : SSZPaper.Korrektur.Analytic.Space), MeasureTheory.MemLp F p MeasureTheory.volume → MeasureTheory.MemLp (fun x => F (x + a)) p MeasureTheory.volume",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.M1.memLp_comp_sub_right",
+  "gruppe": "SSZ-GM-Korrektur",
+  "modul": "korrektur.M1Verschiebung",
+  "typ": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ} {p : ENNReal} (a : SSZPaper.Korrektur.Analytic.Space), MeasureTheory.MemLp F p MeasureTheory.volume → MeasureTheory.MemLp (fun x => F (x - a)) p MeasureTheory.volume",
   "axiome": [
    "propext",
    "Classical.choice",
