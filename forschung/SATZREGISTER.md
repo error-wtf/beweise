@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 40 Gruppen, 4706 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 4359 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 41 Gruppen, 4903 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 4556 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -3715,6 +3715,208 @@ Stand des Laufs: 40 Gruppen, 4706 diagnostizierte Theoreme, davon 15 in der Basi
 | `E067LeanB.P22_vanishes` | `c1ad6a4538ae.E067_LEAN_B_Reduction` | `∀ (a3 a4 f ell : ℝ), a3 ≠ 0 → f ≠ 0 → ell ≠ 0 → a4 ≠ 0 → E067LeanB.P22 a3 a4 f ell = 0` | propext, Classical.choice, Quot.sound |
 | `E067LeanB.b1._proof_1` | `c1ad6a4538ae.E067_LEAN_B_Reduction` | `(1 + 1).AtLeastTwo` | propext |
 | `E067LeanB.luminal_instance` | `c1ad6a4538ae.E067_LEAN_B_Reduction` | `∀ (K : Matrix (Fin 3) (Fin 3) ℝ) (fh : ℝ), K.det ≠ 0 → K⁻¹ * fh • K = fh • 1` | propext, Classical.choice, Quot.sound |
+
+## SSZ-Originale – SSZ – mathematische Prüfung der Originalarbeiten
+
+| Satz | Modul | Elaborierter Typ | Axiome |
+|---|---|---|---|
+| `SSZ.D042.agrees_iff` | `Bezugsrahmen` | `∀ {x y : ℝ}, \|x\| < 1 → \|y\| < 1 → (SSZ.D042.boost x y = x + y ↔ x + y = 0 ∨ x * y = 0)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D042.boost.eq_1` | `Bezugsrahmen` | `∀ (x y : ℝ), SSZ.D042.boost x y = (x + y) / (1 + x * y)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D042.causal` | `Bezugsrahmen` | `∀ {x y : ℝ}, \|x\| < 1 → \|y\| < 1 → \|SSZ.D042.boost x y\| < 1` | propext, Classical.choice, Quot.sound |
+| `SSZ.D042.counterexample` | `Bezugsrahmen` | `\|3 / 4\| < 1 ∧ 3 / 4 + 3 / 4 > 1 ∧ SSZ.D042.boost (3 / 4) (3 / 4) = 24 / 25` | propext, Classical.choice, Quot.sound |
+| `SSZ.D042.cubic_error` | `Bezugsrahmen` | `∀ {x y d : ℝ}, \|x\| ≤ d → \|y\| ≤ d → d < 1 → \|x + y - SSZ.D042.boost x y\| ≤ 2 * d ^ 3 / (1 - d ^ 2)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D042.cubic_error._simp_1_2` | `Bezugsrahmen` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZ.D042.cubic_error._simp_1_3` | `Bezugsrahmen` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZ.D042.cubic_error._simp_1_4` | `Bezugsrahmen` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZ.D042.cubic_error._simp_1_5` | `Bezugsrahmen` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZ.D042.cubic_error._simp_1_6` | `Bezugsrahmen` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZ.D042.cubic_error._simp_1_7` | `Bezugsrahmen` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZ.D042.cubic_error._simp_1_8` | `Bezugsrahmen` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZ.D042.denom` | `Bezugsrahmen` | `∀ {x y : ℝ}, \|x\| < 1 → \|y\| < 1 → 0 < 1 + x * y` | propext, Classical.choice, Quot.sound |
+| `SSZ.D042.slope` | `Bezugsrahmen` | `∀ {x y t s g T X : ℝ}, \|x\| < 1 → \|y\| < 1 → 0 < t → 0 < g → s = y * t → T = g * (t + x * s) → X = g * (s + x * t) → 0 < T ∧ X / T = SSZ.D042.boost x y` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.abstract_duality` | `DualVelocities` | `∀ {c rs r v : ℝ}, 0 < c → 0 < rs → rs < r → 0 < v → √(1 - (c / v) ^ 2) = √(1 - rs / r) → SSZ.D049.escape c rs r * v = c ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.duality_of_matching` | `DualVelocities` | `∀ {c rs r v : ℝ}, 0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → SSZ.D049.escape c rs r / c * (v / c) = 1 ∧ SSZ.D049.escape c rs r * v = c ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.fall_gt` | `DualVelocities` | `∀ {c rs r : ℝ}, 0 < c → 0 < rs → rs < r → c < SSZ.D049.fall c rs r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.fall_ratio_of_matching` | `DualVelocities` | `∀ {c rs r v : ℝ}, 0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → v / c = √(r / rs) ∧ c < v` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.matched_duality` | `DualVelocities` | `∀ {c rs r v : ℝ}, 0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → v / c = √(r / rs) ∧ c < v ∧ SSZ.D049.escape c rs r / c * (v / c) = 1 ∧ SSZ.D049.escape c rs r * v = c ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.matching_iff` | `DualVelocities` | `∀ {c rs r v : ℝ}, 0 < c → 0 < rs → rs < r → 0 < v → (SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r ↔ v = SSZ.D049.fall c rs r)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.newton_escape` | `DualVelocities` | `∀ {c r G M : ℝ}, 0 < c → 0 < G → 0 < M → 0 < r → √(2 * G * M / r) = SSZ.D049.escape c (2 * G * M / c ^ 2) r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.of_roots` | `DualVelocities` | `∀ {c rs r v : ℝ}, 0 < c → 0 < rs → rs < r → 0 < v → √(1 - (c / v) ^ 2) = √(1 - rs / r) → v = SSZ.D049.fall c rs r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.product` | `DualVelocities` | `∀ {rs r : ℝ}, 0 < rs → 0 < r → ∀ (c : ℝ), SSZ.D049.escape c rs r * SSZ.D049.fall c rs r = c ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.product_of_matching` | `DualVelocities` | `∀ {c rs r v : ℝ}, 0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → SSZ.D049.escape c rs r * v = c ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.unique_match` | `DualVelocities` | `∀ {c rs r : ℝ}, 0 < c → 0 < rs → rs < r → ∃! v, c < v ∧ SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r` | propext, Classical.choice, Quot.sound |
+| `Original.freq._proof_1` | `Helizitaet` | `(3 + 1).AtLeastTwo` | propext |
+| `Original.freq._proof_2` | `Helizitaet` | `(1 + 1).AtLeastTwo` | propext |
+| `Original.freq.eq_1` | `Helizitaet` | `∀ (w x : ℝ), Original.freq w x = (√(w ^ 2 + 4 * x ^ 2) + w) / 2` | propext, Classical.choice, Quot.sound |
+| `Original.freq_solution` | `Helizitaet` | `∀ (w : ℝ) {x : ℝ}, 0 < x → 0 < Original.freq w x ∧ Original.freq w x ^ 2 - w * Original.freq w x - x ^ 2 = 0` | propext, Classical.choice, Quot.sound |
+| `Original.freq_unique` | `Helizitaet` | `∀ (w : ℝ) {x z : ℝ}, 0 < x → 0 < z → z ^ 2 - w * z - x ^ 2 = 0 → z = Original.freq w x` | propext, Classical.choice, Quot.sound |
+| `Original.group_speed` | `Helizitaet` | `∀ {c k : ℝ}, 0 < c → 0 < k → ∀ (w : ℝ), HasDerivAt (fun t => Original.freq w (c * t)) (2 * c ^ 2 * k / √(w ^ 2 + 4 * (c * k) ^ 2)) k ∧ 0 < 2 * c ^ 2 * k / √(w ^ 2 + 4 * (c * k) ^ 2) ∧ 2 * c ^ 2 * k / √(w ^ 2 + 4 * (c * k) ^ 2) ≤ c` | propext, Classical.choice, Quot.sound |
+| `Original.helicity_gap` | `Helizitaet` | `∀ (w x : ℝ), Original.freq w x - Original.freq (-w) x = w` | propext, Classical.choice, Quot.sound |
+| `Original.printed_minus` | `Helizitaet` | `∀ (w : ℝ) {x : ℝ}, 0 < x → w / 2 - √(w ^ 2 + 4 * x ^ 2) / 2 = -Original.freq (-w) x ∧ w / 2 - √(w ^ 2 + 4 * x ^ 2) / 2 < 0` | propext, Classical.choice, Quot.sound |
+| `Original.weak_rotation_bound` | `Helizitaet` | `∀ (w : ℝ) {x : ℝ}, 0 < x → 0 ≤ Original.freq w x - (x + w / 2) ∧ Original.freq w x - (x + w / 2) ≤ w ^ 2 / (8 * x)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.above_threshold_iff` | `Lichtlaufzeit` | `∀ {G M m E r : ℝ}, 0 < G * M → 0 < E → 0 < r → (SSZ.D045.gravityEnergy G M m r < E ↔ SSZ.D045.radius G M m E < r)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.balance_independent` | `Lichtlaufzeit` | `∀ {G M m r c v γGR γSR L : ℝ}, 0 < G * M → 0 < m → 0 < r → 0 < c → 0 < v → 0 < γGR → 0 < γSR → 0 < L → ∀ (greater balanced : Prop), ∃ E τ t, 0 < E ∧ 0 < τ ∧ 0 < t ∧ c * t = γGR * L + γSR * v * τ ∧ (E > SSZ.D045.gravityEnergy G M m r ↔ greater) ∧ (γSR * v * τ = γGR * L ↔ balanced)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.common_conversion` | `Lichtlaufzeit` | `∀ {Egr Esr k γGR γSR L v τ : ℝ}, 0 < k → Egr = k * (γGR * L) → Esr = k * (γSR * v * τ) → (Esr = Egr ↔ γSR * v * τ = γGR * L) ∧ (Esr > Egr ↔ γSR * v * τ > γGR * L)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.fallSpeed._proof_1` | `Lichtlaufzeit` | `(1 + 1).AtLeastTwo` | propext |
+| `SSZ.D045.fall_speed_decreases` | `Lichtlaufzeit` | `∀ {G M a b : ℝ}, 0 < G * M → 0 < a → a < b → SSZ.D045.fallSpeed G M b < SSZ.D045.fallSpeed G M a` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.gravity_energy_eq` | `Lichtlaufzeit` | `∀ {G M m r : ℝ}, 0 < G * M → 0 < r → SSZ.D045.gravityEnergy G M m r = 2 * G * M * m / r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.radius.eq_1` | `Lichtlaufzeit` | `∀ (G M m E : ℝ), SSZ.D045.radius G M m E = 2 * G * M / (E / m)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.radius_energy_decreases` | `Lichtlaufzeit` | `∀ {G M m a b : ℝ}, 0 < G * M → 0 < m → 0 < a → a < b → SSZ.D045.radius G M m b < SSZ.D045.radius G M m a` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.radius_eq` | `Lichtlaufzeit` | `∀ {G M m E : ℝ}, SSZ.D045.radius G M m E = 2 * G * M * m / E` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.radius_scale` | `Lichtlaufzeit` | `∀ {G M m E v k : ℝ}, 0 < m → E = k * m * v ^ 2 → SSZ.D045.radius G M m E = 2 * G * M / (k * v ^ 2)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.radius_scale_exact` | `Lichtlaufzeit` | `∀ {G M m E v : ℝ}, 0 < m → E = m * v ^ 2 → SSZ.D045.radius G M m E = 2 * G * M / v ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.radius_speed_decreases` | `Lichtlaufzeit` | `∀ {G M a b : ℝ}, 0 < G * M → 0 < a → a < b → 2 * G * M / b ^ 2 < 2 * G * M / a ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.radius_unbounded_at_zero` | `Lichtlaufzeit` | `∀ {G M m : ℝ}, 0 < G * M → 0 < m → ∀ (R : ℝ), ∃ δ > 0, ∀ (E : ℝ), 0 < E → E < δ → R < SSZ.D045.radius G M m E` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.scale_coefficient_iff` | `Lichtlaufzeit` | `∀ {G M m E v k : ℝ}, 0 < G * M → 0 < m → 0 < v → 0 < k → E = k * m * v ^ 2 → (SSZ.D045.radius G M m E = 2 * G * M / v ^ 2 ↔ k = 1)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.threshold.eq_1` | `Lichtlaufzeit` | `∀ (G M m E r : ℝ), SSZ.D045.threshold G M m E r = (E = SSZ.D045.gravityEnergy G M m r)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.threshold_formula` | `Lichtlaufzeit` | `∀ {G M m E r : ℝ}, 0 < G * M → 0 < m → 0 < r → SSZ.D045.threshold G M m E r → 0 < E ∧ r = 2 * G * M / (E / m) ∧ r = 2 * G * M * m / E` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.threshold_radius` | `Lichtlaufzeit` | `∀ {G M m E r : ℝ}, 0 < G * M → 0 < m → 0 < r → SSZ.D045.threshold G M m E r → r = 2 * G * M / (E / m) ∧ r = 2 * G * M * m / E` | propext, Classical.choice, Quot.sound |
+| `SSZ.D045.threshold_unique` | `Lichtlaufzeit` | `∀ {G M m E : ℝ}, 0 < G * M → 0 < m → 0 < E → ∃! r, 0 < r ∧ SSZ.D045.threshold G M m E r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.cancellation` | `Linienabgleich` | `∀ {n a b : ℝ}, 0 < n → 0 < a → 0 < b → ∀ (f : ℝ), 0 < SSZ.D052.segments n a b ∧ SSZ.D052.shifted n f a b = f * a / b` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.cancellation._simp_1_1` | `Linienabgleich` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZ.D052.cancellation._simp_1_2` | `Linienabgleich` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZ.D052.cancellation._simp_1_3` | `Linienabgleich` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZ.D052.cancellation._simp_1_4` | `Linienabgleich` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZ.D052.cancellation._simp_1_5` | `Linienabgleich` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZ.D052.cancellation._simp_1_6` | `Linienabgleich` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.cancellation._simp_1_7` | `Linienabgleich` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZ.D052.compatible_rounding` | `Linienabgleich` | `∀ {r : ℝ}, 1420405750 ≤ r → r ≤ 1420405753 → ∃! b, 205 / 1000 < b ∧ b < 215 / 1000 ∧ SSZ.D052.shifted 4 SSZ.D052.fUV SSZ.D052.uv b = r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.discrepancy` | `Linienabgleich` | `∀ {r : ℝ}, 1420405750 ≤ r → r ≤ 1420405753 → SSZ.D052.shifted 4 SSZ.D052.fUV SSZ.D052.uv SSZ.D052.radio ≠ r ∧ 37 / 10000 < (SSZ.D052.shifted 4 SSZ.D052.fUV SSZ.D052.uv SSZ.D052.radio - r) / r ∧ (SSZ.D052.shifted 4 SSZ.D052.fUV SSZ.D052.uv SSZ.D052.radio - r) / r < 38 / 10000` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.exact_iff` | `Linienabgleich` | `∀ {n a b r : ℝ}, 0 < n → 0 < a → 0 < b → 0 < r → ∀ (f : ℝ), SSZ.D052.shifted n f a b = r ↔ b = f * a / r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.fUV._proof_1` | `Linienabgleich` | `(3289999999999999 + 1).AtLeastTwo` | propext |
+| `SSZ.D052.fUV.eq_1` | `Linienabgleich` | `SSZ.D052.fUV = 3290000000000000` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.printed_data` | `Linienabgleich` | `SSZ.D052.segments 4 SSZ.D052.uv SSZ.D052.radio = 120000000 / 13 ∧ SSZ.D052.shifted 4 SSZ.D052.fUV SSZ.D052.uv SSZ.D052.radio = 4277000000 / 3 ∧ SSZ.D052.fUV * SSZ.D052.uv = 299390000 ∧ SSZ.D052.fUV * SSZ.D052.uv < 299792458` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.radio._proof_1` | `Linienabgleich` | `(20 + 1).AtLeastTwo` | propext |
+| `SSZ.D052.radio._proof_2` | `Linienabgleich` | `(99 + 1).AtLeastTwo` | propext |
+| `SSZ.D052.radio.eq_1` | `Linienabgleich` | `SSZ.D052.radio = 21 / 100` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.residual` | `Linienabgleich` | `∀ {n a b : ℝ}, 0 < n → 0 < a → 0 < b → ∀ (f c : ℝ), SSZ.D052.shifted n f a b - c / b = (f * a - c) / b` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.segments.eq_1` | `Linienabgleich` | `∀ (n a b : ℝ), SSZ.D052.segments n a b = n * b / a` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.shifted.eq_1` | `Linienabgleich` | `∀ (n f a b : ℝ), SSZ.D052.shifted n f a b = f * (n / SSZ.D052.segments n a b)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D052.uv._proof_1` | `Linienabgleich` | `(90 + 1).AtLeastTwo` | propext |
+| `SSZ.D052.uv._proof_2` | `Linienabgleich` | `(999999999 + 1).AtLeastTwo` | propext |
+| `SSZ.D052.uv.eq_1` | `Linienabgleich` | `SSZ.D052.uv = 91 / 1000000000` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.at_two_pc` | `Nebelprofil` | `∀ {a : ℝ}, 0 < a → a ≤ 15 / 100 → 9 / 10 < SSZ.D053.profile a (19 / 10) 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.envelope` | `Nebelprofil` | `∀ {a : ℝ}, 0 < a → a ≤ 15 / 100 → ∀ (rc r : ℝ), 17 / 20 ≤ SSZ.D053.profile a rc r ∧ SSZ.D053.profile a rc r < 1` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.figure_scale` | `Nebelprofil` | `∀ {s : ℝ}, √(10 ^ 2 + s ^ 2 * (1 - 88 / 100)) - 10 = 5 ↔ s ^ 2 = 3125 / 3` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.increasing` | `Nebelprofil` | `∀ {a rc : ℝ}, 0 < a → 0 < rc → StrictMonoOn (SSZ.D053.profile a rc) (Set.Ici 0)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.integrated_lower` | `Nebelprofil` | `∀ {a : ℝ}, 0 < a → a ≤ 15 / 100 → ∀ (rc : ℝ), 153 / 40 ≤ ∫ (r : ℝ) in 0..9 / 2, SSZ.D053.profile a rc r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.kinetic_ratio` | `Nebelprofil` | `∀ {g v u : ℝ}, 0 < g → 0 < v → 0 ≤ u → (u ^ 2 = v ^ 2 / g ↔ u = v / √g)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.mass_mismatch` | `Nebelprofil` | `∀ {a c pc mu : ℝ}, 0 < a → a ≤ 15 / 100 → ∀ (rc : ℝ), 299000000 ≤ c → 30000000000000000 ≤ pc → 0 < mu → mu ≤ 133000000000000000000 → 75000000000000 < SSZ.D053.solarMasses a rc c pc mu` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.negative_rhs` | `Nebelprofil` | `∀ {g c v : ℝ}, 0 < g → g ≤ 9 / 10 → 299000 ≤ c → \|v\| ≤ 16 → v ^ 2 + 2 * c ^ 2 * (1 - 1 / g) < 0` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.radio_shift` | `Nebelprofil` | `5 - 5 * (92 / 100) = 2 / 5 ∧ 5 / (92 / 100) - 5 = 10 / 23 ∧ ∀ (f : ℝ), f - f * (92 / 100) = 1 ↔ f = 25 / 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.required_factor` | `Nebelprofil` | `∀ {g v : ℝ}, 0 < g → 14 ≤ v → v ≤ 16 → SSZ.D053.excess g (v - 5) = 5 → 9 / 14 ≤ g ∧ g ≤ 11 / 16` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.required_speed` | `Nebelprofil` | `∀ (v : ℝ), SSZ.D053.excess (9 / 10) v = 5 ↔ v = 45` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.smaller_nearby` | `Nebelprofil` | `∀ {a rc r : ℝ}, 0 < a → 0 < rc → 0 < r → ∀ {d : ℝ}, 0 < d → ∃ s, 0 < s ∧ \|s - r\| < d ∧ SSZ.D053.profile a rc s < SSZ.D053.profile a rc r` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.solarMasses._proof_1` | `Nebelprofil` | `(8 + 1).AtLeastTwo` | propext |
+| `SSZ.D053.solarMasses._proof_2` | `Nebelprofil` | `(1 + 1).AtLeastTwo` | propext |
+| `SSZ.D053.solarMasses.eq_1` | `Nebelprofil` | `∀ (a rc c pc mu : ℝ), SSZ.D053.solarMasses a rc c pc mu = (c ^ 2 * pc * ∫ (r : ℝ) in 0..9 / 2, SSZ.D053.profile a rc r) / mu` | propext, Classical.choice, Quot.sound |
+| `SSZ.D053.speed_bound` | `Nebelprofil` | `∀ {g v : ℝ}, 17 / 20 ≤ g → 0 ≤ v → v ≤ 11 → SSZ.D053.excess g v ≤ 33 / 17` | propext, Classical.choice, Quot.sound |
+| `SSZ.D044.aliasing` | `Segmentgesetz` | `∀ {L : ℝ}, 0 < L → ∀ (p x y : ℝ), y < y + L / 2 ∧ SSZ.D044.mode L p (Real.pi / 2) x (y + L / 2) = SSZ.D044.mode L p (Real.pi / 2) x y` | propext, Classical.choice, Quot.sound |
+| `SSZ.D044.common_clock` | `Segmentgesetz` | `∀ {A B T : ℝ}, 0 < A → 0 < B → 0 < T → (B / T / (A / T) = A / B ↔ A = B)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D044.degenerate` | `Segmentgesetz` | `∀ (L p x : ℝ), ¬Function.Injective (SSZ.D044.mode L p 0 x)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D044.emission` | `Segmentgesetz` | `∀ {A B c : ℝ}, 0 < A → A < B → 0 < c → c / (4 * c / A) = A / 4 ∧ 4 * c / B < 4 * c / A ∧ c / (4 * c / A) < c / (4 * c / B)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D044.finite_bounds` | `Segmentgesetz` | `∀ (n : ℕ) (L p θ : Fin n → ℝ) (x y : ℝ), 0 ≤ ∑ i, SSZ.D044.mode (L i) (p i) (θ i) x y ∧ ∑ i, SSZ.D044.mode (L i) (p i) (θ i) x y ≤ ↑n` | propext, Classical.choice, Quot.sound |
+| `SSZ.D044.mode._proof_1` | `Segmentgesetz` | `(1 + 1).AtLeastTwo` | propext |
+| `SSZ.D044.mode.eq_1` | `Segmentgesetz` | `∀ (L p θ x y : ℝ), SSZ.D044.mode L p θ x y = \|Real.sin (2 * Real.pi / L * (x * Real.cos θ + y * Real.sin θ) + p)\| ^ 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.D044.total_energy` | `Segmentgesetz` | `∀ {c : ℝ}, 0 < c → ∀ (E₀ Eext : ℝ), have m := (E₀ + Eext) / c ^ 2; E₀ + Eext = m * c ^ 2 ∧ (Eext = m * c ^ 2 ↔ E₀ = 0) ∧ (E₀ = m * c ^ 2 ↔ Eext = 0)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.arc` | `Spirale` | `∀ (k o t u : ℝ), k ≠ 0 → ∫ (x : ℝ) in t..u, SSZ.D048.speed k o x = √(1 + k ^ 2) / k * (SSZ.D048.r k o u - SSZ.D048.r k o t)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.arc._simp_1_1` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZ.D048.arc._simp_1_2` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZ.D048.arc._simp_1_3` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZ.D048.arc._simp_1_4` | `Spirale` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZ.D048.arc._simp_1_5` | `Spirale` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZ.D048.arc._simp_1_6` | `Spirale` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.arc._simp_1_7` | `Spirale` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZ.D048.curvature.eq_1` | `Spirale` | `∀ (k o t : ℝ), SSZ.D048.curvature k o t = \|SSZ.D048.vx k o t * SSZ.D048.ay k o t - SSZ.D048.vy k o t * SSZ.D048.ax k o t\| / SSZ.D048.speed k o t ^ 3` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.curvature_eq` | `Spirale` | `∀ (k o t : ℝ), SSZ.D048.curvature k o t = (SSZ.D048.r k o t * √(1 + k ^ 2))⁻¹` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.growth` | `Spirale` | `∀ (k o t d : ℝ), SSZ.D048.r k o (t + d) = Real.exp (k * d) * SSZ.D048.r k o t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.increasing` | `Spirale` | `∀ (k o : ℝ), 0 < k → StrictMono (SSZ.D048.r k o)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.minimum_domain` | `Spirale` | `∀ (k o t : ℝ), 0 < k → (1 ≤ SSZ.D048.r k o t ↔ o ≤ t) ∧ SSZ.D048.r k o (t - 1) < SSZ.D048.r k o t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.modelB` | `Spirale` | `∀ (t : ℝ), SSZ.D048.r SSZ.D048.b Real.pi t = SSZ.D048.phi ^ (2 * (t - Real.pi) / Real.pi)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.models` | `Spirale` | `∀ k ∈ {SSZ.D048.a, SSZ.D048.b}, 0 < k ∧ StrictMono (SSZ.D048.r k Real.pi) ∧ SSZ.D048.r k Real.pi Real.pi = 1 ∧ ∀ (t : ℝ), 0 < SSZ.D048.r k Real.pi t ∧ HasDerivAt (SSZ.D048.r k Real.pi) (k * SSZ.D048.r k Real.pi t) t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.normalized` | `Spirale` | `∀ (k o : ℝ), SSZ.D048.r k o o = 1` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.origin` | `Spirale` | `∀ (k o t d : ℝ), SSZ.D048.r k (o + d) t = Real.exp (-k * d) * SSZ.D048.r k o t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.phi._proof_1` | `Spirale` | `(4 + 1).AtLeastTwo` | propext |
+| `SSZ.D048.phi._proof_2` | `Spirale` | `(1 + 1).AtLeastTwo` | propext |
+| `SSZ.D048.phi_bounds` | `Spirale` | `16129 / 10000 < SSZ.D048.phi ∧ SSZ.D048.phi < 162 / 100` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.positive` | `Spirale` | `∀ (k o t : ℝ), 0 < SSZ.D048.r k o t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.potential` | `Spirale` | `∀ (k o m : ℝ), 0 < m → 0 < k → StrictAnti fun x => m / SSZ.D048.r k o x` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.printed` | `Spirale` | `SSZ.D048.r SSZ.D048.a 0 0 = 1 ∧ SSZ.D048.r SSZ.D048.a 0 Real.pi = Real.exp (SSZ.D048.phi / 2) ∧ SSZ.D048.r SSZ.D048.a 0 (2 * Real.pi) = Real.exp SSZ.D048.phi ∧ 1 < SSZ.D048.r SSZ.D048.a 0 Real.pi ∧ SSZ.D048.r SSZ.D048.a 0 Real.pi < SSZ.D048.r SSZ.D048.a 0 (2 * Real.pi)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.printed._simp_1_1` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZ.D048.printed._simp_1_2` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZ.D048.printed._simp_1_3` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZ.D048.printed._simp_1_4` | `Spirale` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZ.D048.printed._simp_1_5` | `Spirale` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZ.D048.printed._simp_1_6` | `Spirale` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.printed._simp_1_7` | `Spirale` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZ.D048.quarters` | `Spirale` | `∀ (t : ℝ), SSZ.D048.r SSZ.D048.a Real.pi (t + Real.pi / 2) = Real.exp (SSZ.D048.phi / 4) * SSZ.D048.r SSZ.D048.a Real.pi t ∧ SSZ.D048.r SSZ.D048.b Real.pi (t + Real.pi / 2) = SSZ.D048.phi * SSZ.D048.r SSZ.D048.b Real.pi t ∧ Real.exp (SSZ.D048.phi / 4) < SSZ.D048.phi` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.quarters._simp_1_1` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZ.D048.quarters._simp_1_2` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZ.D048.quarters._simp_1_3` | `Spirale` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZ.D048.quarters._simp_1_4` | `Spirale` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZ.D048.quarters._simp_1_5` | `Spirale` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZ.D048.quarters._simp_1_6` | `Spirale` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.quarters._simp_1_7` | `Spirale` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZ.D048.r.eq_1` | `Spirale` | `∀ (k o t : ℝ), SSZ.D048.r k o t = Real.exp (k * (t - o))` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.radial` | `Spirale` | `∀ (k o t : ℝ), HasDerivAt (SSZ.D048.r k o) (k * SSZ.D048.r k o t) t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.scaling` | `Spirale` | `∀ (k o t d u : ℝ), k ≠ 0 → ∫ (x : ℝ) in t + d..u + d, SSZ.D048.speed k o x = Real.exp (k * d) * ∫ (x : ℝ) in t..u, SSZ.D048.speed k o x ∧ SSZ.D048.curvature k o (t + d) = SSZ.D048.curvature k o t / Real.exp (k * d)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.slopes` | `Spirale` | `0 < SSZ.D048.a ∧ SSZ.D048.a < SSZ.D048.b` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.speed.eq_1` | `Spirale` | `∀ (k o t : ℝ), SSZ.D048.speed k o t = √(SSZ.D048.vx k o t ^ 2 + SSZ.D048.vy k o t ^ 2)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.speed_eq` | `Spirale` | `∀ (k o t : ℝ), SSZ.D048.speed k o t = SSZ.D048.r k o t * √(1 + k ^ 2)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.speed_sq` | `Spirale` | `∀ (k o t : ℝ), SSZ.D048.vx k o t ^ 2 + SSZ.D048.vy k o t ^ 2 = SSZ.D048.r k o t ^ 2 * (1 + k ^ 2)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.step` | `Spirale` | `∀ (k : ℝ) (n : ℕ), SSZ.D048.r k Real.pi (Real.pi + ↑n * (Real.pi / 2)) = Real.exp (k * (Real.pi / 2)) ^ n` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.vx_deriv` | `Spirale` | `∀ (k o t : ℝ), HasDerivAt (SSZ.D048.vx k o) (SSZ.D048.ax k o t) t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.vy_deriv` | `Spirale` | `∀ (k o t : ℝ), HasDerivAt (SSZ.D048.vy k o) (SSZ.D048.ay k o t) t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.x_deriv` | `Spirale` | `∀ (k o t : ℝ), HasDerivAt (SSZ.D048.X k o) (SSZ.D048.vx k o t) t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D048.y_deriv` | `Spirale` | `∀ (k o t : ℝ), HasDerivAt (SSZ.D048.Y k o) (SSZ.D048.vy k o t) t` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.factor.eq_1` | `Tabellenkontrolle` | `∀ (x : ℝ), SSZ.D049.factor x = 1 / √(1 - 1 / x)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.nearest_rows` | `Tabellenkontrolle` | `SSZ.D049.rowBounds 10 5409e-5 128.143 ∧ SSZ.D049.rowBounds 5 0.11803 135.916 ∧ SSZ.D049.rowBounds 3 0.22474 148.889 ∧ SSZ.D049.rowBounds 2 0.41421 171.922 ∧ SSZ.D049.rowBounds 1.5 0.73205 210.560 ∧ SSZ.D049.rowBounds 1.2 1.44949 297.777 ∧ SSZ.D049.rowBounds 1.1 2.31662 403.192` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.printed_z_discrepancies` | `Tabellenkontrolle` | `5e-6 < 0.22475 - (SSZ.D049.factor 3 - 1) ∧ 5e-6 < 2.31663 - (SSZ.D049.factor 1.1 - 1)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.rowBounds.eq_1` | `Tabellenkontrolle` | `∀ (x z nm : ℝ), SSZ.D049.rowBounds x z nm = (\|SSZ.D049.factor x - 1 - z\| < 5e-6 ∧ \|121.567 * SSZ.D049.factor x - nm\| < 5e-4)` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.rowBounds_of_sq` | `Tabellenkontrolle` | `∀ {x z w : ℝ}, 1 < x → 0 ≤ z → 1 < w → (1 + z - 5e-6) ^ 2 < 1 / (1 - 1 / x) → 1 / (1 - 1 / x) < (1 + z + 5e-6) ^ 2 → ((w - 5e-4) / 121.567) ^ 2 < 1 / (1 - 1 / x) → 1 / (1 - 1 / x) < ((w + 5e-4) / 121.567) ^ 2 → SSZ.D049.rowBounds x z w` | propext, Classical.choice, Quot.sound |
+| `SSZ.D049.text_wavelengths` | `Tabellenkontrolle` | `\|121.567 * SSZ.D049.factor 2 - 172\| < 0.5 ∧ \|121.567 * SSZ.D049.factor 1.1 - 403\| < 0.5` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.arbitrary_threshold` | `Winkel` | `∀ {L : ℝ}, 0 < L → ∀ (m : ℕ), ∃ s, 0 < s ∧ ∀ (n : ℕ), SSZ.Winkel.golden ^ n * s ≤ L ↔ n ≤ m` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.circumference_iff` | `Winkel` | `∀ {r : ℝ}, 0 < r → ∀ (s : ℝ), 4 * (r * s) = 2 * Real.pi * r ↔ s = SSZ.Winkel.quarterAngle` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.circumference_inversion` | `Winkel` | `∀ {r : ℝ}, 0 < r → 2 * Real.pi * r / (2 * Real.pi) = r ∧ (2 * Real.pi / (2 * Real.pi * r) = r ↔ r = 1)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.distinct_scales` | `Winkel` | `SSZ.Winkel.quarterPeriod < 1 ∧ 1 < SSZ.Winkel.quarterAngle ∧ SSZ.Winkel.quarterAngle < SSZ.Winkel.golden ∧ SSZ.Winkel.golden < 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.false_shrinking_limits` | `Winkel` | `∀ {a : ℝ}, 0 < a → ∀ (r₀ : ℝ), ¬Filter.Tendsto (fun n => r₀ * Real.exp (-a * ↑n)) Filter.atTop (nhds 1) ∧ ¬Filter.Tendsto (fun n => 4 * SSZ.Winkel.golden * Real.exp (-a * ↑n)) Filter.atTop (nhds Real.pi)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.full_turn_not_two_steps` | `Winkel` | `SSZ.Winkel.quarterAngle + SSZ.Winkel.quarterAngle < 2 * Real.pi ∧ SSZ.Winkel.golden + SSZ.Winkel.golden < 2 * Real.pi` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.golden._proof_1` | `Winkel` | `(4 + 1).AtLeastTwo` | propext |
+| `SSZ.Winkel.golden_arc_excess` | `Winkel` | `∀ {r : ℝ}, 0 < r → 2 * Real.pi * r < 4 * (r * SSZ.Winkel.golden)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.golden_gt_one` | `Winkel` | `1 < SSZ.Winkel.golden` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.golden_not_half_turn` | `Winkel` | `Real.pi < 2 * SSZ.Winkel.golden ∧ 2 * SSZ.Winkel.golden < 2 * Real.pi` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.golden_radial_step` | `Winkel` | `SSZ.Winkel.radialFactor (2 * Real.log SSZ.Winkel.golden / Real.pi) = SSZ.Winkel.golden ∧ SSZ.Winkel.radialFactor 0 = 1` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.golden_square` | `Winkel` | `SSZ.Winkel.golden ^ 2 = SSZ.Winkel.golden + 1` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.grover_iterations_not_always_natural` | `Winkel` | `¬∀ (N : ℕ), 0 < N → ∃ m, ↑m = 4 / Real.pi * √↑N` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.grover_iterations_not_always_natural._proof_1_1` | `Winkel` | `∀ (m : ℕ), 1 < m → m < 2 → False` | propext, Quot.sound |
+| `SSZ.Winkel.log_index_segmentation` | `Winkel` | `∀ {r R : ℝ}, 0 < r → 0 < R → 4 * SSZ.Winkel.golden ^ (Real.log (R / r) / Real.log SSZ.Winkel.golden) = 4 * (R / r)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.normalized_turns` | `Winkel` | `SSZ.Winkel.quarterAngle / (2 * Real.pi) = SSZ.Winkel.quarterPeriod ∧ Real.pi / (2 * Real.pi) = 1 / 2 ∧ Real.pi ≠ 1 / 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.pentagon_angle` | `Winkel` | `Real.pi = 5 * Real.arccos (SSZ.Winkel.golden / 2)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.quarterAngle._proof_1` | `Winkel` | `(1 + 1).AtLeastTwo` | propext |
+| `SSZ.Winkel.quarterPeriod._proof_1` | `Winkel` | `(3 + 1).AtLeastTwo` | propext |
+| `SSZ.Winkel.quarter_angle_eq` | `Winkel` | `SSZ.Winkel.quarterAngle = Real.pi / 2` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.quarter_turn_chain` | `Winkel` | `2 * SSZ.Winkel.quarterAngle = 2 * (1 / 4) * (2 * Real.pi) ∧ 2 * (1 / 4) * (2 * Real.pi) = 1 / 2 * (2 * Real.pi) ∧ 1 / 2 * (2 * Real.pi) = Real.pi ∧ 2 * (Real.pi / 4) ≠ Real.pi` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.radialFactor.eq_1` | `Winkel` | `∀ (k : ℝ), SSZ.Winkel.radialFactor k = Real.exp (k * SSZ.Winkel.quarterAngle)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.radial_factor_iff` | `Winkel` | `∀ {a : ℝ}, 0 < a → ∀ (k : ℝ), SSZ.Winkel.radialFactor k = a ↔ k = 2 * Real.log a / Real.pi` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.reciprocal_observations` | `Winkel` | `∀ {fA fB NA NB : ℝ}, 0 < fA → 0 < fB → 0 < NA → 0 < NB → (fB / fA = NA / NB ↔ fA / fB = NB / NA)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.reciprocal_realization` | `Winkel` | `∀ {NA NB : ℝ}, 0 < NA → 0 < NB → ∃ fA fB, 0 < fA ∧ 0 < fB ∧ fB / fA = NA / NB ∧ fA / fB = NB / NA ∧ (fA < fB ↔ NB < NA)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.segment_bound` | `Winkel` | `∀ {s L : ℝ}, 0 < s → 0 < L → ∀ (n : ℕ), SSZ.Winkel.golden ^ n * s ≤ L ↔ ↑n ≤ Real.log (L / s) / Real.log SSZ.Winkel.golden` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.segment_rate_period` | `Winkel` | `∀ {f : ℝ}, 0 < f → SSZ.Winkel.segmentCount f 1 = 4 * f ∧ SSZ.Winkel.segmentCount f (1 / f) = 4 ∧ (SSZ.Winkel.segmentCount f (1 / f) = 4 * f ↔ f = 1)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.segment_rate_period._simp_1_1` | `Winkel` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `SSZ.Winkel.segment_rate_period._simp_1_2` | `Winkel` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `SSZ.Winkel.segment_rate_period._simp_1_3` | `Winkel` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `SSZ.Winkel.segment_rate_period._simp_1_4` | `Winkel` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `SSZ.Winkel.segment_rate_period._simp_1_5` | `Winkel` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `SSZ.Winkel.segment_rate_period._simp_1_6` | `Winkel` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.segment_rate_period._simp_1_7` | `Winkel` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `SSZ.Winkel.segmentation_not_always_integral` | `Winkel` | `¬∀ (n : ℕ), ∃ m, 4 * SSZ.Winkel.golden ^ n = 4 * ↑m` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.segmentation_not_always_integral._proof_1_1` | `Winkel` | `∀ (m : ℕ), 1 < m → m < 2 → False` | propext, Quot.sound |
+| `SSZ.Winkel.shrinking_limit` | `Winkel` | `∀ {a : ℝ}, 0 < a → ∀ (b : ℝ), Filter.Tendsto (fun n => b * Real.exp (-a * ↑n)) Filter.atTop (nhds 0)` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.signed_spiral_ratio` | `Winkel` | `∀ {r k : ℝ}, 0 < r → k ≠ 0 → r * (Real.exp (k * Real.pi) - 1) ≠ 0 ∧ √(1 + k ^ 2) * r * ((Real.exp (k * Real.pi) - 1) / k) / (r * (Real.exp (k * Real.pi) - 1)) = √(1 + k ^ 2) / k` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.spiral_zero_limits` | `Winkel` | `Filter.Tendsto (fun k => √(1 + k ^ 2) / k) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop ∧ Filter.Tendsto (fun k => √(1 + k ^ 2) / k) (nhdsWithin 0 (Set.Iio 0)) Filter.atBot` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.two_quarters_iff` | `Winkel` | `∀ (a : ℝ), 2 * a = Real.pi ↔ a = SSZ.Winkel.quarterAngle` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.wavelength_and_radius_decrease` | `Winkel` | `∀ {c N M : ℝ}, 0 < c → 0 < N → N < M → 4 * c / N / 2 = 2 * c / N ∧ 4 * c / M < 4 * c / N ∧ 2 * c / M < 2 * c / N` | propext, Classical.choice, Quot.sound |
+| `SSZ.Winkel.wavelength_from_rate` | `Winkel` | `∀ {c f : ℝ}, 0 < c → 0 < f → 4 * c / SSZ.Winkel.segmentCount f 1 = c / f ∧ c / (4 * c / SSZ.Winkel.segmentCount f 1) = SSZ.Winkel.segmentCount f 1 / 4` | propext, Classical.choice, Quot.sound |
 
 ## SSZ-Portal – SSZ: kanonisches Profil und C²-Regularitaet (Portal V2)
 

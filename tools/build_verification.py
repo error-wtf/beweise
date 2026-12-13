@@ -261,7 +261,7 @@ zählt sie je Modul, das Typprotokoll unterscheidet sie je Name nicht. Für kein
                   'NANODA_OK ist eine zweite, unabhängige Prüfung desselben elaborierten Satzes, keine Aussage über dessen Inhalt.']}
     # Zählungen
     g = gruppen
-    ssz = ['SSZ-GM', 'SSZ-Core', 'SSZ-V16', 'SSZ-V17', 'SSZ-V18', 'SSZ-V19', 'SSZ-V20', 'SSZ-V21', 'SSZ-V22', 'SSZ-V23', 'SSZ-V24']
+    ssz = ['SSZ-GM', 'SSZ-Core', 'SSZ-V16', 'SSZ-V17', 'SSZ-V18', 'SSZ-V19', 'SSZ-V20', 'SSZ-V21', 'SSZ-V22', 'SSZ-V23', 'SSZ-V24', 'SSZ-Originale']
     z = {**kopf, 'gruppen': {k: dict(v) for k, v in sorted(g.items())}, 'gesamt': dict(sum(g.values(), Counter()))}
     return (
         {**ziele_status(q, module),
@@ -345,7 +345,7 @@ def zaehlungen(q, module, gruppen, ssz):
          'Beweistaktiken); die übrigen sind weitere automatisch erzeugte oder private Deklarationen |',
          f'| {sum(g[k]["quelldatei_saetze"] for k in ssz)} | davon Quelltext-Sätze in den SSZ-Gruppen: Gesamtmanuskript V1–V12 '
          f'{g["SSZ-GM"]["quelldatei_saetze"]}, Carmen Core 0.4 {g["SSZ-Core"]["quelldatei_saetze"]}, Phasenmodelle V16–V24 '
-         f'{sum(g[k]["quelldatei_saetze"] for k in ssz if k.startswith("SSZ-V"))} |',
+         f'{sum(g[k]["quelldatei_saetze"] for k in ssz if k.startswith("SSZ-V"))}, Originalarbeiten {g["SSZ-Originale"]["quelldatei_saetze"]} |',
          f'| {z["deklarationen"]} | Abfragen (`#check`, `#print axioms` und gleichartige) im Quelltext der gezählten Module |', '',
          '## Gruppe für Gruppe', '',
          '| Gruppe | Einträge | gezählt | Theoreme | Quelltext-Sätze | Typprotokoll | Unterstrich-Namen | privat | Nanoda |',
@@ -361,7 +361,7 @@ def zaehlungen(q, module, gruppen, ssz):
           '| 2 (10.12.; eigene Quellsätze und vier verwandte Beweise) | 17 | 175 | 2586 | 1258 | 2444 |',
           '| 3 (10.12.; Sammeldateien der Fassungen v1 bis v11) | 18 | 185 | 2586 | 1258 | 2444 |',
           '| 4 bis 11 (10.12.; neuntes Ziel im Tor, Torkontrollen, kommentarbewusstes Replay-Werkzeug) | 18 | 185 | 2586 | 1258 | 2444 |',
-          f'| 12 (10.12.; Arbeitsfassungen, Nachträge und Prüfstücke erfasst) – dieser Lauf | {z["gruppen"]} | {z["module"]} | {z["theoreme"]} | {z["quelldatei_saetze"]} | {z["nanoda"]} |', '',
+          f'| Aktueller Lauf ({q["beendet_utc"][:10]}) | {z["gruppen"]} | {z["module"]} | {z["theoreme"]} | {z["quelldatei_saetze"]} | {z["nanoda"]} |', '',
           'Die Differenzen sind Zuwächse an Quelltext bei unveränderter Zählweise. 1903 − 1880 = 23 war die Zahl privater Sätze des '
           'ersten Laufs; 113 war die Zahl geführter Dateien und 108 die Zahl gezählter Module (der Unterschied: Basismodule, Tor, Ausnahme).', '',
           '## Was keine dieser Zahlen sagt', '',

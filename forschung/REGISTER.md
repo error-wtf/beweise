@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-13T14:07:57Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (4359 Theoreme, davon 2267 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 4168 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (1621 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-13T20:39:28Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (4556 Theoreme, davon 2387 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 4365 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (1741 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
 
-**36 Gruppen, 330 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**37 Gruppen, 340 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -564,6 +564,21 @@ Korrekturen und Ausnahmen:
 - **Fassung (streng geprüft unter Hilfsname)** `E067A2KonformBedingt` (Modul `E067A2KonformBedingt`): Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert mit zwei `unsolved goals` (Z.105:42 und Z.108:62) an den Zahlen-Examples `ZFactor (3/2) = 13/6` und `(1/(3/2) + 3/(3/2)^2)…“). Repariert (Aussage); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/operatoren/92e21a8ac474/E067A2KonformBedingt.lean`.
 - **Fassung (streng geprüft unter Hilfsname)** `SSZNonlinearDecoupling` (Modul `SSZNonlinearDecoupling`): Früher ausgenommen (Liste vom 10.12.2026: „KORREKTURBEDÜRFTIG: Compile scheitert (unsolved goals, Z.8:90) am Beweis von `theorem hasDerivAt_coupling (b x : ℝ) : HasDerivAt (coupling b) (2*b*x*coupling b …“). Repariert (Beweis); siehe Korrektureintrag. Original unverändert unter `eigen/ssz/ergaenzungen/operatoren/6c1521b49d59/SSZNonlinearDecoupling.lean`.
 - **Fassung (streng geprüft unter Hilfsname)** `c1ad6a4538ae.E067_LEAN_B_Reduction` (Modul `c1ad6a4538ae.E067_LEAN_B_Reduction`): Früher ausgenommen (Liste vom 10.12.2026: „Zweite, byte-verschiedene Fassung (SHA-256 beginnt c1ad6a4538ae) des Reduktionsmoduls. Der flache Modulname `E067_LEAN_B_Reduction` ist an die Fassung 5e6fd39e4…“). Die Datei besteht unverändert den strikten Lauf.
+
+## SSZ-Originale – SSZ – mathematische Prüfung der Originalarbeiten
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `Bezugsrahmen` | `forschung/ssz/originale/Bezugsrahmen.lean` | 14 (6) | 14 | 6 | `09bebdadeb16cadad56852e8531c4a88b94375d448046837b0d127801061b1a2` |
+| Forschung | `DualVelocities` | `forschung/ssz/originale/DualVelocities.lean` | 11 (11) | 11 | 11 | `756d5e0d32fd0b9d966157633d9496ed3c956c2da4ef2a30b121856fa7a64df4` |
+| Forschung | `Helizitaet` | `forschung/ssz/originale/Helizitaet.lean` | 9 (6) | 9 | 6 | `a9e4342d1066774426f8e7d49166bd7e39d5cc2461ee9cccbc7fd9c7ec7c038c` |
+| Forschung | `Lichtlaufzeit` | `forschung/ssz/originale/Lichtlaufzeit.lean` | 18 (15) | 18 | 15 | `7622759ef26734f2c6cd8c8d077dcd32faf7318a8172dca496e77d1785913a46` |
+| Forschung | `Linienabgleich` | `forschung/ssz/originale/Linienabgleich.lean` | 23 (6) | 23 | 6 | `5c2bd14d9c91d49c0168255effc0a5d96c1d2e72e9d61bc330ce9b75e9bd764b` |
+| Forschung | `Nebelprofil` | `forschung/ssz/originale/Nebelprofil.lean` | 16 (13) | 16 | 13 | `7395d586a9ff3faa66cc8d8db11a522fa797280ead80d77758e8a5e3a23ed797` |
+| Forschung | `Segmentgesetz` | `forschung/ssz/originale/Segmentgesetz.lean` | 8 (6) | 8 | 6 | `4bec373f7b8373c34b22d45114ad26052384cbaafb1964fd3ec50e143c0a3d82` |
+| Forschung | `Spirale` | `forschung/ssz/originale/Spirale.lean` | 50 (24) | 50 | 24 | `a637a298379b3970350a1371e704e36364e897dfc9f0f7692904a75e2729fad0` |
+| Forschung | `Tabellenkontrolle` | `forschung/ssz/originale/Tabellenkontrolle.lean` | 6 (4) | 6 | 4 | `80b5cf3d43a50be03c8a92f845785f7b999647215396f246fd39eeea69e399f8` |
+| Forschung | `Winkel` | `forschung/ssz/originale/Winkel.lean` | 42 (29) | 42 | 29 | `901f4d4a912e12e07cbf150e08873d11c139804e685e36439ee9f44788502cd0` |
 
 ## SSZ-Portal – SSZ: kanonisches Profil und C²-Regularitaet (Portal V2)
 

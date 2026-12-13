@@ -1,0 +1,283 @@
+theorem SSZ.Winkel.arbitrary_threshold :
+  forall {L : Real},
+  LT.lt (OfNat.ofNat 0) L → (forall (m : Nat),
+  Exists
+    (fun (s : Real) =>
+    And (LT.lt (OfNat.ofNat 0) s)
+      (forall (n : Nat), Iff (LE.le (HMul.hMul (HPow.hPow SSZ.Winkel.golden n) s) L) (LE.le n m)))) :=
+  _
+
+theorem SSZ.Winkel.circumference_iff :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (s : Real),
+  Iff (Eq (HMul.hMul (OfNat.ofNat 4) (HMul.hMul r s)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) r))
+    (Eq s SSZ.Winkel.quarterAngle)) :=
+  _
+
+theorem SSZ.Winkel.circumference_inversion :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → And
+    (Eq (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) r) (HMul.hMul (OfNat.ofNat 2) Real.pi)) r)
+    (Iff (Eq (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) r)) r)
+      (Eq r (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZ.Winkel.distinct_scales :
+  And (LT.lt SSZ.Winkel.quarterPeriod (OfNat.ofNat 1))
+    (And (LT.lt (OfNat.ofNat 1) SSZ.Winkel.quarterAngle)
+      (And (LT.lt SSZ.Winkel.quarterAngle SSZ.Winkel.golden) (LT.lt SSZ.Winkel.golden (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.Winkel.false_shrinking_limits :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall (r₀ : Real),
+  And
+    (Not
+      (Filter.Tendsto (fun (n : Nat) => HMul.hMul r₀ (Real.exp (HMul.hMul (Neg.neg a) (Nat.cast n)))) Filter.atTop
+        (nhds (OfNat.ofNat 1))))
+    (Not
+      (Filter.Tendsto
+        (fun (n : Nat) =>
+        HMul.hMul (HMul.hMul (OfNat.ofNat 4) SSZ.Winkel.golden) (Real.exp (HMul.hMul (Neg.neg a) (Nat.cast n))))
+        Filter.atTop (nhds Real.pi)))) :=
+  _
+
+theorem SSZ.Winkel.full_turn_not_two_steps :
+  And (LT.lt (HAdd.hAdd SSZ.Winkel.quarterAngle SSZ.Winkel.quarterAngle) (HMul.hMul (OfNat.ofNat 2) Real.pi))
+    (LT.lt (HAdd.hAdd SSZ.Winkel.golden SSZ.Winkel.golden) (HMul.hMul (OfNat.ofNat 2) Real.pi)) :=
+  _
+
+theorem SSZ.Winkel.golden._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem SSZ.Winkel.golden_arc_excess :
+  forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → LT.lt (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) r)
+    (HMul.hMul (OfNat.ofNat 4) (HMul.hMul r SSZ.Winkel.golden)) :=
+  _
+
+theorem SSZ.Winkel.golden_gt_one : LT.lt (OfNat.ofNat 1) SSZ.Winkel.golden := _
+
+theorem SSZ.Winkel.golden_not_half_turn :
+  And (LT.lt Real.pi (HMul.hMul (OfNat.ofNat 2) SSZ.Winkel.golden))
+    (LT.lt (HMul.hMul (OfNat.ofNat 2) SSZ.Winkel.golden) (HMul.hMul (OfNat.ofNat 2) Real.pi)) :=
+  _
+
+theorem SSZ.Winkel.golden_radial_step :
+  And
+    (Eq (SSZ.Winkel.radialFactor (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.log SSZ.Winkel.golden)) Real.pi))
+      SSZ.Winkel.golden) (Eq (SSZ.Winkel.radialFactor (OfNat.ofNat 0)) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.Winkel.golden_square :
+  Eq (HPow.hPow SSZ.Winkel.golden (OfNat.ofNat 2)) (HAdd.hAdd SSZ.Winkel.golden (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.Winkel.grover_iterations_not_always_natural :
+  Not
+    (forall (N : Nat),
+    LT.lt (OfNat.ofNat 0) N → Exists
+      (fun (m : Nat) => Eq (Nat.cast m) (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) Real.pi) (Real.sqrt (Nat.cast N))))) :=
+  _
+
+theorem SSZ.Winkel.grover_iterations_not_always_natural._proof_1_1 (m : Nat) (hlo : LT.lt (OfNat.ofNat 1) m)
+  (hhi : LT.lt m (OfNat.ofNat 2)) :
+  False :=
+  _
+
+theorem SSZ.Winkel.log_index_segmentation :
+  forall {r R : Real},
+  LT.lt (OfNat.ofNat 0) r → LT.lt (OfNat.ofNat 0) R → Eq
+    (HMul.hMul (OfNat.ofNat 4)
+      (HPow.hPow SSZ.Winkel.golden (HDiv.hDiv (Real.log (HDiv.hDiv R r)) (Real.log SSZ.Winkel.golden))))
+    (HMul.hMul (OfNat.ofNat 4) (HDiv.hDiv R r)) :=
+  _
+
+theorem SSZ.Winkel.normalized_turns :
+  And (Eq (HDiv.hDiv SSZ.Winkel.quarterAngle (HMul.hMul (OfNat.ofNat 2) Real.pi)) SSZ.Winkel.quarterPeriod)
+    (And (Eq (HDiv.hDiv Real.pi (HMul.hMul (OfNat.ofNat 2) Real.pi)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+      (Ne Real.pi (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.Winkel.pentagon_angle :
+  Eq Real.pi (HMul.hMul (OfNat.ofNat 5) (Real.arccos (HDiv.hDiv SSZ.Winkel.golden (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.Winkel.quarterAngle._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.Winkel.quarterPeriod._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.Winkel.quarter_angle_eq : Eq SSZ.Winkel.quarterAngle (HDiv.hDiv Real.pi (OfNat.ofNat 2)) := _
+
+theorem SSZ.Winkel.quarter_turn_chain :
+  And
+    (Eq (HMul.hMul (OfNat.ofNat 2) SSZ.Winkel.quarterAngle)
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))
+        (HMul.hMul (OfNat.ofNat 2) Real.pi)))
+    (And
+      (Eq
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))
+          (HMul.hMul (OfNat.ofNat 2) Real.pi))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) Real.pi)))
+      (And (Eq (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) Real.pi)) Real.pi)
+        (Ne (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv Real.pi (OfNat.ofNat 4))) Real.pi))) :=
+  _
+
+theorem SSZ.Winkel.radialFactor.eq_1 (k : Real) :
+  Eq (SSZ.Winkel.radialFactor k) (Real.exp (HMul.hMul k SSZ.Winkel.quarterAngle)) :=
+  _
+
+theorem SSZ.Winkel.radial_factor_iff :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall (k : Real),
+  Iff (Eq (SSZ.Winkel.radialFactor k) a) (Eq k (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.log a)) Real.pi))) :=
+  _
+
+theorem SSZ.Winkel.reciprocal_observations :
+  forall {fA fB NA NB : Real},
+  LT.lt (OfNat.ofNat 0) fA → LT.lt (OfNat.ofNat 0) fB → LT.lt (OfNat.ofNat 0) NA → LT.lt (OfNat.ofNat 0) NB →
+  Iff (Eq (HDiv.hDiv fB fA) (HDiv.hDiv NA NB)) (Eq (HDiv.hDiv fA fB) (HDiv.hDiv NB NA)) :=
+  _
+
+theorem SSZ.Winkel.reciprocal_realization :
+  forall {NA NB : Real},
+  LT.lt (OfNat.ofNat 0) NA → LT.lt (OfNat.ofNat 0) NB → Exists
+    (fun (fA : Real) =>
+    Exists
+      (fun (fB : Real) =>
+      And (LT.lt (OfNat.ofNat 0) fA)
+        (And (LT.lt (OfNat.ofNat 0) fB)
+          (And (Eq (HDiv.hDiv fB fA) (HDiv.hDiv NA NB))
+            (And (Eq (HDiv.hDiv fA fB) (HDiv.hDiv NB NA)) (Iff (LT.lt fA fB) (LT.lt NB NA))))))) :=
+  _
+
+theorem SSZ.Winkel.segment_bound :
+  forall {s L : Real},
+  LT.lt (OfNat.ofNat 0) s → LT.lt (OfNat.ofNat 0) L → (forall (n : Nat),
+  Iff (LE.le (HMul.hMul (HPow.hPow SSZ.Winkel.golden n) s) L)
+    (LE.le (Nat.cast n) (HDiv.hDiv (Real.log (HDiv.hDiv L s)) (Real.log SSZ.Winkel.golden)))) :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period :
+  forall {f : Real},
+  LT.lt (OfNat.ofNat 0) f → And (Eq (SSZ.Winkel.segmentCount f (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 4) f))
+    (And (Eq (SSZ.Winkel.segmentCount f (HDiv.hDiv (OfNat.ofNat 1) f)) (OfNat.ofNat 4))
+      (Iff (Eq (SSZ.Winkel.segmentCount f (HDiv.hDiv (OfNat.ofNat 1) f)) (HMul.hMul (OfNat.ofNat 4) f))
+        (Eq f (OfNat.ofNat 1)))) :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Winkel.segment_rate_period._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Winkel.segmentation_not_always_integral :
+  Not
+    (forall (n : Nat),
+    Exists
+      (fun (m : Nat) =>
+      Eq (HMul.hMul (OfNat.ofNat 4) (HPow.hPow SSZ.Winkel.golden n)) (HMul.hMul (OfNat.ofNat 4) (Nat.cast m)))) :=
+  _
+
+theorem SSZ.Winkel.segmentation_not_always_integral._proof_1_1 (m : Nat) (hlo : LT.lt (OfNat.ofNat 1) m)
+  (hhi : LT.lt m (OfNat.ofNat 2)) :
+  False :=
+  _
+
+theorem SSZ.Winkel.shrinking_limit :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall (b : Real),
+  Filter.Tendsto (fun (n : Nat) => HMul.hMul b (Real.exp (HMul.hMul (Neg.neg a) (Nat.cast n)))) Filter.atTop
+    (nhds (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.Winkel.signed_spiral_ratio :
+  forall {r k : Real},
+  LT.lt (OfNat.ofNat 0) r → Ne k (OfNat.ofNat 0) → And
+    (Ne (HMul.hMul r (HSub.hSub (Real.exp (HMul.hMul k Real.pi)) (OfNat.ofNat 1))) (OfNat.ofNat 0))
+    (Eq
+      (HDiv.hDiv
+        (HMul.hMul (HMul.hMul (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))) r)
+          (HDiv.hDiv (HSub.hSub (Real.exp (HMul.hMul k Real.pi)) (OfNat.ofNat 1)) k))
+        (HMul.hMul r (HSub.hSub (Real.exp (HMul.hMul k Real.pi)) (OfNat.ofNat 1))))
+      (HDiv.hDiv (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))) k)) :=
+  _
+
+theorem SSZ.Winkel.spiral_zero_limits :
+  And
+    (Filter.Tendsto
+      (fun (k : Real) => HDiv.hDiv (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))) k)
+      (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) Filter.atTop)
+    (Filter.Tendsto
+      (fun (k : Real) => HDiv.hDiv (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))) k)
+      (nhdsWithin (OfNat.ofNat 0) (Set.Iio (OfNat.ofNat 0))) Filter.atBot) :=
+  _
+
+theorem SSZ.Winkel.two_quarters_iff (a : Real) :
+  Iff (Eq (HMul.hMul (OfNat.ofNat 2) a) Real.pi) (Eq a SSZ.Winkel.quarterAngle) :=
+  _
+
+theorem SSZ.Winkel.wavelength_and_radius_decrease :
+  forall {c N M : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) N → LT.lt N M → And
+    (Eq (HDiv.hDiv (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) N) (OfNat.ofNat 2))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) c) N))
+    (And (LT.lt (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) M) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) N))
+      (LT.lt (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) c) M) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) c) N))) :=
+  _
+
+theorem SSZ.Winkel.wavelength_from_rate :
+  forall {c f : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) f → And
+    (Eq (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) (SSZ.Winkel.segmentCount f (OfNat.ofNat 1))) (HDiv.hDiv c f))
+    (Eq (HDiv.hDiv c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) (SSZ.Winkel.segmentCount f (OfNat.ofNat 1))))
+      (HDiv.hDiv (SSZ.Winkel.segmentCount f (OfNat.ofNat 1)) (OfNat.ofNat 4))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
