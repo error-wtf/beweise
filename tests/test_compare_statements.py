@@ -28,7 +28,9 @@ class StatementCompareTests(unittest.TestCase):
         z = bericht['zahlen']
         self.assertGreater(z['nur_beweisintern'], 30)
         self.assertEqual(z['entfernt'], 1)
-        self.assertEqual(z['hinzugefuegt'], 3)
+        # 13.12.2026: Die p=3-Eindeutigkeit (deriv_inv_sq_of_solution, sol_p3_unique) ergänzt zwei
+        # Deklarationen in SszItem9Unterbestimmung; der Vergleich zählt jetzt 5 hinzugefügte.
+        self.assertEqual(z['hinzugefuegt'], 5)
         # Hinzugefügte, entfernte und abweichende Deklarationen stehen namentlich fest: Eine neue muss berichtet und hier
         # eingetragen werden, statt still vorbeizulaufen. Die drei Abweichungen in SSZ-Einzelbezug/RadialCoverCertificate und die
         # zwei in SSZ-Operatoren/E067A2KonformBedingt sind dokumentierte Aussagekorrekturen vom 11.12.2026 (die Originale waren
@@ -36,8 +38,10 @@ class StatementCompareTests(unittest.TestCase):
         # SSZ-Traversalsegmente/DiscreteLaplacianExact ändert nur die Taktik im Rumpf von `dirichletRow`, nicht seinen Wert.
         dateien = bericht['dateien']
         self.assertEqual(sorted((d['modul'], n) for d in dateien for n in d['hinzugefuegt']),
-                         [('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_original_claim_is_false'),
+                         [('Mathverify/Mathverify.SszItem9Unterbestimmung', 'deriv_inv_sq_of_solution'),
+                          ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_original_claim_is_false'),
                           ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies_quarter_mass'),
+                          ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_unique'),
                           ('SSZ-Einzelbezug/RadialCoverCertificate', 'grid_first_le_aux')])
         self.assertEqual(sorted((d['modul'], n) for d in dateien for n in d['entfernt']),
                          [('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies')])

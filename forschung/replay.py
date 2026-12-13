@@ -2,7 +2,7 @@
 """Strikter Replay der in forschung/module.json gefuehrten Lean-Module: Compile, Volldiagnose, Nanoda.
 
     python3 -IB forschung/replay.py --bin TOOLCHAIN/bin --packages PROJEKT/.lake/packages --out NEUES_VERZEICHNIS
-        [--jobs N] [--nur GRUPPE …] [--liste ENTWURF.json] [--belegverzeichnis belege/replay-JJJJMMTT]
+        [--jobs N] [--nanoda-jobs K] [--nur GRUPPE …] [--liste ENTWURF.json] [--belegverzeichnis belege/replay-JJJJMMTT]
 
 Je Modul, in Abhaengigkeitsreihenfolge:
   1. Quelle bytegenau nach --out kopieren und mit -DwarningAsError=true kompilieren; ein .olean muss entstehen.
@@ -12,7 +12,9 @@ Je Modul, in Abhaengigkeitsreihenfolge:
      `#print axioms`-Zeilen der Quelle werden aufgeloest: Abfragen eigener Theoreme zaehlen als
      Schnittstelle, Abfragen fremder Theoreme (Audit-Dateien) muessen am Laufende in der Vereinigung
      aller diagnostizierten Theoreme vorkommen.
-  3. Nanoda: alle oeffentlichen Theoreme exportieren (leanexport) und mit nanoda_bin nachrechnen lassen.
+  3. Nanoda: alle Theoreme einschliesslich privater Namen und Basismodule mit leanexport exportieren
+     und mit nanoda_bin nachrechnen. Die ausgegebenen Namen muessen genau und ohne Duplikate stimmen.
+     --nanoda-jobs beschraenkt den parallelen Export und die Nachrechnung unabhaengig vom Lean-Bau.
 Tore bleiben rot: ein als "tore" gefuehrtes Modul MUSS scheitern; kompiliert es, bricht der Lauf ab. Seit dem 11.12.2026
 genuegt Rot nicht: Jedes Tor muss aus dem in der Liste vorgesehenen Grund rot sein (tore_erwartet), sonst ist der Lauf rot
 (TOR_FALSCHES_FEHLERBILD) – ein Tor, das schon an einem Import scheitert, prueft naemlich nichts.
@@ -108,6 +110,21 @@ def need(ok, message):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def sha_datei(datei):
+    """Grosse Exporte nie ganz in den Arbeitsspeicher lesen."""
+    h = hashlib.sha256()
+    with datei.open('rb') as f:
+        for stueck in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(stueck)
+    return h.hexdigest()
+
+
+def nanoda_namen_stimmen(namen, text):
+    """Einschliesslich interner Namen. Ein Treffer je Name, keine weiteren."""
+    ausgabe = GEDRUCKT.findall(text)
+    return len(set(namen)) == len(namen) and sorted(namen) == sorted(ausgabe)
 
 
 def kennung(name):
@@ -410,13 +427,19 @@ def main():
     for name in ('bin', 'packages', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--nanoda-jobs', type=int, metavar='K', help='maximal K parallele Exporte samt Nanoda (Standard wie --jobs)')
     parser.add_argument('--nur', action='append', default=[], metavar='GRUPPE', help='diese Gruppe mit ihren Importen')
     parser.add_argument('--belegverzeichnis', default=None, metavar='belege/replay-JJJJMMTT', help='wird in der Quittung als Ablageort der Rohbelege vermerkt')
     parser.add_argument('--liste', type=Path, default=LISTE, metavar='DATEI',
                         help='abweichende Modulliste, etwa ein Entwurf außerhalb des Repos (Voreinstellung forschung/module.json)')
     args = parser.parse_args()
-    data = json.loads(args.liste.read_text(encoding='utf-8'))
+    need(args.jobs > 0 and (args.nanoda_jobs is None or args.nanoda_jobs > 0), 'Parallelitaet muss positiv sein')
+    export_slots = threading.BoundedSemaphore(min(args.jobs, args.nanoda_jobs or args.jobs))
+    eingabe = args.liste.read_bytes()
+    werkzeug = sha_datei(Path(__file__))
+    data = json.loads(eingabe)
     erlaubt = set(data['axiome'])
+    need(erlaubt == {'propext', 'Classical.choice', 'Quot.sound'}, 'unerwartete Axiomliste')
     tools, out, packages = args.bin.resolve(), args.out.resolve(), args.packages.resolve()
     for name in ('lean', 'leanexport', 'nanoda_bin'):
         need((tools / name).is_file(), f'Werkzeug fehlt: {tools / name}')
@@ -590,8 +613,9 @@ def main():
         gedruckt = aufgeloest(log.read_text(encoding='utf-8', errors='replace'))
         namen = {s['name'] for s in saetze}
         # Saetze, die im Quelltext stehen (theoreme zaehlen zusaetzlich automatisch erzeugte Hilfssaetze)
-        quelldatei_saetze = QUELLSATZ.findall(text)
-        fehlen = sorted(set(quelldatei_saetze) - {n.rsplit('.', 1)[-1] for n in namen})
+        quelldatei_saetze = QUELLSATZ.findall(ohne_kommentare(text))
+        fehlen = sorted(n for n in set(quelldatei_saetze)
+                        if not any(t == n or t.endswith('.' + n) for t in namen))
         if fehlen:
             return row | {'status': 'DIAGNOSE_FEHLER', 'nicht_gefunden': fehlen}
         if fremd or axiome:
@@ -599,33 +623,36 @@ def main():
         saetze.sort(key=lambda s: s['name'])
         typen = out / 'typen' / f'{kennung}.json'
         typen.write_text(json.dumps(saetze, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-        oeffentlich = [s['name'] for s in saetze if not s['name'].startswith('_private.')]
-        row.update(theoreme=len(saetze), quelldatei_saetze=len(set(quelldatei_saetze)), privat=len(saetze) - len(oeffentlich), abfragen=len(gefragt),
+        alle = [s['name'] for s in saetze]
+        row.update(theoreme=len(saetze), quelldatei_saetze=len(set(quelldatei_saetze)), privat=sum(n.startswith('_private.') for n in alle), abfragen=len(gefragt),
                    deklarationen=[n for n, _ in gedruckt if n in namen], fremdabfragen=sorted({n for n, _ in gedruckt if n not in namen}),
                    abfrage_axiome=dict(gedruckt), typen_sha256=sha(typen.read_bytes()))
-        if rolle == 'basis':
-            return row | {'status': 'STRENG_DIAGNOSE'}
-        if not oeffentlich:
-            return row | {'status': 'STRENG_FASSUNG' if rolle == 'fassung' else 'STRENG_NANODA', 'nanoda': 0}
-        export, export_log = out / 'export' / f'{kennung}.ndjson', out / 'logs' / f'{kennung}.export.log'
-        with export.open('wb') as ziel:
-            ecode = laufen([tools / 'leanexport', modul, '--', *oeffentlich], export_log, stdout=ziel, umg=umgebung(zeile))
-        roh = export.read_bytes()
-        row.update(export_sha256=sha(roh), export_bytes=len(roh), export_log_sha256=sha(export_log.read_bytes()))
-        if ecode != 0 or not roh:
-            return row | {'status': 'EXPORT_FEHLER'}
+        status = {'basis': 'STRENG_DIAGNOSE', 'fassung': 'STRENG_FASSUNG'}.get(rolle, 'STRENG_NANODA')
+        if not alle:
+            return row | {'status': status, 'nanoda': 0}
+        export = out / 'export' / f'{kennung}.ndjson'
+        export_log = out / 'logs' / f'{kennung}.export.log'
         cfg = out / 'export' / f'{kennung}.json'
-        cfg.write_text(json.dumps(dict(export_file_path=str(export), permitted_axioms=sorted(erlaubt),
-                                       unpermitted_axiom_hard_error=True, nat_extension=True, string_extension=True,
-                                       pp_declars=oeffentlich, pp_to_stdout=True)))
         nano_log = out / 'logs' / f'{kennung}.nano.log'
-        ncode = laufen([tools / 'nanoda_bin', cfg], nano_log)
-        gedruckt = set(GEDRUCKT.findall(nano_log.read_text(encoding='utf-8', errors='replace')))
-        export.unlink()   # nur Pruefsumme und Groesse bleiben; die Datei ist vielfach grosser als das Repo
-        row.update(nanoda_config_sha256=sha(cfg.read_bytes()), nanoda_log_sha256=sha(nano_log.read_bytes()))
-        if ncode != 0 or not set(oeffentlich) <= gedruckt:
-            return row | {'status': 'NANODA_ABGELEHNT'}
-        return row | {'status': 'STRENG_FASSUNG' if rolle == 'fassung' else 'STRENG_NANODA', 'nanoda': len(oeffentlich)}
+        with export_slots:
+            try:
+                with export.open('wb') as ziel:
+                    ecode = laufen([tools / 'leanexport', modul, '--', *alle], export_log, stdout=ziel, umg=umgebung(zeile))
+                row.update(export_sha256=sha_datei(export), export_bytes=export.stat().st_size,
+                           export_log_sha256=sha_datei(export_log))
+                if ecode != 0 or not row['export_bytes']:
+                    return row | {'status': 'EXPORT_FEHLER'}
+                cfg.write_text(json.dumps(dict(export_file_path=str(export), permitted_axioms=sorted(erlaubt),
+                                               unpermitted_axiom_hard_error=True, nat_extension=True, string_extension=True,
+                                               pp_declars=alle, pp_to_stdout=True)))
+                ncode = laufen([tools / 'nanoda_bin', cfg], nano_log)
+                row.update(nanoda_config_sha256=sha_datei(cfg), nanoda_log_sha256=sha_datei(nano_log))
+                if ncode != 0 or not nanoda_namen_stimmen(alle, nano_log.read_text(encoding='utf-8')):
+                    return row | {'status': 'NANODA_ABGELEHNT'}
+                return row | {'status': status, 'nanoda': len(alle)}
+            finally:
+                # Ausschliesslich der von diesem Worker erzeugte temporaere Export.
+                export.unlink(missing_ok=True)
 
     def kontrolle():
         """Drei Gegenproben: Axiom muss auffallen, sorry muss rot sein, Nanoda muss ablehnen."""
@@ -753,13 +780,15 @@ def main():
               'vorlagen': sum(r['status'] == 'VORLAGE_GEPRUEFT' for r in rows),
               'kontrollen': sum(r['status'] == 'KONTROLLE_BESTANDEN' for r in rows),
               'ausgenommen': sum(r['status'] == 'AUSGENOMMEN' for r in rows)}
+    need(sha_datei(Path(__file__)) == werkzeug and args.liste.read_bytes() == eingabe,
+         'Modulliste oder Replay-Werkzeug waehrend des Laufs geaendert')
     kaputt = sorted(r['id'] for r in rows if r['status'] not in ERLAUBT)
     quittung = {'status': 'ABGESCHLOSSEN' if not kaputt else 'FEHLGESCHLAGEN', 'lean': version,
                 'begonnen_utc': begonnen, 'beendet_utc': utc(), 'bibliothek_revisionen': pins,
                 'werkzeug_sha256': {n: sha((tools / n).read_bytes()) for n in ('lean', 'leanexport', 'nanoda_bin')},
-                'mathlib_olean_sha256': {str(lib / 'Mathlib.olean'): sha((lib / 'Mathlib.olean').read_bytes()) for lib in libs if (lib / 'Mathlib.olean').is_file()},
-                'negativkontrollen': kontrollen, 'umfang': sorted(args.nur) or 'alle', 'modulliste_sha256': sha(args.liste.read_bytes()),
-                'replay_sha256': sha((ROOT / 'forschung/replay.py').read_bytes()),
+                'mathlib_olean_sha256': {str((lib / 'Mathlib.olean').relative_to(packages)): sha_datei(lib / 'Mathlib.olean') for lib in libs if (lib / 'Mathlib.olean').is_file()},
+                'negativkontrollen': kontrollen, 'umfang': sorted(args.nur) or 'alle', 'modulliste_sha256': sha(eingabe),
+                'replay_sha256': werkzeug, 'nanoda_umfang': 'alle_theoreme',
                 'kontrolllogs_sha256': {p.name: sha(p.read_bytes()) for p in sorted((out / 'logs').glob('Kontrolle_*.log'))},
                 'belegverzeichnis': args.belegverzeichnis,
                 'zahlen': zahlen, 'fehlgeschlagen': kaputt, 'module': rows}
