@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 42 Gruppen, 5691 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 5344 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 42 Gruppen, 5706 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 5359 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -1176,6 +1176,21 @@ Stand des Laufs: 42 Gruppen, 5691 diagnostizierte Theoreme, davon 15 in der Basi
 | `RHPhaseParity.K_zero_ne` | `XiFold` | `RHPhaseParity.K 0 ≠ 0` | propext, Classical.choice, Quot.sound |
 | `RHPhaseParity.rh_iff_K` | `XiFold` | `RiemannHypothesis ↔ ∀ (w : ℂ), RHPhaseParity.K w = 0 → w.im = 0 ∧ w.re < 0` | propext, Classical.choice, Quot.sound |
 | `RHPhaseParity.sqrt_square` | `XiFold` | `∀ (w : ℂ), w.sqrt ^ 2 = w` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.F_even` | `XiFourierReduction` | `∀ (x d : ℝ), RHPhaseParity.F x (-d) = RHPhaseParity.F x d` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.F_neg_x` | `XiFourierReduction` | `∀ (x d : ℝ), RHPhaseParity.F (-x) d = -RHPhaseParity.F x d` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.F_nonneg` | `XiFourierReduction` | `∀ {x : ℝ}, 0 ≤ x → ∀ (d : ℝ), 0 ≤ RHPhaseParity.F x d` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.Fkernel._proof_1` | `XiFourierReduction` | `(1 + 1).AtLeastTwo` | propext |
+| `RHPhaseParity.Fkernel_cos_prod_integrable` | `XiFourierReduction` | `∀ (x t : ℝ), MeasureTheory.Integrable (fun p => RHPhaseParity.Fkernel x p.2 p.1 * Real.cos (t * p.2)) MeasureTheory.volume` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.Fkernel_nonneg` | `XiFourierReduction` | `∀ {x : ℝ}, 0 ≤ x → ∀ (d u : ℝ), 0 ≤ RHPhaseParity.Fkernel x d u` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.P_abs_le_integral_F` | `XiFourierReduction` | `∀ {x : ℝ}, 0 ≤ x → ∀ (t : ℝ), \|RHPhaseParity.P x t\| ≤ ∫ (d : ℝ), RHPhaseParity.F x d` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.P_eq_integral_F_cos` | `XiFourierReduction` | `∀ (x t : ℝ), RHPhaseParity.P x t = ∫ (d : ℝ), RHPhaseParity.F x d * Real.cos (t * d)` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.P_zero_eq_integral_F` | `XiFourierReduction` | `∀ (x : ℝ), RHPhaseParity.P x 0 = ∫ (d : ℝ), RHPhaseParity.F x d` | propext, Classical.choice, Quot.sound |
+| `RHPhaseParity.signedWeight_uv_eq` | `XiFourierReduction` | `∀ (x t d u : ℝ), RHPhaseParity.signedWeight x t ((u + d) / 2, (u - d) / 2) = 2 * (RHPhaseParity.Fkernel x d u * Real.cos (t * d))` | propext, Classical.choice, Quot.sound |
+| `_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_1` | `XiFourierReduction` | `∀ (q : ℝ × ℝ), (((q.1 + q.2) / 2, (q.1 - q.2) / 2).1 + ((q.1 + q.2) / 2, (q.1 - q.2) / 2).2, ((q.1 + q.2) / 2, (q.1 - q.2) / 2).1 - ((q.1 + q.2) / 2, (q.1 - q.2) / 2).2) = q` | propext, Classical.choice, Quot.sound |
+| `_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_2` | `XiFourierReduction` | `∀ (p : ℝ × ℝ), (((p.1 + p.2, p.1 - p.2).1 + (p.1 + p.2, p.1 - p.2).2) / 2, ((p.1 + p.2, p.1 - p.2).1 - (p.1 + p.2, p.1 - p.2).2) / 2) = p` | propext, Classical.choice, Quot.sound |
+| `_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_3` | `XiFourierReduction` | `Measurable ⇑{ toFun := fun q => ((q.1 + q.2) / 2, (q.1 - q.2) / 2), invFun := fun p => (p.1 + p.2, p.1 - p.2), left_inv := RHPhaseParity.uvOfUD._proof_1✝, right_inv := RHPhaseParity.uvOfUD._proof_2✝ }` | propext, Classical.choice, Quot.sound |
+| `_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_4` | `XiFourierReduction` | `Measurable ⇑{ toFun := fun q => ((q.1 + q.2) / 2, (q.1 - q.2) / 2), invFun := fun p => (p.1 + p.2, p.1 - p.2), left_inv := RHPhaseParity.uvOfUD._proof_1✝, right_inv := RHPhaseParity.uvOfUD._proof_2✝ }.symm` | propext, Classical.choice, Quot.sound |
+| `_private.XiFourierReduction.0.RHPhaseParity.uvOfUD_measurePreserving` | `XiFourierReduction` | `MeasureTheory.MeasurePreserving (⇑RHPhaseParity.uvOfUD✝) MeasureTheory.volume (2 • MeasureTheory.volume)` | propext, Classical.choice, Quot.sound |
 | `RHPhaseParity.X_deriv_rep` | `XiKernel` | `∀ (z : ℂ), deriv RHPhaseParity.X z = 2 * ∫ (v : ℝ), RHPhaseParity.moment 1 z v` | propext, Classical.choice, Quot.sound |
 | `RHPhaseParity.k.eq_1` | `XiKernel` | `∀ (v : ℝ), RHPhaseParity.k v = (RiemannXiKernel.kernel v).re` | propext, Classical.choice, Quot.sound |
 | `RHPhaseParity.k_even` | `XiKernel` | `∀ (v : ℝ), RHPhaseParity.k (-v) = RHPhaseParity.k v` | propext, Classical.choice, Quot.sound |

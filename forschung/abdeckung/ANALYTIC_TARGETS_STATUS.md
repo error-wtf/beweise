@@ -1,6 +1,6 @@
 # Status der analytischen Hauptziele
 
-Stand des strikten Replays: 2026-12-14T06:18:43Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
+Stand des strikten Replays: 2026-12-14T07:57:13Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
 
 **9 Ziele.** Die Spalten M0 geben den historischen Stand wieder (Gruppe SSZ-GM): dort ist kein Ziel formal geschlossen (0); jedes Tor ist bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen, das Torprotokoll zeigt, dass die Konstante nicht existiert. **In der Korrekturfassung M1 (Testklasse C^∞, Gruppe SSZ-GM-Korrektur) sind 2 von 9 Zielen bewiesen: T02, T06.** Der Zieltyp ist wortgleich übernommen, der Satz im Replay STRENG_NANODA. Die übrigen Ziele sind in M1 offen; M0-Ergebnisse werden nicht auf M1 übertragen.
 

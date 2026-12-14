@@ -1,0 +1,135 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.F_even",
+  "type": "∀ (x d : ℝ), RHPhaseParity.F x (-d) = RHPhaseParity.F x d"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.F_neg_x",
+  "type": "∀ (x d : ℝ), RHPhaseParity.F (-x) d = -RHPhaseParity.F x d"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.F_nonneg",
+  "type": "∀ {x : ℝ}, 0 ≤ x → ∀ (d : ℝ), 0 ≤ RHPhaseParity.F x d"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHPhaseParity.Fkernel._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.Fkernel_cos_prod_integrable",
+  "type": "∀ (x t : ℝ),\n  MeasureTheory.Integrable (fun p => RHPhaseParity.Fkernel x p.2 p.1 * Real.cos (t * p.2)) MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.Fkernel_nonneg",
+  "type": "∀ {x : ℝ}, 0 ≤ x → ∀ (d u : ℝ), 0 ≤ RHPhaseParity.Fkernel x d u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_abs_le_integral_F",
+  "type": "∀ {x : ℝ}, 0 ≤ x → ∀ (t : ℝ), |RHPhaseParity.P x t| ≤ ∫ (d : ℝ), RHPhaseParity.F x d"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_eq_integral_F_cos",
+  "type": "∀ (x t : ℝ), RHPhaseParity.P x t = ∫ (d : ℝ), RHPhaseParity.F x d * Real.cos (t * d)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_zero_eq_integral_F",
+  "type": "∀ (x : ℝ), RHPhaseParity.P x 0 = ∫ (d : ℝ), RHPhaseParity.F x d"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.signedWeight_uv_eq",
+  "type": "∀ (x t d u : ℝ),\n  RHPhaseParity.signedWeight x t ((u + d) / 2, (u - d) / 2) = 2 * (RHPhaseParity.Fkernel x d u * Real.cos (t * d))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_1",
+  "type": "∀ (q : ℝ × ℝ),\n  (((q.1 + q.2) / 2, (q.1 - q.2) / 2).1 + ((q.1 + q.2) / 2, (q.1 - q.2) / 2).2,\n      ((q.1 + q.2) / 2, (q.1 - q.2) / 2).1 - ((q.1 + q.2) / 2, (q.1 - q.2) / 2).2) =\n    q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_2",
+  "type": "∀ (p : ℝ × ℝ),\n  (((p.1 + p.2, p.1 - p.2).1 + (p.1 + p.2, p.1 - p.2).2) / 2,\n      ((p.1 + p.2, p.1 - p.2).1 - (p.1 + p.2, p.1 - p.2).2) / 2) =\n    p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_3",
+  "type": "Measurable\n  ⇑{ toFun := fun q => ((q.1 + q.2) / 2, (q.1 - q.2) / 2), invFun := fun p => (p.1 + p.2, p.1 - p.2),\n      left_inv := RHPhaseParity.uvOfUD._proof_1✝, right_inv := RHPhaseParity.uvOfUD._proof_2✝ }"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_4",
+  "type": "Measurable\n  ⇑{ toFun := fun q => ((q.1 + q.2) / 2, (q.1 - q.2) / 2), invFun := fun p => (p.1 + p.2, p.1 - p.2),\n        left_inv := RHPhaseParity.uvOfUD._proof_1✝, right_inv := RHPhaseParity.uvOfUD._proof_2✝ }.symm"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD_measurePreserving",
+  "type": "MeasureTheory.MeasurePreserving (⇑RHPhaseParity.uvOfUD✝) MeasureTheory.volume (2 • MeasureTheory.volume)"
+ }
+]

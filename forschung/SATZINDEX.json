@@ -14622,6 +14622,199 @@
   "korrekturarten": []
  },
  {
+  "name": "RHPhaseParity.F_even",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (x d : ℝ), RHPhaseParity.F x (-d) = RHPhaseParity.F x d",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.F_neg_x",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (x d : ℝ), RHPhaseParity.F (-x) d = -RHPhaseParity.F x d",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.F_nonneg",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ {x : ℝ}, 0 ≤ x → ∀ (d : ℝ), 0 ≤ RHPhaseParity.F x d",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.Fkernel._proof_1",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.Fkernel_cos_prod_integrable",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (x t : ℝ), MeasureTheory.Integrable (fun p => RHPhaseParity.Fkernel x p.2 p.1 * Real.cos (t * p.2)) MeasureTheory.volume",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.Fkernel_nonneg",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ {x : ℝ}, 0 ≤ x → ∀ (d u : ℝ), 0 ≤ RHPhaseParity.Fkernel x d u",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.P_abs_le_integral_F",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ {x : ℝ}, 0 ≤ x → ∀ (t : ℝ), |RHPhaseParity.P x t| ≤ ∫ (d : ℝ), RHPhaseParity.F x d",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.P_eq_integral_F_cos",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (x t : ℝ), RHPhaseParity.P x t = ∫ (d : ℝ), RHPhaseParity.F x d * Real.cos (t * d)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.P_zero_eq_integral_F",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (x : ℝ), RHPhaseParity.P x 0 = ∫ (d : ℝ), RHPhaseParity.F x d",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "RHPhaseParity.signedWeight_uv_eq",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (x t d u : ℝ), RHPhaseParity.signedWeight x t ((u + d) / 2, (u - d) / 2) = 2 * (RHPhaseParity.Fkernel x d u * Real.cos (t * d))",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_1",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (q : ℝ × ℝ), (((q.1 + q.2) / 2, (q.1 - q.2) / 2).1 + ((q.1 + q.2) / 2, (q.1 - q.2) / 2).2, ((q.1 + q.2) / 2, (q.1 - q.2) / 2).1 - ((q.1 + q.2) / 2, (q.1 - q.2) / 2).2) = q",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_2",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "∀ (p : ℝ × ℝ), (((p.1 + p.2, p.1 - p.2).1 + (p.1 + p.2, p.1 - p.2).2) / 2, ((p.1 + p.2, p.1 - p.2).1 - (p.1 + p.2, p.1 - p.2).2) / 2) = p",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_3",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "Measurable ⇑{ toFun := fun q => ((q.1 + q.2) / 2, (q.1 - q.2) / 2), invFun := fun p => (p.1 + p.2, p.1 - p.2), left_inv := RHPhaseParity.uvOfUD._proof_1✝, right_inv := RHPhaseParity.uvOfUD._proof_2✝ }",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_4",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "Measurable ⇑{ toFun := fun q => ((q.1 + q.2) / 2, (q.1 - q.2) / 2), invFun := fun p => (p.1 + p.2, p.1 - p.2), left_inv := RHPhaseParity.uvOfUD._proof_1✝, right_inv := RHPhaseParity.uvOfUD._proof_2✝ }.symm",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.XiFourierReduction.0.RHPhaseParity.uvOfUD_measurePreserving",
+  "gruppe": "RH-Xi",
+  "modul": "XiFourierReduction",
+  "typ": "MeasureTheory.MeasurePreserving (⇑RHPhaseParity.uvOfUD✝) MeasureTheory.volume (2 • MeasureTheory.volume)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
   "name": "RHPhaseParity.X_deriv_rep",
   "gruppe": "RH-Xi",
   "modul": "XiKernel",
