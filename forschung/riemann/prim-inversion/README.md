@@ -109,3 +109,16 @@ Der unverwogene Anteil (a = 1) des signierten Producers ist über die Mellin-Dar
 
 `multilinear_parity` (Π μ(aᵢ) = (−1)^{ΣΩ(aᵢ)} über Listen quadratfreier Zahlen), `multilinear_parity_two`. Multilineare Formen: Dirichlet-Reihe 1/ζ^k, k-fache Pole, Ordnung X^{−1/2}log^{k−1}X — keine Verbesserung gegenüber bilinear (RH_GRENZEN.md §3d). »Singleton-Primfaktoren« (in der Sitzung undefiniert) als gcd-Zerlegung gelesen: durch GcdSplit.lean abgedeckt.
 
+## Modulare Phasengeometrie mod 9 (ModularPhaseMod9.lean, 14.12.2026, 17 `#print axioms`-Theoreme, 89 Replay-Theoreme, kernel- und Nanoda-geprüft)
+
+Formalisiert die Gruppen-, Charakter-, L-Reihen-, Mertens-Brücken-, bilineare `μ∗μ`- und Gegenbeispielstruktur modulo 9 (nur `[propext, Classical.choice, Quot.sound]`):
+
+- **P1 (Einheitengruppe `(ZMod 9)ˣ`):** `zmod9_units_card` (Ordnung `6`), `zmod9_generator_powers` (Erzeuger `2`, Potenzfolge `1, 2, 4, 8, 7, 5`, `2⁻¹ = 5`, `2³ = -1`), `zmod9UnitsEquivZMod2ProdZMod3` (`C₆ ≃* C₂ × C₃`), Unterscheidung von multiplikativer Inversion (`2 ↔ 5`, `4 ↔ 7`, `1, 8` fest) und Vorzeichenumkehr (`1 ↔ 8`, `2 ↔ 7`, `4 ↔ 5`).
+- **P2 (Dirichlet-Charaktere & DFT mod 9):** `chi9_mul` (vollständige Multiplikativität), `chi9_periodic` (9-Periodizität), `chi9_eq_zero_of_three_dvd` (Verschwinden für `3 ∣ n`), `chi9ZMod_neg` (Parität `χ_k(-u) = (-1)^k χ_k(u)`), `chi9_orthogonality_row`, `chi9_orthogonality_col`, `mod9_dft_inversion_and_parseval` (exakte DFT-Umkehr und Parseval `∑ |M̂_k|² = 6 ∑ |M_u|²`).
+- **P3 (Hauptcharakter-L-Reihe):** `principal_L_series_eq_zeta_factor` (`∑' n, χ₀(n) n⁻ˢ = (1 - 3⁻ˢ) ∑' n, n⁻ˢ` für `1 < Re(s)`), `mod9_residue_class_sum_split` (Zerlegung in die vier Inversionsblöcke `{1}`, `{8}`, `{2, 5}`, `{4, 7}`).
+- **P4 (Exakte Mertens-Brücke):** `mertens_eq_principal_sub` (`M(X) = A(X) - A(X/3)` mit `A(X) = ∑_{n≤X, 3∤n} μ(n)`), `principal_eq_sum_mertens_div` (`A(X) = ∑_{j<K} M(X/3^j)`), `mertens_O_iff_principal_O` (`M(X) = O(X^α) ⟺ A(X) = O(X^α)` für alle `α > 0`, inkl. `α = 1/2 + ε`).
+- **P5–P6 (`μ∗μ`-Faltung & Orthogonalitäts-No-Go):** `modular_mumu_convolution` (`(μχ_k) ∗ (μχ_k) = χ_k (μ∗μ)`), `modular_mumu_bilinear_sum` (`∑_{n≤X} χ_k(n)(μ∗μ)(n) = ∑_{ab≤X} (μχ_k)(a)(μχ_k)(b)`), `orthogonality_nogo_counterexample` (explizite Gegenfolge auf `n ≡ 1 (mod 9)`, deren `χ₀`-Summe linear wie `(N+8)/9` wächst — Charakterorthogonalität allein liefert keine RH-Schranke).
+
+**Explizite Abgrenzung:** Bewiesen sind die endliche Gruppen- und DFT-Struktur, die `Re(s) > 1`-Identität, die exakte Rekursion `M(X) = A(X) - A(X/3)` samt `O(X^α)`-Äquivalenz und die bilineare `μ∗μ`-Identität. Eine unbedingte Schranke `A(X) = O_ε(X^{1/2+ε})` (und damit ein RH-Beweis) ist **nicht** gezeigt; die Wahl von Modul `9` ist eine untersuchte Modellstruktur ohne postulierte Sonderrolle gegenüber anderen ungeraden Primzahlpotenzen.
+
+

@@ -1,9 +1,9 @@
 # Kernel-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-14T03:58:11Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
+Stand des strikten Replays: 2026-12-14T05:18:00Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
 Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokollen; Maschinenfassung [LEAN_KERNEL_VERIFICATION.json](LEAN_KERNEL_VERIFICATION.json).
 
-**5568 Einträge im Typprotokoll (5350 verschiedene Namen): 5568 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
+**5657 Einträge im Typprotokoll (5439 verschiedene Namen): 5657 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
 
 | Gruppe | Module | gezählt | Theoreme (Quittung) | Typprotokoll | davon LEAN_OK |
 |---|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 | Mathverify-Arbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-SondeArbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-Vorlagen | 1 | 0 | 10 | 10 | 10 |
-| RH | 13 | 13 | 129 | 129 | 129 |
+| RH | 14 | 14 | 218 | 218 | 218 |
 | RH-Eigen | 53 | 53 | 528 | 528 | 528 |
 | RH-LeanBruecke | 2 | 2 | 15 | 15 | 15 |
 | RH-Xi | 9 | 9 | 127 | 127 | 127 |
