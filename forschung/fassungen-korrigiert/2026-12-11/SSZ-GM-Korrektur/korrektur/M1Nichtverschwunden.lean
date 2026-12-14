@@ -1,13 +1,11 @@
 import korrektur.M1Nichtdiffusion
 import korrektur.M1Mischterm
 
-/-! Schritt A der T08-Kompaktheitsstraße (13. Dezember 2026, ZCode im Auftrag von Lino und
-    Carmen Casu): **Nichtverschwinden der Materie (Chebyshev-Markov).** Aus der positiven globalen
-    L⁴-Untergrenze `minimizing_rho2_gap` (∫ rho2 ≥ δ für minimierende Folgen kleiner Ladung,
-    `rho2 s = density² = |f|⁴`) folgt die Markov-Abschätzung `ε · μ {rho2 ≥ ε} ≤ ∫ rho2`: die
-    Superlevel-Mengen der Materiedichte haben endliches Maß, und die Materie kann nicht überall
-    verschwinden. Das ist der erste, ehrlich kernelgeprüfte Baustein der lokalen
-    Materiekonzentration. Kein `sorry`, kein neues Axiom. -/
+/-! Chebyshev-Markov für die Quartikdichte. ZCode, 13. Dezember 2026.
+    Dieser Schritt liefert zu jeder positiven Schwelle eine obere Maßschranke.
+    Das neue Modul M1Niveaumenge beweist eine positive untere Maßschranke
+    bei einer geeigneten gemeinsamen Schwelle. Der Satz über Kugeln
+    festen Radius steht in M1Nichtverschwinden. -/
 
 set_option autoImplicit false
 
@@ -60,9 +58,8 @@ theorem chebyshev_markov_rho2 {p : Parameters} {s : QuarticDomain p}
     _ ≤ ∫⁻ x, ENNReal.ofReal (rho2 s x) := h3
     _ = ENNReal.ofReal (∫ x, rho2 s x ∂volume) := h4
 
-/-- **Nichtverschwinden der Materie.** Für hinreichend kleine Ladung Q gilt: die Materiedichte
-    `rho2 (s n)` einer Minimierungsfolge hat für jedes `0 < ε` eine Superlevel-Menge von positivem,
-    endlichem Maß (Chebyshev-Markov + `minimizing_rho2_gap`). Die Materie verschwindet nicht. -/
+/-- Historischer Name. Der Typ sagt die Markov-Obergrenze auf dem
+    Folgenschwanz aus. Die Variable δ tritt im Schluss nicht mehr auf. -/
 theorem nichtverschwunden {p : Parameters} :
     ∃ Q₀ > 0, ∀ Q : ℝ, 0 < Q → Q < Q₀ → ∃ (δ : ℝ) (_hδ : 0 < δ), ∀ e : ℝ, ∀ s : ℕ → QuarticDomain p,
       MinimizingSequence (quarticFunctional p Q) e s →

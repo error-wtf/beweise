@@ -185,10 +185,139 @@ theorem sol_p3_initial (M C r0 Ξ0 : ℝ) (hinit : sol_p3 M C r0 = Ξ0) :
     Ξ0 = ((-2) / (M / r0 + C)) ^ ((1 : ℝ) / 2) - 1 := by
   exact hinit.symm
 
-/- Uniqueness statement (sketch): the ODE with `p = 3` and `M > 0` satisfies the Picard‑Lindelöf
-    conditions on any interval where the RHS is Lipschitz, hence the solution is unique.
-    A full formal proof would require the `analysis.ode` library which is beyond the current
-    file scope. -/
+/-! ## Eindeutigkeit des positiven Zweigs für p = 3
+
+Die Substitution u = (1 + Ξ)⁻² ergibt u′ = 2M/r². Zweimal dieselbe
+transformierte Ableitung und derselbe Anfangswert ergeben dieselbe Funktion.
+Für die Formulierung mit dem totalen Operator `deriv` erschließt M ≠ 0 die
+Differenzierbarkeit aus der Gleichung. Für M = 0 muss man diese gesondert
+fordern, wenn man klassische Lösungen meint.
+
+Für M > 0 kann der positive Zweig nicht auf der ganzen positiven Halbachse
+existieren. Der letzte Satz hier ist eine bedingte globale Eindeutigkeit.
+Die tatsächlichen maximalen Intervalle, der Anfangswert und der Fall M = 0
+werden im ergänzenden Modul Gradient behandelt. -/
+
+/-- Die transformierte Ableitung: Ist `Ξ` eine Lösung der Gradientengleichung für `p = 3`
+    mit `1 + Ξ r > 0`, so hat `u(r) = (1 + Ξ r)⁻²` die Ableitung `2M/r²`. Die
+    Differenzierbarkeit von `Ξ` an `r` wird aus der Gleichung selbst abgeleitet. -/
+theorem deriv_inv_sq_of_solution (M : ℝ) (hM : M ≠ 0) {Ξ : ℝ → ℝ} {r : ℝ} (hr : r ≠ 0)
+    (hpos : 0 < 1 + Ξ r) (h : sszt_eq 3 M Ξ r) :
+    HasDerivAt (fun s => (1 + Ξ s)⁻¹ ^ 2) (2 * M / r ^ 2) r := by
+  -- Aus der Gradientengleichung: deriv Ξ r = -(M/r²)(1+Ξ r)³
+  have hΞ : deriv Ξ r = -(M / r ^ 2) * (1 + Ξ r) ^ (3 : ℝ) := h
+  -- `deriv Ξ r` ist von Null verschieden, also ist Ξ an r differenzierbar und
+  -- hat dort Ableitung `deriv Ξ r`
+  have hΞne : deriv Ξ r ≠ 0 := by
+    intro hcon
+    rw [hcon] at hΞ
+    have h3 : (1 + Ξ r) ^ (3 : ℝ) = (1 + Ξ r) ^ 3 := Real.rpow_natCast _ 3
+    rw [h3] at hΞ
+    have hpos' : 0 < 1 + Ξ r := hpos
+    have h1 : (1 + Ξ r) ^ 3 > 0 := pow_pos hpos' 3
+    -- Aus 0 = -(M/r²)(1+Ξ r)³ und (1+Ξ r)³ > 0 folgt M/r² = 0, also M = 0 — Widerspruch zu hM
+    have h2 : M / r ^ 2 = 0 := by
+      have h3' : (M / r ^ 2) * (1 + Ξ r) ^ 3 = 0 := by linarith
+      exact (mul_eq_zero.1 h3').resolve_right (ne_of_gt h1)
+    have hr2 : r ^ 2 ≠ 0 := pow_ne_zero 2 hr
+    have hM0 : M = 0 := by
+      calc M = (M / r ^ 2) * r ^ 2 := by field_simp [hr2]
+        _ = 0 * r ^ 2 := by rw [h2]
+        _ = 0 := by ring
+    exact hM hM0
+  have h1 : HasDerivAt (fun s => 1 + Ξ s) (deriv Ξ r) r :=
+    ((hasDerivAt_const (c := (1 : ℝ)) (x := r)).add (differentiableAt_of_deriv_ne_zero hΞne).hasDerivAt).congr_deriv (by ring)
+  -- u = (1+Ξ)⁻²: Ableitung über die Verkettung y ↦ y⁻² mit y = 1+Ξ
+  have hne : 1 + Ξ r ≠ 0 := ne_of_gt hpos
+  -- u = (1+Ξ)⁻²: Ableitung über die Verkettung y ↦ y⁻² mit y = 1+Ξ
+  have h2 : HasDerivAt (fun s => (1 + Ξ s)⁻¹ ^ 2)
+      (-2 * (1 + Ξ r)⁻¹ ^ 3 * deriv Ξ r) r := by
+    -- y ↦ y⁻¹ hat Ableitung -(x²)⁻¹ an x = 1+Ξ r
+    have hinv : HasDerivAt (fun y : ℝ => y⁻¹) (-((1 + Ξ r) ^ 2)⁻¹) (1 + Ξ r) :=
+      hasDerivAt_inv hne
+    -- y ↦ y⁻² hat Ableitung 2 * x¹ * (-(x²)⁻¹) = -2 * x⁻³
+    have hpow0 : HasDerivAt ((fun y : ℝ => y⁻¹) ^ 2) (↑2 * (1 + Ξ r)⁻¹ ^ (2 - 1) * -((1 + Ξ r) ^ 2)⁻¹) (1 + Ξ r) :=
+      hinv.pow 2
+    have hfun : (fun y : ℝ => y⁻¹) ^ 2 = (fun y : ℝ => y⁻¹ ^ 2) := by
+      funext y; exact Pi.pow_apply _ _ _
+    have hderiv : ↑2 * (1 + Ξ r)⁻¹ ^ (2 - 1) * -((1 + Ξ r) ^ 2)⁻¹ = -2 * (1 + Ξ r)⁻¹ ^ 3 := by
+      have h21 : (2 - 1 : ℕ) = 1 := by decide
+      simp only [h21, pow_one]
+      field_simp
+    rw [hfun, hderiv] at hpow0
+    exact hpow0.comp r h1
+  -- Einsetzen der Gradientengleichung und Vereinfachung
+  rw [hΞ] at h2
+  have hsimplify : -2 * (1 + Ξ r)⁻¹ ^ 3 * (-(M / r ^ 2) * (1 + Ξ r) ^ (3 : ℝ)) = 2 * M / r ^ 2 := by
+    have h3 : (1 + Ξ r) ^ (3 : ℝ) = (1 + Ξ r) ^ 3 := Real.rpow_natCast _ 3
+    rw [h3]
+    field_simp [hne, hr]
+  rw [hsimplify] at h2
+  exact h2
+
+/-- **Eindeutigkeit des positiven Zweigs für `p = 3`.** Seien `Ξ₁, Ξ₂ : ℝ → ℝ` zwei Lösungen
+    der Gradientengleichung mit `M ≠ 0`, die auf `(0, ∞)` dort `1 + Ξ > 0` sind, und die
+    an einer Stelle `r₀ > 0` übereinstimmen. Dann stimmen sie auf ganz `(0, ∞)` überein.
+    Die Substitution `u = (1+Ξ)⁻²` macht die ODE zu `u' = 2M/r²`; die Differenz zweier
+    Lösungen hat daher verschwindende Ableitung und ist auf `(0, ∞)` konstant
+    (Mittelwertsatz), also null. -/
+theorem sol_p3_unique (M : ℝ) (hM : M ≠ 0) {Ξ₁ Ξ₂ : ℝ → ℝ}
+    (h1 : ∀ r, 0 < r → sszt_eq 3 M Ξ₁ r)
+    (h2 : ∀ r, 0 < r → sszt_eq 3 M Ξ₂ r)
+    (hpos1 : ∀ r, 0 < r → 0 < 1 + Ξ₁ r)
+    (hpos2 : ∀ r, 0 < r → 0 < 1 + Ξ₂ r)
+    (hinit : ∃ r₀, 0 < r₀ ∧ Ξ₁ r₀ = Ξ₂ r₀) :
+    ∀ r, 0 < r → Ξ₁ r = Ξ₂ r := by
+  -- Beide Lösungen haben auf (0,∞) dieselbe transformierte Ableitung 2M/r².
+  have hd1 : ∀ s, 0 < s → HasDerivAt (fun t => (1 + Ξ₁ t)⁻¹ ^ 2) (2 * M / s ^ 2) s :=
+    fun s hs => deriv_inv_sq_of_solution M hM (ne_of_gt hs) (hpos1 s hs) (h1 s hs)
+  have hd2 : ∀ s, 0 < s → HasDerivAt (fun t => (1 + Ξ₂ t)⁻¹ ^ 2) (2 * M / s ^ 2) s :=
+    fun s hs => deriv_inv_sq_of_solution M hM (ne_of_gt hs) (hpos2 s hs) (h2 s hs)
+  -- Differenz der transformierten Funktionen hat Ableitung 0 auf (0,∞)
+  have hdiff : ∀ s, 0 < s → deriv (fun t => (1 + Ξ₁ t)⁻¹ ^ 2 - (1 + Ξ₂ t)⁻¹ ^ 2) s = 0 := by
+    intro s hs
+    have hsub : (fun t => (1 + Ξ₁ t)⁻¹ ^ 2 - (1 + Ξ₂ t)⁻¹ ^ 2)
+        = (fun t => (1 + Ξ₁ t)⁻¹ ^ 2) - (fun t => (1 + Ξ₂ t)⁻¹ ^ 2) := by
+      funext t; rfl
+    rw [hsub, deriv_sub (hd1 s hs).differentiableAt (hd2 s hs).differentiableAt,
+        (hd1 s hs).deriv, (hd2 s hs).deriv]
+    ring
+  -- Die transformierte Differenz ist auf der offenen, zusammenhängenden Menge (0,∞) konstant
+  have hconst : ∀ s₁, 0 < s₁ → ∀ s₂, 0 < s₂ →
+      (1 + Ξ₁ s₁)⁻¹ ^ 2 - (1 + Ξ₂ s₁)⁻¹ ^ 2 = (1 + Ξ₁ s₂)⁻¹ ^ 2 - (1 + Ξ₂ s₂)⁻¹ ^ 2 := by
+    intro s₁ hs₁ s₂ hs₂
+    have hopen : IsOpen (Set.Ioi (0 : ℝ)) := isOpen_Ioi
+    have hpre : IsPreconnected (Set.Ioi (0 : ℝ)) := isPreconnected_Ioi
+    have hdiffOn : Set.EqOn (deriv (fun t => (1 + Ξ₁ t)⁻¹ ^ 2 - (1 + Ξ₂ t)⁻¹ ^ 2)) 0 (Set.Ioi 0) :=
+      fun s hs => hdiff s hs
+    have hdiffble : DifferentiableOn ℝ (fun t => (1 + Ξ₁ t)⁻¹ ^ 2 - (1 + Ξ₂ t)⁻¹ ^ 2) (Set.Ioi 0) :=
+      fun s hs => (hd1 s hs).differentiableAt.differentiableWithinAt.sub
+        ((hd2 s hs).differentiableAt.differentiableWithinAt)
+    exact IsOpen.is_const_of_deriv_eq_zero hopen hpre hdiffble hdiffOn (Set.mem_Ioi.2 hs₁) (Set.mem_Ioi.2 hs₂)
+  obtain ⟨r₀, hr₀, hinit₀⟩ := hinit
+  intro r hr
+  -- Differenz ist konstant und an r₀ null ⇒ überall null
+  have hdiff0 : (1 + Ξ₁ r)⁻¹ ^ 2 - (1 + Ξ₂ r)⁻¹ ^ 2 = (1 + Ξ₁ r₀)⁻¹ ^ 2 - (1 + Ξ₂ r₀)⁻¹ ^ 2 :=
+    hconst r hr r₀ hr₀
+  rw [hinit₀] at hdiff0
+  have hsq : (1 + Ξ₁ r)⁻¹ ^ 2 = (1 + Ξ₂ r)⁻¹ ^ 2 := by
+    have : (1 + Ξ₁ r₀)⁻¹ ^ 2 - (1 + Ξ₂ r₀)⁻¹ ^ 2 = 0 := by
+      rw [hinit₀]; ring
+    linarith
+  -- Aus gleichem transformierten Wert folgt Ξ₁ r = Ξ₂ r (Positivität 1+Ξ > 0)
+  have hne1 : 0 < 1 + Ξ₁ r := hpos1 r hr
+  have hne2 : 0 < 1 + Ξ₂ r := hpos2 r hr
+  have hinv : (1 + Ξ₁ r)⁻¹ = (1 + Ξ₂ r)⁻¹ := by
+    have h1 : 0 < (1 + Ξ₁ r)⁻¹ := inv_pos.2 hne1
+    have h2 : 0 < (1 + Ξ₂ r)⁻¹ := inv_pos.2 hne2
+    have hsq' : (1 + Ξ₁ r)⁻¹ * (1 + Ξ₁ r)⁻¹ = (1 + Ξ₂ r)⁻¹ * (1 + Ξ₂ r)⁻¹ := by
+      simpa [pow_two] using hsq
+    nlinarith
+  have : 1 + Ξ₁ r = 1 + Ξ₂ r := inv_inj.1 hinv
+  linarith
+
+#print axioms SszItem9.deriv_inv_sq_of_solution
+#print axioms SszItem9.sol_p3_unique
 
 end SszItem9
 

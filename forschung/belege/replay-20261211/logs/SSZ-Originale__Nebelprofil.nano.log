@@ -1,0 +1,119 @@
+theorem SSZ.D053.at_two_pc :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 100)) → LT.lt
+    (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 10))
+    (SSZ.D053.profile a (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 10)) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.D053.envelope :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 100)) → (forall (rc r : Real),
+  And (LE.le (HDiv.hDiv (OfNat.ofNat 17) (OfNat.ofNat 20)) (SSZ.D053.profile a rc r))
+    (LT.lt (SSZ.D053.profile a rc r) (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZ.D053.figure_scale :
+  forall {s : Real},
+  Iff
+    (Eq
+      (HSub.hSub
+        (Real.sqrt
+          (HAdd.hAdd (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 2))
+            (HMul.hMul (HPow.hPow s (OfNat.ofNat 2))
+              (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 88) (OfNat.ofNat 100)))))) (OfNat.ofNat 10))
+      (OfNat.ofNat 5)) (Eq (HPow.hPow s (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 3125) (OfNat.ofNat 3))) :=
+  _
+
+theorem SSZ.D053.increasing :
+  forall {a rc : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) rc → StrictMonoOn (SSZ.D053.profile a rc)
+    (Set.Ici (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.D053.integrated_lower :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 100)) → (forall (rc : Real),
+  LE.le (HDiv.hDiv (OfNat.ofNat 153) (OfNat.ofNat 40))
+    (intervalIntegral (fun (r : Real) => SSZ.D053.profile a rc r) (OfNat.ofNat 0)
+      (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem SSZ.D053.kinetic_ratio :
+  forall {g v u : Real},
+  LT.lt (OfNat.ofNat 0) g → LT.lt (OfNat.ofNat 0) v → LE.le (OfNat.ofNat 0) u → Iff
+    (Eq (HPow.hPow u (OfNat.ofNat 2)) (HDiv.hDiv (HPow.hPow v (OfNat.ofNat 2)) g)) (Eq u (HDiv.hDiv v (Real.sqrt g))) :=
+  _
+
+theorem SSZ.D053.mass_mismatch :
+  forall {a c pc mu : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 100)) → (forall (rc : Real),
+  LE.le (OfNat.ofNat 299000000) c → LE.le (OfNat.ofNat 30000000000000000) pc → LT.lt (OfNat.ofNat 0) mu → LE.le mu
+      (OfNat.ofNat 133000000000000000000) →
+  LT.lt (OfNat.ofNat 75000000000000) (SSZ.D053.solarMasses a rc c pc mu)) :=
+  _
+
+theorem SSZ.D053.negative_rhs :
+  forall {g c v : Real},
+  LT.lt (OfNat.ofNat 0) g → LE.le g (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 10)) → LE.le (OfNat.ofNat 299000) c →
+  LE.le (abs v) (OfNat.ofNat 16) → LT.lt
+    (HAdd.hAdd (HPow.hPow v (OfNat.ofNat 2))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow c (OfNat.ofNat 2)))
+        (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) g)))) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.D053.radio_shift :
+  And
+    (Eq (HSub.hSub (OfNat.ofNat 5) (HMul.hMul (OfNat.ofNat 5) (HDiv.hDiv (OfNat.ofNat 92) (OfNat.ofNat 100))))
+      (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 5)))
+    (And
+      (Eq (HSub.hSub (HDiv.hDiv (OfNat.ofNat 5) (HDiv.hDiv (OfNat.ofNat 92) (OfNat.ofNat 100))) (OfNat.ofNat 5))
+        (HDiv.hDiv (OfNat.ofNat 10) (OfNat.ofNat 23)))
+      (forall (f : Real),
+      Iff (Eq (HSub.hSub f (HMul.hMul f (HDiv.hDiv (OfNat.ofNat 92) (OfNat.ofNat 100)))) (OfNat.ofNat 1))
+        (Eq f (HDiv.hDiv (OfNat.ofNat 25) (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.D053.required_factor :
+  forall {g v : Real},
+  LT.lt (OfNat.ofNat 0) g → LE.le (OfNat.ofNat 14) v → LE.le v (OfNat.ofNat 16) → Eq
+      (SSZ.D053.excess g (HSub.hSub v (OfNat.ofNat 5))) (OfNat.ofNat 5) →
+  And (LE.le (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 14)) g) (LE.le g (HDiv.hDiv (OfNat.ofNat 11) (OfNat.ofNat 16))) :=
+  _
+
+theorem SSZ.D053.required_speed (v : Real) :
+  Iff (Eq (SSZ.D053.excess (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 10)) v) (OfNat.ofNat 5)) (Eq v (OfNat.ofNat 45)) :=
+  _
+
+theorem SSZ.D053.smaller_nearby :
+  forall {a rc r : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) rc → LT.lt (OfNat.ofNat 0) r → (forall {d : Real},
+  LT.lt (OfNat.ofNat 0) d → Exists
+    (fun (s : Real) =>
+    And (LT.lt (OfNat.ofNat 0) s)
+      (And (LT.lt (abs (HSub.hSub s r)) d) (LT.lt (SSZ.D053.profile a rc s) (SSZ.D053.profile a rc r))))) :=
+  _
+
+theorem SSZ.D053.solarMasses._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 8) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D053.solarMasses._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D053.solarMasses.eq_1 (a rc c pc mu : Real) :
+  Eq (SSZ.D053.solarMasses a rc c pc mu)
+    (HDiv.hDiv
+      (HMul.hMul (HMul.hMul (HPow.hPow c (OfNat.ofNat 2)) pc)
+        (intervalIntegral (fun (r : Real) => SSZ.D053.profile a rc r) (OfNat.ofNat 0)
+          (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)) mu) :=
+  _
+
+theorem SSZ.D053.speed_bound :
+  forall {g v : Real},
+  LE.le (HDiv.hDiv (OfNat.ofNat 17) (OfNat.ofNat 20)) g → LE.le (OfNat.ofNat 0) v → LE.le v (OfNat.ofNat 11) →
+  LE.le (SSZ.D053.excess g v) (HDiv.hDiv (OfNat.ofNat 33) (OfNat.ofNat 17)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

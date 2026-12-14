@@ -86,7 +86,7 @@
    "beleg_mathematik": "",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "Lean müsste die Objekte L, γ_GR, γ_SR, v, τ mit diesen Bedeutungen definieren; in der Gruppe SSZ-Verwandt gibt es keine entsprechenden Definitionen.",
+   "luecke": "Lean müsste die Objekte L, γ_GR, γ_SR, v, τ mit diesen Bedeutungen definieren; in der ursprünglichen Gruppe SSZ-Verwandt SSZ-Verwandt gibt es keine entsprechenden Definitionen.",
    "status_physik": "NOT_APPLICABLE",
    "beleg_physik": "",
    "seite": 1
@@ -195,13 +195,36 @@
    "aussage": "Definition der lokalen Freifallgeschwindigkeit v_fall = √(2GM/r); sie soll den lokalen Gradienten der Raumzeit-Segmentierung quantifizieren.",
    "status_mathematik": "DEFINITION",
    "beleg_mathematik": "",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "Lean müsste v_fall = √(2GM/r) als Funktion von M und r definieren; in der Gruppe SSZ-Verwandt nicht vorhanden.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D045.fallSpeed",
+     "beziehung": "EXACT",
+     "erklaerung": "Die definierte Geschwindigkeit ist √(2GM/r). Die Gradientendeutung ist eine physikalische Zusatzannahme."
+    },
+    {
+     "name": "SSZ.D045.fall_speed_decreases",
+     "beziehung": "PART",
+     "erklaerung": "Der Betrag nimmt bei wachsendem positivem Radius strikt ab."
+    }
+   ],
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "Vergleichsgröße: die newtonsche Freifallgeschwindigkeit (Fall aus der Ruhe im Unendlichen auf den Radius r), identisch mit der newtonschen Fluchtgeschwindigkeit √(2GM/r) — die Formel ist in der newtonschen Mechanik genau so verwirklicht. Die Deutung als „lokaler Gradient der Raumzeit-Segmentierung“ ist modellintern und ohne Vergleichsgrundlage.",
    "seite": 2,
-   "gleichung": "v_fall = √(2GM/r)"
+   "gleichung": "v_fall = √(2GM/r)",
+   "voraussetzungen": [
+    "G·M > 0 und r > 0."
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/Lichtlaufzeit.lean",
+     "grund": "Die definierte Geschwindigkeit ist √(2GM/r). Die Gradientendeutung ist eine physikalische Zusatzannahme."
+    }
+   ]
   },
   {
    "id": "D045-C011",
@@ -253,9 +276,20 @@
    "aussage": "Behauptete Äquivalenz: das Messbarkeitskriterium E_SR > E_GR sei „äquivalent“ dazu, dass γ_SR·v·τ = γ_GR·L; damit werden die Energiegrößen auf die Terme der Laufzeit-Zerlegung abgebildet (E_SR ↔ γ_SR·v·τ, E_GR ↔ γ_GR·L) und die Ungleichung durch eine Gleichung ersetzt.",
    "status_mathematik": "OPEN",
    "beleg_mathematik": "Im Manuskript nur behauptet („or, equivalently“); keine Herleitung. Es fehlt erstens die Zuordnung E_SR ↔ γ_SR·v·τ und E_GR ↔ γ_GR·L (das Manuskript definiert sie nirgends); zweitens trägt die Äquivalenz formal nicht, weil E_SR > E_GR eine strenge Ungleichung ist, γ_SR·v·τ = γ_GR·L aber eine Gleichung — vermutlich ist der Schwellwertfall gemeint (vgl. die Definition des Sichtbarkeitsradius über E_SR = E_GR, D045-C016). Nachrechnung des Auditors: unter den Parametrisierungen E_SR ~ m·v*² und E_GR = 2GMm/r wäre E_SR > E_GR äquivalent zu v* > v_fall, nicht zu einer Gleichheit.",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "Formal müsste die Abbildung zwischen den Energiegrößen und den Zerlegungstermen definiert und der Zusammenhang zwischen Ungleichung und Gleichung (Schwellwertfall) bewiesen werden.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D045.balance_independent",
+     "beziehung": "DIFFERENT",
+     "erklaerung": "Alle vier Wahrheitskombinationen von Energiedominanz und Laufzeitbalance sind unter der additiven Gleichung mit positiven Größen realisierbar."
+    },
+    {
+     "name": "SSZ.D045.common_conversion",
+     "beziehung": "PART",
+     "erklaerung": "Bei einem gemeinsamen positiven Umrechnungsfaktor entsprechen Gleichheit und strikte Ordnung jeweils derselben Relation."
+    }
+   ],
+   "luecke": "Die behauptete Äquivalenz folgt aus der beschriebenen Algebra nicht. Eine zusätzliche physikalische Zuordnung zwischen Energie und Laufzeit fehlt.",
    "status_physik": "UNTESTED",
    "beleg_physik": "",
    "haengt_ab": [
@@ -263,7 +297,17 @@
     "D045-C012"
    ],
    "seite": 2,
-   "gleichung": "γ_SR·v·τ = γ_GR·L"
+   "gleichung": "γ_SR·v·τ = γ_GR·L",
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "PARTIALLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/Lichtlaufzeit.lean",
+     "grund": "Alle vier Wahrheitskombinationen von Energiedominanz und Laufzeitbalance sind unter der additiven Gleichung mit positiven Größen realisierbar."
+    }
+   ]
   },
   {
    "id": "D045-C014",
@@ -320,13 +364,36 @@
    "aussage": "Definition des Sichtbarkeitsradius r_vis als der Radius, an dem die spezialrelativistische Kohärenz einer elektromagnetischen Welle gleich der von der lokalen Raumzeitkrümmung auferlegten gravitativen Segmentierung wird; formal die Schwellwertbedingung E_SR = E_GR.",
    "status_mathematik": "DEFINITION",
    "beleg_mathematik": "",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "Lean müsste r_vis, E_SR und E_GR definieren und die Schwellwertgleichung als Bedingung fassen; in der Gruppe SSZ-Verwandt nicht vorhanden.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D045.threshold",
+     "beziehung": "EXACT",
+     "erklaerung": "Die Schwelle ist als Gleichheit E_SR = m·v_fall² definiert. Messbarkeit ist kein Schluss aus der Definition."
+    },
+    {
+     "name": "SSZ.D045.threshold_unique",
+     "beziehung": "PART",
+     "erklaerung": "Für positive Energie existiert genau ein positiver Schwellenradius."
+    }
+   ],
    "status_physik": "NOT_APPLICABLE",
    "beleg_physik": "",
    "seite": 2,
-   "gleichung": "E_SR = E_GR"
+   "gleichung": "E_SR = E_GR",
+   "voraussetzungen": [
+    "G·M > 0, m > 0, r > 0."
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/Lichtlaufzeit.lean",
+     "grund": "Die Schwelle ist als Gleichheit E_SR = m·v_fall² definiert. Messbarkeit ist kein Schluss aus der Definition."
+    }
+   ]
   },
   {
    "id": "D045-C017",
@@ -340,9 +407,24 @@
    "aussage": "Hergeleitete Formel: aus der Schwellwertbedingung E_SR = E_GR mit v_fall(r) = √(2GM/r) und E_GR = m·v_fall² = 2GMm/r folgt r_vis = 2GM/(E_SR/m) (äquivalent r_vis = 2GMm/E_SR).",
    "status_mathematik": "PROVEN_ANALYTIC",
    "beleg_mathematik": "Herleitung im Manuskript Schritt für Schritt nachvollziehbar: Schwellwertbedingung E_SR = E_GR (Textgrundlage Zeile 100, D045-C016), Definition E_GR = m·v_fall² (Zeile 76, D045-C011) mit v_fall² = 2GM/r (Zeilen 69-71, D045-C010; in der „Using“-Zeile 103 ausdrücklich „E_GR ~m vfall 2 = 2GMm⁄r“) liefern E_SR = 2GMm/r_vis; das Auflösen dieser linearen Gleichung nach r_vis (r_vis = 2GMm/E_SR = 2GM/(E_SR/m)) ist unmittelbare Buchführung (Umstellen). Das „~“ in Zeile 102 ist durch die exakte Gleichung E_GR = m·v_fall² aus Zeile 76 gedeckt, da v_fall² = 2GM/r exakt ist. Einziger dem Lesenden verbleibender Schritt ist das Umstellen einer linearen Gleichung.",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "Formal müssten E_GR = m·v_fall², v_fall = √(2GM/r) und die Schwellwertbedingung in Lean definiert und die Auflösung nach r_vis als Satz bewiesen werden; die Gruppe SSZ-Verwandt enthält nichts Entsprechendes.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D045.threshold_radius",
+     "beziehung": "EXACT",
+     "erklaerung": "Aus der Schwellenbedingung folgen beide Formen des Radius, 2GM/(E/m) und 2GMm/E."
+    },
+    {
+     "name": "SSZ.D045.threshold_formula",
+     "beziehung": "PART",
+     "erklaerung": "Positivität der Energie folgt bereits aus der Schwelle."
+    },
+    {
+     "name": "SSZ.D045.gravity_energy_eq",
+     "beziehung": "PREREQUISITE_ONLY",
+     "erklaerung": "Einsetzen der Fallgeschwindigkeit ergibt 2GMm/r."
+    }
+   ],
    "status_physik": "UNTESTED",
    "beleg_physik": "",
    "haengt_ab": [
@@ -355,7 +437,18 @@
    "voraussetzungen": [
     "E_SR = E_GR (Schwellwertbedingung, D045-C016)",
     "E_GR = m·v_fall² (Modellpostulat, D045-C011)",
-    "v_fall(r) = √(2GM/r) (Definition, D045-C010)"
+    "v_fall(r) = √(2GM/r) (Definition, D045-C010)",
+    "G·M > 0, m > 0, r > 0. E = E_SR an der Schwelle."
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/Lichtlaufzeit.lean",
+     "grund": "Aus der Schwellenbedingung folgen beide Formen des Radius, 2GM/(E/m) und 2GMm/E."
+    }
    ]
   },
   {
@@ -370,9 +463,25 @@
    "aussage": "Parametrisierung und Formel: führt man den SR-Beitrag durch eine effektive Kohärenzskala v* ein (vermöge E_SR ~ m·v*²), so wird aus der Formel für r_vis: r_vis = 2GM/v*².",
    "status_mathematik": "CONDITIONAL",
    "beleg_mathematik": "Bedingung: die Parametrisierung „E_SR ~ m·v*²“ muss als exakte Gleichung E_SR = m·v*² (Proportionalitätskonstante 1) gelesen werden; das Manuskript schreibt nur „~“ und legt die Konstante nirgends fest. Unter dieser Bedingung folgt die Formel aus D045-C017 durch Einsetzen und Kürzen von m (unmittelbare Buchführung: 2GM/(m·v*²/m) = 2GM/v*²); ohne festgelegte Konstante gälte nur r_vis ~ 2GM/v*².",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "Formal fehlt die exakte Definition der Parametrisierung (E_SR = m·v*²) sowie der Substitutionsschritt mit Kürzen in Lean.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D045.radius_scale",
+     "beziehung": "PART",
+     "erklaerung": "Bei E = k·m·v² geht k in den Nenner des Radius ein."
+    },
+    {
+     "name": "SSZ.D045.radius_scale_exact",
+     "beziehung": "PART",
+     "erklaerung": "Die angegebene Gleichung folgt für E = m·v²."
+    },
+    {
+     "name": "SSZ.D045.scale_coefficient_iff",
+     "beziehung": "PART",
+     "erklaerung": "Bei positiven Größen gilt die angegebene exakte Formel genau für k = 1."
+    }
+   ],
+   "luecke": "Die Skalenangabe ∼ legt den Koeffizienten nicht fest. Seine Normierung braucht eine weitere Annahme.",
    "status_physik": "UNTESTED",
    "beleg_physik": "",
    "haengt_ab": [
@@ -383,6 +492,16 @@
    "voraussetzungen": [
     "r_vis = 2GM/(E_SR/m) (D045-C017)",
     "E_SR = m·v*² mit Proportionalitätskonstante 1 (im Manuskript nur „E_SR ~ m·v*²“)"
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "PARTIALLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/Lichtlaufzeit.lean",
+     "grund": "Bei E = k·m·v² geht k in den Nenner des Radius ein."
+    }
    ]
   },
   {
@@ -397,9 +516,30 @@
    "aussage": "Folgerung für die Beobachtbarkeit: energieschwache (Radio-)Wellen mit kleinem E_SR (kleinem v*) haben demnach einen großen Sichtbarkeitsradius und treten erst weit außerhalb des starken Gravitationsbereichs wieder auf; hochenergetische Photonen bleiben viel näher am kompakten Objekt beobachtbar.",
    "status_mathematik": "CONDITIONAL",
    "beleg_mathematik": "Bedingung: erbt die Bedingung von D045-C018 (E_SR = m·v*² mit Konstante 1). Der mathematische Kern — aus r_vis = 2GM/v*² folgt kleines v* ↦ großes r_vis und großes v* ↦ kleines r_vis — ist die unmittelbare Monotonie-Ableseung der Formel (2GM/v*² fällt streng in v* für GM > 0, v* > 0); diesen Schritt führt das Manuskript nicht aus. Die physikalische Einkleidung („re-emerge“, „remain observable“) geht über die Mathematik hinaus.",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "Formal müsste die strikte Monotonie von r_vis = 2GM/v*² in v* (bei GM > 0) als Satz bewiesen und mit einer formalen Sichtbarkeitsbedingung verknüpft werden.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D045.radius_energy_decreases",
+     "beziehung": "PART",
+     "erklaerung": "Der Radius fällt strikt mit steigender positiver Energie."
+    },
+    {
+     "name": "SSZ.D045.radius_speed_decreases",
+     "beziehung": "PART",
+     "erklaerung": "Der normierte Ausdruck 2GM/v² fällt für positives v."
+    },
+    {
+     "name": "SSZ.D045.radius_unbounded_at_zero",
+     "beziehung": "PART",
+     "erklaerung": "Für E → 0 von rechts übersteigt der Radius schließlich jede reelle Schranke."
+    },
+    {
+     "name": "SSZ.D045.above_threshold_iff",
+     "beziehung": "PART",
+     "erklaerung": "Die strikte Energiebedingung entspricht dem Außenbereich des Schwellenradius."
+    }
+   ],
+   "luecke": "Die Aussagen über Licht und Beobachtbarkeit setzen ein physikalisches Modell sowie die Zuordnung zwischen Welle, Energie und Geschwindigkeit voraus.",
    "status_physik": "UNTESTED",
    "beleg_physik": "",
    "haengt_ab": [
@@ -409,6 +549,16 @@
    "voraussetzungen": [
     "r_vis = 2GM/v*² (D045-C018, bedingt)",
     "GM > 0, v* > 0"
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "PARTIALLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/Lichtlaufzeit.lean",
+     "grund": "Der Radius fällt strikt mit steigender positiver Energie."
+    }
    ]
   },
   {
@@ -579,6 +729,11 @@
    "datum": "10.12.2026, 21:10 UTC",
    "art": "Zeilenzählung",
    "text": "Fundstellen (26) und Zeilenangaben in Kommentaren von der Zählung mit Seitentrennern (str.splitlines, 158 Elemente) auf die Zählung der Zeilenumbrüche (156 Zeilen) umgestellt: −1 ab Zeile 54, −2 ab Zeile 107. Inhaltlich ist nichts geändert."
+  },
+  {
+   "datum": "13.12.2026",
+   "art": "Formalisierung",
+   "text": "Ergänzung um SSZ-Originale. Frühere Aussagen über fehlende Lean-Bezüge beziehen sich auf die damalige Gruppe SSZ-Verwandt. Die Einstufung des Manuskripts und der physikalische Status bleiben getrennt von den formalen Resultaten. Definitionen werden im Lean-Modul geprüft. Die Nanoda-Zuordnung betrifft die benannten Sätze."
   }
  ]
 }

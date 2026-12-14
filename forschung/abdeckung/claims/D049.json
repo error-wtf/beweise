@@ -24,22 +24,43 @@
    "aussage": "Hauptbehauptung des Abstracts: Aus der Forderung, dass der segmentbasierte Skalierungsfaktor γ_s mit dem GR-Rotverschiebungsfaktor γ_GR übereinstimmt, folgt die Dualität v_esc(r)·v_fall(r) = c². Auffälligkeit: Das Abstract schreibt für γ_s und γ_GR den Exponenten +1/2, der Rumpf durchgängig (1 − …)^(−1/2) (Zeilen 54, 101, 196); die Matching-Gleichung 1 − (c/v_fall)² = 1 − rs/r ist vom Vorzeichen des Exponenten unabhängig, die Herleitung trägt daher auch bei dieser Inkonsistenz.",
    "status_mathematik": "PROVEN_ANALYTIC",
    "beleg_mathematik": "Die Herleitung steht im Rumpf, §2.3, Zeilen 124–128 (Kette 1 − (c/v_fall)² = 1 − rs/r → (c/v_fall)² = rs/r → v_fall/c = √(r/rs)) und Zeilen 136–138 (Kette (v_esc/c)·(v_fall/c) = √(rs/r)·√(r/rs) = 1 → v_esc·v_fall = c²). Jeder Schritt ist unmittelbare Buchführung: Gleichsetzen der beiden γ-Darstellungen, Subtraktion von 1 mit Vorzeichenwechsel, positive Wurzel wegen r > rs und v_fall > c, Multiplikation mit c².",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "In Lean müssten v_esc, v_fall und γ_s als reelle Größen definiert und aus der Matching-Gleichung 1 − (c/v_fall)² = 1 − rs/r auf v_esc·v_fall = c² geschlossen werden (reelle Algebra mit Wurzel, Bedingungen r > rs > 0, v_fall > c); keine der vier Gruppenmoduln (FLRWLapse, FrequencyLoopNoGo, RadialTransform, RindlerFrequencyCounterexample) definiert diese Objekte.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.abstract_duality",
+     "beziehung": "EXACT",
+     "erklaerung": "Die im Abstract gedruckte Gleichheit der Wurzeln impliziert v_esc·v_fall = c²."
+    },
+    {
+     "name": "SSZ.D049.product_of_matching",
+     "beziehung": "PART",
+     "erklaerung": "Auch die Gleichheit der Kehrwerte im Haupttext liefert das Produkt."
+    }
+   ],
    "status_physik": "UNTESTED",
    "voraussetzungen": [
-    "γ_s = (1 − (c/v_fall)²)^(−1/2) (Definition, Zeilen 53–56)",
+    "Abstract S. 1 mit Exponent +1/2 auf beiden Seiten, Haupttext mit −1/2 (Zeilen 53–56, 124).",
     "Postulat γ_s = γ_GR (Zeilen 11–12, 124)",
     "v_esc = c√(rs/r) (Zeilen 87–89)",
-    "r > rs"
+    "r > rs",
+    "c > 0, r > rs > 0 und positiver Geschwindigkeitsbetrag v_fall. Das Matching ist eine Modellannahme (D049-C015)."
    ],
    "haengt_ab": [
     "D049-C016",
     "D049-C017"
    ],
    "seite": 1,
-   "gleichung": "v_esc(r) · v_fall(r) = c²"
+   "gleichung": "v_esc(r) · v_fall(r) = c²",
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Die im Abstract gedruckte Gleichheit der Wurzeln impliziert v_esc·v_fall = c²."
+    }
+   ]
   },
   {
    "id": "D049-C002",
@@ -55,7 +76,7 @@
    "beleg_mathematik": "OPEN: Das Abstract behauptet die Grenzwerte (r → ∞: v_fall → ∞ und γ_s → 1; r → rs+: v_fall → c und γ_s divergiert), ohne sie irgendwo auszuführen. Die Formeln, aus denen sie folgen, stehen im Manuskript (v_fall/c = √(r/rs), Zeilen 118–120; γ_s = (1 − rs/r)^(−1/2), Zeilen 53–56), aber die Grenzwertauswertung selbst (lim r→∞ √(r/rs) = ∞, lim r→rs+ √(r/rs) = 1, Grenzwerte von (1 − rs/r)^(−1/2)) steht weder im Abstract noch in §2.3.1 (Zeilen 161–164: nur die Formel v_fall ↓ c ⇔ r ↓ rs+, γ → ∞, z → ∞, ohne Schritte); ein Lesender müsste sie selbst finden, daher nicht PROVEN_ANALYTIC — im Einklang mit der gleichartigen Behandlung von D049-C013 und D049-C019. Nachgerechnet sind alle vier Grenzwerte korrekt; das ändert den Status nicht. Der Zusatz „reproducing the gravitational redshift“ beruht auf dem Postulat D049-C015.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "Grenzwerte von √(r/rs) für r → ∞ und r → rs+ sowie von (1 − rs/r)^(−1/2) in Lean (reelle Analysis); die Objekte sind in der Gruppe nicht definiert.",
+   "luecke": "Grenzwerte von √(r/rs) für r → ∞ und r → rs+ sowie von (1 − rs/r)^(−1/2) in Lean (reelle Analysis); die Objekte sind in der ursprünglichen Gruppe SSZ-Verwandt nicht definiert.",
    "status_physik": "CONSISTENT",
    "beleg_physik": "Die γ_s-Grenzwerte stimmen mit dem Schwarzschild-Verhalten überein (Rotverschiebungsfaktor → 1 im Schwachfeld, → ∞ am Horizont; Vergleichsgröße 1+z = (1 − rs/r)^(−1/2)); die v_fall-Grenzwerte betreffen die neue Modellgröße ohne etabliertes Gegenstück, widersprechen der GR aber nicht.",
    "haengt_ab": [
@@ -116,7 +137,7 @@
    "beleg_mathematik": "Ohne Herleitung behauptet (Lehrbuchwissen der SRT, keine Schritte im Text). Nachgerechnet ist die Aussage korrekt: lim(v→c⁻) 1/√(1 − (v/c)²) = +∞; das ändert den Status nicht.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: γ(v) = 1/√(1 − (v/c)²) definieren und Unbeschränktheit für v → c⁻ zeigen (reelle Analysis); in der Gruppe nicht vorhanden.",
+   "luecke": "In Lean: γ(v) = 1/√(1 − (v/c)²) definieren und Unbeschränktheit für v → c⁻ zeigen (reelle Analysis); in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "In der speziellen Relativitätstheorie gilt genau dies (Vergleichsgröße γ = 1/√(1 − (v/c)²), Divergenz an der Lichtbarriere); die etablierte Aussage stimmt, wird hier aber nur zitiert, nicht hergeleitet.",
    "haengt_ab": [
@@ -175,7 +196,7 @@
    "beleg_mathematik": "Die Energiebilanz wird genannt („obtained from balancing kinetic and potential energy“), aber keine Schritte ausgeführt (½mv² = GMm/r steht nicht im Text); Verweise [1,2]. Nachgerechnet ist die Formel korrekt (½mv² = GMm/r ⟹ v = √(2GM/r)); das ändert den Status nicht.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "Herleitung von v_esc = √(2GM/r) aus der Energiebilanz in Lean (reelle Algebra); GM, r, v_esc sind in der Gruppe nicht definiert.",
+   "luecke": "Herleitung von v_esc = √(2GM/r) aus der Energiebilanz in Lean (reelle Algebra); GM, r, v_esc sind in der ursprünglichen Gruppe SSZ-Verwandt nicht definiert.",
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "Exakt die Newtonsche Fluchtgeschwindigkeit (Vergleichsgröße v_esc = √(2GM/r)); klassisches Resultat der Mechanik, verträglich mit den zitierten Lehrbüchern [1,2].",
    "seite": 1
@@ -194,7 +215,7 @@
    "beleg_mathematik": "Formel und Divergenz werden ohne Herleitung aus der GR-Literatur übernommen (Verweise [3,4,5]); keine Schritte im Text. Die Divergenz folgt unmittelbar aus der Formel (Radikand → 0), ist aber im Manuskript nicht ausgeführt.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "Schwarzschild-Rotverschiebungsfaktor als reelle Funktion mit Definitionsmenge r > rs und Divergenz für r → rs in Lean; in der Gruppe nicht vorhanden.",
+   "luecke": "Schwarzschild-Rotverschiebungsfaktor als reelle Funktion mit Definitionsmenge r > rs und Divergenz für r → rs in Lean; in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "Exakt die Schwarzschild-Rotverschiebung für statischen Emitter bei r und Empfänger im Unendlichen (Vergleichsgröße 1 + z = (1 − 2GM/(rc²))^(−1/2) = (1 − rs/r)^(−1/2)); etabliertes GR-Resultat.",
    "seite": 1
@@ -211,11 +232,32 @@
    "aussage": "Einführung der Fallgeschwindigkeit v_fall als komplementäre Größe („effective inward velocity imposed by spacetime segmentation“) und Definition des Skalierungsfaktors γ_s = 1/√(1 − (c/v_fall)²) unter den Bedingungen r > rs, v_fall ≥ c, rs = 2GM/c². Die Darstellung setzt γ_s hier bereits gleich (1 − rs/r)^(−1/2); diese Gleichheit wird erst in §2.3 über das Übereinstimmungs-Postulat (D049-C015) gerechtfertigt. Auffällig: hier v_fall ≥ c, in §2.3 dagegen v_fall > c (Zeilen 119 und 140).",
    "status_mathematik": "DEFINITION",
    "beleg_mathematik": "Definition von γ_s als Funktion von v_fall; die beigefügte Gleichheit mit (1 − rs/r)^(−1/2) ist an dieser Stelle behauptet und hängt am Postulat D049-C015.",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "v_fall und γ_s als reelle Größen bzw. Funktion γ_s(v) = 1/√(1 − (c/v)²) mit c > 0 in Lean definieren; in der Gruppe nicht vorhanden.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.gammaS",
+     "beziehung": "PART",
+     "erklaerung": "Die Formel für den Skalierungsfaktor ist auf dem regulären Zweig definiert."
+    },
+    {
+     "name": "SSZ.D049.matching_iff",
+     "beziehung": "PART",
+     "erklaerung": "Die Gleichheit der Faktoren ist für positive Beträge genau durch die explizite Fallgeschwindigkeit charakterisiert."
+    }
+   ],
+   "luecke": "Bei v_fall = c ist der Nenner null. Die totalisierte Division in Lean begründet keinen endlichen physikalischen Wert an diesem Rand. Die Deutung der Geschwindigkeit bleibt postuliert.",
    "status_physik": "UNTESTED",
-   "seite": 2
+   "seite": 2,
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "PARTIALLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Die Formel für den Skalierungsfaktor ist auf dem regulären Zweig definiert."
+    }
+   ]
   },
   {
    "id": "D049-C010",
@@ -229,9 +271,19 @@
    "aussage": "Aus den eingeführten Größen folgt die Dualität v_esc·v_fall = c².",
    "status_mathematik": "PROVEN_ANALYTIC",
    "beleg_mathematik": "Der Beweis steht im Manuskript in §2.3 (Zeilen 136–138): ausgeführte Kette (v_esc/c)·(v_fall/c) = √(rs/r)·√(r/rs) = 1 → v_esc·v_fall = c². Schritte: Einsetzen der Formeln v_esc = c√(rs/r) (Zeilen 87–89) und v_fall/c = √(r/rs) (Zeilen 118–120) und Multiplikation mit c² — unmittelbare Buchführung. An dieser Stelle (§1) stehen keine Schritte; die Herleitung liegt im selben Manuskript und trägt die Aussage.",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "In Lean: v_esc, v_fall definieren und v_esc·v_fall = c² aus v_esc = c√(rs/r) und v_fall = c√(r/rs) schließen (reelle Algebra); Größen in der Gruppe nicht vorhanden.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.product_of_matching",
+     "beziehung": "EXACT",
+     "erklaerung": "Unter dem Matching folgt die Produktgleichung. Die physikalische Gültigkeit des Matchings bleibt offen."
+    },
+    {
+     "name": "SSZ.D049.product",
+     "beziehung": "PART",
+     "erklaerung": "Auch die beiden expliziten Wurzelformeln liefern das Produkt direkt."
+    }
+   ],
    "status_physik": "UNTESTED",
    "haengt_ab": [
     "D049-C009",
@@ -239,7 +291,20 @@
     "D049-C016"
    ],
    "seite": 2,
-   "gleichung": "v_esc · v_fall = c²"
+   "gleichung": "v_esc · v_fall = c²",
+   "voraussetzungen": [
+    "c > 0, r > rs > 0 und positiver Geschwindigkeitsbetrag v_fall. Das Matching ist eine Modellannahme (D049-C015)."
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Unter dem Matching folgt die Produktgleichung. Die physikalische Gültigkeit des Matchings bleibt offen."
+    }
+   ]
   },
   {
    "id": "D049-C011",
@@ -270,12 +335,35 @@
    "aussage": "Explizite Definition: v_esc = √(2GM/r) = c√(rs/r) mit rs = 2GM/c²; die Gleichheit mit c√(rs/r) ist unmittelbare Umformung unter der rs-Definition.",
    "status_mathematik": "DEFINITION",
    "beleg_mathematik": "Definition („is defined as“); die Umformung √(2GM/r) = c√(rs/r) folgt unmittelbar aus rs = 2GM/c² (Buchführung).",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "v_esc und rs als reelle Größen in Lean definieren; in der Gruppe nicht vorhanden.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.newton_escape",
+     "beziehung": "EXACT",
+     "erklaerung": "Für rs = 2GM/c² ist √(2GM/r) = c√(rs/r)."
+    },
+    {
+     "name": "SSZ.D049.escape",
+     "beziehung": "DEFINITION_ONLY",
+     "erklaerung": "Die rechte Seite definiert die Fluchtgeschwindigkeit."
+    }
+   ],
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "Genau die Newtonsche Fluchtgeschwindigkeit (Vergleichsgröße v_esc = √(2GM/r)); Standarddefinition der Mechanik.",
-   "seite": 2
+   "seite": 2,
+   "voraussetzungen": [
+    "c, G, M und r sind positiv."
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Für rs = 2GM/c² ist √(2GM/r) = c√(rs/r)."
+    }
+   ]
   },
   {
    "id": "D049-C013",
@@ -291,7 +379,7 @@
    "beleg_mathematik": "Ohne Herleitung übernommenes GR-Standardresultat; die Definitionsmenge r > rs (negativer Radikand für r < rs) und die Divergenz für r → rs+ (Radikand → 0) folgen unmittelbar aus der Formel, sind aber im Manuskript nicht ausgeführt.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "Formel als reelle Funktion mit Definitionsmenge r > rs und Divergenzaussage in Lean; in der Gruppe nicht vorhanden.",
+   "luecke": "Formel als reelle Funktion mit Definitionsmenge r > rs und Divergenzaussage in Lean; in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "Exakt der Schwarzschild-Rotverschiebungsfaktor (Vergleichsgröße 1 + z = (1 − rs/r)^(−1/2)); etabliertes GR-Resultat, konsistent mit D049-C008.",
    "seite": 2
@@ -308,11 +396,29 @@
    "aussage": "Wiederholte Definition des Skalierungsfaktors γ_s = 1/√(1 − (c/v_fall)²) im Theorierahmen (identisch zur Einführung in §1, Zeilen 53–56).",
    "status_mathematik": "DEFINITION",
    "beleg_mathematik": "Definition; identisch mit D049-C009 (dort mit Bedingungen und der GR-Gleichheit).",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "γ_s als reelle Funktion in Lean definieren; in der Gruppe nicht vorhanden.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.gammaS",
+     "beziehung": "EXACT",
+     "erklaerung": "Die wiederholte Definition ist der Kehrwert der Wurzel auf dem regulären Zweig."
+    }
+   ],
    "status_physik": "UNTESTED",
-   "seite": 3
+   "seite": 3,
+   "voraussetzungen": [
+    "v_fall > c > 0 im Außenbereich."
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Die wiederholte Definition ist der Kehrwert der Wurzel auf dem regulären Zweig."
+    }
+   ]
   },
   {
    "id": "D049-C015",
@@ -344,22 +450,43 @@
    "aussage": "Unter dem Mapping γ_s = γ_GR gilt v_fall/c = √(r/rs) und damit v_fall > c (für r > rs).",
    "status_mathematik": "PROVEN_ANALYTIC",
    "beleg_mathematik": "Ausgeführte Herleitung im Manuskript (Zeilen 124–128): 1 − (c/v_fall)² = 1 − rs/r → (c/v_fall)² = rs/r → v_fall/c = √(r/rs). Schritte: Gleichsetzen der beiden γ-Darstellungen (Kehrwertbildung), Subtraktion von 1 mit Vorzeichenwechsel, positive Wurzel wegen r > rs und v_fall > c. Jeder Schritt ist unmittelbare Buchführung. Die Prämisse ist das Postulat D049-C015; die Aussage ist als Implikation („By mapping … we obtain“) formuliert und als solche vollständig hergeleitet.",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "In Lean: aus γ_s = (1 − (c/v_fall)²)^(−1/2) und γ_s = (1 − rs/r)^(−1/2) auf v_fall = c√(r/rs) schließen (reelle Algebra mit Wurzel, r > rs > 0); Objekte in der Gruppe nicht vorhanden.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.fall_ratio_of_matching",
+     "beziehung": "EXACT",
+     "erklaerung": "Die Quotientenformel und v_fall > c werden aus dem Matching abgeleitet."
+    },
+    {
+     "name": "SSZ.D049.unique_match",
+     "beziehung": "PART",
+     "erklaerung": "Für jeden Außenradius existiert genau eine passende Geschwindigkeit oberhalb c."
+    }
+   ],
    "status_physik": "CONSISTENT",
    "beleg_physik": "Das Resultat parametrisiert den etablierten Rotverschiebungsfaktor kinematisch und ist damit GR-verträglich (Vergleichsgröße 1 + z = (1 − rs/r)^(−1/2)); v_fall selbst ist eine Modellgröße ohne etabliertes Gegenstück.",
    "voraussetzungen": [
     "γ_s = (1 − (c/v_fall)²)^(−1/2) (Definition, Zeilen 53–56, 107–110)",
     "γ_GR = (1 − rs/r)^(−1/2) und Postulat γ_s = γ_GR (Zeile 124)",
-    "r > rs"
+    "r > rs",
+    "c > 0, r > rs > 0 und positiver Geschwindigkeitsbetrag v_fall. Das Matching ist eine Modellannahme (D049-C015)."
    ],
    "haengt_ab": [
     "D049-C014",
     "D049-C015"
    ],
    "seite": 3,
-   "gleichung": "v_fall/c = √(r/rs)"
+   "gleichung": "v_fall/c = √(r/rs)",
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Die Quotientenformel und v_fall > c werden aus dem Matching abgeleitet."
+    }
+   ]
   },
   {
    "id": "D049-C017",
@@ -373,21 +500,47 @@
    "aussage": "Dualität: (v_esc/c)·(v_fall/c) = √(rs/r)·√(r/rs) = 1, also v_esc·v_fall = c², für r > rs und v_fall > c.",
    "status_mathematik": "PROVEN_ANALYTIC",
    "beleg_mathematik": "Die Kette steht ausgeführt im Text (Zeilen 136–138): Einsetzen der beiden Wurzelformeln und Multiplikation mit c²; √(rs/r)·√(r/rs) = 1 für r, rs > 0 ist unmittelbare Buchführung. Vollständige Herleitung im Manuskript; die Voraussetzung v_fall/c = √(r/rs) ist als D049-C016 hergeleitet (und hängt dort am Postulat D049-C015).",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "In Lean: v_esc·v_fall = c² aus v_esc = c√(rs/r) und v_fall = c√(r/rs) (reelle Algebra); Größen in der Gruppe nicht definiert.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.duality_of_matching",
+     "beziehung": "EXACT",
+     "erklaerung": "Aus dem Matching folgen das normierte Produkt 1 und das dimensionsbehaftete Produkt c²."
+    },
+    {
+     "name": "SSZ.D049.matching_iff",
+     "beziehung": "PREREQUISITE_ONLY",
+     "erklaerung": "Für den positiven Zweig ist das Matching äquivalent zur vorausgesetzten Wurzelformel."
+    },
+    {
+     "name": "SSZ.D049.product",
+     "beziehung": "PART",
+     "erklaerung": "Das Produkt folgt unmittelbar aus den expliziten Geschwindigkeiten."
+    }
+   ],
    "status_physik": "UNTESTED",
    "voraussetzungen": [
     "v_esc = c√(rs/r) (Definition, Zeilen 87–89)",
     "v_fall/c = √(r/rs) (Zeilen 118–120, D049-C016)",
-    "r > rs"
+    "r > rs",
+    "c > 0, r > rs > 0 und positiver Geschwindigkeitsbetrag v_fall. Das Matching ist eine Modellannahme (D049-C015)."
    ],
    "haengt_ab": [
     "D049-C012",
     "D049-C016"
    ],
    "seite": 3,
-   "gleichung": "v_esc · v_fall = c²"
+   "gleichung": "v_esc · v_fall = c²",
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Aus dem Matching folgen das normierte Produkt 1 und das dimensionsbehaftete Produkt c²."
+    }
+   ]
   },
   {
    "id": "D049-C018",
@@ -420,7 +573,7 @@
    "beleg_mathematik": "Als Formel ohne Schritte behauptet. Hinrichtung: aus v_fall/c = √(r/rs) (Zeilen 118–120) folgt der Grenzwert v_fall → c für r → rs+ unmittelbar; die Rückrichtung der behaupteten Äquivalenz erfordert das Auflösen nach r (r = rs·(v_fall/c)²), das das Manuskript nicht ausführt — nach der Erfahrung der Gegenprüfungen („die Rückrichtung braucht einen nicht genannten Schritt“) ist die Äquivalenz nicht als hergeleitet zu werten. γ → ∞ und z → ∞ sind unmittelbare Grenzwerte von (1 − rs/r)^(−1/2) an rs, aber ebenfalls nicht ausgeführt.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: Äquivalenz über Monotonie von √(r/rs) in r und Auflösen r = rs·(v_fall/c)²; Grenzwerte von (1 − rs/r)^(−1/2) an rs; Objekte in der Gruppe nicht vorhanden.",
+   "luecke": "In Lean: Äquivalenz über Monotonie von √(r/rs) in r und Auflösen r = rs·(v_fall/c)²; Grenzwerte von (1 − rs/r)^(−1/2) an rs; Objekte in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "CONSISTENT",
    "beleg_physik": "Das Divergenzverhalten von γ und z am Horizont stimmt mit der Schwarzschild-GR überein (Vergleichsgröße 1 + z = (1 − rs/r)^(−1/2)); die Äquivalenz selbst ist Modellkinematik ohne etabliertes Gegenstück.",
    "voraussetzungen": [
@@ -446,7 +599,7 @@
    "beleg_mathematik": "Ohne Schritte behauptet. Ein Lesender müsste selbst finden: (i) die Existenz eines χ > 0 mit tanh χ = √(rs/r) ∈ (0,1), (ii) coth χ = 1/tanh χ = √(r/rs) (verträglich mit der Dualität), (iii) die hyperbolische Identität 1 − tanh²χ = 1/cosh²χ, aus der γ_s = coth χ = cosh χ folgt, (iv) r/rs = coth²χ durch Quadrieren. Insbesondere die Identität (iii) steht nicht im Manuskript; daher OPEN. Nachgerechnet sind alle vier Gleichungen korrekt; das ändert den Status nicht.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: Existenz von χ (tanh : ℝ → (−1,1) bijektiv), Identität cosh²χ − sinh²χ = 1 bzw. 1 − tanh²χ = sech²χ und die vier Gleichungen; v_esc, v_fall, γ_s sind in der Gruppe nicht definiert.",
+   "luecke": "In Lean: Existenz von χ (tanh : ℝ → (−1,1) bijektiv), Identität cosh²χ − sinh²χ = 1 bzw. 1 − tanh²χ = sech²χ und die vier Gleichungen; v_esc, v_fall, γ_s sind in der ursprünglichen Gruppe SSZ-Verwandt nicht definiert.",
    "status_physik": "NOT_APPLICABLE",
    "voraussetzungen": [
     "v_esc/c = √(rs/r) (Zeilen 87–89)",
@@ -519,7 +672,7 @@
    "beleg_mathematik": "CONDITIONAL: Die Identität von z(r) gilt nur unter dem im Manuskript postulierten, nicht bewiesenen Matching γ_s = γ_GR (Zeile 198: „matched identical“, Postulat D049-C015); daraus folgt die Übereinstimmung unmittelbar (z = γ_s − 1, Buchführung). Ein unabhängiger Nachweis der Übereinstimmung wird nicht erbracht — sie ist gesetzt.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: unter der Hypothese γ_s = (1 − rs/r)^(−1/2) die Identität z(r) = (1 − rs/r)^(−1/2) − 1 zeigen; die Hypothese selbst bleibt Voraussetzung; in der Gruppe nicht vorhanden.",
+   "luecke": "In Lean: unter der Hypothese γ_s = (1 − rs/r)^(−1/2) die Identität z(r) = (1 − rs/r)^(−1/2) − 1 zeigen; die Hypothese selbst bleibt Voraussetzung; in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "CONSISTENT",
    "beleg_physik": "Unter dem Postulat stimmt z(r) exakt mit der Schwarzschild-Rotverschiebung überein (Vergleichsgröße z_GR = (1 − rs/r)^(−1/2) − 1); die Übereinstimmung ist per Konstruktion, nicht unabhängig getestet.",
    "voraussetzungen": [
@@ -541,10 +694,26 @@
    "zitat": "Already at 𝑟 = 2𝑟𝑠 the line shifts to ~172 𝑛𝑚. Near 1.1𝑟𝑠 it moves to ~403𝑛𝑚 (violet). As 𝑟 → 𝑟𝑠 : 𝑧 → ∞",
    "aussage": "Zahlenwerte: bei r = 2rs verschiebt sich die Linie auf ~172 nm, bei r ≈ 1.1rs auf ~403 nm (violett); für r → rs gilt z → ∞.",
    "status_mathematik": "NUMERICAL_ONLY",
-   "beleg_mathematik": "NUMERICAL_ONLY: nur zwei endlich viele Fälle, als Größenordnungsangabe (~). Vom Auditor nachgerechnet: (1 − 1/2)^(−1/2)·121.567 nm = √2·121.567 nm ≈ 171.92 nm ≈ 172 nm (stimmt); (1 − 1/1.1)^(−1/2)·121.567 nm = √11·121.567 nm ≈ 403.19 nm ≈ 403 nm (stimmt); z → ∞ folgt unmittelbar aus der Formel. Hinweis: die Zahlentabelle im PDF (S. 4) listet für r/rs = 2 λ_obs = 171.822 nm — die Tabelle fehlt in der Textgrundlage, und dieser Wert weicht um ~0.1 nm vom Formelwert 171.922 nm ab; die Fließtextangabe ~172 nm ist davon unberührt.",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "Numerische Auswertung der beiden Fälle in Lean (reelle Arithmetik mit Wurzeln) möglich; in der Gruppe nicht vorhanden.",
+   "beleg_mathematik": "NUMERICAL_ONLY: nur zwei endlich viele Fälle, als Größenordnungsangabe (~). Vom Auditor nachgerechnet: (1 − 1/2)^(−1/2)·121.567 nm = √2·121.567 nm ≈ 171.92 nm ≈ 172 nm (stimmt); (1 − 1/1.1)^(−1/2)·121.567 nm = √11·121.567 nm ≈ 403.19 nm ≈ 403 nm (stimmt); z → ∞ folgt unmittelbar aus der Formel. Das gerenderte PDF S. 4 zeigt bei r/rs = 2 den Wert 171.922 nm. Bei Rundung auf die nächste Dezimalzahl stimmen alle sieben Wellenlängen auf drei Nachkommastellen. Bei r/rs = 3 und 1.1 liefert die Formel für z auf fünf Nachkommastellen 0.22474 und 2.31662 (gedruckt 0.22475 und 2.31663). Die Tabelle fehlt im extrahierten Text. Eine Rundungsregel ist im Manuskript nicht spezifiziert.",
+   "abdeckung": "PARTIALLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.text_wavelengths",
+     "beziehung": "PART",
+     "erklaerung": "Bei den exakten Quotienten 2 und 1.1 liegen die Wellenlängen weniger als 0.5 nm von 172 bzw. 403 nm entfernt."
+    },
+    {
+     "name": "SSZ.D049.nearest_rows",
+     "beziehung": "PART",
+     "erklaerung": "Strikte Rundungsintervalle für sieben Wertepaare der Formel mit λ₀ = 121.567 nm."
+    },
+    {
+     "name": "SSZ.D049.printed_z_discrepancies",
+     "beziehung": "PART",
+     "erklaerung": "Bei 3 und 1.1 liegen die gedruckten z-Werte mehr als eine halbe letzte Einheit über der Formel."
+    }
+   ],
+   "luecke": "Die zwei numerischen Beispiele beweisen weder die Divergenz z → ∞ noch die Gültigkeit als Beobachtungsgesetz.",
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "Die Werte sind genau die Schwarzschild-Rotverschiebungswerte für λ0 = 121.567 nm (Vergleichsgröße 1 + z = (1 − rs/r)^(−1/2)); vom Auditor nachgerechnet: 171.92 nm bzw. 403.19 nm.",
    "voraussetzungen": [
@@ -555,7 +724,25 @@
     "D049-C023"
    ],
    "seite": 5,
-   "gleichung": "λ_obs(2rs) ≈ 172 nm; λ_obs(1.1rs) ≈ 403 nm"
+   "gleichung": "λ_obs(2rs) ≈ 172 nm; λ_obs(1.1rs) ≈ 403 nm",
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "PARTIALLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/Tabellenkontrolle.lean",
+     "grund": "Bei den exakten Quotienten 2 und 1.1 liegen die Wellenlängen weniger als 0.5 nm von 172 bzw. 403 nm entfernt."
+    },
+    {
+     "feld": "beleg_mathematik",
+     "bisher": "NUMERICAL_ONLY: nur zwei endlich viele Fälle, als Größenordnungsangabe (~). Vom Auditor nachgerechnet: (1 − 1/2)^(−1/2)·121.567 nm = √2·121.567 nm ≈ 171.92 nm ≈ 172 nm (stimmt); (1 − 1/1.1)^(−1/2)·121.567 nm = √11·121.567 nm ≈ 403.19 nm ≈ 403 nm (stimmt); z → ∞ folgt unmittelbar aus der Formel. Hinweis: die Zahlentabelle im PDF (S. 4) listet für r/rs = 2 λ_obs = 171.822 nm — die Tabelle fehlt in der Textgrundlage, und dieser Wert weicht um ~0.1 nm vom Formelwert 171.922 nm ab; die Fließtextangabe ~172 nm ist davon unberührt.",
+     "jetzt": "NUMERICAL_ONLY: nur zwei endlich viele Fälle, als Größenordnungsangabe (~). Vom Auditor nachgerechnet: (1 − 1/2)^(−1/2)·121.567 nm = √2·121.567 nm ≈ 171.92 nm ≈ 172 nm (stimmt); (1 − 1/1.1)^(−1/2)·121.567 nm = √11·121.567 nm ≈ 403.19 nm ≈ 403 nm (stimmt); z → ∞ folgt unmittelbar aus der Formel. Das gerenderte PDF S. 4 zeigt bei r/rs = 2 den Wert 171.922 nm. Bei Rundung auf die nächste Dezimalzahl stimmen alle sieben Wellenlängen auf drei Nachkommastellen. Bei r/rs = 3 und 1.1 liefert die Formel für z auf fünf Nachkommastellen 0.22474 und 2.31662 (gedruckt 0.22475 und 2.31663). Die Tabelle fehlt im extrahierten Text. Eine Rundungsregel ist im Manuskript nicht spezifiziert.",
+     "herkunft": "gegenpruefung/D049.json (Nachprüfung 13.12.2026)",
+     "quelle": "D049, PDF S. 4 (Satzbild der Tabelle), Fließtext S. 5",
+     "grund": "Lesefehler im Erstaudit und in der ersten Gegenprüfung."
+    }
+   ]
   },
   {
    "id": "D049-C025",
@@ -615,7 +802,7 @@
    "beleg_mathematik": "CONDITIONAL: hängt an der Ruhefeld-Reformulierung D049-C026 (gesetzt, nicht hergeleitet) und an der SRT-Energietransformation, die das Manuskript nur als „familiar Lorentz-boosted form“ bezeichnet, ohne Herleitung. Die Gleichheit γ(u)·m·v_esc·v_fall = γ(u)·m·c² ist Buchführung aus der Dualität.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: γ(u)·m·v_esc·v_fall = γ(u)·m·c² (Buchführung); der Boost-Schluss E_local = γ(u)·E_Ruhe müsste zusätzlich formalisiert werden; Größen in der Gruppe nicht vorhanden.",
+   "luecke": "In Lean: γ(u)·m·v_esc·v_fall = γ(u)·m·c² (Buchführung); der Boost-Schluss E_local = γ(u)·E_Ruhe müsste zusätzlich formalisiert werden; Größen in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "CONSISTENT",
    "beleg_physik": "Verträglich mit der SRT-Energietransformation (Vergleichsgröße E = γ·mc² für den boosteten Ruhefeldwert); die Kombination mit der Modellreformulierung ist neu und ungetestet.",
    "voraussetzungen": [
@@ -643,7 +830,7 @@
    "beleg_mathematik": "CONDITIONAL: Die Reduktion um den Faktor 1/γ_s(r) wird ohne Herleitung behauptet (in der GR ist die Photonenenergie am Unendlichen um √(1 − rs/r) reduziert — dieser Vergleich steht nicht im Text); die Auflösung zu (γ(u)/γ_s(r))·mc² ist Buchführung aus D049-C027. Die γ_s-Formel trägt an dieser Stelle zudem den genannten Schreibfehler.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: E∞ = E_local/γ_s(r) als Annahme und die Quotientenumformung; die GR-Begründung der Energieabnahme müsste zusätzlich hergeleitet werden; in der Gruppe nicht vorhanden.",
+   "luecke": "In Lean: E∞ = E_local/γ_s(r) als Annahme und die Quotientenumformung; die GR-Begründung der Energieabnahme müsste zusätzlich hergeleitet werden; in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "CONSISTENT",
    "beleg_physik": "Stimmt mit der GR überein, wonach die am Unendlichen gemessene Energie um √(1 − rs/r) = 1/γ_s reduziert ist (Vergleichsgröße: Gravitationsrotverschiebung der Photonenenergie, E∞ = E_lokal·√(1 − rs/r)).",
    "voraussetzungen": [
@@ -671,7 +858,7 @@
    "beleg_mathematik": "CONDITIONAL: Die Grenzwerte selbst (1/γ_s = √(1 − rs/r) → 0, also E∞ → 0; E_local = γ(u)·mc² unabhängig von r, also endlich) sind unmittelbare Buchführung aus der Formel in D049-C028; diese steht ihrerseits ohne Herleitung. Die Einordnung „Koordinateneffekt, keine physikalische Divergenz“ ist Deutung.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: Grenzwert von (γ(u)/γ_s(r))·mc² für r → rs+ (0) und Endlichkeit von E_local, jeweils unter der Annahme E∞ = E_local/γ_s; in der Gruppe nicht vorhanden.",
+   "luecke": "In Lean: Grenzwert von (γ(u)/γ_s(r))·mc² für r → rs+ (0) und Endlichkeit von E_local, jeweils unter der Annahme E∞ = E_local/γ_s; in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "CONSISTENT",
    "beleg_physik": "Verträglich mit der GR: der Horizont ist keine Krümmungssingularität, lokale Größen bleiben endlich, die Divergenz des Lapse ist Koordinatensache (Vergleichsgröße: endliche Krümmung am Schwarzschild-Horizont, lapse √(1 − rs/r) → 0).",
    "voraussetzungen": [
@@ -696,7 +883,7 @@
    "beleg_mathematik": "CONDITIONAL: Die Gleichheit γ_s = (1 − rs/r)^(−1/2) beruht auf dem Postulat γ_s = γ_GR (D049-C015); aus der Definition γ_s = (1 − (c/v_fall)²)^(−1/2) und dem Mapping v_fall/c = √(r/rs) (D049-C016) folgt sie als unmittelbare Buchführung (Einsetzen von (c/v_fall)² = rs/r). Die Grenzfälle sind in D049-C019 erfasst (dort ohne ausgeführte Rückrichtung). Es handelt sich um eine Wiederholung ohne neuen Beweisinhalt; die Übereinstimmung mit GR ist postuliert, nicht unabhängig hergeleitet.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "In Lean: unter der Hypothese γ_s = γ_GR die Identität γ_s = (1 − rs/r)^(−1/2) aus der Definition und dem Mapping; Objekte in der Gruppe nicht vorhanden.",
+   "luecke": "In Lean: unter der Hypothese γ_s = γ_GR die Identität γ_s = (1 − rs/r)^(−1/2) aus der Definition und dem Mapping; Objekte in der ursprünglichen Gruppe SSZ-Verwandt nicht vorhanden.",
    "status_physik": "REFERENCE_MODEL",
    "beleg_physik": "Exakte Reproduktion des Schwarzschild-Rotverschiebungsfaktors per Postulat/Konstruktion (Vergleichsgröße γ_GR = (1 − rs/r)^(−1/2)).",
    "haengt_ab": [
@@ -751,15 +938,33 @@
    "aussage": "Schlusswiederholung der Dualität: v_esc·v_fall = c² verbindet die Newtonsche Fluchtgeschwindigkeit, die GR-Rotverschiebung und γ_s.",
    "status_mathematik": "PROVEN_ANALYTIC",
    "beleg_mathematik": "Wiederholung der in §2.3 ausgeführten Herleitung (Zeilen 136–138) ohne neuen Inhalt; dieselbe Beweislage wie D049-C017 (Einsetzen der beiden Wurzelformeln, Multiplikation mit c²).",
-   "abdeckung": "NOT_FORMALIZED",
-   "lean": [],
-   "luecke": "In Lean: v_esc·v_fall = c² aus den beiden Wurzelformeln (reelle Algebra); Größen in der Gruppe nicht definiert.",
+   "abdeckung": "FULLY_FORMALIZED",
+   "lean": [
+    {
+     "name": "SSZ.D049.product_of_matching",
+     "beziehung": "EXACT",
+     "erklaerung": "Unter dem Matching folgt die Produktgleichung. Die physikalische Gültigkeit des Matchings bleibt offen."
+    }
+   ],
    "status_physik": "NOT_APPLICABLE",
    "haengt_ab": [
     "D049-C017"
    ],
    "seite": 6,
-   "gleichung": "v_esc · v_fall = c²"
+   "gleichung": "v_esc · v_fall = c²",
+   "voraussetzungen": [
+    "c > 0, r > rs > 0 und positiver Geschwindigkeitsbetrag v_fall. Das Matching ist eine Modellannahme (D049-C015). Wiederholung von C010 und C017, kein unabhängiger Beweis."
+   ],
+   "aenderungen": [
+    {
+     "feld": "abdeckung",
+     "bisher": "NOT_FORMALIZED",
+     "jetzt": "FULLY_FORMALIZED",
+     "herkunft": "Nachprüfung 13.12.2026",
+     "quelle": "forschung/ssz/originale/DualVelocities.lean",
+     "grund": "Unter dem Matching folgt die Produktgleichung. Die physikalische Gültigkeit des Matchings bleibt offen."
+    }
+   ]
   },
   {
    "id": "D049-C034",
@@ -775,7 +980,7 @@
    "beleg_mathematik": "Ohne Herleitung behauptet und stärker als das im Manuskript Gezeigte: belegt ist allein die per Postulat gesetzte Übereinstimmung des Rotverschiebungsfaktors bzw. von z(r) (Zeilen 114–128, 198); Lichtablenkung, Periheldrehung, Shapiro-Delay oder weitere beobachtbare GR-Vorhersagen werden weder behandelt noch hergeleitet.",
    "abdeckung": "NOT_FORMALIZED",
    "lean": [],
-   "luecke": "Die Übereinstimmung des Modells mit den beobachtbaren GR-Vorhersagen (Lichtablenkung, Periheldrehung, Shapiro-Delay, Geodätische Präzession u. a.) müsste je Vorhersage formalisiert und nachgewiesen werden; keine Struktur dazu in der Gruppe.",
+   "luecke": "Die Übereinstimmung des Modells mit den beobachtbaren GR-Vorhersagen (Lichtablenkung, Periheldrehung, Shapiro-Delay, Geodätische Präzession u. a.) müsste je Vorhersage formalisiert und nachgewiesen werden; keine Struktur dazu in der ursprünglichen Gruppe SSZ-Verwandt.",
    "status_physik": "UNTESTED",
    "haengt_ab": [
     "D049-C030"
@@ -803,16 +1008,22 @@
  "vollstaendigkeit": {
   "saetze_gezaehlt": 20,
   "erfassungsregel": "Alle Definitions-, Behauptungs-, Grenzwert-, Postulats-, Deutungs- und Zahlaussagen des Manuskripts in Reihenfolge des Textes; begründende Nebensätze mit eigenem mathematischem Gehalt als eigene Aussagen. Nicht erfasst: Titel und Autorenzeile (Zeilen 1–3), das Literaturverzeichnis (Zeilen 268–284), der reine Verweis auf Casu & Wrede (2025) (Zeile 209) und der reine Verweis auf die zwei GitHub-Replikationsskripte (Zeilen 288–294).",
-  "begruendung": "Textgrundlage vollständig gelesen (295 Zeilen, Zeile für Zeile), zusätzlich das PDF (6 Seiten) für die Mathematik im Satzbild. Alle Sätze der Abschnitte 1–5 sind erfasst: 20 Satzaufzeichnungen (durchweg CLAIM; das Manuskript enthält keine explizit als Theorem/Lemma/Proposition ausgewiesenen Sätze), dazu 4 Definitionen, 2 physikalische Annahmen, 8 Deutungssätze und 1 Zahlenrechnung (D049-C024). Auffälligkeit: Das PDF enthält auf S. 4 eine Zahlentabelle (r/rs = 10, 5, 3, 2, 1.5, 1.2, 1.1 mit z und λ_obs in nm), die in der Textgrundlage fehlt und daher nicht zitiert werden kann; ihre Werte stimmen mit der Formel überein bis auf r/rs = 2 (Tabelle 171.822 nm gegen Formelwert 171.922 nm, Abweichung ~0.1 nm); die Fließtextangaben des Abschnitts 3 sind als D049-C024 erfasst. Die vier Grenzwert-/Gleichsetzungsketten des Manuskripts (Zeilen 124–128, 136–138) sind als hergeleitet gewertet; alle übrigen mathematischen Behauptungen stehen im Text ohne Schritte und sind OPEN bzw. CONDITIONAL."
+  "begruendung": "Textgrundlage vollständig gelesen (295 Zeilen, Zeile für Zeile), zusätzlich das PDF (6 Seiten) für die Mathematik im Satzbild. Alle Sätze der Abschnitte 1–5 sind erfasst: 20 Satzaufzeichnungen (durchweg CLAIM; das Manuskript enthält keine explizit als Theorem/Lemma/Proposition ausgewiesenen Sätze), dazu 4 Definitionen, 2 physikalische Annahmen, 8 Deutungssätze und 1 Zahlenrechnung (D049-C024). Das gerenderte PDF S. 4 zeigt bei r/rs = 2 den Wert 171.922 nm. Bei Rundung auf die nächste Dezimalzahl stimmen alle sieben Wellenlängen auf drei Nachkommastellen. Bei r/rs = 3 und 1.1 liefert die Formel für z auf fünf Nachkommastellen 0.22474 und 2.31662 (gedruckt 0.22475 und 2.31663). Die Tabelle fehlt im extrahierten Text. Eine Rundungsregel ist im Manuskript nicht spezifiziert. Die vier Grenzwert-/Gleichsetzungsketten des Manuskripts (Zeilen 124–128, 136–138) sind als hergeleitet gewertet; alle übrigen mathematischen Behauptungen stehen im Text ohne Schritte und sind OPEN bzw. CONDITIONAL."
  },
  "offene_fragen": [
   "Exponenten-Inkonsistenz: Das Abstract schreibt γ_s = (1 − (c/v_fall)²)^(+1/2) und γ_GR = (1 − rs/r)^(+1/2) (Zeilen 10–12), der Rumpf durchgängig (1 − …)^(−1/2) (Zeilen 54, 101, 196, 239–240). Mit +1/2 wäre γ_s < 1 und könnte nicht divergieren; die Matching-Gleichung und die Dualität sind vom Vorzeichen unabhängig, die Bezeichnung „redshift“ für γ_GR mit +1/2 ist aber mit dem Rumpf unvereinbar. Vermutlich Tippfehler im Abstract.",
   "Inkonsistente Bedingung an v_fall: §1 fordert v_fall ≥ c (Zeile 61), §2.3 fordert v_fall > c (Zeilen 119 und 140). Da r > rs gefordert ist, ist v_fall > c die tragende Bedingung; die ≥-Fassung schließt den Grenzfall r = rs ein, den das Manuskript ausschließt.",
   "Schreibfehler im Manuskript (auch im PDF, S. 5): der Gravitationsfaktor wird als (1 r/rs)^(−1/2) geschrieben (Zeile 225) — ohne Minuszeichen und mit vertauschten Größen; für r > rs wäre der Radikand negativ. Gemeint ist (1 − rs/r)^(−1/2).",
-  "Das PDF enthält auf S. 4 eine Zahlentabelle (sieben Wertepaare z, λ_obs), die pdftotext nicht in die Textgrundlage übernommen hat; sie kann im Audit nicht zitiert werden. Der Wert für r/rs = 2 (λ_obs = 171.822 nm) weicht vom Formelwert 171.922 nm um ~0.1 nm ab; die übrigen Tabellenwerte (128.143, 135.916, 148.889, 210.560, 297.777, 403.192 nm) stimmen mit der Formel überein (nachgerechnet).",
+  "Das gerenderte PDF S. 4 zeigt bei r/rs = 2 den Wert 171.922 nm. Bei Rundung auf die nächste Dezimalzahl stimmen alle sieben Wellenlängen auf drei Nachkommastellen. Bei r/rs = 3 und 1.1 liefert die Formel für z auf fünf Nachkommastellen 0.22474 und 2.31662 (gedruckt 0.22475 und 2.31663). Die Tabelle fehlt im extrahierten Text. Eine Rundungsregel ist im Manuskript nicht spezifiziert.",
   "Wohlformung: der Begründungsnachsatz „since γm0 diverges to m0 = 0“ (Zeile 32) ist als mathematische Aussage nicht wohlgeformt (unbestimmter Ausdruck ∞·0, Vermischung von Divergenz und Massengrenzwert); als D049-C006 mit UNKLAR registriert.",
   "Das Manuskript verweist für die Zahlenwerte auf zwei GitHub-Replikationsskripte (Zeilen 288–294); sie liegen außerhalb des geprüften Repos und wurden im Audit nicht geprüft.",
   "Abschnittsnummerierung des Manuskripts: „4. Dual Velocities and Energy in Segmented Spacetime“ und „4. Discussion“ tragen dieselbe Nummer, „5. Conclusion“ und „6. References“ folgen; die Discussion müsste Abschnitt 5 sein. Rein redaktionell, ohne mathematischen Gehalt."
  ],
- "nachtraege_koordination": []
+ "nachtraege_koordination": [
+  {
+   "datum": "13.12.2026",
+   "art": "Formalisierung",
+   "text": "Ergänzung um SSZ-Originale. Frühere Aussagen über fehlende Lean-Bezüge beziehen sich auf die damalige Gruppe SSZ-Verwandt. Die Einstufung des Manuskripts und der physikalische Status bleiben getrennt von den formalen Resultaten. Definitionen werden im Lean-Modul geprüft. Die Nanoda-Zuordnung betrifft die benannten Sätze."
+  }
+ ]
 }

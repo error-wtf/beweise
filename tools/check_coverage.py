@@ -376,7 +376,7 @@ def berichte(geprueft, quittung, einheiten):
         korr = [c for c in geprueft[e]['claims'] if ur.get(c['id']) == 'KORRIGIERT']
         wid = sum(v == 'WIDERSPRUCHEN' for v in ur.values())
         ueber = len(gp['saetze_uebersehen'])
-        eingetragen = all(any(str(a.get('herkunft', '')).startswith('gegenpruefung/') for a in c.get('aenderungen', [])) for c in korr)
+        eingetragen = all(any(str(a.get('herkunft', '')).removeprefix('forschung/abdeckung/').startswith('gegenpruefung/') for a in c.get('aenderungen', [])) for c in korr)
         text = gp['gesamteurteil'] if not (korr or wid or ueber) else (
             f"{gp['gesamteurteil']}: {len(korr)} berichtigt" + (' (eingetragen)' if eingetragen else ' (noch nicht eingetragen)')
             + (f', {wid} widersprochen' if wid else '') + (f', {ueber} übersehen' if ueber else ''))

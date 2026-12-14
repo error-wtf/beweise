@@ -48,6 +48,17 @@ class CheckCoverageTests(unittest.TestCase):
              'vollstaendigkeit': {'saetze_gezaehlt': len(claims) if saetze is None else saetze, 'begruendung': 'alles gelesen'}}
         (self.alt / 'claims/DTST.json').write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
 
+    def test_herkunft_der_gegenpruefung(self):
+        self.schreibe([claim(1)])
+        d = cc.pruefe_einheit('DTST', self.einheiten, self.index)
+        d['gegenpruefung'] = {'urteile': {'DTST-C001': 'KORRIGIERT'}, 'saetze_uebersehen': [],
+                              'gesamteurteil': 'KORRIGIERT'}
+        for prefix, ok in [('', True), ('forschung/abdeckung/', True), ('fremd/', False)]:
+            with self.subTest(prefix=prefix):
+                d['claims'][0]['aenderungen'] = [{'herkunft': prefix + 'gegenpruefung/DTST.json'}]
+                text = cc.berichte({'DTST': d}, self.quittung, self.einheiten)['MANUSCRIPT_PROOF_COVERAGE.md']
+                self.assertIn('(eingetragen)' if ok else '(noch nicht eingetragen)', text)
+
     def test_valide_einheit_mit_lean_beleg(self):
         self.schreibe([claim(1, abdeckung='FULLY_FORMALIZED', lean=[
             {'name': 'SSZ.V17.equal_offdiag', 'beziehung': 'EXACT', 'erklaerung': 'gleicher Satz'}], luecke='')])

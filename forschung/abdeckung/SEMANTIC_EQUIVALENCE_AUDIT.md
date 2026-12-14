@@ -774,6 +774,252 @@ Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Na
     -(c * N) ^ 2 * dt ^ 2 + dx ^ 2`
   - Begründung: Instanz derselben definierenden Eigenschaft: Lean beweist fuer eine konkrete hyperbolische (Rindler-artige) Karte in 1+1 Dimensionen die Erhaltung der Minkowski-Quadratform, also Lambda^T eta Lambda = eta fuer diese eine Matrixfamilie. Die allgemeine Charakterisierung aller Lorentztransformationen durch Lambda^T eta Lambda = eta (4 Dimensionen, SR-Metrik) wird in der Gruppe nicht formalisiert; daher WEAKER (Instanzbeispiel), nicht EXACT.
 
+## D045-C010 (D045)
+
+Aussage: Definition der lokalen Freifallgeschwindigkeit v_fall = √(2GM/r); sie soll den lokalen Gradienten der Raumzeit-Segmentierung quantifizieren.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZ.D045.fallSpeed` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 9)`
+  - Begründung: Die definierte Geschwindigkeit ist √(2GM/r). Die Gradientendeutung ist eine physikalische Zusatzannahme.
+- `SSZ.D045.fall_speed_decreases` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M a b : ℝ}, 0 < G * M → 0 < a → a < b → SSZ.D045.fallSpeed G M b < SSZ.D045.fallSpeed G M a`
+  - Begründung: Der Betrag nimmt bei wachsendem positivem Radius strikt ab.
+
+## D045-C013 (D045)
+
+Aussage: Behauptete Äquivalenz: das Messbarkeitskriterium E_SR > E_GR sei „äquivalent“ dazu, dass γ_SR·v·τ = γ_GR·L; damit werden die Energiegrößen auf die Terme der Laufzeit-Zerlegung abgebildet (E_SR ↔ γ_SR·v·τ, E_GR ↔ γ_GR·L) und die Ungleichung durch eine Gleichung ersetzt.
+
+Status OPEN, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZ.D045.balance_independent` – **DIFFERENT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m r c v γGR γSR L : ℝ},
+  0 < G * M →
+    0 < m →
+      0 < r →
+        0 < c →
+          0 < v →
+            0 < γGR →
+              0 < γSR →
+                0 < L →
+                  ∀ (greater balanced : Prop),
+                    ∃ E τ t,
+                      0 < E ∧
+                        0 < τ ∧
+                          0 < t ∧
+                            c * t = γGR * L + γSR * v * τ ∧
+                              (E > SSZ.D045.gravityEnergy G M m r ↔ greater) ∧ (γSR * v * τ = γGR * L ↔ balanced)`
+  - Begründung: Alle vier Wahrheitskombinationen von Energiedominanz und Laufzeitbalance sind unter der additiven Gleichung mit positiven Größen realisierbar.
+- `SSZ.D045.common_conversion` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {Egr Esr k γGR γSR L v τ : ℝ},
+  0 < k →
+    Egr = k * (γGR * L) →
+      Esr = k * (γSR * v * τ) → (Esr = Egr ↔ γSR * v * τ = γGR * L) ∧ (Esr > Egr ↔ γSR * v * τ > γGR * L)`
+  - Begründung: Bei einem gemeinsamen positiven Umrechnungsfaktor entsprechen Gleichheit und strikte Ordnung jeweils derselben Relation.
+
+## D045-C016 (D045)
+
+Aussage: Definition des Sichtbarkeitsradius r_vis als der Radius, an dem die spezialrelativistische Kohärenz einer elektromagnetischen Welle gleich der von der lokalen Raumzeitkrümmung auferlegten gravitativen Segmentierung wird; formal die Schwellwertbedingung E_SR = E_GR.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZ.D045.threshold` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 13)`
+  - Begründung: Die Schwelle ist als Gleichheit E_SR = m·v_fall² definiert. Messbarkeit ist kein Schluss aus der Definition.
+- `SSZ.D045.threshold_unique` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m E : ℝ}, 0 < G * M → 0 < m → 0 < E → ∃! r, 0 < r ∧ SSZ.D045.threshold G M m E r`
+  - Begründung: Für positive Energie existiert genau ein positiver Schwellenradius.
+
+## D045-C017 (D045)
+
+Aussage: Hergeleitete Formel: aus der Schwellwertbedingung E_SR = E_GR mit v_fall(r) = √(2GM/r) und E_GR = m·v_fall² = 2GMm/r folgt r_vis = 2GM/(E_SR/m) (äquivalent r_vis = 2GMm/E_SR).
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZ.D045.threshold_radius` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m E r : ℝ},
+  0 < G * M → 0 < m → 0 < r → SSZ.D045.threshold G M m E r → r = 2 * G * M / (E / m) ∧ r = 2 * G * M * m / E`
+  - Begründung: Aus der Schwellenbedingung folgen beide Formen des Radius, 2GM/(E/m) und 2GMm/E.
+- `SSZ.D045.threshold_formula` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m E r : ℝ},
+  0 < G * M → 0 < m → 0 < r → SSZ.D045.threshold G M m E r → 0 < E ∧ r = 2 * G * M / (E / m) ∧ r = 2 * G * M * m / E`
+  - Begründung: Positivität der Energie folgt bereits aus der Schwelle.
+- `SSZ.D045.gravity_energy_eq` – **PREREQUISITE_ONLY** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m r : ℝ}, 0 < G * M → 0 < r → SSZ.D045.gravityEnergy G M m r = 2 * G * M * m / r`
+  - Begründung: Einsetzen der Fallgeschwindigkeit ergibt 2GMm/r.
+
+## D045-C018 (D045)
+
+Aussage: Parametrisierung und Formel: führt man den SR-Beitrag durch eine effektive Kohärenzskala v* ein (vermöge E_SR ~ m·v*²), so wird aus der Formel für r_vis: r_vis = 2GM/v*².
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZ.D045.radius_scale` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m E v k : ℝ}, 0 < m → E = k * m * v ^ 2 → SSZ.D045.radius G M m E = 2 * G * M / (k * v ^ 2)`
+  - Begründung: Bei E = k·m·v² geht k in den Nenner des Radius ein.
+- `SSZ.D045.radius_scale_exact` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m E v : ℝ}, 0 < m → E = m * v ^ 2 → SSZ.D045.radius G M m E = 2 * G * M / v ^ 2`
+  - Begründung: Die angegebene Gleichung folgt für E = m·v².
+- `SSZ.D045.scale_coefficient_iff` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m E v k : ℝ},
+  0 < G * M → 0 < m → 0 < v → 0 < k → E = k * m * v ^ 2 → (SSZ.D045.radius G M m E = 2 * G * M / v ^ 2 ↔ k = 1)`
+  - Begründung: Bei positiven Größen gilt die angegebene exakte Formel genau für k = 1.
+
+## D045-C019 (D045)
+
+Aussage: Folgerung für die Beobachtbarkeit: energieschwache (Radio-)Wellen mit kleinem E_SR (kleinem v*) haben demnach einen großen Sichtbarkeitsradius und treten erst weit außerhalb des starken Gravitationsbereichs wieder auf; hochenergetische Photonen bleiben viel näher am kompakten Objekt beobachtbar.
+
+Status CONDITIONAL, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZ.D045.radius_energy_decreases` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m a b : ℝ}, 0 < G * M → 0 < m → 0 < a → a < b → SSZ.D045.radius G M m b < SSZ.D045.radius G M m a`
+  - Begründung: Der Radius fällt strikt mit steigender positiver Energie.
+- `SSZ.D045.radius_speed_decreases` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M a b : ℝ}, 0 < G * M → 0 < a → a < b → 2 * G * M / b ^ 2 < 2 * G * M / a ^ 2`
+  - Begründung: Der normierte Ausdruck 2GM/v² fällt für positives v.
+- `SSZ.D045.radius_unbounded_at_zero` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m : ℝ}, 0 < G * M → 0 < m → ∀ (R : ℝ), ∃ δ > 0, ∀ (E : ℝ), 0 < E → E < δ → R < SSZ.D045.radius G M m E`
+  - Begründung: Für E → 0 von rechts übersteigt der Radius schließlich jede reelle Schranke.
+- `SSZ.D045.above_threshold_iff` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Lichtlaufzeit`)
+  - Typ: `∀ {G M m E r : ℝ}, 0 < G * M → 0 < E → 0 < r → (SSZ.D045.gravityEnergy G M m r < E ↔ SSZ.D045.radius G M m E < r)`
+  - Begründung: Die strikte Energiebedingung entspricht dem Außenbereich des Schwellenradius.
+
+## D049-C001 (D049)
+
+Aussage: Hauptbehauptung des Abstracts: Aus der Forderung, dass der segmentbasierte Skalierungsfaktor γ_s mit dem GR-Rotverschiebungsfaktor γ_GR übereinstimmt, folgt die Dualität v_esc(r)·v_fall(r) = c². Auffälligkeit: Das Abstract schreibt für γ_s und γ_GR den Exponenten +1/2, der Rumpf durchgängig (1 − …)^(−1/2) (Zeilen 54, 101, 196); die Matching-Gleichung 1 − (c/v_fall)² = 1 − rs/r ist vom Vorzeichen des Exponenten unabhängig, die Herleitung trägt daher auch bei dieser Inkonsistenz.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZ.D049.abstract_duality` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c → 0 < rs → rs < r → 0 < v → √(1 - (c / v) ^ 2) = √(1 - rs / r) → SSZ.D049.escape c rs r * v = c ^ 2`
+  - Begründung: Die im Abstract gedruckte Gleichheit der Wurzeln impliziert v_esc·v_fall = c².
+- `SSZ.D049.product_of_matching` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → SSZ.D049.escape c rs r * v = c ^ 2`
+  - Begründung: Auch die Gleichheit der Kehrwerte im Haupttext liefert das Produkt.
+
+## D049-C009 (D049)
+
+Aussage: Einführung der Fallgeschwindigkeit v_fall als komplementäre Größe („effective inward velocity imposed by spacetime segmentation“) und Definition des Skalierungsfaktors γ_s = 1/√(1 − (c/v_fall)²) unter den Bedingungen r > rs, v_fall ≥ c, rs = 2GM/c². Die Darstellung setzt γ_s hier bereits gleich (1 − rs/r)^(−1/2); diese Gleichheit wird erst in §2.3 über das Übereinstimmungs-Postulat (D049-C015) gerechtfertigt. Auffällig: hier v_fall ≥ c, in §2.3 dagegen v_fall > c (Zeilen 119 und 140).
+
+Status DEFINITION, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZ.D049.gammaS` – **PART** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 14)`
+  - Begründung: Die Formel für den Skalierungsfaktor ist auf dem regulären Zweig definiert.
+- `SSZ.D049.matching_iff` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c → 0 < rs → rs < r → 0 < v → (SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r ↔ v = SSZ.D049.fall c rs r)`
+  - Begründung: Die Gleichheit der Faktoren ist für positive Beträge genau durch die explizite Fallgeschwindigkeit charakterisiert.
+
+## D049-C010 (D049)
+
+Aussage: Aus den eingeführten Größen folgt die Dualität v_esc·v_fall = c².
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZ.D049.product_of_matching` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → SSZ.D049.escape c rs r * v = c ^ 2`
+  - Begründung: Unter dem Matching folgt die Produktgleichung. Die physikalische Gültigkeit des Matchings bleibt offen.
+- `SSZ.D049.product` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {rs r : ℝ}, 0 < rs → 0 < r → ∀ (c : ℝ), SSZ.D049.escape c rs r * SSZ.D049.fall c rs r = c ^ 2`
+  - Begründung: Auch die beiden expliziten Wurzelformeln liefern das Produkt direkt.
+
+## D049-C012 (D049)
+
+Aussage: Explizite Definition: v_esc = √(2GM/r) = c√(rs/r) mit rs = 2GM/c²; die Gleichheit mit c√(rs/r) ist unmittelbare Umformung unter der rs-Definition.
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZ.D049.newton_escape` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c r G M : ℝ}, 0 < c → 0 < G → 0 < M → 0 < r → √(2 * G * M / r) = SSZ.D049.escape c (2 * G * M / c ^ 2) r`
+  - Begründung: Für rs = 2GM/c² ist √(2GM/r) = c√(rs/r).
+- `SSZ.D049.escape` – **DEFINITION_ONLY** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 10)`
+  - Begründung: Die rechte Seite definiert die Fluchtgeschwindigkeit.
+
+## D049-C014 (D049)
+
+Aussage: Wiederholte Definition des Skalierungsfaktors γ_s = 1/√(1 − (c/v_fall)²) im Theorierahmen (identisch zur Einführung in §1, Zeilen 53–56).
+
+Status DEFINITION, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NICHT_GEPRUEFT.
+
+- `SSZ.D049.gammaS` – **EXACT** (LEAN_OK, NICHT_ANWENDBAR; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `def (Deklaration, kein Theorem; siehe Quelldatei Zeile 14)`
+  - Begründung: Die wiederholte Definition ist der Kehrwert der Wurzel auf dem regulären Zweig.
+
+## D049-C016 (D049)
+
+Aussage: Unter dem Mapping γ_s = γ_GR gilt v_fall/c = √(r/rs) und damit v_fall > c (für r > rs).
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZ.D049.fall_ratio_of_matching` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → v / c = √(r / rs) ∧ c < v`
+  - Begründung: Die Quotientenformel und v_fall > c werden aus dem Matching abgeleitet.
+- `SSZ.D049.unique_match` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r : ℝ}, 0 < c → 0 < rs → rs < r → ∃! v, c < v ∧ SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r`
+  - Begründung: Für jeden Außenradius existiert genau eine passende Geschwindigkeit oberhalb c.
+
+## D049-C017 (D049)
+
+Aussage: Dualität: (v_esc/c)·(v_fall/c) = √(rs/r)·√(r/rs) = 1, also v_esc·v_fall = c², für r > rs und v_fall > c.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZ.D049.duality_of_matching` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c →
+    0 < rs →
+      rs < r →
+        0 < v →
+          SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r →
+            SSZ.D049.escape c rs r / c * (v / c) = 1 ∧ SSZ.D049.escape c rs r * v = c ^ 2`
+  - Begründung: Aus dem Matching folgen das normierte Produkt 1 und das dimensionsbehaftete Produkt c².
+- `SSZ.D049.matching_iff` – **PREREQUISITE_ONLY** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c → 0 < rs → rs < r → 0 < v → (SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r ↔ v = SSZ.D049.fall c rs r)`
+  - Begründung: Für den positiven Zweig ist das Matching äquivalent zur vorausgesetzten Wurzelformel.
+- `SSZ.D049.product` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {rs r : ℝ}, 0 < rs → 0 < r → ∀ (c : ℝ), SSZ.D049.escape c rs r * SSZ.D049.fall c rs r = c ^ 2`
+  - Begründung: Das Produkt folgt unmittelbar aus den expliziten Geschwindigkeiten.
+
+## D049-C024 (D049)
+
+Aussage: Zahlenwerte: bei r = 2rs verschiebt sich die Linie auf ~172 nm, bei r ≈ 1.1rs auf ~403 nm (violett); für r → rs gilt z → ∞.
+
+Status NUMERICAL_ONLY, Abdeckung PARTIALLY_FORMALIZED, Verifikation TEIL_LEAN_OK, Nanoda TEIL_NANODA_OK.
+
+- `SSZ.D049.text_wavelengths` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Tabellenkontrolle`)
+  - Typ: `|121.567 * SSZ.D049.factor 2 - 172| < 0.5 ∧ |121.567 * SSZ.D049.factor 1.1 - 403| < 0.5`
+  - Begründung: Bei den exakten Quotienten 2 und 1.1 liegen die Wellenlängen weniger als 0.5 nm von 172 bzw. 403 nm entfernt.
+- `SSZ.D049.nearest_rows` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Tabellenkontrolle`)
+  - Typ: `SSZ.D049.rowBounds 10 5409e-5 128.143 ∧
+  SSZ.D049.rowBounds 5 0.11803 135.916 ∧
+    SSZ.D049.rowBounds 3 0.22474 148.889 ∧
+      SSZ.D049.rowBounds 2 0.41421 171.922 ∧
+        SSZ.D049.rowBounds 1.5 0.73205 210.560 ∧
+          SSZ.D049.rowBounds 1.2 1.44949 297.777 ∧ SSZ.D049.rowBounds 1.1 2.31662 403.192`
+  - Begründung: Strikte Rundungsintervalle für sieben Wertepaare der Formel mit λ₀ = 121.567 nm.
+- `SSZ.D049.printed_z_discrepancies` – **PART** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/Tabellenkontrolle`)
+  - Typ: `5e-6 < 0.22475 - (SSZ.D049.factor 3 - 1) ∧ 5e-6 < 2.31663 - (SSZ.D049.factor 1.1 - 1)`
+  - Begründung: Bei 3 und 1.1 liegen die gedruckten z-Werte mehr als eine halbe letzte Einheit über der Formel.
+
+## D049-C033 (D049)
+
+Aussage: Schlusswiederholung der Dualität: v_esc·v_fall = c² verbindet die Newtonsche Fluchtgeschwindigkeit, die GR-Rotverschiebung und γ_s.
+
+Status PROVEN_ANALYTIC, Abdeckung FULLY_FORMALIZED, Verifikation LEAN_OK, Nanoda NANODA_OK.
+
+- `SSZ.D049.product_of_matching` – **EXACT** (LEAN_OK, NANODA_OK; Modul `SSZ-Originale/DualVelocities`)
+  - Typ: `∀ {c rs r v : ℝ},
+  0 < c → 0 < rs → rs < r → 0 < v → SSZ.D049.gammaS c v = SSZ.D049.gammaGR rs r → SSZ.D049.escape c rs r * v = c ^ 2`
+  - Begründung: Unter dem Matching folgt die Produktgleichung. Die physikalische Gültigkeit des Matchings bleibt offen.
+
 ## D058-C008 (D058)
 
 Aussage: Für die Bewegungsgleichung qddot = -Kq auf P R^4 und die Energie H = (|qdot|^2 + q^T K q)/2 gilt Hdot = 0 (Energieerhaltung).
