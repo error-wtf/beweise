@@ -69952,6 +69952,423 @@
   "korrekturarten": []
  },
  {
+  "name": "SSZ.TensorSegmentation.anisoPart._proof_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "(1 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.anisoPart.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), SSZ.TensorSegmentation.anisoPart T = (1 / 2) • (T + Matrix.transpose T) - SSZ.TensorSegmentation.isoPart T",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.anisoPart_transpose",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.transpose (SSZ.TensorSegmentation.anisoPart T) = SSZ.TensorSegmentation.anisoPart T",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.antiPart.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), SSZ.TensorSegmentation.antiPart T = (1 / 2) • (T - Matrix.transpose T)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.antiPart_transpose",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.transpose (SSZ.TensorSegmentation.antiPart T) = -SSZ.TensorSegmentation.antiPart T",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.axial_weightedTetTensor_eigenvalues",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (w0 delta : ℝ), (∀ (a : Fin 4), SSZ.TensorSegmentation.dot3 (n a) (n a) = 1) → (∀ (a b : Fin 4), a ≠ b → SSZ.TensorSegmentation.dot3 (n a) (n b) = -(1 / 3)) → have w := fun a => if a = 0 then w0 + delta else w0; Matrix.mulVec (SSZ.TensorSegmentation.weightedTetTensor n w) (n 0) = (4 / 3 * w0 + delta) • n 0 ∧ ∀ (u : SSZ.TensorSegmentation.Vec3), SSZ.TensorSegmentation.dot3 (n 0) u = 0 → Matrix.mulVec (SSZ.TensorSegmentation.weightedTetTensor n w) u = (4 / 3 * w0) • u",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.directedTransitionTensor.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (J : Fin 4 → Fin 4 → ℝ), SSZ.TensorSegmentation.directedTransitionTensor n J = ∑ a, ∑ b, J a b • SSZ.TensorSegmentation.outer3 (n a) (n b)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.directedTransitionTensor_antiPart",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (J : Fin 4 → Fin 4 → ℝ), SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.directedTransitionTensor n J) = ∑ a, ∑ b, ((J a b - J b a) / 2) • SSZ.TensorSegmentation.outer3 (n a) (n b) ∧ ((∀ (a b : Fin 4), J a b = J b a) → SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.directedTransitionTensor n J) = 0)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.dot3.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (u v : SSZ.TensorSegmentation.Vec3), SSZ.TensorSegmentation.dot3 u v = ∑ i, u i * v i",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.frobInner.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (A B : SSZ.TensorSegmentation.Mat3), SSZ.TensorSegmentation.frobInner A B = ∑ i, ∑ j, A i j * B i j",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.isoPart._proof_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "(2 + 1).AtLeastTwo",
+  "axiome": [
+   "propext"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.isoPart.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), SSZ.TensorSegmentation.isoPart T = (Matrix.trace T / 3) • 1",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.isoPart_transpose",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.transpose (SSZ.TensorSegmentation.isoPart T) = SSZ.TensorSegmentation.isoPart T",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.outer3.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (u v : SSZ.TensorSegmentation.Vec3), SSZ.TensorSegmentation.outer3 u v = Matrix.of fun i j => u i * v j",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tensor_decomposition_unique_and_orthogonal",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), T = SSZ.TensorSegmentation.isoPart T + SSZ.TensorSegmentation.anisoPart T + SSZ.TensorSegmentation.antiPart T ∧ Matrix.trace (SSZ.TensorSegmentation.anisoPart T) = 0 ∧ Matrix.transpose (SSZ.TensorSegmentation.anisoPart T) = SSZ.TensorSegmentation.anisoPart T ∧ Matrix.transpose (SSZ.TensorSegmentation.antiPart T) = -SSZ.TensorSegmentation.antiPart T ∧ SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T) (SSZ.TensorSegmentation.anisoPart T) = 0 ∧ SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T) (SSZ.TensorSegmentation.antiPart T) = 0 ∧ SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.anisoPart T) (SSZ.TensorSegmentation.antiPart T) = 0 ∧ SSZ.TensorSegmentation.frobInner T T = SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T) (SSZ.TensorSegmentation.isoPart T) + SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.anisoPart T) (SSZ.TensorSegmentation.anisoPart T) + SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.antiPart T) (SSZ.TensorSegmentation.antiPart T) ∧ ∀ (I A W : SSZ.TensorSegmentation.Mat3), T = I + A + W → (∃ lam, I = lam • 1) → Matrix.transpose A = A ∧ Matrix.trace A = 0 → Matrix.transpose W = -W → I = SSZ.TensorSegmentation.isoPart T ∧ A = SSZ.TensorSegmentation.anisoPart T ∧ W = SSZ.TensorSegmentation.antiPart T",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tensor_decomposition_unique_and_orthogonal._abel_1_9",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (I A W : SSZ.TensorSegmentation.Mat3), I + A + -W = I + A - W",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tensor_orthogonal_covariance",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (Q T : SSZ.TensorSegmentation.Mat3), Matrix.transpose Q * Q = 1 → Q * Matrix.transpose Q = 1 → SSZ.TensorSegmentation.isoPart (Q * T * Matrix.transpose Q) = Q * SSZ.TensorSegmentation.isoPart T * Matrix.transpose Q ∧ SSZ.TensorSegmentation.anisoPart (Q * T * Matrix.transpose Q) = Q * SSZ.TensorSegmentation.anisoPart T * Matrix.transpose Q ∧ SSZ.TensorSegmentation.antiPart (Q * T * Matrix.transpose Q) = Q * SSZ.TensorSegmentation.antiPart T * Matrix.transpose Q ∧ ∀ (lam : ℝ), Q * lam • 1 * Matrix.transpose Q = lam • 1",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tetVec.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "SSZ.TensorSegmentation.tetVec 0 = ![1 / √3, 1 / √3, 1 / √3]",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tetVec.eq_2",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "SSZ.TensorSegmentation.tetVec 1 = ![1 / √3, -(1 / √3), -(1 / √3)]",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tetVec.eq_3",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "SSZ.TensorSegmentation.tetVec 2 = ![-(1 / √3), 1 / √3, -(1 / √3)]",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tetVec.eq_4",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "SSZ.TensorSegmentation.tetVec 3 = ![-(1 / √3), -(1 / √3), 1 / √3]",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tetVec_orthonormal_gram",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (a b : Fin 4), SSZ.TensorSegmentation.dot3 (SSZ.TensorSegmentation.tetVec a) (SSZ.TensorSegmentation.tetVec b) = if a = b then 1 else -(1 / 3)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.tetrahedral_isotropy",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3), (∀ (a : Fin 4), SSZ.TensorSegmentation.dot3 (n a) (n a) = 1) → (∀ (a b : Fin 4), a ≠ b → SSZ.TensorSegmentation.dot3 (n a) (n b) = -(1 / 3)) → ∑ a, SSZ.TensorSegmentation.outer3 (n a) (n a) = (4 / 3) • 1 ∧ SSZ.TensorSegmentation.anisoPart (∑ a, SSZ.TensorSegmentation.outer3 (n a) (n a)) = 0 ∧ SSZ.TensorSegmentation.antiPart (∑ a, SSZ.TensorSegmentation.outer3 (n a) (n a)) = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.trace_anisoPart",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.trace (SSZ.TensorSegmentation.anisoPart T) = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.trace_antiPart",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.trace (SSZ.TensorSegmentation.antiPart T) = 0",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.trace_isoPart",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.trace (SSZ.TensorSegmentation.isoPart T) = Matrix.trace T",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.trace_one_3",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "Matrix.trace 1 = 3",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.weightedTetTensor.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (w : Fin 4 → ℝ), SSZ.TensorSegmentation.weightedTetTensor n w = ∑ a, w a • SSZ.TensorSegmentation.outer3 (n a) (n a)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "SSZ.TensorSegmentation.weightedTetTensor_decomposition_and_anisotropy_iff",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (w : Fin 4 → ℝ), (∀ (a : Fin 4), SSZ.TensorSegmentation.dot3 (n a) (n a) = 1) → (∀ (a b : Fin 4), a ≠ b → SSZ.TensorSegmentation.dot3 (n a) (n b) = -(1 / 3)) → Matrix.transpose (SSZ.TensorSegmentation.weightedTetTensor n w) = SSZ.TensorSegmentation.weightedTetTensor n w ∧ SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.weightedTetTensor n w) = 0 ∧ SSZ.TensorSegmentation.isoPart (SSZ.TensorSegmentation.weightedTetTensor n w) = ((∑ a, w a) / 3) • 1 ∧ SSZ.TensorSegmentation.anisoPart (SSZ.TensorSegmentation.weightedTetTensor n w) = ∑ a, (w a - (∑ b, w b) / 4) • SSZ.TensorSegmentation.outer3 (n a) (n a) ∧ (SSZ.TensorSegmentation.anisoPart (SSZ.TensorSegmentation.weightedTetTensor n w) = 0 ↔ ∀ (a b : Fin 4), w a = w b)",
+  "axiome": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "status": "STRENG_NANODA",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_1",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2) (h_4 : Unit → motive 3), (match 0 with | 0 => h_1 () | 1 => h_2 () | 2 => h_3 () | 3 => h_4 ()) = h_1 ()",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_2",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2) (h_4 : Unit → motive 3), (match 1 with | 0 => h_1 () | 1 => h_2 () | 2 => h_3 () | 3 => h_4 ()) = h_2 ()",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_3",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2) (h_4 : Unit → motive 3), (match 2 with | 0 => h_1 () | 1 => h_2 () | 2 => h_3 () | 3 => h_4 ()) = h_3 ()",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
+  "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_4",
+  "gruppe": "SSZ-Uhr",
+  "modul": "TensorDecompositionAndTetrahedra",
+  "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2) (h_4 : Unit → motive 3), (match 3 with | 0 => h_1 () | 1 => h_2 () | 2 => h_3 () | 3 => h_4 ()) = h_4 ()",
+  "axiome": [
+   "propext"
+  ],
+  "status": "PRIVAT_NUR_LEAN",
+  "korrekturarten": []
+ },
+ {
   "name": "TraversalClock.clockDerivative",
   "gruppe": "SSZ-Uhr",
   "modul": "TraversalClock",

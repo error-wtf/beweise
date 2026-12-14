@@ -1,18 +1,18 @@
 # Erklärung der Zählungen
 
-Alle Zahlen stammen aus der Quittung und den Typprotokollen des aktuellen Laufs (2026-12-14T02:33:29Z). Erzeugt von `tools/build_verification.py`; Tabellen in [ZAEHLUNGEN.json](ZAEHLUNGEN.json).
+Alle Zahlen stammen aus der Quittung und den Typprotokollen des aktuellen Laufs (2026-12-14T03:58:11Z). Erzeugt von `tools/build_verification.py`; Tabellen in [ZAEHLUNGEN.json](ZAEHLUNGEN.json).
 
 ## Die verschiedenen Zahlen des Laufs
 
 | Zahl | Bedeutung |
 |---|---|
-| 505 | geführte Einträge in der Quittung: 381 gezählte Forschungsmodule, 4 Basismodule, 14 Tore und 0 Ausnahmen; die Modulliste `forschung/module.json` führt jede Lean-Datei einmal |
-| 5188 | Theoreme in den gezählten Forschungsmodulen: Diagnose jedes Theorems im Lauf, einschließlich automatisch erzeugter Hilfssätze der Taktiken und als `private` erklärter Sätze |
-| 5535 | Einträge im Typprotokoll aller Gruppen: die 5188 Theoreme der Forschungsmodule plus 347 Theoreme der Basismodule. Vier Namen stehen in zwei Gruppen: `VolterraCore.*` in Mathverify und in den eigenen Quellsätzen (gleiche Quelle an zwei Orten, bytegleich) |
-| 5188 | öffentliche Sätze, die Nanoda zusätzlich nachgerechnet hat: 5188 abzüglich 202 privater Deklarationen der Forschungsmodule |
-| 2761 | Sätze, die im Quelltext der Forschungsmodule ausdrücklich deklariert sind. Von den übrigen 2427 tragen 1938 Namen im gesamten Typprotokoll einen führenden Unterstrich (automatisch erzeugte Hilfssätze: `_simp` aus Vereinfachungstaktiken, `_proof` aus Beweistaktiken); die übrigen sind weitere automatisch erzeugte oder private Deklarationen |
+| 506 | geführte Einträge in der Quittung: 382 gezählte Forschungsmodule, 4 Basismodule, 14 Tore und 0 Ausnahmen; die Modulliste `forschung/module.json` führt jede Lean-Datei einmal |
+| 5221 | Theoreme in den gezählten Forschungsmodulen: Diagnose jedes Theorems im Lauf, einschließlich automatisch erzeugter Hilfssätze der Taktiken und als `private` erklärter Sätze |
+| 5568 | Einträge im Typprotokoll aller Gruppen: die 5221 Theoreme der Forschungsmodule plus 347 Theoreme der Basismodule. Vier Namen stehen in zwei Gruppen: `VolterraCore.*` in Mathverify und in den eigenen Quellsätzen (gleiche Quelle an zwei Orten, bytegleich) |
+| 5221 | öffentliche Sätze, die Nanoda zusätzlich nachgerechnet hat: 5221 abzüglich 206 privater Deklarationen der Forschungsmodule |
+| 2774 | Sätze, die im Quelltext der Forschungsmodule ausdrücklich deklariert sind. Von den übrigen 2447 tragen 1941 Namen im gesamten Typprotokoll einen führenden Unterstrich (automatisch erzeugte Hilfssätze: `_simp` aus Vereinfachungstaktiken, `_proof` aus Beweistaktiken); die übrigen sind weitere automatisch erzeugte oder private Deklarationen |
 | 925 | davon Quelltext-Sätze in den SSZ-Gruppen: Gesamtmanuskript V1–V12 340, Carmen Core 0.4 228, Phasenmodelle V16–V24 72, Originalarbeiten 285 |
-| 2111 | Abfragen (`#check`, `#print axioms` und gleichartige) im Quelltext der gezählten Module |
+| 2118 | Abfragen (`#check`, `#print axioms` und gleichartige) im Quelltext der gezählten Module |
 
 ## Gruppe für Gruppe
 
@@ -50,7 +50,7 @@ Alle Zahlen stammen aus der Quittung und den Typprotokollen des aktuellen Laufs 
 | SSZ-TraversalKernel | 1 | 0 | 12 | 4 | 12 | 0 | 2 | 12 |
 | SSZ-TraversalKernelV1 | 1 | 0 | 22 | 5 | 22 | 10 | 0 | 22 |
 | SSZ-Traversalsegmente | 7 | 4 | 123 | 55 | 123 | 48 | 3 | 123 |
-| SSZ-Uhr | 16 | 15 | 412 | 139 | 412 | 243 | 23 | 412 |
+| SSZ-Uhr | 17 | 16 | 445 | 152 | 445 | 246 | 27 | 445 |
 | SSZ-V16 | 2 | 2 | 21 | 13 | 21 | 8 | 0 | 21 |
 | SSZ-V17 | 1 | 1 | 8 | 8 | 8 | 0 | 0 | 8 |
 | SSZ-V18 | 1 | 1 | 8 | 8 | 8 | 0 | 0 | 8 |
@@ -62,7 +62,7 @@ Alle Zahlen stammen aus der Quittung und den Typprotokollen des aktuellen Laufs 
 | SSZ-V24 | 1 | 1 | 14 | 6 | 14 | 8 | 0 | 14 |
 | SSZ-Verwandt | 4 | 4 | 40 | 17 | 40 | 21 | 2 | 40 |
 | Tor-Kontrollen | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |
-| **Summe** | 418 | 381 | 5535 | 2952 | 5535 | 1938 | 227 | 5535 |
+| **Summe** | 419 | 382 | 5568 | 2965 | 5568 | 1941 | 231 | 5568 |
 
 ## Frühere Läufe (historische Vergleichszahlen aus dem Änderungsprotokoll)
 
@@ -72,7 +72,7 @@ Alle Zahlen stammen aus der Quittung und den Typprotokollen des aktuellen Laufs 
 | 2 (10.12.; eigene Quellsätze und vier verwandte Beweise) | 17 | 175 | 2586 | 1258 | 2444 |
 | 3 (10.12.; Sammeldateien der Fassungen v1 bis v11) | 18 | 185 | 2586 | 1258 | 2444 |
 | 4 bis 11 (10.12.; neuntes Ziel im Tor, Torkontrollen, kommentarbewusstes Replay-Werkzeug) | 18 | 185 | 2586 | 1258 | 2444 |
-| Aktueller Lauf (2026-12-14) | 38 | 381 | 5188 | 2761 | 5188 |
+| Aktueller Lauf (2026-12-14) | 38 | 382 | 5221 | 2774 | 5221 |
 
 Die Differenzen sind Zuwächse an Quelltext bei unveränderter Zählweise. 1903 − 1880 = 23 war die Zahl privater Sätze des ersten Laufs; 113 war die Zahl geführter Dateien und 108 die Zahl gezählter Module (der Unterschied: Basismodule, Tor, Ausnahme).
 

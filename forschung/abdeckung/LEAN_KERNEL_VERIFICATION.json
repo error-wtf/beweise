@@ -1,5 +1,5 @@
 {
- "stand_vom": "2026-12-14T02:33:29Z",
+ "stand_vom": "2026-12-14T03:58:11Z",
  "replay": "belege/replay-20261211",
  "status": "ABGESCHLOSSEN",
  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -23,7 +23,7 @@
   "mathlib/.lake/build/lib/lean/Mathlib.olean": "df3d148854c615417c004f53b2137f4ca0ebf3f9aa91645ddfb270d79ed6d94a"
  },
  "replay_sha256": "4e27f5a182ee68cbf0940d025aad84712352cad1289a10844a8a1975f7abc463",
- "modulliste_sha256": "29a725321be92573982a24190ac5be3beec2ccd97dbb10f17cb2aecadc6a2b18",
+ "modulliste_sha256": "a726da274b67fbd0b54216c646ef477299292d0b46e427404c5ea4fbdb75530a",
  "negativkontrollen": {
   "axiom_sichtbar": true,
   "sorry_rot": true,
@@ -36,9 +36,9 @@
   "propext"
  ],
  "zahlen": {
-  "saetze_im_typprotokoll": 5535,
-  "verschiedene_namen": 5317,
-  "LEAN_OK": 5535
+  "saetze_im_typprotokoll": 5568,
+  "verschiedene_namen": 5350,
+  "LEAN_OK": 5568
  },
  "in_mehreren_gruppen": [
   {
@@ -67814,6 +67814,423 @@
     "propext",
     "Classical.choice",
     "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.anisoPart._proof_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "(1 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.anisoPart.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3),\n  SSZ.TensorSegmentation.anisoPart T = (1 / 2) • (T + Matrix.transpose T) - SSZ.TensorSegmentation.isoPart T",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.anisoPart_transpose",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3),\n  Matrix.transpose (SSZ.TensorSegmentation.anisoPart T) = SSZ.TensorSegmentation.anisoPart T",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.antiPart.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), SSZ.TensorSegmentation.antiPart T = (1 / 2) • (T - Matrix.transpose T)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.antiPart_transpose",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3),\n  Matrix.transpose (SSZ.TensorSegmentation.antiPart T) = -SSZ.TensorSegmentation.antiPart T",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.axial_weightedTetTensor_eigenvalues",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (w0 delta : ℝ),\n  (∀ (a : Fin 4), SSZ.TensorSegmentation.dot3 (n a) (n a) = 1) →\n    (∀ (a b : Fin 4), a ≠ b → SSZ.TensorSegmentation.dot3 (n a) (n b) = -(1 / 3)) →\n      have w := fun a => if a = 0 then w0 + delta else w0;\n      Matrix.mulVec (SSZ.TensorSegmentation.weightedTetTensor n w) (n 0) = (4 / 3 * w0 + delta) • n 0 ∧\n        ∀ (u : SSZ.TensorSegmentation.Vec3),\n          SSZ.TensorSegmentation.dot3 (n 0) u = 0 →\n            Matrix.mulVec (SSZ.TensorSegmentation.weightedTetTensor n w) u = (4 / 3 * w0) • u",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.directedTransitionTensor.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (J : Fin 4 → Fin 4 → ℝ),\n  SSZ.TensorSegmentation.directedTransitionTensor n J = ∑ a, ∑ b, J a b • SSZ.TensorSegmentation.outer3 (n a) (n b)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.directedTransitionTensor_antiPart",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (J : Fin 4 → Fin 4 → ℝ),\n  SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.directedTransitionTensor n J) =\n      ∑ a, ∑ b, ((J a b - J b a) / 2) • SSZ.TensorSegmentation.outer3 (n a) (n b) ∧\n    ((∀ (a b : Fin 4), J a b = J b a) →\n      SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.directedTransitionTensor n J) = 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.dot3.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (u v : SSZ.TensorSegmentation.Vec3), SSZ.TensorSegmentation.dot3 u v = ∑ i, u i * v i",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.frobInner.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (A B : SSZ.TensorSegmentation.Mat3), SSZ.TensorSegmentation.frobInner A B = ∑ i, ∑ j, A i j * B i j",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.isoPart._proof_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "(2 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.isoPart.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), SSZ.TensorSegmentation.isoPart T = (Matrix.trace T / 3) • 1",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.isoPart_transpose",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3),\n  Matrix.transpose (SSZ.TensorSegmentation.isoPart T) = SSZ.TensorSegmentation.isoPart T",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.outer3.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (u v : SSZ.TensorSegmentation.Vec3), SSZ.TensorSegmentation.outer3 u v = Matrix.of fun i j => u i * v j",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tensor_decomposition_unique_and_orthogonal",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3),\n  T = SSZ.TensorSegmentation.isoPart T + SSZ.TensorSegmentation.anisoPart T + SSZ.TensorSegmentation.antiPart T ∧\n    Matrix.trace (SSZ.TensorSegmentation.anisoPart T) = 0 ∧\n      Matrix.transpose (SSZ.TensorSegmentation.anisoPart T) = SSZ.TensorSegmentation.anisoPart T ∧\n        Matrix.transpose (SSZ.TensorSegmentation.antiPart T) = -SSZ.TensorSegmentation.antiPart T ∧\n          SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T) (SSZ.TensorSegmentation.anisoPart T) = 0 ∧\n            SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T) (SSZ.TensorSegmentation.antiPart T) =\n                0 ∧\n              SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.anisoPart T)\n                    (SSZ.TensorSegmentation.antiPart T) =\n                  0 ∧\n                SSZ.TensorSegmentation.frobInner T T =\n                    SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T)\n                          (SSZ.TensorSegmentation.isoPart T) +\n                        SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.anisoPart T)\n                          (SSZ.TensorSegmentation.anisoPart T) +\n                      SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.antiPart T)\n                        (SSZ.TensorSegmentation.antiPart T) ∧\n                  ∀ (I A W : SSZ.TensorSegmentation.Mat3),\n                    T = I + A + W →\n                      (∃ lam, I = lam • 1) →\n                        Matrix.transpose A = A ∧ Matrix.trace A = 0 →\n                          Matrix.transpose W = -W →\n                            I = SSZ.TensorSegmentation.isoPart T ∧\n                              A = SSZ.TensorSegmentation.anisoPart T ∧ W = SSZ.TensorSegmentation.antiPart T",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tensor_decomposition_unique_and_orthogonal._abel_1_9",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (I A W : SSZ.TensorSegmentation.Mat3), I + A + -W = I + A - W",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tensor_orthogonal_covariance",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (Q T : SSZ.TensorSegmentation.Mat3),\n  Matrix.transpose Q * Q = 1 →\n    Q * Matrix.transpose Q = 1 →\n      SSZ.TensorSegmentation.isoPart (Q * T * Matrix.transpose Q) =\n          Q * SSZ.TensorSegmentation.isoPart T * Matrix.transpose Q ∧\n        SSZ.TensorSegmentation.anisoPart (Q * T * Matrix.transpose Q) =\n            Q * SSZ.TensorSegmentation.anisoPart T * Matrix.transpose Q ∧\n          SSZ.TensorSegmentation.antiPart (Q * T * Matrix.transpose Q) =\n              Q * SSZ.TensorSegmentation.antiPart T * Matrix.transpose Q ∧\n            ∀ (lam : ℝ), Q * lam • 1 * Matrix.transpose Q = lam • 1",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tetVec.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "SSZ.TensorSegmentation.tetVec 0 = ![1 / √3, 1 / √3, 1 / √3]",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tetVec.eq_2",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "SSZ.TensorSegmentation.tetVec 1 = ![1 / √3, -(1 / √3), -(1 / √3)]",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tetVec.eq_3",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "SSZ.TensorSegmentation.tetVec 2 = ![-(1 / √3), 1 / √3, -(1 / √3)]",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tetVec.eq_4",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "SSZ.TensorSegmentation.tetVec 3 = ![-(1 / √3), -(1 / √3), 1 / √3]",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tetVec_orthonormal_gram",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (a b : Fin 4),\n  SSZ.TensorSegmentation.dot3 (SSZ.TensorSegmentation.tetVec a) (SSZ.TensorSegmentation.tetVec b) =\n    if a = b then 1 else -(1 / 3)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.tetrahedral_isotropy",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3),\n  (∀ (a : Fin 4), SSZ.TensorSegmentation.dot3 (n a) (n a) = 1) →\n    (∀ (a b : Fin 4), a ≠ b → SSZ.TensorSegmentation.dot3 (n a) (n b) = -(1 / 3)) →\n      ∑ a, SSZ.TensorSegmentation.outer3 (n a) (n a) = (4 / 3) • 1 ∧\n        SSZ.TensorSegmentation.anisoPart (∑ a, SSZ.TensorSegmentation.outer3 (n a) (n a)) = 0 ∧\n          SSZ.TensorSegmentation.antiPart (∑ a, SSZ.TensorSegmentation.outer3 (n a) (n a)) = 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.trace_anisoPart",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.trace (SSZ.TensorSegmentation.anisoPart T) = 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.trace_antiPart",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.trace (SSZ.TensorSegmentation.antiPart T) = 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.trace_isoPart",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (T : SSZ.TensorSegmentation.Mat3), Matrix.trace (SSZ.TensorSegmentation.isoPart T) = Matrix.trace T",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.trace_one_3",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "Matrix.trace 1 = 3",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.weightedTetTensor.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (w : Fin 4 → ℝ),\n  SSZ.TensorSegmentation.weightedTetTensor n w = ∑ a, w a • SSZ.TensorSegmentation.outer3 (n a) (n a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.TensorSegmentation.weightedTetTensor_decomposition_and_anisotropy_iff",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (n : Fin 4 → SSZ.TensorSegmentation.Vec3) (w : Fin 4 → ℝ),\n  (∀ (a : Fin 4), SSZ.TensorSegmentation.dot3 (n a) (n a) = 1) →\n    (∀ (a b : Fin 4), a ≠ b → SSZ.TensorSegmentation.dot3 (n a) (n b) = -(1 / 3)) →\n      Matrix.transpose (SSZ.TensorSegmentation.weightedTetTensor n w) = SSZ.TensorSegmentation.weightedTetTensor n w ∧\n        SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.weightedTetTensor n w) = 0 ∧\n          SSZ.TensorSegmentation.isoPart (SSZ.TensorSegmentation.weightedTetTensor n w) = ((∑ a, w a) / 3) • 1 ∧\n            SSZ.TensorSegmentation.anisoPart (SSZ.TensorSegmentation.weightedTetTensor n w) =\n                ∑ a, (w a - (∑ b, w b) / 4) • SSZ.TensorSegmentation.outer3 (n a) (n a) ∧\n              (SSZ.TensorSegmentation.anisoPart (SSZ.TensorSegmentation.weightedTetTensor n w) = 0 ↔\n                ∀ (a b : Fin 4), w a = w b)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_1",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 0 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_1 ()",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_2",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 1 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_2 ()",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_3",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 2 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_3 ()",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_4",
+   "modul": "SSZ-Uhr/TensorDecompositionAndTetrahedra",
+   "typ": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 3 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_4 ()",
+   "axiome": [
+    "propext"
    ],
    "fremde_axiome": [],
    "kernel": "LEAN_OK",

@@ -1,8 +1,8 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-14T02:33:29Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-14T03:58:11Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**5535 Deklarationen: 5535 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 5535 mit Nanoda nachgerechnete und 227 private Sätze.
+**5568 Deklarationen: 5568 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 5568 mit Nanoda nachgerechnete und 231 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
@@ -38,7 +38,7 @@ Stand des strikten Replays: 2026-12-14T02:33:29Z, Beleg `belege/replay-20261211`
 | SSZ-TraversalKernel | 12 | 12 | 0 | 0 | 2 |
 | SSZ-TraversalKernelV1 | 22 | 22 | 0 | 0 | 0 |
 | SSZ-Traversalsegmente | 123 | 123 | 0 | 0 | 3 |
-| SSZ-Uhr | 412 | 412 | 0 | 0 | 23 |
+| SSZ-Uhr | 445 | 445 | 0 | 0 | 27 |
 | SSZ-V16 | 21 | 21 | 0 | 0 | 0 |
 | SSZ-V17 | 8 | 8 | 0 | 0 | 0 |
 | SSZ-V18 | 8 | 8 | 0 | 0 | 0 |
