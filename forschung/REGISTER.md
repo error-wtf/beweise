@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-14T17:08:42Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5565 Theoreme, davon 2909 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5565 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2214 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-14T18:44:56Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5643 Theoreme, davon 2941 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5643 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2239 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
 
-**38 Gruppen, 393 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**39 Gruppen, 397 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -117,6 +117,7 @@ Korrekturen und Ausnahmen:
 
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
+| Forschung | `ChebyshevRamp` | `forschung/riemann/prim-inversion/ChebyshevRamp.lean` | 14 (5) | 14 | 3 | `119d01d22fe7bae88f6e788cdb873b5c194920e16d17ed62266aa4e8c012825d` |
 | Forschung | `DirectedCorrelationAndTorus` | `forschung/riemann/prim-inversion/DirectedCorrelationAndTorus.lean` | 63 (21) | 63 | 16 | `410de859bf27350a1ad8e599f09897f83077c3761eb9c614369b522d9280b17f` |
 | Forschung | `EulerTransfer` | `forschung/riemann/prim-inversion/EulerTransfer.lean` | 2 (2) | 2 | 2 | `9d82fb844eeb9a96739cf067763a11e3bfe2d3585743a8658e045cb95158d4ea` |
 | Forschung | `Exclusion` | `forschung/riemann/prim-inversion/Exclusion.lean` | 5 (4) | 5 | 4 | `bf67d8baa2b0f5b4f24db731efa1c8e9cb3302f4655f651ad9e33337fac877af` |
@@ -124,6 +125,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `GcdSplit` | `forschung/riemann/prim-inversion/GcdSplit.lean` | 4 (4) | 4 | 4 | `734dcfdd7fad702ae614e3561120fd4ebc9debbcb063932477fabcd2f6aae56a` |
 | Forschung | `LandauMellinBridge` | `forschung/riemann/prim-inversion/LandauMellinBridge.lean` | 23 (8) | 23 | 5 | `05bafc74176cb8992aae79bd06c69b686e255519173e6fc8be879c1608b6abe9` |
 | Forschung | `ModularPhaseMod9` | `forschung/riemann/prim-inversion/ModularPhaseMod9.lean` | 89 (31) | 89 | 17 | `6f38e4c2cedb88058e065870eff7e0f7bd20649cc648683d34f4ba895b8c7a89` |
+| Forschung | `MoebiusMangoldt` | `forschung/riemann/prim-inversion/MoebiusMangoldt.lean` | 20 (9) | 20 | 4 | `7e32d8662b832e07e821c54ef159c1f55042676ced43ecd3d5caa4cce66ce177` |
 | Forschung | `MuMuCoefficients` | `forschung/riemann/prim-inversion/MuMuCoefficients.lean` | 7 (7) | 7 | 7 | `d3a99d407470b1e4adf4cc21721ef96987fb17da747357d226acac7c876a78b7` |
 | Forschung | `Multilinear` | `forschung/riemann/prim-inversion/Multilinear.lean` | 2 (2) | 2 | 2 | `a6c9681af55079f4ca4383393b8921c4bcd770e70752392d72c759ffc79dbca6` |
 | Forschung | `NearFrequencyAndEulerGap` | `forschung/riemann/prim-inversion/NearFrequencyAndEulerGap.lean` | 29 (7) | 29 | 6 | `57594e403c58cd0ffa8c18392c2998c6328b170dabdd23bd8480b054292efd0a` |
@@ -136,6 +138,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `TorusMoebiusMellin` | `forschung/riemann/prim-inversion/TorusMoebiusMellin.lean` | 33 (7) | 33 | 5 | `e49f040e4dae4d98115a4972cd61dfe84f1882816596e6c4be6507bfda0cf12d` |
 | Forschung | `Transport` | `forschung/riemann/prim-inversion/Transport.lean` | 2 (1) | 2 | 1 | `fec91aad5bc3edbd8bd5a487538522164f5a52e9efca2231637dc3f565dee7dd` |
 | Forschung | `VaughanIdentity` | `forschung/riemann/prim-inversion/VaughanIdentity.lean` | 5 (5) | 5 | 5 | `c985e9af29f486caf1d0eb74cd2048742d649215c7513e623be58f4464e240d9` |
+| Forschung | `VaughanKernelMellin` | `forschung/riemann/prim-inversion/VaughanKernelMellin.lean` | 13 (5) | 13 | 5 | `e6c818536a55f49753e44f8a53e2a4181ab17a7edfb7c85e4f10e352f9337269` |
 
 Korrekturen und Ausnahmen:
 - **Beweis** `Exclusion`: Nur Beweisinternes: aktuelle Lemma-Syntax (`if_pos`/`if_neg` → `ite_eq_left`/`ite_eq_right`, `push_neg` → `push Not`), Referenzen auf unbenutzte Hypothesen, überzählige `simp`-Argumente.
@@ -348,6 +351,12 @@ Korrekturen und Ausnahmen:
 | Forschung | `SSZ_Lean_Formalisierung_v8.SSZPaperAll` | `quellen/ssz-vorlagen/fassungen-v1-bis-v11/SSZ_Lean_Formalisierung_v8/SSZPaperAll.lean` | 0 (0) | 0 | 0 | `5fa38a4f7af8d6a3208b0f8e72bc49758b0bd6b5cb68ed1722efab648e260d80` |
 | Forschung | `SSZ_Lean_Formalisierung_v9.SSZPaperAll` | `quellen/ssz-vorlagen/fassungen-v1-bis-v11/SSZ_Lean_Formalisierung_v9/SSZPaperAll.lean` | 0 (0) | 0 | 0 | `ff64c25fde1455bb1f09e9e39567215047caba1cb01bdc65223e13eaf824cb84` |
 | Forschung | `lean.SSZPaperAll` | `quellen/ssz-vorlagen/fassungen-v1-bis-v11/lean/SSZPaperAll.lean` | 0 (0) | 0 | 0 | `2c9aaca19c30fd3abec7b81cca140601713ee4270db16c87a4ab18abb476f9d3` |
+
+## SSZ-Fusion – SSZ-Fusion: Tetraedrische Momentenhierarchie, 14-Punkte-Quadratur und Uhren-Kovarianz (separater Forschungszweig)
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `TetrahedralMomentsAndClocks` | `forschung/ssz/fusion/TetrahedralMomentsAndClocks.lean` | 31 (13) | 31 | 13 | `2e307f6d5639eab39ce4956b721e6c1836b3b890a46d0686978724562e886055` |
 
 ## SSZ-GM – SSZ: Gesamtmanuskript V1-V12 (algebraische und strukturelle Saetze)
 

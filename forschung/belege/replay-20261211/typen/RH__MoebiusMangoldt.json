@@ -1,0 +1,168 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.MoebiusMangoldt.bilinear_mu_Lambda_eq_fourier",
+  "type": "∀ (H : ℕ) {X : ℝ},\n  0 < X →\n    ∀ (k khat : ℝ → ℂ),\n      MeasureTheory.Integrable khat MeasureTheory.volume →\n        (∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)) →\n          have K := fun y => ↑√y * k (Real.log y);\n          ∑ a ∈ Finset.Icc 1 H,\n              ∑ b ∈ Finset.Icc 1 H,\n                ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.vonMangoldt b) / (↑a * ↑b) * K (↑a * ↑b / X) =\n            1 / (2 * ↑Real.pi * ↑√X) *\n              ∫ (t : ℝ),\n                khat t * Complex.exp (-Complex.I * ↑t * ↑(Real.log X)) * RH.TorusMoebiusMellin.M_poly H t *\n                  RH.MoebiusMangoldt.Lambda_poly H t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.MoebiusMangoldt.moebius_convolve_vonMangoldt",
+  "type": "∀ (n : ℕ),\n  ∑ d ∈ n.divisors, ↑(ArithmeticFunction.moebius d) * ArithmeticFunction.vonMangoldt (n / d) =\n    -↑(ArithmeticFunction.moebius n) * Real.log ↑n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.MoebiusMangoldt.moebius_mangoldt_weighted_sum",
+  "type": "∀ (N : ℕ) (X : ℝ) (W : ℝ → ℂ),\n  ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) * ↑(Real.log ↑n) / ↑n * W (↑n / X) =\n    -∑ n ∈ Finset.Icc 1 N,\n        ∑ d ∈ n.divisors, ↑(ArithmeticFunction.moebius d) * ↑(ArithmeticFunction.vonMangoldt (n / d)) / ↑n * W (↑n / X)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.MoebiusMangoldt.sum_neg_moebius_mul_log_divisors",
+  "type": "∀ (n : ℕ), ∑ d ∈ n.divisors, -↑(ArithmeticFunction.moebius d) * Real.log ↑d = ArithmeticFunction.vonMangoldt n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.divisor_double_sum_swap",
+  "type": "∀ (n : ℕ),\n  1 ≤ n →\n    ∀ (g : ℕ → ℕ → ℝ), ∑ d ∈ n.divisors, ∑ c ∈ (n / d).divisors, g d c = ∑ c ∈ n.divisors, ∑ d ∈ (n / c).divisors, g d c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.divisor_double_sum_swap._proof_1_3",
+  "type": "∀ (n : ℕ), 1 ≤ n → ∀ (d c : ℕ), n = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.divisor_double_sum_swap._simp_1_1",
+  "type": "∀ {ι : Type u_1} {α : ι → Type u_2} {s : Finset ι} {t : (i : ι) → Finset (α i)} {a : (i : ι) × α i},\n  (a ∈ s.sigma t) = (a.fst ∈ s ∧ a.snd ∈ t a.fst)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.divisor_double_sum_swap._simp_1_2",
+  "type": "∀ {n m : ℕ}, (n ∈ m.divisors) = (n ∣ m ∧ m ≠ 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.integrable_khat_phase_ml",
+  "type": "∀ {khat : ℝ → ℂ},\n  MeasureTheory.Integrable khat MeasureTheory.volume →\n    ∀ (c : ℂ) (α : ℝ),\n      MeasureTheory.Integrable (fun t => c * khat t * Complex.exp (Complex.I * ↑α * ↑t)) MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda",
+  "type": "∀ {a b : ℕ},\n  1 ≤ a →\n    1 ≤ b →\n      ∀ {X : ℝ},\n        0 < X →\n          ∀ (k khat : ℝ → ℂ),\n            (∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)) →\n              have K := fun y => ↑√y * k (Real.log y);\n              ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.vonMangoldt b) / (↑a * ↑b) * K (↑a * ↑b / X) =\n                1 / (2 * ↑Real.pi * ↑√X) *\n                  ∫ (t : ℝ),\n                    khat t * Complex.exp (-Complex.I * ↑t * ↑(Real.log X)) *\n                        (↑(ArithmeticFunction.moebius a) / ↑√↑a * Complex.exp (Complex.I * ↑t * ↑(Real.log ↑a))) *\n                      (↑(ArithmeticFunction.vonMangoldt b) / ↑√↑b * Complex.exp (Complex.I * ↑t * ↑(Real.log ↑b)))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.kernel_ab_div_X_mu_Lambda._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.sum_divisors_moebius_eq_ite",
+  "type": "∀ (m : ℕ), ∑ d ∈ m.divisors, ↑(ArithmeticFunction.moebius d) = if m = 1 then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.sum_moebius_mul_log_divisors",
+  "type": "∀ {n : ℕ},\n  1 ≤ n → ∑ d ∈ n.divisors, ↑(ArithmeticFunction.moebius d) * Real.log (↑n / ↑d) = ArithmeticFunction.vonMangoldt n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusMangoldt.0.RH.MoebiusMangoldt.sum_moebius_mul_log_divisors._proof_1_1",
+  "type": "∀ {n : ℕ}, 1 ≤ n → n = 0 → False"
+ }
+]

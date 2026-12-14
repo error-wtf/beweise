@@ -176,7 +176,7 @@ Keine belegbaren Kanten dieser Art zwischen den Einheiten; siehe „Ungeklärte 
 | Gruppe | Module | Korrekturen | Tore | formalisiert |
 |---|---:|---:|---|---|
 | `Mathverify` | 35 | 8 | – | – |
-| `RH` | 19 | 2 | – | – |
+| `RH` | 22 | 2 | – | – |
 | `RH-Eigen` | 53 | 0 | – | – |
 | `SSZ-Core` | 16 | 3 | – | D019, D022, D027, D076 |
 | `SSZ-Fassungen` | 10 | 0 | – | – |
@@ -201,7 +201,7 @@ Lean-Gruppen ohne Kante zu einem Manuskriptknoten: `LEAN:Mathverify`, `LEAN:RH`,
 
 - **Herkunft:** forschung/belege/herkunft-20261210.json nennt je Datei die unveränderte Vorlage mit SHA-256; die Vorlagen liegen im Repo und sind dort bytegleich geprüft. Korrekturen je Gruppe: RH 2, Mathverify 8, SSZ-Uhr 1, SSZ-GM 2, SSZ-GM-Korrektur 1, SSZ-Core 3, SSZ-V16 1, SSZ-V21 1, SSZ-V22 1, SSZ-V23 1, SSZ-V24 1, SSZ-RadialP0 11, SSZ-ProfilQNM 4, SSZ-TransportFehler 2, SSZ-Einzelbezug 1, SSZ-Operatoren 2, SSZ-Traversalsegmente 3, SSZ-TraversalKernelV1 1, SSZ-TransportErg 4, SSZ-Identifizierbarkeit 7.
 - **Fassungsabgleich V1–V11:** quellen/ssz-vorlagen/fassungen-v1-bis-v11/ABGLEICH.json (Stand 2026-12-10): 24 Ortsordner, 285 Vorkommen, 57 verschiedene Lean-Dateien; 21 davon selbst Quelle des strikten Replays, 36 Vorlagen, deren korrigierte Fassung Quelle ist.
-- **Striktes Replay:** forschung/belege/quittung.json (ABGESCHLOSSEN, Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)): 38 Gruppen, 393 Module, 5565 Theoreme, 14 erwartete Tore.
+- **Striktes Replay:** forschung/belege/quittung.json (ABGESCHLOSSEN, Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)): 39 Gruppen, 397 Module, 5643 Theoreme, 14 erwartete Tore.
 - **Originalarbeiten:** 24 Dateien laut ORIGINALPAPIER_REGISTER.json (21 in SSZ_PROOF.txt genannte Titel, 4 weitere). D022 nennt „26 Originaldateien" – der Unterschied ist ungeklärt.
 
 ## Ungeklärte Punkte
