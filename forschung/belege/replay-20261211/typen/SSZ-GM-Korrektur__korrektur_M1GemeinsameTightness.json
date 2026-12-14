@@ -1,0 +1,29 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.minimizing_joint_tight",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∃ c,\n            0 < c ∧\n              ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n                SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n                  ∃ a,\n                    (∀ᶠ (n : ℕ) in Filter.atTop,\n                        c ≤\n                          ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall (a n) 2,\n                            SSZPaper.Korrektur.Analytic.density (↑(s n)).1 x) ∧\n                      SSZ.M1.JointTight s a"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.outer_shell_antitone",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  MeasureTheory.Integrable (SSZ.M1.shellData s) MeasureTheory.volume →\n    ∀ (a : SSZPaper.Korrektur.Analytic.Space) {R T : ℝ},\n      0 ≤ R →\n        R ≤ T →\n          ∫ (x : SSZPaper.Korrektur.Analytic.Space) in (SSZ.M1.EuBall a T)ᶜ, SSZ.M1.shellData s x ≤\n            ∫ (x : SSZPaper.Korrektur.Analytic.Space) in (SSZ.M1.EuBall a R)ᶜ, SSZ.M1.shellData s x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.tight_of_material_centers",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n            SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n              ∀ (a : ℕ → SSZPaper.Korrektur.Analytic.Space) (c : ℝ),\n                0 < c →\n                  (∀ᶠ (n : ℕ) in Filter.atTop,\n                      c ≤\n                        ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall (a n) 2,\n                          SSZPaper.Korrektur.Analytic.density (↑(s n)).1 x) →\n                    SSZ.M1.JointTight s a"
+ }
+]

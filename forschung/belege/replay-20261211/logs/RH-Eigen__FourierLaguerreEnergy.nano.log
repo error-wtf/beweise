@@ -118,6 +118,25 @@ theorem RHResearch.FourierLaguerreEnergy.signal.eq_1 (k : Nat) :
             (RHResearch.FourierLaguerreEnergy.laguerreMinusOne k (HMul.hMul (OfNat.ofNat 2) t)))))) :=
   _
 
+theorem _private.FourierLaguerreEnergy.0.RHResearch.FourierLaguerreEnergy.energy_Lp (f :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Real Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : Real) => HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val f) x)) (OfNat.ofNat 2)))
+    (HPow.hPow (Norm.norm f) (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.FourierLaguerreEnergy.0.RHResearch.FourierLaguerreEnergy.fourier_pair (f : Real → Complex)
+  (hf : MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume) (g : SchwartzMap Real Complex) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : Real) => HMul.hMul (DFunLike.coe g x) (FourierTransform.fourier f x)))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : Real) => HMul.hMul (DFunLike.coe (FourierTransform.fourier g) x) (f x))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

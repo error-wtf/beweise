@@ -15,6 +15,34 @@ theorem ThetaEndpoints.thetaSeries_norm_le_small (t : Real) (ht : LT.lt (OfNat.o
       (Real.exp (Neg.neg (HDiv.hDiv (HMul.hMul Real.pi (HPow.hPow (Inv.inv t) (OfNat.ofNat 2))) (OfNat.ofNat 2))))) :=
   _
 
+theorem _private.ThetaEndpoints.0.ThetaEndpoints.mass_nonneg (k : Nat) :
+  LE.le (OfNat.ofNat 0) (ThetaEndpoints.gaussianAnchorMass k) :=
+  _
+
+theorem _private.ThetaEndpoints.0.ThetaEndpoints.norm_gaussianMoment_le (k : Nat) :
+  forall {y : Real},
+  LE.le (OfNat.ofNat 1) y → LE.le (Norm.norm (ThetaSeriesDifferentiation.gaussianMoment k y))
+    (HMul.hMul (ThetaEndpoints.gaussianAnchorMass k)
+      (Real.exp (Neg.neg (HDiv.hDiv (HMul.hMul Real.pi y) (OfNat.ofNat 2))))) :=
+  _
+
+theorem _private.ThetaEndpoints.0.ThetaEndpoints.norm_momentMode_eq (k n : Nat) (y : Real) :
+  Eq (Norm.norm (ThetaSeriesDifferentiation.momentMode k n y))
+    (HMul.hMul (HPow.hPow (ThetaMellinExchange.modeParameter n) k)
+      (Real.exp (Neg.neg (HMul.hMul (ThetaMellinExchange.modeParameter n) y)))) :=
+  _
+
+theorem _private.ThetaEndpoints.0.ThetaEndpoints.norm_momentMode_le (k n : Nat) :
+  forall {y : Real},
+  LE.le (OfNat.ofNat 1) y → LE.le (Norm.norm (ThetaSeriesDifferentiation.momentMode k n y))
+    (HMul.hMul (Norm.norm (ThetaSeriesDifferentiation.momentMode k n (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+      (Real.exp (Neg.neg (HDiv.hDiv (HMul.hMul Real.pi y) (OfNat.ofNat 2))))) :=
+  _
+
+theorem _private.ThetaEndpoints.0.ThetaEndpoints.pi_le_modeParameter (n : Nat) :
+  LE.le Real.pi (ThetaMellinExchange.modeParameter n) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

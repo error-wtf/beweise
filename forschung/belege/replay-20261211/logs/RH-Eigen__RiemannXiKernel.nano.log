@@ -44,6 +44,13 @@ theorem RiemannXiKernel.xi_kernel_even (x : Real) :
 theorem RiemannXiKernel.xi_kernel_positive (x : Real) : LT.lt (OfNat.ofNat 0) (Complex.re (RiemannXiKernel.kernel x)) :=
   _
 
+theorem _private.RiemannXiKernel.0.RiemannXiKernel.integrand_eq (α : Complex) (x : Real) :
+  Eq (HMul.hMul (Complex.exp (HMul.hMul (HMul.hMul Complex.I α) (Complex.ofReal x))) (RiemannXiKernel.kernel x))
+    (HSMul.hSMul (Real.exp x)
+      (HSMul.hSMul (HPow.hPow (Complex.ofReal (Real.exp x)) (HSub.hSub (RiemannXiKernel.param α) (OfNat.ofNat 1)))
+        (ThetaMellinExchange.thetaSeries (Real.exp x)))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

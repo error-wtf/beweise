@@ -517,6 +517,16 @@ theorem InnerSegmentation.walk_eigenstate_eq._simp_1_4 (x : Real) :
   Eq (Complex.sin (Complex.ofReal x)) (Complex.ofReal (Real.sin x)) :=
   _
 
+theorem _private.FiniteTraversalClock.0.InnerSegmentation.exp_neg_I_mul_cos_add (x : Real) :
+  Eq (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal x)))
+    (HSub.hSub (Complex.ofReal (Real.cos x)) (HMul.hMul Complex.I (Complex.ofReal (Real.sin x)))) :=
+  _
+
+theorem _private.FiniteTraversalClock.0.InnerSegmentation.exp_pos_I_mul_cos_add (x : Real) :
+  Eq (Complex.exp (HMul.hMul Complex.I (Complex.ofReal x)))
+    (HAdd.hAdd (Complex.ofReal (Real.cos x)) (HMul.hMul Complex.I (Complex.ofReal (Real.sin x)))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

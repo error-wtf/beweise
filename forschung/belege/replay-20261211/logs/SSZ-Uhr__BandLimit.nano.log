@@ -52,6 +52,11 @@ theorem BandLimit.dispersion._simp_1_7.{u_1} :
   Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
   _
 
+theorem _private.BandLimit.0.BandLimit.halfSq (u : Real) :
+  Eq (HMul.hMul (OfNat.ofNat 2) (HSub.hSub (OfNat.ofNat 1) (Real.cos u)))
+    (HMul.hMul (HPow.hPow u (OfNat.ofNat 2)) (HPow.hPow (Real.sinc (HDiv.hDiv u (OfNat.ofNat 2))) (OfNat.ofNat 2))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

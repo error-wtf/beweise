@@ -53,6 +53,15 @@ theorem RadialTransform.radial_chain (a : Real) (w : Real → Real)
       (deriv (deriv w) (Real.exp x))) :=
   _
 
+theorem _private.RadialSchrodingerTransform.0.RadialTransform.expScale (a x : Real) :
+  HasDerivAt (fun (t : Real) => Real.exp (HMul.hMul a t)) (HMul.hMul (Real.exp (HMul.hMul a x)) a) x :=
+  _
+
+theorem _private.RadialSchrodingerTransform.0.RadialTransform.pull (w : Real → Real) (x : Real)
+  (hw : DifferentiableAt Real w (Real.exp x)) :
+  HasDerivAt (fun (t : Real) => w (Real.exp t)) (HMul.hMul (deriv w (Real.exp x)) (Real.exp x)) x :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

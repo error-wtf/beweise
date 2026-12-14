@@ -306,6 +306,16 @@ theorem RHResearch.MoebiusHaar.unique_large_prime :
   LE.le e y → Eq (HMul.hMul p d) (HMul.hMul q e) → And (Eq p q) (Eq d e) :=
   _
 
+theorem _private.MoebiusHaar.0.RHResearch.MoebiusHaar.details.match_1.eq_1.{u_1} (motive : Nat → Sort u_1)
+  (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : (forall (k : Nat), motive (Nat.succ k))) :
+  Eq (RHResearch.MoebiusHaar.details.match_1 motive (OfNat.ofNat 0) h_1 h_2) (h_1 Unit.unit) :=
+  _
+
+theorem _private.MoebiusHaar.0.RHResearch.MoebiusHaar.details.match_1.eq_2.{u_1} (motive : Nat → Sort u_1) (k : Nat)
+  (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : (forall (n : Nat), motive (Nat.succ n))) :
+  Eq (RHResearch.MoebiusHaar.details.match_1 motive (Nat.succ k) h_1 h_2) (h_2 k) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

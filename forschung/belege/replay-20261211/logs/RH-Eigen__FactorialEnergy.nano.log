@@ -54,6 +54,23 @@ theorem RHResearch.FactorialKernel.majorant_integral :
       (OfNat.ofNat 4)) :=
   _
 
+theorem _private.FactorialEnergy.0.RHResearch.FactorialKernel.majorant_integrable :
+  MeasureTheory.IntegrableOn
+    (fun (t : Real) =>
+    HMul.hMul (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      (Real.exp (Neg.neg t))) (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem _private.FactorialEnergy.0.RHResearch.FactorialKernel.weightIntegrable (p : Nat) :
+  MeasureTheory.IntegrableOn (fun (t : Real) => HMul.hMul (HPow.hPow t p) (Real.exp (Neg.neg t)))
+    (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem _private.FactorialEnergy.0.RHResearch.FactorialKernel.weightLimit (p : Nat) :
+  Filter.Tendsto (fun (t : Real) => HMul.hMul (HPow.hPow t p) (Real.exp (Neg.neg t))) Filter.atTop
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

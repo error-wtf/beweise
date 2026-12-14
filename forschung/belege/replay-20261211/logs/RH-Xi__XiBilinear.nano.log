@@ -1,0 +1,115 @@
+theorem RHPhaseParity.P_abs_bound :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → (forall (t : Real),
+  LE.le (abs (RHPhaseParity.P x t)) (RHPhaseParity.P x (OfNat.ofNat 0))) :=
+  _
+
+theorem RHPhaseParity.P_fubini (x t : Real) :
+  Eq (RHPhaseParity.P x t)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (v : Real) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (w : Real) => RHPhaseParity.signedWeight x t (Prod.mk v w)))) :=
+  _
+
+theorem RHPhaseParity.P_fubini_swap (x t : Real) :
+  Eq (RHPhaseParity.P x t)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (w : Real) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (v : Real) => RHPhaseParity.signedWeight x t (Prod.mk v w)))) :=
+  _
+
+theorem RHPhaseParity.P_signed (x t : Real) :
+  Eq (RHPhaseParity.P x t)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (p : Prod Real Real) => RHPhaseParity.signedWeight x t p)) :=
+  _
+
+theorem RHPhaseParity.P_total (x : Real) :
+  Eq (RHPhaseParity.P x (OfNat.ofNat 0))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (p : Prod Real Real) => RHPhaseParity.W x p)) :=
+  _
+
+theorem RHPhaseParity.W._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RHPhaseParity.W.eq_1 (x : Real) (p : Prod Real Real) :
+  Eq (RHPhaseParity.W x p)
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (Prod.fst p) (Prod.snd p)))
+          (Real.sinh (HMul.hMul x (HAdd.hAdd (Prod.fst p) (Prod.snd p))))) (RHPhaseParity.k (Prod.fst p)))
+      (RHPhaseParity.k (Prod.snd p))) :=
+  _
+
+theorem RHPhaseParity.W_int (x : Real) :
+  MeasureTheory.Integrable (RHPhaseParity.W x) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem RHPhaseParity.W_nonneg :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → (forall (p : Prod Real Real),
+  LE.le (OfNat.ofNat 0) (RHPhaseParity.W x p)) :=
+  _
+
+theorem RHPhaseParity.pair_int (n m : Nat) (x t : Real) :
+  MeasureTheory.Integrable (RHPhaseParity.pair n m x t) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem RHPhaseParity.pair_real (n m : Nat) (x t : Real) (p : Prod Real Real) :
+  Eq (RHPhaseParity.pair n m x t p)
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul
+          (HMul.hMul (HMul.hMul (HPow.hPow (Prod.fst p) n) (HPow.hPow (Prod.snd p) m))
+            (Real.exp (HMul.hMul x (HAdd.hAdd (Prod.fst p) (Prod.snd p)))))
+          (Real.cos (HMul.hMul t (HSub.hSub (Prod.fst p) (Prod.snd p))))) (RHPhaseParity.k (Prod.fst p)))
+      (RHPhaseParity.k (Prod.snd p))) :=
+  _
+
+theorem RHPhaseParity.pair_rep (n m : Nat) (x t : Real) :
+  Eq
+    (Complex.re
+      (HMul.hMul
+        (iteratedDeriv n RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I)))
+        (iteratedDeriv m RHPhaseParity.X
+          (DFunLike.coe (starRingEnd Complex)
+            (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))))
+    (HMul.hMul (OfNat.ofNat 4)
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (p : Prod Real Real) => RHPhaseParity.pair n m x t p))) :=
+  _
+
+theorem RHPhaseParity.pair_sum (x t : Real) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (p : Prod Real Real) =>
+      HAdd.hAdd (RHPhaseParity.pair (OfNat.ofNat 1) (OfNat.ofNat 0) x t)
+        (RHPhaseParity.pair (OfNat.ofNat 0) (OfNat.ofNat 1) x t) p))
+    (HDiv.hDiv (RHPhaseParity.P x t) (OfNat.ofNat 2)) :=
+  _
+
+theorem RHPhaseParity.signedWeight.eq_1 (x t : Real) (p : Prod Real Real) :
+  Eq (RHPhaseParity.signedWeight x t p)
+    (HMul.hMul (RHPhaseParity.W x p) (Real.cos (HMul.hMul t (HSub.hSub (Prod.fst p) (Prod.snd p))))) :=
+  _
+
+theorem RHPhaseParity.signed_eq (x t : Real) :
+  Eq (RHPhaseParity.signedWeight x t)
+    (HSub.hSub
+      (HAdd.hAdd (RHPhaseParity.pair (OfNat.ofNat 1) (OfNat.ofNat 0) x t)
+        (RHPhaseParity.pair (OfNat.ofNat 0) (OfNat.ofNat 1) x t))
+      (HAdd.hAdd (RHPhaseParity.pair (OfNat.ofNat 1) (OfNat.ofNat 0) (Neg.neg x) t)
+        (RHPhaseParity.pair (OfNat.ofNat 0) (OfNat.ofNat 1) (Neg.neg x) t))) :=
+  _
+
+theorem RHPhaseParity.signed_int (x t : Real) :
+  MeasureTheory.Integrable (RHPhaseParity.signedWeight x t) MeasureTheory.MeasureSpace.volume :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

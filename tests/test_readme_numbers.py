@@ -36,7 +36,7 @@ class ReadmeNumbers(unittest.TestCase):
     def test_replay_zahlen(self):
         z=self.quittung['zahlen']
         self.assertEqual(self.zahl(r'(\d+) geprüfte Lean-Module in (\d+) Gruppen'),(z['module'],z['gruppen']))
-        self.assertEqual(self.zahl(r'(\d+) diagnostizierte Theoreme, davon (\d+) öffentliche zusätzlich mit Nanoda'),(z['theoreme'],z['nanoda']))
+        self.assertEqual(self.zahl(r'(\d+) diagnostizierte Theoreme, (?:alle |davon )(\d+)(?: öffentliche zusätzlich)? mit Nanoda'),(z['theoreme'],z['nanoda']))
 
     def test_modulliste_und_rollen(self):
         status=Counter(r['status'] for r in self.quittung['module'])

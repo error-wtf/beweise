@@ -33,6 +33,15 @@ AUDIT_THM SszItem9.betaOf._proof_2 : (HAdd.hAdd.{0, 0, 0} 1 1).AtLeastTwo
 AUDIT_AXIOMS [propext]
 AUDIT_THM SszItem9.beta_p0_eq_5_half : Eq.{1} (SszItem9.betaOf 0) (5 / 2)
 AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.deriv_inv_sq_of_solution : ∀ (M : ℝ),
+  Ne.{1} M 0 →
+    ∀ {Ξ : ℝ → ℝ} {r : ℝ},
+      Ne.{1} r 0 →
+        LT.lt.{0} 0 (HAdd.hAdd.{0, 0, 0} 1 (Ξ r)) →
+          SszItem9.sszt_eq 3 M Ξ r →
+            HasDerivAt.{0, 0} (fun s => HPow.hPow.{0, 0, 0} (Inv.inv.{0} (HAdd.hAdd.{0, 0, 0} 1 (Ξ s))) 2)
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 M) (HPow.hPow.{0, 0, 0} r 2)) r
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
 AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_2 : ∀ {α : Type u_2} [inst : Zero.{u_2} α]
   [inst_1 : OfNat.{u_2} α 3] [NeZero.{u_2} 3], Eq.{1} (Eq.{u_2 + 1} 3 0) False
 AUDIT_AXIOMS [propext]
@@ -51,6 +60,15 @@ AUDIT_THM SszItem9.decoupling_slope : ∀ (b : ℝ),
   Eq.{1} (deriv.{0, 0} (fun x => Real.exp (HMul.hMul.{0, 0, 0} b (HPow.hPow.{0, 0, 0} x 2))) 0) 0
 AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
 AUDIT_THM SszItem9.beta_p3_eq_1 : Eq.{1} (SszItem9.betaOf 3) 1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM SszItem9.sol_p3_unique : ∀ (M : ℝ),
+  Ne.{1} M 0 →
+    ∀ {Ξ₁ Ξ₂ : ℝ → ℝ},
+      (∀ (r : ℝ), LT.lt.{0} 0 r → SszItem9.sszt_eq 3 M Ξ₁ r) →
+        (∀ (r : ℝ), LT.lt.{0} 0 r → SszItem9.sszt_eq 3 M Ξ₂ r) →
+          (∀ (r : ℝ), LT.lt.{0} 0 r → LT.lt.{0} 0 (HAdd.hAdd.{0, 0, 0} 1 (Ξ₁ r))) →
+            (∀ (r : ℝ), LT.lt.{0} 0 r → LT.lt.{0} 0 (HAdd.hAdd.{0, 0, 0} 1 (Ξ₂ r))) →
+              (∃ r₀, LT.lt.{0} 0 r₀ ∧ Eq.{1} (Ξ₁ r₀) (Ξ₂ r₀)) → ∀ (r : ℝ), LT.lt.{0} 0 r → Eq.{1} (Ξ₁ r) (Ξ₂ r)
 AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
 AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_1 : ∀ {α : Type u_2} [inst : Zero.{u_2} α]
   [inst_1 : OfNat.{u_2} α 2] [NeZero.{u_2} 2], Eq.{1} (Eq.{u_2 + 1} 2 0) False
@@ -72,4 +90,4 @@ AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
 AUDIT_THM SszItem9.sol_p3_satisfies_quarter_mass._simp_1_6 : ∀ {G₀ : Type u_3} [inst : GroupWithZero.{u_3} G₀] {a : G₀}
   (n : ℤ), Ne.{u_3 + 1} a 0 → Eq.{1} (Eq.{u_3 + 1} (HPow.hPow.{u_3, 0, u_3} a n) 0) False
 AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
-AUDIT_END 21
+AUDIT_END 23

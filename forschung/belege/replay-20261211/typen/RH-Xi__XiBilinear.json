@@ -1,0 +1,144 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_abs_bound",
+  "type": "∀ {x : ℝ}, 0 ≤ x → ∀ (t : ℝ), |RHPhaseParity.P x t| ≤ RHPhaseParity.P x 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_fubini",
+  "type": "∀ (x t : ℝ), RHPhaseParity.P x t = ∫ (v : ℝ) (w : ℝ), RHPhaseParity.signedWeight x t (v, w)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_fubini_swap",
+  "type": "∀ (x t : ℝ), RHPhaseParity.P x t = ∫ (w : ℝ) (v : ℝ), RHPhaseParity.signedWeight x t (v, w)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_signed",
+  "type": "∀ (x t : ℝ), RHPhaseParity.P x t = ∫ (p : ℝ × ℝ), RHPhaseParity.signedWeight x t p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_total",
+  "type": "∀ (x : ℝ), RHPhaseParity.P x 0 = ∫ (p : ℝ × ℝ), RHPhaseParity.W x p"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHPhaseParity.W._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.W.eq_1",
+  "type": "∀ (x : ℝ) (p : ℝ × ℝ),\n  RHPhaseParity.W x p = 2 * (p.1 + p.2) * Real.sinh (x * (p.1 + p.2)) * RHPhaseParity.k p.1 * RHPhaseParity.k p.2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.W_int",
+  "type": "∀ (x : ℝ), MeasureTheory.Integrable (RHPhaseParity.W x) MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.W_nonneg",
+  "type": "∀ {x : ℝ}, 0 ≤ x → ∀ (p : ℝ × ℝ), 0 ≤ RHPhaseParity.W x p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.pair_int",
+  "type": "∀ (n m : ℕ) (x t : ℝ), MeasureTheory.Integrable (RHPhaseParity.pair n m x t) MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.pair_real",
+  "type": "∀ (n m : ℕ) (x t : ℝ) (p : ℝ × ℝ),\n  RHPhaseParity.pair n m x t p =\n    p.1 ^ n * p.2 ^ m * Real.exp (x * (p.1 + p.2)) * Real.cos (t * (p.1 - p.2)) * RHPhaseParity.k p.1 *\n      RHPhaseParity.k p.2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.pair_rep",
+  "type": "∀ (n m : ℕ) (x t : ℝ),\n  (iteratedDeriv n RHPhaseParity.X (↑x + ↑t * Complex.I) *\n        iteratedDeriv m RHPhaseParity.X ((starRingEnd ℂ) (↑x + ↑t * Complex.I))).re =\n    4 * ∫ (p : ℝ × ℝ), RHPhaseParity.pair n m x t p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.pair_sum",
+  "type": "∀ (x t : ℝ), ∫ (p : ℝ × ℝ), (RHPhaseParity.pair 1 0 x t + RHPhaseParity.pair 0 1 x t) p = RHPhaseParity.P x t / 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.signedWeight.eq_1",
+  "type": "∀ (x t : ℝ) (p : ℝ × ℝ), RHPhaseParity.signedWeight x t p = RHPhaseParity.W x p * Real.cos (t * (p.1 - p.2))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.signed_eq",
+  "type": "∀ (x t : ℝ),\n  RHPhaseParity.signedWeight x t =\n    RHPhaseParity.pair 1 0 x t + RHPhaseParity.pair 0 1 x t -\n      (RHPhaseParity.pair 1 0 (-x) t + RHPhaseParity.pair 0 1 (-x) t)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.signed_int",
+  "type": "∀ (x t : ℝ), MeasureTheory.Integrable (RHPhaseParity.signedWeight x t) MeasureTheory.volume"
+ }
+]

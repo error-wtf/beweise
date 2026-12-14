@@ -24,6 +24,32 @@ theorem SSZCanonicalRegularity.stitch_eq_canonical :
     SSZCanonicalModel.xi :=
   _
 
+theorem _private.SSZCanonicalRegularity.0.SSZCanonicalRegularity.h01 :
+  LT.lt SSZCanonicalModel.x0 SSZCanonicalModel.x1 :=
+  _
+
+theorem _private.SSZCanonicalRegularity.0.SSZCanonicalRegularity.paste_c :
+  forall {a : Real} {f g : Real → Real} {s : Set Real},
+  Eq (f a) (g a) → ContinuousOn f s → ContinuousOn g s → ContinuousOn (RegularityGlue.paste a f g) s :=
+  _
+
+theorem _private.SSZCanonicalRegularity.0.SSZCanonicalRegularity.stitch_d :
+  forall {f g h fp gp hp : Real → Real},
+  Eq (f SSZCanonicalModel.x0) (g SSZCanonicalModel.x0) → Eq (g SSZCanonicalModel.x1) (h SSZCanonicalModel.x1) → Eq
+      (fp SSZCanonicalModel.x0) (gp SSZCanonicalModel.x0) →
+  Eq (gp SSZCanonicalModel.x1) (hp SSZCanonicalModel.x1) → (forall (x : Real),
+    GT.gt x (OfNat.ofNat 0) → HasDerivAt f (fp x) x) →
+  (forall (x : Real), GT.gt x (OfNat.ofNat 0) → HasDerivAt g (gp x) x) → (forall (x : Real),
+    GT.gt x (OfNat.ofNat 0) → HasDerivAt h (hp x) x) →
+  (forall (x : Real),
+  LT.lt (OfNat.ofNat 0) x → HasDerivAt (SSZCanonicalRegularity.stitch f g h)
+    (SSZCanonicalRegularity.stitch fp gp hp x) x) :=
+  _
+
+theorem _private.SSZCanonicalRegularity.0.SSZCanonicalRegularity.stitch_d._simp_1_1 :
+  Eq (LT.lt SSZCanonicalModel.x0 SSZCanonicalModel.x1) True :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

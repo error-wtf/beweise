@@ -1,0 +1,128 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.X_band",
+  "type": "∀ {x t : ℝ}, |x| ≤ 1 / 2 → |t| ≤ 649 / 100 → 1 / 40000 < (RHPhaseParity.X (↑x + ↑t * Complex.I)).re"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.X_real_lower",
+  "type": "∀ {x : ℝ},\n  |x| ≤ 1 / 2 →\n    ∀ (t : ℝ), 1 / 2 - (1 / 8 + t ^ 2 / 2) * (Real.pi / 6 - 1 / 2) ≤ (RHPhaseParity.X (↑x + ↑t * Complex.I)).re"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.X_real_moments",
+  "type": "(RHPhaseParity.X (↑(1 / 2) + ↑0 * Complex.I)).re = 1 / 2 ∧\n  (RHPhaseParity.X (↑(3 / 2) + ↑0 * Complex.I)).re = Real.pi / 6"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.cosh_cos_lower",
+  "type": "∀ {x : ℝ},\n  |x| ≤ 1 / 2 →\n    ∀ (t v : ℝ),\n      Real.cosh (1 / 2 * v) - (1 / 8 + t ^ 2 / 2) * (Real.cosh (3 / 2 * v) - Real.cosh (1 / 2 * v)) ≤\n        Real.cosh (x * v) * Real.cos (t * v)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.cosh_gap",
+  "type": "∀ (u : ℝ), Real.cosh (3 * u) - Real.cosh u = 4 * Real.cosh u * Real.sinh u ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.cosh_gap_horizontal",
+  "type": "∀ (u : ℝ), Real.cosh u - 1 ≤ (Real.cosh (3 * u) - Real.cosh u) / 8"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.cosh_gap_vertical",
+  "type": "∀ (v : ℝ), Real.cosh (v / 2) * v ^ 2 ≤ Real.cosh (3 * (v / 2)) - Real.cosh (v / 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.cosh_re",
+  "type": "∀ (x t v : ℝ), (Complex.cosh ((↑x + ↑t * Complex.I) * ↑v)).re = Real.cosh (x * v) * Real.cos (t * v)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.realTerm.eq_1",
+  "type": "∀ (x t v : ℝ), RHPhaseParity.realTerm x t v = RHPhaseParity.thetaWeight v * (Real.cosh (x * v) * Real.cos (t * v))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.real_rep",
+  "type": "∀ (x t : ℝ),\n  MeasureTheory.IntegrableOn (RHPhaseParity.realTerm x t) (Set.Ioi 0) MeasureTheory.volume ∧\n    (RHPhaseParity.X (↑x + ↑t * Complex.I)).re = ∫ (v : ℝ) in Set.Ioi 0, RHPhaseParity.realTerm x t v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.rh_iff_high",
+  "type": "RiemannHypothesis ↔ ∀ (s : ℂ), 1 / 2 < s.re → s.re < 1 → 649 / 100 < s.im → RHPhaseParity.xi s ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.rh_of_P_high",
+  "type": "(∀ (x t : ℝ), 0 < x → x < 1 / 2 → 649 / 100 < t → 0 ≤ RHPhaseParity.P x t) → RiemannHypothesis"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.xi_band",
+  "type": "∀ {s : ℂ}, 0 ≤ s.re → s.re ≤ 1 → |s.im| ≤ 649 / 100 → 1 / 40000 < (RHPhaseParity.xi s).re"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.zeta_zero_height",
+  "type": "∀ {s : ℂ}, riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → 649 / 100 < |s.im|"
+ }
+]

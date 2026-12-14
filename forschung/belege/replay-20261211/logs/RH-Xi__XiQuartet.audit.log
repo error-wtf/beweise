@@ -1,0 +1,17 @@
+MV_ROW {"axioms":["propext"],"name":"RHPhaseParity.quartet_roots._simp_1_2","type":"∀ {G : Type u_3} [inst : AddGroup G] {a b : G}, (a - b = 0) = (a = b)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_neg","type":"∀ (a b : ℝ) (z : ℂ), RHPhaseParity.quartet a b (-z) = RHPhaseParity.quartet a b z"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_real_pos","type":"∀ (a : ℝ) {b : ℝ}, 0 < b → ∀ (x : ℝ), 0 < (RHPhaseParity.quartet a b ↑x).re"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet.eq_1","type":"∀ (a b : ℝ) (z : ℂ), RHPhaseParity.quartet a b z = ((z - ↑a) ^ 2 + ↑b ^ 2) * ((z + ↑a) ^ 2 + ↑b ^ 2)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_roots","type":"∀ (a b : ℝ) (z : ℂ),\n  RHPhaseParity.quartet a b z = 0 ↔\n    z = ↑a + ↑b * Complex.I ∨ z = ↑a - ↑b * Complex.I ∨ z = -↑a + ↑b * Complex.I ∨ z = -↑a - ↑b * Complex.I"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_entire","type":"∀ (a b : ℝ), Differentiable ℂ (RHPhaseParity.quartet a b)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_factor","type":"∀ (a b : ℝ) (z : ℂ),\n  RHPhaseParity.quartet a b z =\n    (z - (↑a + ↑b * Complex.I)) * (z - (↑a - ↑b * Complex.I)) * (z - (-↑a + ↑b * Complex.I)) *\n      (z - (-↑a - ↑b * Complex.I))"}
+MV_ROW {"axioms":["propext"],"name":"RHPhaseParity.quartet_roots._simp_1_3","type":"∀ {a b c : Prop}, ((a ∨ b) ∨ c) = (a ∨ b ∨ c)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_conj","type":"∀ (a b : ℝ) (z : ℂ), RHPhaseParity.quartet a b ((starRingEnd ℂ) z) = (starRingEnd ℂ) (RHPhaseParity.quartet a b z)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_off_axis","type":"∀ {a : ℝ}, 0 < a → ∀ (b : ℝ), ∃ z, RHPhaseParity.quartet a b z = 0 ∧ 0 < z.re"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_imag_pos","type":"∀ {a b : ℝ}, 0 < a → 0 < b → ∀ (t : ℝ), 0 < (RHPhaseParity.quartet a b (↑t * Complex.I)).re"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_imag_axis","type":"∀ (a b t : ℝ), RHPhaseParity.quartet a b (↑t * Complex.I) = ↑((a ^ 2 + b ^ 2 - t ^ 2) ^ 2 + (2 * a * t) ^ 2)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_real_coeffs","type":"∀ (a b : ℝ) (z : ℂ), RHPhaseParity.quartet a b z = z ^ 4 + ↑(2 * (b ^ 2 - a ^ 2)) * z ^ 2 + ↑((a ^ 2 + b ^ 2) ^ 2)"}
+MV_ROW {"axioms":["propext"],"name":"RHPhaseParity.quartet_roots._simp_1_1","type":"∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a b : M₀}, (a * b = 0) = (a = 0 ∨ b = 0)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_gate_fails","type":"(deriv (RHPhaseParity.quartet 1 1) (1 / 2 + Complex.I) *\n      (starRingEnd ℂ) (RHPhaseParity.quartet 1 1 (1 / 2 + Complex.I))).re <\n  0"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.quartet_real_axis","type":"∀ (a b x : ℝ), RHPhaseParity.quartet a b ↑x = ↑(((x - a) ^ 2 + b ^ 2) * ((x + a) ^ 2 + b ^ 2))"}
+MV_END 16

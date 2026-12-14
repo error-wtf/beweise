@@ -38,7 +38,7 @@ class VerificationReportTests(unittest.TestCase):
         self.assertEqual({r['status'] for r in gezaehlt}, {'STRENG_NANODA'})
         self.assertEqual(sum(r['theoreme'] for r in gezaehlt), z['theoreme'])
         self.assertEqual(sum(r['nanoda'] for r in gezaehlt), z['nanoda'])
-        self.assertEqual(sum(r['theoreme'] - r['privat'] for r in gezaehlt), z['nanoda'])      # öffentliche Sätze sind die Nanoda-Läufe
+        self.assertEqual(sum(r['theoreme'] for r in gezaehlt), z['nanoda'])                     # auch private Sätze werden mit Nanoda geprüft
         typ = [r for r in zeilen if 'typen_sha256' in r and r['status'].startswith('STRENG')]
         for r in typ:
             r.setdefault('nanoda', 0)                     # Basiszeilen haben keinen Nanoda-Lauf und kein Feld
@@ -46,13 +46,12 @@ class VerificationReportTests(unittest.TestCase):
         self.assertEqual(len(n['saetze']), sum(r['theoreme'] for r in typ))
         self.assertEqual(n['zahlen']['nanoda_laut_quittung'], sum(r['nanoda'] for r in typ))
         self.assertEqual(n['zahlen']['privat_laut_quittung'], sum(r['privat'] for r in typ))
-        basis = [r for r in typ if r['status'] == 'STRENG_DIAGNOSE']
         nano = [r for r in typ if r['status'] != 'STRENG_DIAGNOSE']
-        self.assertEqual(a['NICHT_GEPRUEFT'], sum(r['theoreme'] for r in basis))                 # Basis: diagnosepflichtig, ohne Nanoda
-        self.assertEqual(a['NANODA_OK'], sum(r['theoreme'] for r in nano if r['nanoda'] >= r['theoreme']))
-        self.assertEqual(a['NANODA_MODUL_TEILGEPRUEFT'], sum(r['theoreme'] for r in nano if r['nanoda'] < r['theoreme']))
-        self.assertEqual(sum(r['nanoda'] + r['privat'] for r in nano), sum(r['theoreme'] for r in nano))
-        self.assertEqual(set(a), {'NANODA_OK', 'NANODA_MODUL_TEILGEPRUEFT', 'NICHT_GEPRUEFT'})
+        self.assertEqual(a['NICHT_GEPRUEFT'], 0)                                                  # auch Basis- und Privatsätze werden mit Nanoda geprüft
+        self.assertEqual(a['NANODA_OK'], sum(r['theoreme'] for r in typ))
+        self.assertEqual(a['NANODA_MODUL_TEILGEPRUEFT'], 0)
+        self.assertEqual(sum(r['nanoda'] for r in nano), sum(r['theoreme'] for r in nano))
+        self.assertEqual(set(a), {'NANODA_OK'})
 
     def test_corrected_implementation_is_separate(self):
         # Der historische Stand (M0) und die Korrekturfassung (M1) werden getrennt geführt: Jedes in ANALYTISCHE_ZIELE.json mit

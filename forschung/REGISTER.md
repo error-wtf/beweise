@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-13T20:39:28Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (4556 Theoreme, davon 2387 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 4365 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (1741 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-14T02:33:29Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5188 Theoreme, davon 2761 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5188 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2111 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
 
-**37 Gruppen, 340 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**38 Gruppen, 381 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -38,13 +38,13 @@ Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-13T20:39:28Z, Lean 4.35.0-rc4. Jedes
 | Forschung | `Mathverify.SpectralDiagnostics` | `forschung/mathverify-korrektur/Mathverify/SpectralDiagnostics.lean` | 6 (6) | 6 | 0 | `32b6b7c76741ccd4cf1bcccf901db463f308def413f59e5f92c28d6eba65dd51` |
 | Forschung | `Mathverify.SszFinal` | `projekte/mathverify/Mathverify/SszFinal.lean` | 30 (9) | 30 | 9 | `fc3b5b9c9c53395441762a3102357958f788b3fc254a529c1c4471630b21caec` |
 | Forschung | `Mathverify.SszFinal2` | `projekte/mathverify/Mathverify/SszFinal2.lean` | 6 (6) | 6 | 5 | `26336c4d93909015119e1e6e1dab2848460983ff5c1bd6a08fc4c0a6bc0e7dd5` |
-| Forschung | `Mathverify.SszItem9Unterbestimmung` | `forschung/mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean` | 21 (10) | 21 | 5 | `9d2e1a13b060df2c0adabe8cbef3716ea4e63bb6b15e9f7968dd79d6b65a964d` |
+| Forschung | `Mathverify.SszItem9Unterbestimmung` | `forschung/mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean` | 23 (12) | 23 | 7 | `a58d4655fc84af97035e1c08d20e12d7e81f87ad2117e733e3dbb8f6cc2872c7` |
 | Forschung | `Mathverify.SszP0Isotropic` | `projekte/mathverify/Mathverify/SszP0Isotropic.lean` | 13 (13) | 13 | 13 | `06f3a7597d70f8b255f1aaadf1d958f64c2e9b582dc2733571fc3b5a48a22c94` |
 | Forschung | `Mathverify.SszP0Metrics` | `projekte/mathverify/Mathverify/SszP0Metrics.lean` | 13 (13) | 13 | 12 | `caaa11910d6bacdaa7f8c39dcea47ff614539e0fe53f0f852622a5cc30e9b4a8` |
 | Forschung | `Mathverify.Sylvester3x3` | `forschung/mathverify-korrektur/Mathverify/Sylvester3x3.lean` | 14 (4) | 14 | 0 | `6b4092c640cf45c0d3ac88fc779016fb1d20130793d861ef5a5b91ff45b3f155` |
 | Forschung | `Mathverify.VolterraCore` | `projekte/mathverify/Mathverify/VolterraCore.lean` | 4 (2) | 4 | 2 | `0d46fc464dace585a0fb9cecf738acc0f24a91edeb537e025772d90ce5980fa8` |
-| Basis (Abhängigkeit oder Kontrolle) | `Main` | `projekte/mathverify/Main.lean` | 0 (0) | – | 0 | `e06b5777dbbb8238be5470326f73812ae70ee02b61df38a68bd18daf4c6c9ffe` |
-| Basis (Abhängigkeit oder Kontrolle) | `Mathverify` | `projekte/mathverify/Mathverify.lean` | 0 (0) | – | 0 | `92f4a20b1d9dce098d3c8221ff2ec57ed3f5b3327136055c4dde940b30246222` |
+| Basis (Abhängigkeit oder Kontrolle) | `Main` | `projekte/mathverify/Main.lean` | 0 (0) | 0 | 0 | `e06b5777dbbb8238be5470326f73812ae70ee02b61df38a68bd18daf4c6c9ffe` |
+| Basis (Abhängigkeit oder Kontrolle) | `Mathverify` | `projekte/mathverify/Mathverify.lean` | 0 (0) | 0 | 0 | `92f4a20b1d9dce098d3c8221ff2ec57ed3f5b3327136055c4dde940b30246222` |
 | Tor (offen) | `Mathverify.GoalTest` | `projekte/mathverify/Mathverify/GoalTest.lean` | – | – | 0 | `126570b6297ca55593a83749ed8bc143b3836ee919eb4ddc64df2fa172ee41dc` |
 
 Korrekturen und Ausnahmen:
@@ -54,7 +54,7 @@ Korrekturen und Ausnahmen:
 - **Beweis** `Mathverify.LyapunovEntries`: Referenz `have _hJ := hJ` auf die im Beweis unbenutzte Hypothese.
 - **Sonde** `Mathverify.Probe`: `#check (Complex.conj)` gibt es in dieser Mathlib-Fassung nicht mehr; die Sonde prüft jetzt `star` bei `open scoped ComplexConjugate` (die Notation `conj` ist `star`).
 - **Deklaration** `Mathverify.SpectralDiagnostics`: `neff_two_mode_bound`: der Binder `_hr` heißt `hr` (alpha-äquivalent). In `ipr_lower_bound` stehen Referenzen auf die Hypothesen `ha`, `hb`, `hr`.
-- **Aussage** `Mathverify.SszItem9Unterbestimmung`: Der Entwurf behauptete `sol_p3_satisfies` (Gleichung mit `M`); die Aussage ist falsch und ihr "Beweis" war ein `sorry`. `sol_p3` trug den Exponenten `^ (1/2)` ohne Typangabe, also Natürliche-Division `1 / 2 = 0`. Jetzt: Exponent `^ ((1 : ℝ) / 2)`; die Kandidatenfunktion löst die Gleichung mit der Viertel-Masse (`sol_p3_satisfies_quarter_mass`), und die ursprüngliche Behauptung ist widerlegt (`sol_p3_original_claim_is_false`, Gegenbeispiel `M = 1`, `C = -5`, `r = 1`). Die drei Kernsätze (1)–(3) sind unverändert. `sol_p3_initial` trägt denselben Exponenten und bezieht sich jetzt auf die korrigierte Funktion.
+- **Aussage** `Mathverify.SszItem9Unterbestimmung`: Der Entwurf behauptete `sol_p3_satisfies` (Gleichung mit `M`); die Aussage ist falsch und ihr "Beweis" war ein `sorry`. `sol_p3` trug den Exponenten `^ (1/2)` ohne Typangabe, also Natürliche-Division `1 / 2 = 0`. Jetzt: Exponent `^ ((1 : ℝ) / 2)`; die Kandidatenfunktion löst die Gleichung mit der Viertel-Masse (`sol_p3_satisfies_quarter_mass`), und die ursprüngliche Behauptung ist widerlegt (`sol_p3_original_claim_is_false`, Gegenbeispiel `M = 1`, `C = -5`, `r = 1`). Die drei Kernsätze (1)–(3) sind unverändert. `sol_p3_initial` trägt denselben Exponenten und bezieht sich jetzt auf die korrigierte Funktion. Zusätzlich sind die transformierte Ableitung und die bedingte globale Eindeutigkeit bei M ≠ 0 bewiesen. Für positive Masse ist der globale Lösungsraum leer. Die Module Gradient, GradientRand, GradientSprung und GradientPotenz beweisen die Existenz auf dem maximalen Intervall und klären die Regularitätsvoraussetzung.
 - **Beweis** `Mathverify.Sylvester3x3`: `push_neg` → `push Not`.
 - **Tor (offen)** `Mathverify.GoalTest` (Modul `Mathverify.GoalTest`): Negativkontrolle des Projekts: `huir_sorry_test : 1 = 2 := by sorry` muss scheitern. Wird die Datei grün, wäre `1 = 2` bewiesen; der Lauf bricht dann ab.
 
@@ -119,13 +119,13 @@ Korrekturen und Ausnahmen:
 |---|---|---|---:|---:|---:|---|
 | Forschung | `EulerTransfer` | `forschung/riemann/prim-inversion/EulerTransfer.lean` | 2 (2) | 2 | 2 | `9d82fb844eeb9a96739cf067763a11e3bfe2d3585743a8658e045cb95158d4ea` |
 | Forschung | `Exclusion` | `forschung/riemann/prim-inversion/Exclusion.lean` | 5 (4) | 5 | 4 | `bf67d8baa2b0f5b4f24db731efa1c8e9cb3302f4655f651ad9e33337fac877af` |
-| Forschung | `GcdRearrange` | `forschung/riemann/prim-inversion/GcdRearrange.lean` | 14 (10) | 12 | 7 | `60dd45d0ef4aab5471b643b2882290c6494a50b887cfee880fc7835bcd57da17` |
+| Forschung | `GcdRearrange` | `forschung/riemann/prim-inversion/GcdRearrange.lean` | 14 (10) | 14 | 7 | `60dd45d0ef4aab5471b643b2882290c6494a50b887cfee880fc7835bcd57da17` |
 | Forschung | `GcdSplit` | `forschung/riemann/prim-inversion/GcdSplit.lean` | 4 (4) | 4 | 4 | `734dcfdd7fad702ae614e3561120fd4ebc9debbcb063932477fabcd2f6aae56a` |
 | Forschung | `MuMuCoefficients` | `forschung/riemann/prim-inversion/MuMuCoefficients.lean` | 7 (7) | 7 | 7 | `d3a99d407470b1e4adf4cc21721ef96987fb17da747357d226acac7c876a78b7` |
 | Forschung | `Multilinear` | `forschung/riemann/prim-inversion/Multilinear.lean` | 2 (2) | 2 | 2 | `a6c9681af55079f4ca4383393b8921c4bcd770e70752392d72c759ffc79dbca6` |
 | Forschung | `ParityIndicator` | `forschung/riemann/prim-inversion/ParityIndicator.lean` | 7 (5) | 7 | 5 | `3ca95745b44f2264a874f53b3ec88f524a665982fbf4644d58df218c1d3b4e32` |
-| Forschung | `PrimeCoefficient` | `forschung/riemann/prim-inversion/PrimeCoefficient.lean` | 10 (4) | 4 | 2 | `9c06df861254b27ea3e1263205a8fbbf78c0f129d99da4fde9f5da347bf29e1a` |
-| Forschung | `Rectangle` | `forschung/riemann/prim-inversion/Rectangle.lean` | 5 (3) | 2 | 2 | `4683c452c503c371f656ef8e0fea828dd27059e186d9b7a289cf8ef9af6c739d` |
+| Forschung | `PrimeCoefficient` | `forschung/riemann/prim-inversion/PrimeCoefficient.lean` | 10 (4) | 10 | 2 | `9c06df861254b27ea3e1263205a8fbbf78c0f129d99da4fde9f5da347bf29e1a` |
+| Forschung | `Rectangle` | `forschung/riemann/prim-inversion/Rectangle.lean` | 5 (3) | 5 | 2 | `4683c452c503c371f656ef8e0fea828dd27059e186d9b7a289cf8ef9af6c739d` |
 | Forschung | `ResidualFactor` | `forschung/riemann/prim-inversion/ResidualFactor.lean` | 51 (17) | 51 | 10 | `ace3206db37e2ee3387d5a59c9e789b684071ea98544bac1ab6564a8a438ac45` |
 | Forschung | `SquarefreeSupport` | `forschung/riemann/prim-inversion/SquarefreeSupport.lean` | 15 (5) | 15 | 5 | `46cc27361f0d3d597cf2baa7518f47007d62a2fca1df771ae92f7a58d3e4487b` |
 | Forschung | `Transport` | `forschung/riemann/prim-inversion/Transport.lean` | 2 (1) | 2 | 1 | `fec91aad5bc3edbd8bd5a487538522164f5a52e9efca2231637dc3f565dee7dd` |
@@ -145,32 +145,32 @@ Korrekturen und Ausnahmen:
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
 | Forschung | `ArithmeticFrequencyCore` | `eigen/riemann/replay/src/ArithmeticFrequencyCore.lean` | 2 (2) | 2 | 2 | `294dbd4f7a20b5b1e094713c94e8450bcd249c918e0dc8a5d96b61392bd641f0` |
-| Forschung | `CausalVolterra` | `eigen/riemann/replay/src/CausalVolterra.lean` | 26 (13) | 9 | 5 | `fd32a0e3e233b0b4cf3892c8b0585030d08866a67d38bed9a3ee69aca7888528` |
+| Forschung | `CausalVolterra` | `eigen/riemann/replay/src/CausalVolterra.lean` | 26 (13) | 26 | 5 | `fd32a0e3e233b0b4cf3892c8b0585030d08866a67d38bed9a3ee69aca7888528` |
 | Forschung | `ConditionalConsumer` | `eigen/riemann/replay/src/ConditionalConsumer.lean` | 12 (3) | 12 | 3 | `712cca85bad06728bd127bd51b37d2cefa91c5226fd3059546a2936ce7b1103d` |
 | Forschung | `Envelope` | `eigen/riemann/replay/src/Envelope.lean` | 7 (3) | 7 | 3 | `5a3bf4d97196d94af98e6a16952edb5a3ba32a52837e04ee555ca6e547844248` |
-| Forschung | `FactorialEnergy` | `eigen/riemann/replay/src/FactorialEnergy.lean` | 8 (8) | 5 | 5 | `c00cde4efb673c18f8af0a6ebd72b10da5faab686d7dc95c34db0de0844ae3c1` |
-| Forschung | `FactorialKernel` | `eigen/riemann/replay/src/FactorialKernel.lean` | 10 (8) | 8 | 5 | `b12994e60db8d0b2246514ebf76700597b91fe1e8cf53b2219793547ec499323` |
-| Forschung | `FactorialReciprocal` | `eigen/riemann/replay/src/FactorialReciprocal.lean` | 19 (8) | 18 | 8 | `c9195042ee4f5c0c2b2684ced329c95aff9c676e369698785f5e3eb38ebf21e3` |
+| Forschung | `FactorialEnergy` | `eigen/riemann/replay/src/FactorialEnergy.lean` | 8 (8) | 8 | 5 | `c00cde4efb673c18f8af0a6ebd72b10da5faab686d7dc95c34db0de0844ae3c1` |
+| Forschung | `FactorialKernel` | `eigen/riemann/replay/src/FactorialKernel.lean` | 10 (8) | 10 | 5 | `b12994e60db8d0b2246514ebf76700597b91fe1e8cf53b2219793547ec499323` |
+| Forschung | `FactorialReciprocal` | `eigen/riemann/replay/src/FactorialReciprocal.lean` | 19 (8) | 19 | 8 | `c9195042ee4f5c0c2b2684ced329c95aff9c676e369698785f5e3eb38ebf21e3` |
 | Forschung | `FourierLaguerreCutoff` | `eigen/riemann/replay/src/FourierLaguerreCutoff.lean` | 3 (2) | 3 | 2 | `5fe516f8d3447fdbc4562bc5f7bba690d5d7ffe397c7c596494ce9c94fe9a641` |
-| Forschung | `FourierLaguerreEnergy` | `eigen/riemann/replay/src/FourierLaguerreEnergy.lean` | 19 (7) | 17 | 5 | `9b6f39101f0a1203e292a72150e9ca2220bd1c5a8011631d22662dceaa7fb791` |
-| Forschung | `FrequencySelective` | `eigen/riemann/replay/src/FrequencySelective.lean` | 25 (12) | 19 | 10 | `1de89c0b23ae3ca77e957818e8d2c0d2041bb6a4d49910be68540294c937ed86` |
+| Forschung | `FourierLaguerreEnergy` | `eigen/riemann/replay/src/FourierLaguerreEnergy.lean` | 19 (7) | 19 | 5 | `9b6f39101f0a1203e292a72150e9ca2220bd1c5a8011631d22662dceaa7fb791` |
+| Forschung | `FrequencySelective` | `eigen/riemann/replay/src/FrequencySelective.lean` | 25 (12) | 25 | 10 | `1de89c0b23ae3ca77e957818e8d2c0d2041bb6a4d49910be68540294c937ed86` |
 | Forschung | `GreenOrientation` | `eigen/riemann/replay/src/GreenOrientation.lean` | 6 (6) | 6 | 6 | `cf8bc73fe8b69837b0aa009607c8d393e8df643420bcc200533b61c18fec5b4a` |
 | Forschung | `JumpDecay` | `eigen/riemann/replay/src/JumpDecay.lean` | 15 (4) | 15 | 4 | `ecd0e2b30c6ca83726f91f46b81af585760cb703c194915adcafea3e8c73e878` |
 | Forschung | `JumpLog` | `eigen/riemann/replay/src/JumpLog.lean` | 1 (1) | 1 | 1 | `0da58301e64871ff9ced7eba8479383dd6830d03ea7a20d4a6072cdba45401da` |
 | Forschung | `JumpMoment` | `eigen/riemann/replay/src/JumpMoment.lean` | 1 (1) | 1 | 1 | `14f3bef30b5f96c306262e49e3e1bad3ca9c17cc82ba339dede7f58c34ba57a5` |
 | Forschung | `JumpPrimes` | `eigen/riemann/replay/src/JumpPrimes.lean` | 4 (2) | 4 | 2 | `e87d9cc45246b00ffd3bea550543e23c8dd12997cf1808325d4898876dd1cd31` |
 | Forschung | `JumpTransport` | `eigen/riemann/replay/src/JumpTransport.lean` | 14 (4) | 14 | 4 | `f2ebe23e907ca4cf5aae9fd50fef5d8c67f797b0e06e787e2d417796b66df999` |
-| Forschung | `LaguerrePringsheimBridge` | `eigen/riemann/replay/src/LaguerrePringsheimBridge.lean` | 17 (11) | 16 | 10 | `c36714f2ec3875720d54aca5adac1968330a332fa8a71e6f3f1d013f799182ac` |
+| Forschung | `LaguerrePringsheimBridge` | `eigen/riemann/replay/src/LaguerrePringsheimBridge.lean` | 17 (11) | 17 | 10 | `c36714f2ec3875720d54aca5adac1968330a332fa8a71e6f3f1d013f799182ac` |
 | Forschung | `LocalArithmetic` | `eigen/riemann/replay/src/LocalArithmetic.lean` | 19 (5) | 19 | 5 | `0be48e002d980e824cb627ca59d0d9d3fb066f20e96931c2f4aa63cd697e614e` |
 | Forschung | `LocalDeclarationAudit` | `eigen/riemann/replay/src/LocalDeclarationAudit.lean` | 0 (0) | 0 | 0 | `be95fbf7eaa528467471b506ec34e08d4b7a80bd4614faaad2052a00e533853f` |
 | Forschung | `LocalHyperbola` | `eigen/riemann/replay/src/LocalHyperbola.lean` | 13 (2) | 13 | 2 | `21e3d6873a177411d0e3ecc3bfd96ff1530e9ee4ae2fd87f8936ac3d275fc750` |
 | Forschung | `LocalVolterra` | `eigen/riemann/replay/src/LocalVolterra.lean` | 3 (3) | 3 | 3 | `43a89ba27ab46e15a4ec6b8d45265e48ebb86468cfea47e0ace8d06275b93cb6` |
 | Forschung | `LogPole` | `eigen/riemann/replay/src/LogPole.lean` | 11 (2) | 11 | 2 | `c7129eb2b1735a2d319c34f8c55f1e71e6b7986bbbd695b1c554f93c0f1bfe05` |
-| Forschung | `MellinFull` | `eigen/riemann/replay/src/MellinFull.lean` | 13 (5) | 3 | 3 | `b0eecdc3b8ae56657c28f7505d8aa991109427c22680ef6c6b560be2f00decb1` |
+| Forschung | `MellinFull` | `eigen/riemann/replay/src/MellinFull.lean` | 13 (5) | 13 | 3 | `b0eecdc3b8ae56657c28f7505d8aa991109427c22680ef6c6b560be2f00decb1` |
 | Forschung | `MellinPrime` | `eigen/riemann/replay/src/MellinPrime.lean` | 9 (5) | 9 | 4 | `660373f6bca9f12d5aa7d55392b4c54e0d6d76001d8934cec61f3371a808a020` |
 | Forschung | `MellinRamp` | `eigen/riemann/replay/src/MellinRamp.lean` | 8 (1) | 8 | 1 | `eae0b350c0eef38250c42ebc92f342b7224be8f5329abd051d8208c361ced0f5` |
 | Forschung | `MoebiusBlockEnergy` | `eigen/riemann/replay/src/MoebiusBlockEnergy.lean` | 4 (2) | 4 | 2 | `98b05ed2afee3d52fbeab2a053b05d7b43bed682a6fe25c56db6b1b37dc5164b` |
-| Forschung | `MoebiusHaar` | `eigen/riemann/replay/src/MoebiusHaar.lean` | 48 (12) | 46 | 7 | `9c768ad39bd460eeac12871be9efa4845f5a7ecbe3c5ace85dfdb3b5e28da270` |
+| Forschung | `MoebiusHaar` | `eigen/riemann/replay/src/MoebiusHaar.lean` | 48 (12) | 48 | 7 | `9c768ad39bd460eeac12871be9efa4845f5a7ecbe3c5ace85dfdb3b5e28da270` |
 | Forschung | `PrimeCompensator` | `eigen/riemann/replay/src/PrimeCompensator.lean` | 30 (9) | 30 | 6 | `c8ede0008b9304ee9add90d308c3a0020714c7d8ee937ad370c877edf0a59148` |
 | Forschung | `PrimePowerRenewal` | `eigen/riemann/replay/src/PrimePowerRenewal.lean` | 4 (2) | 4 | 2 | `2dc103e86e1f00386010b9f11371dab30316dcac921217c3b19821c707bf03a2` |
 | Forschung | `RHContradictionCore` | `eigen/riemann/replay/src/RHContradictionCore.lean` | 2 (2) | 2 | 2 | `0749b678a4691d764ab98df99d211d5ac56a15fdf9ea43f9763e833eb5bcce73` |
@@ -178,20 +178,20 @@ Korrekturen und Ausnahmen:
 | Forschung | `RHXiSeam` | `eigen/riemann/replay/src/RHXiSeam.lean` | 3 (2) | 3 | 2 | `db2f43b616a0171ad7507bb2f41eb1d0fec34cb1839ff712d70b43174c948863` |
 | Forschung | `RiemannChallenge` | `eigen/riemann/replay/src/RiemannChallenge.lean` | 3 (0) | 3 | 0 | `511879a65bf1def202373611b949dec273a0c41569e18a607cd82fa5e9f08ef4` |
 | Forschung | `RiemannChallengeAdapter` | `eigen/riemann/replay/src/RiemannChallengeAdapter.lean` | 3 (2) | 3 | 0 | `96d669f6b2ae8df90946059811d9381bb2fd4d0e819053146c0ef0c87fc51644` |
-| Forschung | `RiemannReduction` | `eigen/riemann/replay/src/RiemannReduction.lean` | 2 (2) | 1 | 0 | `b80d09c21cb980940e6a47e602c76006a1f853d057fe5b2af57645f5cc772883` |
-| Forschung | `RiemannXiKernel` | `eigen/riemann/replay/src/RiemannXiKernel.lean` | 9 (7) | 8 | 6 | `250fee58bf13c11edd7607580b94f16d01d1b04de5e98a896f1862b8349d6661` |
-| Forschung | `ThetaEndpoints` | `eigen/riemann/replay/src/ThetaEndpoints.lean` | 9 (7) | 4 | 0 | `7d6d80b8ee281c68f2c2b320747e16a75a1ff75af9c845c22c0fc656248cb1fd` |
-| Forschung | `ThetaJacobiInversion` | `eigen/riemann/replay/src/ThetaJacobiInversion.lean` | 9 (5) | 7 | 5 | `d47b50e5ead48e2f906eb64da11558f9822661ecc02a8d265938c9ed521c08eb` |
+| Forschung | `RiemannReduction` | `eigen/riemann/replay/src/RiemannReduction.lean` | 2 (2) | 2 | 0 | `b80d09c21cb980940e6a47e602c76006a1f853d057fe5b2af57645f5cc772883` |
+| Forschung | `RiemannXiKernel` | `eigen/riemann/replay/src/RiemannXiKernel.lean` | 9 (7) | 9 | 6 | `250fee58bf13c11edd7607580b94f16d01d1b04de5e98a896f1862b8349d6661` |
+| Forschung | `ThetaEndpoints` | `eigen/riemann/replay/src/ThetaEndpoints.lean` | 9 (7) | 9 | 0 | `7d6d80b8ee281c68f2c2b320747e16a75a1ff75af9c845c22c0fc656248cb1fd` |
+| Forschung | `ThetaJacobiInversion` | `eigen/riemann/replay/src/ThetaJacobiInversion.lean` | 9 (5) | 9 | 5 | `d47b50e5ead48e2f906eb64da11558f9822661ecc02a8d265938c9ed521c08eb` |
 | Forschung | `ThetaMellinBand` | `eigen/riemann/replay/src/ThetaMellinBand.lean` | 2 (2) | 2 | 0 | `38efc1ed8c1732bfbe35fbf9bccd6c039be2c1b33afa25b72eb9965c973cf07e` |
-| Forschung | `ThetaMellinConvergence` | `eigen/riemann/replay/src/ThetaMellinConvergence.lean` | 5 (5) | 4 | 0 | `bb9129722dbf1efd947e7ff57b188abcfd6835ce54ccd562988b531f26c9df81` |
-| Forschung | `ThetaMellinExchange` | `eigen/riemann/replay/src/ThetaMellinExchange.lean` | 12 (5) | 10 | 4 | `db8e274caab7ac3f9e8862836c864a1435770152d2804da19d2eac0fc151d17a` |
-| Forschung | `ThetaMellinExplicitBand` | `eigen/riemann/replay/src/ThetaMellinExplicitBand.lean` | 21 (12) | 5 | 0 | `a01e1270b80e86430f23f391209e5b44b03175282eda559542077fce81243a48` |
+| Forschung | `ThetaMellinConvergence` | `eigen/riemann/replay/src/ThetaMellinConvergence.lean` | 5 (5) | 5 | 0 | `bb9129722dbf1efd947e7ff57b188abcfd6835ce54ccd562988b531f26c9df81` |
+| Forschung | `ThetaMellinExchange` | `eigen/riemann/replay/src/ThetaMellinExchange.lean` | 12 (5) | 12 | 4 | `db8e274caab7ac3f9e8862836c864a1435770152d2804da19d2eac0fc151d17a` |
+| Forschung | `ThetaMellinExplicitBand` | `eigen/riemann/replay/src/ThetaMellinExplicitBand.lean` | 21 (12) | 21 | 0 | `a01e1270b80e86430f23f391209e5b44b03175282eda559542077fce81243a48` |
 | Forschung | `ThetaMellinHeight` | `eigen/riemann/replay/src/ThetaMellinHeight.lean` | 4 (4) | 4 | 0 | `745bf2206659ae9572619c531151d1c064c7df282bf5d0c8e0ceb54a34eb9a20` |
-| Forschung | `ThetaMellinRealAxis` | `eigen/riemann/replay/src/ThetaMellinRealAxis.lean` | 5 (5) | 3 | 0 | `cfc76260fd0f4a503debeefcf386fb0321130e1925bd9243c89e58f047981fe9` |
+| Forschung | `ThetaMellinRealAxis` | `eigen/riemann/replay/src/ThetaMellinRealAxis.lean` | 5 (5) | 5 | 0 | `cfc76260fd0f4a503debeefcf386fb0321130e1925bd9243c89e58f047981fe9` |
 | Forschung | `ThetaMellinReduction` | `eigen/riemann/replay/src/ThetaMellinReduction.lean` | 2 (2) | 2 | 0 | `4b9f50418a65d7ba859f4c24196f88964046cf6a869871eb86617d6ab9d3b179` |
 | Forschung | `ThetaMellinXi` | `eigen/riemann/replay/src/ThetaMellinXi.lean` | 3 (3) | 3 | 0 | `384f9ec43b0a08895e20a6c79a43f670391eda8df9e80684f84ca1b5e6f58592` |
-| Forschung | `ThetaModeMellin` | `eigen/riemann/replay/src/ThetaModeMellin.lean` | 22 (4) | 5 | 0 | `1e3bd39eebbe4f74c2c6209339b5a838ced65fdb67fe1f8a1be8c20d8dd3d063` |
-| Forschung | `ThetaSeriesDifferentiation` | `eigen/riemann/replay/src/ThetaSeriesDifferentiation.lean` | 27 (17) | 7 | 4 | `f65d0adbb8fe243db10b42871e47db03f9a440f15f9cf14f792b393ff61c45f5` |
+| Forschung | `ThetaModeMellin` | `eigen/riemann/replay/src/ThetaModeMellin.lean` | 22 (4) | 22 | 0 | `1e3bd39eebbe4f74c2c6209339b5a838ced65fdb67fe1f8a1be8c20d8dd3d063` |
+| Forschung | `ThetaSeriesDifferentiation` | `eigen/riemann/replay/src/ThetaSeriesDifferentiation.lean` | 27 (17) | 27 | 4 | `f65d0adbb8fe243db10b42871e47db03f9a440f15f9cf14f792b393ff61c45f5` |
 | Forschung | `ThetaSeriesMellin` | `eigen/riemann/replay/src/ThetaSeriesMellin.lean` | 5 (2) | 5 | 2 | `7a2e22130ab97bfb9e105ef2ebba9fc11613807ab24f700fe76051189f21547f` |
 | Forschung | `ThetaXiContinuation` | `eigen/riemann/replay/src/ThetaXiContinuation.lean` | 12 (8) | 12 | 6 | `0b557d7a2042bc4e2782d8ca7dc470e706eb07c9201ea647dbca15c638242b7c` |
 | Forschung | `ThetaZetaMellin` | `eigen/riemann/replay/src/ThetaZetaMellin.lean` | 5 (5) | 5 | 4 | `8168f2b213a5253bf0881ff3efa42f74d97001cf31387ced50c13ddd27179f04` |
@@ -202,12 +202,26 @@ Korrekturen und Ausnahmen:
 
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
-| Forschung | `VolterraSourceControl` | `eigen/riemann/lean-bridge/VolterraSourceControl.lean` | 14 (11) | 10 | 6 | `a3e2955ba88bfbfae7cb4a876f49f480f26dd05898014731ccc24ac3492f6749` |
+| Forschung | `VolterraSourceControl` | `eigen/riemann/lean-bridge/VolterraSourceControl.lean` | 14 (11) | 14 | 6 | `a3e2955ba88bfbfae7cb4a876f49f480f26dd05898014731ccc24ac3492f6749` |
 | Forschung | `VolterraSourceMatching` | `eigen/riemann/lean-bridge/VolterraSourceMatching.lean` | 1 (1) | 1 | 1 | `6f920e97566627f2e7c298eefe20078aa3f7e39c7f566ce52220d213c46769c0` |
 | Vorlage (Original einer korrigierten Fassung) | `LyapunovEntries` | `eigen/riemann/lean-bridge/LyapunovEntries.lean` | – | – | 0 | `ea9373918c1a26d896ffe4cad3abc83c4c1d1256499d28cd997de4c42d4f5497` |
 
 Korrekturen und Ausnahmen:
 - **Vorlage (Original einer korrigierten Fassung)** `LyapunovEntries` (Modul `LyapunovEntries`): Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/LyapunovEntries.lean` (Herkunftsliste, SHA-256 des Originals ea9373918c1a…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.
+
+## RH-Xi – RH – zentrierte Xi-Funktion, analytische Reduktionen und explizite Schranken
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `XiBand` | `forschung/riemann/xi/XiBand.lean` | 14 (13) | 14 | 13 | `c251ef5cff7c4b1dfe72618e9349e6d78336f927bbb86cfe93875c01a07a2ffc` |
+| Forschung | `XiBilinear` | `forschung/riemann/xi/XiBilinear.lean` | 16 (13) | 16 | 13 | `f09f62b7698fe195148a8c14303e539a5b113cf0b07d9a7115fa5dd17e793c21` |
+| Forschung | `XiCenter` | `forschung/riemann/xi/XiCenter.lean` | 19 (15) | 19 | 15 | `7909977b9fd69522e0efec9d7b412c5c112f28887e485b21bb8756813215a939` |
+| Forschung | `XiCosh` | `forschung/riemann/xi/XiCosh.lean` | 9 (8) | 9 | 8 | `04d8f18ebb767faee3f84a143d8f04954cfba036355d013399d04bca5f831e4b` |
+| Forschung | `XiFold` | `forschung/riemann/xi/XiFold.lean` | 10 (9) | 10 | 9 | `222d3d9b4531c6bd888b6863859bf31b6f7b186d33068095d41d1d1272330d6a` |
+| Forschung | `XiKernel` | `forschung/riemann/xi/XiKernel.lean` | 17 (12) | 17 | 12 | `8e57ec21945e9730f0ccecd165801417e2ba8b2580a10e07247f10bd58e17f33` |
+| Forschung | `XiPhase` | `forschung/riemann/xi/XiPhase.lean` | 13 (11) | 13 | 11 | `504484e0c0bbc3bd7565c2b1e2be3ae7c78a677e8b3764df6ce604d0d3af23a6` |
+| Forschung | `XiQuartet` | `forschung/riemann/xi/XiQuartet.lean` | 16 (12) | 16 | 12 | `79dac0f660b2bdccadb9694f708f7f051e10b18195fb998fb16120e542b91825` |
+| Forschung | `XiTransverse` | `forschung/riemann/xi/XiTransverse.lean` | 13 (12) | 13 | 12 | `f277cbac0a5752cd0a787454992041415576721b51073ab8169e32c3add6cb58` |
 
 ## SSZ-AbnahmeNegativ – SSZ-Bezug: Abnahme- und Negativtests des Axiom-Polizei-Systems (Audit-Namensraum)
 
@@ -236,7 +250,7 @@ Korrekturen und Ausnahmen:
 
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
-| Forschung | `ClosureEvaluatorSoundness` | `eigen/ssz/ergaenzungen/abschluss/309415bfd2d1/ClosureEvaluatorSoundness.lean` | 26 (7) | 20 | 7 | `309415bfd2d1aa28a5b5d3e7973cf51029a3011e4307ae0f5083dffce0dc4c7f` |
+| Forschung | `ClosureEvaluatorSoundness` | `eigen/ssz/ergaenzungen/abschluss/309415bfd2d1/ClosureEvaluatorSoundness.lean` | 26 (7) | 26 | 7 | `309415bfd2d1aa28a5b5d3e7973cf51029a3011e4307ae0f5083dffce0dc4c7f` |
 | Forschung | `ClosureEvidence` | `eigen/ssz/ergaenzungen/abschluss/497d7a3da03d/ClosureEvidence.lean` | 6 (3) | 6 | 3 | `497d7a3da03d9e78711730fe24c91693c2d02bff7ab0b983f6dc588b9baf8dd0` |
 | Forschung | `RecursiveOperatorClosure` | `eigen/ssz/ergaenzungen/abschluss/84764591a798/RecursiveOperatorClosure.lean` | 19 (12) | 19 | 0 | `84764591a798790271a013eb8e791b5729f8121915f3cd74b48727da99de9cb3` |
 | Fassung (streng geprüft unter Hilfsname) | `fassungen.f8702c2c14213.ClosureEvidence` | `eigen/ssz/ergaenzungen/abschluss/8702c2c14213/ClosureEvidence.lean` | 8 (4) | 8 | 4 | `8702c2c142137ee08be8828d79955676bdb8dac0f6c9cfd644fa635c90ef41b9` |
@@ -262,11 +276,12 @@ Korrekturen und Ausnahmen:
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
 | Forschung | `Audit` | `forschung/ssz/carmen-core/Audit.lean` | 0 (0) | 0 | 0 (213 fremd) | `5e58afa733291071a183e7459135a4e64db6a18c652ab3d0b81fe01509244363` |
-| Forschung | `CarmenCore` | `forschung/ssz/carmen-core/CarmenCore.lean` | 0 (0) | 0 | 0 | `bde820e3f199598952c94696529534e5bb78fbb8993f745c50008029dc60248d` |
+| Forschung | `CarmenCore` | `forschung/ssz/carmen-core/CarmenCore.lean` | 0 (0) | 0 | 0 | `97ceec1f2c729318f156b87cdc23323f03679427ff5630e66e5f262bc3f25362` |
 | Forschung | `CarmenCore.Clock` | `forschung/ssz/carmen-core/CarmenCore/Clock.lean` | 35 (16) | 35 | 0 | `e575fda41eb7fb33bb215e016c9c5f4e349f07b9452a9ab73dc1ed970d6e20d9` |
 | Forschung | `CarmenCore.Factorization` | `forschung/ssz/carmen-core/CarmenCore/Factorization.lean` | 8 (7) | 8 | 0 | `fe62dc81590f7e213a315f57281a81f4e0a5689d4f54b2b696bcdc03aa140b19` |
 | Forschung | `CarmenCore.Frequency` | `forschung/ssz/carmen-core/CarmenCore/Frequency.lean` | 35 (14) | 35 | 0 | `bac9caf33104ee8bab0d69870a505f0020367ef72895fc3aa520708242d8bea3` |
 | Forschung | `CarmenCore.MomentTransport` | `forschung/ssz/carmen-core/CarmenCore/MomentTransport.lean` | 45 (26) | 45 | 0 | `a282e71d5451a84bfc6846085ef1411a89e80882caee1829e56acb50666cdd2f` |
+| Forschung | `CarmenCore.OriginalCorrections` | `forschung/ssz/carmen-core/CarmenCore/OriginalCorrections.lean` | 5 (5) | 5 | 5 | `b7c553d1bf4c3bbed462de48633882e55560ab01697dd927513729018111c9d1` |
 | Forschung | `CarmenCore.Phase` | `forschung/ssz/carmen-core/CarmenCore/Phase.lean` | 27 (20) | 27 | 0 | `9ef4741ed14dbed84e0a47bfae582708a46fd8b96ed32cd4a85d3310a9269dfb` |
 | Forschung | `CarmenCore.PhaseGeometry` | `forschung/ssz/carmen-core/CarmenCore/PhaseGeometry.lean` | 25 (18) | 25 | 0 | `83eed8a0d67150d822d4b3db595ff949dc506d04b9e1f7d82c6976d3dc6bfe15` |
 | Forschung | `CarmenCore.PhysicalLimits` | `forschung/ssz/carmen-core/CarmenCore/PhysicalLimits.lean` | 30 (14) | 30 | 0 | `4dc70d75ec203715726a3280d180b92691550cbfb2e92b1e597e098a799fc592` |
@@ -274,9 +289,11 @@ Korrekturen und Ausnahmen:
 | Forschung | `CarmenCore.RelativePhase` | `forschung/ssz/carmen-core/CarmenCore/RelativePhase.lean` | 48 (30) | 48 | 0 | `349a35b3c51af2341af7226fa90349b7f68f04b440760cf992960d148797aa9c` |
 | Forschung | `CarmenCore.Sagnac` | `forschung/ssz/carmen-core/CarmenCore/Sagnac.lean` | 50 (8) | 50 | 0 | `9f5757eec95cbeea304edb5ea8adb972b4b8d3aeb60fdcefa8a8fe8eed1ab5f8` |
 | Forschung | `CarmenCore.SpiralRelativity` | `forschung/ssz/carmen-core/CarmenCore/SpiralRelativity.lean` | 32 (15) | 32 | 0 | `e36f92bcb289f2017d38d66bdf57f8759dc5c8ec9cac69801277f451fe90c271` |
+| Forschung | `CarmenCore.SpiralRepair` | `forschung/ssz/carmen-core/CarmenCore/SpiralRepair.lean` | 18 (10) | 18 | 10 | `28ad660b2023600cda842c443957a75864ebcbe980f44d546e441b51437d03f3` |
 | Forschung | `CarmenCore.Traversal` | `forschung/ssz/carmen-core/CarmenCore/Traversal.lean` | 50 (13) | 50 | 0 | `614d69bfd4465ea2ed22d7c659eabbdb40478d777d6897e114ca1e00ed265a16` |
 
 Korrekturen und Ausnahmen:
+- **Deklaration** `CarmenCore`: Das Sammelmodul importiert zusätzlich die Winkelkorrekturen und die zwei expliziten Spiralmodelle. Die Vorlage ist unverändert erhalten. Die drei mathematischen Varianten werden gemeinsam in DreiSpiralen verglichen.
 - **Beweis** `CarmenCore.Clock`: Nur Beweisinternes: nicht erreichbare `<;> ring`-Schritte, `<;>`-Ketten als Sequenzen, Referenzen auf unbenutzte Hypothesen, veraltete Lemma-Namen (`push_neg` → `push Not`, `if_neg` → `ite_eq_right`, `div_div_eq_div_mul` → `div_div`), zwei neu geführte Beweise (`chart_ratio_composition`, `chart_eta_derivative`), korrigierte Skalierung in `linear_combination` (`sagnac_proper_sum`).
 - **Beweis** `CarmenCore.Factorization`: Nur Beweisinternes: nicht erreichbare `<;> ring`-Schritte, `<;>`-Ketten als Sequenzen, Referenzen auf unbenutzte Hypothesen, veraltete Lemma-Namen (`push_neg` → `push Not`, `if_neg` → `ite_eq_right`, `div_div_eq_div_mul` → `div_div`), zwei neu geführte Beweise (`chart_ratio_composition`, `chart_eta_derivative`), korrigierte Skalierung in `linear_combination` (`sagnac_proper_sum`).
 - **Beweis** `CarmenCore.Frequency`: Nur Beweisinternes: nicht erreichbare `<;> ring`-Schritte, `<;>`-Ketten als Sequenzen, Referenzen auf unbenutzte Hypothesen, veraltete Lemma-Namen (`push_neg` → `push Not`, `if_neg` → `ite_eq_right`, `div_div_eq_div_mul` → `div_div`), zwei neu geführte Beweise (`chart_ratio_composition`, `chart_eta_derivative`), korrigierte Skalierung in `linear_combination` (`sagnac_proper_sum`).
@@ -298,12 +315,12 @@ Korrekturen und Ausnahmen:
 | Forschung | `AxiomsCheck` | `eigen/ssz-verwandt/abschluss-und-kondition/5f104154dc6f/AxiomsCheck.lean` | 0 (0) | 0 | 0 (12 fremd) | `5f104154dc6fc298d332ac038ec02b404e52cc68241a9ced9b1922159d987780` |
 | Forschung | `CheckConditioning` | `eigen/ssz-verwandt/abschluss-und-kondition/601119ceaf10/CheckConditioning.lean` | 0 (0) | 0 | 0 (2 fremd) | `601119ceaf1020a23c2eb12150d9806a2a46dfa0205fbd7583b3f77cd1d4571b` |
 | Forschung | `CheckSegmentedEnergyExact` | `eigen/ssz-verwandt/segmentenergie/f26b08a2970e/CheckSegmentedEnergyExact.lean` | 0 (0) | 0 | 0 (3 fremd) | `f26b08a2970e2a7054166bdd4d0bd610757789a04ad81735d2594f4c07e0e289` |
-| Forschung | `ClosureReference` | `eigen/ssz-verwandt/abschluss-und-kondition/6c8dc8aa32f6/ClosureReference.lean` | 14 (4) | 12 | 1 | `6c8dc8aa32f6773902b0e9d986d02c97f99ce3d0e75e37aefa2ffe49b3873d99` |
+| Forschung | `ClosureReference` | `eigen/ssz-verwandt/abschluss-und-kondition/6c8dc8aa32f6/ClosureReference.lean` | 14 (4) | 14 | 1 | `6c8dc8aa32f6773902b0e9d986d02c97f99ce3d0e75e37aefa2ffe49b3873d99` |
 | Forschung | `DiscreteLaplacianExact` | `eigen/ssz-verwandt/spektral-und-gitter/ffe7067a3a1f/DiscreteLaplacianExact.lean` | 61 (31) | 61 | 28 | `ffe7067a3a1fdf91d4df0f1e6ec6cc9641593555c5115e4fc0abde10e97838b2` |
 | Forschung | `GraphParity` | `eigen/ssz-verwandt/abschluss-und-kondition/7c97ccf12681/GraphParity.lean` | 0 (0) | 0 | 0 | `7c97ccf12681d2ffea98648b989298844297a4c7053aaa1d2d09ea10609e7416` |
 | Forschung | `SegmentedEnergyExact` | `eigen/ssz-verwandt/segmentenergie/d3e89976f10f/SegmentedEnergyExact.lean` | 17 (3) | 17 | 0 | `d3e89976f10f649294ffb6b65eab5faeb433e5f31e0735f6708c77ed4a08a64b` |
 | Tor (offen) | `ClosureEvaluatorSoundness.red` | `eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb/ClosureEvaluatorSoundness.red.lean` | – | – | 0 | `4a046a89dadb1fe933b73ac9d9e004e0e2536220fa9f277246f587dc2e47ab2b` |
-| Fassung (streng geprüft unter Hilfsname) | `RadialCoverCertificate` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-Einzelbezug/RadialCoverCertificate.lean` | 12 (6) | 9 | 0 | `3e60e5936d10a8e21304ded99133ed7b9364886a1d66e8993beb93275737951b` |
+| Fassung (streng geprüft unter Hilfsname) | `RadialCoverCertificate` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-Einzelbezug/RadialCoverCertificate.lean` | 12 (6) | 12 | 0 | `3e60e5936d10a8e21304ded99133ed7b9364886a1d66e8993beb93275737951b` |
 
 Korrekturen und Ausnahmen:
 - **Aussage** `RadialCoverCertificate`: Der Entwurf war nicht kompilierbar und enthielt eine falsche Aussage. Berichtigt: (1) `hstep` in `intervalAspect` und `radialLower` war ill-typisiert (`x i` mit `i : Fin m`, aber `x : Fin (m + 1) → ℝ`) – jetzt über `Fin.castSucc`; (2) beide Sätze bekommen die Hypothese `hδ : 0 ≤ δ`; ohne sie ist `intervalAspect` falsch (m = 0 verlangt `0 ≤ −1`); (3) der Schluss von `liftToSphere` lautete `b - L * |‖w‖ - α|` und ist `b - L * |‖w‖ - 1|` (Gegenbeispiel mit E = ℝ, q x = 2 - |x|, α = 2, β = 3, L = 1, b = 1, w = 3 kernelgeprüft); (4) der nicht geschlossene Kommentar ist geschlossen; (5) ein privates Hilfslemma `grid_first_le_aux` ist hinzugekommen. Die im Kopf der Vorlage versprochenen, aber fehlenden Deklarationen (`lowerOfCompat`, `directionOnly`) und `#print axioms`-Zeilen sind nicht ergänzt; die Fassung erhebt darauf keinen Anspruch. Die Beweise sind neu.
@@ -386,6 +403,7 @@ Korrekturen und Ausnahmen:
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
 | Forschung | `korrektur.M1Abschneiden` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Abschneiden.lean` | 5 (4) | 5 | 4 | `9e5b8be89aa5ed2703c1fed15eba8ba7ba3ad948616d949ea15212375635f12d` |
+| Forschung | `korrektur.M1Aussenmasse` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Aussenmasse.lean` | 1 (1) | 1 | 1 | `fae9a63b18a15084c43296208605c4257c85e9b9d81807422bf50e09c654f915` |
 | Forschung | `korrektur.M1Bindung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Bindung.lean` | 22 (8) | 22 | 8 | `9596441fd8dc2f8e5fb851a3f233496e3713aa241944d2aa45d16854d67c1e99` |
 | Forschung | `korrektur.M1Defekt` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Defekt.lean` | 15 (5) | 15 | 5 | `9e6ce0321c79a0b8529dab5c1e81cc465f6ccbb6fb260e77b8cba7a5c07429c5` |
 | Forschung | `korrektur.M1Dichte` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Dichte.lean` | 3 (3) | 3 | 3 | `95ce6ce876712c521a8d6d158e984926b17cab41277f1436d0541b8d484e2010` |
@@ -393,11 +411,16 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Entfernung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Entfernung.lean` | 4 (3) | 4 | 3 | `b1d93593431bfa029f138db6e0775c535bee99670d7168792884d2772a73501b` |
 | Forschung | `korrektur.M1Faltung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Faltung.lean` | 10 (7) | 10 | 7 | `c62d3b2dc95c3bcddac368b9a307e8b335ea3cb6610e953200a770b36cadc700` |
 | Forschung | `korrektur.M1FeldSobolev` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FeldSobolev.lean` | 6 (6) | 6 | 6 | `2e1b9f57c32992482b0172f13831203555502b7fd311acebb3c33a800df3bbca` |
+| Forschung | `korrektur.M1Felddifferenz` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Felddifferenz.lean` | 11 (4) | 11 | 4 | `972e6c3f16af5a831998be99bd8475f9a4348afc1f274421873ed8e4777158a8` |
 | Forschung | `korrektur.M1Feldnorm` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Feldnorm.lean` | 11 (3) | 11 | 3 | `f56c4382bc2928ebba0afbec2f9fc71fa7a627211eddc73774fad240135d6435` |
 | Forschung | `korrektur.M1Feldring` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Feldring.lean` | 5 (3) | 5 | 3 | `419c3dc9007d9aee2f338a929336d4f551ad92f00f0388b29c25988292a8ccbd` |
+| Forschung | `korrektur.M1Feldschluss` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Feldschluss.lean` | 3 (3) | 3 | 3 | `e3c86c3f9b5533e61e7e55c80f096bd42387ca6c3478eb6735b1b49af91a3227` |
+| Forschung | `korrektur.M1Fensterabschaetzung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Fensterabschaetzung.lean` | 9 (6) | 9 | 6 | `60cebece6e5630517a019408bae9bb4e2eb90f29dd0ebea8227d9d8f0bd37f16` |
 | Forschung | `korrektur.M1FreieGrenze` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FreieGrenze.lean` | 3 (3) | 3 | 3 | `d84522b64a5e22a3972357cb264d53205d3fc80fd56d71cc567b641ca8e5dd82` |
+| Forschung | `korrektur.M1GemeinsameTightness` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1GemeinsameTightness.lean` | 3 (3) | 3 | 3 | `077f13bfbe2ace30f1be287ac3e127bf425129bbd801ef56ad40b28cbc536520` |
 | Forschung | `korrektur.M1Gewinn` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Gewinn.lean` | 6 (4) | 6 | 4 | `93935038b5841c7baccbae341602b5609fcd17e1dd237164fce2af8c697edb18` |
 | Forschung | `korrektur.M1Grenze` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Grenze.lean` | 5 (3) | 5 | 3 | `6e9d23abe2cdd5a9119b359dc8fd058ff5956fbb2157b8cfda642793f9b6ad58` |
+| Forschung | `korrektur.M1Grenzintegral` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Grenzintegral.lean` | 3 (3) | 3 | 3 | `973cce8574816069441033ce50bb899c4e2667dc0e866bdbbaf986830ab13cc7` |
 | Forschung | `korrektur.M1Grund` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Grund.lean` | 51 (35) | 51 | 30 | `fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f` |
 | Forschung | `korrektur.M1H1` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1H1.lean` | 21 (13) | 21 | 13 | `1e4e33642d4f440736a758be61ba467d55af1b5b5d9205f04d8e4ce98b6a2b7a` |
 | Forschung | `korrektur.M1Homogen` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Homogen.lean` | 2 (1) | 2 | 1 | `ec4670e3a1b1bb4eed7b04f32c4172bd954468f6d79e85bec3b2209f8b2bf41b` |
@@ -405,11 +428,14 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Kette` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kette.lean` | 42 (33) | 42 | 33 | `0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c` |
 | Forschung | `korrektur.M1Kleinfeld` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kleinfeld.lean` | 2 (2) | 2 | 2 | `fc370a4ff4f096e09d0bcf850274a5f520d7179c0c1d755b053ae308d8d3e36f` |
 | Forschung | `korrektur.M1Kompaktheit` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kompaktheit.lean` | 11 (4) | 11 | 4 | `842a3a1ee978e08cc57ec4c57a2214dfbc860a5a0e513ddb1c539d9169b1f6d0` |
+| Forschung | `korrektur.M1Kompaktheitsreduktion` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kompaktheitsreduktion.lean` | 4 (4) | 4 | 4 | `42a67957951bb0649ec4de307e1f79daa4df68e5cfd92fa29c380c637ec09212` |
+| Forschung | `korrektur.M1Kugelmittel` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kugelmittel.lean` | 5 (4) | 5 | 4 | `3d98fe73d8ae69b2e8ae514240f09194b2531701bb4a3ff6df5426e1da49b2a5` |
 | Forschung | `korrektur.M1Ladungsteilung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ladungsteilung.lean` | 7 (7) | 7 | 7 | `522f341b05a20453c674381a7cce04b502b789bc60da0bc5ff15df19f2160bff` |
 | Forschung | `korrektur.M1LapseClip` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1LapseClip.lean` | 6 (3) | 6 | 3 | `4ffae86828051c2f1de57c4c3e8826c144e85a5e10f404d081efab8cfab6651a` |
 | Forschung | `korrektur.M1LapseKette` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1LapseKette.lean` | 9 (8) | 9 | 8 | `21c0f9ee9ae0b439045d3698b133bf67d504eb1cf30125d18cc14cee48ea1e01` |
 | Forschung | `korrektur.M1Maske` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Maske.lean` | 19 (3) | 19 | 3 | `03c8173ffd4cc718e4b37bc25365a2f486c1a7a48d72debc0f6c16c2ad26161e` |
 | Forschung | `korrektur.M1Maskenpaar` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Maskenpaar.lean` | 12 (5) | 12 | 5 | `7eacacbc4035d6e5ef55d23a46d44f9d0011ffe9ad6d8179a9aeb7c353ed7e8d` |
+| Forschung | `korrektur.M1Maskenvergleich` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Maskenvergleich.lean` | 9 (7) | 9 | 7 | `28e83c3bad65da14c082866e271998076194513719630f872756281ddb8dabad` |
 | Forschung | `korrektur.M1Materieskalierung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Materieskalierung.lean` | 18 (11) | 18 | 11 | `7916eb076ad06ab472bf8fbb0acecdcb1772e38ff8400cfc9674a196de87d496` |
 | Forschung | `korrektur.M1Mischterm` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Mischterm.lean` | 4 (2) | 4 | 2 | `58612108d559b949775f2c5958a40c74f588a908f53decfc0eb5b144a99118d9` |
 | Forschung | `korrektur.M1Moll` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Moll.lean` | 40 (27) | 40 | 27 | `aa189c9e553285f74a36e187943b457274386eb320f5349ea3984075aa1bfd00` |
@@ -417,20 +443,26 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1MorreyMixed` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1MorreyMixed.lean` | 160 (140) | 160 | 139 | `867d21d6040d7d1736c784c168cd4829e2024cee5d1c53cc8058bf7b3a1716a2` |
 | Forschung | `korrektur.M1MorreyMixedNichtVakuum` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1MorreyMixedNichtVakuum.lean` | 3 (1) | 3 | 1 | `5494ec9e2770df31dec05d5a480ad5210819bd7cb5106b237b800992e2fc4326` |
 | Forschung | `korrektur.M1Nichtdiffusion` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtdiffusion.lean` | 7 (5) | 7 | 5 | `9e5cf49b843702e99e8f19180468c7109b6dceaa23da389adcf5a3aa541d9035` |
-| Forschung | `korrektur.M1Nichtverschwunden` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtverschwunden.lean` | 2 (2) | 2 | 2 | `10efbae589693d59f27986fa2d0ae2ed53a4a6a89032e58de40c8d1b4797e6ed` |
+| Forschung | `korrektur.M1Nichtverschwinden` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtverschwinden.lean` | 2 (2) | 2 | 2 | `a393534178325dd5cb7e803b40bdb3e052d6c87e007bb31798bb147b6ebf13d8` |
+| Forschung | `korrektur.M1Nichtverschwunden` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtverschwunden.lean` | 2 (2) | 2 | 2 | `696b710428010faea964687dbec5a44d75dd5e036dc14b9a19b8920db475880f` |
+| Forschung | `korrektur.M1Niveaumenge` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Niveaumenge.lean` | 3 (3) | 3 | 3 | `6537bd86bf13f409c3f06dacea5bd145dbacffd2032d30080853f69f572f5547` |
 | Forschung | `korrektur.M1Potential` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Potential.lean` | 42 (27) | 42 | 27 | `28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5` |
+| Forschung | `korrektur.M1Radialmaske` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Radialmaske.lean` | 24 (11) | 24 | 11 | `4d51b00193e8d2e8a65de4ea30ab1ae3cc7188b01467935174cae8ed42ab88e3` |
 | Forschung | `korrektur.M1Restenergie` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restenergie.lean` | 14 (4) | 14 | 4 | `16778677158e956d424d55eb176b6d8993f998e788e8af73d7ebc1d7073303ba` |
 | Forschung | `korrektur.M1Restmasse` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restmasse.lean` | 4 (2) | 4 | 2 | `ad1a839164606c76f771cfb533407c023862bc3b3567071401c062f0accd3fa3` |
 | Forschung | `korrektur.M1Restschluss` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restschluss.lean` | 1 (1) | 1 | 1 | `ec46c9a5b0e832ea3afe5a1823c8127394c12c2ccee135906ffed865daa746c7` |
 | Forschung | `korrektur.M1Ring` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ring.lean` | 5 (4) | 5 | 4 | `848fc4db1fdaa001c4f48c2f86e6f186199dce0002b70bfaf31d556b9f866376` |
 | Forschung | `korrektur.M1Ringbreite` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringbreite.lean` | 13 (12) | 13 | 3 | `38ab3175076bf5c9514cf8a9a4e4b4c0119f04183e6d5681c6e473c699ecf7d1` |
+| Forschung | `korrektur.M1Ringdichotomie` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringdichotomie.lean` | 2 (2) | 2 | 2 | `3907d0e154e00472a67f9f5e2ae114f1b624a13b77b8a73b80f878a5a8cf5c9e` |
 | Forschung | `korrektur.M1Ringfolge` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringfolge.lean` | 1 (1) | 1 | 1 | `f8bc20f4b339cf7e083678e7d483a169dce0c15d0fe5228d82bb09dfcab36803` |
+| Forschung | `korrektur.M1Ringgeometrie` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringgeometrie.lean` | 6 (6) | 6 | 6 | `c8ebbe20c5b255cf32d5d569e71e7c2e1fdeed5a349a5cfa92084114c7c638b2` |
 | Forschung | `korrektur.M1Ringlokal` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringlokal.lean` | 3 (3) | 3 | 3 | `3a008e1c12a8ec4a3bc86186f9d8bf2dac63d6f787c4da864f8fda6201c5edc6` |
 | Forschung | `korrektur.M1Ringschluss` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringschluss.lean` | 8 (3) | 8 | 3 | `fdfddc46fa28c21eaeaefacba691213aa8219dea9da3214ca50ff94ffdedb8f6` |
 | Forschung | `korrektur.M1Ringwahl` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringwahl.lean` | 3 (1) | 3 | 1 | `ebfc840505ef000cae2067f132361e133866347590edf169f9242269e3376974` |
 | Forschung | `korrektur.M1Schnittkosten` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Schnittkosten.lean` | 10 (4) | 10 | 4 | `5a2af9f918f2e7b654bfa60d83b0cc3e8b67a438a63bd160bfa1bd7fcacf3e39` |
 | Forschung | `korrektur.M1SchwachVerschiebung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SchwachVerschiebung.lean` | 9 (9) | 9 | 9 | `2c62da2ceff0680c9dd66351008dacceb435836d08f0f3910fed0e24be629137` |
 | Forschung | `korrektur.M1Skalierung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Skalierung.lean` | 21 (12) | 21 | 11 | `4d1482a8630af8b5cf4d732e2919c241c620bae543b4fb06897fe5b55f092b80` |
+| Forschung | `korrektur.M1StrafferSchwanz` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1StrafferSchwanz.lean` | 3 (3) | 3 | 3 | `75321dad3b134ba7bb58a06bba688aae43929ee870d0fcdbf2398cfc2b18dd23` |
 | Forschung | `korrektur.M1Subadditivitaet` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Subadditivitaet.lean` | 5 (5) | 5 | 5 | `02e884e330b33ae62a01ecd453adc8d8a4e970dacadc90db4ecffe2607608ebb` |
 | Forschung | `korrektur.M1T02` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T02.lean` | 48 (17) | 48 | 17 | `2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a` |
 | Forschung | `korrektur.M1T06` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T06.lean` | 5 (3) | 5 | 3 | `7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b` |
@@ -438,6 +470,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Trennung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Trennung.lean` | 4 (3) | 4 | 3 | `e707b403281b581c0a0d18ca5ec2759d66fffa2049cc2693086952ea2823e15c` |
 | Forschung | `korrektur.M1Vergleich` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Vergleich.lean` | 7 (5) | 7 | 4 | `05af0c0c7235597df19346dc250855018d7749846f192c512c69d3b8a602d0cc` |
 | Forschung | `korrektur.M1Verschiebung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Verschiebung.lean` | 6 (6) | 6 | 6 | `0cd1dea1c2aca45072a97035bfdd22a7dfd414ae1fe22b3a44a99a196bea12e8` |
+| Forschung | `korrektur.M1Viertelokal` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Viertelokal.lean` | 4 (4) | 4 | 4 | `6f1800f3438756b154993a0993d0a11f88e7cf70ca8f8026c028a24c95231310` |
 | Forschung | `korrektur.M1Zulaessigkeit` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Zulaessigkeit.lean` | 6 (4) | 6 | 4 | `6ede13c114443670090da8c0e74e2c7c02320dbbf710b1f3837414b973688bb9` |
 | Forschung | `korrektur.SSZAnalyticTargets` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean` | 28 (0) | 28 | 0 | `93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05` |
 | Forschung | `korrektur.SSZClosureLogic` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZClosureLogic.lean` | 19 (10) | 19 | 10 | `1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e` |
@@ -499,16 +532,16 @@ Korrekturen und Ausnahmen:
 | Forschung | `CheckE067MasonAlgebra` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/CheckE067MasonAlgebra.lean` | 0 (0) | 0 | 0 (4 fremd) | `f2205587fb14c80ef09d791f8ce7b1b91d970fe307fbc618fd0482a90024ab90` |
 | Forschung | `CheckMasonCertificate` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/CheckMasonCertificate.lean` | 0 (0) | 0 | 0 (15 fremd) | `29ed1ae5a0e2b5a5f600d1039fc83abc8f3982faad3fc89234ea62beac9a0c29` |
 | Forschung | `CheckMasonNeumann` | `eigen/ssz/nachtraege/NACHTRAG_MASON_LOOP_NEUMANN/formal/CheckMasonNeumann.lean` | 0 (0) | 0 | 0 (2 fremd) | `67a3456f3850d78e93ad16a101fc3b3682b0b7c129e7e265fb3f5c43554773d0` |
-| Forschung | `CheckMasonResolventRefined` | `eigen/ssz/nachtraege/NACHTRAG_MASON_RESOLVENTE_V2/formal/CheckMasonResolventRefined.lean` | 2 (1) | 0 | 0 (7 fremd) | `74e0c61a887f9c0bbba3f5a4081dba3923ef4c54f13a86f02b61893905f12891` |
+| Forschung | `CheckMasonResolventRefined` | `eigen/ssz/nachtraege/NACHTRAG_MASON_RESOLVENTE_V2/formal/CheckMasonResolventRefined.lean` | 2 (1) | 2 | 0 (7 fremd) | `74e0c61a887f9c0bbba3f5a4081dba3923ef4c54f13a86f02b61893905f12891` |
 | Forschung | `ClaimSnapshot` | `eigen/ssz/nachtraege/NACHTRAG_MASON_GATE_V2/ClaimSnapshot.lean` | 0 (0) | 0 | 0 | `552aedba5d595418afb09b406cfe28d30c167591ae834b6cb6b3f9a526193c34` |
-| Forschung | `E067MasonAlgebra` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/E067MasonAlgebra.lean` | 14 (4) | 6 | 0 | `96fe7a29b3b049d941c88cc2a042ef743253a10111ec6e04c398152e820eb3d2` |
-| Forschung | `E067P5ActionBlock` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/E067P5ActionBlock.lean` | 12 (3) | 4 | 0 | `b7fe6e7ed8853495cdcf78565204363974c37e7479e9d5957efc617886e4184c` |
+| Forschung | `E067MasonAlgebra` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/E067MasonAlgebra.lean` | 14 (4) | 14 | 0 | `96fe7a29b3b049d941c88cc2a042ef743253a10111ec6e04c398152e820eb3d2` |
+| Forschung | `E067P5ActionBlock` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/E067P5ActionBlock.lean` | 12 (3) | 12 | 0 | `b7fe6e7ed8853495cdcf78565204363974c37e7479e9d5957efc617886e4184c` |
 | Forschung | `MasonFinite` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/MasonFinite.lean` | 3 (3) | 3 | 0 | `9a4c717d34ca222e4246db88ec2dd5c28cebbcb3dd2719d85b765dbc17d4aef5` |
 | Forschung | `MasonGeneral.Loop` | `eigen/ssz/nachtraege/NACHTRAG_MASON_LOOP_NEUMANN/formal/MasonGeneral/Loop.lean` | 19 (9) | 19 | 0 | `9eeb1be3af759e7bacdab768ea1d2d40d751a823632eb8ae5232abcd229432b2` |
 | Forschung | `MasonGeneral.Main` | `eigen/ssz/nachtraege/NACHTRAG_MASON_LOOP_NEUMANN/formal/MasonGeneral/Main.lean` | 0 (0) | 0 | 0 (4 fremd) | `aeba5c126c48596c81a2992b4d5cb686911cb50c8a4340e5dd1ba07500316738` |
 | Forschung | `MasonResolvent` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/MasonResolvent.lean` | 6 (5) | 6 | 5 | `66c02642a251e92c4a10ff232a7f348a97814a883d5aeb4e8ace3ff88dba1f75` |
-| Forschung | `MasonResolventRefined` | `eigen/ssz/nachtraege/NACHTRAG_MASON_RESOLVENTE_V2/formal/MasonResolventRefined.lean` | 15 (8) | 14 | 0 | `2033b3e3268da7571cb6a8ae062f6d57c2195a19c9573c8d9a7b53a5898cdc68` |
-| Forschung | `MasonSingular` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/MasonSingular.lean` | 25 (12) | 13 | 0 | `b0480e9d5255dd472904d8caba7b6fe8766a37034ddfccb79d723bad73d59746` |
+| Forschung | `MasonResolventRefined` | `eigen/ssz/nachtraege/NACHTRAG_MASON_RESOLVENTE_V2/formal/MasonResolventRefined.lean` | 15 (8) | 15 | 0 | `2033b3e3268da7571cb6a8ae062f6d57c2195a19c9573c8d9a7b53a5898cdc68` |
+| Forschung | `MasonSingular` | `eigen/ssz/nachtraege/NACHTRAG_MASON_ZERTIFIKAT_20261124/formal/MasonSingular.lean` | 25 (12) | 25 | 0 | `b0480e9d5255dd472904d8caba7b6fe8766a37034ddfccb79d723bad73d59746` |
 | Forschung | `Neumann.AxiomCheck` | `eigen/ssz/nachtraege/NACHTRAG_MASON_LOOP_NEUMANN/formal/Neumann/AxiomCheck.lean` | 0 (0) | 0 | 0 (16 fremd) | `57fd15af4a2d88f72a6d23812d7e6d7438a1998425eca966bc6ed0a56da70331` |
 | Forschung | `Neumann.Basic` | `eigen/ssz/nachtraege/NACHTRAG_MASON_LOOP_NEUMANN/formal/Neumann/Basic.lean` | 18 (16) | 18 | 0 | `875ceeed4a9eea857c1acc029224f18cf5e23582e419416c940ffc1aafe1c458` |
 | Doppelgabe (bytegleich mit streng geprüftem Modul) | `formal.CheckE067MasonAlgebra` | `eigen/ssz/nachtraege/NACHTRAG_MASON_E067_20261124/formal/CheckE067MasonAlgebra.lean` | – | – | 0 | `f2205587fb14c80ef09d791f8ce7b1b91d970fe307fbc618fd0482a90024ab90` |
@@ -570,14 +603,26 @@ Korrekturen und Ausnahmen:
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
 | Forschung | `Bezugsrahmen` | `forschung/ssz/originale/Bezugsrahmen.lean` | 14 (6) | 14 | 6 | `09bebdadeb16cadad56852e8531c4a88b94375d448046837b0d127801061b1a2` |
+| Forschung | `Dispersion` | `forschung/ssz/originale/Dispersion.lean` | 38 (16) | 38 | 16 | `415ef362fa66e1d8a033002d46625ff1d440f00ff54aa77969fd02fbf9393f84` |
+| Forschung | `DreiSpiralen` | `forschung/ssz/originale/DreiSpiralen.lean` | 38 (12) | 38 | 12 | `c55b349d7cd2f9d18cb6adef9d9aa2c7e3c0bbb2843c00485b58c02f597f236e` |
 | Forschung | `DualVelocities` | `forschung/ssz/originale/DualVelocities.lean` | 11 (11) | 11 | 11 | `756d5e0d32fd0b9d966157633d9496ed3c956c2da4ef2a30b121856fa7a64df4` |
+| Forschung | `Gradient` | `forschung/ssz/originale/Gradient.lean` | 28 (15) | 28 | 15 | `808bdc8d430679bc35463af3d5a7c9014880f0ca5f57ea71139d59451b862885` |
+| Forschung | `GradientPotenz` | `forschung/ssz/originale/GradientPotenz.lean` | 25 (12) | 25 | 12 | `9a3d59a44e7a93e47d35ed454e1ed09e08bceaf2ec5794f163db4dd7a3250138` |
+| Forschung | `GradientRand` | `forschung/ssz/originale/GradientRand.lean` | 18 (15) | 18 | 15 | `b823a49708b69046870f799995414157fb1ac549c803693e71ed92d90306bb64` |
+| Forschung | `GradientSprung` | `forschung/ssz/originale/GradientSprung.lean` | 4 (3) | 4 | 3 | `da6c9d6dfaa124e047696a9f3826f6535acfb3cfa7c7262155cfa8c792f7b595` |
 | Forschung | `Helizitaet` | `forschung/ssz/originale/Helizitaet.lean` | 9 (6) | 9 | 6 | `a9e4342d1066774426f8e7d49166bd7e39d5cc2461ee9cccbc7fd9c7ec7c038c` |
+| Forschung | `Kernordnung` | `forschung/ssz/originale/Kernordnung.lean` | 12 (10) | 12 | 10 | `5c762dbb468f6f35745cf08aa2b97429bf80148d018a9fe580c456b7480138e4` |
+| Forschung | `Kernpotential` | `forschung/ssz/originale/Kernpotential.lean` | 2 (2) | 2 | 2 | `45e7b903627401a5b7be2c9d7dc4414f279335ae7296ba2eb0506c757f1f17ac` |
+| Forschung | `Kreiswelle` | `forschung/ssz/originale/Kreiswelle.lean` | 32 (23) | 32 | 23 | `75b3fe136a96e3684013d3b96054196d340c0efb48dc6fbd3e78f1411474cd06` |
 | Forschung | `Lichtlaufzeit` | `forschung/ssz/originale/Lichtlaufzeit.lean` | 18 (15) | 18 | 15 | `7622759ef26734f2c6cd8c8d077dcd32faf7318a8172dca496e77d1785913a46` |
 | Forschung | `Linienabgleich` | `forschung/ssz/originale/Linienabgleich.lean` | 23 (6) | 23 | 6 | `5c2bd14d9c91d49c0168255effc0a5d96c1d2e72e9d61bc330ce9b75e9bd764b` |
 | Forschung | `Nebelprofil` | `forschung/ssz/originale/Nebelprofil.lean` | 16 (13) | 16 | 13 | `7395d586a9ff3faa66cc8d8db11a522fa797280ead80d77758e8a5e3a23ed797` |
+| Forschung | `Polarisation` | `forschung/ssz/originale/Polarisation.lean` | 29 (16) | 29 | 16 | `7b14c064f79a065df12319a1cbd2696dc0b3e8b98a217777a63fb86a4897296d` |
 | Forschung | `Segmentgesetz` | `forschung/ssz/originale/Segmentgesetz.lean` | 8 (6) | 8 | 6 | `4bec373f7b8373c34b22d45114ad26052384cbaafb1964fd3ec50e143c0a3d82` |
 | Forschung | `Spirale` | `forschung/ssz/originale/Spirale.lean` | 50 (24) | 50 | 24 | `a637a298379b3970350a1371e704e36364e897dfc9f0f7692904a75e2729fad0` |
 | Forschung | `Tabellenkontrolle` | `forschung/ssz/originale/Tabellenkontrolle.lean` | 6 (4) | 6 | 4 | `80b5cf3d43a50be03c8a92f845785f7b999647215396f246fd39eeea69e399f8` |
+| Forschung | `VektorMaxwell` | `forschung/ssz/originale/VektorMaxwell.lean` | 53 (33) | 53 | 33 | `012d35ba89e66f4cabede59d642f70d3c936a0674a5af985e12eaa708c87c859` |
+| Forschung | `Wegphase` | `forschung/ssz/originale/Wegphase.lean` | 18 (8) | 18 | 8 | `a81b091eb410d152399109832b86e541e50a6096f8a6f709a9dcedbfe548bd97` |
 | Forschung | `Winkel` | `forschung/ssz/originale/Winkel.lean` | 42 (29) | 42 | 29 | `901f4d4a912e12e07cbf150e08873d11c139804e685e36439ee9f44788502cd0` |
 
 ## SSZ-Portal – SSZ: kanonisches Profil und C²-Regularitaet (Portal V2)
@@ -587,13 +632,13 @@ Korrekturen und Ausnahmen:
 | Forschung | `CanonicalJets` | `eigen/ssz/ergaenzungen/portal-v2/CanonicalJets.lean` | 30 (9) | 30 | 4 | `0dfba5a172a511bfbdff346252c207681ad60f036a6782951100418c6ea80fc4` |
 | Forschung | `CanonicalRegistryBinding` | `eigen/ssz/ergaenzungen/portal-v2/CanonicalRegistryBinding.lean` | 4 (3) | 4 | 3 | `061d928f1ca6ea06e7308f2ffcef254f8c1265c631b786bbc1238807ddf158e6` |
 | Forschung | `Check` | `eigen/ssz/ergaenzungen/portal-v2/Check.lean` | 0 (0) | 0 | 0 (5 fremd) | `62b0820a18e69091fe5a2fbbcfe2008fdb3b61d16d19bd1b156b0dc7a9f818c7` |
-| Forschung | `CheckAllSeamScales` | `eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean` | 3 (3) | 2 | 2 | `ae1bdb83d7255e32fa197fbd6fe2f893d9af15f83e965f46cc528bf5ba07ceb9` |
+| Forschung | `CheckAllSeamScales` | `eigen/ssz/ergaenzungen/portal-v2/CheckAllSeamScales.lean` | 3 (3) | 3 | 2 | `ae1bdb83d7255e32fa197fbd6fe2f893d9af15f83e965f46cc528bf5ba07ceb9` |
 | Forschung | `CheckScopeAndSeams` | `eigen/ssz/ergaenzungen/portal-v2/CheckScopeAndSeams.lean` | 4 (4) | 4 | 4 | `d6430cda2a0fb4d4362d1f7ad16ae2c969ac31c4fbb14b22c642e2aa76fe15fb` |
-| Forschung | `HermiteBridgeExact` | `eigen/ssz/ergaenzungen/portal-v2/HermiteBridgeExact.lean` | 22 (5) | 21 | 4 | `e1fa6f625e62191eae90ae9e54238d685c748678f34f767674fbeb577104708c` |
+| Forschung | `HermiteBridgeExact` | `eigen/ssz/ergaenzungen/portal-v2/HermiteBridgeExact.lean` | 22 (5) | 22 | 4 | `e1fa6f625e62191eae90ae9e54238d685c748678f34f767674fbeb577104708c` |
 | Forschung | `RegularityGlue` | `eigen/ssz/ergaenzungen/portal-v2/RegularityGlue.lean` | 7 (2) | 7 | 2 | `0ea6fc1a5d16656cae1d5ee2aaef92adf11c5b89dd95af4533a2e6a1cdec22b1` |
 | Forschung | `ResearchClaimRegistry` | `eigen/ssz/ergaenzungen/portal-v2/ResearchClaimRegistry.lean` | 22 (3) | 22 | 3 | `b8066dc1f6b094ee74fff7d404075339d794500996b172ed43a8a5c220bd4202` |
 | Forschung | `SSZCanonicalModel` | `eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalModel.lean` | 14 (5) | 14 | 5 | `117ae9cd8523689747d029fa7b9d3ef0930b8f21ba2eb748eba1725a6a9d703b` |
-| Forschung | `SSZCanonicalRegularity` | `eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalRegularity.lean` | 9 (6) | 5 | 3 | `57c81533b69afb813a5e50db1f55fb1798d601c530949793fb9d866fb771de4d` |
+| Forschung | `SSZCanonicalRegularity` | `eigen/ssz/ergaenzungen/portal-v2/SSZCanonicalRegularity.lean` | 9 (6) | 9 | 3 | `57c81533b69afb813a5e50db1f55fb1798d601c530949793fb9d866fb771de4d` |
 
 ## SSZ-PortalHistorisch – SSZ-Ergänzung: historisches Portal-NoGo; die drei byte-verschiedenen Prüfstück-Fassungen Check.lean sind als Ausnahmen dokumentiert (Modulname `Check` ist durch die SSZ-Portal-Gruppe belegt)
 
@@ -618,7 +663,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `CheckSSZProfileComparison` | `eigen/ssz/ergaenzungen/profile-qnm/507c148b5d10/CheckSSZProfileComparison.lean` | 0 (0) | 0 | 0 (5 fremd) | `507c148b5d10bee2498fbc38095ec23a2dca2032bab1a2c8fdf0ef9ec2ceb337` |
 | Forschung | `ProfileOrigin` | `eigen/ssz/ergaenzungen/profile-qnm/20c69d84bb9d/ProfileOrigin.lean` | 6 (4) | 6 | 4 | `20c69d84bb9dccbac025abb17f52ea6bcf84ea0a67879a1b96c90e5180dc8e26` |
 | Forschung | `QNMFluxOrientation` | `eigen/ssz/ergaenzungen/profile-qnm/dd976e7a27cb/QNMFluxOrientation.lean` | 5 (5) | 5 | 0 | `dd976e7a27cb0fe60ac4d92790fc59d794fca9d6cf0fa24454c605fc9a968f60` |
-| Forschung | `SSZP0CircularOrbits` | `eigen/ssz/ergaenzungen/profile-qnm/0bb1bc2b03c2/SSZP0CircularOrbits.lean` | 18 (8) | 17 | 0 | `0bb1bc2b03c22873b242414135007892e10eaab3b0594e3a96bd4831b619d62d` |
+| Forschung | `SSZP0CircularOrbits` | `eigen/ssz/ergaenzungen/profile-qnm/0bb1bc2b03c2/SSZP0CircularOrbits.lean` | 18 (8) | 18 | 0 | `0bb1bc2b03c22873b242414135007892e10eaab3b0594e3a96bd4831b619d62d` |
 | Forschung | `SSZP0ExactIsotropic` | `eigen/ssz/ergaenzungen/profile-qnm/7987c3aa08c5/SSZP0ExactIsotropic.lean` | 12 (4) | 12 | 0 | `7987c3aa08c55ef8dccbb8df5a41e104b32b21750ca26f1dad20413886820763` |
 | Forschung | `SSZProfileComparison` | `eigen/ssz/ergaenzungen/profile-qnm/7ec425a01508/SSZProfileComparison.lean` | 7 (5) | 7 | 0 | `7ec425a01508750d91eedfd20aea9e6143f0f80fa3f00a8f8228be0d5d497604` |
 | Fassung (streng geprüft unter Hilfsname) | `SSZProfileDisambiguation` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-ProfilQNM/103b192f5603/SSZProfileDisambiguation.lean` | 9 (7) | 9 | 0 | `f09ff74fefee641963fe6e9a3af10203f4bf6a9546d9a6eb1cfec9c13de6b0bc` |
@@ -726,18 +771,18 @@ Korrekturen und Ausnahmen:
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
 | Forschung | `AxiomCheck` | `eigen/ssz-verwandt/radiale-transformation/3c70bb37cf40/AxiomCheck.lean` | 0 (0) | 0 | 0 (3 fremd) | `3c70bb37cf40e4ff940707b3d703b8b9462b5ee376a2d5b4cda0e151ca75164e` |
-| Forschung | `RadialP0` | `eigen/ssz-verwandt/radiale-transformation/80bea535773b/RadialP0.lean` | 5 (4) | 3 | 0 | `80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f` |
-| Fassung (streng geprüft unter Hilfsname) | `e1aeb89cd61b.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/e1aeb89cd61b/RadialP0.lean` | 5 (4) | 3 | 0 | `80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f` |
-| Fassung (streng geprüft unter Hilfsname) | `e25f4c9de876.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/e25f4c9de876/RadialP0.lean` | 5 (4) | 3 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
-| Fassung (streng geprüft unter Hilfsname) | `eba77e366e6c.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/eba77e366e6c/RadialP0.lean` | 5 (4) | 3 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
-| Fassung (streng geprüft unter Hilfsname) | `f01b286538a4.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/f01b286538a4/RadialP0.lean` | 5 (4) | 3 | 0 | `694f2022e8920f4a406ce81782374938731d5691bca1bda63201b56f025e79d2` |
-| Fassung (streng geprüft unter Hilfsname) | `f3c178f173e4.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/f3c178f173e4/RadialP0.lean` | 5 (4) | 3 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
+| Forschung | `RadialP0` | `eigen/ssz-verwandt/radiale-transformation/80bea535773b/RadialP0.lean` | 5 (4) | 5 | 0 | `80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f` |
+| Fassung (streng geprüft unter Hilfsname) | `e1aeb89cd61b.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/e1aeb89cd61b/RadialP0.lean` | 5 (4) | 5 | 0 | `80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f` |
+| Fassung (streng geprüft unter Hilfsname) | `e25f4c9de876.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/e25f4c9de876/RadialP0.lean` | 5 (4) | 5 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
+| Fassung (streng geprüft unter Hilfsname) | `eba77e366e6c.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/eba77e366e6c/RadialP0.lean` | 5 (4) | 5 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
+| Fassung (streng geprüft unter Hilfsname) | `f01b286538a4.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/f01b286538a4/RadialP0.lean` | 5 (4) | 5 | 0 | `694f2022e8920f4a406ce81782374938731d5691bca1bda63201b56f025e79d2` |
+| Fassung (streng geprüft unter Hilfsname) | `f3c178f173e4.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/f3c178f173e4/RadialP0.lean` | 5 (4) | 5 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
 | Fassung (streng geprüft unter Hilfsname) | `fassungen.f668320c8d4ab.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/7be8d74ff14e/RadialP0.lean` | 3 (3) | 3 | 0 | `668320c8d4abd91a5a456f8ec00f6b4990d7f9bceaa4142cc3bc1659bf5d6ab0` |
-| Fassung (streng geprüft unter Hilfsname) | `fassungen.f80bea535773b.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/7591362ae382/RadialP0.lean` | 5 (4) | 3 | 0 | `80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f` |
-| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/039bef9441e0/RadialP0.lean` | 5 (4) | 3 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
-| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/5bcff67b4aa2/RadialP0.lean` | 5 (4) | 3 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
-| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/79f4766876d1/RadialP0.lean` | 5 (4) | 3 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
-| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/8c4b56770a20/RadialP0.lean` | 5 (4) | 3 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
+| Fassung (streng geprüft unter Hilfsname) | `fassungen.f80bea535773b.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/7591362ae382/RadialP0.lean` | 5 (4) | 5 | 0 | `80bea535773b6f951a5fe9fa7d8511f62725bf555afef7277b7edc2bd7b57b4f` |
+| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/039bef9441e0/RadialP0.lean` | 5 (4) | 5 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
+| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/5bcff67b4aa2/RadialP0.lean` | 5 (4) | 5 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
+| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/79f4766876d1/RadialP0.lean` | 5 (4) | 5 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
+| Fassung (streng geprüft unter Hilfsname) | `fassungen.fcb920262202d.RadialP0` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-RadialP0/8c4b56770a20/RadialP0.lean` | 5 (4) | 5 | 0 | `cb920262202df82b34bd6ba577dc84740429fea1a584e016e0a66a5270db85e2` |
 
 Korrekturen und Ausnahmen:
 - **Beweis** `e1aeb89cd61b.RadialP0`: Nur Beweisinneres. Reparatur vom 11.12.2026 (Auftrag rep-04, unabhängig geprüft): Geänderte Zeilen in `lintegral_exp_pullback`; 0 `set_option`-Zeile(n) in der Fassung. Vorlage: `eigen/ssz-verwandt/radiale-transformation/e1aeb89cd61b/RadialP0.lean`. Aussagen und Definitionsrümpfe sind gegenüber der Vorlage unverändert (Aussagen-Abgleich).
@@ -813,7 +858,7 @@ Korrekturen und Ausnahmen:
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
 | Tor (offen) | `lean.NegativeControl` | `eigen/ssz/traversal/traversal_kernel_20261106/lean/NegativeControl.lean` | – | – | 0 | `b66b4dbc16be5776b91ee0528055f07114ca36c6a26bea38a0171dc13a4404b5` |
-| Fassung (streng geprüft unter Hilfsname) | `lean.TraversalKernel` | `eigen/ssz/traversal/traversal_kernel_20261106/lean/TraversalKernel.lean` | 12 (4) | 10 | 4 | `f21cb00fc224602ac878fbcd2d69820dc146936b75b475ee522105ae135425b2` |
+| Fassung (streng geprüft unter Hilfsname) | `lean.TraversalKernel` | `eigen/ssz/traversal/traversal_kernel_20261106/lean/TraversalKernel.lean` | 12 (4) | 12 | 4 | `f21cb00fc224602ac878fbcd2d69820dc146936b75b475ee522105ae135425b2` |
 
 Korrekturen und Ausnahmen:
 - **Tor (offen)** `lean.NegativeControl` (Modul `lean.NegativeControl`): Negativkontrolle: ein absichtlich falsches `example` (`(1 : Int) % 2 = 0`, `(1 : Nat) + 1 = 1`) darf sich mit `decide` nicht beweisen lassen; die Datei muss rot bleiben. Am 10.12.2026 noch mit der Begründung „Import nicht auflösbar: `import Std`" ausgeschlossen – unzutreffend: In der Bauumgebung des Replays löst der Import auf, und die Datei scheitert an der vorgesehenen Stelle.
@@ -836,7 +881,7 @@ Korrekturen und Ausnahmen:
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
 | Forschung | `CheckReferenceWalk` | `eigen/ssz/ergaenzungen/traversal-segmente/7d3a3c79199b/CheckReferenceWalk.lean` | 0 (0) | 0 | 0 (5 fremd) | `7d3a3c79199b94defa0dcb759223012e7f0f2966575c821e6647641b269fa125` |
-| Forschung | `SSZSegmentationMeasure` | `eigen/ssz/ergaenzungen/traversal-segmente/44e590c36567/SSZSegmentationMeasure.lean` | 20 (8) | 17 | 5 | `44e590c365673992af89028f033c8b44846efcbd1dc8862abdc9fb2d61015ef9` |
+| Forschung | `SSZSegmentationMeasure` | `eigen/ssz/ergaenzungen/traversal-segmente/44e590c36567/SSZSegmentationMeasure.lean` | 20 (8) | 20 | 5 | `44e590c365673992af89028f033c8b44846efcbd1dc8862abdc9fb2d61015ef9` |
 | Forschung | `SegmentationControls` | `eigen/ssz/ergaenzungen/traversal-segmente/d78129b673a9/SegmentationControls.lean` | 4 (3) | 4 | 3 | `d78129b673a9bc10193cbda628cd49b90128795fe29e1e06435a859db4dfcec8` |
 | Forschung | `TraversalRecurrenceScope` | `eigen/ssz/ergaenzungen/traversal-segmente/a06ffca716ac/TraversalRecurrenceScope.lean` | 8 (4) | 8 | 0 | `a06ffca716ace5a9c2bbeb34a9442ee254b3a5e259f4c15205d0e5582aee7d48` |
 | Fassung (streng geprüft unter Hilfsname) | `DiscreteLaplacianExact` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-Traversalsegmente/DiscreteLaplacianExact.lean` | 61 (31) | 61 | 28 | `dff26d6ffc963d366f6c922a7eb12d5cc77ed56929ba0ab6b40e7b47de513e15` |
@@ -857,20 +902,22 @@ Korrekturen und Ausnahmen:
 
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
-| Forschung | `BandLimit` | `forschung/ssz/traversal-uhr/BandLimit.lean` | 9 (2) | 8 | 1 | `816418faf5c44486af7baeeb7168446761dea4e60b8dad9e8d539085e2534af0` |
-| Forschung | `ComovingPhaseAndSymmetry` | `forschung/ssz/traversal-uhr/ComovingPhaseAndSymmetry.lean` | 44 (17) | 37 | 10 | `64ae47a1010a9e070e694d025576dff5fc82e9989f95167aa7b7f8656c01848c` |
-| Forschung | `FiniteTraversalClock` | `forschung/ssz/traversal-uhr/FiniteTraversalClock.lean` | 72 (25) | 70 | 15 | `87adf9d805bb7529398b7885d859267190e393447cb2a925dd037d98e0bae20d` |
+| Forschung | `BandLimit` | `forschung/ssz/traversal-uhr/BandLimit.lean` | 9 (2) | 9 | 1 | `816418faf5c44486af7baeeb7168446761dea4e60b8dad9e8d539085e2534af0` |
+| Forschung | `ComovingPhaseAndSymmetry` | `forschung/ssz/traversal-uhr/ComovingPhaseAndSymmetry.lean` | 44 (17) | 44 | 10 | `64ae47a1010a9e070e694d025576dff5fc82e9989f95167aa7b7f8656c01848c` |
+| Forschung | `DynamicalInertiaAndBranches` | `forschung/ssz/traversal-uhr/DynamicalInertiaAndBranches.lean` | 53 (11) | 53 | 8 | `272267fe2e357768d6ff216b8b28c46d413ce3adca5cf9a6831b5f1e3c551713` |
+| Forschung | `FiniteTraversalClock` | `forschung/ssz/traversal-uhr/FiniteTraversalClock.lean` | 72 (25) | 72 | 15 | `87adf9d805bb7529398b7885d859267190e393447cb2a925dd037d98e0bae20d` |
 | Forschung | `FirstOrderCone` | `forschung/ssz/traversal-uhr/FirstOrderCone.lean` | 10 (9) | 10 | 9 | `9ea13a67e13a41360c65f11005e0c0211e27a6d97a98f297ea4e74a32f18ae6f` |
 | Forschung | `FourierCoin` | `forschung/ssz/traversal-uhr/FourierCoin.lean` | 6 (3) | 6 | 3 | `a4d712bbe5bb74424ed54e20227c40dd948f3014c9b3b92740e0378b3095579b` |
 | Forschung | `InnerOuterSegmentation` | `forschung/ssz/traversal-uhr/InnerOuterSegmentation.lean` | 28 (7) | 28 | 7 | `fb4825bc7ccc92117e6ce0e30d4ec6f44903aa5ac8dac2442af7735e3ec730c7` |
-| Forschung | `MixedStateClock` | `forschung/ssz/traversal-uhr/MixedStateClock.lean` | 15 (7) | 14 | 6 | `5ddec1570919be89fee2f01249887a95d4c38498d9a79b52c773cbd88af89361` |
+| Forschung | `LatticeForceAndRingWalk` | `forschung/ssz/traversal-uhr/LatticeForceAndRingWalk.lean` | 38 (10) | 38 | 9 | `b36f35560c198f9ff8360737fea086b347522efc36e76117216b6b5c4fdd005c` |
+| Forschung | `MixedStateClock` | `forschung/ssz/traversal-uhr/MixedStateClock.lean` | 15 (7) | 15 | 6 | `5ddec1570919be89fee2f01249887a95d4c38498d9a79b52c773cbd88af89361` |
 | Forschung | `MovingSource` | `forschung/ssz/traversal-uhr/MovingSource.lean` | 2 (2) | 2 | 2 | `2d5705ef1b7589ca41cdf07a952976fee2aeaa47dca647e3744e53f7f6a00957` |
-| Forschung | `SagnacFactorization` | `forschung/ssz/traversal-uhr/SagnacFactorization.lean` | 56 (13) | 55 | 8 | `94a46ae320a4749f86134c8e1cf12c6a872f3cd9f473e98a5a572c0adf1f6931` |
+| Forschung | `SagnacFactorization` | `forschung/ssz/traversal-uhr/SagnacFactorization.lean` | 56 (13) | 56 | 8 | `94a46ae320a4749f86134c8e1cf12c6a872f3cd9f473e98a5a572c0adf1f6931` |
 | Forschung | `SecondOrderCone` | `forschung/ssz/traversal-uhr/SecondOrderCone.lean` | 14 (7) | 14 | 7 | `02e97584fb3bb817b3e6d61ac1ebda293dcb145da24ccea4694f47b68f62c6fa` |
 | Forschung | `SegmentationInertia` | `forschung/ssz/traversal-uhr/SegmentationInertia.lean` | 40 (9) | 40 | 9 | `f3df1cbcd201c2d024867b88b66c199103273568a250da2bda082029e43dd7cf` |
 | Forschung | `TraversalClock` | `forschung/ssz/traversal-uhr/TraversalClock.lean` | 4 (4) | 4 | 4 | `4902194f4c352436af6eb789778b151877abe1b52e5f1c38fa334ab124f20606` |
 | Forschung | `TwoComponentTransfer` | `forschung/ssz/traversal-uhr/TwoComponentTransfer.lean` | 7 (7) | 7 | 7 | `57c063b9ab50383bdd2a4423f8c3ae9ab6e60a037a1d7814ef3febe965b9ad3f` |
-| Basis (Abhängigkeit oder Kontrolle) | `ReferenceQuantumWalk` | `eigen/ssz/ergaenzungen/traversal-segmente/df9043f7f249/ReferenceQuantumWalk.lean` | 14 (6) | – | 0 | `df9043f7f249dc6ef42caffa436cb990be73a8be86a0821c3ae3d0ee60149284` |
+| Basis (Abhängigkeit oder Kontrolle) | `ReferenceQuantumWalk` | `eigen/ssz/ergaenzungen/traversal-segmente/df9043f7f249/ReferenceQuantumWalk.lean` | 14 (6) | 14 | 0 | `df9043f7f249dc6ef42caffa436cb990be73a8be86a0821c3ae3d0ee60149284` |
 
 Korrekturen und Ausnahmen:
 - **Beweis** `BandLimit`: Nur Beweisinternes: in `BandLimit.dispersion` ein überzähliges `simp`-Argument entfernt; in `TraversalClock.clockDerivative` `convert … using 1 <;> simp [Pi.mul_def]` durch `convert … using 1; simp` ersetzt. Aussagen unverändert.
@@ -952,7 +999,7 @@ Korrekturen und Ausnahmen:
 |---|---|---|---:|---:|---:|---|
 | Forschung | `FLRWLapseEquivalence` | `eigen/ssz-verwandt/kosmologie/f9429adea477/FLRWLapseEquivalence.lean` | 27 (6) | 27 | 6 | `f9429adea4779db650c8e4fce39d8e179d012ce89a0b958c9451c053ae562871` |
 | Forschung | `FrequencyLoopNoGo` | `eigen/ssz-verwandt/uhren-frequenz/2bc6f84b97c2/FrequencyLoopNoGo.lean` | 4 (3) | 4 | 3 | `2bc6f84b97c2ce9eccd4a9f8cb072e86a6f1cdafb54304272a5b1a4007009c28` |
-| Forschung | `RadialSchrodingerTransform` | `eigen/ssz-verwandt/radiale-transformation/7fa3bd7b5730/RadialSchrodingerTransform.lean` | 7 (6) | 5 | 4 | `7fa3bd7b5730f4678c96ccbc86a6b16da13400c2af1ec89fddd7da6e1fa43f89` |
+| Forschung | `RadialSchrodingerTransform` | `eigen/ssz-verwandt/radiale-transformation/7fa3bd7b5730/RadialSchrodingerTransform.lean` | 7 (6) | 7 | 4 | `7fa3bd7b5730f4678c96ccbc86a6b16da13400c2af1ec89fddd7da6e1fa43f89` |
 | Forschung | `RindlerFrequencyCounterexample` | `eigen/ssz-verwandt/uhren-frequenz/d1f4a3907a7b/RindlerFrequencyCounterexample.lean` | 2 (2) | 2 | 2 | `d1f4a3907a7b131169482a4cf25e9c22756b8e47f610df5e30ef17ea5ac81300` |
 
 ## Tor-Kontrollen – Kontrollen der Torform: ein Zertifikat mit Zusatzprämisse und ein abgeschwächtes Zertifikat müssen an der Anforderung des Tors scheitern; ein gültiges Spielzeugziel besteht dieselbe Anforderung (Positivkontrolle, nicht gezählt; ersetzt keines der neun analytischen Ziele)
@@ -961,7 +1008,7 @@ Korrekturen und Ausnahmen:
 |---|---|---|---:|---:|---:|---|
 | Tor (offen) | `TorKontrolle_Falsch_Geschwaecht` | `forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Geschwaecht.lean` | – | – | 0 | `bb5bdc0f436333ea54dead1964ad403213ff671b8fb7788e55bb90ee3c7e4ac0` |
 | Tor (offen) | `TorKontrolle_Falsch_Praemisse` | `forschung/abdeckung/tor-kontrollen/TorKontrolle_Falsch_Praemisse.lean` | – | – | 0 | `6280264829bb37509981ba7acc84d829908d00e4d3a32debc080c276ef6da0b0` |
-| Basis (Abhängigkeit oder Kontrolle) | `TorKontrolle_Gueltig_Spielzeug` | `forschung/abdeckung/tor-kontrollen/TorKontrolle_Gueltig_Spielzeug.lean` | 1 (1) | – | 1 | `6e014eb17102b72f08644103fd0edbc5f5cdfd681586deb13ded0ddddc8e0da4` |
+| Basis (Abhängigkeit oder Kontrolle) | `TorKontrolle_Gueltig_Spielzeug` | `forschung/abdeckung/tor-kontrollen/TorKontrolle_Gueltig_Spielzeug.lean` | 1 (1) | 1 | 1 | `6e014eb17102b72f08644103fd0edbc5f5cdfd681586deb13ded0ddddc8e0da4` |
 
 Korrekturen und Ausnahmen:
 - **Tor (offen)** `TorKontrolle_Falsch_Geschwaecht` (Modul `TorKontrolle_Falsch_Geschwaecht`): Negativkontrolle der Torform vom 10.12.2026. Die Datei deklariert `flat_threshold_closed` als Disjunktion mit `True` (trivial beweisbar); die Anforderung `#check (flat_threshold_closed : ∀ p : Parameters, FlatThresholdTarget p)` muss daran scheitern. Eine abgeschwächte Aussage ist kein Zertifikat. Das Modul muss rot sein; der Replay erwartet sein Scheitern und bricht ab, wenn es grün wird.

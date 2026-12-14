@@ -113,6 +113,27 @@ theorem SSZSegmentation.node.eq_1 (n i : Nat) :
     (HDiv.hDiv (HAdd.hAdd (Nat.cast i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (Nat.cast n)) :=
   _
 
+theorem _private.SSZSegmentationMeasure.0.SSZSegmentation.cell (n i : Nat) (hn : LT.lt (OfNat.ofNat 0) n)
+  (hi : LT.lt i n) :
+  And (LE.le (OfNat.ofNat 0) (SSZSegmentation.edge n i))
+    (And (LE.le (SSZSegmentation.edge n i) (SSZSegmentation.node n i))
+      (And (LE.le (SSZSegmentation.node n i) (SSZSegmentation.edge n (HAdd.hAdd i (OfNat.ofNat 1))))
+        (And (LE.le (SSZSegmentation.edge n (HAdd.hAdd i (OfNat.ofNat 1))) (OfNat.ofNat 1))
+          (Eq (HSub.hSub (SSZSegmentation.edge n (HAdd.hAdd i (OfNat.ofNat 1))) (SSZSegmentation.edge n i))
+            (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast n)))))) :=
+  _
+
+theorem _private.SSZSegmentationMeasure.0.SSZSegmentation.geo_maps :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → Set.MapsTo (SSZSegmentation.geo a b)
+    (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) (Set.Icc a b) :=
+  _
+
+theorem _private.SSZSegmentationMeasure.0.SSZSegmentation.lin_maps :
+  forall {a b : Real},
+  LE.le a b → Set.MapsTo (SSZSegmentation.lin a b) (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) (Set.Icc a b) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

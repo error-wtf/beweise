@@ -100,6 +100,12 @@ theorem SSZP0CircularOrbits.potential_derivative (l L r : Real) (hs : Ne (HAdd.h
       (HPow.hPow (HAdd.hAdd r l) (OfNat.ofNat 3))) r :=
   _
 
+theorem _private.SSZP0CircularOrbits.0.SSZP0CircularOrbits.hden :
+  forall {l r : Real},
+  LT.lt (OfNat.ofNat 0) l → LT.lt (OfNat.ofNat 0) r → Ne (HPow.hPow (HAdd.hAdd r l) (OfNat.ofNat 2))
+    (OfNat.ofNat 0) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

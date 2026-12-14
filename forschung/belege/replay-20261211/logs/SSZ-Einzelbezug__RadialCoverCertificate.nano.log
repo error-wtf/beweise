@@ -119,6 +119,25 @@ theorem RadialCoverCertificate.unit_mul_norm.{u_1} :
   Ne u (OfNat.ofNat 0) → Eq (HSMul.hSMul (Norm.norm u) (RadialCoverCertificate.unit u)) u :=
   _
 
+theorem _private.RadialCoverCertificate.0.RadialCoverCertificate.grid_first_le_aux :
+  forall {m : Nat} {δ : Real} {x : Fin (HAdd.hAdd m (OfNat.ofNat 1)) → Real},
+  (forall (i : Fin m),
+    And (LE.le (x (Fin.castSucc i)) (x (Fin.succ i))) (LE.le (HSub.hSub (x (Fin.succ i)) (x (Fin.castSucc i))) δ)) →
+  (forall {k : Nat} (hk : LT.lt k (HAdd.hAdd m (OfNat.ofNat 1))),
+  LE.le (x (OfNat.ofNat 0)) (x (Fin.mk k _))) :=
+  _
+
+theorem _private.RadialCoverCertificate.0.RadialCoverCertificate.grid_first_le_aux._proof_1_1 :
+  forall {m k : Nat} (k : Nat),
+  LT.lt (HAdd.hAdd k (OfNat.ofNat 1)) (HAdd.hAdd m (OfNat.ofNat 1)) → Not (LT.lt k m) → False :=
+  _
+
+theorem _private.RadialCoverCertificate.0.RadialCoverCertificate.grid_first_le_aux._proof_1_2 :
+  forall {m k : Nat} (k : Nat),
+  LT.lt (HAdd.hAdd k (OfNat.ofNat 1)) (HAdd.hAdd m (OfNat.ofNat 1)) → Not (LT.lt k (HAdd.hAdd m (OfNat.ofNat 1))) →
+  False :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

@@ -92,6 +92,11 @@ theorem RHResearch.LaguerrePringsheim.toW_toS (w : Complex) (hw : Ne w (OfNat.of
   Eq (RHResearch.LaguerrePringsheim.toW (RHResearch.LaguerrePringsheim.toS w)) w :=
   _
 
+theorem _private.LaguerrePringsheimBridge.0.RHResearch.LaguerrePringsheim.normSq_one_sub_pos :
+  forall {w : Complex},
+  Ne w (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) (DFunLike.coe Complex.normSq (HSub.hSub (OfNat.ofNat 1) w)) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

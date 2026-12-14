@@ -142,7 +142,7 @@ def verify_receipt(receipt, liste, listen_hash=None):
     for row in receipt['module']:
         need(row['status'] in STATUSSEN[row['rolle']], f"module not in an allowed state: {row['id']} {row['status']}")
         if row['rolle'] in GEZAHLT:
-            need(row.get('theoreme', 0) >= len(row.get('deklarationen', [])) and row.get('nanoda', 0) == row.get('theoreme', 0) - row.get('privat', 0)
+            need(row.get('theoreme', 0) >= len(row.get('deklarationen', [])) and row.get('nanoda', 0) == row.get('theoreme', 0)
                  and 0 <= row.get('quelldatei_saetze', 0) <= row.get('theoreme', 0), f'theorem/Nanoda counts inconsistent: {row["id"]}')
     for row in receipt['module']:
         if row['rolle'] in MIT_GRUND:

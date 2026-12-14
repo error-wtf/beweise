@@ -1,0 +1,164 @@
+theorem SszItem9.domain.eq_1 (M C : Real) :
+  Eq (SszItem9.domain M C)
+    (Set.ofPred
+      (fun (s : Real) =>
+      And (LT.lt (OfNat.ofNat 0) s)
+        (LT.lt (OfNat.ofNat 0) (HSub.hSub C (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) s))))) :=
+  _
+
+theorem SszItem9.domain_rescale (q M C : Real) :
+  Eq (SszItem9.powerDomain q M C) (SszItem9.domain (HDiv.hDiv (Neg.neg (HMul.hMul q M)) (OfNat.ofNat 2)) C) :=
+  _
+
+theorem SszItem9.logC.eq_1 (M s x : Real) :
+  Eq (SszItem9.logC M s x) (HSub.hSub (Real.log (HAdd.hAdd (OfNat.ofNat 1) x)) (HDiv.hDiv M s)) :=
+  _
+
+theorem SszItem9.logValue.eq_1 (M C s : Real) :
+  Eq (SszItem9.logValue M C s) (HSub.hSub (Real.exp (HAdd.hAdd C (HDiv.hDiv M s))) (OfNat.ofNat 1)) :=
+  _
+
+theorem SszItem9.log_classification :
+  forall {M r₀ x : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn (OfNat.ofNat 1) M f I → Membership.mem I r₀ → Eq (f r₀) x → And
+    (LE.le I (Set.Ioi (OfNat.ofNat 0))) (Set.EqOn f (SszItem9.logValue M (SszItem9.logC M r₀ x)) I) :=
+  _
+
+theorem SszItem9.log_constant :
+  forall {M r r₀ : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn (OfNat.ofNat 1) M f I → Membership.mem I r₀ → Membership.mem I r →
+  Eq (SszItem9.logC M r (f r)) (SszItem9.logC M r₀ (f r₀)) :=
+  _
+
+theorem SszItem9.log_initial :
+  forall {x : Real} (M r₀ : Real),
+  LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Eq (SszItem9.logValue M (SszItem9.logC M r₀ x) r₀) x :=
+  _
+
+theorem SszItem9.log_solution (M C : Real) :
+  SszItem9.ClassicalOn (OfNat.ofNat 1) M (SszItem9.logValue M C) (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem SszItem9.maximal_ivp_real :
+  forall {r₀ x : Real} (p M : Real),
+  LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Exists
+    (fun (J : Set Real) =>
+    Exists
+      (fun (F : Real → Real) =>
+      And (IsOpen J)
+        (And (IsPreconnected J)
+          (And (Membership.mem J r₀)
+            (And (Eq (F r₀) x)
+              (And (SszItem9.ClassicalOn p M F J)
+                (forall (I : Set Real) (g : Real → Real),
+                IsPreconnected I → Membership.mem I r₀ → Eq (g r₀) x → SszItem9.ClassicalOn p M g I → And
+                  (LE.le I J) (Set.EqOn g F I)))))))) :=
+  _
+
+theorem SszItem9.powerC.eq_1 (q M s x : Real) :
+  Eq (SszItem9.powerC q M s x) (HSub.hSub (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) x) q) (HDiv.hDiv (HMul.hMul q M) s)) :=
+  _
+
+theorem SszItem9.powerDomain.eq_1 (q M C : Real) :
+  Eq (SszItem9.powerDomain q M C)
+    (Set.ofPred
+      (fun (s : Real) =>
+      And (LT.lt (OfNat.ofNat 0) s) (LT.lt (OfNat.ofNat 0) (HAdd.hAdd C (HDiv.hDiv (HMul.hMul q M) s))))) :=
+  _
+
+theorem SszItem9.powerValue.eq_1 (q M C s : Real) :
+  Eq (SszItem9.powerValue q M C s)
+    (HSub.hSub (HPow.hPow (HAdd.hAdd C (HDiv.hDiv (HMul.hMul q M) s)) (Inv.inv q)) (OfNat.ofNat 1)) :=
+  _
+
+theorem SszItem9.power_classification :
+  forall {M r₀ x q : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → Ne q (OfNat.ofNat 0) → SszItem9.ClassicalOn (HSub.hSub (OfNat.ofNat 1) q) M f I →
+  Membership.mem I r₀ → Eq (f r₀) x → And (LE.le I (SszItem9.powerDomain q M (SszItem9.powerC q M r₀ x)))
+    (Set.EqOn f (SszItem9.powerValue q M (SszItem9.powerC q M r₀ x)) I) :=
+  _
+
+theorem SszItem9.power_constant :
+  forall {M r r₀ q : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn (HSub.hSub (OfNat.ofNat 1) q) M f I → Membership.mem I r₀ →
+  Membership.mem I r → Eq (SszItem9.powerC q M r (f r)) (SszItem9.powerC q M r₀ (f r₀)) :=
+  _
+
+theorem SszItem9.power_initial :
+  forall {x q : Real} (M r₀ : Real),
+  Ne q (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Eq
+    (SszItem9.powerValue q M (SszItem9.powerC q M r₀ x) r₀) x :=
+  _
+
+theorem SszItem9.power_initial_mem :
+  forall {r₀ x : Real} (q M : Real),
+  LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Membership.mem
+    (SszItem9.powerDomain q M (SszItem9.powerC q M r₀ x)) r₀ :=
+  _
+
+theorem SszItem9.power_solution :
+  forall {q : Real} (M C : Real),
+  Ne q (OfNat.ofNat 0) → SszItem9.ClassicalOn (HSub.hSub (OfNat.ofNat 1) q) M (SszItem9.powerValue q M C)
+    (SszItem9.powerDomain q M C) :=
+  _
+
+theorem SszItem9.power_solution._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.power_solution._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.power_solution._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.power_solution._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.power_solution._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.power_solution._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.power_solution._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.uniqueness_real :
+  forall {M r₀ p : Real} {I : Set Real} {f g : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn p M f I → SszItem9.ClassicalOn p M g I → Membership.mem I r₀ → Eq
+      (f r₀) (g r₀) →
+  Set.EqOn f g I :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,227 @@
+theorem SSZ.D064.angle._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D064.angle.eq_1 (k «Ω» : Real) (x : SSZ.D064.Point) :
+  Eq (SSZ.D064.angle k «Ω» x) (HSub.hSub (HMul.hMul k (x (OfNat.ofNat 3))) (HMul.hMul «Ω» (x (OfNat.ofNat 0)))) :=
+  _
+
+theorem SSZ.D064.angular_derivatives (k «Ω» : Real) (i : Fin (OfNat.ofNat 4)) :
+  And
+    (Eq (SSZ.D064.P i (SSZ.D064.co k «Ω»)) (HSMul.hSMul (Neg.neg (SSZ.D064.coef k «Ω» i)) (SSZ.D064.si k «Ω»)))
+    (Eq (SSZ.D064.P i (SSZ.D064.si k «Ω»)) (HSMul.hSMul (SSZ.D064.coef k «Ω» i) (SSZ.D064.co k «Ω»))) :=
+  _
+
+theorem SSZ.D064.axial.eq_1 (w : Real) :
+  Eq (SSZ.D064.axial w)
+    (SSZ.D064.uniform
+      (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons w Matrix.vecEmpty)))) :=
+  _
+
+theorem SSZ.D064.axial_action (h k «Ω» w : Real) :
+  And
+    (Eq (SSZ.D064.cross (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω»))
+      (HSMul.hSMul w (SSZ.D064.magnetic h k «Ω»)))
+    (Eq (SSZ.D064.cross (SSZ.D064.axial w) (SSZ.D064.magnetic h k «Ω»))
+      (HSMul.hSMul (Neg.neg w) (SSZ.D064.electric h k «Ω»))) :=
+  _
+
+theorem SSZ.D064.co.eq_1 (k «Ω» : Real) (x : SSZ.D064.Point) :
+  Eq (SSZ.D064.co k «Ω» x) (Real.cos (SSZ.D064.angle k «Ω» x)) :=
+  _
+
+theorem SSZ.D064.co_smooth (k «Ω» : Real) : ContDiff Real (OfNat.ofNat 2) (SSZ.D064.co k «Ω») := _
+
+theorem SSZ.D064.coef.eq_1 (k «Ω» : Real) (i : Fin (OfNat.ofNat 4)) :
+  Eq (SSZ.D064.coef k «Ω» i) (SSZ.D064.angle k «Ω» (Pi.single i (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZ.D064.cross_scaled (F G : SSZ.D064.Field) (a : Real) :
+  Eq (SSZ.D064.cross F (HSMul.hSMul a G)) (HSMul.hSMul a (SSZ.D064.cross F G)) :=
+  _
+
+theorem SSZ.D064.curl_rotation :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» w : Real),
+  And
+    (Eq (SSZ.D064.curl (SSZ.D064.cross (SSZ.D064.axial w) (SSZ.D064.magnetic h k «Ω»)))
+      (HSMul.hSMul (HMul.hMul (HMul.hMul h w) k) (SSZ.D064.electric h k «Ω»)))
+    (Eq (SSZ.D064.curl (SSZ.D064.cross (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω»)))
+      (HSMul.hSMul (Neg.neg (HMul.hMul (HMul.hMul h w) k)) (SSZ.D064.magnetic h k «Ω»)))) :=
+  _
+
+theorem SSZ.D064.electric.eq_1 (h k «Ω» : Real) :
+  Eq (SSZ.D064.electric h k «Ω»)
+    (Matrix.vecCons (SSZ.D064.co k «Ω»)
+      (Matrix.vecCons (HSMul.hSMul h (SSZ.D064.si k «Ω»)) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.D064.electric_smul_eq (h k «Ω» a b : Real) :
+  Iff (Eq (HSMul.hSMul a (SSZ.D064.electric h k «Ω»)) (HSMul.hSMul b (SSZ.D064.electric h k «Ω»))) (Eq a b) :=
+  _
+
+theorem SSZ.D064.field_derivatives :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» : Real) (i : Fin (OfNat.ofNat 4)),
+  And
+    (Eq (SSZ.D064.pd i (SSZ.D064.electric h k «Ω»))
+      (HSMul.hSMul (HMul.hMul h (SSZ.D064.coef k «Ω» i)) (SSZ.D064.magnetic h k «Ω»)))
+    (Eq (SSZ.D064.pd i (SSZ.D064.magnetic h k «Ω»))
+      (HSMul.hSMul (Neg.neg (HMul.hMul h (SSZ.D064.coef k «Ω» i))) (SSZ.D064.electric h k «Ω»)))) :=
+  _
+
+theorem SSZ.D064.first_order_iff :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» c w : Real),
+  Iff (SSZ.D064.RotSystem c (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω») (SSZ.D064.magnetic h k «Ω»))
+    (Eq «Ω» (HSub.hSub (HMul.hMul c k) (HMul.hMul h w)))) :=
+  _
+
+theorem SSZ.D064.magnetic.eq_1 (h k «Ω» : Real) :
+  Eq (SSZ.D064.magnetic h k «Ω»)
+    (Matrix.vecCons (Neg.neg (HSMul.hSMul h (SSZ.D064.si k «Ω»)))
+      (Matrix.vecCons (SSZ.D064.co k «Ω») (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.D064.magnetic_reduced_iff :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» c w : Real),
+  Iff (SSZ.D064.reduced c (SSZ.D064.axial w) (SSZ.D064.magnetic h k «Ω»))
+    (Eq
+      (HSub.hSub (HAdd.hAdd (HPow.hPow «Ω» (OfNat.ofNat 2)) (HMul.hMul (HMul.hMul h w) «Ω»))
+        (HPow.hPow (HMul.hMul c k) (OfNat.ofNat 2))) (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.D064.magnetic_smul_eq (h k «Ω» a b : Real) :
+  Iff (Eq (HSMul.hSMul a (SSZ.D064.magnetic h k «Ω»)) (HSMul.hSMul b (SSZ.D064.magnetic h k «Ω»))) (Eq a b) :=
+  _
+
+theorem SSZ.D064.positive_reduced_iff :
+  forall {h c k «Ω» : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → LT.lt
+      (OfNat.ofNat 0) «Ω» →
+  (forall (w : Real),
+  Iff (SSZ.D064.reduced c (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω»))
+    (Eq «Ω» (SSZ.D064.branch c (HMul.hMul (Neg.neg h) w) k))) :=
+  _
+
+theorem SSZ.D064.printed_impossible :
+  forall {h c k : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k →
+  (forall («Ω» w : Real),
+  And (Not (SSZ.D064.printed c (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω»)))
+    (Not (SSZ.D064.printed c (SSZ.D064.axial w) (SSZ.D064.magnetic h k «Ω»)))) :=
+  _
+
+theorem SSZ.D064.reduced_iff :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» c w : Real),
+  Iff (SSZ.D064.reduced c (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω»))
+    (Eq
+      (HSub.hSub (HAdd.hAdd (HPow.hPow «Ω» (OfNat.ofNat 2)) (HMul.hMul (HMul.hMul h w) «Ω»))
+        (HPow.hPow (HMul.hMul c k) (OfNat.ofNat 2))) (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.D064.regular_wave (h k «Ω» w : Real) :
+  And (SSZ.D064.C2 (SSZ.D064.electric h k «Ω»))
+    (And (SSZ.D064.C2 (SSZ.D064.magnetic h k «Ω»)) (SSZ.D064.C1 (SSZ.D064.axial w))) :=
+  _
+
+theorem SSZ.D064.residual (h k c w : Real) :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (HPow.hPow (HSub.hSub (HMul.hMul c k) (HMul.hMul h w)) (OfNat.ofNat 2))
+        (HMul.hMul (HMul.hMul h w) (HSub.hSub (HMul.hMul c k) (HMul.hMul h w))))
+      (HPow.hPow (HMul.hMul c k) (OfNat.ofNat 2))) (HMul.hMul (HMul.hMul (HMul.hMul (Neg.neg h) w) c) k) :=
+  _
+
+theorem SSZ.D064.rotating_counterexample :
+  forall {h c k w : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → Ne w
+      (OfNat.ofNat 0) →
+  LT.lt (abs w) (HMul.hMul c k) → Exists
+    (fun («Ω» : Real) =>
+    And (LT.lt (OfNat.ofNat 0) «Ω»)
+      (And (SSZ.D064.RotSystem c (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω») (SSZ.D064.magnetic h k «Ω»))
+        (And (Ne (SSZ.D064.curl (SSZ.D064.cross (SSZ.D064.axial w) (SSZ.D064.magnetic h k «Ω»))) (OfNat.ofNat 0))
+          (And (Not (SSZ.D064.reduced c (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω»)))
+            (And (Not (SSZ.D064.reduced c (SSZ.D064.axial w) (SSZ.D064.magnetic h k «Ω»)))
+              (And (Not (SSZ.D064.printed c (SSZ.D064.axial w) (SSZ.D064.electric h k «Ω»)))
+                (Ne «Ω» (SSZ.D064.branch c (HMul.hMul (Neg.neg h) w) k)))))))) :=
+  _
+
+theorem SSZ.D064.second_derivative :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» : Real) (i : Fin (OfNat.ofNat 4)),
+  And
+    (Eq (SSZ.D064.pd i (SSZ.D064.pd i (SSZ.D064.electric h k «Ω»)))
+      (HSMul.hSMul (Neg.neg (HPow.hPow (SSZ.D064.coef k «Ω» i) (OfNat.ofNat 2))) (SSZ.D064.electric h k «Ω»)))
+    (Eq (SSZ.D064.pd i (SSZ.D064.pd i (SSZ.D064.magnetic h k «Ω»)))
+      (HSMul.hSMul (Neg.neg (HPow.hPow (SSZ.D064.coef k «Ω» i) (OfNat.ofNat 2))) (SSZ.D064.magnetic h k «Ω»)))) :=
+  _
+
+theorem SSZ.D064.second_time_and_lap :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» : Real),
+  And
+    (Eq (SSZ.D064.pd (OfNat.ofNat 0) (SSZ.D064.pd (OfNat.ofNat 0) (SSZ.D064.electric h k «Ω»)))
+      (HSMul.hSMul (Neg.neg (HPow.hPow «Ω» (OfNat.ofNat 2))) (SSZ.D064.electric h k «Ω»)))
+    (And
+      (Eq (SSZ.D064.lap (SSZ.D064.electric h k «Ω»))
+        (HSMul.hSMul (Neg.neg (HPow.hPow k (OfNat.ofNat 2))) (SSZ.D064.electric h k «Ω»)))
+      (And
+        (Eq (SSZ.D064.pd (OfNat.ofNat 0) (SSZ.D064.pd (OfNat.ofNat 0) (SSZ.D064.magnetic h k «Ω»)))
+          (HSMul.hSMul (Neg.neg (HPow.hPow «Ω» (OfNat.ofNat 2))) (SSZ.D064.magnetic h k «Ω»)))
+        (Eq (SSZ.D064.lap (SSZ.D064.magnetic h k «Ω»))
+          (HSMul.hSMul (Neg.neg (HPow.hPow k (OfNat.ofNat 2))) (SSZ.D064.magnetic h k «Ω»)))))) :=
+  _
+
+theorem SSZ.D064.si.eq_1 (k «Ω» : Real) (x : SSZ.D064.Point) :
+  Eq (SSZ.D064.si k «Ω» x) (Real.sin (SSZ.D064.angle k «Ω» x)) :=
+  _
+
+theorem SSZ.D064.si_smooth (k «Ω» : Real) : ContDiff Real (OfNat.ofNat 2) (SSZ.D064.si k «Ω») := _
+
+theorem SSZ.D064.uniform.eq_1 (w : Fin (OfNat.ofNat 3) → Real) (i : Fin (OfNat.ofNat 3))
+  (x._@.VektorMaxwell.4058031289._hygCtx._hyg.12 : SSZ.D064.Point) :
+  Eq (SSZ.D064.uniform w i x._@.VektorMaxwell.4058031289._hygCtx._hyg.12) (w i) :=
+  _
+
+theorem SSZ.D064.unrotated_wave :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k c : Real),
+  And
+    (SSZ.D064.RotSystem c (OfNat.ofNat 0) (SSZ.D064.electric h k (HMul.hMul c k))
+      (SSZ.D064.magnetic h k (HMul.hMul c k)))
+    (SSZ.D064.reduced c (OfNat.ofNat 0) (SSZ.D064.electric h k (HMul.hMul c k)))) :=
+  _
+
+theorem SSZ.D064.wave_curls :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» : Real),
+  And
+    (Eq (SSZ.D064.curl (SSZ.D064.electric h k «Ω»))
+      (HSMul.hSMul (Neg.neg (HMul.hMul h k)) (SSZ.D064.electric h k «Ω»)))
+    (Eq (SSZ.D064.curl (SSZ.D064.magnetic h k «Ω»))
+      (HSMul.hSMul (Neg.neg (HMul.hMul h k)) (SSZ.D064.magnetic h k «Ω»)))) :=
+  _
+
+theorem SSZ.D064.wave_divergences (h k «Ω» : Real) :
+  And (Eq (SSZ.D064.divergence (SSZ.D064.electric h k «Ω»)) (OfNat.ofNat 0))
+    (Eq (SSZ.D064.divergence (SSZ.D064.magnetic h k «Ω»)) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.D064.wave_geometry :
+  forall {h : Real},
+  Eq (HPow.hPow h (OfNat.ofNat 2)) (OfNat.ofNat 1) → (forall (k «Ω» : Real),
+  And (Eq (SSZ.D064.dot (SSZ.D064.electric h k «Ω») (SSZ.D064.electric h k «Ω»)) (OfNat.ofNat 1))
+    (And (Eq (SSZ.D064.dot (SSZ.D064.magnetic h k «Ω») (SSZ.D064.magnetic h k «Ω»)) (OfNat.ofNat 1))
+      (And (Eq (SSZ.D064.dot (SSZ.D064.electric h k «Ω») (SSZ.D064.magnetic h k «Ω»)) (OfNat.ofNat 0))
+        (Eq (SSZ.D064.cross (SSZ.D064.electric h k «Ω») (SSZ.D064.magnetic h k «Ω»))
+          (SSZ.D064.axial (OfNat.ofNat 1)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,27 @@
+theorem SszItem9.jump.eq_1 (s : Real) :
+  Eq (SszItem9.jump s) (ite (LE.le s (OfNat.ofNat 1)) (OfNat.ofNat 0) (OfNat.ofNat 1)) :=
+  _
+
+theorem SszItem9.jump_deriv (s : Real) : Eq (deriv SszItem9.jump s) (OfNat.ofNat 0) := _
+
+theorem SszItem9.jump_discontinuous : Not (ContinuousAt SszItem9.jump (OfNat.ofNat 1)) := _
+
+theorem SszItem9.raw_zero_nonunique (p : Real) :
+  Exists
+    (fun (f : Real → Real) =>
+    Exists
+      (fun (g : Real → Real) =>
+      And
+        (forall (s : Real),
+        LT.lt (OfNat.ofNat 0) s → And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (f s)))
+          (And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (g s)))
+            (And (SszItem9.sszt_eq p (OfNat.ofNat 0) f s) (SszItem9.sszt_eq p (OfNat.ofNat 0) g s))))
+        (And (Eq (f (OfNat.ofNat 1)) (g (OfNat.ofNat 1))) (Ne (f (OfNat.ofNat 2)) (g (OfNat.ofNat 2)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

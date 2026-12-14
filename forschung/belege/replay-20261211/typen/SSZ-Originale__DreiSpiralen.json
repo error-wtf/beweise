@@ -1,0 +1,302 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.a.eq_1",
+  "type": "SSZ.D048.a = SSZ.D048.phi / (2 * Real.pi)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.all_factors",
+  "type": "SSZ.D048.factors SSZ.D048.a (Real.exp (SSZ.D048.phi / 4)) (Real.exp (SSZ.D048.phi / 2)) (Real.exp SSZ.D048.phi) ∧\n  SSZ.D048.factors SSZ.D048.b SSZ.D048.phi (SSZ.D048.phi ^ 2) (SSZ.D048.phi ^ 4) ∧\n    SSZ.D048.factors SSZ.D048.c (√SSZ.D048.phi) SSZ.D048.phi (SSZ.D048.phi ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.all_factors._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.all_factors._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.all_factors._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.all_factors._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.all_factors._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.all_factors._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.all_factors._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.c.eq_1",
+  "type": "SSZ.D048.c = Real.log SSZ.D048.phi / Real.pi"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.factors._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.factors_eq",
+  "type": "∀ (k : ℝ), SSZ.D048.factors k (Real.exp (k * (Real.pi / 2))) (Real.exp (k * Real.pi)) (Real.exp (k * (2 * Real.pi)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.geometry",
+  "type": "∀ {k : ℝ} (o t : ℝ),\n  k ∈ {SSZ.D048.a, SSZ.D048.b, SSZ.D048.c} →\n    StrictMono (SSZ.D048.r k o) ∧\n      SSZ.D048.r k o o = 1 ∧\n        0 < SSZ.D048.r k o t ∧\n          HasDerivAt (SSZ.D048.r k o) (k * SSZ.D048.r k o t) t ∧\n            (1 ≤ SSZ.D048.r k o t ↔ o ≤ t) ∧\n              (∀ (d : ℝ), SSZ.D048.r k (o + d) t = Real.exp (-k * d) * SSZ.D048.r k o t) ∧\n                (∀ (u : ℝ),\n                    ∫ (x : ℝ) in t..u, SSZ.D048.speed k o x =\n                      √(1 + k ^ 2) / k * (SSZ.D048.r k o u - SSZ.D048.r k o t)) ∧\n                  SSZ.D048.curvature k o t = (SSZ.D048.r k o t * √(1 + k ^ 2))⁻¹ ∧\n                    ∀ (d u : ℝ),\n                      ∫ (x : ℝ) in t + d..u + d, SSZ.D048.speed k o x =\n                          Real.exp (k * d) * ∫ (x : ℝ) in t..u, SSZ.D048.speed k o x ∧\n                        SSZ.D048.curvature k o (t + d) = SSZ.D048.curvature k o t / Real.exp (k * d)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.lower_rate",
+  "type": "∀ (t : ℝ), SSZ.D048.r SSZ.D048.c Real.pi t = SSZ.D048.phi ^ ((t - Real.pi) / Real.pi)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.matching_models",
+  "type": "CarmenCore.spiralA = SSZ.D048.r SSZ.D048.a Real.pi ∧ CarmenCore.spiralB = SSZ.D048.r SSZ.D048.b Real.pi"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.ordered_after",
+  "type": "∀ (o t : ℝ),\n  o < t → SSZ.D048.r SSZ.D048.c o t < SSZ.D048.r SSZ.D048.a o t ∧ SSZ.D048.r SSZ.D048.a o t < SSZ.D048.r SSZ.D048.b o t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.ordered_before",
+  "type": "∀ (o t : ℝ),\n  t < o → SSZ.D048.r SSZ.D048.b o t < SSZ.D048.r SSZ.D048.a o t ∧ SSZ.D048.r SSZ.D048.a o t < SSZ.D048.r SSZ.D048.c o t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.ordered_factors",
+  "type": "1 < √SSZ.D048.phi ∧ √SSZ.D048.phi < Real.exp (SSZ.D048.phi / 4) ∧ Real.exp (SSZ.D048.phi / 4) < SSZ.D048.phi"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.ordered_factors._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.ordered_factors._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.ordered_factors._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.ordered_factors._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.ordered_factors._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.ordered_factors._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.ordered_factors._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.quarter_c",
+  "type": "Real.exp (SSZ.D048.c * (Real.pi / 2)) = √SSZ.D048.phi"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.quarter_c._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.quarter_c._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.quarter_c._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.quarter_c._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.quarter_c._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.quarter_c._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.quarter_c._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.radii_limits",
+  "type": "∀ {k : ℝ} (o : ℝ),\n  0 < k →\n    Filter.Tendsto (SSZ.D048.r k o) Filter.atBot (nhds 0) ∧\n      Filter.Tendsto (SSZ.D048.r k o) Filter.atTop Filter.atTop ∧\n        Filter.Tendsto (SSZ.D048.r k o) (nhds 0) (nhds (Real.exp (-(k * o))))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.rate_pos",
+  "type": "∀ {k : ℝ}, k ∈ {SSZ.D048.a, SSZ.D048.b, SSZ.D048.c} → 0 < k"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.rate_pos._simp_1_1",
+  "type": "∀ {α : Type u_1} {x a : α} {s : Set α}, (x ∈ insert a s) = (x = a ∨ x ∈ s)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D048.rate_pos._simp_1_2",
+  "type": "∀ {α : Type u_1} {a b : α}, (a ∈ {b}) = (a = b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D048.three_slopes",
+  "type": "0 < SSZ.D048.c ∧ SSZ.D048.c < SSZ.D048.a ∧ SSZ.D048.a < SSZ.D048.b"
+ }
+]

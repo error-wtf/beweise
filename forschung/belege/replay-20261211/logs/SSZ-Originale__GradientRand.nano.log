@@ -1,0 +1,129 @@
+theorem SszItem9.blowup_aux :
+  forall {M C : Real} {l : Filter Real},
+  Filter.Tendsto (fun (s : Real) => HSub.hSub C (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) s)) l
+      (nhds (OfNat.ofNat 0)) →
+  Filter.Eventually (fun (s : Real) => Membership.mem (SszItem9.domain M C) s) l → Filter.Tendsto (SszItem9.value M C)
+    l Filter.atTop :=
+  _
+
+theorem SszItem9.central_limit :
+  forall {M : Real},
+  LT.lt M (OfNat.ofNat 0) → (forall (C : Real),
+  Filter.Tendsto (SszItem9.value M C) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds (Neg.neg (OfNat.ofNat 1)))) :=
+  _
+
+theorem SszItem9.central_limit._simp_1_1.{u_1} :
+  forall {G : Type u_1} [inst._@.Mathlib.Algebra.Group.DivInvMonoid.1234330678._hygCtx._hyg.3 : SubNegMonoid G]
+    (a b : G),
+  Eq (HAdd.hAdd a (Neg.neg b)) (HSub.hSub a b) :=
+  _
+
+theorem SszItem9.central_limit._simp_1_2.{u_1} :
+  forall {G : Type u_1} [inst._@.Mathlib.Algebra.Group.DivInvMonoid.1234330678._hygCtx._hyg.3 : DivInvMonoid G]
+    (a b : G),
+  Eq (HMul.hMul a (Inv.inv b)) (HDiv.hDiv a b) :=
+  _
+
+theorem SszItem9.endpoint_zero :
+  forall {M C : Real},
+  Ne M (OfNat.ofNat 0) → Ne C (OfNat.ofNat 0) → Filter.Tendsto
+    (fun (s : Real) => HSub.hSub C (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) s))
+    (nhds (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) C)) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SszItem9.far_blowup :
+  forall {M : Real},
+  LT.lt M (OfNat.ofNat 0) → Filter.Tendsto (SszItem9.value M (OfNat.ofNat 0)) Filter.atTop Filter.atTop :=
+  _
+
+theorem SszItem9.far_limit :
+  forall {C : Real} (M : Real),
+  LT.lt (OfNat.ofNat 0) C → Filter.Tendsto (SszItem9.value M C) Filter.atTop
+    (nhds (HSub.hSub (Inv.inv (Real.sqrt C)) (OfNat.ofNat 1))) :=
+  _
+
+theorem SszItem9.left_blowup :
+  forall {M C : Real},
+  LT.lt (OfNat.ofNat 0) M → LT.lt (OfNat.ofNat 0) C → Filter.Tendsto (SszItem9.value M C)
+    (nhdsWithin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) C) (Set.Ioi (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) C)))
+    Filter.atTop :=
+  _
+
+theorem SszItem9.negative_parameter_domain :
+  forall {M C : Real},
+  LT.lt C (OfNat.ofNat 0) → Eq (SszItem9.domain M C)
+    (Set.Ioo (OfNat.ofNat 0) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) C)) :=
+  _
+
+theorem SszItem9.no_global_positive_mass :
+  forall {M : Real},
+  LT.lt (OfNat.ofNat 0) M → Not
+    (Exists
+      (fun (f : Real → Real) =>
+      forall (s : Real),
+      LT.lt (OfNat.ofNat 0) s → And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (f s)))
+        (SszItem9.sszt_eq (OfNat.ofNat 3) M f s))) :=
+  _
+
+theorem SszItem9.nonpositive_initial_cases :
+  forall {M r₀ x : Real},
+  LE.le M (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Or
+    (And (LE.le (OfNat.ofNat 0) (SszItem9.initialC M r₀ x))
+      (Eq (SszItem9.domain M (SszItem9.initialC M r₀ x)) (Set.Ioi (OfNat.ofNat 0))))
+    (And (LT.lt M (OfNat.ofNat 0))
+      (And (LT.lt (SszItem9.initialC M r₀ x) (OfNat.ofNat 0))
+        (And (LT.lt r₀ (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) (SszItem9.initialC M r₀ x)))
+          (Eq (SszItem9.domain M (SszItem9.initialC M r₀ x))
+            (Set.Ioo (OfNat.ofNat 0) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) (SszItem9.initialC M r₀ x))))))) :=
+  _
+
+theorem SszItem9.nonpositive_mass_domain :
+  forall {M C : Real},
+  LE.le M (OfNat.ofNat 0) → LE.le (OfNat.ofNat 0) C → Or (LT.lt M (OfNat.ofNat 0)) (LT.lt (OfNat.ofNat 0) C) → Eq
+    (SszItem9.domain M C) (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem SszItem9.parameter_unique :
+  forall {M C r x : Real},
+  Membership.mem (SszItem9.domain M C) r → Eq (SszItem9.value M C r) x → Eq C (SszItem9.initialC M r x) :=
+  _
+
+theorem SszItem9.positive_domain :
+  forall {M C : Real},
+  LT.lt (OfNat.ofNat 0) M → LT.lt (OfNat.ofNat 0) C → Eq (SszItem9.domain M C)
+    (Set.Ioi (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) C)) :=
+  _
+
+theorem SszItem9.positive_mass_initial :
+  forall {M r₀ x : Real},
+  LT.lt (OfNat.ofNat 0) M → LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → And
+    (LT.lt (OfNat.ofNat 0) (SszItem9.initialC M r₀ x))
+    (And (LT.lt (OfNat.ofNat 0) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) (SszItem9.initialC M r₀ x)))
+      (LT.lt (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) (SszItem9.initialC M r₀ x)) r₀)) :=
+  _
+
+theorem SszItem9.right_blowup :
+  forall {M C : Real},
+  LT.lt M (OfNat.ofNat 0) → LT.lt C (OfNat.ofNat 0) → Filter.Tendsto (SszItem9.value M C)
+    (nhdsWithin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) C) (Set.Iio (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) C)))
+    Filter.atTop :=
+  _
+
+theorem SszItem9.shift_quarter_mass (M C r : Real) :
+  Eq (SszItem9.sol_p3 (HMul.hMul (OfNat.ofNat 4) M) (HMul.hMul (Neg.neg (OfNat.ofNat 2)) C) r) (SszItem9.value M C r) :=
+  _
+
+theorem SszItem9.sol_p3.eq_1 (M C r : Real) :
+  Eq (SszItem9.sol_p3 M C r)
+    (HSub.hSub
+      (HPow.hPow (HDiv.hDiv (Neg.neg (OfNat.ofNat 2)) (HAdd.hAdd (HDiv.hDiv M r) C))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (OfNat.ofNat 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

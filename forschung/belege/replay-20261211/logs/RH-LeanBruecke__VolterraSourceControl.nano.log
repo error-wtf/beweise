@@ -53,6 +53,40 @@ theorem VolterraSourceControl.weighted_integrable (z : Complex) :
       (Complex.ofReal (VolterraSourceControl.source x))) MeasureTheory.MeasureSpace.volume :=
   _
 
+theorem _private.VolterraSourceControl.0.VolterraSourceControl.split_integrand (z : Complex) (x : Real) :
+  Eq
+    (HMul.hMul (Complex.exp (HMul.hMul (HMul.hMul Complex.I z) (Complex.ofReal x)))
+      (Complex.ofReal (VolterraSourceControl.source x)))
+    (HAdd.hAdd
+      (HMul.hMul (Complex.ofReal VolterraSourceControl.weight) (VolterraSourceControl.term z (OfNat.ofNat 0) x))
+      (HAdd.hAdd (VolterraSourceControl.term z (OfNat.ofNat 1) x)
+        (VolterraSourceControl.term z (Neg.neg (OfNat.ofNat 1)) x))) :=
+  _
+
+theorem _private.VolterraSourceControl.0.VolterraSourceControl.term_integrable (z : Complex) (a : Real) :
+  MeasureTheory.Integrable (VolterraSourceControl.term z a) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem _private.VolterraSourceControl.0.VolterraSourceControl.term_integral (z : Complex) (a : Real) :
+  Eq (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : Real) => VolterraSourceControl.term z a x))
+    (HMul.hMul
+      (HMul.hMul
+        (HPow.hPow (HDiv.hDiv (Complex.ofReal Real.pi) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (Complex.exp (Neg.neg (HPow.hPow z (OfNat.ofNat 2)))))
+      (Complex.exp (HMul.hMul (HMul.hMul Complex.I z) (Complex.ofReal a)))) :=
+  _
+
+theorem _private.VolterraSourceControl.0.VolterraSourceControl.term_quadratic (z : Complex) (a x : Real) :
+  Eq (VolterraSourceControl.term z a x)
+    (Complex.exp
+      (HSub.hSub
+        (HAdd.hAdd
+          (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4))
+            (HPow.hPow (Complex.ofReal x) (OfNat.ofNat 2)))
+          (HMul.hMul (HAdd.hAdd (HDiv.hDiv (Complex.ofReal a) (OfNat.ofNat 2)) (HMul.hMul Complex.I z))
+            (Complex.ofReal x))) (HDiv.hDiv (HPow.hPow (Complex.ofReal a) (OfNat.ofNat 2)) (OfNat.ofNat 4)))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

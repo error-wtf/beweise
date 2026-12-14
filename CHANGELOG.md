@@ -1,5 +1,12 @@
 # Änderungen am Archiv
 
+## 14.12.2026 – Zusammenführung aller Forschungsstränge ins `main` und `SSZ-Uhr` (Trägheit, Zweig-No-Go, Gitterkraft, Ring-Walk)
+
+**Kombinierter Voll-Replay vom 14. Dezember 2026.** Der [Replay](forschung/belege/quittung.json) umfasst 381 gezählte Module in 38 Gruppen mit 5188 diagnostizierten Theoremen einschließlich Hilfssätzen und 5188 mit Nanoda nachgerechneten Theoremen (2761 direkt im Quelltext deklarierte Sätze, 2111 `#print axioms`-Abfragen, 14 erwartete rote Tore, `fehlgeschlagen: []`). Zusammengeführt in `main`:
+- **`SSZ-Uhr` (+2 Module, +17 exportierte Deklarationen, insgesamt 9 neue Module / 79 exportierte Deklarationen in [INNERE_SEGMENTIERUNG.md](forschung/ssz/traversal-uhr/INNERE_SEGMENTIERUNG.md)):** [DynamicalInertiaAndBranches.lean](forschung/ssz/traversal-uhr/DynamicalInertiaAndBranches.lean) (53 Replay-Theoreme: kanonische vs. effektive Trägheit, Uhr-Trägheits-Identität, Zweig-No-Go `q ↔ π − q`, einseitige Divergenz bei `q → π/2⁻`, strikte 3-Uhren-Ordnung `0 < D_gap < ℒ/θ < D_SR`) und [LatticeForceAndRingWalk.lean](forschung/ssz/traversal-uhr/LatticeForceAndRingWalk.lean) (38 Replay-Theoreme: `ℤ`-Gitterwalk `lineStep`, Peierls-Stoß, adiabatische Arbeits-Energie-Bilanz vs. `sin`-Nichtadditivität, `ℤ/Nℤ`-Ring-Walk, Sagnac-Kopplung, IBP-Trennung und strukturelle Brücke zu `N'=4(1+Ξ)`).
+- **`SSZ-Originale`, `SSZ-Core` (`OriginalCorrections`, `SpiralRepair`), `RH-Xi`, `SSZ-GM-Korrektur` (M1-Konzentration) und `ORIGINAL_AUDIT_BATCH1_20261213.md`:** aus den lokalen Forschungsständen (`64961f9`, `04d1ec8`, `c426505`) verlustfrei übernommen und im gemeinsamen Replay bestätigt.
+- **ZCode-Gegenprobe:** unabhängiger M1-Stand (`7fc8049`, 21 Module unter [quellen/zcode-gegenprobe-20261213/](quellen/zcode-gegenprobe-20261213/README.md)) dauerhaft im Archiv gesichert.
+
 ## 13.12.2026 – Mathematische Prüfung der Originalarbeiten
 
 **Gesamtlauf vom 13. Dezember 2026.** Der [Replay](forschung/belege/quittung.json) lief von 2026-12-13T19:51:14Z bis 2026-12-13T20:39:28Z. Er umfasst 340 gezählte Module in 37 Gruppen mit 4556 diagnostizierten Theoremen einschließlich Hilfssätzen und 4365 öffentlichen Theoremen im Nanoda-Lauf. Die 14 erwarteten roten Tore bleiben bestehen. Die Gruppe [SSZ-Originale](forschung/ssz/originale/README.md) umfasst zehn Module mit 120 expliziten Sätzen. Die 197 Einträge im Replay schließen automatisch erzeugte Deklarationen ein. Die Abdeckung aller Originalaussagen bleibt offen.

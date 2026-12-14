@@ -1,0 +1,117 @@
+theorem RHPhaseParity.quartet.eq_1 (a b : Real) (z : Complex) :
+  Eq (RHPhaseParity.quartet a b z)
+    (HMul.hMul
+      (HAdd.hAdd (HPow.hPow (HSub.hSub z (Complex.ofReal a)) (OfNat.ofNat 2))
+        (HPow.hPow (Complex.ofReal b) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HPow.hPow (HAdd.hAdd z (Complex.ofReal a)) (OfNat.ofNat 2))
+        (HPow.hPow (Complex.ofReal b) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHPhaseParity.quartet_conj (a b : Real) (z : Complex) :
+  Eq (RHPhaseParity.quartet a b (DFunLike.coe (starRingEnd Complex) z))
+    (DFunLike.coe (starRingEnd Complex) (RHPhaseParity.quartet a b z)) :=
+  _
+
+theorem RHPhaseParity.quartet_entire (a b : Real) : Differentiable Complex (RHPhaseParity.quartet a b) := _
+
+theorem RHPhaseParity.quartet_factor (a b : Real) (z : Complex) :
+  Eq (RHPhaseParity.quartet a b z)
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (HSub.hSub z (HAdd.hAdd (Complex.ofReal a) (HMul.hMul (Complex.ofReal b) Complex.I)))
+          (HSub.hSub z (HSub.hSub (Complex.ofReal a) (HMul.hMul (Complex.ofReal b) Complex.I))))
+        (HSub.hSub z (HAdd.hAdd (Neg.neg (Complex.ofReal a)) (HMul.hMul (Complex.ofReal b) Complex.I))))
+      (HSub.hSub z (HSub.hSub (Neg.neg (Complex.ofReal a)) (HMul.hMul (Complex.ofReal b) Complex.I)))) :=
+  _
+
+theorem RHPhaseParity.quartet_gate_fails :
+  LT.lt
+    (Complex.re
+      (HMul.hMul
+        (deriv (RHPhaseParity.quartet (OfNat.ofNat 1) (OfNat.ofNat 1))
+          (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) Complex.I))
+        (DFunLike.coe (starRingEnd Complex)
+          (RHPhaseParity.quartet (OfNat.ofNat 1) (OfNat.ofNat 1)
+            (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) Complex.I))))) (OfNat.ofNat 0) :=
+  _
+
+theorem RHPhaseParity.quartet_imag_axis (a b t : Real) :
+  Eq (RHPhaseParity.quartet a b (HMul.hMul (Complex.ofReal t) Complex.I))
+    (Complex.ofReal
+      (HAdd.hAdd
+        (HPow.hPow
+          (HSub.hSub (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+            (HPow.hPow t (OfNat.ofNat 2))) (OfNat.ofNat 2))
+        (HPow.hPow (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) t) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHPhaseParity.quartet_imag_pos :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → (forall (t : Real),
+  LT.lt (OfNat.ofNat 0) (Complex.re (RHPhaseParity.quartet a b (HMul.hMul (Complex.ofReal t) Complex.I)))) :=
+  _
+
+theorem RHPhaseParity.quartet_neg (a b : Real) (z : Complex) :
+  Eq (RHPhaseParity.quartet a b (Neg.neg z)) (RHPhaseParity.quartet a b z) :=
+  _
+
+theorem RHPhaseParity.quartet_off_axis :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall (b : Real),
+  Exists
+    (fun (z : Complex) =>
+    And (Eq (RHPhaseParity.quartet a b z) (OfNat.ofNat 0)) (LT.lt (OfNat.ofNat 0) (Complex.re z)))) :=
+  _
+
+theorem RHPhaseParity.quartet_real_axis (a b x : Real) :
+  Eq (RHPhaseParity.quartet a b (Complex.ofReal x))
+    (Complex.ofReal
+      (HMul.hMul (HAdd.hAdd (HPow.hPow (HSub.hSub x a) (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+        (HAdd.hAdd (HPow.hPow (HAdd.hAdd x a) (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))))) :=
+  _
+
+theorem RHPhaseParity.quartet_real_coeffs (a b : Real) (z : Complex) :
+  Eq (RHPhaseParity.quartet a b z)
+    (HAdd.hAdd
+      (HAdd.hAdd (HPow.hPow z (OfNat.ofNat 4))
+        (HMul.hMul
+          (Complex.ofReal
+            (HMul.hMul (OfNat.ofNat 2) (HSub.hSub (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow a (OfNat.ofNat 2)))))
+          (HPow.hPow z (OfNat.ofNat 2))))
+      (Complex.ofReal
+        (HPow.hPow (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHPhaseParity.quartet_real_pos (a : Real) :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → (forall (x : Real),
+  LT.lt (OfNat.ofNat 0) (Complex.re (RHPhaseParity.quartet a b (Complex.ofReal x)))) :=
+  _
+
+theorem RHPhaseParity.quartet_roots (a b : Real) (z : Complex) :
+  Iff (Eq (RHPhaseParity.quartet a b z) (OfNat.ofNat 0))
+    (Or (Eq z (HAdd.hAdd (Complex.ofReal a) (HMul.hMul (Complex.ofReal b) Complex.I)))
+      (Or (Eq z (HSub.hSub (Complex.ofReal a) (HMul.hMul (Complex.ofReal b) Complex.I)))
+        (Or (Eq z (HAdd.hAdd (Neg.neg (Complex.ofReal a)) (HMul.hMul (Complex.ofReal b) Complex.I)))
+          (Eq z (HSub.hSub (Neg.neg (Complex.ofReal a)) (HMul.hMul (Complex.ofReal b) Complex.I)))))) :=
+  _
+
+theorem RHPhaseParity.quartet_roots._simp_1_1.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Defs.1984644472._hygCtx._hyg.4 : MulZeroClass M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Defs.1984644472._hygCtx._hyg.7 : NoZeroDivisors M₀] {a b : M₀},
+  Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) (Or (Eq a (OfNat.ofNat 0)) (Eq b (OfNat.ofNat 0))) :=
+  _
+
+theorem RHPhaseParity.quartet_roots._simp_1_2.{u_3} :
+  forall {G : Type u_3} [inst._@.Mathlib.Algebra.Group.Basic.1964277017._hygCtx._hyg.6 : AddGroup G] {a b : G},
+  Eq (Eq (HSub.hSub a b) (OfNat.ofNat 0)) (Eq a b) :=
+  _
+
+theorem RHPhaseParity.quartet_roots._simp_1_3 : forall {a b c : Prop}, Eq (Or (Or a b) c) (Or a (Or b c)) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

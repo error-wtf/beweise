@@ -72,6 +72,20 @@ theorem TraversalKernel.vertex_closure_not_phase_closure :
   And (Eq (OfNat.ofNat 0) (OfNat.ofNat 0)) (Not (TraversalKernel.phaseClosed (OfNat.ofNat 1) (OfNat.ofNat 2))) :=
   _
 
+theorem _private.lean.TraversalKernel.0.TraversalKernel.endpoints.match_1.eq_1.{u_1} :
+  forall {State : Type 0} (motive : Nat → State → Sort u_1) (state : State)
+    (h_1 : (forall (state : State), motive (OfNat.ofNat 0) state))
+    (h_2 : (forall (n : Nat) (state : State), motive (Nat.succ n) state)),
+  Eq (TraversalKernel.endpoints.match_1 motive (OfNat.ofNat 0) state h_1 h_2) (h_1 state) :=
+  _
+
+theorem _private.lean.TraversalKernel.0.TraversalKernel.endpoints.match_1.eq_2.{u_1} :
+  forall {State : Type 0} (motive : Nat → State → Sort u_1) (n : Nat) (state : State)
+    (h_1 : (forall (state : State), motive (OfNat.ofNat 0) state))
+    (h_2 : (forall (n : Nat) (state : State), motive (Nat.succ n) state)),
+  Eq (TraversalKernel.endpoints.match_1 motive (Nat.succ n) state h_1 h_2) (h_2 n state) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

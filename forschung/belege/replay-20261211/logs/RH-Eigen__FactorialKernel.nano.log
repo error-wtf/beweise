@@ -44,6 +44,21 @@ theorem RHResearch.FactorialKernel.log_factorial_eq_vonMangoldt (n : Nat) :
         (fun (i : Nat) => DFunLike.coe ArithmeticFunction.vonMangoldt i))) :=
   _
 
+theorem _private.FactorialKernel.0.RHResearch.FactorialKernel.baseline_step (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) :
+  Eq
+    (HSub.hSub
+      (RHResearch.FactorialKernel.cell (HAdd.hAdd n (OfNat.ofNat 1))
+        (Real.log (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1)))))
+      (RHResearch.FactorialKernel.cell n (Real.log (Nat.cast n))))
+    (HSub.hSub (OfNat.ofNat 1)
+      (HMul.hMul (Nat.cast n) (Real.log (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast n)))))) :=
+  _
+
+theorem _private.FactorialKernel.0.RHResearch.FactorialKernel.log_lower (x : Real) (hx : LE.le (OfNat.ofNat 0) x) :
+  LE.le (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) x) (HAdd.hAdd (OfNat.ofNat 2) x))
+    (Real.log (HAdd.hAdd (OfNat.ofNat 1) x)) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

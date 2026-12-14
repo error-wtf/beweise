@@ -34,6 +34,116 @@ theorem ThetaMellinExplicitBand.thetaSeries_mellin_re_lower (s : Complex) (h₀ 
     (Complex.re (mellin ThetaMellinExchange.thetaSeries s)) :=
   _
 
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g.eq_1 (s : Complex) (t : Real) :
+  Eq (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g s t)
+    (Complex.re
+      (HSMul.hSMul (HPow.hPow (Complex.ofReal t) (HSub.hSub s (OfNat.ofNat 1))) (ThetaMellinExchange.thetaSeries t))) :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g_eq (s : Complex) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 0) t → Eq (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g s t)
+    (HMul.hMul
+      (HMul.hMul (HPow.hPow t (HSub.hSub (Complex.re s) (OfNat.ofNat 1)))
+        (Real.cos (HMul.hMul (Real.log t) (Complex.im s)))) (Complex.re (ThetaMellinExchange.thetaSeries t))) :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g_integrable (s : Complex) :
+  MeasureTheory.Integrable (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g s)
+    _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.μ :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g_ofReal (x : Real) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 0) t → Eq (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g (Complex.ofReal x) t)
+    (HMul.hMul (HPow.hPow t (HSub.hSub x (OfNat.ofNat 1))) (Complex.re (ThetaMellinExchange.thetaSeries t))) :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.integral_g (s : Complex) :
+  Eq
+    (MeasureTheory.integral _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.μ
+      (fun (t : Real) => _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g s t))
+    (Complex.re (mellin ThetaMellinExchange.thetaSeries s)) :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.log_majorant :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 0) t → LE.le (abs (Real.log t)) (HSub.hSub (HAdd.hAdd t (Inv.inv t)) (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower (s : Complex)
+  (h₀ : LE.le (OfNat.ofNat 0) (Complex.re s)) (h₁ : LE.le (Complex.re s) (OfNat.ofNat 1)) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 0) t → LE.le
+    (HSub.hSub
+      (HSub.hSub (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g (OfNat.ofNat 1) t)
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+          (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g (OfNat.ofNat 2) t)))
+      (HMul.hMul (abs (Complex.im s))
+        (HAdd.hAdd (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g (Neg.neg (OfNat.ofNat 1)) t)
+          (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g (OfNat.ofNat 2) t))))
+    (_private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.g s t) :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.pointwise_lower._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.power_bounds :
+  forall {t x : Real},
+  LT.lt (OfNat.ofNat 0) t → LE.le (OfNat.ofNat 0) x → LE.le x (OfNat.ofNat 1) → And
+    (LE.le (HSub.hSub t (HDiv.hDiv (HPow.hPow t (OfNat.ofNat 2)) (OfNat.ofNat 2))) (HPow.hPow t x))
+    (LE.le (HPow.hPow t x) (HAdd.hAdd (OfNat.ofNat 1) t)) :=
+  _
+
+theorem _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.μ.eq_1 :
+  Eq _private.ThetaMellinExplicitBand.0.ThetaMellinExplicitBand.μ
+    (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)

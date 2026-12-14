@@ -1,32 +1,33 @@
 # Kernel-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-13T20:39:28Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
+Stand des strikten Replays: 2026-12-14T02:33:29Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
 Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokollen; Maschinenfassung [LEAN_KERNEL_VERIFICATION.json](LEAN_KERNEL_VERIFICATION.json).
 
-**4903 Einträge im Typprotokoll (4687 verschiedene Namen): 4903 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
+**5535 Einträge im Typprotokoll (5317 verschiedene Namen): 5535 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
 
 | Gruppe | Module | gezählt | Theoreme (Quittung) | Typprotokoll | davon LEAN_OK |
 |---|---:|---:|---:|---:|---:|
-| Mathverify | 33 | 33 | 302 | 302 | 302 |
+| Mathverify | 33 | 33 | 304 | 304 | 304 |
 | Mathverify-Arbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-SondeArbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-Vorlagen | 1 | 0 | 10 | 10 | 10 |
 | RH | 13 | 13 | 129 | 129 | 129 |
 | RH-Eigen | 53 | 53 | 528 | 528 | 528 |
 | RH-LeanBruecke | 2 | 2 | 15 | 15 | 15 |
+| RH-Xi | 9 | 9 | 127 | 127 | 127 |
 | SSZ-AbnahmeNegativ | 8 | 8 | 41 | 41 | 41 |
 | SSZ-Abschluss | 4 | 3 | 59 | 59 | 59 |
 | SSZ-ArbeitsFassungen | 4 | 4 | 10 | 10 | 10 |
-| SSZ-Core | 14 | 14 | 467 | 467 | 467 |
+| SSZ-Core | 16 | 16 | 490 | 490 | 490 |
 | SSZ-Einzelbezug | 8 | 7 | 104 | 104 | 104 |
 | SSZ-Fassungen | 10 | 10 | 0 | 0 | 0 |
 | SSZ-GM | 25 | 25 | 594 | 594 | 594 |
-| SSZ-GM-Korrektur | 60 | 60 | 1025 | 1025 | 1025 |
+| SSZ-GM-Korrektur | 76 | 76 | 1117 | 1117 | 1117 |
 | SSZ-Identifizierbarkeit | 9 | 6 | 92 | 92 | 92 |
 | SSZ-NachtragMason | 15 | 15 | 114 | 114 | 114 |
 | SSZ-NachtragSagnac | 3 | 3 | 11 | 11 | 11 |
 | SSZ-Operatoren | 17 | 14 | 126 | 126 | 126 |
-| SSZ-Originale | 10 | 10 | 197 | 197 | 197 |
+| SSZ-Originale | 22 | 22 | 494 | 494 | 494 |
 | SSZ-Portal | 10 | 10 | 115 | 115 | 115 |
 | SSZ-PortalHistorisch | 1 | 1 | 4 | 4 | 4 |
 | SSZ-ProfilQNM | 12 | 8 | 80 | 80 | 80 |
@@ -38,7 +39,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 | SSZ-TraversalKernel | 1 | 0 | 12 | 12 | 12 |
 | SSZ-TraversalKernelV1 | 1 | 0 | 22 | 22 | 22 |
 | SSZ-Traversalsegmente | 7 | 4 | 123 | 123 | 123 |
-| SSZ-Uhr | 14 | 13 | 321 | 321 | 321 |
+| SSZ-Uhr | 16 | 15 | 412 | 412 | 412 |
 | SSZ-V16 | 2 | 2 | 21 | 21 | 21 |
 | SSZ-V17 | 1 | 1 | 8 | 8 | 8 |
 | SSZ-V18 | 1 | 1 | 8 | 8 | 8 |
@@ -57,7 +58,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 - Im Quelltext deklarierte Axiome: 1.
 - Module mit `#print axioms`-Abfragen zu Konstanten anderer Module: 36 (`SSZ-ArbeitsFassungen/CheckScope`, `SSZ-Core/Audit`, `SSZ-Einzelbezug/AxiomsCheck`, `SSZ-Einzelbezug/CheckConditioning`, `SSZ-Einzelbezug/CheckSegmentedEnergyExact`, `SSZ-Identifizierbarkeit/axiom_check`, `SSZ-Identifizierbarkeit/axiom_check_nogo`, `SSZ-Identifizierbarkeit/e9cadbc84612.axiom_check`, `SSZ-Identifizierbarkeit/nogo_axiom_check`, `SSZ-Identifizierbarkeit/rank2_axiom_check`, `SSZ-NachtragMason/CheckE067MasonAlgebra`, `SSZ-NachtragMason/CheckMasonCertificate`, `SSZ-NachtragMason/CheckMasonNeumann`, `SSZ-NachtragMason/CheckMasonResolventRefined`, `SSZ-NachtragMason/MasonGeneral.Main`, `SSZ-NachtragMason/Neumann.AxiomCheck`, `SSZ-Operatoren/CheckDynamicSchur`, `SSZ-Operatoren/CheckMultiField`, `SSZ-Operatoren/CheckNonlinear`, `SSZ-Operatoren/CheckRadial`, `SSZ-Operatoren/E067_LEAN_B_Consumer`, `SSZ-Portal/Check`, `SSZ-PortalHistorisch/10cca1b0b9dc.Check`, `SSZ-PortalHistorisch/b78ee50a52cd.Check`, `SSZ-PortalHistorisch/d5227e195889.Check`, `SSZ-ProfilQNM/CheckP0`, `SSZ-ProfilQNM/CheckQNMFluxOrientation`, `SSZ-ProfilQNM/CheckSSZProfileComparison`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@103b192f5603.SSZProfileDisambiguation`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@368a32a2c764.SSZProfileDisambiguation`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@3d2d8122a72d.SSZProfileDisambiguation`, `SSZ-Pruefquellen/NamedAxiomReadback`, `SSZ-RadialP0/AxiomCheck`, `SSZ-TransportFehler/640911706a83.CheckRichardsonErrorBound`, `SSZ-Traversalsegmente/CheckReferenceWalk`, `SSZ-V16/Audit`).
 - Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}.
-- Namen, die in zwei Gruppen stehen: 154 (`ClosureEvidence.nodeReady.eq_1` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff._simp_1_2` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff._simp_1_3` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden).
+- Namen, die in zwei Gruppen stehen: 156 (`ClosureEvidence.nodeReady.eq_1` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff._simp_1_2` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff._simp_1_3` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden).
 
 ## Grenzen
 

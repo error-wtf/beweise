@@ -18,6 +18,82 @@ theorem GStatus.pass.sizeOf_spec : Eq (SizeOf.sizeOf GStatus.pass) (OfNat.ofNat 
 
 theorem GStatus.unknown.sizeOf_spec : Eq (SizeOf.sizeOf GStatus.unknown) (OfNat.ofNat 1) := _
 
+theorem _private.ClosureEvaluatorSoundness.0.depBlocked.match_1.eq_1.{u_1} (motive : Option GRes → Sort u_1)
+  (h_1 : Unit → motive Option.none) (h_2 : (forall (dr : GRes), motive (Option.some dr))) :
+  Eq (depBlocked.match_1 motive Option.none h_1 h_2) (h_1 Unit.unit) :=
+  _
+
+theorem _private.ClosureEvaluatorSoundness.0.depBlocked.match_1.eq_2.{u_1} (motive : Option GRes → Sort u_1)
+  (dr : GRes) (h_1 : Unit → motive Option.none) (h_2 : (forall (dr : GRes), motive (Option.some dr))) :
+  Eq (depBlocked.match_1 motive (Option.some dr) h_1 h_2) (h_2 dr) :=
+  _
+
+theorem _private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_1.{u_1} (motive :
+    GStatus → Option Nat → Nat → Sort u_1) (t tree : Nat)
+  (h_1 : (forall (t tree : Nat), motive GStatus.pass (Option.some t) tree))
+  (h_2 : Nat → motive GStatus.pass Option.none x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.69)
+  (h_3 :
+    Option Nat → Nat → motive GStatus.fail x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.83
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.82)
+  (h_4 :
+    Option Nat → Nat → motive GStatus.unknown x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.97
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.96) :
+  Eq (gateBlocked.match_1 motive GStatus.pass (Option.some t) tree h_1 h_2 h_3 h_4) (h_1 t tree) :=
+  _
+
+theorem _private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_2.{u_1} (motive :
+    GStatus → Option Nat → Nat → Sort u_1) (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.69 : Nat)
+  (h_1 : (forall (t tree : Nat), motive GStatus.pass (Option.some t) tree))
+  (h_2 : Nat → motive GStatus.pass Option.none x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.69)
+  (h_3 :
+    Option Nat → Nat → motive GStatus.fail x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.83
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.82)
+  (h_4 :
+    Option Nat → Nat → motive GStatus.unknown x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.97
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.96) :
+  Eq
+    (gateBlocked.match_1 motive GStatus.pass Option.none x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.69 h_1
+      h_2 h_3 h_4) (h_2 x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.69) :=
+  _
+
+theorem _private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_3.{u_1} (motive :
+    GStatus → Option Nat → Nat → Sort u_1)
+  (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.83 : Option Nat)
+  (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.82 : Nat)
+  (h_1 : (forall (t tree : Nat), motive GStatus.pass (Option.some t) tree))
+  (h_2 : Nat → motive GStatus.pass Option.none x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.69)
+  (h_3 :
+    Option Nat → Nat → motive GStatus.fail x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.83
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.82)
+  (h_4 :
+    Option Nat → Nat → motive GStatus.unknown x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.97
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.96) :
+  Eq
+    (gateBlocked.match_1 motive GStatus.fail x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.83
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.82 h_1 h_2 h_3 h_4)
+    (h_3 x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.83
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.82) :=
+  _
+
+theorem _private.ClosureEvaluatorSoundness.0.gateBlocked.match_1.eq_4.{u_1} (motive :
+    GStatus → Option Nat → Nat → Sort u_1)
+  (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.97 : Option Nat)
+  (x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.96 : Nat)
+  (h_1 : (forall (t tree : Nat), motive GStatus.pass (Option.some t) tree))
+  (h_2 : Nat → motive GStatus.pass Option.none x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.69)
+  (h_3 :
+    Option Nat → Nat → motive GStatus.fail x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.83
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.82)
+  (h_4 :
+    Option Nat → Nat → motive GStatus.unknown x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.97
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.96) :
+  Eq
+    (gateBlocked.match_1 motive GStatus.unknown x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.97
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.96 h_1 h_2 h_3 h_4)
+    (h_4 x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.97
+      x._@.ClosureEvaluatorSoundness.1463321933._hygCtx._hyg.96) :=
+  _
+
 theorem closurePass.eq_1 (declared : String → Bool) (ids : List String) (deps : String → List String)
   (results : String → Option GRes) (tree : Nat) :
   Eq (closurePass declared ids deps results tree)
