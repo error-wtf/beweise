@@ -1,9 +1,9 @@
 # Kernel-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-14T14:45:43Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
+Stand des strikten Replays: 2026-12-14T17:08:42Z, Beleg `belege/replay-20261211` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
 Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokollen; Maschinenfassung [LEAN_KERNEL_VERIFICATION.json](LEAN_KERNEL_VERIFICATION.json).
 
-**5886 Einträge im Typprotokoll (5668 verschiedene Namen): 5886 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
+**5912 Einträge im Typprotokoll (5694 verschiedene Namen): 5912 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
 
 | Gruppe | Module | gezählt | Theoreme (Quittung) | Typprotokoll | davon LEAN_OK |
 |---|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 | Mathverify-Arbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-SondeArbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-Vorlagen | 1 | 0 | 10 | 10 | 10 |
-| RH | 18 | 18 | 366 | 366 | 366 |
+| RH | 19 | 19 | 388 | 388 | 388 |
 | RH-Eigen | 53 | 53 | 528 | 528 | 528 |
 | RH-LeanBruecke | 2 | 2 | 15 | 15 | 15 |
 | RH-Xi | 10 | 10 | 142 | 142 | 142 |
@@ -22,7 +22,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 | SSZ-Einzelbezug | 8 | 7 | 104 | 104 | 104 |
 | SSZ-Fassungen | 10 | 10 | 0 | 0 | 0 |
 | SSZ-GM | 25 | 25 | 594 | 594 | 594 |
-| SSZ-GM-Korrektur | 78 | 78 | 1149 | 1149 | 1149 |
+| SSZ-GM-Korrektur | 79 | 79 | 1153 | 1153 | 1153 |
 | SSZ-Identifizierbarkeit | 9 | 6 | 92 | 92 | 92 |
 | SSZ-NachtragMason | 15 | 15 | 114 | 114 | 114 |
 | SSZ-NachtragSagnac | 3 | 3 | 11 | 11 | 11 |

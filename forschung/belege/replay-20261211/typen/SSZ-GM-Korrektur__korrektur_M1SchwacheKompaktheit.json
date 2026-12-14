@@ -1,0 +1,38 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.hilbert_bounded_seq_weak_subseq",
+  "type": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [CompleteSpace E] (x : ℕ → E) {R : ℝ},\n  0 ≤ R →\n    (∀ (n : ℕ), ‖x n‖ ≤ R) →\n      ∃ φ x₀,\n        StrictMono φ ∧\n          ‖x₀‖ ≤ R ∧ ∀ (v : E), Filter.Tendsto (fun k => inner ℝ (x (φ k)) v) Filter.atTop (nhds (inner ℝ x₀ v))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.hilbert_strong_of_weak_and_norm",
+  "type": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x : ℕ → E} {x₀ : E},\n  (∀ (v : E), Filter.Tendsto (fun k => inner ℝ (x k) v) Filter.atTop (nhds (inner ℝ x₀ v))) →\n    Filter.Tendsto (fun k => ‖x k‖) Filter.atTop (nhds ‖x₀‖) →\n      Filter.Tendsto (fun k => ‖x k - x₀‖) Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.hilbert_tuple_bounded_seq_weak_subseq",
+  "type": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [CompleteSpace E] (m : ℕ)\n  (x : Fin m → ℕ → E) {R : ℝ},\n  0 ≤ R →\n    (∀ (i : Fin m) (n : ℕ), ‖x i n‖ ≤ R) →\n      ∃ φ x₀,\n        StrictMono φ ∧\n          (∀ (i : Fin m), ‖x₀ i‖ ≤ R) ∧\n            ∀ (i : Fin m) (v : E),\n              Filter.Tendsto (fun k => inner ℝ (x i (φ k)) v) Filter.atTop (nhds (inner ℝ (x₀ i) v))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.hilbert_weak_norm_le",
+  "type": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x : ℕ → E} {x₀ : E} {R : ℝ},\n  0 ≤ R →\n    (∀ (k : ℕ), ‖x k‖ ≤ R) →\n      (∀ (v : E), Filter.Tendsto (fun k => inner ℝ (x k) v) Filter.atTop (nhds (inner ℝ x₀ v))) → ‖x₀‖ ≤ R"
+ }
+]

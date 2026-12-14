@@ -1,5 +1,5 @@
 {
- "stand_vom": "2026-12-14T14:45:43Z",
+ "stand_vom": "2026-12-14T17:08:42Z",
  "replay": "belege/replay-20261211",
  "status": "ABGESCHLOSSEN",
  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -23,7 +23,7 @@
   "mathlib/.lake/build/lib/lean/Mathlib.olean": "df3d148854c615417c004f53b2137f4ca0ebf3f9aa91645ddfb270d79ed6d94a"
  },
  "replay_sha256": "4e27f5a182ee68cbf0940d025aad84712352cad1289a10844a8a1975f7abc463",
- "modulliste_sha256": "8ae928f359aabd13f63a688f89c18b4eb6190a46b690a78b81c2d0eb5c176a29",
+ "modulliste_sha256": "549d8d393d6c776578b04fa396f438fae5d769831124a9e2eba899de7924950a",
  "negativkontrollen": {
   "axiom_sichtbar": true,
   "sorry_rot": true,
@@ -36,9 +36,9 @@
   "propext"
  ],
  "zahlen": {
-  "saetze_im_typprotokoll": 5886,
-  "verschiedene_namen": 5668,
-  "LEAN_OK": 5886
+  "saetze_im_typprotokoll": 5912,
+  "verschiedene_namen": 5694,
+  "LEAN_OK": 5912
  },
  "in_mehreren_gruppen": [
   {
@@ -17624,6 +17624,285 @@
    "typ": "∀ {i : ℕ}, i ≠ 0 → transportCoeff i 0 = 0",
    "axiome": [
     "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.AdmissibleLogKernel.fourier_inv",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {K k khat : ℝ → ℂ},\n  RH.SignedNearFrequencyProducer.AdmissibleLogKernel K k khat →\n    ∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.AdmissibleLogKernel.integrable_khat",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {K k khat : ℝ → ℂ},\n  RH.SignedNearFrequencyProducer.AdmissibleLogKernel K k khat → MeasureTheory.Integrable khat MeasureTheory.volume",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.AdmissibleLogKernel.kernel_eq",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {K k khat : ℝ → ℂ}, RH.SignedNearFrequencyProducer.AdmissibleLogKernel K k khat → ∀ y > 0, K y = ↑√y * k (Real.log y)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.B_signed.eq_1",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (H : ℕ) (X : ℝ) (K : ℝ → ℂ),\n  RH.SignedNearFrequencyProducer.B_signed H X K = -RH.SignedNearFrequencyProducer.S_signed H X K",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.I_fourier._proof_1",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "(1 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.M_poly_sq_ne_normSq_counterexample",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "have t := Real.pi / (2 * Real.log 2);\n(RH.TorusMoebiusMellin.M_poly 2 t ^ 2).re = 1 / 2 ∧ ‖RH.TorusMoebiusMellin.M_poly 2 t‖ ^ 2 = 3 / 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.S_signed_eq_c_H_sum",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (H : ℕ) (X : ℝ) (K : ℝ → ℂ),\n  RH.SignedNearFrequencyProducer.S_signed H X K =\n    ∑ n ∈ Finset.Icc 1 (H ^ 2), ↑(RH.SignedNearFrequencyProducer.c_H H n) / ↑n * K (↑n / X)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_eq_zero_of_gt_sq",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {H n : ℕ}, H ^ 2 < n → RH.SignedNearFrequencyProducer.c_H H n = 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_eq_zero_of_gt_sq._proof_1_1",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {H n : ℕ}, H ^ 2 < n → ∀ (a b : ℕ), a * b ≤ H ^ 2 → a * b = n → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_one",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {H : ℕ}, 1 ≤ H → RH.SignedNearFrequencyProducer.c_H H 1 = 1",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_prime_gt",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {H p : ℕ}, Nat.Prime p → H < p → RH.SignedNearFrequencyProducer.c_H H p = 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_prime_gt._proof_1_1",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {H p : ℕ}, H < p → ∀ b ≤ H, 1 ∣ p → b = p → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_prime_gt._proof_1_2",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {H : ℕ} (a b : ℕ), a ≤ H → H < a → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_prime_le",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {H p : ℕ}, Nat.Prime p → p ≤ H → RH.SignedNearFrequencyProducer.c_H H p = -2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_zero",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (H : ℕ), RH.SignedNearFrequencyProducer.c_H H 0 = 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_zero._proof_1_1",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (a b : ℕ), 1 ≤ a → a = 0 → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.c_H_zero._proof_1_2",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (a b : ℕ), 1 ≤ b → b = 0 → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.directed_integrand_single_frequencies",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (H : ℕ) {X : ℝ},\n  0 < X →\n    ∀ (t : ℝ),\n      Complex.exp (-Complex.I * ↑t * ↑(Real.log X)) * RH.TorusMoebiusMellin.M_poly H t ^ 2 =\n        ∑ a ∈ Finset.Icc 1 H,\n          ∑ b ∈ Finset.Icc 1 H,\n            ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / ↑√↑(a * b) *\n              Complex.exp (Complex.I * ↑t * ↑(Real.log (↑a * ↑b / X)))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.neg_B_eq_S_eq_I",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (H : ℕ) {X : ℝ},\n  0 < X →\n    ∀ (k khat : ℝ → ℂ),\n      MeasureTheory.Integrable khat MeasureTheory.volume →\n        (∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)) →\n          ((-RH.SignedNearFrequencyProducer.B_signed H X fun y => ↑√y * k (Real.log y)) =\n              RH.SignedNearFrequencyProducer.S_signed H X fun y => ↑√y * k (Real.log y)) ∧\n            (RH.SignedNearFrequencyProducer.S_signed H X fun y => ↑√y * k (Real.log y)) =\n              RH.SignedNearFrequencyProducer.I_fourier H X khat",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.neg_B_signed_eq_S_signed",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ (H : ℕ) (X : ℝ) (K : ℝ → ℂ),\n  -RH.SignedNearFrequencyProducer.B_signed H X K = RH.SignedNearFrequencyProducer.S_signed H X K",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.signed_phaseIII_producer_implies_fourier_bound",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {R ε : ℝ} {K k khat : ℝ → ℂ},\n  RH.SignedNearFrequencyProducer.SignedPhaseIIIProducerTarget R ε K k khat →\n    ∃ C > 0,\n      ∀ (H : ℕ) (X : ℝ),\n        1 ≤ X →\n          ↑H ^ 2 ≤ R * X →\n            (-RH.SignedNearFrequencyProducer.B_signed H X K).re ≤ C * X ^ (-(1 / 2) + ε) ∧\n              (RH.SignedNearFrequencyProducer.I_fourier H X khat).re ≤ C * X ^ (-(1 / 2) + ε)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.SignedNearFrequencyProducer.single_freq_resonance_iff",
+   "modul": "RH/SignedNearFrequencyProducer",
+   "typ": "∀ {a b : ℕ},\n  1 ≤ a → 1 ≤ b → ∀ {X : ℝ}, 0 < X → (Real.log (↑a * ↑b / X) = 0 ↔ ↑a * ↑b = X) ∧ (Real.log (↑a / ↑b) = 0 ↔ a = b)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "fremde_axiome": [],
    "kernel": "LEAN_OK",
@@ -37382,6 +37661,58 @@
    "name": "SSZ.M1.weakGradient_comp_add_right",
    "modul": "SSZ-GM-Korrektur/korrektur.M1SchwachVerschiebung",
    "typ": "∀ {f : SSZPaper.Korrektur.Analytic.Space → ℝ} {g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ}\n  (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.WeakGradient f g →\n    SSZPaper.Korrektur.Analytic.WeakGradient (fun x => f (x + a)) fun i x => g i (x + a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.hilbert_bounded_seq_weak_subseq",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1SchwacheKompaktheit",
+   "typ": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [CompleteSpace E] (x : ℕ → E) {R : ℝ},\n  0 ≤ R →\n    (∀ (n : ℕ), ‖x n‖ ≤ R) →\n      ∃ φ x₀,\n        StrictMono φ ∧\n          ‖x₀‖ ≤ R ∧ ∀ (v : E), Filter.Tendsto (fun k => inner ℝ (x (φ k)) v) Filter.atTop (nhds (inner ℝ x₀ v))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.hilbert_strong_of_weak_and_norm",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1SchwacheKompaktheit",
+   "typ": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x : ℕ → E} {x₀ : E},\n  (∀ (v : E), Filter.Tendsto (fun k => inner ℝ (x k) v) Filter.atTop (nhds (inner ℝ x₀ v))) →\n    Filter.Tendsto (fun k => ‖x k‖) Filter.atTop (nhds ‖x₀‖) →\n      Filter.Tendsto (fun k => ‖x k - x₀‖) Filter.atTop (nhds 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.hilbert_tuple_bounded_seq_weak_subseq",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1SchwacheKompaktheit",
+   "typ": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [CompleteSpace E] (m : ℕ)\n  (x : Fin m → ℕ → E) {R : ℝ},\n  0 ≤ R →\n    (∀ (i : Fin m) (n : ℕ), ‖x i n‖ ≤ R) →\n      ∃ φ x₀,\n        StrictMono φ ∧\n          (∀ (i : Fin m), ‖x₀ i‖ ≤ R) ∧\n            ∀ (i : Fin m) (v : E),\n              Filter.Tendsto (fun k => inner ℝ (x i (φ k)) v) Filter.atTop (nhds (inner ℝ (x₀ i) v))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.hilbert_weak_norm_le",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1SchwacheKompaktheit",
+   "typ": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x : ℕ → E} {x₀ : E} {R : ℝ},\n  0 ≤ R →\n    (∀ (k : ℕ), ‖x k‖ ≤ R) →\n      (∀ (v : E), Filter.Tendsto (fun k => inner ℝ (x k) v) Filter.atTop (nhds (inner ℝ x₀ v))) → ‖x₀‖ ≤ R",
    "axiome": [
     "propext",
     "Classical.choice",
