@@ -1,5 +1,5 @@
 {
- "stand_vom": "2026-12-14T08:55:50Z",
+ "stand_vom": "2026-12-14T09:57:42Z",
  "replay": "belege/replay-20261211",
  "status": "ABGESCHLOSSEN",
  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -23,7 +23,7 @@
   "mathlib/.lake/build/lib/lean/Mathlib.olean": "df3d148854c615417c004f53b2137f4ca0ebf3f9aa91645ddfb270d79ed6d94a"
  },
  "replay_sha256": "4e27f5a182ee68cbf0940d025aad84712352cad1289a10844a8a1975f7abc463",
- "modulliste_sha256": "27051ec07b2b91efeff67eaf5dc93c2de7d562b17872fbc0fda6025e261a3779",
+ "modulliste_sha256": "acefd9fccd3cceb75238926bb8ad261080defe242933c97ca0e3d22c9cccc383",
  "negativkontrollen": {
   "axiom_sichtbar": true,
   "sorry_rot": true,
@@ -36,9 +36,9 @@
   "propext"
  ],
  "zahlen": {
-  "saetze_im_typprotokoll": 5729,
-  "verschiedene_namen": 5511,
-  "LEAN_OK": 5729
+  "saetze_im_typprotokoll": 5762,
+  "verschiedene_namen": 5544,
+  "LEAN_OK": 5762
  },
  "in_mehreren_gruppen": [
   {
@@ -16655,6 +16655,403 @@
   {
    "name": "SquarefreeSupport.weightFactor._simp_1_7",
    "modul": "RH/SquarefreeSupport",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.F1_eq_fourier_M_div",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ (A B P : ℕ),\n  Squarefree P →\n    ∀ {Y : ℝ},\n      0 < Y →\n        ∀ (k khat : ℝ → ℂ),\n          MeasureTheory.Integrable khat MeasureTheory.volume →\n            (∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)) →\n              have K := fun y => ↑√y * k (Real.log y);\n              (∑ a ∈ Finset.Icc 1 A,\n                  ∑ b ∈ Finset.Icc 1 B,\n                    if a.gcd b ∣ P then\n                      ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / (↑a * ↑b) * K (↑a * ↑b / Y)\n                    else 0) =\n                1 / (2 * ↑Real.pi * ↑√Y) *\n                  ∫ (t : ℝ),\n                    khat t * Complex.exp (-Complex.I * ↑t * ↑(Real.log Y)) *\n                      ∑ d ∈ Finset.Icc 1 (min A B) with d.Coprime P,\n                        ↑(ArithmeticFunction.moebius d) * RH.TorusMoebiusMellin.M_poly_div A d t *\n                          RH.TorusMoebiusMellin.M_poly_div B d t",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "have t := Real.pi / (2 * Real.log 2);\nRH.TorusMoebiusMellin.M_poly 2 t ^ 2 ≠ ↑(‖RH.TorusMoebiusMellin.M_poly 2 t‖ ^ 2)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_1",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_2",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_3",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_4",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_5",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_6",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_7",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.bilinear_B_eq_fourier_M_sq",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ (H : ℕ) {X : ℝ},\n  0 < X →\n    ∀ (k khat : ℝ → ℂ),\n      MeasureTheory.Integrable khat MeasureTheory.volume →\n        (∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)) →\n          have K := fun y => ↑√y * k (Real.log y);\n          ∑ a ∈ Finset.Icc 1 H,\n              ∑ b ∈ Finset.Icc 1 H,\n                ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / (↑a * ↑b) * K (↑a * ↑b / X) =\n            1 / (2 * ↑Real.pi * ↑√X) *\n              ∫ (t : ℝ), khat t * Complex.exp (-Complex.I * ↑t * ↑(Real.log X)) * RH.TorusMoebiusMellin.M_poly H t ^ 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {A B P a b : ℕ},\n  1 ≤ a →\n    a ≤ A →\n      1 ≤ b →\n        b ≤ B →\n          Squarefree P →\n            Squarefree a →\n              (if a.gcd b ∣ P then 1 else 0) =\n                ∑ d ∈ Finset.Icc 1 (min A B) with d.Coprime P,\n                  if d ∣ a ∧ d ∣ b then ↑(ArithmeticFunction.moebius d) else 0",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_1",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {A B : ℕ} {a : ℕ} {b : ℕ}, 1 ≤ a → ¬0 < a → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_2",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {A B : ℕ} {a : ℕ} {b : ℕ}, 1 ≤ a → ¬0 < a → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_3",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {A B a : ℕ} {b : ℕ}, 1 ≤ b → ¬0 < b → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_6",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {A B P a b : ℕ} (p : ℕ), 1 < p → p = 1 → False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_4",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_5",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {n m : ℕ}, (n ∈ m.divisors) = (n ∣ m ∧ m ≠ 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_7",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_1} (a : α), (a ∈ ∅) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_8",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {a b : Prop}, (¬(a ∧ b)) = (a → ¬b)",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_9",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {a : Prop}, (¬¬a) = a",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.prime_phase_factorization",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {n : ℕ},\n  1 ≤ n →\n    Squarefree n →\n      ∀ (t : ℝ),\n        Complex.exp (Complex.I * ↑t * ↑(Real.log ↑n)) =\n          ∏ p ∈ n.primeFactors, Complex.exp (Complex.I * ↑t * ↑(Real.log ↑p))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.TorusMoebiusMellin.prime_phase_factorization._proof_1_1",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {n : ℕ}, 1 ≤ n → n = 0 → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.integrable_khat_phase",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {khat : ℝ → ℂ},\n  MeasureTheory.Integrable khat MeasureTheory.volume →\n    ∀ (c : ℂ) (α : ℝ),\n      MeasureTheory.Integrable (fun t => c * khat t * Complex.exp (Complex.I * ↑α * ↑t)) MeasureTheory.volume",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {a b : ℕ},\n  1 ≤ a →\n    1 ≤ b →\n      ∀ {X : ℝ},\n        0 < X →\n          ∀ (k khat : ℝ → ℂ),\n            (∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)) →\n              have K := fun y => ↑√y * k (Real.log y);\n              ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / (↑a * ↑b) * K (↑a * ↑b / X) =\n                1 / (2 * ↑Real.pi * ↑√X) *\n                  ∫ (t : ℝ),\n                    khat t * Complex.exp (-Complex.I * ↑t * ↑(Real.log X)) *\n                        (↑(ArithmeticFunction.moebius a) / ↑√↑a * Complex.exp (Complex.I * ↑t * ↑(Real.log ↑a))) *\n                      (↑(ArithmeticFunction.moebius b) / ↑√↑b * Complex.exp (Complex.I * ↑t * ↑(Real.log ↑b)))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._proof_1_1",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {a : ℕ} {b : ℕ}, 1 ≤ a → ¬0 < a → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._proof_1_2",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {a : ℕ} {b : ℕ}, 1 ≤ b → ¬0 < b → False",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_3",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_4",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_5",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_6",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_7",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_8",
+   "modul": "RH/TorusMoebiusMellin",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_9",
+   "modul": "RH/TorusMoebiusMellin",
    "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
    "axiome": [
     "propext"

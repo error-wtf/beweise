@@ -1,0 +1,290 @@
+theorem RH.TorusMoebiusMellin.F1_eq_fourier_M_div (A B P : Nat) (hP : Squarefree P) :
+  forall {Y : Real},
+  LT.lt (OfNat.ofNat 0) Y → (forall (k khat : Real → Complex),
+  MeasureTheory.Integrable khat MeasureTheory.MeasureSpace.volume → (forall (v : Real),
+    Eq (k v)
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (khat t)
+            (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal v))))))) →
+  (let K : Real → Complex := fun (y : Real) => HMul.hMul (Complex.ofReal (Real.sqrt y)) (k (Real.log y));
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) A)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) B)
+        (fun (b : Nat) =>
+        ite (Dvd.dvd (Nat.gcd a b) P)
+          (HMul.hMul
+            (HDiv.hDiv
+              (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+                (Int.cast (DFunLike.coe ArithmeticFunction.moebius b))) (HMul.hMul (Nat.cast a) (Nat.cast b)))
+            (K (HDiv.hDiv (HMul.hMul (Nat.cast a) (Nat.cast b)) Y))) (OfNat.ofNat 0))))
+    (HMul.hMul
+      (HDiv.hDiv (OfNat.ofNat 1)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)) (Complex.ofReal (Real.sqrt Y))))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (t : Real) =>
+        HMul.hMul
+          (HMul.hMul (khat t)
+            (Complex.exp (HMul.hMul (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal t)) (Complex.ofReal (Real.log Y)))))
+          (Finset.sum (Finset.filter (fun (d : Nat) => Nat.Coprime d P) (Finset.Icc (OfNat.ofNat 1) (Min.min A B)))
+            (fun (d : Nat) =>
+            HMul.hMul
+              (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius d))
+                (RH.TorusMoebiusMellin.M_poly_div A d t)) (RH.TorusMoebiusMellin.M_poly_div B d t)))))))) :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample :
+  let t : Real := HDiv.hDiv Real.pi (HMul.hMul (OfNat.ofNat 2) (Real.log (OfNat.ofNat 2)));
+  Ne (HPow.hPow (RH.TorusMoebiusMellin.M_poly (OfNat.ofNat 2) t) (OfNat.ofNat 2))
+    (Complex.ofReal (HPow.hPow (Norm.norm (RH.TorusMoebiusMellin.M_poly (OfNat.ofNat 2) t)) (OfNat.ofNat 2))) :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.M_sq_ne_normSq_counterexample._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.bilinear_B_eq_fourier_M_sq (H : Nat) :
+  forall {X : Real},
+  LT.lt (OfNat.ofNat 0) X → (forall (k khat : Real → Complex),
+  MeasureTheory.Integrable khat MeasureTheory.MeasureSpace.volume → (forall (v : Real),
+    Eq (k v)
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (khat t)
+            (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal v))))))) →
+  (let K : Real → Complex := fun (y : Real) => HMul.hMul (Complex.ofReal (Real.sqrt y)) (k (Real.log y));
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+        (fun (b : Nat) =>
+        HMul.hMul
+          (HDiv.hDiv
+            (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+              (Int.cast (DFunLike.coe ArithmeticFunction.moebius b))) (HMul.hMul (Nat.cast a) (Nat.cast b)))
+          (K (HDiv.hDiv (HMul.hMul (Nat.cast a) (Nat.cast b)) X)))))
+    (HMul.hMul
+      (HDiv.hDiv (OfNat.ofNat 1)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)) (Complex.ofReal (Real.sqrt X))))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (t : Real) =>
+        HMul.hMul
+          (HMul.hMul (khat t)
+            (Complex.exp (HMul.hMul (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal t)) (Complex.ofReal (Real.log X)))))
+          (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))))))) :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum :
+  forall {A B P a b : Nat},
+  LE.le (OfNat.ofNat 1) a → LE.le a A → LE.le (OfNat.ofNat 1) b → LE.le b B → Squarefree P → Squarefree a →
+  Eq (ite (Dvd.dvd (Nat.gcd a b) P) (OfNat.ofNat 1) (OfNat.ofNat 0))
+    (Finset.sum (Finset.filter (fun (d : Nat) => Nat.Coprime d P) (Finset.Icc (OfNat.ofNat 1) (Min.min A B)))
+      (fun (d : Nat) =>
+      ite (And (Dvd.dvd d a) (Dvd.dvd d b)) (Int.cast (DFunLike.coe ArithmeticFunction.moebius d)) (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_1 :
+  forall {A B a b : Nat}, LE.le (OfNat.ofNat 1) a → Not (LT.lt (OfNat.ofNat 0) a) → False :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_2 :
+  forall {A B a b : Nat}, LE.le (OfNat.ofNat 1) a → Not (LT.lt (OfNat.ofNat 0) a) → False :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_3 :
+  forall {A B a b : Nat}, LE.le (OfNat.ofNat 1) b → Not (LT.lt (OfNat.ofNat 0) b) → False :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._proof_1_6 :
+  forall {A B P a b : Nat} (p : Nat), LT.lt (OfNat.ofNat 1) p → Eq p (OfNat.ofNat 1) → False :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_4.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_5 :
+  forall {n m : Nat}, Eq (Membership.mem (Nat.divisors m) n) (And (Dvd.dvd n m) (Ne m (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_7.{u_1} :
+  forall {α : Type u_1} (a : α), Eq (Membership.mem EmptyCollection.emptyCollection a) False :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_8 :
+  forall {a b : Prop}, Eq (Not (And a b)) (a → Not b) :=
+  _
+
+theorem RH.TorusMoebiusMellin.coprime_primorial_indicator_eq_sum._simp_1_9 (p : Prop) : Eq (Not (Not p)) p := _
+
+theorem RH.TorusMoebiusMellin.prime_phase_factorization :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 1) n → Squarefree n → (forall (t : Real),
+  Eq (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal (Real.log (Nat.cast n)))))
+    (Finset.prod (Nat.primeFactors n)
+      (fun (p : Nat) =>
+      Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal (Real.log (Nat.cast p))))))) :=
+  _
+
+theorem RH.TorusMoebiusMellin.prime_phase_factorization._proof_1_1 :
+  forall {n : Nat}, LE.le (OfNat.ofNat 1) n → Eq n (OfNat.ofNat 0) → False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.integrable_khat_phase :
+  forall {khat : Real → Complex},
+  MeasureTheory.Integrable khat MeasureTheory.MeasureSpace.volume → (forall (c : Complex) (α : Real),
+  MeasureTheory.Integrable
+    (fun (t : Real) =>
+    HMul.hMul (HMul.hMul c (khat t))
+      (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal α)) (Complex.ofReal t))))
+    MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X :
+  forall {a b : Nat},
+  LE.le (OfNat.ofNat 1) a → LE.le (OfNat.ofNat 1) b → (forall {X : Real},
+  LT.lt (OfNat.ofNat 0) X → (forall (k khat : Real → Complex),
+  (forall (v : Real),
+    Eq (k v)
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (khat t)
+            (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal v))))))) →
+  (let K : Real → Complex := fun (y : Real) => HMul.hMul (Complex.ofReal (Real.sqrt y)) (k (Real.log y));
+  Eq
+    (HMul.hMul
+      (HDiv.hDiv
+        (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+          (Int.cast (DFunLike.coe ArithmeticFunction.moebius b))) (HMul.hMul (Nat.cast a) (Nat.cast b)))
+      (K (HDiv.hDiv (HMul.hMul (Nat.cast a) (Nat.cast b)) X)))
+    (HMul.hMul
+      (HDiv.hDiv (OfNat.ofNat 1)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)) (Complex.ofReal (Real.sqrt X))))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (t : Real) =>
+        HMul.hMul
+          (HMul.hMul
+            (HMul.hMul (khat t)
+              (Complex.exp
+                (HMul.hMul (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal t)) (Complex.ofReal (Real.log X)))))
+            (HMul.hMul
+              (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+                (Complex.ofReal (Real.sqrt (Nat.cast a))))
+              (Complex.exp
+                (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal (Real.log (Nat.cast a)))))))
+          (HMul.hMul
+            (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius b)) (Complex.ofReal (Real.sqrt (Nat.cast b))))
+            (Complex.exp
+              (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal (Real.log (Nat.cast b)))))))))))) :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._proof_1_1 :
+  forall {a b : Nat}, LE.le (OfNat.ofNat 1) a → Not (LT.lt (OfNat.ofNat 0) a) → False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._proof_1_2 :
+  forall {a b : Nat}, LE.le (OfNat.ofNat 1) b → Not (LT.lt (OfNat.ofNat 0) b) → False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_5.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_7.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_8.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.TorusMoebiusMellin.0.RH.TorusMoebiusMellin.kernel_ab_div_X._simp_1_9.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

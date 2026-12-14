@@ -131,5 +131,20 @@ Formalisiert die beiden elementaren Vergleichsbausteine zwischen unserem Mellin-
 
 **Abgrenzung:** Dies beweist die Mellin-Kernidentitäten und die Einzelmoden-Energieunterscheidung; das einseitige globale Landau-Prinzip und die spektrale Lokalisierung gegenüber dem vollständigen Primzahlspektrum bleiben offen.
 
+## Primzahlphasen-Torus und bilineare Möbius-Fourier-Brücke ([TorusMoebiusMellin.lean](TorusMoebiusMellin.lean), 14.12.2026, 5 `#print axioms`-Theoreme, 33 Replay-Theoreme, kernel- und Nanoda-geprüft)
+
+Formalisiert die exakte Fourier-Darstellung der bilinearen Möbius-Summe `B(X)` und des primorial-gesiebten Rechteckterms `F_1(Y; A, B)` mittels Carmens Primzahlphasen-Polynomen `M_H(t)` und `M_{A,d}(t)` (nur `[propext, Classical.choice, Quot.sound]`):
+
+- `prime_phase_factorization`: für `n ≥ 1` gilt $e^{it\log n} = \prod_{p \in \mathrm{primeFactors}(n)} e^{it v_p(n) \log p}$.
+- `bilinear_B_eq_fourier_M_sq`: für `K(y) = √y · k(log y)` mit Fourier-Umkehr $k(v) = \frac{1}{2\pi}\int_{\mathbb{R}} \widehat{k}(t)e^{itv}\,dt$ (`Integrable khat`) gilt exakt
+  $$-\sum_{a,b \le H}\frac{\mu(a)\mu(b)}{ab} K\left(\frac{ab}{X}\right) = \frac{1}{2\pi\sqrt{X}}\int_{\mathbb{R}} \widehat{k}(t)e^{-it\log X} M_H(t)^2\,dt$$
+  mit $M_H(t) = \sum_{n=1}^{H} \frac{\mu(n)}{\sqrt{n}} e^{it\log n}$.
+- `coprime_primorial_indicator_eq_sum`: für quadratfreie $P$ und $a \in [1, A], b \in [1, B]$ (mit $a$ quadratfrei) ist $\mathbf{1}_{\gcd(a,b) \mid P} = \sum_{d \le \min(A,B),\, \gcd(d,P)=1,\, d \mid a,\, d \mid b} \mu(d)$.
+- `F1_eq_fourier_M_div`: exakte Fourier-Darstellung der mit $\mathbf{1}_{\gcd(a,b)\mid P}$ gesiebten Rechtecksumme $F_1(Y; A, B)$ über $\sum_{d} \mu(d) M_{A,d}(t) M_{B,d}(t)$.
+- `M_sq_ne_normSq_counterexample`: Gegenbeispiel $M_2(t)^2 \neq \|M_2(t)\|^2$ bei $t = \frac{\pi}{2\log 2}$ — belegt formal, dass die Phase in $M_H(t)^2$ bei einer Schrankenabschätzung nicht durch $|M_H(t)|^2$ ersetzt werden darf.
+
+**Explizite Abgrenzung:** Bewiesen sind die exakten Fourier- und Primorial-Siebidentitäten sowie die Phasen-Nichtersetzbarkeit. Die einseitige globale Integralabschätzung $\operatorname{Re}\int \widehat{k}(t) e^{-it\log X} M_H(t)^2\,dt \le C_\varepsilon X^\varepsilon$ und damit ein unbedingter RH-Abschluss bleiben offen.
+
+
 
 
