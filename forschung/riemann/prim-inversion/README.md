@@ -121,4 +121,15 @@ Formalisiert die Gruppen-, Charakter-, L-Reihen-, Mertens-Brücken-, bilineare `
 
 **Explizite Abgrenzung:** Bewiesen sind die endliche Gruppen- und DFT-Struktur, die `Re(s) > 1`-Identität, die exakte Rekursion `M(X) = A(X) - A(X/3)` samt `O(X^α)`-Äquivalenz und die bilineare `μ∗μ`-Identität. Eine unbedingte Schranke `A(X) = O_ε(X^{1/2+ε})` (und damit ein RH-Beweis) ist **nicht** gezeigt; die Wahl von Modul `9` ist eine untersuchte Modellstruktur ohne postulierte Sonderrolle gegenüber anderen ungeraden Primzahlpotenzen.
 
+## Mellin-Landau-Brücke und Off-Axis-Energiedetektor (LandauMellinBridge.lean, 14.12.2026, 5 `#print axioms`-Theoreme, 23 Replay-Theoreme, kernel- und Nanoda-geprüft)
+
+Formalisiert die beiden elementaren Vergleichsbausteine zwischen unserem Mellin-Ansatz und der Alpöge–Rubinstein-Reduktion (nur `[propext, Classical.choice, Quot.sound]`):
+
+- `mellin_weight_integral`: $\int_{n}^{\infty} (\frac{1}{n} - \frac{1}{y}) y^{-s}\,dy = \frac{n^{-s}}{s(s-1)}$ für $n \ge 1,\ 1 < \operatorname{Re}(s)$, und `mellin_const_integral`: $\int_{1}^{\infty} c_0 y^{-s}\,dy = \frac{c_0}{s-1}$.
+- `offAxisEnergy_on_axis`: für $F_{\delta,\gamma}(u) = 4\cosh(\delta u)\cos(\gamma u)$ gilt auf der kritischen Geraden ($\delta = 0, \gamma > 0$) exakt $E_{0,\gamma}(U) = 8U + \frac{4\sin(2\gamma U)}{\gamma}$ und $|E_{0,\gamma}(U) - 8U| \le \frac{4}{\gamma}$.
+- `four_cosh_sq_ge_exp` & `offAxisEnergy_off_axis_lower`: für $U \ge 0$ gilt punktweise $4\cosh^2(\delta u) \ge e^{2\delta u}$ und $E_{\delta,\gamma}(U) \ge 2\int_0^U e^{2\delta u}(1+\cos(2\gamma u))\,du$.
+
+**Abgrenzung:** Dies beweist die Mellin-Kernidentitäten und die Einzelmoden-Energieunterscheidung; das einseitige globale Landau-Prinzip und die spektrale Lokalisierung gegenüber dem vollständigen Primzahlspektrum bleiben offen.
+
+
 

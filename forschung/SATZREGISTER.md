@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 42 Gruppen, 5706 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 5359 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 42 Gruppen, 5729 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 5382 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -357,6 +357,29 @@ Stand des Laufs: 42 Gruppen, 5706 diagnostizierte Theoreme, davon 15 in der Basi
 | `gcd_split_squarefree` | `GcdSplit` | `∀ {d r : ℕ}, Squarefree (d * r) ↔ d.Coprime r ∧ Squarefree d ∧ Squarefree r` | propext, Classical.choice, Quot.sound |
 | `gcd_split_structure` | `GcdSplit` | `∀ {a b : ℕ}, Squarefree a → Squarefree b → (a / a.gcd b).Coprime (b / a.gcd b) ∧ (a.gcd b).Coprime (a / a.gcd b) ∧ (a.gcd b).Coprime (b / a.gcd b)` | propext, Classical.choice, Quot.sound |
 | `moebius_gcd_split` | `GcdSplit` | `∀ {a b : ℕ}, Squarefree a → Squarefree b → ArithmeticFunction.moebius (a.gcd b) ^ 2 * ArithmeticFunction.moebius (a / a.gcd b) * ArithmeticFunction.moebius (b / a.gcd b) = ArithmeticFunction.moebius a * ArithmeticFunction.moebius b` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.four_cosh_sq_ge_exp` | `LandauMellinBridge` | `∀ (δ u : ℝ), Real.exp (2 * δ * u) ≤ 4 * Real.cosh (δ * u) ^ 2` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.mellin_const_integral` | `LandauMellinBridge` | `∀ (c₀ : ℂ) {s : ℂ}, 1 < s.re → ∫ (y : ℝ) in Set.Ioi 1, c₀ * ↑y ^ (-s) = c₀ / (s - 1)` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.mellin_const_integral._simp_1_1` | `LandauMellinBridge` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_const_integral._simp_1_2` | `LandauMellinBridge` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_const_integral._simp_1_3` | `LandauMellinBridge` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_const_integral._simp_1_4` | `LandauMellinBridge` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_const_integral._simp_1_5` | `LandauMellinBridge` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_const_integral._simp_1_6` | `LandauMellinBridge` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.mellin_const_integral._simp_1_7` | `LandauMellinBridge` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_weight_integral` | `LandauMellinBridge` | `∀ {n : ℕ}, 0 < n → ∀ {s : ℂ}, 1 < s.re → ∫ (y : ℝ) in Set.Ioi ↑n, ↑(1 / ↑n - 1 / y) * ↑y ^ (-s) = ↑n ^ (-s) / (s * (s - 1))` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.mellin_weight_integral._simp_1_1` | `LandauMellinBridge` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_weight_integral._simp_1_2` | `LandauMellinBridge` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_weight_integral._simp_1_3` | `LandauMellinBridge` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_weight_integral._simp_1_4` | `LandauMellinBridge` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_weight_integral._simp_1_5` | `LandauMellinBridge` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `RH.LandauMellinBridge.mellin_weight_integral._simp_1_6` | `LandauMellinBridge` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.mellin_weight_integral._simp_1_7` | `LandauMellinBridge` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `RH.LandauMellinBridge.offAxisEnergy_off_axis_lower` | `LandauMellinBridge` | `∀ {δ γ U : ℝ}, 0 ≤ U → 2 * ∫ (u : ℝ) in 0..U, Real.exp (2 * δ * u) * (1 + Real.cos (2 * γ * u)) ≤ RH.LandauMellinBridge.offAxisEnergy δ γ U` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.offAxisEnergy_on_axis` | `LandauMellinBridge` | `∀ {γ : ℝ}, 0 < γ → ∀ (U : ℝ), RH.LandauMellinBridge.offAxisEnergy 0 γ U = 8 * U + 4 * Real.sin (2 * γ * U) / γ ∧ \|RH.LandauMellinBridge.offAxisEnergy 0 γ U - 8 * U\| ≤ 4 / γ` | propext, Classical.choice, Quot.sound |
+| `RH.LandauMellinBridge.offAxisMode._proof_1` | `LandauMellinBridge` | `(3 + 1).AtLeastTwo` | propext |
+| `_private.LandauMellinBridge.0.RH.LandauMellinBridge.hasDerivAt_cpow_neg_add_one` | `LandauMellinBridge` | `∀ {s : ℂ}, 1 < s.re → ∀ {y : ℝ}, 0 < y → HasDerivAt (fun t => ↑t ^ (1 - s) / (1 - s)) (↑y ^ (-s)) y` | propext, Classical.choice, Quot.sound |
+| `_private.LandauMellinBridge.0.RH.LandauMellinBridge.hasDerivAt_cpow_neg_s` | `LandauMellinBridge` | `∀ {s : ℂ}, 1 < s.re → ∀ {y : ℝ}, 0 < y → HasDerivAt (fun t => ↑t ^ (-s) / s) (-↑y ^ (-s - 1)) y` | propext, Classical.choice, Quot.sound |
+| `_private.LandauMellinBridge.0.RH.LandauMellinBridge.tendsto_cpow_atTop_zero` | `LandauMellinBridge` | `∀ {a : ℂ}, a.re < 0 → Filter.Tendsto (fun y => ↑y ^ a) Filter.atTop (nhds 0)` | propext, Classical.choice, Quot.sound |
 | `RH.ModularPhaseMod9.aMod9.eq_1` | `ModularPhaseMod9` | `∀ (k : Fin 6) (n : ℕ), RH.ModularPhaseMod9.aMod9 k n = ↑(ArithmeticFunction.moebius n) * RH.ModularPhaseMod9.chi9 k n` | propext, Classical.choice, Quot.sound |
 | `RH.ModularPhaseMod9.chi9.eq_1` | `ModularPhaseMod9` | `∀ (k : Fin 6) (n : ℕ), RH.ModularPhaseMod9.chi9 k n = RH.ModularPhaseMod9.chi9ZMod k ↑n` | propext, Classical.choice, Quot.sound |
 | `RH.ModularPhaseMod9.chi9ZMod._proof_1` | `ModularPhaseMod9` | `NeZero (8 + 1)` | propext |

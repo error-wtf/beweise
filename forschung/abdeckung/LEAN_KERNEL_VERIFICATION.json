@@ -1,5 +1,5 @@
 {
- "stand_vom": "2026-12-14T07:57:13Z",
+ "stand_vom": "2026-12-14T08:55:50Z",
  "replay": "belege/replay-20261211",
  "status": "ABGESCHLOSSEN",
  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -23,7 +23,7 @@
   "mathlib/.lake/build/lib/lean/Mathlib.olean": "df3d148854c615417c004f53b2137f4ca0ebf3f9aa91645ddfb270d79ed6d94a"
  },
  "replay_sha256": "4e27f5a182ee68cbf0940d025aad84712352cad1289a10844a8a1975f7abc463",
- "modulliste_sha256": "9ee06aaed0c39611401b3ee43180baa61979e030a98724307a880c84be1e8bea",
+ "modulliste_sha256": "27051ec07b2b91efeff67eaf5dc93c2de7d562b17872fbc0fda6025e261a3779",
  "negativkontrollen": {
   "axiom_sichtbar": true,
   "sorry_rot": true,
@@ -36,9 +36,9 @@
   "propext"
  ],
  "zahlen": {
-  "saetze_im_typprotokoll": 5706,
-  "verschiedene_namen": 5488,
-  "LEAN_OK": 5706
+  "saetze_im_typprotokoll": 5729,
+  "verschiedene_namen": 5511,
+  "LEAN_OK": 5729
  },
  "in_mehreren_gruppen": [
   {
@@ -14084,6 +14084,279 @@
    "name": "moebius_gcd_split",
    "modul": "RH/GcdSplit",
    "typ": "∀ {a b : ℕ},\n  Squarefree a →\n    Squarefree b →\n      ArithmeticFunction.moebius (a.gcd b) ^ 2 * ArithmeticFunction.moebius (a / a.gcd b) *\n          ArithmeticFunction.moebius (b / a.gcd b) =\n        ArithmeticFunction.moebius a * ArithmeticFunction.moebius b",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.four_cosh_sq_ge_exp",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ (δ u : ℝ), Real.exp (2 * δ * u) ≤ 4 * Real.cosh (δ * u) ^ 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ (c₀ : ℂ) {s : ℂ}, 1 < s.re → ∫ (y : ℝ) in Set.Ioi 1, c₀ * ↑y ^ (-s) = c₀ / (s - 1)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral._simp_1_1",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral._simp_1_2",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral._simp_1_3",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral._simp_1_4",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral._simp_1_5",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral._simp_1_6",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_const_integral._simp_1_7",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {n : ℕ},\n  0 < n → ∀ {s : ℂ}, 1 < s.re → ∫ (y : ℝ) in Set.Ioi ↑n, ↑(1 / ↑n - 1 / y) * ↑y ^ (-s) = ↑n ^ (-s) / (s * (s - 1))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral._simp_1_1",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral._simp_1_2",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral._simp_1_3",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral._simp_1_4",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral._simp_1_5",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral._simp_1_6",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.mellin_weight_integral._simp_1_7",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.offAxisEnergy_off_axis_lower",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {δ γ U : ℝ},\n  0 ≤ U →\n    2 * ∫ (u : ℝ) in 0..U, Real.exp (2 * δ * u) * (1 + Real.cos (2 * γ * u)) ≤ RH.LandauMellinBridge.offAxisEnergy δ γ U",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.offAxisEnergy_on_axis",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {γ : ℝ},\n  0 < γ →\n    ∀ (U : ℝ),\n      RH.LandauMellinBridge.offAxisEnergy 0 γ U = 8 * U + 4 * Real.sin (2 * γ * U) / γ ∧\n        |RH.LandauMellinBridge.offAxisEnergy 0 γ U - 8 * U| ≤ 4 / γ",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.LandauMellinBridge.offAxisMode._proof_1",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "(3 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.LandauMellinBridge.0.RH.LandauMellinBridge.hasDerivAt_cpow_neg_add_one",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {s : ℂ}, 1 < s.re → ∀ {y : ℝ}, 0 < y → HasDerivAt (fun t => ↑t ^ (1 - s) / (1 - s)) (↑y ^ (-s)) y",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.LandauMellinBridge.0.RH.LandauMellinBridge.hasDerivAt_cpow_neg_s",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {s : ℂ}, 1 < s.re → ∀ {y : ℝ}, 0 < y → HasDerivAt (fun t => ↑t ^ (-s) / s) (-↑y ^ (-s - 1)) y",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.LandauMellinBridge.0.RH.LandauMellinBridge.tendsto_cpow_atTop_zero",
+   "modul": "RH/LandauMellinBridge",
+   "typ": "∀ {a : ℂ}, a.re < 0 → Filter.Tendsto (fun y => ↑y ^ a) Filter.atTop (nhds 0)",
    "axiome": [
     "propext",
     "Classical.choice",

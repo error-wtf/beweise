@@ -1,8 +1,8 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-14T07:57:13Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-14T08:55:50Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**5706 Deklarationen: 5706 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 5706 mit Nanoda nachgerechnete und 240 private Sätze.
+**5729 Deklarationen: 5729 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 5729 mit Nanoda nachgerechnete und 243 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
@@ -10,7 +10,7 @@ Stand des strikten Replays: 2026-12-14T07:57:13Z, Beleg `belege/replay-20261211`
 | Mathverify-Arbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-SondeArbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-Vorlagen | 10 | 10 | 0 | 0 | 0 |
-| RH | 218 | 218 | 0 | 0 | 11 |
+| RH | 241 | 241 | 0 | 0 | 14 |
 | RH-Eigen | 528 | 528 | 0 | 0 | 111 |
 | RH-LeanBruecke | 15 | 15 | 0 | 0 | 4 |
 | RH-Xi | 142 | 142 | 0 | 0 | 5 |
