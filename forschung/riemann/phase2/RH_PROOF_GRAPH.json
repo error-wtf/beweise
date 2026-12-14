@@ -1,0 +1,143 @@
+{
+  "program": "Casu-Casu-Bingsi Independent Riemann Hypothesis Research Program (Phase II)",
+  "date": "2026-12-14",
+  "target": "Mathlib.RiemannHypothesis",
+  "status": "OPEN",
+  "central_bottleneck": {
+    "id": "UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER",
+    "description": "Independent one-sided (or two-sided) subpower bound on the signed Möbius/von-Mangoldt producer at scale X^{1/2+ε} (equivalently: Re ∫ k̂(t) e^{-it log X} M_H(t)^2 dt ≤ C_ε X^ε, or A(X) = O_ε(X^{1/2+ε}), or one-sided Laguerre/Hankel/Volterra off-axis exclusion) without assuming RH or GRH.",
+    "equivalent_or_reducing_open_nodes": [
+      "MERTENS_MOD9_PRINCIPAL_BOUND (A(X) = O_ε(X^{1/2+ε}))",
+      "TORUS_DIRECTED_FOURIER_BOUND (Re ∫ k̂(t) e^{-it log X} M_H(t)^2 dt ≤ C_ε X^ε)",
+      "DYADIC_ENERGY_BUDGET / MOEBIUS_HAAR_COARSE_BUDGET / MOEBIUS_HAAR_BRIDGE_BUDGET",
+      "PRIME_COMPENSATOR_BUDGET",
+      "LAGUERRE_ONE_SIDED / LAGUERRE_BOX_BUDGET / FREQ_PRODUCER",
+      "VOLTERRA_SIMULTANEOUS_OFF_AXIS_NONVANISHING (D(η + iβ) ≠ 0 for 0 < β < 1/2)",
+      "XI_FOURIER_POSITIVE_DEFINITENESS_OR_LANDAU_TRANSFER"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "VOLTERRA_TRACE_CRITERION",
+      "label": "RH ⟺ ∀ α, 0 < Im α < 1/2 → D(α) ≠ 0",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["eigen/riemann/replay/src/TraceCriterion.lean", "eigen/riemann/replay/src/RHXiSeam.lean", "eigen/riemann/replay/src/ConditionalConsumer.lean"]
+    },
+    {
+      "id": "LOCAL_FLOOR_EQUIV_RH",
+      "label": "rightLocalFloor_iff_RH (local lower bound on Re(J'/J) near zeros)",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["eigen/riemann/replay/src/ConditionalConsumer.lean"]
+    },
+    {
+      "id": "EULER_MELLIN_IDENTITY",
+      "label": "correctedMellin & mellin_weight_integral on Re(s) > 1",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["eigen/riemann/replay/src/MellinFull.lean", "forschung/riemann/prim-inversion/LandauMellinBridge.lean"]
+    },
+    {
+      "id": "XI_FOURIER_REDUCTION",
+      "label": "P(x,t) = ∫ F_x(d) cos(t d) dd with 0 ≤ F_x(d), evenness, and |P(x,t)| ≤ ∫ F_x(d)",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["forschung/riemann/xi/XiFourierReduction.lean"]
+    },
+    {
+      "id": "OFF_AXIS_ENERGY_DETECTOR",
+      "label": "E_{0,γ}(U) = 8U + 4sin(2γU)/γ vs. exponential lower bound for δ > 0",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["forschung/riemann/prim-inversion/LandauMellinBridge.lean", "forschung/riemann/prim-inversion/DirectedCorrelationAndTorus.lean"]
+    },
+    {
+      "id": "VOLTERRA_COMPLEX_SPLIT",
+      "label": "D(η + iβ) = ∫ K(x)cos(ηx)cosh(βx) dx - i ∫ K(x)sin(ηx)sinh(βx) dx",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["forschung/riemann/prim-inversion/DirectedCorrelationAndTorus.lean"]
+    },
+    {
+      "id": "MOD9_MERTENS_BRIDGE",
+      "label": "M(X) = A(X) - A(X/3) and M(X) = O(X^α) ⟺ A(X) = O(X^α)",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["forschung/riemann/prim-inversion/ModularPhaseMod9.lean"]
+    },
+    {
+      "id": "TORUS_MOEBIUS_FOURIER_BRIDGE",
+      "label": "-B(X) = (1/(2π√X)) ∫ k̂(t) e^{-it log X} M_H(t)^2 dt & F1 rectangle version",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["forschung/riemann/prim-inversion/TorusMoebiusMellin.lean"]
+    },
+    {
+      "id": "DIRECTED_VS_UNDIRECTED_POLARIZATION",
+      "label": "‖M_H(t)‖^2 = M_H(t)M_H(-t) (quotients) vs M_H(t)^2 = ∑ (c_H(n)/√n) e^{it log n} (products), plus Torus Haar averages ∫ P_H^2 = 1 vs ∫ |P_H|^2 = ∑ μ(n)^2/n",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["forschung/riemann/prim-inversion/DirectedCorrelationAndTorus.lean"]
+    },
+    {
+      "id": "MUMU_CUBICFREE_SUPPORT",
+      "label": "(μ∗μ)(d^2 m) = μ(m)τ(m), p^3 ∣ n ⇒ c_H(n) = 0",
+      "status": "LEAN_VERIFIED",
+      "lean_refs": ["forschung/riemann/prim-inversion/MuMuCoefficients.lean", "forschung/riemann/prim-inversion/DirectedCorrelationAndTorus.lean"]
+    },
+    {
+      "id": "POSITIVE_PRIME_INVERSION_ENDPOINT",
+      "label": "Simultaneous positive prime inversion D(H) ≍ log H at ε = 0 (no ε=0 cancellation)",
+      "status": "ANALYTIC_PROOF",
+      "lean_refs": ["forschung/riemann/prim-inversion/EulerTransfer.lean", "forschung/riemann/prim-inversion/ENDPUNKT.md"]
+    },
+    {
+      "id": "UNWEIGHTED_ROW_A1_EQUIV_RH",
+      "label": "|S(X)| ≪_{K,ε} X^{-1/2+ε} (row a=1) ⟺ RH",
+      "status": "ANALYTIC_PROOF",
+      "lean_refs": ["forschung/riemann/prim-inversion/RH_GRENZEN.md"]
+    },
+    {
+      "id": "UNCONDITIONAL_MERTENS_BOX",
+      "label": "T_W(X) ≪ log X · exp(-c √log X)",
+      "status": "ANALYTIC_PROOF",
+      "lean_refs": ["forschung/riemann/prim-inversion/RH_GRENZEN.md"]
+    },
+    {
+      "id": "ZERO_RESIDUE_CONSISTENCY_1E8",
+      "label": "Numerical agreement of √X S(X) and √X F(X) with 79 zeros up to X = 10^8",
+      "status": "NUMERICAL_EVIDENCE",
+      "lean_refs": ["forschung/riemann/prim-inversion/RH_GRENZEN.md"]
+    },
+    {
+      "id": "REFUTED_GREEN_SCALAR_SEPARATION",
+      "label": "Scalar Green separation δE ≠ 0 on entire critical strip",
+      "status": "REFUTED",
+      "lean_refs": ["docs/GREEN-GEGENBEISPIEL.md"]
+    },
+    {
+      "id": "REFUTED_LOGCONCAVE_KERNEL_SUFFICIENCY",
+      "label": "Strict log-concavity + positive Hankel hierarchy ⇒ no off-axis zeros (counterkernel G1 & X1)",
+      "status": "REFUTED",
+      "lean_refs": ["quellen/riemann-forschung/COUNTEREXAMPLE_REGISTRY/SHIFTED_KERNELS.md"]
+    },
+    {
+      "id": "REFUTED_PHASE_REPLACEMENT_M2",
+      "label": "Replacing M_H(t)^2 by |M_H(t)|^2 or using char orthogonality alone",
+      "status": "REFUTED",
+      "lean_refs": ["forschung/riemann/prim-inversion/TorusMoebiusMellin.lean", "forschung/riemann/prim-inversion/ModularPhaseMod9.lean"]
+    },
+    {
+      "id": "UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER",
+      "label": "Independent arithmetic proof of Re ∫ k̂(t) e^{-it log X} M_H(t)^2 dt ≤ C_ε X^ε or equivalent RH producer",
+      "status": "OPEN",
+      "lean_refs": []
+    },
+    {
+      "id": "GLOBAL_RH_CLOSURE",
+      "label": "Unconditional proof of Mathlib.RiemannHypothesis",
+      "status": "CONDITIONAL",
+      "depends_on": ["VOLTERRA_TRACE_CRITERION", "UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER"]
+    }
+  ],
+  "edges": [
+    {"from": "TORUS_MOEBIUS_FOURIER_BRIDGE", "to": "DIRECTED_VS_UNDIRECTED_POLARIZATION", "relation": "refines_phase_structure"},
+    {"from": "MUMU_CUBICFREE_SUPPORT", "to": "DIRECTED_VS_UNDIRECTED_POLARIZATION", "relation": "controls_cH_support"},
+    {"from": "UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER", "to": "GLOBAL_RH_CLOSURE", "relation": "required_input"},
+    {"from": "VOLTERRA_TRACE_CRITERION", "to": "GLOBAL_RH_CLOSURE", "relation": "formal_equivalence_bridge"},
+    {"from": "LOCAL_FLOOR_EQUIV_RH", "to": "GLOBAL_RH_CLOSURE", "relation": "formal_equivalence_bridge"},
+    {"from": "MOD9_MERTENS_BRIDGE", "to": "UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER", "relation": "equivalent_formulation"}
+  ]
+}

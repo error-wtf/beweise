@@ -145,6 +145,18 @@ Formalisiert die exakte Fourier-Darstellung der bilinearen Möbius-Summe `B(X)` 
 
 **Explizite Abgrenzung:** Bewiesen sind die exakten Fourier- und Primorial-Siebidentitäten sowie die Phasen-Nichtersetzbarkeit. Die einseitige globale Integralabschätzung $\operatorname{Re}\int \widehat{k}(t) e^{-it\log X} M_H(t)^2\,dt \le C_\varepsilon X^\varepsilon$ und damit ein unbedingter RH-Abschluss bleiben offen.
 
+## Gerichtete Korrelation, Torus-Haar-Mittel & Off-Axis-Detektor ([DirectedCorrelationAndTorus.lean](DirectedCorrelationAndTorus.lean), 14.12.2026, 16 `#print axioms`-Theoreme, 63 Replay-Theoreme, kernel- und Nanoda-geprüft)
+
+Formalisiert die Phase-II-Synthese (nur `[propext, Classical.choice, Quot.sound]`):
+
+- **Richtungsumkehr & Polarisation:** `M_poly_neg_eq_star` ($\overline{M_H(t)} = M_H(-t)$), `M_poly_mul_neg_eq_normSq` / `M_poly_mul_neg_eq_quotient_sum` ($M_H(t)M_H(-t) = \|M_H(t)\|^2$ mit Quotientenfrequenzen $a/b$) vs. `M_poly_sq_eq_product_sum` (Produktfrequenzen $ab$), `normSq_sub_re_sq` ($\|M_H(t)\|^2 - \operatorname{Re}(M_H(t)^2) = 2(\operatorname{Im} M_H(t))^2$) sowie `M_poly_sq_even_part` / `M_poly_sq_odd_part`.
+- **Abgeschnittene Koeffizienten $c_H(n)$:** `cH_eq_mumu_of_le` ($c_H(n) = (\mu*\mu)(n)$ für $1 \le n \le H$), `cH_eq_zero_of_prime_cube_dvd` ($p^3 \mid n \implies c_H(n) = 0$ für alle $H$) und `M_poly_sq_eq_sum_cH`.
+- **Torus-Haar-Mittel:** `circle_phase_integral` ($\frac{1}{2\pi}\int_0^{2\pi} e^{ik\theta}\,d\theta = \mathbf{1}_{k=0}$), `torusAvg_sq_eq_one` ($\int_{\mathbb{T}^d} P_H(\theta)^2\,d\theta = 1$) und `torusAvg_normSq_eq` ($\int_{\mathbb{T}^d} |P_H(\theta)|^2\,d\theta = \sum_{n=1}^H \frac{\mu(n)^2}{n}$).
+- **Komplexe Volterra-Zerlegung & exponentieller Off-Axis-Detektor:** `cos_complex_split`, `volterra_off_axis_re_im`, `offAxisEnergy_off_axis_closed` und `offAxisEnergy_exp_lower`.
+
+Siehe auch die gebündelten Phase-II-Dokumente unter [`../phase2/RH_MASTER_PROOF.md`](../phase2/RH_MASTER_PROOF.md).
+
+
 
 
 

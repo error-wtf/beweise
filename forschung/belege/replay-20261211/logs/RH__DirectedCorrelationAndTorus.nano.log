@@ -1,0 +1,534 @@
+theorem RH.DirectedCorrelationAndTorus.M_poly_mul_neg_eq_normSq (H : Nat) (t : Real) :
+  Eq (HMul.hMul (RH.TorusMoebiusMellin.M_poly H t) (RH.TorusMoebiusMellin.M_poly H (Neg.neg t)))
+    (Complex.ofReal (HPow.hPow (Norm.norm (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.M_poly_mul_neg_eq_quotient_sum (H : Nat) (t : Real) :
+  Eq (HMul.hMul (RH.TorusMoebiusMellin.M_poly H t) (RH.TorusMoebiusMellin.M_poly H (Neg.neg t)))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+        (fun (b : Nat) =>
+        HMul.hMul
+          (HDiv.hDiv
+            (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+              (Int.cast (DFunLike.coe ArithmeticFunction.moebius b)))
+            (HMul.hMul (Complex.ofReal (Real.sqrt (Nat.cast a))) (Complex.ofReal (Real.sqrt (Nat.cast b)))))
+          (Complex.exp
+            (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t))
+              (HSub.hSub (Complex.ofReal (Real.log (Nat.cast a))) (Complex.ofReal (Real.log (Nat.cast b))))))))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.M_poly_neg_eq_star (H : Nat) (t : Real) :
+  Eq (Star.star (RH.TorusMoebiusMellin.M_poly H t)) (RH.TorusMoebiusMellin.M_poly H (Neg.neg t)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.M_poly_sq_eq_product_sum (H : Nat) (t : Real) :
+  Eq (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+        (fun (b : Nat) =>
+        HMul.hMul
+          (HDiv.hDiv
+            (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+              (Int.cast (DFunLike.coe ArithmeticFunction.moebius b)))
+            (HMul.hMul (Complex.ofReal (Real.sqrt (Nat.cast a))) (Complex.ofReal (Real.sqrt (Nat.cast b)))))
+          (Complex.exp
+            (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t))
+              (HAdd.hAdd (Complex.ofReal (Real.log (Nat.cast a))) (Complex.ofReal (Real.log (Nat.cast b))))))))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.M_poly_sq_eq_sum_cH (H : Nat) (t : Real) :
+  Eq (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) (HMul.hMul H H))
+      (fun (n : Nat) =>
+      HMul.hMul (HDiv.hDiv (Int.cast (RH.DirectedCorrelationAndTorus.cH H n)) (Complex.ofReal (Real.sqrt (Nat.cast n))))
+        (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal (Real.log (Nat.cast n))))))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.M_poly_sq_even_part (H : Nat) (t : Real) :
+  Eq
+    (HAdd.hAdd (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))
+      (HPow.hPow (RH.TorusMoebiusMellin.M_poly H (Neg.neg t)) (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 2)
+      (Complex.ofReal (Complex.re (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.M_poly_sq_odd_part (H : Nat) (t : Real) :
+  Eq
+    (HSub.hSub (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))
+      (HPow.hPow (RH.TorusMoebiusMellin.M_poly H (Neg.neg t)) (OfNat.ofNat 2)))
+    (HMul.hMul
+      (HMul.hMul (OfNat.ofNat 2)
+        (Complex.ofReal (Complex.im (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))))) Complex.I) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH.eq_1 (H n : Nat) :
+  Eq (RH.DirectedCorrelationAndTorus.cH H n)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+        (fun (b : Nat) =>
+        ite (Eq (HMul.hMul a b) n)
+          (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius a) (DFunLike.coe ArithmeticFunction.moebius b))
+          (OfNat.ofNat 0)))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le :
+  forall {H n : Nat},
+  LE.le (OfNat.ofNat 1) n → LE.le n H → Eq (RH.DirectedCorrelationAndTorus.cH H n)
+    (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius) n) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._proof_1_5 :
+  forall {H n : Nat},
+  LE.le (OfNat.ofNat 1) n → (forall (x : Prod Nat Nat),
+  Eq (HMul.hMul (Prod.fst x) (Prod.snd x)) n → Eq n (OfNat.ofNat 0) → False) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._proof_1_6 :
+  forall {H n : Nat},
+  LE.le (OfNat.ofNat 1) n → (forall (x : Prod Nat Nat),
+  Eq (HMul.hMul (Prod.fst x) (Prod.snd x)) n → Not (LT.lt (OfNat.ofNat 0) n) → False) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_1.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_2.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} {p : Prod α β},
+  Eq (Membership.mem (SProd.sprod s t) p) (And (Membership.mem s (Prod.fst p)) (Membership.mem t (Prod.snd p))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_4 :
+  forall {n : Nat} {x : Prod Nat Nat},
+  Eq (Membership.mem (Nat.divisorsAntidiagonal n) x)
+    (And (Eq (HMul.hMul (Prod.fst x) (Prod.snd x)) n) (Ne n (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd :
+  forall {H n p : Nat},
+  Nat.Prime p → Dvd.dvd (HPow.hPow p (OfNat.ofNat 3)) n → Eq (RH.DirectedCorrelationAndTorus.cH H n)
+    (OfNat.ofNat 0) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_1 :
+  forall {H p : Nat} (a : Nat), And (LE.le (OfNat.ofNat 1) a) (LE.le a H) → Nat → Eq a (OfNat.ofNat 0) → False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_2 :
+  forall {H p : Nat},
+  Nat → (forall (b : Nat),
+  And (LE.le (OfNat.ofNat 1) b) (LE.le b H) → Eq b (OfNat.ofNat 0) → False) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_3 :
+  forall {H p : Nat} (a b : Nat),
+  LE.le (DFunLike.coe (Nat.factorization a) p) (OfNat.ofNat 1) → LE.le (DFunLike.coe (Nat.factorization b) p)
+      (OfNat.ofNat 1) →
+  Not
+      (LE.le (HAdd.hAdd (DFunLike.coe (Nat.factorization a) p) (DFunLike.coe (Nat.factorization b) p))
+        (OfNat.ofNat 2)) →
+  False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_4 :
+  forall {H p : Nat} (a b : Nat),
+  LE.le (DFunLike.coe (Nat.factorization (HMul.hMul a b)) p) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 3)
+      (DFunLike.coe (Nat.factorization (HMul.hMul a b)) p) →
+  False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral (k : Int) :
+  Eq
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+      (intervalIntegral
+        (fun (θ : Real) => Complex.exp (HMul.hMul (HMul.hMul Complex.I (Int.cast k)) (Complex.ofReal θ)))
+        (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 2) Real.pi) MeasureTheory.MeasureSpace.volume))
+    (ite (Eq k (OfNat.ofNat 0)) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_1 : Eq (Eq Real.pi (OfNat.ofNat 0)) False := _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.cos_complex_split (η β x : Real) :
+  Eq
+    (Complex.cos
+      (HMul.hMul (HAdd.hAdd (Complex.ofReal η) (HMul.hMul Complex.I (Complex.ofReal β))) (Complex.ofReal x)))
+    (HSub.hSub (Complex.ofReal (HMul.hMul (Real.cos (HMul.hMul η x)) (Real.cosh (HMul.hMul β x))))
+      (HMul.hMul Complex.I (Complex.ofReal (HMul.hMul (Real.sin (HMul.hMul η x)) (Real.sinh (HMul.hMul β x)))))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.evalTorus.eq_1 (H : Nat) (θ : Nat → Real) :
+  Eq (RH.DirectedCorrelationAndTorus.evalTorus H θ)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+      (fun (n : Nat) =>
+      HMul.hMul
+        (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (Complex.ofReal (Real.sqrt (Nat.cast n))))
+        (Finset.prod (Nat.primeFactors n)
+          (fun (p : Nat) =>
+          Complex.exp
+            (HMul.hMul (HMul.hMul Complex.I (Nat.cast (DFunLike.coe (Nat.factorization n) p)))
+              (Complex.ofReal (θ p))))))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.normSq_add_re_sq (H : Nat) (t : Real) :
+  Eq
+    (HAdd.hAdd (HPow.hPow (Norm.norm (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))
+      (Complex.re (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))))
+    (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Complex.re (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.normSq_sub_re_sq (H : Nat) (t : Real) :
+  Eq
+    (HSub.hSub (HPow.hPow (Norm.norm (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))
+      (Complex.re (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2))))
+    (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Complex.im (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.offAxisEnergy_exp_lower :
+  forall {δ γ U : Real},
+  LT.lt (OfNat.ofNat 0) δ → LT.lt (OfNat.ofNat 0) γ → LE.le (OfNat.ofNat 0) U → LE.le
+    (HSub.hSub
+      (HMul.hMul
+        (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) δ)
+          (HDiv.hDiv (OfNat.ofNat 1)
+            (Real.sqrt (HAdd.hAdd (HPow.hPow δ (OfNat.ofNat 2)) (HPow.hPow γ (OfNat.ofNat 2))))))
+        (Real.exp (HMul.hMul (HMul.hMul (OfNat.ofNat 2) δ) U)))
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) δ)
+        (HDiv.hDiv δ (HAdd.hAdd (HPow.hPow δ (OfNat.ofNat 2)) (HPow.hPow γ (OfNat.ofNat 2))))))
+    (RH.LandauMellinBridge.offAxisEnergy δ γ U) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.offAxisEnergy_off_axis_closed :
+  forall {δ γ U : Real},
+  Ne δ (OfNat.ofNat 0) → Ne γ (OfNat.ofNat 0) → Eq
+    (HMul.hMul (OfNat.ofNat 2)
+      (intervalIntegral
+        (fun (u : Real) =>
+        HMul.hMul (Real.exp (HMul.hMul (HMul.hMul (OfNat.ofNat 2) δ) u))
+          (HAdd.hAdd (OfNat.ofNat 1) (Real.cos (HMul.hMul (HMul.hMul (OfNat.ofNat 2) γ) u)))) (OfNat.ofNat 0) U
+        MeasureTheory.MeasureSpace.volume))
+    (HAdd.hAdd (HDiv.hDiv (HSub.hSub (Real.exp (HMul.hMul (HMul.hMul (OfNat.ofNat 2) δ) U)) (OfNat.ofNat 1)) δ)
+      (HDiv.hDiv
+        (HSub.hSub
+          (HMul.hMul (Real.exp (HMul.hMul (HMul.hMul (OfNat.ofNat 2) δ) U))
+            (HAdd.hAdd (HMul.hMul δ (Real.cos (HMul.hMul (HMul.hMul (OfNat.ofNat 2) γ) U)))
+              (HMul.hMul γ (Real.sin (HMul.hMul (HMul.hMul (OfNat.ofNat 2) γ) U))))) δ)
+        (HAdd.hAdd (HPow.hPow δ (OfNat.ofNat 2)) (HPow.hPow γ (OfNat.ofNat 2))))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg._proof_1 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg.eq_1 (x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27 :
+    (Nat → Real) → Complex) :
+  Eq (RH.DirectedCorrelationAndTorus.torusAvg List.nil x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27)
+    (x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27
+      (fun (x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.64 : Nat) => OfNat.ofNat 0)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg.eq_2 (x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27 :
+    (Nat → Real) → Complex) (p : Nat) (ps : List Nat) :
+  Eq
+    (RH.DirectedCorrelationAndTorus.torusAvg (List.cons p ps) x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27)
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+      (intervalIntegral
+        (fun (θp : Real) =>
+        RH.DirectedCorrelationAndTorus.torusAvg ps
+          (fun (θ : Nat → Real) =>
+          x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27 (Function.update θ p θp))) (OfNat.ofNat 0)
+        (HMul.hMul (OfNat.ofNat 2) Real.pi) MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg.eq_def (x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.26 :
+    List Nat) (x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27 : (Nat → Real) → Complex) :
+  Eq
+    (RH.DirectedCorrelationAndTorus.torusAvg x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.26
+      x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27)
+    (RH.DirectedCorrelationAndTorus.torusAvg.match_1
+      (fun (x._@.DirectedCorrelationAndTorus.41933713._hygCtx.26.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.46 :
+          List Nat)
+        (x._@.DirectedCorrelationAndTorus.41933713._hygCtx.27.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.49 :
+          (Nat → Real) → Complex) =>
+      Complex) x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.26
+      x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.27
+      (fun (f : (Nat → Real) → Complex) =>
+      f (fun (x._@.DirectedCorrelationAndTorus.41933713._hygCtx._hyg.64 : Nat) => OfNat.ofNat 0))
+      (fun (p : Nat) (ps : List Nat) (f : (Nat → Real) → Complex) =>
+      HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+        (intervalIntegral
+          (fun (θp : Real) =>
+          RH.DirectedCorrelationAndTorus.torusAvg ps (fun (θ : Nat → Real) => f (Function.update θ p θp)))
+          (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 2) Real.pi) MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq (H : Nat) (ps : List Nat) (hnd : List.Nodup ps)
+  (hcov :
+    (forall (n : Nat),
+    Membership.mem (Finset.Icc (OfNat.ofNat 1) H) n → LE.le (Nat.primeFactors n) (List.toFinset ps))) :
+  Eq
+    (RH.DirectedCorrelationAndTorus.torusAvg ps
+      (fun (θ : Nat → Real) =>
+      Complex.ofReal (HPow.hPow (Norm.norm (RH.DirectedCorrelationAndTorus.evalTorus H θ)) (OfNat.ofNat 2))))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+      (fun (n : Nat) =>
+      Complex.ofReal
+        (HDiv.hDiv (HPow.hPow (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (OfNat.ofNat 2)) (Nat.cast n)))) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq._proof_1_2 (H a b : Nat)
+  (hb : And (LE.le (OfNat.ofNat 1) b) (LE.le b H)) (a._@._internal._hyg.0 : Eq b (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq._proof_1_3 (H a : Nat)
+  (ha : And (LE.le (OfNat.ofNat 1) a) (LE.le a H)) (b : Nat) (n_eq._@._hyg.17 : Eq a (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq._proof_1_4 (H a b p : Nat)
+  (this :
+    Eq (HSub.hSub (Nat.cast (DFunLike.coe (Nat.factorization a) p)) (Nat.cast (DFunLike.coe (Nat.factorization b) p)))
+      (OfNat.ofNat 0))
+  (a._@._internal.0.DirectedCorrelationAndTorus.3117183307._hygCtx._hyg.1857 :
+    Not (Eq (DFunLike.coe (Nat.factorization b) p) (DFunLike.coe (Nat.factorization a) p))) :
+  False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one :
+  forall {H : Nat},
+  LE.le (OfNat.ofNat 1) H → (forall (ps : List Nat),
+  List.Nodup ps → (forall (n : Nat),
+    Membership.mem (Finset.Icc (OfNat.ofNat 1) H) n → LE.le (Nat.primeFactors n) (List.toFinset ps)) →
+  Eq
+    (RH.DirectedCorrelationAndTorus.torusAvg ps
+      (fun (θ : Nat → Real) => HPow.hPow (RH.DirectedCorrelationAndTorus.evalTorus H θ) (OfNat.ofNat 2)))
+    (OfNat.ofNat 1)) :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_2 :
+  forall {H : Nat} (x : Prod Nat Nat),
+  And (And (LE.le (OfNat.ofNat 1) (Prod.fst x)) (LE.le (Prod.fst x) H))
+      (And (LE.le (OfNat.ofNat 1) (Prod.snd x)) (LE.le (Prod.snd x) H)) →
+  Nat → Eq (Prod.fst x) (OfNat.ofNat 0) → False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_3 :
+  forall {H : Nat} (x : Prod Nat Nat) (p : Nat),
+  Eq
+      (HAdd.hAdd (Nat.cast (DFunLike.coe (Nat.factorization (Prod.fst x)) p))
+        (Nat.cast (DFunLike.coe (Nat.factorization (Prod.snd x)) p))) (OfNat.ofNat 0) →
+  LT.lt (OfNat.ofNat 0) (DFunLike.coe (Nat.factorization (Prod.fst x)) p) → False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_4 :
+  forall {H : Nat} (x : Prod Nat Nat),
+  And (And (LE.le (OfNat.ofNat 1) (Prod.fst x)) (LE.le (Prod.fst x) H))
+      (And (LE.le (OfNat.ofNat 1) (Prod.snd x)) (LE.le (Prod.snd x) H)) →
+  Nat → Eq (Prod.snd x) (OfNat.ofNat 0) → False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_5 :
+  forall {H : Nat} (x : Prod Nat Nat) (p : Nat),
+  Eq
+      (HAdd.hAdd (Nat.cast (DFunLike.coe (Nat.factorization (Prod.fst x)) p))
+        (Nat.cast (DFunLike.coe (Nat.factorization (Prod.snd x)) p))) (OfNat.ofNat 0) →
+  LT.lt (OfNat.ofNat 0) (DFunLike.coe (Nat.factorization (Prod.snd x)) p) → False :=
+  _
+
+theorem RH.DirectedCorrelationAndTorus.volterra_off_axis_re_im (K : Real → Real) (η β : Real)
+  (hre :
+    MeasureTheory.IntegrableOn
+      (fun (x : Real) => HMul.hMul (HMul.hMul (K x) (Real.cos (HMul.hMul η x))) (Real.cosh (HMul.hMul β x)))
+      (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume)
+  (him :
+    MeasureTheory.IntegrableOn
+      (fun (x : Real) => HMul.hMul (HMul.hMul (K x) (Real.sin (HMul.hMul η x))) (Real.sinh (HMul.hMul β x)))
+      (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume) :
+  Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+      (fun (x : Real) =>
+      HMul.hMul (Complex.ofReal (K x))
+        (Complex.cos
+          (HMul.hMul (HAdd.hAdd (Complex.ofReal η) (HMul.hMul Complex.I (Complex.ofReal β))) (Complex.ofReal x)))))
+    (HSub.hSub
+      (Complex.ofReal
+        (MeasureTheory.integral
+          (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+          (fun (x : Real) => HMul.hMul (HMul.hMul (K x) (Real.cos (HMul.hMul η x))) (Real.cosh (HMul.hMul β x)))))
+      (HMul.hMul Complex.I
+        (Complex.ofReal
+          (MeasureTheory.integral
+            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+            (fun (x : Real) =>
+            HMul.hMul (HMul.hMul (K x) (Real.sin (HMul.hMul η x))) (Real.sinh (HMul.hMul β x))))))) :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.factorization_eq_zero_of_not_mem_pf :
+  forall {n p : Nat},
+  Not (Membership.mem (Nat.primeFactors n) p) → Eq (DFunLike.coe (Nat.factorization n) p) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg.match_1.eq_1.{u_1} (motive :
+    List Nat → ((Nat → Real) → Complex) → Sort u_1) (f : (Nat → Real) → Complex)
+  (h_1 : (forall (f : (Nat → Real) → Complex), motive List.nil f))
+  (h_2 : (forall (p : Nat) (ps : List Nat) (f : (Nat → Real) → Complex), motive (List.cons p ps) f)) :
+  Eq (RH.DirectedCorrelationAndTorus.torusAvg.match_1 motive List.nil f h_1 h_2) (h_1 f) :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg.match_1.eq_2.{u_1} (motive :
+    List Nat → ((Nat → Real) → Complex) → Sort u_1) (p : Nat) (ps : List Nat) (f : (Nat → Real) → Complex)
+  (h_1 : (forall (f : (Nat → Real) → Complex), motive List.nil f))
+  (h_2 : (forall (p : Nat) (ps : List Nat) (f : (Nat → Real) → Complex), motive (List.cons p ps) f)) :
+  Eq (RH.DirectedCorrelationAndTorus.torusAvg.match_1 motive (List.cons p ps) f h_1 h_2) (h_2 p ps f) :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom.{u_1} :
+  forall {α : Type u_1} (ps : List Nat),
+  List.Nodup ps → (forall (s : Finset α) (c : α → Complex) (k : α → Nat → Int) (F : α → Finset Nat),
+  (forall (a : α), Membership.mem s a → LE.le (F a) (List.toFinset ps)) → Eq
+    (RH.DirectedCorrelationAndTorus.torusAvg ps
+      (fun (θ : Nat → Real) =>
+      Finset.sum s
+        (fun (a : α) =>
+        _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom (c a) (k a) (F a) θ)))
+    (Finset.sum s
+      (fun (a : α) =>
+      HMul.hMul (c a)
+        (ite (forall (q : Nat), Membership.mem (F a) q → Eq (k a q) (OfNat.ofNat 0)) (OfNat.ofNat 1)
+          (OfNat.ofNat 0))))) :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_10.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_11.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_12.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_4.{u_1} :
+  forall {α : Type u_1} {s : Finset α},
+  Eq (LE.le s EmptyCollection.emptyCollection) (Eq s EmptyCollection.emptyCollection) :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_6.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_7.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_8.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_9.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom.eq_1 (c : Complex)
+  (k : Nat → Int) (F : Finset Nat) (θ : Nat → Real) :
+  Eq (_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom c k F θ)
+    (HMul.hMul c
+      (Finset.prod F
+        (fun (q : Nat) => Complex.exp (HMul.hMul (HMul.hMul Complex.I (Int.cast (k q))) (Complex.ofReal (θ q)))))) :=
+  _
+
+theorem _private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom_update_eq (c : Complex)
+  (k : Nat → Int) (F : Finset Nat) (p : Nat) (θp : Real) (θ : Nat → Real) :
+  Eq (_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom c k F (Function.update θ p θp))
+    (_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom
+      (HMul.hMul c
+        (ite (Membership.mem F p) (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Int.cast (k p))) (Complex.ofReal θp)))
+          (OfNat.ofNat 1))) k (Finset.erase F p) θ) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

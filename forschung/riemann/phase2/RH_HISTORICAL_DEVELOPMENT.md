@@ -1,0 +1,7 @@
+# Historische Entwicklung des eigenständigen RH-Forschungsstrangs
+
+- **10.10.2025:** Erstellung der `Riemann-Zeta-Zero-Finding-Suite` (`error-wtf/Riemann-Zeta-Zero-Finding-Suite`).
+- **07.08.2026:** `Fail-closed trace closure audit` (`76b06c0`), `Close canonical Volterra state matching` (`2223191`) und Synchronisierung des kanonischen Beweismanuskripts `docs/RH_PROOF_CANDIDATE_COMPLETE.md` (`05b82fe`).
+- **20.11.2026 / 25.11.2026:** Externe Veröffentlichung von Alpöge–Claude bzw. Sernau (`third-party/alpoge-sernau-20261125/`), separat mit Lizenz und Attribution archiviert, ohne Import in die eigene Beweiskette.
+- **02.–08.12.2026:** Widerlegung der skalaren Green-Trennung (`GREEN-GEGENBEISPIEL.md`), Gegenkerne G1/X1 (`SHIFTED_KERNELS.md`), Formalisierung der Volterra-Äquivalenz (`TraceCriterion.lean`, `ConditionalConsumer.lean`), der positiven Primzahlinversion (`MuMuCoefficients.lean`, `GcdRearrange.lean`, `EulerTransfer.lean`) und der Xi-Fourier-Reduktion (`XiFourierReduction.lean`).
+- **14.12.2026 (Phase I & II):** Mod-9-Phasengeometrie & Mertens-Brücke (`ModularPhaseMod9.lean`), Mellin-Landau-Brücke & Off-Axis-Energiedetektor (`LandauMellinBridge.lean`), Torus–Möbius–Fourier-Brücke (`TorusMoebiusMellin.lean`) sowie gerichtete vs. ungerichtete Korrelation, Torus-Haar-Mittel, abgeschnittene `c_H(n)`-Gruppierung, komplexe Volterra-Zerlegung und geschlossener exponentieller Off-Axis-Detektor (`DirectedCorrelationAndTorus.lean`).
