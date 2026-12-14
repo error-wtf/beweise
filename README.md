@@ -27,6 +27,43 @@ Forschung (Stand des strikten Replays vom 14.12.2026: 397 geprüfte Lean-Module 
 
 > **Under construction.** Die eigene SSZ-Forschung ist nicht abgeschlossen. Das Repository enthält **keinen eigenen Vollbeweis von RH**. SSZ und RH/Volterra sind getrennte Forschungsstränge. Weitere Beweise, Gegenbeispiele und Korrekturen kommen mit prüfbaren Nachweisen hinzu; offene Aussagen bleiben offen.
 
+## Aktueller Verifikationsstand (14.12.2026)
+
+| Kennzahl | Stand (`forschung/belege/quittung.json`) |
+|---|---|
+| Forschungsgruppen im strikten Replay | **39** (`forschung/module.json`, 45 Gesamtgruppen inkl. Vorlagen/Kontrollen) |
+| Gezählte Lean-Module | **397** (517 Modulzeilen, 0 Ausnahmen) |
+| Diagnostizierte Theoreme (inkl. Hilfssätze) | **5643** (`2941` explizit im Quelltext deklariert, `2239` `#print axioms`-Abfragen) |
+| Mit unabhängigem Kernel **Nanoda** nachgerechnet | **5643** (`0` fehlgeschlagen, `-DwarningAsError=true`, nur `propext`, `Classical.choice`, `Quot.sound`) |
+| Bewusst rote Prüftore | **14** (jedes mit vorgesehenem Fehlerbild geprüft rot) |
+| Gesamte Verifikationsdatenbank (`tools/build_verification.py`) | **5990** Deklarationen (`kernel 5990 OK`, `nanoda 5990 OK`) |
+
+## Forschungsstränge im Überblick
+
+### 1. Segmented Spacetime (SSZ) — Carmens Grundlagen, Traversal-Uhr & Tensorstruktur
+- **Originalarbeiten & Grundlagen:** [forschung/ssz/originale/](forschung/ssz/originale/README.md) — u. a. [BasicsFundament.lean](forschung/ssz/originale/BasicsFundament.lean) (D044 `N₀ = 4` aus Vierteldrehung, `D_in_out`, Interferenz-Kreuzterme `F = (∑ fᵢ)²` vs. `N = ∑ fᵢ²`, tetraedrischer Segmenttensor) sowie [Gradient.lean](forschung/ssz/originale/Gradient.lean) (Eindeutigkeit & maximales Lösungsintervall).
+- **Carmen Core & Gesamtmanuskripte:** [Carmen Core 0.4](forschung/ssz/carmen-core/README.md), [Gesamtmanuskript V1–V12](forschung/ssz/gesamtmanuskript/README.md), [Phasenmodelle V16–V24](forschung/ssz/phasemodelle/README.md).
+- **Traversal-Uhr, Trägheit & Tensorzerlegung:** [INNERE_SEGMENTIERUNG.md](forschung/ssz/traversal-uhr/INNERE_SEGMENTIERUNG.md) — inkl. [DynamicalInertiaAndBranches.lean](forschung/ssz/traversal-uhr/DynamicalInertiaAndBranches.lean) (3-Uhren-Ordnung, Zweig-No-Go), [LatticeForceAndRingWalk.lean](forschung/ssz/traversal-uhr/LatticeForceAndRingWalk.lean) (Sagnac-Ring-Walk, IBP-Trennung) und [TensorDecompositionAndTetrahedra.lean](forschung/ssz/traversal-uhr/TensorDecompositionAndTetrahedra.lean) (orthogonale Zerlegung `9 = 1 + 5 + 3`, tetraedrische Isotropie `∑ n_a⊗n_a = (4/3)I₃`).
+
+### 2. Quartisches Variationsmodell M1 (`SSZ-GM-Korrektur`)
+- **Bewiesen (`STRENG_NANODA`):** **T02** (`SSZ.M1.unbounded_gravity_collapse`), **T06** (`SSZ.M1.quartic_positive_infimum` über `morreyMixed` mit exakter Konstante `81√3/(16π)`), **Bindung & strikte Subadditivität** `e(Q+P) < e(Q) + e(P)` ([M1Bindung.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Bindung.lean), [M1Subadditivitaet.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Subadditivitaet.lean)).
+- **T08→T07 Kompaktheitsstraße (P1–P4):** [M1GemeinsameTightness.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1GemeinsameTightness.lean), [M1StrafferSchwanz.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1StrafferSchwanz.lean), [M1TranslierteSchranken.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1TranslierteSchranken.lean) (ursprungszentrierte Tightness), [M1ClarksonL4.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1ClarksonL4.lean) (Clarkson-$L^4$ & gewichteter Gradient $Z_n = e^{y_n/2} D y_n$) sowie [M1SchwacheKompaktheit.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SchwacheKompaktheit.lean) (Hilbertraum-Sequenzkompaktheit via Banach–Alaoglu).
+- **Offen:** Volle $L^2(\mathbb{R}^3)$-Instanziierung, Rellich-Kompaktheit, Grenzzulässigkeit, Energiegleichheit (`T08` `QuarticCompactnessTarget` und `T07`).
+
+### 3. `SSZ-Fusion` — Isolierter Forschungszweig (Momentenhierarchie & Uhren-Kovarianz)
+- Dokumentation: [forschung/ssz/fusion/README.md](forschung/ssz/fusion/README.md) · Lean-Modul: [TetrahedralMomentsAndClocks.lean](forschung/ssz/fusion/TetrahedralMomentsAndClocks.lean) (`31` Replay-Theoreme, `13` `#print axioms`-Deklarationen).
+- **Inhalt:** Tetraedrische Momente 1.–4. Ordnung inkl. No-Go `tet_third_moment_nonzero` ($\frac{1}{3\sqrt{3}} \neq 0$), antipodales Verschwinden ungerader Momente, 14-Punkte-Quadratur ($\langle x^4\rangle=\frac{1}{5}$, $\langle x^2 y^2\rangle=\frac{1}{15}$, Sechstes-Moment-Defekt $\frac{4}{315}$), Uhren-Kovarianzzerlegung, Invarianz des Torus-Windungsverhältnisses (`torus_winding_clock_invariant`) und Quanten-No-Go `purity_energy_independence`.
+
+### 4. Unabhängige Riemann-Forschung (RH / Volterra / Torus / Vaughan)
+- **Volterra- & Xi-Strang:** [`eigen/riemann/replay/src/`](eigen/riemann/replay/src/) (`TraceCriterion.lean`, `ConditionalConsumer.lean`, `RiemannXiKernel.lean`, `RHXiSeam.lean`) und [`forschung/riemann/xi/`](forschung/riemann/xi/XiFourierReduction.lean).
+- **Primzahlinversion, Torus, Chebyshev & Vaughan-Mellin:** [forschung/riemann/prim-inversion/README.md](forschung/riemann/prim-inversion/README.md) & [Phase-II/III-Synthese](forschung/riemann/phase2/RH_MASTER_PROOF.md):
+  - [ModularPhaseMod9.lean](forschung/riemann/prim-inversion/ModularPhaseMod9.lean), [LandauMellinBridge.lean](forschung/riemann/prim-inversion/LandauMellinBridge.lean), [TorusMoebiusMellin.lean](forschung/riemann/prim-inversion/TorusMoebiusMellin.lean), [DirectedCorrelationAndTorus.lean](forschung/riemann/prim-inversion/DirectedCorrelationAndTorus.lean), [NearFrequencyAndEulerGap.lean](forschung/riemann/prim-inversion/NearFrequencyAndEulerGap.lean)
+  - [SignedNearFrequencyProducer.lean](forschung/riemann/prim-inversion/SignedNearFrequencyProducer.lean) (abgeschnittene $c_H(n)$, Vorzeichen $-B = S = I$, Einzelfrequenz vs. Paar-Abstand, `H=2`-Gegenbeispiel)
+  - [ChebyshevRamp.lean](forschung/riemann/prim-inversion/ChebyshevRamp.lean) ($A(X)=\int_1^X \psi(t)/t^2\,dt$ und $R'(X)=(\psi(X)-X)/X^2$)
+  - [MoebiusMangoldt.lean](forschung/riemann/prim-inversion/MoebiusMangoldt.lean) ($(\mu*\Lambda)(n)=-\mu(n)\log n$ und Torus-Fourier-Brücke $M_H\Lambda_H$)
+  - [VaughanKernelMellin.lean](forschung/riemann/prim-inversion/VaughanKernelMellin.lean) (Nullmoment von $W(y)=y^2\varphi''(y)$, $\widehat{K}_M(s)=\zeta(1+s)\widehat{W}_M(s)$ und Zeta-gewichtete Torus-Darstellung)
+- **Offen:** Unbedingter arithmetischer Nachweis der einseitigen kritischen Schranke (`UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER` / $R(X) \le C_\varepsilon X^{-1/2+\varepsilon}$) sowie analytische Fortsetzung von $\widehat{K}_M(s)$ auf $\operatorname{Re}(s)=-1/2$.
+
 ## Quellen, Nachweise und Reproduktion
 
 | Interesse | Einstieg |

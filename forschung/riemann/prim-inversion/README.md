@@ -162,8 +162,28 @@ Siehe auch die gebündelten Phase-II-Dokumente unter [`../phase2/RH_MASTER_PROOF
 - `fourier_B_abs_le_normSq` & `windowed_normSq_decomp`: Dreiecksverlust-Schranke $\left\|\int \widehat{k}(t)e^{-it\log X}M_H(t)^2\,dt\right\| \le \int \|\widehat{k}(t)\|\|M_H(t)\|^2\,dt$ sowie exakte Diagonal-/Nichtdiagonal-Zerlegung gefensterter $\|M_H(t)\|^2$-Integrale.
 - `eulerProd_eq_sum_divisors` & `eulerProd_sub_evalTorus_eq_smooth_tail`: die Differenz zwischen dem endlichen Eulerprodukt $\prod_{p \le H}(1 - e^{i\theta_p}/\sqrt{p})$ und $P_H(\theta)$ ist exakt der $H$-glatte quadratfreie Schwanz $n > H$ über Teiler von $\prod_{p \le H} p$.
 
+## Parametrisierter signierter Nahfrequenz-Producer ([SignedNearFrequencyProducer.lean](SignedNearFrequencyProducer.lean), 14.12.2026, 10 `#print axioms`-Theoreme, 22 Replay-Theoreme, kernel- und Nanoda-geprüft)
 
+- `c_H`, `c_H_eq_zero_of_gt_sq`, `c_H_one`, `c_H_prime_le`, `c_H_prime_gt`: abgeschnittene Möbius-Faltungskoeffizienten $c_H(n) = \sum_{1 \le a,b \le H,\, ab=n} \mu(a)\mu(b)$ mit exakten Randbedingungen ($c_H(p) = -2$ für $p \le H$ prim, $c_H(p) = 0$ für $p > H$ prim).
+- `S_signed_eq_c_H_sum` & `neg_B_eq_S_eq_I`: korrigierte Vorzeichenkonvention $-B = S = I$.
+- `directed_integrand_single_frequencies` & `single_freq_resonance_iff`: explizite Trennung der Einzelfrequenzen $\log(ab/X)$ von den Paar-Abständen $\log(a/b)$ des zweiten Moments samt Gegenbeispiel `M_poly_sq_ne_normSq_counterexample` ($H = 2$).
+- `SignedPhaseIIIProducerTarget` & `signed_phaseIII_producer_implies_fourier_bound`: vollständig parametrisierter Phase-III-Zieltyp `(H, X, R, K, k, khat, ε)` und bedingte Fourier-Brücke.
 
+## Exakte Chebyshev-Rampe und Ableitung des Primzahlrestes ([ChebyshevRamp.lean](ChebyshevRamp.lean), 14.12.2026, 3 `#print axioms`-Theoreme, 14 Replay-Theoreme, kernel- und Nanoda-geprüft)
 
+- `A_ramp_eq_integral_psi`: für alle $1 \le X$ gilt exakt $A(X) = \sum_{1 \le n \le \lfloor X \rfloor} \Lambda(n)(1/n - 1/X) = \int_1^X \frac{\psi(t)}{t^2}\,dt$.
+- `hasDerivAt_A_ramp_of_not_nat` & `hasDerivAt_R_cheb_of_not_nat`: außerhalb ganzzahliger Sprungstellen ($X > 1, X \notin \mathbb{N}$) gilt $A'(X) = \psi(X)/X^2$ und $R'(X) = (\psi(X)-X)/X^2$.
 
+## Möbius–Mangoldt-Faltung und gemischte Torus-Brücke ([MoebiusMangoldt.lean](MoebiusMangoldt.lean), 14.12.2026, 4 `#print axioms`-Theoreme, 20 Replay-Theoreme, kernel- und Nanoda-geprüft)
 
+- `sum_neg_moebius_mul_log_divisors` & `moebius_convolve_vonMangoldt`: für alle $n \in \mathbb{N}$ gilt exakt $(\mu * \Lambda)(n) = \sum_{d \mid n} \mu(d)\Lambda(n/d) = -\mu(n)\log n$.
+- `moebius_mangoldt_weighted_sum`: gewichtete Korrelationsidentität für beliebige Fensterkerne $W$.
+- `bilinear_mu_Lambda_eq_fourier`: Torus–Möbius–Mangoldt-Fourier-Darstellung $\sum_{a,b \le H} \frac{\mu(a)\Lambda(b)}{ab} K(\frac{ab}{X}) = \frac{1}{2\pi\sqrt{X}} \int_{\mathbb{R}} \widehat{k}(t)e^{-it\log X} M_H(t)\Lambda_H(t)\,dt$.
+
+## Vaughan-Produktkern: Nullmoment & Mellin-Zeta-Faktorisierung ([VaughanKernelMellin.lean](VaughanKernelMellin.lean), 14.12.2026, 5 `#print axioms`-Theoreme, 13 Replay-Theoreme, kernel- und Nanoda-geprüft)
+
+- `vaughanW_zero_moment`: für $W(y) = y^2\varphi''(y)$ und $\varphi \in C^2$ mit $\varphi(a)=\varphi(b)=\varphi'(a)=\varphi'(b)=0$ ($0 < a \le b$) verschwindet das Nullmoment $\int_a^b W(y)y^{-1}\,dy = 0$ (Aufhebung des Pols von $\zeta(1+s)$ bei $s = 0$).
+- `mellin_scaled_term` & `mellin_vaughanK_eq_zeta_mul_mellin_W`: für $K(y) = \sum_{m \ge 1} W(my)/m$ gilt im Konvergenzbereich $\operatorname{Re}(s) > 0$ exakt $\widehat{K}_M(s) = \zeta(1+s)\widehat{W}_M(s)$.
+- `fourier_k_log_eq_mellin` & `vaughan_bilinear_B_eq_zeta_fourier`: logarithmische Fourier–Mellin-Korrespondenz $\int_{\mathbb{R}} e^{-v/2} K(e^v)e^{-itv}\,dv = \widehat{K}_M(-1/2-it)$ und Einsetzen von $\widehat{k}(t) = \zeta(1/2-it)\widehat{W}_M(-1/2-it)$ in die Torus–Möbius–Mellin-Brücke.
+
+**Abgrenzung:** Auch mit diesen exakten Brücken bleibt die universelle arithmetische Abschätzung (`UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER` bzw. $R(X) \le C_\varepsilon X^{-1/2+\varepsilon}$) sowie die analytische Fortsetzung von $\widehat{K}_M(s)$ auf $\operatorname{Re}(s) = -1/2$ offen.
