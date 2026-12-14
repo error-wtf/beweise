@@ -1,5 +1,5 @@
 {
- "stand_vom": "2026-12-14T11:03:00Z",
+ "stand_vom": "2026-12-14T14:45:43Z",
  "replay": "belege/replay-20261211",
  "status": "ABGESCHLOSSEN",
  "lean": "Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)",
@@ -23,7 +23,7 @@
   "mathlib/.lake/build/lib/lean/Mathlib.olean": "df3d148854c615417c004f53b2137f4ca0ebf3f9aa91645ddfb270d79ed6d94a"
  },
  "replay_sha256": "4e27f5a182ee68cbf0940d025aad84712352cad1289a10844a8a1975f7abc463",
- "modulliste_sha256": "fe6861ee4ba6c54fa793a2d2bae7a559c1fe11530b75e8b39da8273a1d6e5db1",
+ "modulliste_sha256": "8ae928f359aabd13f63a688f89c18b4eb6190a46b690a78b81c2d0eb5c176a29",
  "negativkontrollen": {
   "axiom_sichtbar": true,
   "sorry_rot": true,
@@ -36,9 +36,9 @@
   "propext"
  ],
  "zahlen": {
-  "saetze_im_typprotokoll": 5825,
-  "verschiedene_namen": 5607,
-  "LEAN_OK": 5825
+  "saetze_im_typprotokoll": 5886,
+  "verschiedene_namen": 5668,
+  "LEAN_OK": 5886
  },
  "in_mehreren_gruppen": [
   {
@@ -16388,6 +16388,367 @@
    "nanoda": "NANODA_OK"
   },
   {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd.eq_1",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (S : Finset ℕ) (z : ℕ → ℂ), RH.NearFrequencyAndEulerGap.eulerProd S z = ∏ p ∈ S, (1 - z p / ↑√↑p)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (S : Finset ℕ),\n  (∀ p ∈ S, Nat.Prime p) →\n    ∀ (z : ℕ → ℂ),\n      RH.NearFrequencyAndEulerGap.eulerProd S z =\n        ∑ n ∈ (∏ p ∈ S, p).divisors, ↑(ArithmeticFunction.moebius n) / ↑√↑n * ∏ p ∈ n.primeFactors, z p",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_2",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {n m : ℕ}, (n ∈ m.divisors) = (n ∣ m ∧ m ≠ 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_3",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_1} [inst : DecidableEq α] {s t : Finset α} {a : α}, (a ∈ s ∪ t) = (a ∈ s ∨ a ∈ t)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_4",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] {f : α → β} {s : Finset α} {b : β},\n  (b ∈ Finset.image f s) = ∃ a ∈ s, f a = b",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_5",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a b : M₀}, (a * b = 0) = (a = 0 ∨ b = 0)",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_6",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {p q : Prop}, (¬(p ∨ q)) = (¬p ∧ ¬q)",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (H : ℕ) (θ : ℕ → ℝ),\n  (RH.NearFrequencyAndEulerGap.eulerProd (Finset.filter Nat.Prime (Finset.Icc 1 H)) fun p =>\n        Complex.exp (Complex.I * ↑(θ p))) -\n      RH.DirectedCorrelationAndTorus.evalTorus H θ =\n    ∑ n ∈ (∏ p ∈ Finset.Icc 1 H with Nat.Prime p, p).divisors with H < n,\n      ↑(ArithmeticFunction.moebius n) / ↑√↑n * ∏ p ∈ n.primeFactors, Complex.exp (Complex.I * ↑(θ p))",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_1",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (H n p : ℕ), 0 < n.factorization p → n.factorization p ≤ 1 → ¬n.factorization p = 1 → False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_5",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (H n : ℕ), 1 ≤ n → ¬0 < n → False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_6",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (H n : ℕ), n ≤ H → H < n → False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_7",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (H n : ℕ), ¬H < n → ¬n ≤ H → False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._simp_1_2",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._simp_1_3",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._simp_1_4",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {n m : ℕ}, (n ∈ m.divisors) = (n ∣ m ∧ m ≠ 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.fourier_B_abs_le_normSq",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (H : ℕ) {X : ℝ},\n  0 < X →\n    ∀ {khat : ℝ → ℂ},\n      MeasureTheory.Integrable khat MeasureTheory.volume →\n        ‖∫ (t : ℝ), khat t * Complex.exp (-Complex.I * ↑t * ↑(Real.log X)) * RH.TorusMoebiusMellin.M_poly H t ^ 2‖ ≤\n          ∫ (t : ℝ), ‖khat t‖ * ‖RH.TorusMoebiusMellin.M_poly H t‖ ^ 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {m n : ℝ}, 0 < m → m ≤ n → (n - m) / n ≤ Real.log n - Real.log m ∧ Real.log n - Real.log m ≤ (n - m) / m",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_1",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_2",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_3",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_4",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_5",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_6",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_7",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.near_freq_step_bounds",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {n : ℕ}, 1 ≤ n → 1 / (↑n + 1) ≤ Real.log (↑n + 1) - Real.log ↑n ∧ Real.log (↑n + 1) - Real.log ↑n ≤ 1 / ↑n",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.windowed_normSq_decomp",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (H : ℕ) {w what : ℝ → ℂ},\n  MeasureTheory.Integrable what MeasureTheory.volume →\n    (∀ (v : ℝ), w v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), what t * Complex.exp (Complex.I * ↑t * ↑v)) →\n      1 / (2 * ↑Real.pi) * ∫ (t : ℝ), what t * ↑(‖RH.TorusMoebiusMellin.M_poly H t‖ ^ 2) =\n        ∑ a ∈ Finset.Icc 1 H, ↑(↑(ArithmeticFunction.moebius a) ^ 2 / ↑a) * w 0 +\n          ∑ a ∈ Finset.Icc 1 H,\n            ∑ b ∈ Finset.Icc 1 H with a ≠ b,\n              ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / (↑√↑a * ↑√↑b) *\n                w (Real.log ↑a - Real.log ↑b)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.windowed_normSq_decomp._simp_1_1",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "RH.NearFrequencyAndEulerGap.windowed_normSq_decomp._simp_1_2",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ {α : Type u_1} {a b : α}, (b ∈ {a}) = (b = a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.NearFrequencyAndEulerGap.0.RH.NearFrequencyAndEulerGap.squarefree_finset_prod",
+   "modul": "RH/NearFrequencyAndEulerGap",
+   "typ": "∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → Squarefree (∏ p ∈ S, p)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
    "name": "even_class_decomp",
    "modul": "RH/ParityIndicator",
    "typ": "∀ (N : ℕ) (w : ℕ → ℕ → ℚ),\n  (∑ a ∈ Finset.Icc 1 N,\n      ∑ b ∈ Finset.Icc 1 N,\n        if\n            Squarefree a ∧\n              Squarefree b ∧ (ArithmeticFunction.cardFactors a + ArithmeticFunction.cardFactors b) % 2 = 0 then\n          w a b\n        else 0) =\n    ∑ a ∈ Finset.Icc 1 N,\n      ∑ b ∈ Finset.Icc 1 N,\n        if Squarefree a ∧ Squarefree b then\n          ↑(1 + ArithmeticFunction.moebius a * ArithmeticFunction.moebius b) / 2 * w a b\n        else 0",
@@ -26640,6 +27001,145 @@
    "name": "SSZ.M1.trial_profile",
    "modul": "SSZ-GM-Korrektur/korrektur.M1Bindung",
    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (D : SSZ.M1.KollapsDaten),\n  (∀ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ D.Θ x) →\n    ∀ {R a c : ℝ},\n      0 < R →\n        a ≤ 0 →\n          0 < c →\n            ∀ (Q : ℝ),\n              have N := c ^ 2 * (R ^ 3 * ∫ (x : SSZPaper.Korrektur.Analytic.Space), D.h x ^ 2);\n              ∃ u,\n                SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤\n                  Q ^ 2 / (4 * (Real.exp (-4 * a) * N)) + Real.exp (-2 * a) * (p.m ^ 2 * N) +\n                        c ^ 2 * (R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.h x) +\n                      (a ^ 2 * R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.Θ x) /\n                        (8 * Real.pi * p.G) +\n                    p.ell ^ 2 / (8 * Real.pi * p.G) *\n                      (a ^ 4 / R * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.gradSq D.Θ x ^ 2)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.clarkson_grad_integral",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (gn g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ),\n  MeasureTheory.Integrable (fun x => (∑ i, gn i x ^ 2) ^ 2) MeasureTheory.volume →\n    MeasureTheory.Integrable (fun x => (∑ i, g i x ^ 2) ^ 2) MeasureTheory.volume →\n      MeasureTheory.Integrable (fun x => (∑ i, ((gn i x + g i x) / 2) ^ 2) ^ 2) MeasureTheory.volume →\n        MeasureTheory.Integrable (fun x => (∑ i, ((gn i x - g i x) / 2) ^ 2) ^ 2) MeasureTheory.volume →\n          (∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, ((gn i x + g i x) / 2) ^ 2) ^ 2) +\n              ∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, ((gn i x - g i x) / 2) ^ 2) ^ 2 ≤\n            ((∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, gn i x ^ 2) ^ 2) +\n                ∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, g i x ^ 2) ^ 2) /\n              2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.clarkson_vec_fourth",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (a b : Fin 3 → ℝ),\n  (∑ i, ((a i + b i) / 2) ^ 2) ^ 2 + (∑ i, ((a i - b i) / 2) ^ 2) ^ 2 ≤ ((∑ i, a i ^ 2) ^ 2 + (∑ i, b i ^ 2) ^ 2) / 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fieldDistanceFourth_integrand_le",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (yn y : SSZPaper.Korrektur.Analytic.SegmentProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  1 / 4 ≤ Real.exp (yn.y x) →\n    (∑ i, (yn.grad i x - y.grad i x) ^ 2) ^ 2 ≤\n      128 * (∑ i, (SSZ.M1.weightedGrad yn i x - SSZ.M1.weightedGrad y i x) ^ 2) ^ 2 +\n        8 * (Real.exp (-yn.y x / 2) - Real.exp (-y.y x / 2)) ^ 4 * (∑ i, SSZ.M1.weightedGrad y i x ^ 2) ^ 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fieldDistanceFourth_integrand_le._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ {ι : Type u_1} {R : Type u_4} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R),\n  ∑ i ∈ s, a * f i = a * ∑ i ∈ s, f i",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.fieldDistanceFourth_tendsto_of_weighted",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (yn : ℕ → SSZPaper.Korrektur.Analytic.SegmentProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  (∀ (n : ℕ), SSZ.M1.SafeField (yn n)) →\n    (∀ (n : ℕ),\n        MeasureTheory.Integrable (fun x => (∑ i, ((yn n).grad i x - y.grad i x) ^ 2) ^ 2) MeasureTheory.volume) →\n      (∀ (n : ℕ),\n          MeasureTheory.Integrable\n            (fun x => (∑ i, (SSZ.M1.weightedGrad (yn n) i x - SSZ.M1.weightedGrad y i x) ^ 2) ^ 2)\n            MeasureTheory.volume) →\n        (∀ (n : ℕ),\n            MeasureTheory.Integrable\n              (fun x =>\n                (Real.exp (-(yn n).y x / 2) - Real.exp (-y.y x / 2)) ^ 4 * (∑ i, SSZ.M1.weightedGrad y i x ^ 2) ^ 2)\n              MeasureTheory.volume) →\n          Filter.Tendsto\n              (fun n =>\n                ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                  (∑ i, (SSZ.M1.weightedGrad (yn n) i x - SSZ.M1.weightedGrad y i x) ^ 2) ^ 2)\n              Filter.atTop (nhds 0) →\n            Filter.Tendsto\n                (fun n =>\n                  ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                    (Real.exp (-(yn n).y x / 2) - Real.exp (-y.y x / 2)) ^ 4 * (∑ i, SSZ.M1.weightedGrad y i x ^ 2) ^ 2)\n                Filter.atTop (nhds 0) →\n              Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.fieldDistanceFourth (yn n) y 0) Filter.atTop (nhds 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.grad_diff_weighted_decomp",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (yn y : SSZPaper.Korrektur.Analytic.SegmentProfile) (i : Fin 3) (x : SSZPaper.Korrektur.Analytic.Space),\n  yn.grad i x - y.grad i x =\n    Real.exp (-yn.y x / 2) * (SSZ.M1.weightedGrad yn i x - SSZ.M1.weightedGrad y i x) +\n      (Real.exp (-yn.y x / 2) - Real.exp (-y.y x / 2)) * SSZ.M1.weightedGrad y i x",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.strong_L4_of_weak_lsc_and_norm",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (gn : ℕ → Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ) (g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ),\n  (∀ (n : ℕ), MeasureTheory.Integrable (fun x => (∑ i, gn n i x ^ 2) ^ 2) MeasureTheory.volume) →\n    MeasureTheory.Integrable (fun x => (∑ i, g i x ^ 2) ^ 2) MeasureTheory.volume →\n      (∀ (n : ℕ), MeasureTheory.Integrable (fun x => (∑ i, ((gn n i x + g i x) / 2) ^ 2) ^ 2) MeasureTheory.volume) →\n        (∀ (n : ℕ), MeasureTheory.Integrable (fun x => (∑ i, ((gn n i x - g i x) / 2) ^ 2) ^ 2) MeasureTheory.volume) →\n          Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, gn n i x ^ 2) ^ 2) Filter.atTop\n              (nhds (∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, g i x ^ 2) ^ 2)) →\n            (∀ ε > 0,\n                ∀ᶠ (n : ℕ) in Filter.atTop,\n                  (∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, g i x ^ 2) ^ 2) - ε ≤\n                    ∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, ((gn n i x + g i x) / 2) ^ 2) ^ 2) →\n              Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, (gn n i x - g i x) ^ 2) ^ 2)\n                Filter.atTop (nhds 0)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.weightedGrad._proof_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "(1 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.weightedGradSq_eq_W4_integrand",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  (∑ i, SSZ.M1.weightedGrad y i x ^ 2) ^ 2 = Real.exp (2 * y.y x) * SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.weightedGradSq_eq_W4_integrand._simp_1_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ {ι : Type u_1} {R : Type u_4} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R),\n  ∑ i ∈ s, a * f i = a * ∑ i ∈ s, f i",
+   "axiome": [
+    "propext",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZPaper.Korrektur.Analytic.fieldDistanceFourth.eq_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1ClarksonL4",
+   "typ": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.fieldDistanceFourth y z a =\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space), (∑ i, (y.grad i (x + a) - z.grad i x) ^ 2) ^ 2",
    "axiome": [
     "propext",
     "Classical.choice",
@@ -38073,6 +38573,275 @@
    "name": "SSZ.M1.quartic_infimum_explicit",
    "modul": "SSZ-GM-Korrektur/korrektur.M1T06Schranke",
    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ},\n  0 < Q →\n    0 < min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ∧\n      ∃ e,\n        min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ≤ e ∧\n          SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.minimizing_translated_tight_bounds",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∃ c,\n            0 < c ∧\n              ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n                SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n                  ∃ u,\n                    SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e\n                        u ∧\n                      (∀ (n : ℕ),\n                          c ≤\n                            ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall 0 2,\n                              SSZPaper.Korrektur.Analytic.density (↑(u n)).1 x) ∧\n                        (∀ (n : ℕ),\n                            SSZ.M1.SafeField (↑(u n)).2 ∧\n                              MeasureTheory.Integrable\n                                  (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (↑(u n)).2 x ^ 2)\n                                  MeasureTheory.volume ∧\n                                MeasureTheory.Integrable (SSZ.M1.shellData (u n)) MeasureTheory.volume ∧\n                                  ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.shellData (u n) x ≤\n                                    SSZ.M1.shellBudget p (p.m * Q)) ∧\n                          ∀ (ε : ℝ),\n                            0 < ε →\n                              ∃ R,\n                                0 < R ∧\n                                  ∀ (n : ℕ),\n                                    ∫ (x : SSZPaper.Korrektur.Analytic.Space) in (SSZ.M1.EuBall 0 R)ᶜ,\n                                        SSZ.M1.shellData (u n) x <\n                                      ε",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.minimizing_translated_tight_bounds._simp_1_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ {α : Type u} (s : Set α) (x : α), (x ∈ sᶜ) = (x ∉ s)",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.quarticFunctional_shift",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.quarticFunctional p Q (SSZ.M1.shiftDomain p u a) =\n    SSZPaper.Korrektur.Analytic.quarticFunctional p Q u",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shiftDomain._proof_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.QuarticAdmissible p (SSZ.M1.shiftMatter (↑u).1 a) (SSZ.M1.shiftSegment (↑u).2 a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shiftDomain.eq_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZ.M1.shiftDomain p u a = ⟨(SSZ.M1.shiftMatter (↑u).1 a, SSZ.M1.shiftSegment (↑u).2 a), ⋯⟩",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shiftReal._proof_1",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "(1 + 1).AtLeastTwo",
+   "axiome": [
+    "propext"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shiftReal._proof_2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (r : SSZPaper.Korrektur.Analytic.RealProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  MeasureTheory.MemLp (fun x => r.f (x + a)) 2 MeasureTheory.volume",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shiftReal._proof_3",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (r : SSZPaper.Korrektur.Analytic.RealProfile) (a : SSZPaper.Korrektur.Analytic.Space) (i : Fin 3),\n  MeasureTheory.MemLp (fun x => r.grad i (x + a)) 2 MeasureTheory.volume",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shiftReal._proof_4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (r : SSZPaper.Korrektur.Analytic.RealProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.WeakGradient (fun x => r.f (x + a)) fun i x => r.grad i (x + a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_W2",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)\n  (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.W2 p (SSZ.M1.shiftSegment y a) = SSZPaper.Korrektur.Analytic.W2 p y",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_W4",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)\n  (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.W4 p (SSZ.M1.shiftSegment y a) = SSZPaper.Korrektur.Analytic.W4 p y",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_density",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (a x : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.density (SSZ.M1.shiftMatter f a) x = SSZPaper.Korrektur.Analytic.density f (x + a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_fieldGradientSq",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (a x : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.M1.shiftSegment y a) x =\n    SSZPaper.Korrektur.Analytic.fieldGradientSq y (x + a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_matterGradientSq",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (a x : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.matterGradientSq (SSZ.M1.shiftMatter f a) x =\n    SSZPaper.Korrektur.Analytic.matterGradientSq f (x + a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_matterT",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.matterT (SSZ.M1.shiftMatter f a) = SSZPaper.Korrektur.Analytic.matterT f",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_normSq",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.normSq (SSZ.M1.shiftMatter f a) = SSZPaper.Korrektur.Analytic.normSq f",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_quarticAdmissible",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} {f : SSZPaper.Korrektur.Analytic.MatterProfile}\n  {y : SSZPaper.Korrektur.Analytic.SegmentProfile},\n  SSZPaper.Korrektur.Analytic.QuarticAdmissible p f y →\n    ∀ (a : SSZPaper.Korrektur.Analytic.Space),\n      SSZPaper.Korrektur.Analytic.QuarticAdmissible p (SSZ.M1.shiftMatter f a) (SSZ.M1.shiftSegment y a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_weightedNorm",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)\n  (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.weightedNorm (SSZ.M1.shiftMatter f a) (SSZ.M1.shiftSegment y a) =\n    SSZPaper.Korrektur.Analytic.weightedNorm f y",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "SSZ.M1.shift_weightedV",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.weightedV p (SSZ.M1.shiftMatter f a) (SSZ.M1.shiftSegment y a) =\n    SSZPaper.Korrektur.Analytic.weightedV p f y",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.korrektur.M1TranslierteSchranken.0.SSZ.M1.shift_safeField",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ {y : SSZPaper.Korrektur.Analytic.SegmentProfile},\n  SSZ.M1.SafeField y → ∀ (a : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.SafeField (SSZ.M1.shiftSegment y a)",
+   "axiome": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "fremde_axiome": [],
+   "kernel": "LEAN_OK",
+   "nanoda": "NANODA_OK"
+  },
+  {
+   "name": "_private.korrektur.M1TranslierteSchranken.0.SSZ.M1.shift_shellData",
+   "modul": "SSZ-GM-Korrektur/korrektur.M1TranslierteSchranken",
+   "typ": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (a x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.shellData (SSZ.M1.shiftDomain p u a) x = SSZ.M1.shellData u (x + a)",
    "axiome": [
     "propext",
     "Classical.choice",

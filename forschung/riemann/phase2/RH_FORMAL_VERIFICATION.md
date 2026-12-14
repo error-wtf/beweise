@@ -10,3 +10,4 @@
   - `TorusMoebiusMellin.lean` (`33` Replay-Theoreme, `5` `#print axioms`-Sätze, `STRENG_NANODA`)
   - `XiFourierReduction.lean` (`15` Replay-Theoreme, `9` `#print axioms`-Sätze, `STRENG_NANODA`)
   - `DirectedCorrelationAndTorus.lean` (`63` Replay-Theoreme, `16` `#print axioms`-Sätze, `STRENG_NANODA`, nur `[propext, Classical.choice, Quot.sound]`).
+  - `NearFrequencyAndEulerGap.lean` (`29` Replay-Theoreme, `6` `#print axioms`-Sätze, `STRENG_NANODA`, nur `[propext, Classical.choice, Quot.sound]`).

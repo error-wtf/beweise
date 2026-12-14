@@ -156,6 +156,13 @@ Formalisiert die Phase-II-Synthese (nur `[propext, Classical.choice, Quot.sound]
 
 Siehe auch die gebündelten Phase-II-Dokumente unter [`../phase2/RH_MASTER_PROOF.md`](../phase2/RH_MASTER_PROOF.md).
 
+## Nahfrequenz-Abstände, gefensterte Quotientenzerlegung & Eulerprodukt-Rest ([NearFrequencyAndEulerGap.lean](NearFrequencyAndEulerGap.lean), 14.12.2026, 6 `#print axioms`-Theoreme, 29 Replay-Theoreme, kernel- und Nanoda-geprüft)
+
+- `log_diff_bounds` & `near_freq_step_bounds`: exakte Abstände $\frac{n-m}{n} \le \log n - \log m \le \frac{n-m}{m}$ und $\frac{1}{n+1} \le \log(n+1)-\log n \le \frac{1}{n}$.
+- `fourier_B_abs_le_normSq` & `windowed_normSq_decomp`: Dreiecksverlust-Schranke $\left\|\int \widehat{k}(t)e^{-it\log X}M_H(t)^2\,dt\right\| \le \int \|\widehat{k}(t)\|\|M_H(t)\|^2\,dt$ sowie exakte Diagonal-/Nichtdiagonal-Zerlegung gefensterter $\|M_H(t)\|^2$-Integrale.
+- `eulerProd_eq_sum_divisors` & `eulerProd_sub_evalTorus_eq_smooth_tail`: die Differenz zwischen dem endlichen Eulerprodukt $\prod_{p \le H}(1 - e^{i\theta_p}/\sqrt{p})$ und $P_H(\theta)$ ist exakt der $H$-glatte quadratfreie Schwanz $n > H$ über Teiler von $\prod_{p \le H} p$.
+
+
 
 
 

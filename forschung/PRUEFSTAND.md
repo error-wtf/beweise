@@ -1,6 +1,6 @@
 # Beweise und Grenzen dieses Forschungsstands
 
-<!-- research-register: gruppen=38 module=388 deklarationen=2184 theoreme=5478 -->
+<!-- research-register: gruppen=38 module=391 deklarationen=2200 theoreme=5539 -->
 
 Das maschinell erzeugte Modulregister (Quittung, Modulliste, Quellhashes, Korrekturen) steht in [REGISTER.md](REGISTER.md), das Satzregister (jeder Satz mit elaboriertem Typ und Axiombasis) in [SATZREGISTER.md](SATZREGISTER.md); `tools/build_research_register.py --check` ist Teil des Release-Tors. Die Nachträge vom 10. Dezember 2026 stehen unten: der erste strikte Replay (Forschungsdateien) und der zweite, der zusätzlich die eigenen Quellsätze unter `eigen/` führt. Die folgenden drei Absätze geben den Stand bis zum 8. Dezember 2026 wieder.
 

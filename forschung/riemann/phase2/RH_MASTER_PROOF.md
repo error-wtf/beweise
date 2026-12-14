@@ -14,8 +14,8 @@
 4. **Mod-9-Mertens-Äquivalenz (`ModularPhaseMod9.lean`):**
    Für $M(X) = \sum_{n \le X} \mu(n)$ und $A(X) = \sum_{n \le X,\, 3 \nmid n} \mu(n)$ gilt exakt $M(X) = A(X) - A(X/3)$ und $M(X) = O(X^\alpha) \iff A(X) = O(X^\alpha)$ für jedes $\alpha > 0$.
 5. **Torus–Möbius–Fourier-Brücke (`TorusMoebiusMellin.lean`):**
-   Für $K(y) = \sqrt{y}\,k(\log y)$ mit Fourier-Umkehr $k(v) = \frac{1}{2\pi}\int_{\mathbb{R}}\widehat{k}(t)e^{itv}\,dt$:
-   $$-B(X) = -\sum_{a,b \le H}\frac{\mu(a)\mu(b)}{ab}K\!\left(\frac{ab}{X}\right) = \frac{1}{2\pi\sqrt{X}}\int_{\mathbb{R}} \widehat{k}(t)e^{-it\log X} M_H(t)^2\,dt.$$
+   Für $K(y) = \sqrt{y}\,k(\log y)$ mit Fourier-Umkehr $k(v) = \frac{1}{2\pi}\int_{\mathbb{R}}\widehat{k}(t)e^{itv}\,dt$ und $S(X) := \sum_{a,b \le H}\frac{\mu(a)\mu(b)}{ab}K\!\left(\frac{ab}{X}\right)$, $B(X) := -S(X)$ gilt exakt ($-B(X) = S(X) = I(X)$, Gegenprobe $H=X=1, K(1)\neq 0$):
+   $$-B(X) = S(X) = \sum_{a,b \le H}\frac{\mu(a)\mu(b)}{ab}K\!\left(\frac{ab}{X}\right) = \frac{1}{2\pi\sqrt{X}}\int_{\mathbb{R}} \widehat{k}(t)e^{-it\log X} M_H(t)^2\,dt =: I(X).$$
    Analog für den primorial-gesiebten Rechteckterm $F_1(Y; A, B)$ mit $\gcd(a,b) \mid P$.
 6. **Gerichtete vs. ungerichtete Korrelation & Torus-Mittel (`DirectedCorrelationAndTorus.lean`):**
    - $M_H(t)M_H(-t) = \|M_H(t)\|^2$ (Quotientenfrequenzen $a/b$) vs. $M_H(t)^2 = \sum_{n \le H^2} \frac{c_H(n)}{\sqrt{n}}e^{it\log n}$ (Produktfrequenzen $ab$).

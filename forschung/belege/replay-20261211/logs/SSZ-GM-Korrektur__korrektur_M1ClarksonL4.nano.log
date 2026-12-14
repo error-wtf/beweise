@@ -1,0 +1,298 @@
+theorem SSZ.M1.clarkson_grad_integral (gn g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real)
+  (hgn :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (gn i x) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+  (hg :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (g i x) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+  (hmid :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow (HDiv.hDiv (HAdd.hAdd (gn i x) (g i x)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      MeasureTheory.MeasureSpace.volume)
+  (hdiff :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow (HDiv.hDiv (HSub.hSub (gn i x) (g i x)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      MeasureTheory.MeasureSpace.volume) :
+  LE.le
+    (HAdd.hAdd
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) =>
+            HPow.hPow (HDiv.hDiv (HAdd.hAdd (gn i x) (g i x)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) =>
+            HPow.hPow (HDiv.hDiv (HSub.hSub (gn i x) (g i x)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2))))
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (gn i x) (OfNat.ofNat 2)))
+            (OfNat.ofNat 2)))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (g i x) (OfNat.ofNat 2)))
+            (OfNat.ofNat 2)))) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.clarkson_vec_fourth (a b : Fin (OfNat.ofNat 3) → Real) :
+  LE.le
+    (HAdd.hAdd
+      (HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow (HDiv.hDiv (HAdd.hAdd (a i) (b i)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      (HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow (HDiv.hDiv (HSub.hSub (a i) (b i)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (a i) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2))
+        (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (b i) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2))) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.fieldDistanceFourth_integrand_le (yn y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (x : SSZPaper.Korrektur.Analytic.Space)
+  (hy_safe :
+    LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y yn x))) :
+  LE.le
+    (HPow.hPow
+      (Finset.sum Finset.univ
+        (fun (i : Fin (OfNat.ofNat 3)) =>
+        HPow.hPow
+          (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.grad yn i x)
+            (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x)) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+    (HAdd.hAdd
+      (HMul.hMul (OfNat.ofNat 128)
+        (HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) =>
+            HPow.hPow (HSub.hSub (SSZ.M1.weightedGrad yn i x) (SSZ.M1.weightedGrad y i x)) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2)))
+      (HMul.hMul
+        (HMul.hMul (OfNat.ofNat 8)
+          (HPow.hPow
+            (HSub.hSub
+              (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y yn x)) (OfNat.ofNat 2)))
+              (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (OfNat.ofNat 2))))
+            (OfNat.ofNat 4)))
+        (HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.M1.weightedGrad y i x) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.M1.fieldDistanceFourth_integrand_le._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem SSZ.M1.fieldDistanceFourth_tendsto_of_weighted (yn : Nat → SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (hsafe : (forall (n : Nat), SSZ.M1.SafeField (yn n)))
+  (hint_diff :
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow
+            (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.grad (yn n) i x)
+              (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x)) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      MeasureTheory.MeasureSpace.volume))
+  (hint_wdiff :
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow (HSub.hSub (SSZ.M1.weightedGrad (yn n) i x) (SSZ.M1.weightedGrad y i x)) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume))
+  (hint_rem :
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul
+        (HPow.hPow
+          (HSub.hSub
+            (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x)) (OfNat.ofNat 2)))
+            (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (OfNat.ofNat 2))))
+          (OfNat.ofNat 4))
+        (HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.M1.weightedGrad y i x) (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+      MeasureTheory.MeasureSpace.volume))
+  (hZ :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) =>
+            HPow.hPow (HSub.hSub (SSZ.M1.weightedGrad (yn n) i x) (SSZ.M1.weightedGrad y i x)) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2))) Filter.atTop (nhds (OfNat.ofNat 0)))
+  (hR :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HMul.hMul
+          (HPow.hPow
+            (HSub.hSub
+              (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x)) (OfNat.ofNat 2)))
+              (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (OfNat.ofNat 2))))
+            (OfNat.ofNat 4))
+          (HPow.hPow
+            (Finset.sum Finset.univ
+              (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.M1.weightedGrad y i x) (OfNat.ofNat 2)))
+            (OfNat.ofNat 2)))) Filter.atTop (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.fieldDistanceFourth (yn n) y (OfNat.ofNat 0))
+    Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.grad_diff_weighted_decomp (yn y : SSZPaper.Korrektur.Analytic.SegmentProfile) (i : Fin (OfNat.ofNat 3))
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  Eq
+    (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.grad yn i x)
+      (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x))
+    (HAdd.hAdd
+      (HMul.hMul (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y yn x)) (OfNat.ofNat 2)))
+        (HSub.hSub (SSZ.M1.weightedGrad yn i x) (SSZ.M1.weightedGrad y i x)))
+      (HMul.hMul
+        (HSub.hSub (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y yn x)) (OfNat.ofNat 2)))
+          (Real.exp (HDiv.hDiv (Neg.neg (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (OfNat.ofNat 2))))
+        (SSZ.M1.weightedGrad y i x))) :=
+  _
+
+theorem SSZ.M1.strong_L4_of_weak_lsc_and_norm (gn :
+    Nat → Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real)
+  (g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real)
+  (hgn :
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (gn n i x) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume))
+  (hg :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (g i x) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+  (hmid :
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow (HDiv.hDiv (HAdd.hAdd (gn n i x) (g i x)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      MeasureTheory.MeasureSpace.volume))
+  (hdiff :
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow (HDiv.hDiv (HSub.hSub (gn n i x) (g i x)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      MeasureTheory.MeasureSpace.volume))
+  (hnorm :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (gn n i x) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2))) Filter.atTop
+      (nhds
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (g i x) (OfNat.ofNat 2)))
+            (OfNat.ofNat 2)))))
+  (hlsc :
+    (forall (ε : Real),
+    GT.gt ε (OfNat.ofNat 0) → Filter.Eventually
+      (fun (n : Nat) =>
+      LE.le
+        (HSub.hSub
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (g i x) (OfNat.ofNat 2)))
+              (OfNat.ofNat 2))) ε)
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow
+            (Finset.sum Finset.univ
+              (fun (i : Fin (OfNat.ofNat 3)) =>
+              HPow.hPow (HDiv.hDiv (HAdd.hAdd (gn n i x) (g i x)) (OfNat.ofNat 2)) (OfNat.ofNat 2))) (OfNat.ofNat 2))))
+      Filter.atTop)) :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (HSub.hSub (gn n i x) (g i x)) (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+    Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.weightedGrad._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.weightedGradSq_eq_W4_integrand (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  Eq
+    (HPow.hPow
+      (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.M1.weightedGrad y i x) (OfNat.ofNat 2)))
+      (OfNat.ofNat 2))
+    (HMul.hMul (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)))
+      (HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y x) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.weightedGradSq_eq_W4_integrand._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.fieldDistanceFourth.eq_1 (y z : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (a : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZPaper.Korrektur.Analytic.fieldDistanceFourth y z a)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HPow.hPow
+            (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i (HAdd.hAdd x a))
+              (SSZPaper.Korrektur.Analytic.SegmentProfile.grad z i x)) (OfNat.ofNat 2))) (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
