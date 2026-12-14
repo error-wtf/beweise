@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-14T05:18:00Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5310 Theoreme, davon 2805 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5310 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2135 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-14T06:18:43Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5344 Theoreme, davon 2819 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5344 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2149 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
 
-**38 Gruppen, 383 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**38 Gruppen, 384 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -603,6 +603,7 @@ Korrekturen und Ausnahmen:
 
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
+| Forschung | `BasicsFundament` | `forschung/ssz/originale/BasicsFundament.lean` | 34 (14) | 34 | 14 | `29dcf5e8f2c6336541594ec79b62d570af403e358478d958f01b27461cecec4e` |
 | Forschung | `Bezugsrahmen` | `forschung/ssz/originale/Bezugsrahmen.lean` | 14 (6) | 14 | 6 | `09bebdadeb16cadad56852e8531c4a88b94375d448046837b0d127801061b1a2` |
 | Forschung | `Dispersion` | `forschung/ssz/originale/Dispersion.lean` | 38 (16) | 38 | 16 | `415ef362fa66e1d8a033002d46625ff1d440f00ff54aa77969fd02fbf9393f84` |
 | Forschung | `DreiSpiralen` | `forschung/ssz/originale/DreiSpiralen.lean` | 38 (12) | 38 | 12 | `c55b349d7cd2f9d18cb6adef9d9aa2c7e3c0bbb2843c00485b58c02f597f236e` |

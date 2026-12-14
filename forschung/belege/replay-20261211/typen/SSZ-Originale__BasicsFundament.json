@@ -1,0 +1,285 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.antiTransitionMat.eq_1",
+  "type": "∀ (q : Fin 4 → Fin 4 → ℝ),\n  SSZ.BasicsFundament.antiTransitionMat q =\n    ∑ a,\n      ∑ b,\n        if a < b then\n          q a b •\n            (SSZ.BasicsFundament.outer3 (SSZ.BasicsFundament.tetN a) (SSZ.BasicsFundament.tetN b) -\n              SSZ.BasicsFundament.outer3 (SSZ.BasicsFundament.tetN b) (SSZ.BasicsFundament.tetN a))\n        else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.antiTransitionMat_antisym_and_nonunique",
+  "type": "(∀ (q : Fin 4 → Fin 4 → ℝ),\n    (SSZ.BasicsFundament.antiTransitionMat q).transpose = -SSZ.BasicsFundament.antiTransitionMat q ∧\n      (SSZ.BasicsFundament.antiTransitionMat q).trace = 0) ∧\n  ∃ q₁ q₂, q₁ ≠ q₂ ∧ SSZ.BasicsFundament.antiTransitionMat q₁ = SSZ.BasicsFundament.antiTransitionMat q₂"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.clockRateInOut_eq_one_iff",
+  "type": "∀ {Xi_in Xi_out : ℝ},\n  0 ≤ Xi_in → 0 ≤ Xi_out → (SSZ.BasicsFundament.clockRateInOut Xi_in Xi_out = 1 ↔ Xi_in = 0 ∧ Xi_out = 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.clockRateInOut_pos_le_one",
+  "type": "∀ {Xi_in Xi_out : ℝ},\n  0 ≤ Xi_in →\n    0 ≤ Xi_out →\n      0 < SSZ.BasicsFundament.clockRateInOut Xi_in Xi_out ∧ SSZ.BasicsFundament.clockRateInOut Xi_in Xi_out ≤ 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.coherent_eq_incoherent_of_zero_cross",
+  "type": "∀ (n : ℕ) (f : Fin n → ℝ), (∑ i, ∑ j, if i < j then f i * f j else 0) = 0 → (∑ i, f i) ^ 2 = ∑ i, f i ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.coherent_vs_incoherent_real",
+  "type": "∀ (n : ℕ) (f : Fin n → ℝ), (∑ i, f i) ^ 2 = ∑ i, f i ^ 2 + 2 * ∑ i, ∑ j, if i < j then f i * f j else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.coherent_vs_incoherent_real._simp_1_1",
+  "type": "∀ {ι : Type u_1} {M : Type u_4} {s : Finset ι} [inst : AddCommMonoid M] {f g : ι → M},\n  ∑ x ∈ s, f x + ∑ x ∈ s, g x = ∑ x ∈ s, (f x + g x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.energy_frequency_no_double_correction",
+  "type": "∀ (h f₀ N : ℝ),\n  h ≠ 0 →\n    f₀ ≠ 0 →\n      0 < N →\n        N ≠ 4 →\n          have f_seg := N / 4 * f₀;\n          h * f_seg = h * f₀ * (N / 4) ∧ h * f_seg * (N / 4) ≠ h * f₀ * (N / 4)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness",
+  "type": "∀ (s_in s_out h : ℝ), 0 < h → 1 / (h * s_in * (s_out / h)) = 1 / (s_in * s_out)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.interference_counterexamples",
+  "type": "have f_dest := ![1, -1];\nhave f_const := ![1, 1];\n((∑ i, f_dest i) ^ 2 = 0 ∧ ∑ i, f_dest i ^ 2 = 2) ∧ (∑ i, f_const i) ^ 2 = 4 ∧ ∑ i, f_const i ^ 2 = 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.outer3.eq_1",
+  "type": "∀ (u v : Fin 3 → ℝ), SSZ.BasicsFundament.outer3 u v = Matrix.of fun i j => u i * v j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.quarter_turn_reference_four",
+  "type": "∀ (N₀ : ℝ), N₀ * (Real.pi / 2) = 2 * Real.pi ↔ N₀ = 4"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.BasicsFundament.tetN._proof_1",
+  "type": "(2 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.tetN.eq_1",
+  "type": "SSZ.BasicsFundament.tetN 0 = (1 / √3) • ![1, 1, 1]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.tetN.eq_2",
+  "type": "SSZ.BasicsFundament.tetN 1 = (1 / √3) • ![1, -1, -1]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.tetN.eq_3",
+  "type": "SSZ.BasicsFundament.tetN 2 = (1 / √3) • ![-1, 1, -1]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.tetN.eq_4",
+  "type": "SSZ.BasicsFundament.tetN 3 = (1 / √3) • ![-1, -1, 1]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.weightedTetMat.eq_1",
+  "type": "∀ (w : Fin 4 → ℝ),\n  SSZ.BasicsFundament.weightedTetMat w =\n    ∑ a, w a • SSZ.BasicsFundament.outer3 (SSZ.BasicsFundament.tetN a) (SSZ.BasicsFundament.tetN a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.weightedTetMat_diag_equal_and_gap",
+  "type": "(∀ (w : Fin 4 → ℝ),\n    SSZ.BasicsFundament.weightedTetMat w 0 0 = SSZ.BasicsFundament.weightedTetMat w 1 1 ∧\n      SSZ.BasicsFundament.weightedTetMat w 1 1 = SSZ.BasicsFundament.weightedTetMat w 2 2) ∧\n  ¬∃ w, SSZ.BasicsFundament.weightedTetMat w = Matrix.diagonal ![1, 2, 3]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.weightedTetMat_explicit_SABC",
+  "type": "∀ (w : Fin 4 → ℝ),\n  have S := w 0 + w 1 + w 2 + w 3;\n  have A := w 0 - w 1 - w 2 + w 3;\n  have B := w 0 - w 1 + w 2 - w 3;\n  have C := w 0 + w 1 - w 2 - w 3;\n  SSZ.BasicsFundament.weightedTetMat w = (1 / 3) • ![![S, A, B], ![A, S, C], ![B, C, S]]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.weightedTetMat_isotropic_iff",
+  "type": "∀ (w : Fin 4 → ℝ), (∃ c, SSZ.BasicsFundament.weightedTetMat w = c • 1) ↔ w 0 = w 1 ∧ w 1 = w 2 ∧ w 2 = w 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.weightedTetMat_posDef",
+  "type": "∀ (w : Fin 4 → ℝ),\n  (∀ (a : Fin 4), 0 < w a) → ∀ {v : Fin 3 → ℝ}, v ≠ 0 → 0 < v ⬝ᵥ (SSZ.BasicsFundament.weightedTetMat w).mulVec v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.BasicsFundament.weightedTetMat_posSemidef",
+  "type": "∀ (w : Fin 4 → ℝ),\n  (∀ (a : Fin 4), 0 ≤ w a) → ∀ (v : Fin 3 → ℝ), 0 ≤ v ⬝ᵥ (SSZ.BasicsFundament.weightedTetMat w).mulVec v"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_1",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 0 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_1 ()"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_2",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 1 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_2 ()"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_3",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 2 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_3 ()"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_4",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : Unit → motive 2)\n  (h_4 : Unit → motive 3),\n  (match 3 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | 2 => h_3 ()\n    | 3 => h_4 ()) =\n    h_4 ()"
+ }
+]

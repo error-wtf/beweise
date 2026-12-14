@@ -29,3 +29,6 @@ sich kein Anteil vollständig bewiesener Originalaussagen berechnen.
 Ergänzende Seitenprotokolle betreffen [D035, D046 und D048](Winkelquellen.md),
 [D042 und D064](Einfall.md) sowie [D052 und D053](Gruppenfrequenz.md).
 Sie enthalten auch analytische Prüfpunkte, für die noch kein Lean-Beweis vorliegt.
+
+Seit dem 14.12.2026 ergänzt [BasicsFundament.lean](BasicsFundament.lean) (14 `#print axioms`-Theoreme, 34 Replay-Theoreme, `STRENG_NANODA`) die Grundlagen zu D036/D044: `quarter_turn_reference_four` (`N₀ = 4`), `clockRateInOut_*` & `inner_outer_gauge_non_uniqueness`, `energy_frequency_no_double_correction`, `coherent_vs_incoherent_real` & `interference_counterexamples` sowie den gewichteten tetraedrischen Segmenttensor `(S, A, B, C)` (`weightedTetMat_explicit_SABC`, `weightedTetMat_isotropic_iff`, `weightedTetMat_posDef`, `weightedTetMat_diag_equal_and_gap`, `antiTransitionMat_antisym_and_nonunique`).
+
