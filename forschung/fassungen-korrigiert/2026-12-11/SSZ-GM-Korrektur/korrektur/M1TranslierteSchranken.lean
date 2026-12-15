@@ -185,8 +185,76 @@ theorem minimizing_translated_tight_bounds (p : Parameters) :
     rw [heq]
     exact hRbd n
 
+/-- Stärkere Fassung von `minimizing_translated_tight_bounds` (P1): erhält ausdrücklich die
+streng monotone Teilfolge `φ : ℕ → ℕ`, die Translationsfolge `a : ℕ → Space` und die
+punktweise Identität `∀ n, u n = shiftDomain p (s (φ n)) (a n)` im Zieltyp. -/
+theorem minimizing_translated_tight_bounds_with_seq (p : Parameters) :
+    ∃ Q₀ > 0, ∀ Q : ℝ, 0 < Q → Q < Q₀ → ∃ c : ℝ, 0 < c ∧
+      ∀ e : ℝ, ∀ s : ℕ → QuarticDomain p,
+      MinimizingSequence (quarticFunctional p Q) e s →
+      ∃ (φ : ℕ → ℕ) (a : ℕ → Space) (u : ℕ → QuarticDomain p),
+        StrictMono φ ∧
+        (∀ n, u n = shiftDomain p (s (φ n)) (a n)) ∧
+        MinimizingSequence (quarticFunctional p Q) e u ∧
+        (∀ n, c ≤ ∫ x in EuBall 0 2, density (u n).1.1 x) ∧
+        (∀ n, SafeField (u n).1.2 ∧
+          Integrable (fun x => (fieldGradientSq (u n).1.2 x)^2) ∧
+          Integrable (shellData (u n)) ∧
+          (∫ x, shellData (u n) x) ≤ shellBudget p (p.m*Q)) ∧
+        ∀ ε : ℝ, 0 < ε → ∃ R : ℝ, 0 < R ∧
+          ∀ n, (∫ x in (EuBall 0 R)ᶜ, shellData (u n) x) < ε := by
+  obtain ⟨Q₀, hQ₀, H⟩ := minimizing_uniform_tight p
+  refine ⟨Q₀, hQ₀, fun Q hQ hQq => ?_⟩
+  obtain ⟨c, hc, Hc⟩ := H Q hQ hQq
+  refine ⟨c, hc, fun e s hs => ?_⟩
+  obtain ⟨φ, a, hφ, hmass, hsafe, htight⟩ := Hc e s hs
+  let u : ℕ → QuarticDomain p := fun n => shiftDomain p (s (φ n)) (a n)
+  refine ⟨φ, a, u, hφ, fun _ => rfl, ?_, ?_, ?_, ?_⟩
+  · refine ⟨hs.1, ?_⟩
+    have hfun : (fun n => quarticFunctional p Q (u n)) = (fun n => quarticFunctional p Q (s (φ n))) := by
+      ext n; exact quarticFunctional_shift p Q (s (φ n)) (a n)
+    rw [hfun]
+    exact hs.2.comp hφ.tendsto_atTop
+  · intro n
+    have heq : (∫ x in EuBall 0 2, density (u n).1.1 x) = ∫ y in EuBall (a n) 2, density (s (φ n)).1.1 y := by
+      have hind1 : (EuBall 0 2).indicator (fun x => density (u n).1.1 x) =
+          fun x => (EuBall (a n) 2).indicator (fun y => density (s (φ n)).1.1 y) (x + a n) := by
+        ext x
+        simp [Set.indicator, EuBall, u, shiftDomain, shift_density]
+      rw [← integral_indicator (measurableSet_EuBall 0 2),
+        ← integral_indicator (measurableSet_EuBall (a n) 2), hind1, cv_add_right (a n)]
+    rw [heq]
+    exact hmass n
+  · intro n
+    obtain ⟨hsf, hfg4, hsh, hbud⟩ := hsafe n
+    refine ⟨shift_safeField hsf (a n), integrable_comp_add_right (a n) hfg4,
+      integrable_comp_add_right (a n) hsh, ?_⟩
+    calc
+      ∫ x, shellData (u n) x = ∫ x, shellData (s (φ n)) (x + a n) := by
+        simp_rw [u, shift_shellData]
+      _ = ∫ x, shellData (s (φ n)) x := cv_add_right (a n)
+      _ ≤ shellBudget p (p.m * Q) := hbud
+  · intro ε hε
+    obtain ⟨R, hR, hRbd⟩ := htight ε hε
+    refine ⟨R, hR, fun n => ?_⟩
+    have heq : (∫ x in (EuBall 0 R)ᶜ, shellData (u n) x) =
+        ∫ y in (EuBall (a n) R)ᶜ, shellData (s (φ n)) y := by
+      have hind1 : ((EuBall 0 R)ᶜ).indicator (fun x => shellData (u n) x) =
+          fun x => ((EuBall (a n) R)ᶜ).indicator (fun y => shellData (s (φ n)) y) (x + a n) := by
+        ext x
+        simp only [Set.indicator, Set.mem_compl_iff, EuBall, Set.mem_ofPred_eq, sub_zero,
+          add_sub_cancel_right]
+        split_ifs
+        · rfl
+        · exact shift_shellData (s (φ n)) (a n) x
+      rw [← integral_indicator (measurableSet_EuBall 0 R).compl,
+        ← integral_indicator (measurableSet_EuBall (a n) R).compl, hind1, cv_add_right (a n)]
+    rw [heq]
+    exact hRbd n
+
 end SSZ.M1
 
 #print axioms SSZ.M1.shift_quarticAdmissible
 #print axioms SSZ.M1.quarticFunctional_shift
 #print axioms SSZ.M1.minimizing_translated_tight_bounds
+#print axioms SSZ.M1.minimizing_translated_tight_bounds_with_seq

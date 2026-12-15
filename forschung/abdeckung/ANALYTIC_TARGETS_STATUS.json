@@ -1,10 +1,10 @@
 {
- "stand_vom": "2026-12-14T18:44:56Z",
+ "stand_vom": "2026-12-15T05:04:24Z",
  "replay": "belege/replay-20261211",
  "zahlen": {
   "ziele": 9,
   "formal_geschlossen": 0,
-  "m1_bewiesen": 2
+  "m1_bewiesen": 4
  },
  "ziele": [
   {
@@ -244,7 +244,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
-   "korrekturfassung_m1": null,
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1T08Closure",
+    "satz": "SSZ.M1.quartic_small_charge_target",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T08Closure.lean",
+    "quelle_sha256": "5183b8cead1b619e5cc973fa2203bb816fe0c9c0ad572a4c87853a20322555fe",
+    "nanoda": 32,
+    "theoreme": 32
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 167,
    "zieltyp_quelltext": "def QuarticSmallChargeTarget (p : Parameters) : Prop :=\n  ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 →\n    ∃ e, SSZPaper.InfimumWitness (quarticFunctional p Q) e ∧\n    0 < e ∧ e < p.m*Q ∧\n    ∃ u, SSZPaper.GlobalMinimum (quarticFunctional p Q) u",
@@ -275,7 +291,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
-   "korrekturfassung_m1": null,
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1T08Closure",
+    "satz": "SSZ.M1.quartic_compactness_target",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T08Closure.lean",
+    "quelle_sha256": "5183b8cead1b619e5cc973fa2203bb816fe0c9c0ad572a4c87853a20322555fe",
+    "nanoda": 32,
+    "theoreme": 32
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 216,
    "zieltyp_quelltext": "def QuarticCompactnessTarget (p : Parameters) : Prop :=\n  ∃ Q0 > 0, ∀ Q, 0 < Q → Q < Q0 → ∀ e : ℝ,\n    ∀ seq : ℕ → QuarticDomain p,\n    MinimizingSequence (quarticFunctional p Q) e seq →\n    ∃ (u : QuarticDomain p) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (quarticFunctional p Q) u ∧\n      Filter.Tendsto (fun n =>\n        matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) +\n        fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n) +\n        fieldDistanceFourth (seq (index n)).1.2 u.1.2 (shift n))\n        Filter.atTop (nhds 0) ∧\n      FieldUniformConvergence (fun n => (seq (index n)).1.2) u.1.2 shift",

@@ -48,6 +48,65 @@ theorem SSZ.M1.minimizing_translated_tight_bounds._simp_1_2.{u} :
   forall {α : Type u} (s : Set α) (x : α), Eq (Membership.mem (Compl.compl s) x) (Not (Membership.mem s x)) :=
   _
 
+theorem SSZ.M1.minimizing_translated_tight_bounds_with_seq (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Exists
+    (fun (Q₀ : Real) =>
+    And (GT.gt Q₀ (OfNat.ofNat 0))
+      (forall (Q : Real),
+      LT.lt (OfNat.ofNat 0) Q → LT.lt Q Q₀ → Exists
+        (fun (c : Real) =>
+        And (LT.lt (OfNat.ofNat 0) c)
+          (forall (e : Real) (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+          SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+          Exists
+            (fun (φ : Nat → Nat) =>
+            Exists
+              (fun (a : Nat → SSZPaper.Korrektur.Analytic.Space) =>
+              Exists
+                (fun (u : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p) =>
+                And (StrictMono φ)
+                  (And (forall (n : Nat), Eq (u n) (SSZ.M1.shiftDomain p (s (φ n)) (a n)))
+                    (And
+                      (SSZPaper.Korrektur.Analytic.MinimizingSequence
+                        (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e u)
+                      (And
+                        (forall (n : Nat),
+                        LE.le c
+                          (MeasureTheory.integral
+                            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+                              (SSZ.M1.EuBall (OfNat.ofNat 0) (OfNat.ofNat 2)))
+                            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+                            SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val (u n))) x)))
+                        (And
+                          (forall (n : Nat),
+                          And (SSZ.M1.SafeField (Prod.snd (Subtype.val (u n))))
+                            (And
+                              (MeasureTheory.Integrable
+                                (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+                                HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq (Prod.snd (Subtype.val (u n))) x)
+                                  (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+                              (And (MeasureTheory.Integrable (SSZ.M1.shellData (u n)) MeasureTheory.MeasureSpace.volume)
+                                (LE.le
+                                  (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                                    (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (u n) x))
+                                  (SSZ.M1.shellBudget p (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q))))))
+                          (forall (ε : Real),
+                          LT.lt (OfNat.ofNat 0) ε → Exists
+                            (fun (R : Real) =>
+                            And (LT.lt (OfNat.ofNat 0) R)
+                              (forall (n : Nat),
+                              LT.lt
+                                (MeasureTheory.integral
+                                  (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+                                    (Compl.compl (SSZ.M1.EuBall (OfNat.ofNat 0) R)))
+                                  (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (u n) x))
+                                ε)))))))))))))) :=
+  _
+
+theorem SSZ.M1.minimizing_translated_tight_bounds_with_seq._simp_1_2.{u} :
+  forall {α : Type u} (s : Set α) (x : α), Eq (Membership.mem (Compl.compl s) x) (Not (Membership.mem s x)) :=
+  _
+
 theorem SSZ.M1.quarticFunctional_shift (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : Real)
   (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (a : SSZPaper.Korrektur.Analytic.Space) :
   Eq (SSZPaper.Korrektur.Analytic.quarticFunctional p Q (SSZ.M1.shiftDomain p u a))

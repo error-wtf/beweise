@@ -1,5 +1,18 @@
 # Änderungen am Archiv
 
+## 15.12.2026 – Abschluss von T08 (`QuarticCompactnessTarget`) und T07 (`QuarticSmallChargeTarget`) in M1 & Gesamtreplay (409 Module, 5.833 Theoreme)
+
+**Vollständiger strikter Replay vom 15. Dezember 2026.** Der [Replay](forschung/belege/quittung.json) umfasst **409 gezählte Module in 39 Gruppen** mit **5.833 diagnostizierten Theoremen** und **5.833 mit Nanoda nachgerechneten Theoremen** (3.048 direkt im Quelltext deklarierte Sätze, 2.292 `#print axioms`-Abfragen, 14 erwartete rote Tore, `fehlgeschlagen: []`, nur Standardaxiome `[propext, Classical.choice, Quot.sound]`). Neu ergänzt und geschlossen:
+- **`SSZ-GM-Korrektur` (+8 neue M1-Module seit 3d9c923, +5 in diesem Abschluss):**
+  - `korrektur.M1L2Kompaktheit` (6 Nanoda), `korrektur.M1QuarticLSC` (9 Nanoda), `korrektur.M1SafeFieldL6` (4 Nanoda)
+  - [M1H1Compactness.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1H1Compactness.lean) (29 Nanoda: konkreter $H^1 \to L^2$-Kompaktheitssatz unter gemeinsamer Tightness)
+  - [M1CubicFieldCompactness.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CubicFieldCompactness.lean) (14 Nanoda: kubische Feldtransformation $z = y^3$, $L^6 \leftrightarrow L^2$-Äquivalenz über $|a-b|^6 \le 16|a^3-b^3|^2$)
+  - [M1CubicWeakChainRule.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CubicWeakChainRule.lean) (12 Nanoda: schwache Kettenregel $\nabla(y^3) = 3y^2 \nabla y$ für `SegmentProfile` unter `SafeField`)
+  - [M1WeightedGradientClosure.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1WeightedGradientClosure.lean) (8 Nanoda: gewichtete $L^4$-Unterhalbstetigkeit und starker Clarkson-Schluss für $Z_n = e^{y_n/2}\nabla y_n$)
+  - [M1T08Closure.lean](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T08Closure.lean) (32 Nanoda: vollständiger Beweis von `SSZ.M1.quartic_norm_compactness`, `SSZ.M1.quartic_compactness_target` (**T08**) und `SSZ.M1.quartic_small_charge_target` (**T07**) ohne `sorry` und ohne Zusatzannahmen).
+- **`SSZ-Fusion` (+2 Module):** [BindingEnergyAndMonotonicity.lean](forschung/ssz/fusion/BindingEnergyAndMonotonicity.lean) (11 Nanoda) und [GaugeAndQuarticMoment.lean](forschung/ssz/fusion/GaugeAndQuarticMoment.lean) (12 Nanoda).
+- **`RH` (+2 Module):** [VaughanFourierInversion.lean](forschung/riemann/prim-inversion/VaughanFourierInversion.lean) (24 Nanoda) und [AdmissibleLogKernelNoGo.lean](forschung/riemann/prim-inversion/AdmissibleLogKernelNoGo.lean) (23 Nanoda).
+
 ## 14.12.2026 – Zusammenführung aller Forschungsstränge ins `main` und `SSZ-Uhr` (Trägheit, Ring-Walk, Tensorzerlegung $9=1+5+3$)
 
 **Kombinierter Voll-Replay vom 14. Dezember 2026.** Der [Replay](forschung/belege/quittung.json) umfasst 397 gezählte Module in 39 Gruppen mit 5643 diagnostizierten Theoremen einschließlich Hilfssätzen und 5643 mit Nanoda nachgerechneten Theoremen (2941 direkt im Quelltext deklarierte Sätze, 2239 `#print axioms`-Abfragen, 14 erwartete rote Tore, `fehlgeschlagen: []`). Zusammengeführt und ergänzt in `main`:

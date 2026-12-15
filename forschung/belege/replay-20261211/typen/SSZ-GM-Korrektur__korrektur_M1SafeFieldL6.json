@@ -1,0 +1,38 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.real_sub_sixth_le",
+  "type": "∀ (a b : ℝ), (a - b) ^ 6 ≤ 32 * (a ^ 6 + b ^ 6)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.safeField_abs_le_log4",
+  "type": "∀ {y : SSZPaper.Korrektur.Analytic.SegmentProfile},\n  SSZ.M1.SafeField y → ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), |y.y x| ≤ Real.log 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.safeField_diff_sixth_le_sq",
+  "type": "∀ {y₁ y₂ : SSZPaper.Korrektur.Analytic.SegmentProfile},\n  SSZ.M1.SafeField y₁ →\n    SSZ.M1.SafeField y₂ →\n      ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), (y₁.y x - y₂.y x) ^ 6 ≤ (2 * Real.log 4) ^ 4 * (y₁.y x - y₂.y x) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.strong_L6_of_local_L2_and_tight",
+  "type": "∀ (yn : ℕ → SSZPaper.Korrektur.Analytic.SegmentProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  (∀ (n : ℕ), SSZ.M1.SafeField (yn n)) →\n    SSZ.M1.SafeField y →\n      (∀ R > 0,\n          Filter.Tendsto\n            (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall 0 R, ((yn n).y x - y.y x) ^ 2)\n            Filter.atTop (nhds 0)) →\n        (∀ ε > 0,\n            ∃ R > 0,\n              (∀ (n : ℕ), ∫ (x : SSZPaper.Korrektur.Analytic.Space) in (SSZ.M1.EuBall 0 R)ᶜ, (yn n).y x ^ 6 < ε) ∧\n                ∫ (x : SSZPaper.Korrektur.Analytic.Space) in (SSZ.M1.EuBall 0 R)ᶜ, y.y x ^ 6 < ε) →\n          Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), ((yn n).y x - y.y x) ^ 6) Filter.atTop\n            (nhds 0)"
+ }
+]

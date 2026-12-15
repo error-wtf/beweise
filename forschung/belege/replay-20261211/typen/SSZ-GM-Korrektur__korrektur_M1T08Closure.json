@@ -1,0 +1,269 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.quartic_compactness_target",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.quartic_norm_compactness",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZ.M1.NormCompactness p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.quartic_norm_compactness._simp_1_3",
+  "type": "∀ {ι : Type u_1} {R : Type u_4} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R),\n  ∑ i ∈ s, a * f i = a * ∑ i ∈ s, f i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.quartic_small_charge_target",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.fieldDistanceSq.eq_1",
+  "type": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.fieldDistanceSq y z a =\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space), ∑ i, (y.grad i (x + a) - z.grad i x) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Korrektur.Analytic.matterDistanceSq.eq_1",
+  "type": "∀ (f g : SSZPaper.Korrektur.Analytic.MatterProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.matterDistanceSq f g a =\n    (∫ (x : SSZPaper.Korrektur.Analytic.Space), (f.re.f (x + a) - g.re.f x) ^ 2 + (f.im.f (x + a) - g.im.f x) ^ 2) +\n      ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n        ∑ i, ((f.re.grad i (x + a) - g.re.grad i x) ^ 2 + (f.im.grad i (x + a) - g.im.grad i x) ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.component_sq_le_shellData",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (x : SSZPaper.Korrektur.Analytic.Space),\n  (↑u).1.re.f x ^ 2 ≤ SSZ.M1.shellData u x ∧\n    (↑u).1.im.f x ^ 2 ≤ SSZ.M1.shellData u x ∧\n      (∀ (i : Fin 3), (↑u).1.re.grad i x ^ 2 ≤ SSZ.M1.shellData u x) ∧\n        (∀ (i : Fin 3), (↑u).1.im.grad i x ^ 2 ≤ SSZ.M1.shellData u x) ∧\n          (↑u).2.y x ^ 6 ≤ SSZ.M1.shellData u x ∧\n            (∀ (i : Fin 3), (↑u).2.grad i x ^ 2 ≤ SSZ.M1.shellData u x) ∧\n              SSZPaper.Korrektur.Analytic.fieldGradientSq (↑u).2 x ^ 2 ≤ SSZ.M1.shellData u x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.density_L1_tendsto_of_L2",
+  "type": "∀ (fn : ℕ → SSZPaper.Korrektur.Analytic.MatterProfile) (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n  Filter.Tendsto\n      (fun n =>\n        ∫ (x : SSZPaper.Korrektur.Analytic.Space), (fn n).re.f x ^ 2 - 2 * (fn n).re.f x * f.re.f x + f.re.f x ^ 2)\n      Filter.atTop (nhds 0) →\n    Filter.Tendsto\n        (fun n =>\n          ∫ (x : SSZPaper.Korrektur.Analytic.Space), (fn n).im.f x ^ 2 - 2 * (fn n).im.f x * f.im.f x + f.im.f x ^ 2)\n        Filter.atTop (nhds 0) →\n      Filter.Tendsto\n        (fun n =>\n          ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n            |SSZPaper.Korrektur.Analytic.density (fn n) x - SSZPaper.Korrektur.Analytic.density f x|)\n        Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.exists_subseq_ae_of_pow_integral_tendsto",
+  "type": "∀ (g : ℕ → SSZPaper.Korrektur.Analytic.Space → ℝ) (p : ℕ),\n  0 < p →\n    (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (g n) MeasureTheory.volume) →\n      (∀ (n : ℕ), MeasureTheory.Integrable (fun x => |g n x| ^ p) MeasureTheory.volume) →\n        Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), |g n x| ^ p) Filter.atTop (nhds 0) →\n          ∃ χ,\n            StrictMono χ ∧\n              ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), Filter.Tendsto (fun k => g (χ k) x) Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.fieldDistanceFourth_tendsto_zero_of_weighted",
+  "type": "∀ (yn : ℕ → SSZPaper.Korrektur.Analytic.SegmentProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  (∀ (n : ℕ), SSZ.M1.SafeField (yn n)) →\n    SSZ.M1.SafeField y →\n      (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), Filter.Tendsto (fun n => (yn n).y x) Filter.atTop (nhds (y.y x))) →\n        (∀ (n : ℕ),\n            MeasureTheory.Integrable (fun x => (∑ i, SSZ.M1.weightedGrad (yn n) i x ^ 2) ^ 2) MeasureTheory.volume) →\n          MeasureTheory.Integrable (fun x => (∑ i, SSZ.M1.weightedGrad y i x ^ 2) ^ 2) MeasureTheory.volume →\n            Filter.Tendsto\n                (fun n =>\n                  ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                    (∑ i, (SSZ.M1.weightedGrad (yn n) i x - SSZ.M1.weightedGrad y i x) ^ 2) ^ 2)\n                Filter.atTop (nhds 0) →\n              Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.fieldDistanceFourth (yn n) y 0) Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.integral_le_shellData",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  {g : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  MeasureTheory.MemLp g 2 MeasureTheory.volume →\n    MeasureTheory.Integrable (SSZ.M1.shellData u) MeasureTheory.volume →\n      (∀ (x : SSZPaper.Korrektur.Analytic.Space), g x ^ 2 ≤ SSZ.M1.shellData u x) →\n        ∀ {B : ℝ},\n          ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.shellData u x ≤ B →\n            ∫ (x : SSZPaper.Korrektur.Analytic.Space), g x ^ 2 ≤ B"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.l2_norm_tendsto_of_weak_and_liminf",
+  "type": "∀ (xn : ℕ → ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)) (x₀ : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n  (∀ (v : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n      Filter.Tendsto (fun n => inner ℝ (xn n) v) Filter.atTop (nhds (inner ℝ x₀ v))) →\n    (∃ M, ∀ (n : ℕ), ‖xn n‖ ≤ M) → ∀ ε > 0, ∀ᶠ (n : ℕ) in Filter.atTop, ‖x₀‖ ^ 2 - ε ≤ ‖xn n‖ ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.l2_sq_tendsto_of_weak_and_norm",
+  "type": "∀ (gn : ℕ → SSZPaper.Korrektur.Analytic.Space → ℝ) (g : SSZPaper.Korrektur.Analytic.Space → ℝ)\n  (hgn : ∀ (m : ℕ), MeasureTheory.MemLp (gn m) 2 MeasureTheory.volume)\n  (hg : MeasureTheory.MemLp g 2 MeasureTheory.volume),\n  (∀ (v : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n      Filter.Tendsto (fun m => inner ℝ (MeasureTheory.MemLp.toLp (gn m) ⋯) v) Filter.atTop\n        (nhds (inner ℝ (MeasureTheory.MemLp.toLp g hg) v))) →\n    Filter.Tendsto (fun m => ‖MeasureTheory.MemLp.toLp (gn m) ⋯‖) Filter.atTop (nhds ‖MeasureTheory.MemLp.toLp g hg‖) →\n      Filter.Tendsto (fun m => ∫ (x : SSZPaper.Korrektur.Analytic.Space), (gn m x - g x) ^ 2) Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.log_one_add_sub_le",
+  "type": "∀ (b u₁ u₂ : ℝ), 0 < b → 0 ≤ u₁ → 0 ≤ u₂ → |Real.log (1 + b * u₁) - Real.log (1 + b * u₂)| ≤ b * |u₁ - u₂|"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {u₁ u₂ : ℝ},\n  0 ≤ u₁ →\n    0 ≤ u₂ →\n      |SSZPaper.Korrektur.Analytic.potential p u₁ - SSZPaper.Korrektur.Analytic.potential p u₂| ≤\n        (|p.m ^ 2 - p.lam| + p.lam) * |u₁ - u₂|"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_1",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (isLt : 0 < 4) (h_1 : (isLt : 0 < 4) → motive ⟨0, isLt⟩)\n  (h_2 : (isLt : 1 < 4) → motive ⟨1, isLt⟩) (h_3 : (isLt : 2 < 4) → motive ⟨2, isLt⟩)\n  (h_4 : (isLt : 3 < 4) → motive ⟨3, isLt⟩),\n  (match ⟨0, isLt⟩ with\n    | ⟨0, isLt⟩ => h_1 isLt\n    | ⟨1, isLt⟩ => h_2 isLt\n    | ⟨2, isLt⟩ => h_3 isLt\n    | ⟨3, isLt⟩ => h_4 isLt) =\n    h_1 isLt"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_2",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (isLt : 1 < 4) (h_1 : (isLt : 0 < 4) → motive ⟨0, isLt⟩)\n  (h_2 : (isLt : 1 < 4) → motive ⟨1, isLt⟩) (h_3 : (isLt : 2 < 4) → motive ⟨2, isLt⟩)\n  (h_4 : (isLt : 3 < 4) → motive ⟨3, isLt⟩),\n  (match ⟨1, isLt⟩ with\n    | ⟨0, isLt⟩ => h_1 isLt\n    | ⟨1, isLt⟩ => h_2 isLt\n    | ⟨2, isLt⟩ => h_3 isLt\n    | ⟨3, isLt⟩ => h_4 isLt) =\n    h_2 isLt"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_3",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (isLt : 2 < 4) (h_1 : (isLt : 0 < 4) → motive ⟨0, isLt⟩)\n  (h_2 : (isLt : 1 < 4) → motive ⟨1, isLt⟩) (h_3 : (isLt : 2 < 4) → motive ⟨2, isLt⟩)\n  (h_4 : (isLt : 3 < 4) → motive ⟨3, isLt⟩),\n  (match ⟨2, isLt⟩ with\n    | ⟨0, isLt⟩ => h_1 isLt\n    | ⟨1, isLt⟩ => h_2 isLt\n    | ⟨2, isLt⟩ => h_3 isLt\n    | ⟨3, isLt⟩ => h_4 isLt) =\n    h_3 isLt"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_4",
+  "type": "∀ (motive : Fin 4 → Sort u_1) (isLt : 3 < 4) (h_1 : (isLt : 0 < 4) → motive ⟨0, isLt⟩)\n  (h_2 : (isLt : 1 < 4) → motive ⟨1, isLt⟩) (h_3 : (isLt : 2 < 4) → motive ⟨2, isLt⟩)\n  (h_4 : (isLt : 3 < 4) → motive ⟨3, isLt⟩),\n  (match ⟨3, isLt⟩ with\n    | ⟨0, isLt⟩ => h_1 isLt\n    | ⟨1, isLt⟩ => h_2 isLt\n    | ⟨2, isLt⟩ => h_3 isLt\n    | ⟨3, isLt⟩ => h_4 isLt) =\n    h_4 isLt"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.tendsto_of_sum_and_lsc",
+  "type": "∀ {N : ℕ},\n  0 < N →\n    ∀ (f : Fin N → ℕ → ℝ) (L : Fin N → ℝ),\n      Filter.Tendsto (fun m => ∑ k, f k m) Filter.atTop (nhds (∑ k, L k)) →\n        (∀ (k : Fin N), ∀ ε > 0, ∀ᶠ (m : ℕ) in Filter.atTop, L k - ε ≤ f k m) →\n          ∀ (k : Fin N), Filter.Tendsto (f k) Filter.atTop (nhds (L k))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.toLp_coeFn_eq",
+  "type": "∀ (f : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)), MeasureTheory.MemLp.toLp ↑↑f ⋯ = f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.weakGradient_of_ae_safeField_limit",
+  "type": "∀ (yn : ℕ → SSZPaper.Korrektur.Analytic.SegmentProfile) (y : SSZPaper.Korrektur.Analytic.Space → ℝ)\n  (gy : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ),\n  (∀ (n : ℕ), SSZ.M1.SafeField (yn n)) →\n    (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), Filter.Tendsto (fun n => (yn n).y x) Filter.atTop (nhds (y x))) →\n      ∀ (hgy : ∀ (i : Fin 3), MeasureTheory.MemLp (gy i) 2 MeasureTheory.volume),\n        (∀ (i : Fin 3) (v : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n            Filter.Tendsto (fun n => inner ℝ (MeasureTheory.MemLp.toLp ((yn n).grad i) ⋯) v) Filter.atTop\n              (nhds (inner ℝ (MeasureTheory.MemLp.toLp (gy i) ⋯) v))) →\n          SSZPaper.Korrektur.Analytic.WeakGradient y gy"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.weightedGrad_memLp2",
+  "type": "∀ {y : SSZPaper.Korrektur.Analytic.SegmentProfile},\n  SSZ.M1.SafeField y → ∀ (i : Fin 3), MeasureTheory.MemLp (SSZ.M1.weightedGrad y i) 2 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.weightedNorm_tendsto",
+  "type": "∀ (fn : ℕ → SSZPaper.Korrektur.Analytic.MatterProfile) (yn : ℕ → SSZPaper.Korrektur.Analytic.SegmentProfile)\n  (f : SSZPaper.Korrektur.Analytic.MatterProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  (∀ (n : ℕ), SSZ.M1.SafeField (yn n)) →\n    SSZ.M1.SafeField y →\n      (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), Filter.Tendsto (fun n => (yn n).y x) Filter.atTop (nhds (y.y x))) →\n        (∀ (n : ℕ), MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density (fn n)) MeasureTheory.volume) →\n          MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density f) MeasureTheory.volume →\n            Filter.Tendsto\n                (fun n =>\n                  ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                    |SSZPaper.Korrektur.Analytic.density (fn n) x - SSZPaper.Korrektur.Analytic.density f x|)\n                Filter.atTop (nhds 0) →\n              Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.weightedNorm (fn n) (yn n)) Filter.atTop\n                (nhds (SSZPaper.Korrektur.Analytic.weightedNorm f y))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1T08Closure.0.SSZ.M1.weightedV_tendsto",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (fn : ℕ → SSZPaper.Korrektur.Analytic.MatterProfile)\n  (yn : ℕ → SSZPaper.Korrektur.Analytic.SegmentProfile) (f : SSZPaper.Korrektur.Analytic.MatterProfile)\n  (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  (∀ (n : ℕ), SSZ.M1.SafeField (yn n)) →\n    SSZ.M1.SafeField y →\n      (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), Filter.Tendsto (fun n => (yn n).y x) Filter.atTop (nhds (y.y x))) →\n        (∀ (n : ℕ), MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density (fn n)) MeasureTheory.volume) →\n          MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density f) MeasureTheory.volume →\n            Filter.Tendsto\n                (fun n =>\n                  ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                    |SSZPaper.Korrektur.Analytic.density (fn n) x - SSZPaper.Korrektur.Analytic.density f x|)\n                Filter.atTop (nhds 0) →\n              Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.weightedV p (fn n) (yn n)) Filter.atTop\n                (nhds (SSZPaper.Korrektur.Analytic.weightedV p f y))"
+ }
+]

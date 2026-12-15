@@ -337,8 +337,11 @@ def zaehlungen(q, module, gruppen, ssz):
          f'| {ges["typprotokoll"]} | Einträge im Typprotokoll aller Gruppen: die {z["theoreme"]} Theoreme der Forschungsmodule plus '
          f'{ges["typprotokoll"] - z["theoreme"]} Theoreme der Basismodule. Vier Namen stehen in zwei Gruppen: `VolterraCore.*` '
          'in Mathverify und in den eigenen Quellsätzen (gleiche Quelle an zwei Orten, bytegleich) |',
-         f'| {z["nanoda"]} | öffentliche Sätze, die Nanoda zusätzlich nachgerechnet hat: {z["theoreme"]} abzüglich '
-         f'{sum(int(m.get("privat") or 0) for m in forschung)} privater Deklarationen der Forschungsmodule |',
+         (f'| {z["nanoda"]} | alle Theoreme der gezählten Forschungsmodule, die Nanoda zusätzlich nachgerechnet hat '
+          f'(`nanoda_umfang: alle_theoreme`, einschließlich {sum(int(m.get("privat") or 0) for m in forschung)} privater Deklarationen) |'
+          if z["nanoda"] == z["theoreme"] else
+          f'| {z["nanoda"]} | öffentliche Sätze, die Nanoda zusätzlich nachgerechnet hat: {z["theoreme"]} abzüglich '
+          f'{sum(int(m.get("privat") or 0) for m in forschung)} privater Deklarationen der Forschungsmodule |'),
          f'| {z["quelldatei_saetze"]} | Sätze, die im Quelltext der Forschungsmodule ausdrücklich deklariert sind. Von den übrigen '
          f'{z["theoreme"] - z["quelldatei_saetze"]} tragen {sum(c["unterstrich"] for k, c in g.items() if k != "")} Namen im gesamten '
          'Typprotokoll einen führenden Unterstrich (automatisch erzeugte Hilfssätze: `_simp` aus Vereinfachungstaktiken, `_proof` aus '

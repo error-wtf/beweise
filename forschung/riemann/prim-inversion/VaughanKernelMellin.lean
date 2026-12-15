@@ -30,7 +30,7 @@ noncomputable section
 namespace RH.VaughanKernelMellin
 
 open Complex MeasureTheory Filter Set
-open scoped BigOperators
+open scoped BigOperators Topology
 open RH.TorusMoebiusMellin
 open RH.SignedNearFrequencyProducer
 
@@ -256,6 +256,207 @@ theorem vaughan_bilinear_B_eq_zeta_fourier (H : ℕ) {X : ℝ} (hX : 0 < X)
       mellinTransform W (-(1 / 2 : ℂ) - Complex.I * t))
     hkhat_int hinv
 
+/-! ### 5. Zweifache partielle Integration und Polaufhebung bei `s = 0` -/
+
+/-- Für `φ ∈ C²` mit Träger in `[a, b]` (`0 < a ≤ b`) gilt auf ganz `ℂ` die exakte
+Mellin-Identität `Mellin(W)(s) = s * (s + 1) * Mellin(φ)(s)` für `W(y) = y² φ''(y)`. -/
+theorem mellin_vaughanW_eq_s_mul_s_add_one (φ : ℝ → ℂ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
+    (hC2 : ContDiff ℝ 2 φ)
+    (hφa : φ a = 0) (hφb : φ b = 0)
+    (hdφa : deriv φ a = 0) (hdφb : deriv φ b = 0)
+    (hsupp : ∀ y : ℝ, y ∉ Set.Icc a b → φ y = 0 ∧ iteratedDeriv 2 φ y = 0)
+    (s : ℂ) :
+    mellinTransform (vaughanW φ) s = s * (s + 1) * mellinTransform φ s := by
+  have hIoi_W : mellinTransform (vaughanW φ) s =
+      ∫ y in a..b, (y : ℂ) ^ (s + 1) * iteratedDeriv 2 φ y := by
+    unfold mellinTransform
+    have hvan : ∀ y ∈ Set.Ioi (0 : ℝ), y ∉ Set.Icc a b →
+        vaughanW φ y * (y : ℂ) ^ (s - 1) = 0 := by
+      intro y _ hy
+      simp [vaughanW, (hsupp y hy).2]
+    have hIcc_eq : ∫ y in Set.Ioi (0 : ℝ), vaughanW φ y * (y : ℂ) ^ (s - 1) =
+        ∫ y in Set.Icc a b, vaughanW φ y * (y : ℂ) ^ (s - 1) := by
+      rw [← MeasureTheory.integral_indicator measurableSet_Ioi,
+        ← MeasureTheory.integral_indicator measurableSet_Icc]
+      congr 1; ext y
+      by_cases hy : y ∈ Set.Icc a b
+      · have hy_pos : y ∈ Set.Ioi (0 : ℝ) := lt_of_lt_of_le ha hy.1
+        simp [hy, hy_pos]
+      · by_cases hy0 : y ∈ Set.Ioi (0 : ℝ)
+        · simp [hy, hy0, hvan y hy0 hy]
+        · simp [hy, hy0]
+    have hIoc : ∫ y in Set.Icc a b, vaughanW φ y * (y : ℂ) ^ (s - 1) =
+        ∫ y in Set.Ioc a b, vaughanW φ y * (y : ℂ) ^ (s - 1) :=
+      MeasureTheory.setIntegral_congr_set MeasureTheory.Ioc_ae_eq_Icc.symm
+    rw [hIcc_eq, hIoc, ← intervalIntegral.integral_of_le hab]
+    refine intervalIntegral.integral_congr fun y hy => ?_
+    rw [Set.uIcc_of_le hab] at hy
+    have hy_pos : 0 < y := lt_of_lt_of_le ha hy.1
+    have hy_ne : (y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hy_pos.ne'
+    unfold vaughanW
+    have hcpow : (y : ℂ) ^ 2 * (y : ℂ) ^ (s - 1) = (y : ℂ) ^ (s + 1) := by
+      have h2 : (y : ℂ) ^ (2 : ℕ) = (y : ℂ) ^ (2 : ℂ) := by simp
+      rw [h2, ← Complex.cpow_add _ _ hy_ne]
+      congr 1
+      ring
+    calc
+      ((y : ℂ) ^ 2 * iteratedDeriv 2 φ y) * (y : ℂ) ^ (s - 1)
+          = ((y : ℂ) ^ 2 * (y : ℂ) ^ (s - 1)) * iteratedDeriv 2 φ y := by ring
+      _ = (y : ℂ) ^ (s + 1) * iteratedDeriv 2 φ y := by rw [hcpow]
+  have hIoi_φ : mellinTransform φ s =
+      ∫ y in a..b, φ y * (y : ℂ) ^ (s - 1) := by
+    unfold mellinTransform
+    have hvan : ∀ y ∈ Set.Ioi (0 : ℝ), y ∉ Set.Icc a b →
+        φ y * (y : ℂ) ^ (s - 1) = 0 := by
+      intro y _ hy
+      simp [(hsupp y hy).1]
+    have hIcc_eq : ∫ y in Set.Ioi (0 : ℝ), φ y * (y : ℂ) ^ (s - 1) =
+        ∫ y in Set.Icc a b, φ y * (y : ℂ) ^ (s - 1) := by
+      rw [← MeasureTheory.integral_indicator measurableSet_Ioi,
+        ← MeasureTheory.integral_indicator measurableSet_Icc]
+      congr 1; ext y
+      by_cases hy : y ∈ Set.Icc a b
+      · have hy_pos : y ∈ Set.Ioi (0 : ℝ) := lt_of_lt_of_le ha hy.1
+        simp [hy, hy_pos]
+      · by_cases hy0 : y ∈ Set.Ioi (0 : ℝ)
+        · simp [hy, hy0, hvan y hy0 hy]
+        · simp [hy, hy0]
+    have hIoc : ∫ y in Set.Icc a b, φ y * (y : ℂ) ^ (s - 1) =
+        ∫ y in Set.Ioc a b, φ y * (y : ℂ) ^ (s - 1) :=
+      MeasureTheory.setIntegral_congr_set MeasureTheory.Ioc_ae_eq_Icc.symm
+    rw [hIcc_eq, hIoc, ← intervalIntegral.integral_of_le hab]
+  -- Zweifache partielle Integration mittels Stammfunktion
+  -- F₁(y) = y^(s+1) * φ'(y) - (s+1) * y^s * φ(y)
+  have hderiv : ∀ y ∈ Set.uIcc a b,
+      HasDerivAt
+        (fun t : ℝ => (t : ℂ) ^ (s + 1) * deriv φ t - (s + 1) * (t : ℂ) ^ s * φ t)
+        ((y : ℂ) ^ (s + 1) * iteratedDeriv 2 φ y - s * (s + 1) * (φ y * (y : ℂ) ^ (s - 1)))
+        y := by
+    intro y hy
+    rw [Set.uIcc_of_le hab] at hy
+    have hy_pos : 0 < y := lt_of_lt_of_le ha hy.1
+    have hy_slit : (y : ℂ) ∈ Complex.slitPlane := Or.inl hy_pos
+    have hpow1 : HasDerivAt (fun t : ℝ => (t : ℂ) ^ (s + 1)) ((s + 1) * (y : ℂ) ^ s) y := by
+      have hc := ((Complex.hasStrictDerivAt_cpow_const (c := s + 1) hy_slit).hasDerivAt).comp_ofReal
+      convert hc using 1
+      ring_nf
+    have hpow0 : HasDerivAt (fun t : ℝ => (t : ℂ) ^ s) (s * (y : ℂ) ^ (s - 1)) y :=
+      ((Complex.hasStrictDerivAt_cpow_const (c := s) hy_slit).hasDerivAt).comp_ofReal
+    have hd2 : HasDerivAt (deriv φ) (iteratedDeriv 2 φ y) y := by
+      rw [iteratedDeriv_succ, iteratedDeriv_one]
+      have hC11 : ContDiff ℝ ((1 : ℕ∞) + 1) φ := by simpa [one_add_one_eq_two] using hC2
+      have hcd1 : ContDiff ℝ 1 (deriv φ) := (contDiff_succ_iff_deriv.mp hC11).2.2
+      exact (hcd1.differentiable (by norm_num) y).hasDerivAt
+    have hd1 : HasDerivAt φ (deriv φ y) y :=
+      (hC2.differentiable (by norm_num) y).hasDerivAt
+    have hterm1 := hpow1.mul hd2
+    have hterm2 := ((hpow0.const_mul (s + 1)).mul hd1)
+    convert hterm1.sub hterm2 using 1
+    ring
+  have hint1 : IntervalIntegrable
+      (fun y : ℝ => (y : ℂ) ^ (s + 1) * iteratedDeriv 2 φ y) volume a b := by
+    refine ContinuousOn.intervalIntegrable ?_
+    rw [Set.uIcc_of_le hab]
+    have hpow_cont : ContinuousOn (fun y : ℝ => (y : ℂ) ^ (s + 1)) (Set.Icc a b) := by
+      intro y hy
+      exact ((continuousAt_cpow_const (Or.inl (lt_of_lt_of_le ha hy.1))).comp
+        Complex.continuous_ofReal.continuousAt).continuousWithinAt
+    exact hpow_cont.mul (hC2.continuous_iteratedDeriv 2 (by norm_num)).continuousOn
+  have hint2 : IntervalIntegrable
+      (fun y : ℝ => s * (s + 1) * (φ y * (y : ℂ) ^ (s - 1))) volume a b := by
+    refine ContinuousOn.intervalIntegrable ?_
+    rw [Set.uIcc_of_le hab]
+    have hpow_cont : ContinuousOn (fun y : ℝ => (y : ℂ) ^ (s - 1)) (Set.Icc a b) := by
+      intro y hy
+      exact ((continuousAt_cpow_const (Or.inl (lt_of_lt_of_le ha hy.1))).comp
+        Complex.continuous_ofReal.continuousAt).continuousWithinAt
+    exact continuousOn_const.mul (hC2.continuous.continuousOn.mul hpow_cont)
+  have hzero : ∫ y in a..b,
+      ((y : ℂ) ^ (s + 1) * iteratedDeriv 2 φ y - s * (s + 1) * (φ y * (y : ℂ) ^ (s - 1))) = 0 := by
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hint1.sub hint2),
+      hφa, hφb, hdφa, hdφb]
+    ring
+  rw [intervalIntegral.integral_sub hint1 hint2, intervalIntegral.integral_const_mul] at hzero
+  rw [hIoi_W, hIoi_φ]
+  exact sub_eq_zero.mp hzero
+
+/-- **Polaufhebung bei `s = 0`:** Für den konkreten Vaughan-Kern `W(y) = y² φ''(y)`
+hebt `Mellin(W)(s) = s(s+1) Mellin(φ)(s)` den Pol von `ζ(1 + s)` bei `s = 0` exakt auf:
+$$\lim_{s \to 0, s \ne 0} \zeta(1 + s)\,\widehat{W}_M(s) = \widehat{\varphi}_M(0).$$ -/
+theorem vaughanK_mellin_tendsto_zero (φ : ℝ → ℂ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
+    (hC2 : ContDiff ℝ 2 φ)
+    (hφa : φ a = 0) (hφb : φ b = 0)
+    (hdφa : deriv φ a = 0) (hdφb : deriv φ b = 0)
+    (hsupp : ∀ y : ℝ, y ∉ Set.Icc a b → φ y = 0 ∧ iteratedDeriv 2 φ y = 0) :
+    Tendsto (fun s : ℂ => riemannZeta (1 + s) * mellinTransform (vaughanW φ) s)
+      (𝓝[≠] (0 : ℂ)) (𝓝 (mellinTransform φ 0)) := by
+  have hzeta : Tendsto (fun s : ℂ => s * riemannZeta (1 + s)) (𝓝[≠] (0 : ℂ)) (𝓝 1) := by
+    have hmap : Tendsto (fun s : ℂ => 1 + s) (𝓝[≠] (0 : ℂ)) (𝓝[≠] (1 : ℂ)) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+      · have hid : Tendsto (fun s : ℂ => s) (𝓝[≠] (0 : ℂ)) (𝓝 0) :=
+          continuousAt_id.continuousWithinAt
+        simpa using (tendsto_const_nhds (x := (1 : ℂ))).add hid
+      · filter_upwards [self_mem_nhdsWithin] with s hs
+        simpa [add_eq_left] using hs
+    have hres := riemannZeta_residue_one.comp hmap
+    refine hres.congr fun s => ?_
+    simp [add_sub_cancel_left]
+  have hs1 : Tendsto (fun s : ℂ => s + 1) (𝓝[≠] (0 : ℂ)) (𝓝 1) := by
+    have hid : Tendsto (fun s : ℂ => s) (𝓝[≠] (0 : ℂ)) (𝓝 0) :=
+      continuousAt_id.continuousWithinAt
+    simpa using hid.add tendsto_const_nhds
+  have hmellin_cont : Continuous (fun s : ℂ => mellinTransform φ s) := by
+    have heq : (fun s : ℂ => mellinTransform φ s) =
+        fun s : ℂ => ∫ y in a..b, φ y * ((max y a : ℝ) : ℂ) ^ (s - 1) := by
+      ext s
+      unfold mellinTransform
+      have hvan : ∀ y ∈ Set.Ioi (0 : ℝ), y ∉ Set.Icc a b →
+          φ y * (y : ℂ) ^ (s - 1) = 0 := by
+        intro y _ hy
+        simp [(hsupp y hy).1]
+      have hIcc_eq : ∫ y in Set.Ioi (0 : ℝ), φ y * (y : ℂ) ^ (s - 1) =
+          ∫ y in Set.Icc a b, φ y * (y : ℂ) ^ (s - 1) := by
+        rw [← MeasureTheory.integral_indicator measurableSet_Ioi,
+          ← MeasureTheory.integral_indicator measurableSet_Icc]
+        congr 1; ext y
+        by_cases hy : y ∈ Set.Icc a b
+        · have hy_pos : y ∈ Set.Ioi (0 : ℝ) := lt_of_lt_of_le ha hy.1
+          simp [hy, hy_pos]
+        · by_cases hy0 : y ∈ Set.Ioi (0 : ℝ)
+          · simp [hy, hy0, hvan y hy0 hy]
+          · simp [hy, hy0]
+      have hIoc : ∫ y in Set.Icc a b, φ y * (y : ℂ) ^ (s - 1) =
+          ∫ y in Set.Ioc a b, φ y * (y : ℂ) ^ (s - 1) :=
+        MeasureTheory.setIntegral_congr_set MeasureTheory.Ioc_ae_eq_Icc.symm
+      rw [hIcc_eq, hIoc, ← intervalIntegral.integral_of_le hab]
+      refine intervalIntegral.integral_congr fun y hy => ?_
+      rw [Set.uIcc_of_le hab] at hy
+      rw [max_eq_left hy.1]
+    rw [heq]
+    refine intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' ?_ a b
+    refine (hC2.continuous.comp continuous_snd).mul ?_
+    rw [continuous_iff_continuousAt]
+    intro p
+    have hp_pos : 0 < max p.2 a := lt_of_lt_of_le ha (le_max_right _ _)
+    have hcp : ContinuousAt (fun q : ℂ × ℂ => q.1 ^ q.2) (((max p.2 a : ℝ) : ℂ), p.1 - 1) :=
+      continuousAt_cpow (p := (((max p.2 a : ℝ) : ℂ), p.1 - 1)) (Or.inl hp_pos)
+    have hmap : ContinuousAt (fun q : ℂ × ℝ => (((max q.2 a : ℝ) : ℂ), q.1 - 1)) p :=
+      (Complex.continuous_ofReal.continuousAt.comp
+        (continuous_snd.continuousAt.max continuousAt_const)).prodMk
+        (continuous_fst.continuousAt.sub continuousAt_const)
+    exact hcp.tendsto.comp hmap.tendsto
+  have hprod : Tendsto
+      (fun s : ℂ => (s * riemannZeta (1 + s)) * ((s + 1) * mellinTransform φ s))
+      (𝓝[≠] (0 : ℂ)) (𝓝 (1 * (1 * mellinTransform φ 0))) :=
+    hzeta.mul (hs1.mul (hmellin_cont.continuousAt.tendsto.mono_left nhdsWithin_le_nhds))
+  have hprod' : Tendsto
+      (fun s : ℂ => (s * riemannZeta (1 + s)) * ((s + 1) * mellinTransform φ s))
+      (𝓝[≠] (0 : ℂ)) (𝓝 (mellinTransform φ 0)) := by
+    simpa using hprod
+  refine hprod'.congr fun s => ?_
+  rw [mellin_vaughanW_eq_s_mul_s_add_one φ ha hab hC2 hφa hφb hdφa hdφb hsupp s]
+  ring
+
 end RH.VaughanKernelMellin
 
 #print axioms RH.VaughanKernelMellin.vaughanW_zero_moment
@@ -263,3 +464,5 @@ end RH.VaughanKernelMellin
 #print axioms RH.VaughanKernelMellin.mellin_vaughanK_eq_zeta_mul_mellin_W
 #print axioms RH.VaughanKernelMellin.fourier_k_log_eq_mellin
 #print axioms RH.VaughanKernelMellin.vaughan_bilinear_B_eq_zeta_fourier
+#print axioms RH.VaughanKernelMellin.mellin_vaughanW_eq_s_mul_s_add_one
+#print axioms RH.VaughanKernelMellin.vaughanK_mellin_tendsto_zero

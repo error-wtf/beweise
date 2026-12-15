@@ -6,7 +6,7 @@ Einzeln erfasst ist jede Datei der in der Quellenliste genannten Forschungsbest�
 
 Der Versions- und Herkunftshinweis folgt allein aus dem Ablageort. Er ordnet eine Datei einem Bestand zu und trifft keine Aussage zur Urheberschaft.
 
-**Einzeln erfasst: 61091 Dateieinträge, 61089 mit Hash, 8080 verschiedene Inhalte, 27892 MB.**
+**Einzeln erfasst: 65681 Dateieinträge, 65679 mit Hash, 8654 verschiedene Inhalte, 27989 MB.**
 
 ## Bestände (einzeln erfasst)
 
@@ -66,7 +66,7 @@ Der Versions- und Herkunftshinweis folgt allein aus dem Ablageort. Er ordnet ein
 | `/home/error/Dokumente/SSZ_V24` | 734 | 348 | 481.4 | 272 |
 | `/home/error/Dokumente/V11-Fortsetzung` | 121 | 115 | 2.2 | 80 |
 | `/home/error/Dokumente/V13` | 1770 | 167 | 20.8 | 119 |
-| `/home/error/Dokumente/lean` | 15 | 15 | 0.1 | 0 |
+| `/home/error/Dokumente/lean` | 4605 | 849 | 96.8 | 376 |
 | `/home/error/Dokumente/reference` | 7 | 6 | 0.1 | 6 |
 | `/home/error/Home-Ebene: QRH78*.tar.gz` | 1 | 1 | 0.0 | 1 |
 | `/home/error/Home-Ebene: SSZ*.zip` | 488 | 421 | 1295.6 | 418 |
@@ -135,16 +135,16 @@ Der Versions- und Herkunftshinweis folgt allein aus dem Ablageort. Er ordnet ein
 
 | Art | Vorkommen | verschiedene Inhalte | davon ohne bytegleiche Datei im Repo |
 |---|---:|---:|---:|
-| archiv | 466 | 110 | 109 |
-| bau | 94 | 74 | 74 |
+| archiv | 468 | 112 | 111 |
+| bau | 192 | 106 | 106 |
 | bild | 378 | 57 | 57 |
-| daten | 7578 | 1587 | 1579 |
-| lean | 11685 | 2185 | 253 |
+| daten | 7764 | 1660 | 1634 |
+| lean | 15039 | 2414 | 374 |
 | manuskript | 3922 | 101 | 101 |
-| programm | 8982 | 1570 | 1564 |
-| protokoll | 9249 | 693 | 618 |
+| programm | 9116 | 1637 | 1631 |
+| protokoll | 10027 | 845 | 707 |
 | sonstiges | 3698 | 721 | 657 |
-| text | 13560 | 942 | 826 |
+| text | 13598 | 961 | 836 |
 | werkzeug | 1477 | 162 | 150 |
 | link | 2 | 0 | 0 |
 
@@ -1301,18 +1301,18 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `/mnt/data/repo-integration-e9al9YWR` | 0 | 0.0 | 0 | – | None |
 | `/mnt/data/rh-pr2-audit-PHoRq8vm` | 0 | 0.0 | 0 | – | None |
 | `/mnt/data/ssz_fullclosure_attempt_build` | 0 | 0.0 | 0 | – | None |
-**Projektarbeitsbäume: RH, Volterra, Möbius, Green, Rayleigh, Primzahlinversion, P0, SSZ-Abschlüsse.** 149 Ordner, 183547 Dateien, 50722 MB; Lean-Dateien: 2442 (1136 verschiedene Inhalte, davon 622 bytegleich im Repo, 514 nicht im Repo); root-eigene Einträge: 33.
+**Projektarbeitsbäume: RH, Volterra, Möbius, Green, Rayleigh, Primzahlinversion, P0, SSZ-Abschlüsse.** 149 Ordner, 183549 Dateien, 50722 MB; Lean-Dateien: 2442 (1136 verschiedene Inhalte, davon 622 bytegleich im Repo, 514 nicht im Repo); root-eigene Einträge: 33.
 
 | Ordner | Dateien | MB | Lean | Git-Adresse | jüngste Änderung |
 |---|---:|---:|---:|---|---|
 | `/home/error/physics/venv` | 44906 | 7246.5 | 0 | – | 2026-11-29 |
-| `/home/error/physics/clones` | 25903 | 11833.1 | 17 | – | 2026-11-26 |
+| `/home/error/physics/clones` | 25905 | 11833.1 | 17 | – | 2026-12-14 |
 | `/home/error/physics/work` | 18129 | 5799.1 | 2 | – | 2026-11-23 |
 | `/home/error/physics/riemann-pr2-ci-gate.6gVXGqTr` | 17606 | 686.0 | 243 | – | 2026-11-24 |
-| `/home/error/physics/ssz-full-complete` | 14204 | 10983.9 | 0 | – | 2026-12-09 |
+| `/home/error/physics/ssz-full-complete` | 14204 | 10983.9 | 0 | – | 2026-12-13 |
 | `/home/error/physics/SSZ-Transport-Bridge` | 7877 | 337.6 | 0 | https://github.com/error-wtf/SSZ-Transport-Bridge.git | 2026-11-14 |
 | `/home/error/physics/ssz-qubits-audit-20261031` | 6967 | 335.3 | 0 | – | 2026-10-31 |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105` | 5460 | 5597.9 | 66 | – | 2026-12-09 |
+| `/home/error/physics/SSZ_FULL_AUDIT_20261105` | 5460 | 5597.9 | 66 | – | 2026-12-13 |
 | `/home/error/physics/SSZ_DEEP_AUDIT_WORKSPACE` | 2755 | 551.9 | 1 | – | 2026-11-14 |
 | `/home/error/physics/ssz_repo` | 2701 | 492.9 | 0 | https://github.com/error-wtf/Segmented-Spacetime-Mass-Projection-Unified-Results.git | 2026-10-25 |
 | `/home/error/physics/workdir_reparatur` | 2020 | 659.6 | 0 | – | 2026-10-18 |
@@ -1339,176 +1339,17 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `/home/error/alpoge-lean-rh/reading-audit-20261123` | 218 | 171.0 | 7 | – | 2026-11-24 |
 | `/home/error/alpoge-lean-rh/parts` | 14 | 228.2 | 0 | – | 2026-11-23 |
 
-## Vollauszüge
-
-| Bestand | Dateien (Zeilen) | SHA-256 der Auszugsdatei |
-|---|---:|---|
-| `/home/error/beweise/LEAN_FLACH` | 11077 | `a3b1469c07b3a711f27518b4e5a19188c3cc546b1e42b3876dd3d38cad9a4e0c` |
-| `/home/error/beweise/LEAN_OWN_SOURCES_TEMP` | 208087 | `394f046749860ed981bee4f727d15f2d906edda80ad9b35b5415056100d1c84e` |
-| `/home/error/beweise/LEAN_RESEARCH_COMPLETE_TEMP` | 208253 | `4d59f4016b4c269c14bf84a5cd5d6798f9549605a140d4f0cf14ed7a40bbc7b6` |
-| `/home/error/beweise/alpoge_work` | 175191 | `7ab807df597d5c60af7a45409ac060b2973617495e40c11c8be8459b7ea5627d` |
-| `/home/error/beweise/readiness-20261126` | 17172 | `0e7f6ccc31733776248232daa1203e7a4912f2abf247315dd87351d7cdb9d2f4` |
-| `/home/error/physics/DEEPRESEARCH_KI_DEGRADATION_20261017` | 562 | `9a2fa1e53e34df887987a0eec15b33471d830fae832aa215591644fa69c737bf` |
-| `/home/error/physics/GLOBAL_FORENSIC_V1` | 29 | `d58aa0b2a18eac26b09f7d48b4092a5a812548faeadc1b966bb47a08bd8b7aa1` |
-| `/home/error/physics/P0_CHARAKTERISTIK_20261203` | 20 | `dadcfaa0ee5f80bc7a8119a5c2e0c34621bb495431826e82fa11775775f6de56` |
-| `/home/error/physics/P0_GEOMETRIE_20261203` | 14 | `3f2f917c84ab43fcbbfd64980c8b7b5eea2a5b47aeb23eff701b18b2cab03b69` |
-| `/home/error/physics/QUELLBRUECKE_20261203` | 18 | `d5bc033d96ce3effe2c1328b1319de4da222e4e13cc18e4a77b9082b3ced0ab8` |
-| `/home/error/physics/SSZ-Transport-Bridge` | 7877 | `c4ad0c6789bb56cf16c32a909181a3c6e4a2be5caae8c719196dab842110fc49` |
-| `/home/error/physics/SSZ_ACTION_ANALYSIS_V1` | 8 | `e8f06f41b3dc120b9d1d168592d0cbe382089fc843b67a0921df1af06d91932a` |
-| `/home/error/physics/SSZ_ACTION_PROBE_V1` | 60 | `c6731c7c5934d4fbc60ea1ea7caa1bc6b6cb464c7ae1fe561945d1510d27c566` |
-| `/home/error/physics/SSZ_AUDIT_V7_stage` | 58 | `99e8d47b091dd4fb0dbc55028c272fe8dffd5d91a52f68a908a57acd89568629` |
-| `/home/error/physics/SSZ_AUDIT_V8_stage` | 54 | `f4c03c6990c27a76ce1a9a5be26a9fe9547ad8bf8ace1496c7eeecafada02bc1` |
-| `/home/error/physics/SSZ_CONVENTION_AUDIT_V1` | 3 | `b77b7cbe69532491f36ba6283d5f5940c471295b2d682089995d90066f6ca157` |
-| `/home/error/physics/SSZ_CONVENTION_DECISION_V1` | 2 | `798aa8db8d5fa735a7c3a3966a7862433235d019f9a28043abef214edc81c124` |
-| `/home/error/physics/SSZ_DEEP_AUDIT_WORKSPACE` | 2755 | `c24ba86474c216c750531220c622db59e61dc02491dde0266f644239e2d6c2e3` |
-| `/home/error/physics/SSZ_DISCRIMINATOR_4B_V1` | 5 | `bac1312fa2d710fc635a298e0c3784aab54baf2dba510ddb0f33da325204354f` |
-| `/home/error/physics/SSZ_DISCRIMINATOR_4C_V1` | 10 | `0201a3918899d0f5ad162196c3b15f8e70416ee0b449236b65c92cc61dde1813` |
-| `/home/error/physics/SSZ_DISCRIMINATOR_TEST_V1` | 5 | `2d9d11832aafa827e2887540500f3fde37e359a4913c2e257320b216df162397` |
-| `/home/error/physics/SSZ_DN_CHAIN_LEAN_V1` | 12 | `1253d2388bdd0c6250aa15642a2b5e6193ac3d162d28ab672739d51805867f59` |
-| `/home/error/physics/SSZ_DN_LEAN_CLOSURE_V1` | 10 | `c72cc878642488698f84871e1c5866d1cb0eace266a81fe7d31726f9dd34408d` |
-| `/home/error/physics/SSZ_FD_REVIEW_PACKAGE_20261031` | 530 | `0d9ff470dc6be5c3e59e4cee1a30d6de64b9700f28e3000dfbe81813ef550e19` |
-| `/home/error/physics/SSZ_FINAL_CLOSURE_20261122` | 1437 | `5f4df7b4d2a01ab80b78f317a8d638b5f4e3bfc499d924a74ee842f3953d71ae` |
-| `/home/error/physics/SSZ_FRAME_DRAGGING_20261030` | 40 | `21567a72bb53e00a1f4555161fccd606f2c7ec21b185668f6d81270d66c3477e` |
-| `/home/error/physics/SSZ_FROZEN_P5_d7b02d38` | 1067 | `850c0ddb5712465560c1e26994c113d6c04a347b19679d4f31e8814e56e20694` |
-| `/home/error/physics/SSZ_FULL_AUDIT_20261105` | 5460 | `11791b7eb6b161aebdeed422c55b2573a7ee8e5a6b129928d5e7bf4a42e18230` |
-| `/home/error/physics/SSZ_FUNDAMENTAL_CLOSURE_20261016` | 46 | `24bccd9c3d194fb28c3a97ea2f245700d5be590f489a31c5f8adb295b8606c0e` |
-| `/home/error/physics/SSZ_G3G4G5_AUDIT_20261016` | 31 | `ff5da9df2827996e60a59ab1a15c3e207d8653d2bc6f3426b2eaee14b9edbf7c` |
-| `/home/error/physics/SSZ_GESAMTAUDIT_STAGE` | 942 | `781766566f83d44281e9ee56a88c200b38100e7f013587415847ee93df3856c2` |
-| `/home/error/physics/SSZ_GESAMTREVISION_20261029` | 37 | `2331132f0f700ca9ffd560d1abf330589c49a7b95e5491791ea8bfaee5f1f0ba` |
-| `/home/error/physics/SSZ_HISTORICAL_RECONSTRUCTION_20261122` | 602 | `9324697bf5967fd66fe5a225876e236f8cada59a61a8d2acec2633f2bf5e8e7b` |
-| `/home/error/physics/SSZ_KNOWLEDGE_REPORTS_V1` | 260 | `76f8be3580960d20002d057bc76154fa736c6c4972a5d23701474aaa04d6170b` |
-| `/home/error/physics/SSZ_KONZEPTE_20261018` | 15 | `3c1c271f0c80bf42ce945af91a1b75d7344f94523ea738de0ca1bdcae9ca3fe0` |
-| `/home/error/physics/SSZ_METRIC_CONTRACT_V1` | 6 | `b5b815554ebb68c907da06c884b1b8e31884200713b25a8fedfe71bd3e3b73d5` |
-| `/home/error/physics/SSZ_METRIC_DERIVATION_20261016` | 92 | `722fa65c1de3d37424b606986f644a6c47732084c92112dcdf84029895217cce` |
-| `/home/error/physics/SSZ_METRIC_RECONSTRUCTION_20261124` | 2 | `370af1ce47f314655f8586bb6d409b965d5bf015cab275a5f9ed784cd0f67046` |
-| `/home/error/physics/SSZ_MINIMAL_CORE_v01` | 12 | `c690bd08d648bbee557735dd703703ee2728e7e6ebb7fc512cc92af175e2c569` |
-| `/home/error/physics/SSZ_NACHTAUDIT_20261105` | 19 | `c13df35351306749c7daf0d84fd0a792bd1d59bdb16ebf1e1005dc9fa0b62960` |
-| `/home/error/physics/SSZ_NAHTPHYSIK_20261017` | 11 | `80255aca3890fe6b4b9641aa5bf49dc3d12045a3e03347d464b27f33df651961` |
-| `/home/error/physics/SSZ_NOGO_RANK1_LEAN_V1` | 6 | `aaeb70237f8d35946927e60c0d54e49c3a1ade46a489048a21effe2f75b605c1` |
-| `/home/error/physics/SSZ_OBSERVABLE_TEST_V1` | 5 | `951e91e42215aea2f777d6494dbfd1125babe7cf0e7a65463986211877159b19` |
-| `/home/error/physics/SSZ_P31_SEGMENTSEMANTIK_20261018` | 79 | `5523204bb59240af1be722a3e78eae549c961a42b9c99c5a25109c452398a972` |
-| `/home/error/physics/SSZ_PERFEKTIONIERUNG_20261104` | 21 | `482750d9e7a3c3519b46747065d4669f8903a68d702ba214fb8f7af7fba499e4` |
-| `/home/error/physics/SSZ_RANK2_LEAN_V1` | 6 | `9d9681079f70c3756e2d8354f5c171af7cac2df405157d70e1f88fc70a4937aa` |
-| `/home/error/physics/SSZ_REPOS` | 48 | `d942e73ca93e4da768a0ad18dd165cb0c130521697c627e7a61780bb3eac5628` |
-| `/home/error/physics/SSZ_SEGTEST_20261017` | 14 | `adaad6aebc528b64443dccc2d36392168a44f2c0a6cbc218cece798908058238` |
-| `/home/error/physics/SSZ_SPECTRAL_SELECTION_20261016` | 1531 | `ca11e8d11fe0987ec76e1a1f16915553dc0460e3a68fe69370b96a42c8af5fd8` |
-| `/home/error/physics/SSZ_STAGE3_SUPPLEMENTS_V1` | 6 | `f23678b4ad56118ed5c06fd04157199c94e9067f8c545e0136329c41387853bd` |
-| `/home/error/physics/SSZ_THEORIEENTWICKLUNG_20261115` | 207 | `8cc07102a986143b4644ffb94237af2efffd99261c760d5a6d09e3254723725a` |
-| `/home/error/physics/SSZ_TOTAL_AUDIT_20261114` | 131 | `6df25f0d0b1b3f8d61f2a50222f2a17a0263cfa8c51f23bee2ae2ae39c8776d6` |
-| `/home/error/physics/SSZ_TRANSPORTKETTE_20261024` | 153 | `5704eabf674641ff06a0f15835ef8dcf1ea0cf7bddb3de974d05394be09cbb63` |
-| `/home/error/physics/SSZ_TRANSPORTPROJEKT_20261018` | 8 | `5dd8b1969fd685792ef83d35b76a9d5ea99b8917ab974b073132324b7d400ae4` |
-| `/home/error/physics/SSZ_TRANSPORT_REBUILD_20261018` | 3 | `d792c41878ae3b1fbfa04ab4a7d5af3afcefecafed19dc71332e49d7bd6238e5` |
-| `/home/error/physics/SSZ_VALIDATION_V1` | 6 | `17ca3f0f777a56a4a6b83d0c7542324a4ae648fc95b79803446da93e84ad8774` |
-| `/home/error/physics/SSZ_VERIFIKATION_ZIP_20261105` | 73 | `3fcea1d6ff2f8b12b376ac0d5dfba19d6b9030a653250ddf02c4309d5ef39e5c` |
-| `/home/error/physics/Segmented-Spacetime-Starmaps` | 399 | `8918e625c3ca62b6d17c7a71ce729751965d5f78185a72bdfadcf8f91f3f7f48` |
-| `/home/error/physics/_INDEX_20261016` | 20 | `e59d48a5bdb9f673e7543f1c4328f6477523a17975bf53b203e5d17b12ed34f2` |
-| `/home/error/physics/bibliothek` | 11 | `408374f6cb54fb917e82929b08892ed155694ca376dd98985bdf005da0be9f4e` |
-| `/home/error/physics/clones` | 25903 | `ec8735ca347c837612033eb088f6689eff8e8417f8a78010b544e18aeca7902b` |
-| `/home/error/physics/fenster-und-band.ouo3Zne9` | 15 | `247320380b3afbbee68ffdfab2386ae2b9d4997e40668d1f8e4d390f8831f9a3` |
-| `/home/error/physics/formal-science-upgrade.zSJ72gM0` | 336 | `136bbda579c59151b75cfa645698811b0c7bbb28b83985e99054a923b2f4a1e0` |
-| `/home/error/physics/formal-specialized.5YDmMjWW` | 135 | `88c94ed60a53c7ffa693857441447c95cee78da3049b01355c7be8a092662b51` |
-| `/home/error/physics/legacy_repos_review` | 591 | `a8dca8f14efe08914d81ee011d1f33b77a773144c02d750b6c3498a63720a69b` |
-| `/home/error/physics/master-research.rn14LQaH` | 1153 | `c382f95f8bbbd5f0dafeb4925862dde0d8643c64b58f454900366a4c47cee246` |
-| `/home/error/physics/math-revision.TiPD2jlh` | 377 | `306d842512fb6c9218bb70b531e93f034015313d80079abb0fecb6ab48fb2034` |
-| `/home/error/physics/math-revision.TiPD2jlh own energy` | 69 | `b0d8ab79a43c1d1d3481f8291f6d76cc91d72f4a165a1e4769332542c969863a` |
-| `/home/error/physics/mathverify-closure.j159fyv5` | 878 | `9a96764fa0cda4022687b6a217034e7aa25cde94aeabc9c163f5d3a15358f327` |
-| `/home/error/physics/mathverify-physics-scope.t81uujdg` | 191 | `dd2a890a6b4af5d83984bbfc196b4606d9070c919e24a32930bf04f9a834f837` |
-| `/home/error/physics/mathverify-round3.9ts40r61` | 85 | `b17187745a95b6d16829430231f073da8adc00df2d3e24469a21f96fa32741ca` |
-| `/home/error/physics/mathverify-round4.cefid_wl` | 101 | `8f3c3798b86d98008390e3d0cd666be3981c57019dc2f3ef6eccf96d0095880f` |
-| `/home/error/physics/mirrors` | 23 | `eafa24272ff679c2f54156bf6baf8f12b1eb99dad9880d8a5fdc20b8497521f7` |
-| `/home/error/physics/nicer_data` | 41 | `95e79cb3792ae5f7b5e86d949e0a7cb4db86fea13a5882be03f82e162736417f` |
-| `/home/error/physics/notes` | 4 | `e2f97b972a1bb729a8d3df2efe8a805e0962ec74cc2db7083bcfecaf643cceb9` |
-| `/home/error/physics/openai-math-library` | 1527 | `f91e11073344bb87fbdb37eef94e60ac3b12f5f6fae82833e6349442b90f19b6` |
-| `/home/error/physics/ordered-repo-integration.GQo5KgFm` | 1808 | `c019f4e8872ea5548d87db459987aa048a1458ae87f4397b2209d216880ccf98` |
-| `/home/error/physics/ordnung-und-ordnung.Bslo2tj5` | 26 | `be3eaabd9bdeaaa9658b4fe39b05e563b2a6df822ffeb79eb786a724619e4b91` |
-| `/home/error/physics/papers` | 13 | `8226365d184c0004631983a6a02468a86e59aad2327b722ed590d4f6acdf9f24` |
-| `/home/error/physics/portal-workspace.NVPDOdC8` | 205 | `48eac8ea371dccf44d974af6e2467d1a5994324883568633296d9137d3c78ee6` |
-| `/home/error/physics/portal-workspace.NVPDOdC8.review-2fe100a5.SuK3pV` | 224 | `bc2dcdcbbdae46de9c05f8201606fb8ed00e0960eb45fe7be1c8cfdb46aba350` |
-| `/home/error/physics/quellen-und-mellin.COAbHhCn` | 14 | `40933385be3808c4f517bb929ef5da080ab39a21ccbb163e1dec048f7e374057` |
-| `/home/error/physics/rechteck-walk.SyRFATMt` | 23 | `d2e2e31890f014f0a2058ca56d84859cd13bf52186b11ce3ab8e083992dfd54d` |
-| `/home/error/physics/rh-delegation-9691a0b2` | 17 | `a4a6110b3ece012a491f30ee97094737fa52933f682cdf65115c60ae536f7aaa` |
-| `/home/error/physics/rh-second-formal-closure.3mizz8_l` | 339 | `5480a9bfee89ef14bb9e0da48ce59fda3445e724862f3faac0c69e06e8259995` |
-| `/home/error/physics/riemann-arb-contract.mKF9jqFa` | 22 | `bca2fdf01fcfafb34928289956130f95ca6acae00e58aad8be760bda06a542ef` |
-| `/home/error/physics/riemann-clean-head` | 240 | `431f6dbe771cb9933438e14e683bbe0b2581c41f8ea09038179501c9a8111e9d` |
-| `/home/error/physics/riemann-compact-schur.atay0ajq` | 24 | `1b5c19680ec4bc76ec3a41cde5148f4abf86ac3df0d1832909c6478ecaa29b45` |
-| `/home/error/physics/riemann-dirty-mirror` | 270 | `ace43071c72dc19112bfc462dd6b3f8567bda485053cbcd53c263ddda8766990` |
-| `/home/error/physics/riemann-far-quotient.tKEX7cfG` | 24 | `4e10fc96938e282bb92c22cfd70c0ed1512ab75ea2a334f4a3bc6e629d254872` |
-| `/home/error/physics/riemann-green-orientation.nKaw8G7F` | 29 | `2e41e61309a5689b8ade94f3c37f9af655b58f3fbff5c9173a2650a83655b28e` |
-| `/home/error/physics/riemann-matrix-residuen.Xq7mWe2R` | 69 | `d30662402eee81a605394774ba750afb797ee85b9286e3a33007fecd5e68003f` |
-| `/home/error/physics/riemann-pr2-arb-contracts.gDZS5pBR` | 1304 | `6a77b2db4bbf6383967714703e5051757281aa8175d965424e4e920610097f88` |
-| `/home/error/physics/riemann-pr2-base.dy6yKNTN` | 212 | `8c6fc3c3569434535002f0634f7e48a0d921cd584c0f4402afa4029f98743eae` |
-| `/home/error/physics/riemann-pr2-ci-gate.6gVXGqTr` | 17606 | `c3a0adfabf0565907971111846fe0fee79e63d1c883bef2b5f48f022cad67300` |
-| `/home/error/physics/riemann-pr2-evidence.Bkl5Gd1a` | 54 | `a90c906dabd5b991ed5b5adce4dd2664fb65979bba0f368dc2560f7e4b9893cd` |
-| `/home/error/physics/riemann-pr2-explicit-band-acceptance.xq_j1fvf` | 839 | `e29d0ed7df729a05e1c5d6b26b6fc83982ec24f3cf043b13e922fe65180f4794` |
-| `/home/error/physics/riemann-pr2-explicit-band-gate.ni5s1vhp` | 834 | `fb0857db839440c187523971a3510593b9935b63533fcc797721ea5d818de18b` |
-| `/home/error/physics/riemann-pr2-explicit-band.4_hed_v6` | 818 | `6cda59c4d3218f3f0f69400ac75315b7b7491a991699ec386635327f75894f38` |
-| `/home/error/physics/riemann-pr2-green-status.GqNypRor` | 20 | `ccb019f8e7af288c18a38ea66546dbd4d711e4a92e2d5f105cf3a88d4ede0927` |
-| `/home/error/physics/riemann-pr2-lean.ZoLU79g3` | 226 | `48ec6f4998f0007e0129e7d68ef5bb2532eafb5bf878e68e0fb0e83471d327ed` |
-| `/home/error/physics/riemann-pr2-live-review.CFGUCQIO` | 475 | `aee0254cdb41df909bbbf939993336a65ce9934478c45ab217df10c2065f53f6` |
-| `/home/error/physics/riemann-pr2-mathlib-challenge.3jazi6va` | 615 | `4e19b1116f623453ad316a8166520feb039e2e4b78082f3e5f58b22497429957` |
-| `/home/error/physics/riemann-pr2-mellin-band.z10fgd0n` | 814 | `69f7697cf7d309523fd094aeb60cef6f829724225affc036ffb2299d15b1964a` |
-| `/home/error/physics/riemann-pr2-mellin-fresh.qX6Y11hk` | 237 | `a65b8d4389ac8179db6a8504410de53e539da11e82c69a6cba52e47dbda7e684` |
-| `/home/error/physics/riemann-pr2-mellin-gate.fsdigP3P` | 228 | `acf6366a045385fa8e5a3976a54b5e66cc5aed26f84757b34ea8054c253d4888` |
-| `/home/error/physics/riemann-pr2-mellin-height.WIZwkwEJ` | 808 | `8052de4e169ee722c335702479c357a15022b973bafb6c611cd6dbef56389ae4` |
-| `/home/error/physics/riemann-pr2-mellin-mode.mDwkiDDp` | 257 | `24f8f0f0ac593200425633d2ee69fc4de09b318ccc10a31f4f40d2adedf02ff6` |
-| `/home/error/physics/riemann-pr2-mellin-real-axis.35726_83` | 552 | `b892a89b5abb9552294efa8a5a7b3b7660d925bb08dd5e4c9bc4f3d5b32e92b5` |
-| `/home/error/physics/riemann-pr2-mellin-reduction.KULyG4y4` | 793 | `e497e73f0b7c37fedd76026cd4daff4655cbe578d2659fc6b96cf82a4657c94c` |
-| `/home/error/physics/riemann-pr2-mellin-sharper-band.ej2_q2qh` | 836 | `5dd1d588d0a93171ac5655a64e51befebc8aa0931bc64c0a705a5b49b492a57b` |
-| `/home/error/physics/riemann-pr2-proof-interface.PWlpmbjf` | 244 | `78d70e72d5f0f1e42d2b9dbe14bfc0289f8a220df518ffe9af6d6dbbd43281cb` |
-| `/home/error/physics/riemann-pr2-real-axis-gate.jfpx7cqs` | 809 | `ef723de8d8f2835b31e5961757c8151dd5413408fc5169dae79c4ed39f133e83` |
-| `/home/error/physics/riemann-pr2-reproducible-gate.7w9ns4bw` | 531 | `9f7ade52991fe39f3a21ecb99fb03c46b263e2cc6462c2b797acbc65ef451885` |
-| `/home/error/physics/riemann-pr2-theta-derivative.qa98vp_r` | 395 | `c240bce35de780aac60aa709c4c46ddef005fd75e37bdcb1debd486e59e0b6e4` |
-| `/home/error/physics/riemann-pr2-theta-endpoints-gate.2g3tby82` | 291 | `a7522c9f42f6c5a0f2ae50302cb326a57e7836256c91e5ba7d8d6e014a2a42b2` |
-| `/home/error/physics/riemann-pr2-theta-endpoints.vdpjiyn7` | 276 | `c040beaa0fc033a24e3191ac2dfd4715ec86d8b12116a5fdd8b1358c3b2557af` |
-| `/home/error/physics/riemann-pr2-theta-exchange.8QS1zTyJ` | 273 | `321973dff2f9116a5690ed45fe160688ba833e0169abdf32f36c1ced10968545` |
-| `/home/error/physics/riemann-pr2-theta-inversion.nltjmo5w` | 283 | `a836ee4c93a047395ebafe2938b4f7278202ada32258526ca615f2954642831e` |
-| `/home/error/physics/riemann-pr2-theta-mellin-convergence.hfffazse` | 299 | `df8a1a8c98367a140ae8839096d61578ea6ee51dd668bb69a99210716de8baa2` |
-| `/home/error/physics/riemann-pr2-theta-mellin-xi.76pnvp15` | 301 | `30960dc2101ea732a31eb8f3b26d1ec68afe47c10640e55cc60cef1f1ef77d5e` |
-| `/home/error/physics/riemann-pr2-theta-precision.xe1GHBv9` | 242 | `e5032231887d82515b4d08e1d89bc0c0f4854fb0b144f87aeac9e6da8c44d2e7` |
-| `/home/error/physics/riemann-pr2-theta-series.GUutr53K` | 268 | `ead89097133e9ff4fb3b8b0622eaa86e39ab6e15b1c0ebb21d6ab613283fe231` |
-| `/home/error/physics/riemann-pr2-theta-zeta.irjkqOpu` | 278 | `f1a48987fc199ab7a401e82a69d4ef8cb08f55c04557a789dc2299db4370fcb1` |
-| `/home/error/physics/riemann-pr2-xi-continuation.sylwh7za` | 280 | `ebf0513e2c4404532d6cdce4d4bb0e87a971b8d87b0dd314c7bb4b4c0c9b1022` |
-| `/home/error/physics/riemann-pr2-xi-normalization.bHCp5uuQ` | 464 | `d20f57d5b474cc97a762c1240ee1c8ea6be3b8cc8ec55e91ef33a8753dd036e3` |
-| `/home/error/physics/riemann-precision-audit.af65rV5G` | 142 | `36ab27e14b89a4811c651813d2c16248ad92bb596669153822fac2115940a594` |
-| `/home/error/physics/riemann-production-gate.3cCGkCD1` | 29 | `10ff2f9ded20ef2f17c6af8d710d62d93f40ffe745941f4c7d51ed851e7eb1f4` |
-| `/home/error/physics/riemann-repo-integration.Q5QYTuzX` | 428 | `38b63d505ef6f9d076c2b36e1c9ab5bd872bb2a5ed8a9b5f588d9f2d32802331` |
-| `/home/error/physics/riemann-review-20261126` | 240 | `6bfdac41003a78739167e044d04f49fe4f64ffe627c575c2cad29e82f1493081` |
-| `/home/error/physics/riemann-schur-hminus.` | 6 | `c86a432f3aeccc815c1cdcdf3e65a5a8dcf520d1e309ebcac1adf2a5424ce74b` |
-| `/home/error/physics/riemann-section4-join.UTGej3DC` | 126 | `ba19dcca3cf2e20be7426bf9f34429b0d9fa94582f429c80109a7d6d94b1a3e3` |
-| `/home/error/physics/riemann-status-parity.zUJmiGRN` | 29 | `3c03c241522014f193fa593a57addba2f8b77a24368ca54be26c54d3ad00053d` |
-| `/home/error/physics/riemann-trackg-test` | 240 | `d6c999be6e7e068fa044e14c9b2eafc3a8c3b09f09d9c0dcfbe82cfc846356c0` |
-| `/home/error/physics/riemann-volterra-control.nJrHmPDy` | 24 | `823e433c24f5304cf00893dadf4ec64921305c59ceff0727877377fc43f06472` |
-| `/home/error/physics/riemann-volterra-kernel.iiBXUtee` | 31 | `86b23d279400e97cc53df0868d751f9f104d533da847547487e62788a2baa45d` |
-| `/home/error/physics/segmented-calculation-suite` | 167 | `c8419c8e5615867825e01750af3829df0f0c588d91f3b1b986127ac5910b321d` |
-| `/home/error/physics/segmented-energy` | 56 | `5764cafa35f28bca1b3e32a1f51b5531d54a9d37a3e940d0a84e6e86763ffb41` |
-| `/home/error/physics/ssz-full-complete` | 14204 | `6066682c7ec30f193a5acf2f4ed290df661554d711b0b46223f5658cc34af1cb` |
-| `/home/error/physics/ssz-qubits` | 259 | `f79145a74b7142ba523a46d23b2add056bca903716574fd27fc5b8b13f9e3907` |
-| `/home/error/physics/ssz-qubits-audit-20261031` | 6967 | `b8d0a5e1110b1b449e5e4dbe06b79fa4f81d43dc69b750bc05af54faf419f08b` |
-| `/home/error/physics/ssz-sagnac-reference.tcRRFTBx` | 54 | `595d222c860fbd9fb643766500a07d44aa9aab6a2874dd3f50416e8ba6acdbdd` |
-| `/home/error/physics/ssz-schumann` | 218 | `b599ecaab7b0e55558d74f99f788b0d24ee13203b3bcc094fe6925bac6276f5c` |
-| `/home/error/physics/ssz_repo` | 2701 | `7324f016c19cc330b82f58a06ce2904b645f923532bfa88fd543ccb5493d709f` |
-| `/home/error/physics/sszformal-portal-p0._9_498d7` | 86 | `8550a7216d8ca3fbfc0eeeadc94df721d960ea72e128e1a93b8ddaf996468c29` |
-| `/home/error/physics/sszformal-portal-v2._bmle5v9` | 97 | `6c8b1b400e86e030bed6583ea832d1d012fb715443cd99e8f51ab1ea452523f5` |
-| `/home/error/physics/venv` | 44906 | `d16d22073f598485b0d6bcc06af42d00a10d9659dbbb0d46e640ae31f212f450` |
-| `/home/error/physics/work` | 18129 | `22115fdb1b9eb6dbc5e21c2dc32526f34c11a3320770cdad2f4c18fb873a5104` |
-| `/home/error/physics/workdir_reparatur` | 2020 | `91897a50852b083669ac3fbb8a0f00dab4dd08399b7fd04c52ef974ebe7ac024` |
-| `/home/error/physics/zweigpruefung.7uAh1TSl` | 12 | `9b11e7e1fa645951201907908574ea3235a6c796018f172e48c7faa65f8e0cb3` |
-| `/home/error/alpoge-lean-rh/extract` | 175190 | `475a9de0ff94f715510de33f2d3d9d11ab4175feadf19408d70d99bf8644bfca` |
-| `/home/error/alpoge-lean-rh/parts` | 14 | `0b3e31b2990533b5dd95b25ef319ac74ca76f6f3afa8a605dfaa0fc004dac357` |
-| `/home/error/alpoge-lean-rh/reading-audit-20261123` | 218 | `bbc495c1ae495a5bdcd295736a504db59817dacdcf32ab83f841c6487ded5bfe` |
-| `/mnt/data/__pycache__` | 2 | `a446294481a38e1a631a5f0cb55ec11b1352d286e89f46e1a4525ccb610b0210` |
-| `/mnt/data/hermes-meta-d3nxa337` | 309 | `057d21980f90a5cb5328aa088def8f40bae498c7857391e281367f1f1f2eb679` |
-| `/mnt/data/mathverify-7cfca998` | 8 | `a35786cfc16972db7f2f42b2bb7571681fd637115d11a01e132c4ebf0ddedbe3` |
-| `/mnt/data/repos-beweis-20261125` | 8 | `56cd659c6a5fc8fe579e567dac25c30621dc7b3bc3472e6b68028d2ac1eb2470` |
-
 ## Lean-Fassungen (einzeln erfasste Dateien)
 
-1826 verschiedene Lean-Dateinamen mit zusammen 2204 verschiedenen Inhalten. Jeder Inhalt ist entweder selbst Quelle des strikten Replays, Vorlage einer korrigierten Quelle oder anderswo im Repo abgelegt; **262 Inhalte sind nirgends im Repo.** Gleiche Dateinamen mit unterschiedlichem Hash sind verschiedene Fassungen und werden nicht als Duplikat behandelt.
+1989 verschiedene Lean-Dateinamen mit zusammen 2448 verschiedenen Inhalten. Jeder Inhalt ist entweder selbst Quelle des strikten Replays, Vorlage einer korrigierten Quelle oder anderswo im Repo abgelegt; **397 Inhalte sind nirgends im Repo.** Gleiche Dateinamen mit unterschiedlichem Hash sind verschiedene Fassungen und werden nicht als Duplikat behandelt.
 
 | Datei | Fassungen | verschiedene Inhalte | Bezug |
 |---|---:|---|---|
+| `A2_deriv.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `A3_deriv.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `A_deriv.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `AbsIntegrallyClosed.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `AcceptGood.lean` | 1 | 1 | strenge Replay-Quelle 1 |
+| `AcceptGood.lean` | 7 | 1 | strenge Replay-Quelle 1 |
 | `AcceptScoped.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `AcyclicTests.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AdaptedHom.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1545,7 +1386,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `AllRanks.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AlmostAcyclic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AlmostDescent.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `AlternatingMode.lean` | 16 | 1 | strenge Replay-Quelle 1 |
+| `AlternatingMode.lean` | 24 | 1 | strenge Replay-Quelle 1 |
 | `AmaxStructure.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AmplitudeSums.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `AnalyticVectors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1556,7 +1397,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ArcExtension.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `ArcReduction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ArchimedeanSize.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ArithmeticFrequencyCore.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `ArithmeticFrequencyCore.lean` | 16 | 1 | strenge Replay-Quelle 1 |
 | `Arrow.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ArtinDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ArtinMap.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -1566,7 +1407,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `AttachedDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AttachedDeterminant.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AttachedRepresentations.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `Audit.lean` | 112 | 6 | NICHT IM REPO 4, strenge Replay-Quelle 2 |
+| `Audit.lean` | 128 | 6 | NICHT IM REPO 4, strenge Replay-Quelle 2 |
 | `AuditProbe.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `AuditProbe2.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `AutCharLFunction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1581,17 +1422,22 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Average.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `AveragingMap.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `AxTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `AxiomCheck.lean` | 4 | 2 | strenge Replay-Quelle 2 |
+| `AxiomCheck.lean` | 16 | 2 | strenge Replay-Quelle 2 |
 | `AxiomControl.lean` | 9 | 1 | NICHT IM REPO 1 |
-| `AxiomPolicySoundness.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `AxiomPolicySoundness.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `AxiomReadout.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `AxiomsCheck.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `AxiomsCheck.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `B01_profil_kollaps.lean` | 4 | 2 | NICHT IM REPO 2 |
+| `B02_widerlegung.lean` | 4 | 2 | NICHT IM REPO 2 |
+| `B2_bounds.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `B_bounds.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `BadShare.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BadTypes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Balanced.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `BalancedFloor.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `BallImmersion.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BallModel.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `BandLimit.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `BandLimits.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Base.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `BaseChangeEigenchar.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1601,7 +1447,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `BaseChangeWeight.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BaseLevel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `BaseLevelOfLabel.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `Basic.lean` | 47 | 19 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 14, strenge Replay-Quelle 2 |
+| `Basic.lean` | 61 | 19 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 14, strenge Replay-Quelle 2 |
 | `Batch-Audit.WF1RzPym.zip!Consumer.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `Batch-Audit.WF1RzPym.zip!GraphControl.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `Batch-Audit.WF1RzPym.zip!Negative.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1647,14 +1493,16 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `BranchingVector.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Bridge.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `BumpConvolution.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `C2_cube.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `CMFields.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CMNorms.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CMSplittingCharacters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CanonicalJets.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `C_cube.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `CanonicalJets.lean` | 12 | 1 | strenge Replay-Quelle 1 |
 | `CanonicalMultiplier.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CanonicalRegistryBinding.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `CanonicalRegistryBinding.lean` | 12 | 1 | strenge Replay-Quelle 1 |
 | `CanonicalTheta.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `CarmenCore.lean` | 90 | 4 | NICHT IM REPO 3, strenge Replay-Quelle 1 |
+| `CarmenCore.lean` | 98 | 4 | NICHT IM REPO 3, Vorlage einer korrigierten Quelle 1 |
 | `Carrier.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CartanIntegrality.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CartanMap.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1665,8 +1513,8 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `CasimirGrowth.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CasimirOnPsi.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CausalAndReviewControls.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `CausalPhase.lean` | 12 | 1 | strenge Replay-Quelle 1 |
-| `CausalVolterra.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `CausalPhase.lean` | 20 | 1 | strenge Replay-Quelle 1 |
+| `CausalVolterra.lean` | 12 | 1 | strenge Replay-Quelle 1 |
 | `CayleyChart.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CechDescent.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CellNeighbourhood.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1695,39 +1543,39 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ChartedSchemes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Charts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Chebotarev.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Check.lean` | 153 | 9 | NICHT IM REPO 5, strenge Replay-Quelle 4 |
-| `CheckAllSeamScales.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `Check.lean` | 185 | 9 | NICHT IM REPO 5, strenge Replay-Quelle 4 |
+| `CheckAllSeamScales.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `CheckCertifiedPolynomialPositivity.lean` | 8 | 2 | NICHT IM REPO 2 |
 | `CheckClosure.lean` | 7 | 2 | NICHT IM REPO 2 |
 | `CheckComplexEnergy.lean` | 4 | 1 | NICHT IM REPO 1 |
-| `CheckConditioning.lean` | 7 | 1 | strenge Replay-Quelle 1 |
+| `CheckConditioning.lean` | 13 | 1 | strenge Replay-Quelle 1 |
 | `CheckDecayWindow.lean` | 100 | 1 | NICHT IM REPO 1 |
 | `CheckDecayWrongConstant.lean` | 100 | 1 | NICHT IM REPO 1 |
 | `CheckDerivRejected.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `CheckDynamicSchur.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `CheckE067MasonAlgebra.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `CheckDynamicSchur.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `CheckE067MasonAlgebra.lean` | 16 | 1 | strenge Replay-Quelle 1 |
 | `CheckExchange.lean` | 106 | 1 | NICHT IM REPO 1 |
 | `CheckExchangeWrongFactor.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `CheckMasonCertificate.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `CheckMasonNeumann.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `CheckMasonResolventRefined.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckMasonCertificate.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `CheckMasonNeumann.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `CheckMasonResolventRefined.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `CheckMellin.lean` | 116 | 1 | NICHT IM REPO 1 |
-| `CheckMultiField.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `CheckNonlinear.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `CheckP0.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `CheckQNMFluxOrientation.lean` | 14 | 2 | strenge Replay-Quelle 2 |
+| `CheckMultiField.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `CheckNonlinear.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `CheckP0.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `CheckQNMFluxOrientation.lean` | 26 | 2 | strenge Replay-Quelle 2 |
 | `CheckRH.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `CheckRadial.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `CheckRadial.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `CheckReduction.lean` | 118 | 1 | NICHT IM REPO 1 |
-| `CheckReferenceWalk.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `CheckRichardsonErrorBound.lean` | 12 | 2 | strenge Replay-Quelle 2 |
+| `CheckReferenceWalk.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `CheckRichardsonErrorBound.lean` | 30 | 2 | strenge Replay-Quelle 2 |
 | `CheckRiemannChallenge.lean` | 6 | 1 | NICHT IM REPO 1 |
-| `CheckSSZProfileComparison.lean` | 6 | 1 | strenge Replay-Quelle 1 |
-| `CheckSSZProfileDisambiguation.lean` | 10 | 2 | strenge Replay-Quelle 2 |
-| `CheckSagnac.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `CheckScope.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `CheckScopeAndSeams.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `CheckSegmentedEnergyExact.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `CheckSSZProfileComparison.lean` | 12 | 1 | strenge Replay-Quelle 1 |
+| `CheckSSZProfileDisambiguation.lean` | 22 | 2 | strenge Replay-Quelle 2 |
+| `CheckSagnac.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `CheckScope.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `CheckScopeAndSeams.lean` | 12 | 1 | strenge Replay-Quelle 1 |
+| `CheckSegmentedEnergyExact.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `CheckSeries.lean` | 110 | 1 | NICHT IM REPO 1 |
 | `CheckThetaDifferentiation.lean` | 100 | 1 | NICHT IM REPO 1 |
 | `CheckThetaEndpoints.lean` | 98 | 1 | NICHT IM REPO 1 |
@@ -1751,7 +1599,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ChosenPlaces.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ChowlaSelberg.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CircleMean.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ClaimSnapshot.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `ClaimSnapshot.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `ClassCount.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ClassCountBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ClassGaussSums.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1763,12 +1611,12 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ClassSumBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ClassSums.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Climbing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Clock.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `Clock.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `ClosedClasses.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ClosureEvaluatorSoundness.lean` | 7 | 1 | strenge Replay-Quelle 1 |
-| `ClosureEvaluatorSoundness.red.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ClosureEvidence.lean` | 11 | 2 | strenge Replay-Quelle 2 |
-| `ClosureReference.lean` | 1 | 1 | strenge Replay-Quelle 1 |
+| `ClosureEvaluatorSoundness.lean` | 13 | 1 | strenge Replay-Quelle 1 |
+| `ClosureEvaluatorSoundness.red.lean` | 8 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ClosureEvidence.lean` | 29 | 2 | strenge Replay-Quelle 2 |
+| `ClosureReference.lean` | 7 | 1 | strenge Replay-Quelle 1 |
 | `CocompactIntegrable.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CocycleContinuity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CocycleCounts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1786,6 +1634,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Combinatorics.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CommonEigenvectors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CommutingHeckeFamilies.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ComovingPhaseAndSymmetry.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `CompactDualMeasure.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CompactMean.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ComparisonForms.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1801,7 +1650,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ComponentBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Components.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ComponentsAndBlockSums.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ConditionalConsumer.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `ConditionalConsumer.lean` | 18 | 1 | strenge Replay-Quelle 1 |
 | `ConeImage.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CongruenceLevel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CongruenceLevelMatching.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1817,19 +1666,19 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ConstantFunctions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ConstantLineFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ConstantTerm.lean` | 3 | 3 | im Repo, aber keine Replay-Quelle 3 |
-| `ConstraintConditioning.lean` | 10 | 1 | strenge Replay-Quelle 1 |
-| `ConstraintElim.lean` | 28 | 3 | strenge Replay-Quelle 3 |
+| `ConstraintConditioning.lean` | 16 | 1 | strenge Replay-Quelle 1 |
+| `ConstraintElim.lean` | 54 | 3 | strenge Replay-Quelle 3 |
 | `Consumer.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `ContinuationAtOne.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ContinuityAtlas.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ContinuousCocycles.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `ContinuousSpectralCertificate.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `ContinuousSpectralCertificate.lean` | 16 | 1 | strenge Replay-Quelle 1 |
 | `Contraction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Convergence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CoprimeFactors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CoprimeValuation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Corepresentable.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Correlation.lean` | 20 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `Correlation.lean` | 28 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `Correlations.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CosetDescent.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `CosetRootChoice.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1937,9 +1786,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Different.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DimensionFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DirichletTheta.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `DirtyBase.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `DiscreteLaplacianExact.lean` | 6 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
-| `DiscretePhaseResonance.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `DirtyBase.lean` | 7 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `DiscreteLaplacianExact.lean` | 18 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
+| `DiscretePhaseResonance.lean` | 12 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `DiscretePrimeTorus.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `DiscreteTorusContract.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `DiscreteUnits.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1954,20 +1803,20 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Dual.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DualWeights.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `DualityInequality.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `DynamicSchurEquivalence.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `DynamicTraversal.lean` | 54 | 2 | Vorlage einer korrigierten Quelle 2 |
-| `E067A2Kinetic.lean` | 33 | 4 | NICHT IM REPO 1, strenge Replay-Quelle 3 |
-| `E067A2KonformBedingt.lean` | 5 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `E067B2A3Derivative.lean` | 29 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `E067B2A3Radial.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `E067MasonAlgebra.lean` | 6 | 1 | strenge Replay-Quelle 1 |
-| `E067NeutralMaxwell.lean` | 3 | 1 | strenge Replay-Quelle 1 |
-| `E067P5ActionBlock.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `E067RH_Volterra.lean` | 26 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `E067_LEAN_A_Cone.lean` | 32 | 4 | strenge Replay-Quelle 4 |
-| `E067_LEAN_B_Consumer.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `E067_LEAN_B_Reduction.lean` | 38 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
-| `E067_LEAN_B_Reduction_v2.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `DynamicSchurEquivalence.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `DynamicTraversal.lean` | 66 | 3 | Vorlage einer korrigierten Quelle 2, strenge Replay-Quelle 1 |
+| `E067A2Kinetic.lean` | 59 | 4 | NICHT IM REPO 1, strenge Replay-Quelle 3 |
+| `E067A2KonformBedingt.lean` | 11 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `E067B2A3Derivative.lean` | 49 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `E067B2A3Radial.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `E067MasonAlgebra.lean` | 18 | 1 | strenge Replay-Quelle 1 |
+| `E067NeutralMaxwell.lean` | 9 | 1 | strenge Replay-Quelle 1 |
+| `E067P5ActionBlock.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `E067RH_Volterra.lean` | 46 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `E067_LEAN_A_Cone.lean` | 70 | 4 | strenge Replay-Quelle 4 |
+| `E067_LEAN_B_Consumer.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `E067_LEAN_B_Reduction.lean` | 76 | 4 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
+| `E067_LEAN_B_Reduction_v2.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `Edge.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EdgePair.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EdgePairEvaluation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -1985,15 +1834,15 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `EllAdicCohomology.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Embeddings.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EmbeddingsAndDifferent.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `EndpointBounds.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `EndpointBounds.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `EndpointContract.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `EndpointLimitFull.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `EnergyConservation.lean` | 28 | 3 | strenge Replay-Quelle 3 |
+| `EnergyConservation.lean` | 60 | 3 | strenge Replay-Quelle 3 |
 | `EnergyEstimate.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `EnergyReduction.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `EnergyReduction.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `EntireLFunction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EntireTheta.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Envelope.lean` | 11 | 1 | strenge Replay-Quelle 1 |
+| `Envelope.lean` | 19 | 1 | strenge Replay-Quelle 1 |
 | `EqualLinesOrbit.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EqualMultiplicities.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EqualRankConstant.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2006,14 +1855,16 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `EtaleCharts.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `EulerAdditionFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `EulerProduct.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `EulerTransfer.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `EvenClasses.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExchangeData.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExchangeDifference.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExchangeTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `Exclusion.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `Existence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExistenceTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExpSurjective.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ExpectedFailureSemantics.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `ExpectedFailureSemantics.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `ExplicitBandExportAudit_ni5s1vhp.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ExplicitBandMissingAxiom_xq_j1fvf.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ExplicitBandReorderedAxioms_xq_j1fvf.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -2031,11 +1882,11 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ExtendColumns.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ExtensionByZero.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Extractor.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `FLRWLapseEquivalence.lean` | 3 | 1 | strenge Replay-Quelle 1 |
-| `FactorialEnergy.lean` | 10 | 1 | strenge Replay-Quelle 1 |
-| `FactorialKernel.lean` | 10 | 1 | strenge Replay-Quelle 1 |
-| `FactorialReciprocal.lean` | 10 | 1 | strenge Replay-Quelle 1 |
-| `Factorization.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `FLRWLapseEquivalence.lean` | 11 | 1 | strenge Replay-Quelle 1 |
+| `FactorialEnergy.lean` | 18 | 1 | strenge Replay-Quelle 1 |
+| `FactorialKernel.lean` | 18 | 1 | strenge Replay-Quelle 1 |
+| `FactorialReciprocal.lean` | 18 | 1 | strenge Replay-Quelle 1 |
+| `Factorization.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `FaithfulChar.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FamilyFromPoints.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `FewLowJumps.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2066,11 +1917,13 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `FiniteSieveSystem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FiniteSystem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FiniteTateIntegral.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `FiniteTraversalClock.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `FiniteVacuum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FiniteVolume.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FirstFactors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FirstMinimum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FirstMinimumShortBases.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `FirstOrderCone.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `FirstPath.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FischerDecomposition.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FitTwists.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2105,10 +1958,11 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `FormalHeight.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FormalParameter.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `FourierCoefficient.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `FourierCoin.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `FourierInversion.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FourierKernels.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `FourierLaguerreCutoff.lean` | 10 | 1 | strenge Replay-Quelle 1 |
-| `FourierLaguerreEnergy.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `FourierLaguerreCutoff.lean` | 18 | 1 | strenge Replay-Quelle 1 |
+| `FourierLaguerreEnergy.lean` | 18 | 1 | strenge Replay-Quelle 1 |
 | `FourierTransforms.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FrameAction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FrameCount.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2123,9 +1977,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `FramesForY.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FramesOverLattice.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Frequencies.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Frequency.lean` | 91 | 2 | Vorlage einer korrigierten Quelle 1, im Repo, aber keine Replay-Quelle 1 |
-| `FrequencyLoopNoGo.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `FrequencySelective.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `Frequency.lean` | 99 | 3 | Vorlage einer korrigierten Quelle 1, im Repo, aber keine Replay-Quelle 1, strenge Replay-Quelle 1 |
+| `FrequencyLoopNoGo.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `FrequencySelective.lean` | 18 | 1 | strenge Replay-Quelle 1 |
 | `FrobeniusCongruence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `FrobeniusFactors.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `FrobeniusFilter.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2158,7 +2012,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `GaussianContract.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `GaussianIntegral.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GaussianShape.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `GbetaMonotone.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `GbetaMonotone.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `GcdRearrange.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `GcdSplit.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `GeneralTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GeneralisedIndex.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GenericFibre.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2173,7 +2029,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `GluedLevel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GluingMaps.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GluingWithSupports.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `GoalTest.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
+| `GoalTest.lean` | 10 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
 | `GoodCriterion.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GoodDatum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GoodDatumExists.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2194,10 +2050,10 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `GramSection.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `GramSectionBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GraphControl.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `GraphParity.lean` | 1 | 1 | strenge Replay-Quelle 1 |
+| `GraphParity.lean` | 7 | 1 | strenge Replay-Quelle 1 |
 | `GreenAnalysis.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `GreenAudit.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `GreenOrientation.lean` | 27 | 1 | strenge Replay-Quelle 1 |
+| `GreenOrientation.lean` | 35 | 1 | strenge Replay-Quelle 1 |
 | `GreenTau.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GreenbergWilesBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `GridFirstColumns.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2216,6 +2072,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `HaarNormalisation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HaarUnique.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HallAlgebra.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `HandoverCheck.lean` | 4 | 2 | NICHT IM REPO 2 |
 | `HeckeAlgebra.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HeckeBaseChange.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HeckeBasic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2238,14 +2095,14 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `HeckeValueHeight.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Heights.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `HeisenbergModel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `HermiteBridgeExact.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `HermiteBridgeExact.lean` | 16 | 1 | strenge Replay-Quelle 1 |
 | `HermiteForm.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HermitianAction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HermitianMatrices.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HighestVectorExtension.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HighestVectors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HighestVectorsAndFiltration.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `HminusFull.lean` | 32 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `HminusFull.lean` | 40 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `HodgeExpansion.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `HodgeFrame.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HodgeSite.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2268,7 +2125,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `HomogeneousCoords.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Hook.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HoweArgument.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `HplusFull.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `HplusFull.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `HuaIntegral.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HyperbolicPlaneStep.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `HyperbolicSpace.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2283,9 +2140,10 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Imported.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `IndexOfProduct.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `IndexTypes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Indirect.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `Indirect.lean` | 7 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `InductionMean.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `InertResidue.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `InnerOuterSegmentation.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `InseparableDegree.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `InsertBlock.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Inspect.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -2302,7 +2160,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `IntegrationOverLine.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Interlacing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `InterlacingCone.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `IntrinsicPhaseBinding.lean` | 6 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `IntrinsicPhaseBinding.lean` | 14 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `InvariantAverage.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `InvariantMap.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `IrreducibleCharacters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2327,11 +2185,11 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `JetRename.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `JointHarmonicExists.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `JointHarmonicUnique.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `JumpDecay.lean` | 13 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
-| `JumpLog.lean` | 15 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
-| `JumpMoment.lean` | 11 | 1 | strenge Replay-Quelle 1 |
-| `JumpPrimes.lean` | 11 | 1 | strenge Replay-Quelle 1 |
-| `JumpTransport.lean` | 13 | 1 | strenge Replay-Quelle 1 |
+| `JumpDecay.lean` | 21 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `JumpLog.lean` | 23 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `JumpMoment.lean` | 19 | 1 | strenge Replay-Quelle 1 |
+| `JumpPrimes.lean` | 19 | 1 | strenge Replay-Quelle 1 |
+| `JumpTransport.lean` | 21 | 1 | strenge Replay-Quelle 1 |
 | `Jumps.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KTypeMultiplicity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KTypeProjection.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2340,13 +2198,17 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `KernelConsumerBinding.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `KernelDecay.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `KernelFixes.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `KernelIndependenceFixture.lean` | 15 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `KernelIndependenceFixture.lean` | 27 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KernelLaws.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KernelReduction.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `KernelRing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KillingPolynomials.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KisinModuleDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KloostermanSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `Kontrolle_Axiom.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `Kontrolle_AxiomAudit.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `Kontrolle_Nanoda.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `Kontrolle_Sorry.lean` | 4 | 1 | NICHT IM REPO 1 |
 | `Kronecker.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `KroneckerLimit.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `KummerChart.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2370,7 +2232,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `LabelledColumns.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LabelsAndIndexTypes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LagrangianZeroTerms.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `LaguerrePringsheimBridge.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `LaguerrePringsheimBridge.lean` | 18 | 1 | strenge Replay-Quelle 1 |
 | `Landau.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Landherr.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `LargeFunction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2435,13 +2297,13 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `LinkPairing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LinkVectors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LiveSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `LocalArithmetic.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `LocalArithmetic.lean` | 16 | 1 | strenge Replay-Quelle 1 |
 | `LocalBasics.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalCharacters.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `LocalComponents.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalConditions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalCorrespondence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `LocalDeclarationAudit.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `LocalDeclarationAudit.lean` | 18 | 1 | strenge Replay-Quelle 1 |
 | `LocalDefs.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `LocalDivisibility.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalEmbedding.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2452,7 +2314,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `LocalFrobenius.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalGlobalCompatibility.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalHomUnit.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `LocalHyperbola.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `LocalHyperbola.lean` | 16 | 1 | strenge Replay-Quelle 1 |
 | `LocalLattices.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalLimit.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalProduct.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2461,23 +2323,53 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `LocalTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalThetaCorrespondence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocalTranslates.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `LocalVolterra.lean` | 6 | 1 | strenge Replay-Quelle 1 |
+| `LocalVolterra.lean` | 14 | 1 | strenge Replay-Quelle 1 |
 | `Localization.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LocusEquations.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LogDerivative.lean` | 2 | 2 | NICHT IM REPO 1, im Repo, aber keine Replay-Quelle 1 |
-| `LogPole.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `LogPole.lean` | 18 | 1 | strenge Replay-Quelle 1 |
 | `LogTheta.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `LongExactSequences.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `LongForms.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `LongGap.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `Loop.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `Loop.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `LowRankIdentity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `LyapunovEntries.lean` | 31 | 3 | NICHT IM REPO 2, Vorlage einer korrigierten Quelle 1 |
-| `LyapunovEntriesHminus.lean` | 31 | 3 | strenge Replay-Quelle 3 |
+| `LyapunovEntries.lean` | 57 | 4 | NICHT IM REPO 2, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `LyapunovEntriesHminus.lean` | 57 | 3 | strenge Replay-Quelle 3 |
+| `M0Collapse.lean` | 4 | 2 | NICHT IM REPO 2 |
+| `M1Faltung.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `M1Grund.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `M1Kern.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1Kette.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `M1Kette.vor_p0.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_01_holder.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_02_cut.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_03_hilf.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_04_grad.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_05_ring.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_06_abs.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_07_haupt.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_08_hb_moll.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_09_hb_opt.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_10_hb_limit.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MM_11_nicht_vakuum.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1Moll.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `M1Morrey.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `M1Morrey.vor_p0.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MorreyMixed.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `M1MorreyMixedNichtVakuum.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `M1Potential.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `M1Skalierung.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `M1T02.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `M1T06.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `M1Vergleich.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `MATHLIB_TYPEN.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `MATHLIB_TYPEN_HB.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `MATHLIB_TYPEN_N2.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `MackeyFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Magnitudes.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `MahlerForms.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Main.lean` | 19 | 9 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 4, strenge Replay-Quelle 2 |
+| `Main.lean` | 33 | 9 | NICHT IM REPO 3, im Repo, aber keine Replay-Quelle 4, strenge Replay-Quelle 2 |
 | `MainConclusion.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `MainInequality.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MainSummands.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2490,10 +2382,10 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `MarkedPairs.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `MarkedPrimeType.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MarkedPrimes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MasonFinite.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `MasonResolvent.lean` | 33 | 3 | strenge Replay-Quelle 3 |
-| `MasonResolventRefined.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `MasonSingular.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `MasonFinite.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `MasonResolvent.lean` | 65 | 3 | strenge Replay-Quelle 3 |
+| `MasonResolventRefined.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `MasonSingular.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `Mass.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MassBasic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MassRatio.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2502,7 +2394,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Master-V1.L18crv8C-Befund01.zip!JumpLog.lean` | 1 | 1 | strenge Replay-Quelle 1 |
 | `Master-V1.L18crv8C-Befund01.zip!RayleighDirection.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `MatchingPartners.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Mathverify.lean` | 6 | 1 | strenge Replay-Quelle 1 |
+| `Mathverify.lean` | 14 | 1 | strenge Replay-Quelle 1 |
 | `MatricesNearIdentity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MatrixApprox.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MatrixNormBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2513,10 +2405,10 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `MeanValueAndTaylor.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MellinCorrection.lean` | 9 | 1 | NICHT IM REPO 1 |
 | `MellinEndProbe_ni5s1vhp.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `MellinFull.lean` | 19 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `MellinFull.lean` | 27 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `MellinLinearProbe_ni5s1vhp.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `MellinPrime.lean` | 10 | 1 | strenge Replay-Quelle 1 |
-| `MellinRamp.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `MellinPrime.lean` | 18 | 1 | strenge Replay-Quelle 1 |
+| `MellinRamp.lean` | 18 | 1 | strenge Replay-Quelle 1 |
 | `MellinTheta.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MemberKernels.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MemberOrthogonality.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2533,6 +2425,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `MixedFockModel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MixedModel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MixedModelIntegrable.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `MixedStateClock.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `Model.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `ModelAlongArc.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ModelExistence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2543,16 +2436,19 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Modules.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Moduli.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ModuliPoint.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MoebiusBlockEnergy.lean` | 7 | 1 | strenge Replay-Quelle 1 |
-| `MoebiusHaar.lean` | 3 | 1 | strenge Replay-Quelle 1 |
+| `MoebiusBlockEnergy.lean` | 15 | 1 | strenge Replay-Quelle 1 |
+| `MoebiusHaar.lean` | 11 | 1 | strenge Replay-Quelle 1 |
 | `MomentBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MomentTransport.lean` | 22 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `MomentTransport.lean` | 30 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `Moments.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `MonomialCoefficientVector.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `MoreResults.lean` | 1 | 1 | strenge Replay-Quelle 1 |
+| `MoreResults.lean` | 7 | 1 | strenge Replay-Quelle 1 |
 | `MovedVacuumComb.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MovingKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `MovingSource.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `MovingTheQuotient.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `MuMuCoefficients.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `Multilinear.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `MultiplicativeNorm.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MultiplicityFreeSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MultiplicityOrbitalIntegral.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2561,12 +2457,12 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `MultivariatePolynomials.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `MutantResidual.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `MutantSchur.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `MutationTestSoundness.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `MutationTestSoundness.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `Nabla.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Naht.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `NameModulus.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NameWeilAction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `NamedAxiomReadback.lean` | 12 | 5 | NICHT IM REPO 4, strenge Replay-Quelle 1 |
+| `NamedAxiomReadback.lean` | 18 | 5 | NICHT IM REPO 4, strenge Replay-Quelle 1 |
 | `NamedData.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Names.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NamesAtSplitLevel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2576,8 +2472,8 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `NearPairs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NearTerms.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NeatLevel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Negative.lean` | 3 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `NegativeControl.lean` | 62 | 2 | im Repo, aber keine Replay-Quelle 2 |
+| `Negative.lean` | 9 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `NegativeControl.lean` | 74 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `NegativeIndices.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NeighbourLattice.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `NeighbourLattices.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2617,7 +2513,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `OpenCellPairing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OpenOrbitIntegral.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OpenSubfunctors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `OperatorEquiv.lean` | 28 | 3 | strenge Replay-Quelle 3 |
+| `OperatorEquiv.lean` | 60 | 3 | strenge Replay-Quelle 3 |
 | `OrbitClassSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OrbitSize.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OrbitalUnfolding.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2627,7 +2523,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `OscillatorDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `OscillatorPair.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `OstrowskiTaussky.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `P0NoGo.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `P0NoGo.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `PAdicGauge.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PELDataExistence.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `PELThetaTori.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2647,6 +2543,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ParahoricStructure.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ParahoricTypeLabel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Parameters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `ParityIndicator.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `PartialDerivComm.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Partitions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PartnerAlgebra.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2672,14 +2569,14 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `Periods.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `PeriodsOfFalseLifts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Petersson.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Phase.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `PhaseBinding.lean` | 8 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `PhaseGeometry.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `PhaseMass.lean` | 10 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `Phase.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `PhaseBinding.lean` | 16 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `PhaseGeometry.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `PhaseMass.lean` | 18 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `PhaseReal.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `PhaseRelations.lean` | 18 | 1 | strenge Replay-Quelle 1 |
-| `PhaseStress.lean` | 14 | 1 | strenge Replay-Quelle 1 |
-| `PhysicalLimits.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `PhaseRelations.lean` | 26 | 1 | strenge Replay-Quelle 1 |
+| `PhaseStress.lean` | 22 | 1 | strenge Replay-Quelle 1 |
+| `PhysicalLimits.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `PieriCone.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Place.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PlaceSpace.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2699,9 +2596,10 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `PolynomialVectors.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PositionGroup.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Positions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Positive.lean` | 3 | 1 | strenge Replay-Quelle 1 |
+| `Positive.lean` | 9 | 1 | strenge Replay-Quelle 1 |
 | `PositiveType.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `PrimeCompensator.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `PrimeCoefficient.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `PrimeCompensator.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `PrimeDecomposition.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PrimeDegreeTransfer.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PrimeError.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2709,7 +2607,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `PrimeNumberTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PrimePhase.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `PrimePhaseContract.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `PrimePowerRenewal.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `PrimePowerRenewal.lean` | 12 | 1 | strenge Replay-Quelle 1 |
 | `PrimeSamplingArithmetic.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `PrimeSums.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PrimeTorus.lean` | 3 | 1 | NICHT IM REPO 1 |
@@ -2718,12 +2616,12 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `PrimitivePeriods.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PrincipalIdeles.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PrintAxioms.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Probe.lean` | 27 | 2 | NICHT IM REPO 1, Vorlage einer korrigierten Quelle 1 |
+| `Probe.lean` | 47 | 3 | NICHT IM REPO 1, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `ProcyclicImage.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProductsAndTransport.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProductsSpan.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProfileConsumerLimit.lean` | 3 | 2 | NICHT IM REPO 2 |
-| `ProfileOrigin.lean` | 6 | 1 | strenge Replay-Quelle 1 |
+| `ProfileOrigin.lean` | 12 | 1 | strenge Replay-Quelle 1 |
 | `ProfiniteCharacters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProfiniteGalois.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Project.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -2733,7 +2631,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ProjectiveNonvanishing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProjectivePointClass.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProjectiveSpace.lean` | 3 | 3 | im Repo, aber keine Replay-Quelle 3 |
-| `Proof.lean` | 29 | 4 | NICHT IM REPO 3, strenge Replay-Quelle 1 |
+| `Proof.lean` | 37 | 4 | NICHT IM REPO 3, strenge Replay-Quelle 1 |
 | `ProperAtlas.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProperBaseChange.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ProperFunctors.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2743,7 +2641,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `PsiDecay.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PsiKTypes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `PsiSmooth.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `QNMFluxOrientation.lean` | 12 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `QNMFluxOrientation.lean` | 30 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
 | `QuadField.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `QuadFieldSplitting.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `QuadraticRelation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2755,9 +2653,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `QuadricPlancherel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `QuadricVolumes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RHAnalyticCounterexamples.lean` | 5 | 1 | NICHT IM REPO 1 |
-| `RHContradictionCore.lean` | 22 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `RHContradictionCore.lean` | 30 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `RHGreenOrientationAudit.lean` | 6 | 1 | NICHT IM REPO 1 |
-| `RHHalfLineGluing.lean` | 23 | 1 | strenge Replay-Quelle 1 |
+| `RHHalfLineGluing.lean` | 31 | 1 | strenge Replay-Quelle 1 |
 | `RHKernelNormalizationInvariance.lean` | 2 | 2 | NICHT IM REPO 2 |
 | `RHOriginTraceExact.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `RHOriginTraceRealImag.lean` | 1 | 1 | NICHT IM REPO 1 |
@@ -2768,21 +2666,21 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RHUniformBetaControl.DRAFT.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `RHUniformBetaControl.lean` | 9 | 1 | NICHT IM REPO 1 |
 | `RHVolterraTailEstimates.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `RHXiSeam.lean` | 22 | 1 | strenge Replay-Quelle 1 |
-| `RadialCoverCertificate.lean` | 5 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `RHXiSeam.lean` | 30 | 1 | strenge Replay-Quelle 1 |
+| `RadialCoverCertificate.lean` | 11 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `RadialGrid.lean` | 5 | 2 | NICHT IM REPO 2 |
-| `RadialP0.lean` | 26 | 12 | Vorlage einer korrigierten Quelle 11, strenge Replay-Quelle 1 |
-| `RadialSchrodingerTransform.lean` | 3 | 1 | strenge Replay-Quelle 1 |
+| `RadialP0.lean` | 116 | 15 | Vorlage einer korrigierten Quelle 11, strenge Replay-Quelle 4 |
+| `RadialSchrodingerTransform.lean` | 11 | 1 | strenge Replay-Quelle 1 |
 | `RadiusLemma.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RallisFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RallisSeries.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RankOneDenominator.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RapidSections.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RapidityChart.lean` | 44 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `RapidityChart.lean` | 52 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `RatModInt.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RationalPoints.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `RationalRep.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RayleighCoverBounds.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `RayleighCoverBounds.lean` | 14 | 1 | strenge Replay-Quelle 1 |
 | `RayleighDirection.lean` | 5 | 2 | NICHT IM REPO 2 |
 | `RealAndFinitePoints.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RealBandLimits.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2800,29 +2698,30 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RecTExistsPartial.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `ReciprocityComponentBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReciprocityLaw.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RecursiveOperatorClosure.lean` | 3 | 1 | strenge Replay-Quelle 1 |
+| `Rectangle.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `RecursiveOperatorClosure.lean` | 9 | 1 | strenge Replay-Quelle 1 |
 | `RedSkeleton.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ReducedClosure.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReducedGroups.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReducedPoints.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReduciblePolynomials.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReductionModP.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ReferenceQuantumWalk.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `ReferenceQuantumWalk.lean` | 12 | 1 | strenge Replay-Quelle 1 |
 | `Reflection.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `RegularArealCenterNoGo.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `RegularArealCenterNoGo.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `RegularParameters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RegularRepL2.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Regularity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RegularityFrobenius.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RegularityGlue.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `RejectOracle.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RejectSorry.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `RegularityGlue.lean` | 12 | 1 | strenge Replay-Quelle 1 |
+| `RejectOracle.lean` | 7 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `RejectSorry.lean` | 7 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Relations.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `RelationsModL.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RelativeChains.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `RelativeContract.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `RelativePhase.lean` | 88 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `ReleaseAuthorizationSoundness.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `RelativePhase.lean` | 96 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `ReleaseAuthorizationSoundness.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `RemovingPlanes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RendererDiscrepancy.lean` | 3 | 1 | NICHT IM REPO 1 |
 | `RepresentationDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2830,13 +2729,14 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ReproducingFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ReproducingKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Reproduction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ResearchClaimRegistry.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `ResearchClaimRegistry.lean` | 12 | 1 | strenge Replay-Quelle 1 |
+| `ResidualFactor.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `ResidualIrreducibility.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ResidueClasses.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ResidueSums.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Resolution.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RestrictionLemma.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RhReduction.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `RhReduction.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `RhReductionCopy.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `RibetCramer.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RibetElement.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2844,17 +2744,17 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RibetLemma.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RibetMatrices.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RibetMethod.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RichardsonErrorBound.lean` | 10 | 3 | Vorlage einer korrigierten Quelle 2, strenge Replay-Quelle 1 |
-| `RiemannChallenge.lean` | 28 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
-| `RiemannChallengeAdapter.lean` | 26 | 1 | strenge Replay-Quelle 1 |
+| `RichardsonErrorBound.lean` | 34 | 3 | Vorlage einer korrigierten Quelle 2, strenge Replay-Quelle 1 |
+| `RiemannChallenge.lean` | 36 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `RiemannChallengeAdapter.lean` | 34 | 1 | strenge Replay-Quelle 1 |
 | `RiemannFormAdelic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RiemannReduction.lean` | 138 | 1 | strenge Replay-Quelle 1 |
+| `RiemannReduction.lean` | 146 | 1 | strenge Replay-Quelle 1 |
 | `RiemannRelation.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `RiemannSchur.lean` | 136 | 1 | NICHT IM REPO 1 |
-| `RiemannXiKernel.lean` | 21 | 1 | strenge Replay-Quelle 1 |
+| `RiemannXiKernel.lean` | 29 | 1 | strenge Replay-Quelle 1 |
 | `RightDerivatives.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `RigidFibres.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `RindlerFrequencyCounterexample.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `RindlerFrequencyCounterexample.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `RingActions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RootBracketSoundness.lean` | 3 | 2 | NICHT IM REPO 2 |
 | `RootLemma.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
@@ -2871,72 +2771,93 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `RowsExist.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RowsFromEigensystems.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `RowsReached.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SSZAnalyticTargets.lean` | 117 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZAngularMoments.lean` | 86 | 1 | strenge Replay-Quelle 1 |
-| `SSZCanonicalModel.lean` | 8 | 1 | strenge Replay-Quelle 1 |
-| `SSZCanonicalRegularity.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `SSZClosureLogic.lean` | 104 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZCounterexamples.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `SSZCriticalEndpoint.lean` | 86 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `S7_lipschitz.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_M1Faltung.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_M1Grund.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_M1Skalierung.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_M1T02.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_M1Vergleich.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_SSZAnalyticTargets.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_SSZClosureLogic.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_SSZCriticalEndpoint.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_SSZEnergyBridges.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_SSZQuarticGlobal.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM-Korrektur__korrektur_SSZQuarticPlateau.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM__SSZAnalyticTargets.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM__SSZMatterEnergy.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM__SSZPotential.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM__SSZRegularization.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZ-GM__SSZVariationalLogic.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `SSZAnalyticTargets.lean` | 133 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
+| `SSZAngularMoments.lean` | 94 | 1 | strenge Replay-Quelle 1 |
+| `SSZCanonicalModel.lean` | 16 | 1 | strenge Replay-Quelle 1 |
+| `SSZCanonicalRegularity.lean` | 12 | 1 | strenge Replay-Quelle 1 |
+| `SSZClosureLogic.lean` | 120 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
+| `SSZCounterexamples.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `SSZCriticalEndpoint.lean` | 102 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
 | `SSZDiamondBackreaction.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `SSZDiamondFeedback.lean` | 54 | 1 | strenge Replay-Quelle 1 |
-| `SSZDirectedGeometry.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZDiscreteNoGo.lean` | 114 | 1 | strenge Replay-Quelle 1 |
-| `SSZEnergyBridges.lean` | 108 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZExactClosureGate.lean` | 101 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZFull.lean` | 114 | 1 | strenge Replay-Quelle 1 |
-| `SSZGravityIdentities.lean` | 114 | 1 | strenge Replay-Quelle 1 |
-| `SSZInverseSagnac.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZKineticPos.lean` | 39 | 4 | strenge Replay-Quelle 4 |
-| `SSZMatterEnergy.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZMetricReconstruction.lean` | 68 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZMultiFieldSpectral.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `SSZNonlinearDecoupling.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZOrientationAverage.lean` | 80 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZP0CircularOrbits.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `SSZP0ExactIsotropic.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `SSZPaperAll.lean` | 114 | 13 | NICHT IM REPO 2, strenge Replay-Quelle 11 |
-| `SSZPotential.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZProfileComparison.lean` | 6 | 1 | strenge Replay-Quelle 1 |
+| `SSZDiamondFeedback.lean` | 62 | 1 | strenge Replay-Quelle 1 |
+| `SSZDirectedGeometry.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZDiscreteNoGo.lean` | 122 | 1 | strenge Replay-Quelle 1 |
+| `SSZEnergyBridges.lean` | 124 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
+| `SSZExactClosureGate.lean` | 109 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `SSZFull.lean` | 122 | 1 | strenge Replay-Quelle 1 |
+| `SSZGravityIdentities.lean` | 122 | 1 | strenge Replay-Quelle 1 |
+| `SSZInverseSagnac.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZKineticPos.lean` | 71 | 4 | strenge Replay-Quelle 4 |
+| `SSZMatterEnergy.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZMetricReconstruction.lean` | 76 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZMultiFieldSpectral.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `SSZNonlinearDecoupling.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZOrientationAverage.lean` | 88 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZP0CircularOrbits.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `SSZP0ExactIsotropic.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `SSZPaperAll.lean` | 202 | 13 | NICHT IM REPO 2, strenge Replay-Quelle 11 |
+| `SSZPlateauGate.lean` | 6 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `SSZPotential.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZProfileComparison.lean` | 12 | 1 | strenge Replay-Quelle 1 |
 | `SSZProfileDisambiguation.DRAFT.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZProfileDisambiguation.lean` | 8 | 3 | Vorlage einer korrigierten Quelle 3 |
-| `SSZQuarticGlobal.lean` | 98 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZQuarticPlateau.lean` | 92 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZRegularization.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZRotationDynamics.lean` | 74 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZSegmentationCore.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZSegmentationMeasure.lean` | 3 | 1 | strenge Replay-Quelle 1 |
-| `SSZTensorNewtonV12.lean` | 49 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZTraversalDensity.lean` | 62 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZVariationalLogic.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SSZWalkDynamics.lean` | 114 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `SSZProfileDisambiguation.lean` | 44 | 5 | Vorlage einer korrigierten Quelle 3, strenge Replay-Quelle 2 |
+| `SSZQuarticGlobal.lean` | 114 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
+| `SSZQuarticPlateau.lean` | 108 | 3 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 2 |
+| `SSZRegularization.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZRotationDynamics.lean` | 82 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZSegmentationCore.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZSegmentationMeasure.lean` | 9 | 1 | strenge Replay-Quelle 1 |
+| `SSZTensorNewtonV12.lean` | 57 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZTraversalDensity.lean` | 70 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZVariationalLogic.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SSZWalkDynamics.lean` | 122 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `SUnitsAndClassNumber.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SafeMoves.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Sagnac.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `SagnacFormal.lean` | 33 | 4 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
-| `Sagnac_Emitter_Receiver_Kinematics.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `Sagnac.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `SagnacFactorization.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `SagnacFormal.lean` | 71 | 5 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 4 |
+| `Sagnac_Emitter_Receiver_Kinematics.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `Sandwich.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Scale.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SchurBound.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `SchurContinuous.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SchurContract.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `SchurHminus.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `SchurHminus.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `SchurMatrix.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `SchurMinusFull.lean` | 31 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `SchurMinusFull.lean` | 39 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
 | `SchurNorm.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SchurOrbit.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SchurOrthogonality.lean` | 3 | 3 | im Repo, aber keine Replay-Quelle 3 |
 | `SchurTest.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `SchwartzBruhat.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ScientificVerdictSeparation.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `ScientificVerdictSeparation.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `SecondOrderCone.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `SectionLifts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SectorBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SeedRepresentation.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Seesaw.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SeesawIdentity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SeesawTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SegmentationControls.lean` | 3 | 1 | strenge Replay-Quelle 1 |
-| `SegmentedEnergyExact.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `SegmentationControls.lean` | 9 | 1 | strenge Replay-Quelle 1 |
+| `SegmentationInertia.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `SegmentedEnergyExact.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `SelmerBasic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SelmerData.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SelmerDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -2996,8 +2917,40 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SmoothnessCriterion.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `SobolevBound.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SobolevCell.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `Sonde1.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `Sonde2.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `Sonde3.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `Sonde4.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM10.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM11.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM12.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM13.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM14.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM15.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM16.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM17.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM18.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM19.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM20.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM21.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM22.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM23.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM24.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM25.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM26.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM27.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM28.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM29.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM30.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM31.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM32.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM33.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM6.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM7.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM8.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `SondeM9.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `SortedExponents.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `SourceArtifactBinding.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `SourceArtifactBinding.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `SourceCompare.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `SourceContract.lean` | 6 | 1 | NICHT IM REPO 1 |
 | `SpaceBasic.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3009,7 +2962,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SparseThetaSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SparseThickLetters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Specialisation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SpectralDiagnostics.lean` | 29 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `SpectralDiagnostics.lean` | 55 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `Speed.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SphereFibreIntegral.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SphereFibres.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3017,7 +2970,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SphericalChainLemma.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SphericalExponents.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SphericalHecke.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SpiralRelativity.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `SpiralRelativity.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `SplitCase.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SplitHecke.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SplitPlaceCount.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3030,11 +2983,12 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SquareIntegrability.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SquareLaw.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `SquareLawFourier.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `SszFinal.lean` | 34 | 3 | strenge Replay-Quelle 3 |
-| `SszFinal2.lean` | 34 | 3 | strenge Replay-Quelle 3 |
-| `SszItem9Unterbestimmung.lean` | 30 | 4 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
-| `SszP0Isotropic.lean` | 34 | 3 | strenge Replay-Quelle 3 |
-| `SszP0Metrics.lean` | 34 | 3 | strenge Replay-Quelle 3 |
+| `SquarefreeSupport.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `SszFinal.lean` | 66 | 3 | strenge Replay-Quelle 3 |
+| `SszFinal2.lean` | 60 | 3 | strenge Replay-Quelle 3 |
+| `SszItem9Unterbestimmung.lean` | 74 | 5 | NICHT IM REPO 1, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
+| `SszP0Isotropic.lean` | 66 | 3 | strenge Replay-Quelle 3 |
+| `SszP0Metrics.lean` | 66 | 3 | strenge Replay-Quelle 3 |
 | `StableCells.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `StableLattice.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `StableSpaces.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3068,7 +3022,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `SumOverUnits.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Supervisor.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `SylowReduction.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `Sylvester3x3.lean` | 41 | 7 | NICHT IM REPO 3, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
+| `Sylvester3x3.lean` | 91 | 7 | NICHT IM REPO 3, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 3 |
+| `T07.lean` | 4 | 2 | NICHT IM REPO 2 |
+| `T09.lean` | 4 | 2 | NICHT IM REPO 2 |
 | `TFourBetaDiscriminant.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `TailBounds.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TameActions.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3117,7 +3073,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ThetaDecayWindow.lean` | 100 | 1 | NICHT IM REPO 1 |
 | `ThetaDictionary.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaDimension.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ThetaEndpoints.lean` | 118 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `ThetaEndpoints.lean` | 126 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `ThetaFamily.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaFamilyRigidity.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaFunctional.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3125,7 +3081,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ThetaIntegralLaws.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaIntegrals.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaInvariance.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ThetaJacobiInversion.lean` | 122 | 1 | strenge Replay-Quelle 1 |
+| `ThetaJacobiInversion.lean` | 130 | 1 | strenge Replay-Quelle 1 |
 | `ThetaJets.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaKernelDefs.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3133,24 +3089,24 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ThetaLift.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `ThetaLiftConvergence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaLiftGauge.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ThetaMellinBand.lean` | 56 | 1 | strenge Replay-Quelle 1 |
-| `ThetaMellinConvergence.lean` | 114 | 1 | strenge Replay-Quelle 1 |
-| `ThetaMellinExchange.lean` | 126 | 1 | strenge Replay-Quelle 1 |
-| `ThetaMellinExplicitBand.lean` | 48 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
-| `ThetaMellinHeight.lean` | 72 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
-| `ThetaMellinRealAxis.lean` | 66 | 1 | strenge Replay-Quelle 1 |
-| `ThetaMellinReduction.lean` | 78 | 1 | strenge Replay-Quelle 1 |
-| `ThetaMellinXi.lean` | 112 | 1 | strenge Replay-Quelle 1 |
-| `ThetaModeMellin.lean` | 136 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `ThetaMellinBand.lean` | 64 | 1 | strenge Replay-Quelle 1 |
+| `ThetaMellinConvergence.lean` | 122 | 1 | strenge Replay-Quelle 1 |
+| `ThetaMellinExchange.lean` | 134 | 1 | strenge Replay-Quelle 1 |
+| `ThetaMellinExplicitBand.lean` | 56 | 3 | NICHT IM REPO 2, strenge Replay-Quelle 1 |
+| `ThetaMellinHeight.lean` | 80 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `ThetaMellinRealAxis.lean` | 74 | 1 | strenge Replay-Quelle 1 |
+| `ThetaMellinReduction.lean` | 86 | 1 | strenge Replay-Quelle 1 |
+| `ThetaMellinXi.lean` | 120 | 1 | strenge Replay-Quelle 1 |
+| `ThetaModeMellin.lean` | 144 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `ThetaOrthogonality.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaProducts.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `ThetaSections.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ThetaSeriesDifferentiation.lean` | 120 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
-| `ThetaSeriesMellin.lean` | 130 | 1 | strenge Replay-Quelle 1 |
+| `ThetaSeriesDifferentiation.lean` | 128 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `ThetaSeriesMellin.lean` | 138 | 1 | strenge Replay-Quelle 1 |
 | `ThetaStructure.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThetaTorus.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `ThetaXiContinuation.lean` | 124 | 1 | strenge Replay-Quelle 1 |
-| `ThetaZetaMellin.lean` | 128 | 1 | strenge Replay-Quelle 1 |
+| `ThetaXiContinuation.lean` | 132 | 1 | strenge Replay-Quelle 1 |
+| `ThetaZetaMellin.lean` | 136 | 1 | strenge Replay-Quelle 1 |
 | `ThickSpacing.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThinClasses.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ThreeExchanges.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3164,6 +3120,9 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `TopCorrelation.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TopFloor.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `Topology.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `TorKontrolle_Falsch_Geschwaecht.lean` | 6 | 1 | NICHT IM REPO 1 |
+| `TorKontrolle_Falsch_Praemisse.lean` | 6 | 1 | NICHT IM REPO 1 |
+| `TorKontrolle_Gueltig_Spielzeug.lean` | 6 | 1 | strenge Replay-Quelle 1 |
 | `ToricTower.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TorsionSizes.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TorsionTheories.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3175,15 +3134,17 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `TotalMass.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TowerExistence.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TraceComparison.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
-| `TraceCriterion.lean` | 15 | 1 | strenge Replay-Quelle 1 |
+| `TraceCriterion.lean` | 23 | 1 | strenge Replay-Quelle 1 |
 | `TraceFormula.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TraceLimit.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TraceRelations.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TrackF-Befund01.zip!Margin.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `Traversal.lean` | 90 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `TraversalKernel.lean` | 8 | 1 | strenge Replay-Quelle 1 |
-| `TraversalKernelV1.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `TraversalRecurrenceScope.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `Transport.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `Traversal.lean` | 98 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `TraversalClock.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `TraversalKernel.lean` | 14 | 1 | strenge Replay-Quelle 1 |
+| `TraversalKernelV1.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `TraversalRecurrenceScope.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `TriangleArrows.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TriangleLevelExponent.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TriangleLifts.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3200,6 +3161,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `TwistedValueHeights.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TwistingData.lean` | 2 | 2 | im Repo, aber keine Replay-Quelle 2 |
 | `TwistingTheorem.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `TwoComponentTransfer.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `TwoEdges.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TwoEdgesOnePair.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `TwoFactorSetup.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3229,6 +3191,7 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `UnramifiedPeriods.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Untied.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `UpsilonValues.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `V01_Grundlagen.lean` | 4 | 2 | NICHT IM REPO 2 |
 | `VDescent.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `VacuumCoefficients.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `VacuumProjections.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
@@ -3241,18 +3204,19 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ValueFamilies.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `ValuedMatrix.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `VanishingDescends.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `VaughanIdentity.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `VectorKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `VerificationTrustBoundary.lean` | 2 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `VerificationTrustBoundary.lean` | 8 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
 | `VirtualCharacters.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `VolterraBoundaryUniqueness.lean` | 12 | 1 | NICHT IM REPO 1 |
 | `VolterraBridge.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `VolterraCore.lean` | 58 | 4 | NICHT IM REPO 3, strenge Replay-Quelle 1 |
+| `VolterraCore.lean` | 74 | 4 | NICHT IM REPO 3, strenge Replay-Quelle 1 |
 | `VolterraCoreCopy.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `VolterraOde.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `VolterraScopeControl.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `VolterraSourceControl.failed.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `VolterraSourceControl.lean` | 6 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
-| `VolterraSourceMatching.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `VolterraSourceControl.lean` | 12 | 2 | NICHT IM REPO 1, strenge Replay-Quelle 1 |
+| `VolterraSourceMatching.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `VolumeKernel.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `Voronoi.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
 | `WarningAsError.lean` | 2 | 1 | NICHT IM REPO 1 |
@@ -3296,42 +3260,79 @@ Die Einzelmitglieder dieser Archive stehen nur im Vollauszug (`--voll`). `refere
 | `ZetaRectangleSymmetry.lean` | 9 | 1 | NICHT IM REPO 1 |
 | `ZetaTrivial.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `ZpowSum.lean` | 1 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `a0_s5_b_nicht_kovariant.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `a0_s5_b_nicht_kovariant.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `anthropic-paper-index.lean` | 4 | 1 | NICHT IM REPO 1 |
 | `anthropic-solution.lean` | 4 | 1 | NICHT IM REPO 1 |
 | `apex-probe.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `api-probe.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `axiom_check.lean` | 13 | 3 | NICHT IM REPO 1, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
-| `axiom_check_nogo.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `axiom_check.lean` | 25 | 3 | NICHT IM REPO 1, Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `axiom_check_nogo.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `axiom_check_repro.lean` | 5 | 1 | NICHT IM REPO 1 |
-| `chain_v1.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `chain_v2.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `chain_v1.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `chain_v2.lean` | 10 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `check_axioms.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `consumer_freeze_green.lean` | 3 | 1 | NICHT IM REPO 1 |
-| `dn_closure.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `cut_c1.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `dn_closure.lean` | 10 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `energy_conservation_1d.lean` | 2 | 1 | strenge Replay-Quelle 1 |
 | `export-audit.lean` | 2 | 1 | NICHT IM REPO 1 |
 | `first.lean` | 2 | 2 | NICHT IM REPO 2 |
 | `gaussian_counterexample_v0_draft.lean` | 1 | 1 | NICHT IM REPO 1 |
 | `gaussian_counterexample_v1.lean` | 1 | 1 | NICHT IM REPO 1 |
-| `kink_nullmode.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `negative_control_v1.lean` | 2 | 1 | im Repo, aber keine Replay-Quelle 1 |
-| `nogo_axiom_check.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `nogo_rank1.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `nogo_stack.lean` | 4 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `holder_a.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kern_p1.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kern_p1b.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kern_p2.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kette_p1.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kette_p2.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kette_p3.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kette_p4.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kette_p5.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `kink_nullmode.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `korrektur.M1Faltung.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Grund.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Kern.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Kette.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Moll.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Morrey.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1MorreyMixed.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Potential.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Skalierung.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1T02.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1T06.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `korrektur.M1Vergleich.lean` | 4 | 1 | NICHT IM REPO 1 |
+| `korrektur.SSZAnalyticTargets.lean` | 10 | 1 | NICHT IM REPO 1 |
+| `korrektur.SSZClosureLogic.lean` | 6 | 1 | NICHT IM REPO 1 |
+| `korrektur.SSZCriticalEndpoint.lean` | 6 | 1 | NICHT IM REPO 1 |
+| `korrektur.SSZEnergyBridges.lean` | 10 | 1 | NICHT IM REPO 1 |
+| `korrektur.SSZQuarticGlobal.lean` | 6 | 1 | NICHT IM REPO 1 |
+| `korrektur.SSZQuarticPlateau.lean` | 6 | 1 | NICHT IM REPO 1 |
+| `moll_jensen_block.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `moll_lip_block.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `moll_s3_block.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `moll_s4_block.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `moll_s4a_block.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `moll_shift_block.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `negative_control_v1.lean` | 8 | 1 | im Repo, aber keine Replay-Quelle 1 |
+| `nogo_axiom_check.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `nogo_rank1.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `nogo_stack.lean` | 10 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 | `openai-final.lean` | 4 | 1 | NICHT IM REPO 1 |
 | `openai-statement.lean` | 4 | 1 | NICHT IM REPO 1 |
-| `ppn_beta_extraction.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `probe1.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `probe2.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `probe3.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
-| `probe4.lean` | 2 | 1 | strenge Replay-Quelle 1 |
-| `probe_api_20261025.lean` | 2 | 1 | strenge Replay-Quelle 1 |
+| `potential_p1.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `potential_p2.lean` | 2 | 1 | NICHT IM REPO 1 |
+| `ppn_beta_extraction.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `probe1.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `probe2.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `probe3.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
+| `probe4.lean` | 8 | 1 | strenge Replay-Quelle 1 |
+| `probe_api_20261025.lean` | 8 | 1 | strenge Replay-Quelle 1 |
 | `probe_mul.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `rank2_axiom_check.lean` | 4 | 1 | strenge Replay-Quelle 1 |
-| `rank2_main.lean` | 4 | 1 | strenge Replay-Quelle 1 |
+| `rank2_axiom_check.lean` | 10 | 1 | strenge Replay-Quelle 1 |
+| `rank2_main.lean` | 10 | 1 | strenge Replay-Quelle 1 |
 | `second.lean` | 2 | 2 | NICHT IM REPO 2 |
+| `sonde_w08.lean` | 4 | 2 | NICHT IM REPO 2 |
 | `strict-seam-negative.lean` | 2 | 1 | NICHT IM REPO 1 |
-| `t14_underdetermination.lean` | 2 | 1 | Vorlage einer korrigierten Quelle 1 |
+| `t14_underdetermination.lean` | 8 | 2 | Vorlage einer korrigierten Quelle 1, strenge Replay-Quelle 1 |
 
 Pfade, Hashes und Ablageorte jeder Fassung stehen in der Maschinenfassung unter `lean_fassungen` und `dateien`.

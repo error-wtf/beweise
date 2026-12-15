@@ -43,6 +43,44 @@ theorem RH.VaughanKernelMellin.mellin_vaughanK_eq_zeta_mul_mellin_W (W : Real �
     (HMul.hMul (riemannZeta (HAdd.hAdd (OfNat.ofNat 1) s)) (RH.VaughanKernelMellin.mellinTransform W s)) :=
   _
 
+theorem RH.VaughanKernelMellin.mellin_vaughanW_eq_s_mul_s_add_one (φ : Real → Complex) :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a b → ContDiff Real (OfNat.ofNat 2) φ → Eq (φ a) (OfNat.ofNat 0) → Eq (φ b)
+      (OfNat.ofNat 0) →
+  Eq (deriv φ a) (OfNat.ofNat 0) → Eq (deriv φ b) (OfNat.ofNat 0) → (forall (y : Real),
+    Not (Membership.mem (Set.Icc a b) y) → And (Eq (φ y) (OfNat.ofNat 0))
+      (Eq (iteratedDeriv (OfNat.ofNat 2) φ y) (OfNat.ofNat 0))) →
+  (forall (s : Complex),
+  Eq (RH.VaughanKernelMellin.mellinTransform (RH.VaughanKernelMellin.vaughanW φ) s)
+    (HMul.hMul (HMul.hMul s (HAdd.hAdd s (OfNat.ofNat 1))) (RH.VaughanKernelMellin.mellinTransform φ s))) :=
+  _
+
+theorem RH.VaughanKernelMellin.vaughanK_mellin_tendsto_zero (φ : Real → Complex) :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a b → ContDiff Real (OfNat.ofNat 2) φ → Eq (φ a) (OfNat.ofNat 0) → Eq (φ b)
+      (OfNat.ofNat 0) →
+  Eq (deriv φ a) (OfNat.ofNat 0) → Eq (deriv φ b) (OfNat.ofNat 0) → (forall (y : Real),
+    Not (Membership.mem (Set.Icc a b) y) → And (Eq (φ y) (OfNat.ofNat 0))
+      (Eq (iteratedDeriv (OfNat.ofNat 2) φ y) (OfNat.ofNat 0))) →
+  Filter.Tendsto
+    (fun (s : Complex) =>
+    HMul.hMul (riemannZeta (HAdd.hAdd (OfNat.ofNat 1) s))
+      (RH.VaughanKernelMellin.mellinTransform (RH.VaughanKernelMellin.vaughanW φ) s))
+    (nhdsWithin (OfNat.ofNat 0) (Compl.compl (Singleton.singleton (OfNat.ofNat 0))))
+    (nhds (RH.VaughanKernelMellin.mellinTransform φ (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.VaughanKernelMellin.vaughanK_mellin_tendsto_zero._simp_1_1.{u_4} :
+  forall {M : Type u_4} [inst._@.Mathlib.Algebra.Group.Basic.2250775089._hygCtx._hyg.6 : AddMonoid M]
+    [inst._@.Mathlib.Algebra.Group.Basic.2250775089._hygCtx._hyg.9 : IsLeftCancelAdd M] {a b : M},
+  Eq (Eq (HAdd.hAdd a b) a) (Eq b (OfNat.ofNat 0)) :=
+  _
+
+theorem RH.VaughanKernelMellin.vaughanW.eq_1 (φ : Real → Complex) (y : Real) :
+  Eq (RH.VaughanKernelMellin.vaughanW φ y)
+    (HMul.hMul (HPow.hPow (Complex.ofReal y) (OfNat.ofNat 2)) (iteratedDeriv (OfNat.ofNat 2) φ y)) :=
+  _
+
 theorem RH.VaughanKernelMellin.vaughanW_zero_moment (φ : Real → Complex) :
   forall {a b : Real},
   LT.lt (OfNat.ofNat 0) a → LE.le a b → ContDiff Real (OfNat.ofNat 2) φ → Eq (φ a) (OfNat.ofNat 0) → Eq (φ b)

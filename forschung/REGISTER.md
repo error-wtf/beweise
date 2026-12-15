@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-14T18:44:56Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5643 Theoreme, davon 2941 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5643 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2239 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-15T05:04:24Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5833 Theoreme, davon 3048 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5833 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2292 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
 
-**39 Gruppen, 397 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**39 Gruppen, 409 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -117,6 +117,7 @@ Korrekturen und Ausnahmen:
 
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
+| Forschung | `AdmissibleLogKernelNoGo` | `forschung/riemann/prim-inversion/AdmissibleLogKernelNoGo.lean` | 23 (7) | 23 | 3 | `7f0a2621f67993baae4f19e7cec6fd1204292cdc5e1fa98a2a9ed7945300d31d` |
 | Forschung | `ChebyshevRamp` | `forschung/riemann/prim-inversion/ChebyshevRamp.lean` | 14 (5) | 14 | 3 | `119d01d22fe7bae88f6e788cdb873b5c194920e16d17ed62266aa4e8c012825d` |
 | Forschung | `DirectedCorrelationAndTorus` | `forschung/riemann/prim-inversion/DirectedCorrelationAndTorus.lean` | 63 (21) | 63 | 16 | `410de859bf27350a1ad8e599f09897f83077c3761eb9c614369b522d9280b17f` |
 | Forschung | `EulerTransfer` | `forschung/riemann/prim-inversion/EulerTransfer.lean` | 2 (2) | 2 | 2 | `9d82fb844eeb9a96739cf067763a11e3bfe2d3585743a8658e045cb95158d4ea` |
@@ -137,8 +138,9 @@ Korrekturen und Ausnahmen:
 | Forschung | `SquarefreeSupport` | `forschung/riemann/prim-inversion/SquarefreeSupport.lean` | 15 (5) | 15 | 5 | `46cc27361f0d3d597cf2baa7518f47007d62a2fca1df771ae92f7a58d3e4487b` |
 | Forschung | `TorusMoebiusMellin` | `forschung/riemann/prim-inversion/TorusMoebiusMellin.lean` | 33 (7) | 33 | 5 | `e49f040e4dae4d98115a4972cd61dfe84f1882816596e6c4be6507bfda0cf12d` |
 | Forschung | `Transport` | `forschung/riemann/prim-inversion/Transport.lean` | 2 (1) | 2 | 1 | `fec91aad5bc3edbd8bd5a487538522164f5a52e9efca2231637dc3f565dee7dd` |
+| Forschung | `VaughanFourierInversion` | `forschung/riemann/prim-inversion/VaughanFourierInversion.lean` | 24 (5) | 24 | 5 | `d51c6f2092cff5ade9424c6090a48ec77853d070036fbf2736d04022ffd065c8` |
 | Forschung | `VaughanIdentity` | `forschung/riemann/prim-inversion/VaughanIdentity.lean` | 5 (5) | 5 | 5 | `c985e9af29f486caf1d0eb74cd2048742d649215c7513e623be58f4464e240d9` |
-| Forschung | `VaughanKernelMellin` | `forschung/riemann/prim-inversion/VaughanKernelMellin.lean` | 13 (5) | 13 | 5 | `e6c818536a55f49753e44f8a53e2a4181ab17a7edfb7c85e4f10e352f9337269` |
+| Forschung | `VaughanKernelMellin` | `forschung/riemann/prim-inversion/VaughanKernelMellin.lean` | 17 (7) | 17 | 7 | `a27242d9b81c8d5fb6bf86faa54fdb007f00423235e0ece1764555814007fd4f` |
 
 Korrekturen und Ausnahmen:
 - **Beweis** `Exclusion`: Nur Beweisinternes: aktuelle Lemma-Syntax (`if_pos`/`if_neg` → `ite_eq_left`/`ite_eq_right`, `push_neg` → `push Not`), Referenzen auf unbenutzte Hypothesen, überzählige `simp`-Argumente.
@@ -356,6 +358,8 @@ Korrekturen und Ausnahmen:
 
 | Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
 |---|---|---|---:|---:|---:|---|
+| Forschung | `BindingEnergyAndMonotonicity` | `forschung/ssz/fusion/BindingEnergyAndMonotonicity.lean` | 11 (7) | 11 | 6 | `cb70c155a7c7e7d963487c7fd2e47ee115e67e74d25c9a5c31e031b5d6051203` |
+| Forschung | `GaugeAndQuarticMoment` | `forschung/ssz/fusion/GaugeAndQuarticMoment.lean` | 12 (8) | 12 | 7 | `5081e79486337cd626f284d60e2b8d76631a352b2b240d7a23698d5339a0ff8c` |
 | Forschung | `TetrahedralMomentsAndClocks` | `forschung/ssz/fusion/TetrahedralMomentsAndClocks.lean` | 31 (13) | 31 | 13 | `2e307f6d5639eab39ce4956b721e6c1836b3b890a46d0686978724562e886055` |
 
 ## SSZ-GM – SSZ: Gesamtmanuskript V1-V12 (algebraische und strukturelle Saetze)
@@ -422,6 +426,8 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Aussenmasse` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Aussenmasse.lean` | 1 (1) | 1 | 1 | `fae9a63b18a15084c43296208605c4257c85e9b9d81807422bf50e09c654f915` |
 | Forschung | `korrektur.M1Bindung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Bindung.lean` | 22 (8) | 22 | 8 | `9596441fd8dc2f8e5fb851a3f233496e3713aa241944d2aa45d16854d67c1e99` |
 | Forschung | `korrektur.M1ClarksonL4` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1ClarksonL4.lean` | 11 (7) | 11 | 7 | `91fb30025c4214af1dc571e451713088eab6ba575171134bb82757ae8924baaa` |
+| Forschung | `korrektur.M1CubicFieldCompactness` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CubicFieldCompactness.lean` | 14 (12) | 14 | 9 | `550ed09530e5b929ed32e801e850e4c1d9d2645207d09c1fb9de47e8285695b8` |
+| Forschung | `korrektur.M1CubicWeakChainRule` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CubicWeakChainRule.lean` | 12 (4) | 12 | 2 | `27baf7c747dda530b379c2670e1ad077bdbef9c808b612b8dc74d20cba3705ad` |
 | Forschung | `korrektur.M1Defekt` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Defekt.lean` | 15 (5) | 15 | 5 | `9e6ce0321c79a0b8529dab5c1e81cc465f6ccbb6fb260e77b8cba7a5c07429c5` |
 | Forschung | `korrektur.M1Dichte` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Dichte.lean` | 3 (3) | 3 | 3 | `95ce6ce876712c521a8d6d158e984926b17cab41277f1436d0541b8d484e2010` |
 | Forschung | `korrektur.M1DirekteSchranke` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1DirekteSchranke.lean` | 29 (10) | 29 | 10 | `8761881edcc1631aa2d1f67d1b974531f4f7ee92f472c8654c67d916b5e76900` |
@@ -440,6 +446,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Grenzintegral` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Grenzintegral.lean` | 3 (3) | 3 | 3 | `973cce8574816069441033ce50bb899c4e2667dc0e866bdbbaf986830ab13cc7` |
 | Forschung | `korrektur.M1Grund` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Grund.lean` | 51 (35) | 51 | 30 | `fc5cfd0d3f90733e57db8991c9fad4f1e23adfef159a72758db445f8c5c0de1f` |
 | Forschung | `korrektur.M1H1` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1H1.lean` | 21 (13) | 21 | 13 | `1e4e33642d4f440736a758be61ba467d55af1b5b5d9205f04d8e4ce98b6a2b7a` |
+| Forschung | `korrektur.M1H1Compactness` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1H1Compactness.lean` | 29 (18) | 29 | 3 | `7c394da7c1cdd3a67d550f5c198093ce781257b6400752cd82dabf738aecd6ec` |
 | Forschung | `korrektur.M1Homogen` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Homogen.lean` | 2 (1) | 2 | 1 | `ec4670e3a1b1bb4eed7b04f32c4172bd954468f6d79e85bec3b2209f8b2bf41b` |
 | Forschung | `korrektur.M1Kern` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kern.lean` | 24 (20) | 24 | 20 | `5d0625caa92d3711a062c95159383825f2948384d9073b8bcbbc19868a5b5254` |
 | Forschung | `korrektur.M1Kette` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kette.lean` | 42 (33) | 42 | 33 | `0ea9cb329938a33d6dfb93b727980619a339a61648907f56e879ecc38b74129c` |
@@ -447,6 +454,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Kompaktheit` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kompaktheit.lean` | 11 (4) | 11 | 4 | `842a3a1ee978e08cc57ec4c57a2214dfbc860a5a0e513ddb1c539d9169b1f6d0` |
 | Forschung | `korrektur.M1Kompaktheitsreduktion` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kompaktheitsreduktion.lean` | 4 (4) | 4 | 4 | `42a67957951bb0649ec4de307e1f79daa4df68e5cfd92fa29c380c637ec09212` |
 | Forschung | `korrektur.M1Kugelmittel` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Kugelmittel.lean` | 5 (4) | 5 | 4 | `3d98fe73d8ae69b2e8ae514240f09194b2531701bb4a3ff6df5426e1da49b2a5` |
+| Forschung | `korrektur.M1L2Kompaktheit` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1L2Kompaktheit.lean` | 6 (6) | 6 | 1 | `308cc2a83e3b4d4873d2a7fa9f75ef170730ee65f5647ec8558f9cdac92cddd3` |
 | Forschung | `korrektur.M1Ladungsteilung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ladungsteilung.lean` | 7 (7) | 7 | 7 | `522f341b05a20453c674381a7cce04b502b789bc60da0bc5ff15df19f2160bff` |
 | Forschung | `korrektur.M1LapseClip` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1LapseClip.lean` | 6 (3) | 6 | 3 | `4ffae86828051c2f1de57c4c3e8826c144e85a5e10f404d081efab8cfab6651a` |
 | Forschung | `korrektur.M1LapseKette` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1LapseKette.lean` | 9 (8) | 9 | 8 | `21c0f9ee9ae0b439045d3698b133bf67d504eb1cf30125d18cc14cee48ea1e01` |
@@ -464,6 +472,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Nichtverschwunden` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Nichtverschwunden.lean` | 2 (2) | 2 | 2 | `696b710428010faea964687dbec5a44d75dd5e036dc14b9a19b8920db475880f` |
 | Forschung | `korrektur.M1Niveaumenge` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Niveaumenge.lean` | 3 (3) | 3 | 3 | `6537bd86bf13f409c3f06dacea5bd145dbacffd2032d30080853f69f572f5547` |
 | Forschung | `korrektur.M1Potential` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Potential.lean` | 42 (27) | 42 | 27 | `28a21b43a71930f7d52d35d4279f9d604ad492e67bedd1a58d149f807f7293d5` |
+| Forschung | `korrektur.M1QuarticLSC` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1QuarticLSC.lean` | 9 (7) | 9 | 3 | `d96e1290377ecafed5dc81d4549762681a1a007ae429c9217f7a5fcbe3aa8d92` |
 | Forschung | `korrektur.M1Radialmaske` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Radialmaske.lean` | 24 (11) | 24 | 11 | `4d51b00193e8d2e8a65de4ea30ab1ae3cc7188b01467935174cae8ed42ab88e3` |
 | Forschung | `korrektur.M1Restenergie` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restenergie.lean` | 14 (4) | 14 | 4 | `16778677158e956d424d55eb176b6d8993f998e788e8af73d7ebc1d7073303ba` |
 | Forschung | `korrektur.M1Restmasse` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Restmasse.lean` | 4 (2) | 4 | 2 | `ad1a839164606c76f771cfb533407c023862bc3b3567071401c062f0accd3fa3` |
@@ -476,6 +485,7 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1Ringlokal` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringlokal.lean` | 3 (3) | 3 | 3 | `3a008e1c12a8ec4a3bc86186f9d8bf2dac63d6f787c4da864f8fda6201c5edc6` |
 | Forschung | `korrektur.M1Ringschluss` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringschluss.lean` | 8 (3) | 8 | 3 | `fdfddc46fa28c21eaeaefacba691213aa8219dea9da3214ca50ff94ffdedb8f6` |
 | Forschung | `korrektur.M1Ringwahl` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Ringwahl.lean` | 3 (1) | 3 | 1 | `ebfc840505ef000cae2067f132361e133866347590edf169f9242269e3376974` |
+| Forschung | `korrektur.M1SafeFieldL6` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SafeFieldL6.lean` | 4 (4) | 4 | 4 | `050ccfb15a9b279cfca626cc0fee0f8ba6d5fd32ddf91b1181e047aa6afece4d` |
 | Forschung | `korrektur.M1Schnittkosten` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Schnittkosten.lean` | 10 (4) | 10 | 4 | `5a2af9f918f2e7b654bfa60d83b0cc3e8b67a438a63bd160bfa1bd7fcacf3e39` |
 | Forschung | `korrektur.M1SchwachVerschiebung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SchwachVerschiebung.lean` | 9 (9) | 9 | 9 | `2c62da2ceff0680c9dd66351008dacceb435836d08f0f3910fed0e24be629137` |
 | Forschung | `korrektur.M1SchwacheKompaktheit` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1SchwacheKompaktheit.lean` | 4 (4) | 4 | 4 | `99c50eff6966486cfb8198e067f5cb5ccdf3764bc6de0a90fbf4a76462db83dd` |
@@ -485,11 +495,13 @@ Korrekturen und Ausnahmen:
 | Forschung | `korrektur.M1T02` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T02.lean` | 48 (17) | 48 | 17 | `2be5c831342f7ff8ee1229cee4f09cb0094c869ca02df8cce44d71a69ec5a84a` |
 | Forschung | `korrektur.M1T06` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T06.lean` | 5 (3) | 5 | 3 | `7b85279ecff1a70c161231d7d904196c6b2104e3bf355b8e5769c0502ae7026b` |
 | Forschung | `korrektur.M1T06Schranke` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T06Schranke.lean` | 12 (5) | 12 | 5 | `63ad9bc926668b35d1d75ade324bb5a376ecf4ae04128d3e00d3ace7d8603222` |
-| Forschung | `korrektur.M1TranslierteSchranken` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1TranslierteSchranken.lean` | 21 (14) | 21 | 3 | `a6145738b2cb81bff3af6a575369e1c592c927b61de90b4c315839e06bc5affb` |
+| Forschung | `korrektur.M1T08Closure` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T08Closure.lean` | 32 (18) | 32 | 3 | `5183b8cead1b619e5cc973fa2203bb816fe0c9c0ad572a4c87853a20322555fe` |
+| Forschung | `korrektur.M1TranslierteSchranken` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1TranslierteSchranken.lean` | 23 (15) | 23 | 4 | `10760ff534ac961edd77e83ac577e88fde9775dd40870f7234382601fb84a9c7` |
 | Forschung | `korrektur.M1Trennung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Trennung.lean` | 4 (3) | 4 | 3 | `e707b403281b581c0a0d18ca5ec2759d66fffa2049cc2693086952ea2823e15c` |
 | Forschung | `korrektur.M1Vergleich` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Vergleich.lean` | 7 (5) | 7 | 4 | `05af0c0c7235597df19346dc250855018d7749846f192c512c69d3b8a602d0cc` |
 | Forschung | `korrektur.M1Verschiebung` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Verschiebung.lean` | 6 (6) | 6 | 6 | `0cd1dea1c2aca45072a97035bfdd22a7dfd414ae1fe22b3a44a99a196bea12e8` |
 | Forschung | `korrektur.M1Viertelokal` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Viertelokal.lean` | 4 (4) | 4 | 4 | `6f1800f3438756b154993a0993d0a11f88e7cf70ca8f8026c028a24c95231310` |
+| Forschung | `korrektur.M1WeightedGradientClosure` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1WeightedGradientClosure.lean` | 8 (8) | 8 | 4 | `e1c684ccdc398b589a32d9b907847ec7e8d705000e6c61103674f4c9ab0ba8dc` |
 | Forschung | `korrektur.M1Zulaessigkeit` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1Zulaessigkeit.lean` | 6 (4) | 6 | 4 | `6ede13c114443670090da8c0e74e2c7c02320dbbf710b1f3837414b973688bb9` |
 | Forschung | `korrektur.SSZAnalyticTargets` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZAnalyticTargets.lean` | 28 (0) | 28 | 0 | `93b7d12b0e890d260956b9697740281c77efb5d78950ffe72a9e8c165059cb05` |
 | Forschung | `korrektur.SSZClosureLogic` | `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/SSZClosureLogic.lean` | 19 (10) | 19 | 10 | `1ae85b84266c0642d1154150812a8d2bf3cdde0f2f45aec727c9ac334d978b6e` |

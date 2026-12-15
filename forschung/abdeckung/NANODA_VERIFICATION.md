@@ -1,8 +1,8 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-14T18:44:56Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-15T05:04:24Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**5990 Deklarationen: 5990 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 5990 mit Nanoda nachgerechnete und 293 private Sätze.
+**6180 Deklarationen: 6180 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 6180 mit Nanoda nachgerechnete und 362 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
@@ -10,7 +10,7 @@ Stand des strikten Replays: 2026-12-14T18:44:56Z, Beleg `belege/replay-20261211`
 | Mathverify-Arbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-SondeArbeitsbestand | 0 | 0 | 0 | 0 | 0 |
 | Mathverify-Vorlagen | 10 | 10 | 0 | 0 | 0 |
-| RH | 435 | 435 | 0 | 0 | 58 |
+| RH | 486 | 486 | 0 | 0 | 62 |
 | RH-Eigen | 528 | 528 | 0 | 0 | 111 |
 | RH-LeanBruecke | 15 | 15 | 0 | 0 | 4 |
 | RH-Xi | 142 | 142 | 0 | 0 | 5 |
@@ -20,9 +20,9 @@ Stand des strikten Replays: 2026-12-14T18:44:56Z, Beleg `belege/replay-20261211`
 | SSZ-Core | 490 | 490 | 0 | 0 | 0 |
 | SSZ-Einzelbezug | 104 | 104 | 0 | 0 | 5 |
 | SSZ-Fassungen | 0 | 0 | 0 | 0 | 0 |
-| SSZ-Fusion | 31 | 31 | 0 | 0 | 4 |
+| SSZ-Fusion | 54 | 54 | 0 | 0 | 4 |
 | SSZ-GM | 594 | 594 | 0 | 0 | 0 |
-| SSZ-GM-Korrektur | 1153 | 1153 | 0 | 0 | 2 |
+| SSZ-GM-Korrektur | 1269 | 1269 | 0 | 0 | 67 |
 | SSZ-Identifizierbarkeit | 92 | 92 | 0 | 0 | 0 |
 | SSZ-NachtragMason | 114 | 114 | 0 | 0 | 31 |
 | SSZ-NachtragSagnac | 11 | 11 | 0 | 0 | 0 |

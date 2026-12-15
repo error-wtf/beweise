@@ -39,6 +39,40 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "name": "RH.VaughanKernelMellin.mellin_vaughanW_eq_s_mul_s_add_one",
+  "type": "∀ (φ : ℝ → ℂ) {a b : ℝ},\n  0 < a →\n    a ≤ b →\n      ContDiff ℝ 2 φ →\n        φ a = 0 →\n          φ b = 0 →\n            deriv φ a = 0 →\n              deriv φ b = 0 →\n                (∀ y ∉ Set.Icc a b, φ y = 0 ∧ iteratedDeriv 2 φ y = 0) →\n                  ∀ (s : ℂ),\n                    RH.VaughanKernelMellin.mellinTransform (RH.VaughanKernelMellin.vaughanW φ) s =\n                      s * (s + 1) * RH.VaughanKernelMellin.mellinTransform φ s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.VaughanKernelMellin.vaughanK_mellin_tendsto_zero",
+  "type": "∀ (φ : ℝ → ℂ) {a b : ℝ},\n  0 < a →\n    a ≤ b →\n      ContDiff ℝ 2 φ →\n        φ a = 0 →\n          φ b = 0 →\n            deriv φ a = 0 →\n              deriv φ b = 0 →\n                (∀ y ∉ Set.Icc a b, φ y = 0 ∧ iteratedDeriv 2 φ y = 0) →\n                  Filter.Tendsto\n                    (fun s =>\n                      riemannZeta (1 + s) *\n                        RH.VaughanKernelMellin.mellinTransform (RH.VaughanKernelMellin.vaughanW φ) s)\n                    (nhdsWithin 0 {0}ᶜ) (nhds (RH.VaughanKernelMellin.mellinTransform φ 0))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.VaughanKernelMellin.vaughanK_mellin_tendsto_zero._simp_1_1",
+  "type": "∀ {M : Type u_4} [inst : AddMonoid M] [IsLeftCancelAdd M] {a b : M}, (a + b = a) = (b = 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.VaughanKernelMellin.vaughanW.eq_1",
+  "type": "∀ (φ : ℝ → ℂ) (y : ℝ), RH.VaughanKernelMellin.vaughanW φ y = ↑y ^ 2 * iteratedDeriv 2 φ y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "name": "RH.VaughanKernelMellin.vaughanW_zero_moment",
   "type": "∀ (φ : ℝ → ℂ) {a b : ℝ},\n  0 < a →\n    a ≤ b →\n      ContDiff ℝ 2 φ →\n        φ a = 0 →\n          φ b = 0 → deriv φ a = 0 → deriv φ b = 0 → ∫ (y : ℝ) in a..b, RH.VaughanKernelMellin.vaughanW φ y * (↑y)⁻¹ = 0"
  },
