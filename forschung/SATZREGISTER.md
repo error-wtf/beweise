@@ -2,7 +2,7 @@
 
 Generiert aus den Typendateien des Replays ([belege/quittung.json](belege/quittung.json)) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Je Satz der vom Kernel elaborierte Typ und die Axiome, von denen er abhängt, gelesen mit `Lean.collectAxioms`. Zugelassen sind nur `propext`, `Classical.choice` und `Quot.sound`; `sorry` und deklarierte Axiome sind ausgeschlossen. Die Axiombasis sagt nichts über die Tragweite der Voraussetzungen und über die physikalische Bedeutung – dazu [PRUEFSTAND.md](PRUEFSTAND.md) und [REGISTER.md](REGISTER.md).
 
-Stand des Laufs: 45 Gruppen, 7190 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 6843 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
+Stand des Laufs: 45 Gruppen, 7305 diagnostizierte Theoreme, davon 15 in der Basisabhängigkeit (nicht in der Quittung gezählt: 6958 in den gezählten Modulen). Automatisch erzeugte Hilfssätze (z. B. `._proof_1`, `._simp_1_1`, `.eq_1`) stehen mit im Verzeichnis.
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -7189,6 +7189,121 @@ Stand des Laufs: 45 Gruppen, 7190 diagnostizierte Theoreme, davon 15 in der Basi
 | `CarmenCore.V25.Reconstruction.arcHalf.eq_1` | `SegmentationReconstruction` | `∀ (R k : ℝ), CarmenCore.V25.Reconstruction.arcHalf R k = R * √(1 + k ^ 2) * (Real.exp (Real.pi * k) - 1) / k` | propext, Classical.choice, Quot.sound |
 | `CarmenCore.V25.Reconstruction.chordHalf.eq_1` | `SegmentationReconstruction` | `∀ (R k : ℝ), CarmenCore.V25.Reconstruction.chordHalf R k = R * (Real.exp (Real.pi * k) + 1)` | propext, Classical.choice, Quot.sound |
 | `CarmenCore.V25.ReconstructionErratum.arcChord_eq_original_false` | `SegmentationReconstructionErratum` | `¬∀ (R k : ℝ), k ≠ 0 → CarmenCore.V25.Reconstruction.arcChord R k = 2 * √(1 + k ^ 2) / k * Real.tanh (Real.pi * k / 2)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.cutoff_iff` | `SpiralScalingBounds` | `∀ (s0 ℓ : ℝ), 0 < s0 → 0 < ℓ → ∀ (n : ℕ), ℓ ≤ s0 * Real.goldenRatio ^ (-↑n) ↔ ↑n ≤ Real.log (s0 / ℓ) / Real.log Real.goldenRatio` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.cutoff_max` | `SpiralScalingBounds` | `∀ (s0 ℓ : ℝ), 0 < s0 → 0 < ℓ → ℓ ≤ s0 * Real.goldenRatio ^ (-↑⌊Real.log (s0 / ℓ) / Real.log Real.goldenRatio⌋) ∧ s0 * Real.goldenRatio ^ (-(↑⌊Real.log (s0 / ℓ) / Real.log Real.goldenRatio⌋ + 1)) < ℓ` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.four_phi_ne_two_pi` | `SpiralScalingBounds` | `4 * Real.goldenRatio ≠ 2 * Real.pi` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.log_goldenRatio_pos` | `SpiralScalingBounds` | `0 < Real.log Real.goldenRatio` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.no_universal_depth` | `SpiralScalingBounds` | `∀ (ℓ : ℝ), 0 < ℓ → ∀ (m : ℕ), ∃ s0, 0 < s0 ∧ ↑m < Real.log (s0 / ℓ) / Real.log Real.goldenRatio` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.paper_cutoff_insoluble` | `SpiralScalingBounds` | `∀ (s0 ℓ : ℝ), 0 < s0 → ℓ < s0 → ∀ (n : ℕ), ¬s0 * Real.goldenRatio ^ ↑n ≤ ℓ` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffExp._proof_1` | `SpiralScalingBounds` | `(3 + 1).AtLeastTwo` | propext |
+| `CarmenCore.V25.Bounds.piEffExp_eq` | `SpiralScalingBounds` | `∀ (N : ℕ), CarmenCore.V25.Bounds.piEffExp N = 4 * Real.goldenRatio ^ (1 - ↑N)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffExp_ne_pi` | `SpiralScalingBounds` | `∀ (N : ℕ), CarmenCore.V25.Bounds.piEffExp N ≠ Real.pi` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffExp_not_tendsto_pi` | `SpiralScalingBounds` | `¬Filter.Tendsto CarmenCore.V25.Bounds.piEffExp Filter.atTop (nhds Real.pi)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffExp_tendsto_zero` | `SpiralScalingBounds` | `Filter.Tendsto CarmenCore.V25.Bounds.piEffExp Filter.atTop (nhds 0)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le` | `SpiralScalingBounds` | `∀ (N : ℕ), 2 ≤ N → Real.pi - CarmenCore.V25.Bounds.piEffPolygon N ≤ Real.pi ^ 3 / (6 * ↑N ^ 2)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._proof_1_1` | `SpiralScalingBounds` | `∀ (N : ℕ), 2 ≤ N → ¬0 < N → False` | propext, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_2` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_3` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_4` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_5` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_6` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_7` | `SpiralScalingBounds` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_8` | `SpiralScalingBounds` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le_of_le` | `SpiralScalingBounds` | `∀ (N : ℕ), 2 ≤ N → ∀ {E : ℝ}, 0 < E → √(Real.pi ^ 3 / (6 * E)) ≤ ↑N → Real.pi - CarmenCore.V25.Bounds.piEffPolygon N ≤ E` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_err_le_of_le._proof_1_1` | `SpiralScalingBounds` | `∀ (N : ℕ), 2 ≤ N → ¬0 < N → False` | propext, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_lt_pi` | `SpiralScalingBounds` | `∀ (N : ℕ), 2 ≤ N → CarmenCore.V25.Bounds.piEffPolygon N < Real.pi` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_lt_pi._proof_1_1` | `SpiralScalingBounds` | `∀ (N : ℕ), 2 ≤ N → ¬0 < N → False` | propext, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi` | `SpiralScalingBounds` | `Filter.Tendsto CarmenCore.V25.Bounds.piEffPolygon Filter.atTop (nhds Real.pi)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._proof_1_1` | `SpiralScalingBounds` | `∀ (N : ℕ), 1 ≤ N → ¬0 < N → False` | propext, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_2` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_3` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_4` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_5` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_6` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_7` | `SpiralScalingBounds` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_8` | `SpiralScalingBounds` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffS7_increment_eventually` | `SpiralScalingBounds` | `∀ (s0 R0 lam ε : ℝ), s0 ≠ 0 → R0 ≠ 0 → 0 < lam → 0 < ε → ∀ᶠ (N : ℕ) in Filter.atTop, \|CarmenCore.V25.Bounds.piEffS7 s0 R0 lam (N + 1) - CarmenCore.V25.Bounds.piEffS7 s0 R0 lam N\| < ε` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffS7_not_tendsto_pi` | `SpiralScalingBounds` | `∀ (s0 R0 lam : ℝ), s0 ≠ 0 → R0 ≠ 0 → 0 < lam → ¬Filter.Tendsto (CarmenCore.V25.Bounds.piEffS7 s0 R0 lam) Filter.atTop (nhds Real.pi)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero` | `SpiralScalingBounds` | `∀ (s0 R0 lam : ℝ), s0 ≠ 0 → R0 ≠ 0 → 0 < lam → Filter.Tendsto (CarmenCore.V25.Bounds.piEffS7 s0 R0 lam) Filter.atTop (nhds 0)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_1` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_2` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_3` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_4` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_5` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_6` | `SpiralScalingBounds` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_7` | `SpiralScalingBounds` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.pi_le_piEffCircumscribed` | `SpiralScalingBounds` | `∀ (N : ℕ), 3 ≤ N → Real.pi ≤ ↑N * Real.tan (Real.pi / ↑N)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.pi_le_piEffCircumscribed._proof_1_1` | `SpiralScalingBounds` | `∀ (N : ℕ), 3 ≤ N → ¬0 < N → False` | propext, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi._proof_1` | `SpiralScalingBounds` | `(1 + 1).AtLeastTwo` | propext |
+| `CarmenCore.V25.Bounds.spiralPi.eq_1` | `SpiralScalingBounds` | `∀ (k : ℝ), CarmenCore.V25.Bounds.spiralPi k = 2 * √(1 + k ^ 2) / k * Real.tanh (Real.pi * k / 2)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds` | `SpiralScalingBounds` | `∀ (k : ℝ), 0 < k → k ≤ CarmenCore.V25.Bounds.kGolden → (Real.pi ^ 3 / 12 - Real.pi / 2) * k ^ 2 - (Real.pi ^ 5 / 120 - Real.pi ^ 3 / 24) * k ^ 4 - Real.pi ^ 5 / 240 * k ^ 6 ≤ Real.pi - CarmenCore.V25.Bounds.spiralPi k ∧ Real.pi - CarmenCore.V25.Bounds.spiralPi k ≤ (Real.pi ^ 3 / 12 - Real.pi / 2) * k ^ 2` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_1` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_2` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_3` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_4` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_5` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_6` | `SpiralScalingBounds` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_7` | `SpiralScalingBounds` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_err_le` | `SpiralScalingBounds` | `∀ (k : ℝ), 0 < k → Real.pi - CarmenCore.V25.Bounds.spiralPi k ≤ Real.pi ^ 3 * k ^ 2 / 12` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_err_refined` | `SpiralScalingBounds` | `∀ (n : ℕ), Real.pi - CarmenCore.V25.Bounds.spiralPi (CarmenCore.V25.Bounds.kGolden * Real.goldenRatio ^ (-↑n)) ≤ (Real.pi ^ 3 / 12 - Real.pi / 2) * CarmenCore.V25.Bounds.kGolden ^ 2 * Real.goldenRatio ^ (-(2 * ↑n))` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_lt_pi` | `SpiralScalingBounds` | `∀ (k : ℝ), 0 < k → CarmenCore.V25.Bounds.spiralPi k < Real.pi` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_ne_two_phi` | `SpiralScalingBounds` | `∀ (k : ℝ), 0 < k → CarmenCore.V25.Bounds.spiralPi k ≠ 2 * Real.goldenRatio` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_refined_tendsto_pi` | `SpiralScalingBounds` | `Filter.Tendsto (fun n => CarmenCore.V25.Bounds.spiralPi (CarmenCore.V25.Bounds.kGolden * Real.goldenRatio ^ (-↑n))) Filter.atTop (nhds Real.pi)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_strictAnti` | `SpiralScalingBounds` | `StrictAntiOn CarmenCore.V25.Bounds.spiralPi (Set.Ioi 0)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_pi` | `SpiralScalingBounds` | `Filter.Tendsto CarmenCore.V25.Bounds.spiralPi (nhdsWithin 0 (Set.Ioi 0)) (nhds Real.pi)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two` | `SpiralScalingBounds` | `Filter.Tendsto CarmenCore.V25.Bounds.spiralPi Filter.atTop (nhds 2)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_1` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_2` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_3` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_4` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_5` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_6` | `SpiralScalingBounds` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_7` | `SpiralScalingBounds` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `CarmenCore.V25.Bounds.spiralPi_two_lt` | `SpiralScalingBounds` | `∀ (k : ℝ), 0 < k → 2 < CarmenCore.V25.Bounds.spiralPi k` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.tanh_lower` | `SpiralScalingBounds` | `∀ (x : ℝ), 0 ≤ x → x - x ^ 3 / 3 ≤ Real.tanh x` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.tanh_upper` | `SpiralScalingBounds` | `∀ (x : ℝ), 0 ≤ x → x ≤ √3 → Real.tanh x ≤ x - x ^ 3 / 3 + 2 * x ^ 5 / 15` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.Bounds.two_phi_ne_pi` | `SpiralScalingBounds` | `2 * Real.goldenRatio ≠ Real.pi` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cos_ge_one_sub_sq_half` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → 1 - x ^ 2 / 2 ≤ Real.cos x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cosh_ge_one_add_sq_half` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → 1 + x ^ 2 / 2 ≤ Real.cosh x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cutoff_iff_real` | `SpiralScalingBounds` | `∀ (s0 ℓ r : ℝ), 0 < s0 → 0 < ℓ → (ℓ ≤ s0 * Real.goldenRatio ^ (-r) ↔ r ≤ Real.log (s0 / ℓ) / Real.log Real.goldenRatio)` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cutoff_lt_real` | `SpiralScalingBounds` | `∀ (s0 ℓ r : ℝ), 0 < s0 → 0 < ℓ → (s0 * Real.goldenRatio ^ (-r) < ℓ ↔ Real.log (s0 / ℓ) / Real.log Real.goldenRatio < r)` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.ge_of_hasDerivAt_nonneg_Icc` | `SpiralScalingBounds` | `∀ {g g' : ℝ → ℝ} {a b : ℝ}, (∀ t ∈ Set.Icc a b, HasDerivAt g (g' t) t) → (∀ t ∈ Set.Icc a b, 0 ≤ g' t) → ∀ {x : ℝ}, x ∈ Set.Icc a b → g a ≤ g x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.ge_of_hasDerivAt_nonneg_Ici` | `SpiralScalingBounds` | `∀ {g g' : ℝ → ℝ} {c : ℝ}, (∀ t ∈ Set.Ici c, HasDerivAt g (g' t) t) → (∀ t ∈ Set.Ici c, 0 ≤ g' t) → ∀ {x : ℝ}, c ≤ x → g c ≤ g x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.half_le_sqrt_three` | `SpiralScalingBounds` | `1 / 2 ≤ √3` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.hasDerivAt_tanh` | `SpiralScalingBounds` | `∀ (x : ℝ), HasDerivAt Real.tanh (1 - Real.tanh x ^ 2) x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.kGolden_le_half` | `SpiralScalingBounds` | `CarmenCore.V25.Bounds.kGolden ≤ 1 / 2` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.log_phi_lt_half` | `SpiralScalingBounds` | `Real.log Real.goldenRatio < 1 / 2` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.log_phi_lt_one` | `SpiralScalingBounds` | `Real.log Real.goldenRatio < 1` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.pi_lt_two_phi` | `SpiralScalingBounds` | `Real.pi < 2 * Real.goldenRatio` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sin_ge_cubic` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → x - x ^ 3 / 6 ≤ Real.sin x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sin_le_id` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → Real.sin x ≤ x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sinh_ge_cubic` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → x + x ^ 3 / 6 ≤ Real.sinh x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sinh_ge_id` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → x ≤ Real.sinh x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_pos` | `SpiralScalingBounds` | `∀ {k : ℝ}, 0 < k → 0 < CarmenCore.V25.Bounds.spiralPi k` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_strictAnti_aux` | `SpiralScalingBounds` | `StrictAntiOn CarmenCore.V25.Bounds.spiralPi (Set.Ioi 0)` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux` | `SpiralScalingBounds` | `Filter.Tendsto CarmenCore.V25.Bounds.spiralPi (nhdsWithin 0 (Set.Ioi 0)) (nhds Real.pi)` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_2` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_3` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False` | propext |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_4` | `SpiralScalingBounds` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False` | propext |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_5` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False` | propext |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_6` | `SpiralScalingBounds` | `∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False` | propext |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_7` | `SpiralScalingBounds` | `∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_8` | `SpiralScalingBounds` | `∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False` | propext |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_five_gt` | `SpiralScalingBounds` | `2.15 < √5` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_five_lt` | `SpiralScalingBounds` | `√5 < 5 / 2` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_five_lt_nine_quarters` | `SpiralScalingBounds` | `√5 < 9 / 4` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_one_add_sq_ge` | `SpiralScalingBounds` | `∀ {k : ℝ}, k ^ 2 ≤ 1 → 1 + k ^ 2 / 2 - k ^ 4 / 8 ≤ √(1 + k ^ 2)` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_one_add_sq_le` | `SpiralScalingBounds` | `∀ {k : ℝ}, √(1 + k ^ 2) ≤ 1 + k ^ 2 / 2` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_ge_div_sqrt` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → x / √(1 + x ^ 2) ≤ Real.tanh x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_le_id` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → Real.tanh x ≤ x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_lower5` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → x ≤ 1 / 2 → x - x ^ 3 / 3 + x ^ 5 / 10 ≤ Real.tanh x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_lower_aux` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → x - x ^ 3 / 3 ≤ Real.tanh x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_nonneg` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → 0 ≤ Real.tanh x` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_upper_aux` | `SpiralScalingBounds` | `∀ {x : ℝ}, 0 ≤ x → x ≤ √3 → Real.tanh x ≤ x - x ^ 3 / 3 + 2 * x ^ 5 / 15` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tendsto_sin_div_id_zero_right` | `SpiralScalingBounds` | `Filter.Tendsto (fun t => Real.sin t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tendsto_tanh_div_id_zero_right` | `SpiralScalingBounds` | `Filter.Tendsto (fun t => Real.tanh t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)` | propext, Classical.choice, Quot.sound |
+| `_private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.upper_bound_poly` | `SpiralScalingBounds` | `∀ (k : ℝ), k ^ 2 ≤ 1 / 4 → 3.14 ^ 2 ≤ Real.pi ^ 2 → Real.pi ^ 2 ≤ 3.15 ^ 2 → 1 - (Real.pi ^ 2 / 12 - 1 / 2) * k ^ 2 ≤ (1 + k ^ 2 / 2 - k ^ 4 / 8) * (1 - Real.pi ^ 2 * k ^ 2 / 12 + Real.pi ^ 4 * k ^ 4 / 160)` | propext, Classical.choice, Quot.sound |
+| `CarmenCore.V25.BoundsErratum.paper_cutoff_insoluble_original_false` | `SpiralScalingBoundsErratum` | `¬∀ (s0 ℓ : ℝ), ℓ < s0 → ∀ (n : ℕ), ¬s0 * Real.goldenRatio ^ ↑n ≤ ℓ` | propext, Classical.choice, Quot.sound |
 | `CarmenCore.V25.beta_gamma_q` | `SpiralScalingCorrections` | `∀ (q : ℝ), 0 < q → (q - q⁻¹) / (q + q⁻¹) = Real.tanh (Real.log q) ∧ (q + q⁻¹) / 2 = Real.cosh (Real.log q)` | propext, Classical.choice, Quot.sound |
 | `CarmenCore.V25.kinetic_energy_q` | `SpiralScalingCorrections` | `∀ (m c q : ℝ), q ≠ 0 → m * c ^ 2 / 2 * (q + q⁻¹ - 2) = m * c ^ 2 / 2 * (q - 1) ^ 2 / q` | propext, Classical.choice, Quot.sound |
 | `CarmenCore.V25.kinetic_energy_q._simp_1_1` | `SpiralScalingCorrections` | `∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False` | propext |

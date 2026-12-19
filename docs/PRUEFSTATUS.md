@@ -6,9 +6,9 @@ RH- und SSZ-Abfragen betreffen die aufgeführten Deklarationen. Ein Build ohne p
 
 | Einordnung anhand vorhandener Belege | Dateipfade |
 |---|---:|
-| Mindestens ein passender Lauf | 638 |
-| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | 564 |
-| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | 18 |
+| Mindestens ein passender Lauf | 639 |
+| Davon im strikten Replay (Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda) | 566 |
+| Davon im strikten Replay bewusst rot (Tor) oder ausgenommen | 17 |
 | Davon als Doppelgabe, Vorlage oder Prüfaufbau nachgewiesen (ohne eigenen strengen Lauf) | 56 |
 
 Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spiegel, die separat lesbare ZIP-Variante und die Dateien des strikten Replays ([Prüfstand](../forschung/PRUEFSTAND.md)). Für diese Dateien ist der strikte Replay der maßgebliche Beleg; die älteren Läufe bleiben als Historie sichtbar. Sie zählt **Pfade**, nicht unabhängige Theoreme.
@@ -582,7 +582,8 @@ Diese Zählung umfasst die thematische Ablage, den vollständigen Mathverify-Spi
 | [forschung/ssz/phasemodelle/v25/RelativePhaseMetric.lean](../forschung/ssz/phasemodelle/v25/RelativePhaseMetric.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__RelativePhaseMetric.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/phasemodelle/v25/SegmentationReconstruction.lean](../forschung/ssz/phasemodelle/v25/SegmentationReconstruction.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__SegmentationReconstruction.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/phasemodelle/v25/SegmentationReconstructionErratum.lean](../forschung/ssz/phasemodelle/v25/SegmentationReconstructionErratum.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__SegmentationReconstructionErratum.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
-| [forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean](../forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__SpiralScalingBounds.compile.log): Tor: muss scheitern und scheitert (offene Verpflichtung, kein Beweis) |
+| [forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean](../forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__SpiralScalingBounds.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
+| [forschung/ssz/phasemodelle/v25/SpiralScalingBoundsErratum.lean](../forschung/ssz/phasemodelle/v25/SpiralScalingBoundsErratum.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__SpiralScalingBoundsErratum.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/phasemodelle/v25/SpiralScalingCorrections.lean](../forschung/ssz/phasemodelle/v25/SpiralScalingCorrections.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__SpiralScalingCorrections.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/phasemodelle/v25/SpiralScalingCorrectionsErratum.lean](../forschung/ssz/phasemodelle/v25/SpiralScalingCorrectionsErratum.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__SpiralScalingCorrectionsErratum.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |
 | [forschung/ssz/phasemodelle/v25/UnitCircleLorentz.lean](../forschung/ssz/phasemodelle/v25/UnitCircleLorentz.lean) | — | [Strichter Replay 10.12.](../forschung/belege/replay-20261219/logs/SSZ-V25__UnitCircleLorentz.compile.log): Strikt: Compile mit Warnung=Fehler, jedes Theorem mit Axiombasis, öffentliche Theoreme mit Nanoda |

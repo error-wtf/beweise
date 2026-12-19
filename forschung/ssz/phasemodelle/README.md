@@ -30,8 +30,8 @@ Archivfassungen abgeglichen; keine Aussage wurde geändert.
 ## V25 (Neuformalisierung vom 18./19. Dezember 2026)
 
 Anders als V16 bis V24 ist [V25](v25/README.md) keine Entwurfsfassung aus einem Archiv, sondern eine Neuformalisierung
-mit 24 Dateien: 21 bewiesene oder widerlegte Module (294 öffentliche Aussagen) und drei offene Tore (63 Aussagen,
-nicht bewiesen). Sieben eingefrorene Aussagen waren falsch; fünf davon sind formal widerlegt. Was bewiesen, was
+mit 25 Dateien: 23 bewiesene oder widerlegte Module (326 öffentliche Aussagen) und zwei offene Tore (32 Aussagen,
+nicht bewiesen). Neun eingefrorene Aussagen waren falsch; sieben davon sind formal widerlegt. Was bewiesen, was
 offen und was nur unter Voraussetzung gilt, steht in der [V25-Übersicht](v25/README.md).
 
 ## Grenzen

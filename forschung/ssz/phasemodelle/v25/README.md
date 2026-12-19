@@ -15,7 +15,7 @@ Es gibt keine Manuskriptfassung und keine Autorenfreigabe einer solchen. Maßgeb
 Lean `v4.35.0-rc4`, Mathlib `2da3ab0a`. Reproduktion mit dem strikten Replay des Repos
 ([docs/REPRODUZIEREN.md](../../../../docs/REPRODUZIEREN.md)).
 
-## Module (24 Dateien: 21 bewiesen oder widerlegt, 3 offene Tore)
+## Module (25 Dateien: 23 bewiesen oder widerlegt, 2 offene Tore)
 
 | Teil | Modul | öffentl. Aussagen | Inhalt |
 |---|---|---:|---|
@@ -42,11 +42,12 @@ Lean `v4.35.0-rc4`, Mathlib `2da3ab0a`. Reproduktion mit dem strikten Replay des
 | Widerlegung | [SegmentationReconstructionErratum](SegmentationReconstructionErratum.lean) | 1 | Negation von `arcChord_eq` ohne Voraussetzung an `R` |
 | **Tor** | [OFFEN_CatMapDynamics](OFFEN_CatMapDynamics.lean) | 10 | **offen:** Ergodizität und Mischen |
 | **Tor** | [OFFEN_SegmentationReconstruction](OFFEN_SegmentationReconstruction.lean) | 22 | **offen:** Skaleninvarianz, Grenzwerte, Fehlerentwicklungen, inverse Segmentierung |
-| **Tor** | [SpiralScalingBounds](SpiralScalingBounds.lean) | 31 | **offen:** analytische Schranken zu `π_eff` in drei Modellen |
+| Analytik | [SpiralScalingBounds](SpiralScalingBounds.lean) | 31 | Spiralquotient `Π(k) = 2·U(π)/D` der Halbdrehung: `2 < Π(k) < π` für `k > 0`, streng fallend, Grenzwerte `π` (`k → 0`) und `2` (`k → ∞`), beidseitige Schranken des Fehlers durch Vielfache von `k²`; `N`-Eck `N·sin(π/N)`; die Paper-Modelle konvergieren nicht gegen `π`; Abbruchbedingung hängt an `s₀`; `2φ ≠ π`. Bewiesen am 19.12.2026 |
+| Widerlegung | [SpiralScalingBoundsErratum](SpiralScalingBoundsErratum.lean) | 1 | Negation von `paper_cutoff_insoluble` ohne Voraussetzung `0 < s₀` |
 
 ## Trennung in vier Schichten
 
-**1. Bewiesene Algebra und Geometrie.** Jeder Satz der 21 bewiesenen Module gilt unter seinen Voraussetzungen, von
+**1. Bewiesene Algebra und Geometrie.** Jeder Satz der 23 bewiesenen Module gilt unter seinen Voraussetzungen, von
 Lean geprüft und von Nanoda nachgerechnet, abhängig nur von `propext`, `Classical.choice`, `Quot.sound`: die
 Fibonacci- und Katzabbildungs-Identitäten, die modularen Perioden, die Gitter- und Torus-Konjugation, die
 Eigenstruktur des goldenen Operators, die Maßerhaltung, die Trägheits-Identitäten, die Boost-Identitäten, die
@@ -86,7 +87,7 @@ ist allein die Eindeutigkeit der Metrik unter je einer Lesart (`MetricBridgeSeri
 
 ## Aussagen, die im eingefrorenen Skelett falsch waren
 
-Sieben gesperrte Aussagen waren falsch. Fünf sind formal widerlegt (Negation der ursprünglichen Aussage bewiesen
+Neun gesperrte Aussagen waren falsch. Sieben sind formal widerlegt (Negation der ursprünglichen Aussage bewiesen
 im Modul `…Erratum`), die korrigierte Aussage ist jeweils bewiesen. Zwei sind nur mathematisch widerlegt; für sie
 liegt kein Lean-Satz vor, und sie bleiben offen. Die Korrekturen sind berichtigte Aussagen mit neuen Beweisen, keine
 Beweise der ursprünglichen Behauptungen.
@@ -97,18 +98,18 @@ Beweise der ursprünglichen Behauptungen.
 | `torus_conjugacy_catM`, `torus_conjugacy_fibQ` (vertauschte Richtung) | widerspricht `conjugation_catM`; Lift `(0, 1/8, 0, 0)`, Koordinate 1: links `1/8`, rechts `0` | Richtung umgekehrt (`B_H² U = U (M ⊕ M)`) |
 | `torus_iterate_conjugacy` (vertauschte Richtung) | für `k = 1` wie oben | Richtung umgekehrt |
 | `arcChord_eq` ohne Voraussetzung an `R` | `R = 0`, `k = 1`: links `0`, rechts `2√2·tanh(π/2)` | Voraussetzung `R ≠ 0` ergänzt |
+| `paper_cutoff_insoluble` ohne Voraussetzung `0 < s₀` | `s₀ = −1`, `ℓ = −2`, `n = 2`: links `−φ² ≈ −2,618`, rechts `−2` | Voraussetzung `0 < s₀` ergänzt (Berichtigung 19.12.2026, 11:15 Uhr; bis dahin stand hier „Sieben … Fünf …") |
 | `torusMap_ergodic`, `torusMap_mixing` mit der Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` | parabolische Matrix `[[1,1],[0,1]]`: keine Potenz ist die Identität, die zweite Koordinate ist aber invariant; die Aussage ist damit falsch | Hypothese `((A^k)ᵀ − 1).det ≠ 0` gefordert; die Aussagen bleiben offen im Tor. **Kein formaler Widerlegungsbeweis** |
 
-## Offene Tore (63 Aussagen, nicht bewiesen)
+## Offene Tore (32 Aussagen, nicht bewiesen)
 
-Der Replay verlangt, dass diese drei Dateien rot bleiben, und zwar genau wegen `declaration uses 'sorry'`. Sie
+Der Replay verlangt, dass diese beiden Dateien rot bleiben, und zwar genau wegen `declaration uses 'sorry'`. Sie
 werden nirgends als bewiesen gezählt.
 
 | Datei | Aussagen | Was fehlt |
 |---|---:|---|
 | `OFFEN_CatMapDynamics` | 10 | Fourier–Parseval-Beweis der Ergodizität und des Mischens für `torusMap`, `catM`, `B_H`, `B_H²`, `M ⊕ M` |
 | `OFFEN_SegmentationReconstruction` | 22 | Skaleninvarianz, Grenzwerte `π` und `2`, Fehlerentwicklungen, inverse Euler-Segmentierung. Der Arbeitsstand vom 18.12.2026 kompilierte nicht und ist nicht integriert. |
-| `SpiralScalingBounds` | 31 | Schranken für `π_eff` (Spiralquotient, `N`-Eck, Modelle des Papiers), Cutoff-Aussagen, exponentieller Grenzwert. Zwei Arbeitsrunden ohne geführten Beweis; keine Aussage wurde falsch befunden, keine bewiesen. |
 
 ## Vorgeschichte der Aussagen
 

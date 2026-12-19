@@ -1,14 +1,14 @@
 # Lean-Pfade ohne strengen Replay-Beleg
 
-Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (638 Pfade) und der Quittung des strikten Replays vom 2026-12-19T06:53:11Z. Maschinenlesbar: [PFADE_OHNE_STRENGEN_BELEG.json](PFADE_OHNE_STRENGEN_BELEG.json).
+Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (639 Pfade) und der Quittung des strikten Replays vom 2026-12-19T13:58:42Z. Maschinenlesbar: [PFADE_OHNE_STRENGEN_BELEG.json](PFADE_OHNE_STRENGEN_BELEG.json).
 
-**564 Pfade** tragen den strengen Beleg, **74** nicht (davon 52 ohne jeden erfassten Lauf). Gezählt werden Pfade, nicht Sätze. „Ohne Beleg“ heißt nicht „falsch“, sondern: In keinem erfassten strengen Lauf gewesen.
+**566 Pfade** tragen den strengen Beleg, **73** nicht (davon 51 ohne jeden erfassten Lauf). Gezählt werden Pfade, nicht Sätze. „Ohne Beleg“ heißt nicht „falsch“, sondern: In keinem erfassten strengen Lauf gewesen.
 
 ## Klassen
 
 | Klasse | Pfade | davon nur ältere Läufe | eigene Sätze | Definitionen | `example` | Bedeutung |
 |---|---:|---:|---:|---:|---:|---|
-| `TOR_BEWUSST_ROT` | 18 | 2 | 82 | 12 | 5 | Tor oder Ausnahme des strikten Replays: bewusst rot, kein Beweis |
+| `TOR_BEWUSST_ROT` | 17 | 2 | 51 | 7 | 5 | Tor oder Ausnahme des strikten Replays: bewusst rot, kein Beweis |
 | `BYTEGLEICH_MIT_STRENGER_QUELLE` | 0 | 0 | 0 | 0 | 0 | SHA-256 wie eine Quelle des strikten Replays |
 | `VORLAGE_STRENG_GEPRUEFTER_KORREKTUR` | 55 | 20 | 262 | 81 | 5 | Original einer korrigierten Fassung, die im selben Lauf streng geprüft ist (Herkunftsliste) |
 | `KONTROLLE_BESTANDEN` | 1 | 0 | 2 | 0 | 0 | Prüfaufbau mit Axiomdeklaration: Compile und Volldiagnose zeigen genau die erwartete Axiombasis |
@@ -22,7 +22,7 @@ Erzeugt von `tools/classify_unverified.py` aus dem Belegindex (638 Pfade) und de
 
 Die erste passende Regel gewinnt. `private`-Sätze sind in den Sätzen enthalten. Ältere Läufe sind Builds mit Axiomabfragen oder Modulaudits vom 2. und 3.12.2026; sie bleiben als Historie sichtbar und ersetzen den strikten Replay nicht.
 
-## `TOR_BEWUSST_ROT` (18 Pfade)
+## `TOR_BEWUSST_ROT` (17 Pfade)
 
 | Pfad | Sätze | Def. | `example` | ältere Läufe |
 |---|---:|---:|---:|---|
@@ -42,7 +42,6 @@ Die erste passende Regel gewinnt. `private`-Sätze sind in den Sätzen enthalten
 | `forschung/ssz/gesamtmanuskript/SSZPlateauGate.lean` | 0 | 0 | 0 | — |
 | `forschung/ssz/phasemodelle/v25/OFFEN_CatMapDynamics.lean` | 10 | 0 | 0 | — |
 | `forschung/ssz/phasemodelle/v25/OFFEN_SegmentationReconstruction.lean` | 22 | 0 | 0 | — |
-| `forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean` | 31 | 5 | 0 | — |
 | `projekte/mathverify/Mathverify/GoalTest.lean` | 2 | 0 | 1 | Mathverify-Replay 03.12. (NEGATIVE_CONTROL_OK) |
 
 ## `VORLAGE_STRENG_GEPRUEFTER_KORREKTUR` (55 Pfade)

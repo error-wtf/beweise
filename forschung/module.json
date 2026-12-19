@@ -741,22 +741,21 @@
     "CatMapDynamics",
     "CatMapDynamicsErratum",
     "SegmentationReconstruction",
-    "SegmentationReconstructionErratum"
+    "SegmentationReconstructionErratum",
+    "SpiralScalingBounds",
+    "SpiralScalingBoundsErratum"
    ],
    "tore": [
     "OFFEN_CatMapDynamics",
-    "OFFEN_SegmentationReconstruction",
-    "SpiralScalingBounds"
+    "OFFEN_SegmentationReconstruction"
    ],
    "tore_grund": {
     "OFFEN_CatMapDynamics": "Offenes Ziel (19.12.2026): Ergodizitaet und Mischen der Torusdynamik (torusMap_ergodic, torusMap_mixing und acht Spezialisierungen). Der Fourier-Parseval-Beweis ist nicht formalisiert. Die uebrigen 15 Aussagen des Skeletts sind bewiesen in CatMapDynamics. Wird die Datei gruen, ist das Ziel erreicht und der Lauf bricht ab, damit die Eintragung geprueft wird.",
-    "OFFEN_SegmentationReconstruction": "Offenes Ziel (19.12.2026): 22 Aussagen der geometrischen Rekonstruktion des pi-phi-Papers (Skaleninvarianz, Grenzwaerte pi und 2, Fehlerentwicklungen, inverse Euler-Segmentierung). Der Arbeitsstand des 18.12.2026 kompilierte nicht. Bewiesen ist allein die geschlossene Bogen-Sehnen-Formel (SegmentationReconstruction).",
-    "SpiralScalingBounds": "Offenes Ziel (19.12.2026): alle 31 Aussagen (spiralPi-Schranken, polygonale pi-Naeherungen, Cutoff-Aussagen, exponentieller Grenzwert). Zwei Arbeitsrunden ohne gefuehrten Beweis; keine Aussage wurde falsch befunden. Das Skelett steht unveraendert mit sorry."
+    "OFFEN_SegmentationReconstruction": "Offenes Ziel (19.12.2026): 22 Aussagen der geometrischen Rekonstruktion des pi-phi-Papers (Skaleninvarianz, Grenzwaerte pi und 2, Fehlerentwicklungen, inverse Euler-Segmentierung). Der Arbeitsstand des 18.12.2026 kompilierte nicht. Bewiesen ist allein die geschlossene Bogen-Sehnen-Formel (SegmentationReconstruction)."
    },
    "tore_erwartet": {
     "OFFEN_CatMapDynamics": "declaration uses `sorry`",
-    "OFFEN_SegmentationReconstruction": "declaration uses `sorry`",
-    "SpiralScalingBounds": "declaration uses `sorry`"
+    "OFFEN_SegmentationReconstruction": "declaration uses `sorry`"
    },
    "korrekturen": [
     {
@@ -787,6 +786,13 @@
       "SegmentationReconstruction"
      ],
      "text": "`arcChord_eq`: Der Entwurf traf keine Voraussetzung an `R`; für `R = 0` ist die Aussage falsch (Bogen und Sehne sind 0). Jetzt mit `R ≠ 0` bewiesen; die ursprüngliche Behauptung ist widerlegt (`SegmentationReconstructionErratum`)."
+    },
+    {
+     "art": "Aussage",
+     "modul": [
+      "SpiralScalingBounds"
+     ],
+     "text": "`paper_cutoff_insoluble`: Die eingefrorene Fassung traf keine Voraussetzung an das Vorzeichen von `s₀`; für negatives `s₀` ist sie falsch (Gegenbeispiel `s₀ = −1`, `ℓ = −2`, `n = 2`: `−φ² ≈ −2,618 ≤ −2`). Jetzt mit `0 < s₀` bewiesen; die ursprüngliche Behauptung ist widerlegt (`SpiralScalingBoundsErratum`)."
     },
     {
      "art": "Beweis",

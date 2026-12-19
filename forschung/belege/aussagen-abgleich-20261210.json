@@ -2372,6 +2372,120 @@
    "bytegleich": false
   },
   {
+   "modul": "SSZ-V25/SpiralScalingBounds",
+   "repo": "forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingBounds.lean",
+   "sha256_original": "e465644627d821e8ca8f450f56fd116d3020621f40e98e41257cfbabe0df4d1a",
+   "sha256": "9387b3f8497c39c00ac829de15c62a1e81dafc7dafd979f29ee357a7ad220b93",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 36,
+   "entfernt": [],
+   "hinzugefuegt": [
+    "cos_ge_one_sub_sq_half",
+    "cosh_ge_one_add_sq_half",
+    "cutoff_iff_real",
+    "cutoff_lt_real",
+    "ge_of_hasDerivAt_nonneg_Icc",
+    "ge_of_hasDerivAt_nonneg_Ici",
+    "half_le_sqrt_three",
+    "hasDerivAt_tanh",
+    "kGolden_le_half",
+    "log_phi_lt_half",
+    "log_phi_lt_one",
+    "pi_lt_two_phi",
+    "sin_ge_cubic",
+    "sin_le_id",
+    "sinh_ge_cubic",
+    "sinh_ge_id",
+    "spiralPi_pos",
+    "spiralPi_strictAnti_aux",
+    "spiralPi_tendsto_pi_aux",
+    "sqrt_five_gt",
+    "sqrt_five_lt",
+    "sqrt_five_lt_nine_quarters",
+    "sqrt_one_add_sq_ge",
+    "sqrt_one_add_sq_le",
+    "tanh_ge_div_sqrt",
+    "tanh_le_id",
+    "tanh_lower5",
+    "tanh_lower_aux",
+    "tanh_nonneg",
+    "tanh_upper_aux",
+    "tendsto_sin_div_id_zero_right",
+    "tendsto_tanh_div_id_zero_right",
+    "upper_bound_poly"
+   ],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "log_goldenRatio_pos",
+     "art": "Aussage",
+     "vorlage": "theorem log_goldenRatio_pos : 0 < Real.log φ := by",
+     "fassung": "theorem log_goldenRatio_pos : 0 < Real.log φ :="
+    },
+    {
+     "name": "tanh_lower",
+     "art": "Aussage",
+     "vorlage": "theorem tanh_lower (x : ℝ) (hx : 0 ≤ x) : x - x ^ 3 / 3 ≤ Real.tanh x := by",
+     "fassung": "theorem tanh_lower (x : ℝ) (hx : 0 ≤ x) : x - x ^ 3 / 3 ≤ Real.tanh x :="
+    },
+    {
+     "name": "tanh_upper",
+     "art": "Aussage",
+     "vorlage": "theorem tanh_upper (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ Real.sqrt 3) : Real.tanh x ≤ x - x ^ 3 / 3 + 2 * x ^ 5 / 15 := by",
+     "fassung": "theorem tanh_upper (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ Real.sqrt 3) : Real.tanh x ≤ x - x ^ 3 / 3 + 2 * x ^ 5 / 15 :="
+    },
+    {
+     "name": "spiralPi_ne_two_phi",
+     "art": "Aussage",
+     "vorlage": "theorem spiralPi_ne_two_phi (k : ℝ) (hk : 0 < k) : spiralPi k ≠ 2 * φ := by",
+     "fassung": "theorem spiralPi_ne_two_phi (k : ℝ) (hk : 0 < k) : spiralPi k ≠ 2 * φ :="
+    },
+    {
+     "name": "two_phi_ne_pi",
+     "art": "Aussage",
+     "vorlage": "theorem two_phi_ne_pi : 2 * φ ≠ Real.pi := by",
+     "fassung": "theorem two_phi_ne_pi : 2 * φ ≠ Real.pi :="
+    },
+    {
+     "name": "spiralPi_strictAnti",
+     "art": "Aussage",
+     "vorlage": "theorem spiralPi_strictAnti : StrictAntiOn spiralPi (Set.Ioi 0) := by",
+     "fassung": "theorem spiralPi_strictAnti : StrictAntiOn spiralPi (Set.Ioi 0) :="
+    },
+    {
+     "name": "spiralPi_tendsto_pi",
+     "art": "Aussage",
+     "vorlage": "theorem spiralPi_tendsto_pi : Tendsto spiralPi (𝓝[>] 0) (𝓝 Real.pi) := by",
+     "fassung": "theorem spiralPi_tendsto_pi : Tendsto spiralPi (𝓝[>] 0) (𝓝 Real.pi) :="
+    },
+    {
+     "name": "cutoff_iff",
+     "art": "Aussage",
+     "vorlage": "theorem cutoff_iff (s0 ℓ : ℝ) (hs0 : 0 < s0) (hℓ : 0 < ℓ) (n : ℕ) : ℓ ≤ s0 * φ ^ (-(n : ℝ)) ↔ (n : ℝ) ≤ Real.log (s0 / ℓ) / Real.log φ := by",
+     "fassung": "theorem cutoff_iff (s0 ℓ : ℝ) (hs0 : 0 < s0) (hℓ : 0 < ℓ) (n : ℕ) : ℓ ≤ s0 * φ ^ (-(n : ℝ)) ↔ (n : ℝ) ≤ Real.log (s0 / ℓ) / Real.log φ :="
+    },
+    {
+     "name": "cutoff_max",
+     "art": "Aussage",
+     "vorlage": "theorem cutoff_max (s0 ℓ : ℝ) (hs0 : 0 < s0) (hℓ : 0 < ℓ) : ℓ ≤ s0 * φ ^ (-((⌊Real.log (s0 / ℓ) / Real.log φ⌋ : ℝ))) ∧ s0 * φ ^ (-(((⌊Real.log (s0 / ℓ) / Real.log φ⌋ : ℝ) + 1))) < ℓ := by",
+     "fassung": "theorem cutoff_max (s0 ℓ : ℝ) (hs0 : 0 < s0) (hℓ : 0 < ℓ) : ℓ ≤ s0 * φ ^ (-((⌊Real.log (s0 / ℓ) / Real.log φ⌋ : ℝ))) ∧ s0 * φ ^ (-(((⌊Real.log (s0 / ℓ) / Real.log φ⌋ : ℝ) + 1))) < ℓ :="
+    },
+    {
+     "name": "paper_cutoff_insoluble",
+     "art": "Aussage",
+     "vorlage": "theorem paper_cutoff_insoluble (s0 ℓ : ℝ) (hs : ℓ < s0) (n : ℕ) : ¬ s0 * φ ^ (n : ℝ) ≤ ℓ := by",
+     "fassung": "theorem paper_cutoff_insoluble (s0 ℓ : ℝ) (hs0 : 0 < s0) (hs : ℓ < s0) (n : ℕ) : ¬ s0 * φ ^ (n : ℝ) ≤ ℓ := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
    "modul": "SSZ-V25/SpiralScalingCorrections",
    "repo": "forschung/ssz/phasemodelle/v25/SpiralScalingCorrections.lean",
    "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingCorrections.lean",
@@ -2443,13 +2557,13 @@
   }
  ],
  "zahlen": {
-  "dateien": 114,
+  "dateien": 115,
   "bytegleich": 13,
-  "geaendert": 101,
+  "geaendert": 102,
   "nur_beweisintern": 77,
-  "mit_abweichung": 18,
-  "abweichungen": 29,
+  "mit_abweichung": 19,
+  "abweichungen": 39,
   "entfernt": 50,
-  "hinzugefuegt": 45
+  "hinzugefuegt": 78
  }
 }

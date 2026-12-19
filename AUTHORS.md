@@ -22,13 +22,15 @@ sind von dieser Angabe nicht erfasst; für sie gilt Absatz 2 oben.
 
 ## Nachtrag 19. Dezember 2026: Phasenmodell V25 und PTATG
 
-Die Module unter `forschung/ssz/phasemodelle/v25/` (24 Dateien) und `forschung/riemann/ptatg/` (3 Dateien) sind am 18. und
+Die Module unter `forschung/ssz/phasemodelle/v25/` (25 Dateien) und `forschung/riemann/ptatg/` (3 Dateien) sind am 18. bis
 19. Dezember 2026 neu entstanden: Aussagen und Beweise wurden im Cross-Agent-Audit formalisiert – Orchestrierung,
 Skelette und eigene Beweise durch ZCode, Beweisarbeit durch Unteragenten derselben Modellfamilie. Sie fallen nicht unter
 die Angabe vom 10. Dezember 2026 (sie entstand später); eine Angabe der menschlichen Urheber gerade zu diesen Dateien liegt
 nicht vor. Eine Assistenzrolle begründet keinen Urheberschaftsanspruch. Was den Beweisen vertraut, ist allein der
 Kernel-Check (Lean, leanchecker, Nanoda) im [strengen Replay](forschung/belege/quittung.json); siehe die Grenzen in der
 [V25-Übersicht](forschung/ssz/phasemodelle/v25/README.md) und in [riemann/ptatg](forschung/riemann/ptatg/README.md).
+
+Nachtrag 19.12.2026, Nachmittag: `SpiralScalingBounds.lean` (31 Aussagen) und `SpiralScalingBoundsErratum.lean` sind am 19.12.2026 bewiesen worden (ZCode: Orchestrierung und eigene Beweise; ein nicht kompilierender Agentenentwurf war Ausgangspunkt, ohne dass ein Schluss daraus unverändert blieb). Die Vorlage `quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingBounds.lean` ist das am 18.12.2026 eingefrorene Aussagenskelett.
 
 
 - Veröffentlichungsdatum: separate externe Quelle oder datierter Upstream-Commit.

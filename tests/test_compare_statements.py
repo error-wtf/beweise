@@ -34,7 +34,8 @@ class StatementCompareTests(unittest.TestCase):
         # Deklarationen in SszItem9Unterbestimmung; der Vergleich zählt jetzt 5 hinzugefügte.
         # 19.12.2026: 40 private Hilfsdeklarationen der bewiesenen Fassungen von MoebiusProducerReduction,
         # CatMapDynamics und FivePhaseTorusConjugacy (Nachtrag 19.12.2026 zur Herkunftsliste).
-        self.assertEqual(z['hinzugefuegt'], 45)
+        # 19.12.2026, Nachmittag: 33 Hilfsdeklarationen der bewiesenen Fassung von SpiralScalingBounds (vorher 45).
+        self.assertEqual(z['hinzugefuegt'], 78)
         # Hinzugefügte, entfernte und abweichende Deklarationen stehen namentlich fest (Reihenfolge gleichgültig): Eine neue muss berichtet und hier
         # eingetragen werden, statt still vorbeizulaufen. Die drei Abweichungen in SSZ-Einzelbezug/RadialCoverCertificate und die
         # zwei in SSZ-Operatoren/E067A2KonformBedingt sind dokumentierte Aussagekorrekturen vom 11.12.2026 (die Originale waren
@@ -89,6 +90,40 @@ class StatementCompareTests(unittest.TestCase):
             ('SSZ-V25/FivePhaseTorusConjugacy', 'goldBR_basisVR'),
             ('SSZ-V25/FivePhaseTorusConjugacy', 'intertwineR'),
             ('SSZ-V25/FivePhaseTorusConjugacy', 'mapMatR'),
+            # 19.12.2026, Nachmittag: Hilfsdeklarationen der bewiesenen Fassung von SpiralScalingBounds
+            ('SSZ-V25/SpiralScalingBounds', 'cos_ge_one_sub_sq_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'cosh_ge_one_add_sq_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_iff_real'),
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_lt_real'),
+            ('SSZ-V25/SpiralScalingBounds', 'ge_of_hasDerivAt_nonneg_Icc'),
+            ('SSZ-V25/SpiralScalingBounds', 'ge_of_hasDerivAt_nonneg_Ici'),
+            ('SSZ-V25/SpiralScalingBounds', 'half_le_sqrt_three'),
+            ('SSZ-V25/SpiralScalingBounds', 'hasDerivAt_tanh'),
+            ('SSZ-V25/SpiralScalingBounds', 'kGolden_le_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'log_phi_lt_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'log_phi_lt_one'),
+            ('SSZ-V25/SpiralScalingBounds', 'pi_lt_two_phi'),
+            ('SSZ-V25/SpiralScalingBounds', 'sin_ge_cubic'),
+            ('SSZ-V25/SpiralScalingBounds', 'sin_le_id'),
+            ('SSZ-V25/SpiralScalingBounds', 'sinh_ge_cubic'),
+            ('SSZ-V25/SpiralScalingBounds', 'sinh_ge_id'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_pos'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_strictAnti_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_tendsto_pi_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_five_gt'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_five_lt'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_five_lt_nine_quarters'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_one_add_sq_ge'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_one_add_sq_le'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_ge_div_sqrt'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_le_id'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_lower5'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_lower_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_nonneg'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_upper_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'tendsto_sin_div_id_zero_right'),
+            ('SSZ-V25/SpiralScalingBounds', 'tendsto_tanh_div_id_zero_right'),
+            ('SSZ-V25/SpiralScalingBounds', 'upper_bound_poly'),
 ]))
         self.assertEqual(sorted((d['modul'], n) for d in dateien for n in d['entfernt']),
                          sorted([('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies')] +
@@ -178,8 +213,21 @@ class StatementCompareTests(unittest.TestCase):
             ('SSZ-V25/OFFEN_CatMapDynamics', 'torusMap_mixing', 'Aussage'),
             ('SSZ-V25/SegmentationReconstruction', 'arcChord_eq', 'Aussage'),
             ('SSZ-V25/SpiralScalingCorrections', 'radius_from_sigma', 'Aussage'),
-            ('SSZ-V25/SpiralScalingCorrections', 'scaling_threshold_shifts', 'Aussage')]))
-        self.assertEqual((z['mit_abweichung'], z['abweichungen']), (18, 29))
+            ('SSZ-V25/SpiralScalingCorrections', 'scaling_threshold_shifts', 'Aussage'),
+            # 19.12.2026, Nachmittag, SpiralScalingBounds: neun nur Beweisform (`:= by` im Skelett, Term statt
+            # Taktikblock in der Fassung; Aussage wortgleich) und eine Korrektur: `paper_cutoff_insoluble` mit der
+            # ergänzten Voraussetzung `0 < s₀` (Korrektureintrag in module.json, SpiralScalingBoundsErratum).
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_iff', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_max', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'log_goldenRatio_pos', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'paper_cutoff_insoluble', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_ne_two_phi', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_strictAnti', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_tendsto_pi', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_lower', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_upper', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'two_phi_ne_pi', 'Aussage')]))
+        self.assertEqual((z['mit_abweichung'], z['abweichungen']), (19, 39))
 
     def test_only_proof_changes_are_silent(self):
         a = 'theorem foo (x : ℕ) : x + 0 = x := by\n  simp\n'
