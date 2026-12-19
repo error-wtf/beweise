@@ -1,0 +1,424 @@
+theorem SSZPaper.Analytic.LowEnergyLapse._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Analytic.LowEnergyLapse._proof_2 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Analytic.Space) SSZPaper.Analytic.Space :=
+  _
+
+theorem SSZPaper.Analytic.SegmentProfile.mk.congr_simp (y y : SSZPaper.Analytic.Space → Real) (e_y : Eq y y) :
+  forall (grad grad : Fin (OfNat.ofNat 3) → SSZPaper.Analytic.Space → Real) (e_grad : Eq grad grad)
+    (yL6 : MeasureTheory.MemLp y (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume)
+    (gradL2 :
+      (forall (i : Fin (OfNat.ofNat 3)),
+      MeasureTheory.MemLp (grad i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+    (weak : SSZPaper.Analytic.WeakGradient y grad),
+  Eq (SSZPaper.Analytic.SegmentProfile.mk y grad _ _ _) (SSZPaper.Analytic.SegmentProfile.mk y grad _ _ _) :=
+  _
+
+theorem SSZPaper.Analytic.W2.eq_1 (p : SSZPaper.Analytic.Parameters) (y : SSZPaper.Analytic.SegmentProfile) :
+  Eq (SSZPaper.Analytic.W2 p y)
+    (HDiv.hDiv
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Analytic.Space) => SSZPaper.Analytic.fieldGradientSq y x))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 8) Real.pi) (SSZPaper.Analytic.Parameters.G p))) :=
+  _
+
+theorem SSZPaper.Analytic.W2_nonnegative (p : SSZPaper.Analytic.Parameters) (y : SSZPaper.Analytic.SegmentProfile) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Analytic.W2 p y) :=
+  _
+
+theorem SSZPaper.Analytic.W4.eq_1 (p : SSZPaper.Analytic.Parameters) (y : SSZPaper.Analytic.SegmentProfile) :
+  Eq (SSZPaper.Analytic.W4 p y)
+    (HMul.hMul
+      (HDiv.hDiv (HPow.hPow (SSZPaper.Analytic.Parameters.ell p) (OfNat.ofNat 2))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 8) Real.pi) (SSZPaper.Analytic.Parameters.G p)))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Analytic.Space) =>
+        HMul.hMul (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Analytic.SegmentProfile.y y x)))
+          (HPow.hPow (SSZPaper.Analytic.fieldGradientSq y x) (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZPaper.Analytic.W4_nonnegative (p : SSZPaper.Analytic.Parameters) (y : SSZPaper.Analytic.SegmentProfile) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Analytic.W4 p y) :=
+  _
+
+theorem SSZPaper.Analytic.capped_functional_lower (p : SSZPaper.Analytic.Parameters) (cap Q : Real)
+  (u : SSZPaper.Analytic.CapDomain p cap) :
+  LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul (HMul.hMul (SSZPaper.Analytic.mstar p) (Real.exp (Neg.neg cap))) Q)
+        (SSZPaper.Analytic.matterT (Prod.fst (Subtype.val u)))) (SSZPaper.Analytic.W2 p (Prod.snd (Subtype.val u))))
+    (SSZPaper.Analytic.capFunctional p cap Q u) :=
+  _
+
+theorem SSZPaper.Analytic.capped_functional_positive (p : SSZPaper.Analytic.Parameters) (cap Q : Real)
+  (hQ : LT.lt (OfNat.ofNat 0) Q) (u : SSZPaper.Analytic.CapDomain p cap) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.capFunctional p cap Q u) :=
+  _
+
+theorem SSZPaper.Analytic.capped_infimum_le_flat (p : SSZPaper.Analytic.Parameters) (cap Q eC eF : Real)
+  (hc : LE.le (OfNat.ofNat 0) cap) (hC : SSZPaper.InfimumWitness (SSZPaper.Analytic.capFunctional p cap Q) eC)
+  (hF : SSZPaper.InfimumWitness (SSZPaper.Analytic.flatFunctional p Q) eF) :
+  LE.le eC eF :=
+  _
+
+theorem SSZPaper.Analytic.capped_infimum_lower (p : SSZPaper.Analytic.Parameters) (cap Q : Real)
+  (hne : Nonempty (SSZPaper.Analytic.CapDomain p cap)) :
+  Exists
+    (fun (e : Real) =>
+    And (GE.ge e (HMul.hMul (HMul.hMul (SSZPaper.Analytic.mstar p) (Real.exp (Neg.neg cap))) Q))
+      (SSZPaper.InfimumWitness (SSZPaper.Analytic.capFunctional p cap Q) e)) :=
+  _
+
+theorem SSZPaper.Analytic.collapse_target_from_profiles (p : SSZPaper.Analytic.Parameters)
+  (hsmall :
+    (forall (Q : Real),
+    GT.gt Q (OfNat.ofNat 0) → (forall (eps : Real),
+    GT.gt eps (OfNat.ofNat 0) → Exists
+      (fun (u : SSZPaper.Analytic.GravityDomain p) => LT.lt (SSZPaper.Analytic.gravityFunctional p Q u) eps)))) :
+  SSZPaper.Analytic.UnboundedGravityCollapseTarget p :=
+  _
+
+theorem SSZPaper.Analytic.collapse_target_from_sequence (p : SSZPaper.Analytic.Parameters)
+  (seq : Real → Nat → SSZPaper.Analytic.GravityDomain p)
+  (hlim :
+    (forall (Q : Real),
+    GT.gt Q (OfNat.ofNat 0) → Filter.Tendsto (fun (n : Nat) => SSZPaper.Analytic.gravityFunctional p Q (seq Q n))
+      Filter.atTop (nhds (OfNat.ofNat 0)))) :
+  SSZPaper.Analytic.UnboundedGravityCollapseTarget p :=
+  _
+
+theorem SSZPaper.Analytic.concrete_potential_lower (p : SSZPaper.Analytic.Parameters) (u : Real)
+  (hu : LE.le (OfNat.ofNat 0) u) :
+  LE.le (HMul.hMul (HPow.hPow (SSZPaper.Analytic.mstar p) (OfNat.ofNat 2)) u) (SSZPaper.Analytic.potential p u) :=
+  _
+
+theorem SSZPaper.Analytic.concrete_potential_nonnegative (p : SSZPaper.Analytic.Parameters) (u : Real)
+  (hu : LE.le (OfNat.ofNat 0) u) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Analytic.potential p u) :=
+  _
+
+theorem SSZPaper.Analytic.concrete_potential_upper (p : SSZPaper.Analytic.Parameters) (u : Real)
+  (hu : LE.le (OfNat.ofNat 0) u) :
+  LE.le (SSZPaper.Analytic.potential p u)
+    (HMul.hMul (HPow.hPow (SSZPaper.Analytic.Parameters.m p) (OfNat.ofNat 2)) u) :=
+  _
+
+theorem SSZPaper.Analytic.density_nonnegative (f : SSZPaper.Analytic.MatterProfile) (x : SSZPaper.Analytic.Space) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Analytic.density f x) :=
+  _
+
+theorem SSZPaper.Analytic.fieldGradientSq.eq_1 (y : SSZPaper.Analytic.SegmentProfile) (x : SSZPaper.Analytic.Space) :
+  Eq (SSZPaper.Analytic.fieldGradientSq y x)
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZPaper.Analytic.SegmentProfile.grad y i x) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.Analytic.fieldGradient_nonnegative (y : SSZPaper.Analytic.SegmentProfile)
+  (x : SSZPaper.Analytic.Space) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Analytic.fieldGradientSq y x) :=
+  _
+
+theorem SSZPaper.Analytic.flatEnergy.eq_1 (p : SSZPaper.Analytic.Parameters) (Q : Real)
+  (f : SSZPaper.Analytic.MatterProfile) :
+  Eq (SSZPaper.Analytic.flatEnergy p Q f)
+    (HAdd.hAdd
+      (HAdd.hAdd (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (SSZPaper.Analytic.normSq f)))
+        (SSZPaper.Analytic.matterT f)) (SSZPaper.Analytic.matterV p f)) :=
+  _
+
+theorem SSZPaper.Analytic.flatToCap._proof_1 (p : SSZPaper.Analytic.Parameters) (cap : Real)
+  (hc : LE.le (OfNat.ofNat 0) cap) (f : SSZPaper.Analytic.FlatDomain p) :
+  And
+    (SSZPaper.Analytic.GravityAdmissible p (Prod.fst (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum))
+      (Prod.snd (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum)))
+    (Filter.Eventually
+      (fun (x : SSZPaper.Analytic.Space) =>
+      And
+        (LE.le (Neg.neg cap)
+          (SSZPaper.Analytic.SegmentProfile.y (Prod.snd (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum)) x))
+        (LE.le (SSZPaper.Analytic.SegmentProfile.y (Prod.snd (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum)) x)
+          (OfNat.ofNat 0))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem SSZPaper.Analytic.flatToCap_energy (p : SSZPaper.Analytic.Parameters) (cap Q : Real)
+  (hc : LE.le (OfNat.ofNat 0) cap) (f : SSZPaper.Analytic.FlatDomain p) :
+  Eq (SSZPaper.Analytic.capFunctional p cap Q (SSZPaper.Analytic.flatToCap p cap _ f))
+    (SSZPaper.Analytic.flatFunctional p Q f) :=
+  _
+
+theorem SSZPaper.Analytic.flatToQuartic._proof_1 (p : SSZPaper.Analytic.Parameters)
+  (f : SSZPaper.Analytic.FlatDomain p) :
+  And
+    (SSZPaper.Analytic.GravityAdmissible p (Prod.fst (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum))
+      (Prod.snd (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum)))
+    (MeasureTheory.Integrable
+      (fun (x : SSZPaper.Analytic.Space) =>
+      HMul.hMul
+        (Real.exp
+          (HMul.hMul (OfNat.ofNat 2)
+            (SSZPaper.Analytic.SegmentProfile.y (Prod.snd (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum)) x)))
+        (HPow.hPow (SSZPaper.Analytic.fieldGradientSq (Prod.snd (Prod.mk (Subtype.val f) SSZPaper.Analytic.vacuum)) x)
+          (OfNat.ofNat 2))) MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZPaper.Analytic.flatToQuartic_energy (p : SSZPaper.Analytic.Parameters) (Q : Real)
+  (f : SSZPaper.Analytic.FlatDomain p) :
+  Eq (SSZPaper.Analytic.quarticFunctional p Q (SSZPaper.Analytic.flatToQuartic p f))
+    (SSZPaper.Analytic.flatFunctional p Q f) :=
+  _
+
+theorem SSZPaper.Analytic.flat_functional_coercive (p : SSZPaper.Analytic.Parameters) (Q : Real)
+  (f : SSZPaper.Analytic.FlatDomain p) :
+  LE.le (HAdd.hAdd (HMul.hMul (SSZPaper.Analytic.mstar p) Q) (SSZPaper.Analytic.matterT (Subtype.val f)))
+    (SSZPaper.Analytic.flatFunctional p Q f) :=
+  _
+
+theorem SSZPaper.Analytic.flat_infimum_lower (p : SSZPaper.Analytic.Parameters) (Q : Real)
+  (hne : Nonempty (SSZPaper.Analytic.FlatDomain p)) :
+  Exists
+    (fun (e : Real) =>
+    And (GE.ge e (HMul.hMul (SSZPaper.Analytic.mstar p) Q))
+      (SSZPaper.InfimumWitness (SSZPaper.Analytic.flatFunctional p Q) e)) :=
+  _
+
+theorem SSZPaper.Analytic.flat_integrated_lower (p : SSZPaper.Analytic.Parameters) (f : SSZPaper.Analytic.MatterProfile)
+  (hf : SSZPaper.Analytic.FlatAdmissible p f) :
+  LE.le (HMul.hMul (HPow.hPow (SSZPaper.Analytic.mstar p) (OfNat.ofNat 2)) (SSZPaper.Analytic.normSq f))
+    (SSZPaper.Analytic.matterV p f) :=
+  _
+
+theorem SSZPaper.Analytic.flat_integrated_upper (p : SSZPaper.Analytic.Parameters) (f : SSZPaper.Analytic.MatterProfile)
+  (hf : SSZPaper.Analytic.FlatAdmissible p f) :
+  LE.le (SSZPaper.Analytic.matterV p f)
+    (HMul.hMul (HPow.hPow (SSZPaper.Analytic.Parameters.m p) (OfNat.ofNat 2)) (SSZPaper.Analytic.normSq f)) :=
+  _
+
+theorem SSZPaper.Analytic.gravityEnergy.eq_1 (p : SSZPaper.Analytic.Parameters) (Q : Real)
+  (f : SSZPaper.Analytic.MatterProfile) (y : SSZPaper.Analytic.SegmentProfile) :
+  Eq (SSZPaper.Analytic.gravityEnergy p Q f y)
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (SSZPaper.Analytic.weightedNorm f y)))
+          (SSZPaper.Analytic.matterT f)) (SSZPaper.Analytic.weightedV p f y)) (SSZPaper.Analytic.W2 p y)) :=
+  _
+
+theorem SSZPaper.Analytic.gravity_energy_lower_of_lapse (p : SSZPaper.Analytic.Parameters) (d Q : Real)
+  (f : SSZPaper.Analytic.MatterProfile) (y : SSZPaper.Analytic.SegmentProfile)
+  (h : SSZPaper.Analytic.GravityAdmissible p f y) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hl :
+    Filter.Eventually (fun (x : SSZPaper.Analytic.Space) => LE.le d (Real.exp (SSZPaper.Analytic.SegmentProfile.y y x)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :
+  LE.le
+    (HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul (SSZPaper.Analytic.mstar p) d) Q) (SSZPaper.Analytic.matterT f))
+      (SSZPaper.Analytic.W2 p y)) (SSZPaper.Analytic.gravityEnergy p Q f y) :=
+  _
+
+theorem SSZPaper.Analytic.gravity_energy_strict_positive (p : SSZPaper.Analytic.Parameters) (Q : Real)
+  (hQ : LT.lt (OfNat.ofNat 0) Q) (f : SSZPaper.Analytic.MatterProfile) (y : SSZPaper.Analytic.SegmentProfile)
+  (h : SSZPaper.Analytic.GravityAdmissible p f y) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.gravityEnergy p Q f y) :=
+  _
+
+theorem SSZPaper.Analytic.infimum_witness_from_lower_bound.{u_1} :
+  forall {X : Type u_1} (E : X → Real),
+  Nonempty X → (forall (a : Real),
+  (forall (x : X), LE.le a (E x)) → Exists (fun (e : Real) => And (GE.ge e a) (SSZPaper.InfimumWitness E e))) :=
+  _
+
+theorem SSZPaper.Analytic.lapse_from_cube_bound (y : Real)
+  (h :
+    LE.le
+      (HPow.hPow (Max.max (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 1) (Real.exp (HDiv.hDiv y (OfNat.ofNat 2)))))
+        (OfNat.ofNat 3)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))) :
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (Real.exp y) :=
+  _
+
+theorem SSZPaper.Analytic.matterT_nonnegative (f : SSZPaper.Analytic.MatterProfile) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Analytic.matterT f) :=
+  _
+
+theorem SSZPaper.Analytic.matterV.eq_1 (p : SSZPaper.Analytic.Parameters) (f : SSZPaper.Analytic.MatterProfile) :
+  Eq (SSZPaper.Analytic.matterV p f)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Analytic.Space) => SSZPaper.Analytic.potential p (SSZPaper.Analytic.density f x))) :=
+  _
+
+theorem SSZPaper.Analytic.morrey_cube_yields_lapse (p : SSZPaper.Analytic.Parameters) (Q C : Real)
+  (hC : LT.lt (OfNat.ofNat 0) C) (hM : SSZPaper.Analytic.MorreyCubeBound p Q C) :
+  SSZPaper.Analytic.LowEnergyLapse p Q (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 8) C)) :=
+  _
+
+theorem SSZPaper.Analytic.mstar_positive (p : SSZPaper.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Analytic.mstar p) :=
+  _
+
+theorem SSZPaper.Analytic.mstar_square (p : SSZPaper.Analytic.Parameters) :
+  Eq (HPow.hPow (SSZPaper.Analytic.mstar p) (OfNat.ofNat 2))
+    (HSub.hSub (HPow.hPow (SSZPaper.Analytic.Parameters.m p) (OfNat.ofNat 2)) (SSZPaper.Analytic.Parameters.lam p)) :=
+  _
+
+theorem SSZPaper.Analytic.normSq.eq_1 (f : SSZPaper.Analytic.MatterProfile) :
+  Eq (SSZPaper.Analytic.normSq f)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Analytic.Space) => SSZPaper.Analytic.density f x)) :=
+  _
+
+theorem SSZPaper.Analytic.quarticEnergy.eq_1 (p : SSZPaper.Analytic.Parameters) (Q : Real)
+  (f : SSZPaper.Analytic.MatterProfile) (y : SSZPaper.Analytic.SegmentProfile) :
+  Eq (SSZPaper.Analytic.quarticEnergy p Q f y)
+    (HAdd.hAdd (SSZPaper.Analytic.gravityEnergy p Q f y) (SSZPaper.Analytic.W4 p y)) :=
+  _
+
+theorem SSZPaper.Analytic.quartic_functional_gap (p : SSZPaper.Analytic.Parameters) (Q E0 : Real)
+  (hL : SSZPaper.Analytic.LowEnergyLapse p Q E0) (u : SSZPaper.Analytic.QuarticDomain p) :
+  LE.le (Min.min E0 (HDiv.hDiv (HMul.hMul (SSZPaper.Analytic.mstar p) Q) (OfNat.ofNat 4)))
+    (SSZPaper.Analytic.quarticFunctional p Q u) :=
+  _
+
+theorem SSZPaper.Analytic.quartic_functional_positive_bound (p : SSZPaper.Analytic.Parameters) (Q E0 : Real)
+  (hQ : LT.lt (OfNat.ofNat 0) Q) (hE0 : LT.lt (OfNat.ofNat 0) E0) (hL : SSZPaper.Analytic.LowEnergyLapse p Q E0) :
+  Exists
+    (fun (a : Real) =>
+    And (GT.gt a (OfNat.ofNat 0))
+      (forall (u : SSZPaper.Analytic.QuarticDomain p), LE.le a (SSZPaper.Analytic.quarticFunctional p Q u))) :=
+  _
+
+theorem SSZPaper.Analytic.quartic_infimum_le_flat (p : SSZPaper.Analytic.Parameters) (Q eR eF : Real)
+  (hR : SSZPaper.InfimumWitness (SSZPaper.Analytic.quarticFunctional p Q) eR)
+  (hF : SSZPaper.InfimumWitness (SSZPaper.Analytic.flatFunctional p Q) eF) :
+  LE.le eR eF :=
+  _
+
+theorem SSZPaper.Analytic.quartic_positive_infimum_from_lapse (p : SSZPaper.Analytic.Parameters)
+  (hne : Nonempty (SSZPaper.Analytic.QuarticDomain p))
+  (hL :
+    (forall (Q : Real),
+    GT.gt Q (OfNat.ofNat 0) → Exists
+      (fun (E0 : Real) => And (GT.gt E0 (OfNat.ofNat 0)) (SSZPaper.Analytic.LowEnergyLapse p Q E0)))) :
+  SSZPaper.Analytic.QuarticPositiveInfimumTarget p :=
+  _
+
+theorem SSZPaper.Analytic.quartic_positive_infimum_from_morrey (p : SSZPaper.Analytic.Parameters)
+  (hne : Nonempty (SSZPaper.Analytic.QuarticDomain p))
+  (hM :
+    (forall (Q : Real),
+    GT.gt Q (OfNat.ofNat 0) → Exists
+      (fun (C : Real) => And (GT.gt C (OfNat.ofNat 0)) (SSZPaper.Analytic.MorreyCubeBound p Q C)))) :
+  SSZPaper.Analytic.QuarticPositiveInfimumTarget p :=
+  _
+
+theorem SSZPaper.Analytic.vacuum._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Analytic.vacuum._proof_2 :
+  MeasureTheory.MemLp
+    (fun (x._@.Mathlib.MeasureTheory.Function.LpSeminorm.Basic.4216716646._hygCtx._hyg.58 : SSZPaper.Analytic.Space) =>
+    OfNat.ofNat 0) (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZPaper.Analytic.vacuum._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Analytic.vacuum._proof_4 (i : Fin (OfNat.ofNat 3)) :
+  MeasureTheory.MemLp
+    (fun (x._@.Mathlib.MeasureTheory.Function.LpSeminorm.Basic.4216716646._hygCtx._hyg.58 : SSZPaper.Analytic.Space) =>
+    OfNat.ofNat 0) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZPaper.Analytic.vacuum._proof_5 (i : Fin (OfNat.ofNat 3)) (test : SSZPaper.Analytic.Space → Real)
+  (a._@._internal.0.SSZEnergyBridges.2576667793._hygCtx._hyg.32 : ContDiff Real Top.top test)
+  (a._@._internal.0.SSZEnergyBridges.2576667793._hygCtx._hyg.33 : HasCompactSupport test) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Analytic.Space) =>
+      HMul.hMul (OfNat.ofNat 0) (DFunLike.coe (fderiv Real test x) (Pi.single i (OfNat.ofNat 1)))))
+    (Neg.neg
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Analytic.Space) => HMul.hMul (OfNat.ofNat 0) (test x)))) :=
+  _
+
+theorem SSZPaper.Analytic.vacuum.eq_1 :
+  Eq SSZPaper.Analytic.vacuum
+    (SSZPaper.Analytic.SegmentProfile.mk
+      (fun (x._@.SSZEnergyBridges.2576667793._hygCtx._hyg.9 : SSZPaper.Analytic.Space) => OfNat.ofNat 0)
+      (fun (x._@.SSZEnergyBridges.2576667793._hygCtx._hyg.14 : Fin (OfNat.ofNat 3))
+        (x._@.SSZEnergyBridges.2576667793._hygCtx._hyg.9 : SSZPaper.Analytic.Space) =>
+      OfNat.ofNat 0) _ _ _) :=
+  _
+
+theorem SSZPaper.Analytic.vacuum_field_energy (p : SSZPaper.Analytic.Parameters) :
+  And (Eq (SSZPaper.Analytic.W2 p SSZPaper.Analytic.vacuum) (OfNat.ofNat 0))
+    (Eq (SSZPaper.Analytic.W4 p SSZPaper.Analytic.vacuum) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZPaper.Analytic.vacuum_gravity_admissible (p : SSZPaper.Analytic.Parameters)
+  (f : SSZPaper.Analytic.FlatDomain p) :
+  SSZPaper.Analytic.GravityAdmissible p (Subtype.val f) SSZPaper.Analytic.vacuum :=
+  _
+
+theorem SSZPaper.Analytic.vacuum_weighted_norm (f : SSZPaper.Analytic.MatterProfile) :
+  Eq (SSZPaper.Analytic.weightedNorm f SSZPaper.Analytic.vacuum) (SSZPaper.Analytic.normSq f) :=
+  _
+
+theorem SSZPaper.Analytic.vacuum_weighted_potential (p : SSZPaper.Analytic.Parameters)
+  (f : SSZPaper.Analytic.MatterProfile) :
+  Eq (SSZPaper.Analytic.weightedV p f SSZPaper.Analytic.vacuum) (SSZPaper.Analytic.matterV p f) :=
+  _
+
+theorem SSZPaper.Analytic.weightedNorm.eq_1 (f : SSZPaper.Analytic.MatterProfile)
+  (y : SSZPaper.Analytic.SegmentProfile) :
+  Eq (SSZPaper.Analytic.weightedNorm f y)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Analytic.Space) =>
+      HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) (SSZPaper.Analytic.SegmentProfile.y y x)))
+        (SSZPaper.Analytic.density f x))) :=
+  _
+
+theorem SSZPaper.Analytic.weightedV.eq_1 (p : SSZPaper.Analytic.Parameters) (f : SSZPaper.Analytic.MatterProfile)
+  (y : SSZPaper.Analytic.SegmentProfile) :
+  Eq (SSZPaper.Analytic.weightedV p f y)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Analytic.Space) =>
+      HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (SSZPaper.Analytic.SegmentProfile.y y x)))
+        (SSZPaper.Analytic.potential p (SSZPaper.Analytic.density f x)))) :=
+  _
+
+theorem SSZPaper.Analytic.weightedV_nonnegative (p : SSZPaper.Analytic.Parameters) (f : SSZPaper.Analytic.MatterProfile)
+  (y : SSZPaper.Analytic.SegmentProfile) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Analytic.weightedV p f y) :=
+  _
+
+theorem SSZPaper.Analytic.weighted_integrand_lower (p : SSZPaper.Analytic.Parameters) (d : Real)
+  (f : SSZPaper.Analytic.MatterProfile) (y : SSZPaper.Analytic.SegmentProfile) (x : SSZPaper.Analytic.Space)
+  (hd : LT.lt (OfNat.ofNat 0) d) (hl : LE.le d (Real.exp (SSZPaper.Analytic.SegmentProfile.y y x))) :
+  LE.le
+    (HMul.hMul (HPow.hPow (HMul.hMul (SSZPaper.Analytic.mstar p) d) (OfNat.ofNat 2))
+      (HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) (SSZPaper.Analytic.SegmentProfile.y y x)))
+        (SSZPaper.Analytic.density f x)))
+    (HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (SSZPaper.Analytic.SegmentProfile.y y x)))
+      (SSZPaper.Analytic.potential p (SSZPaper.Analytic.density f x))) :=
+  _
+
+theorem SSZPaper.Analytic.weighted_integrand_nonnegative (p : SSZPaper.Analytic.Parameters)
+  (f : SSZPaper.Analytic.MatterProfile) (y : SSZPaper.Analytic.SegmentProfile) (x : SSZPaper.Analytic.Space) :
+  LE.le (OfNat.ofNat 0)
+    (HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (SSZPaper.Analytic.SegmentProfile.y y x)))
+      (SSZPaper.Analytic.potential p (SSZPaper.Analytic.density f x))) :=
+  _
+
+theorem SSZPaper.Analytic.weighted_integrated_lower (p : SSZPaper.Analytic.Parameters) (d : Real)
+  (f : SSZPaper.Analytic.MatterProfile) (y : SSZPaper.Analytic.SegmentProfile)
+  (h : SSZPaper.Analytic.GravityAdmissible p f y) (hd : LT.lt (OfNat.ofNat 0) d)
+  (hl :
+    Filter.Eventually (fun (x : SSZPaper.Analytic.Space) => LE.le d (Real.exp (SSZPaper.Analytic.SegmentProfile.y y x)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :
+  LE.le
+    (HMul.hMul (HPow.hPow (HMul.hMul (SSZPaper.Analytic.mstar p) d) (OfNat.ofNat 2))
+      (SSZPaper.Analytic.weightedNorm f y)) (SSZPaper.Analytic.weightedV p f y) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

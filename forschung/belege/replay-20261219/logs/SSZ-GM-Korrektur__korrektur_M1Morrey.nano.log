@@ -1,0 +1,458 @@
+theorem SSZ.M1.MorreyMixed._proof_1 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)
+    SSZPaper.Korrektur.Analytic.Space :=
+  _
+
+theorem SSZ.M1.abs_poly_le (s : Real) (hs : LE.le (OfNat.ofNat 0) s) :
+  LE.le
+    (abs
+      (HSub.hSub
+        (HSub.hSub
+          (HAdd.hAdd
+            (HAdd.hAdd (Neg.neg (HPow.hPow s (OfNat.ofNat 4)))
+              (HMul.hMul (OfNat.ofNat 4) (HPow.hPow s (OfNat.ofNat 3))))
+            (HMul.hMul (OfNat.ofNat 6) (HPow.hPow s (OfNat.ofNat 2)))) (HMul.hMul (OfNat.ofNat 4) s)) (OfNat.ofNat 1)))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow s (OfNat.ofNat 4)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow s (OfNat.ofNat 3))))
+          (HMul.hMul (OfNat.ofNat 6) (HPow.hPow s (OfNat.ofNat 2)))) (HMul.hMul (OfNat.ofNat 4) s)) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.M1.abs_pow_six (t : Real) : Eq (HPow.hPow (abs t) (OfNat.ofNat 6)) (HPow.hPow t (OfNat.ofNat 6)) := _
+
+theorem SSZ.M1.continuous_lapseMajorant : Continuous SSZ.M1.lapseMajorant := _
+
+theorem SSZ.M1.continuous_lapseMajorantDeriv : Continuous SSZ.M1.lapseMajorantDeriv := _
+
+theorem SSZ.M1.deriv_abs_three_le_four (s : Real) (hs : LE.le (OfNat.ofNat 0) s) :
+  LE.le
+    (HMul.hMul (OfNat.ofNat 3)
+      (abs (HSub.hSub (HSub.hSub (HPow.hPow s (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) s)) (OfNat.ofNat 1))))
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.deriv_bound_all (s : Real) (hs : LT.lt (OfNat.ofNat 0) s) :
+  LE.le
+    (HMul.hMul s
+      (abs (HSub.hSub (HSub.hSub (HPow.hPow s (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) s)) (OfNat.ofNat 1))))
+    (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.deriv_bound_large (s : Real) (hs : LT.lt (OfNat.ofNat 0) s) (h : LE.le (OfNat.ofNat 1) s) :
+  LE.le
+    (HMul.hMul s
+      (abs (HSub.hSub (HSub.hSub (HPow.hPow s (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) s)) (OfNat.ofNat 1))))
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.deriv_bound_small (s : Real) (hs : LT.lt (OfNat.ofNat 0) s) (h : LE.le s (OfNat.ofNat 1)) :
+  LE.le (abs (HSub.hSub (HSub.hSub (HPow.hPow s (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) s)) (OfNat.ofNat 1)))
+    (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.exp_double (t : Real) :
+  Eq (Real.exp (HMul.hMul (OfNat.ofNat 2) t)) (HPow.hPow (Real.exp t) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.exp_half_sq (t : Real) :
+  Eq (Real.exp t) (HPow.hPow (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.exp_half_sub_one_le (t : Real) (h0 : LE.le (OfNat.ofNat 0) t) (ht : LE.le t (OfNat.ofNat 1)) :
+  LE.le (HSub.hSub (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 1)) t :=
+  _
+
+theorem SSZ.M1.exp_quarter (t : Real) :
+  Eq (Real.exp (HMul.hMul (OfNat.ofNat 2) t)) (HPow.hPow (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 4)) :=
+  _
+
+theorem SSZ.M1.gnormSq_nonneg (g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real)
+  (z : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le (OfNat.ofNat 0) (SSZ.M1.gnormSq g z) :=
+  _
+
+theorem SSZ.M1.gnormSq_scale (a : SSZPaper.Korrektur.Analytic.Space → Real)
+  (g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real) (z : SSZPaper.Korrektur.Analytic.Space) :
+  Eq
+    (SSZ.M1.gnormSq (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul (a x) (g i x))
+      z) (HMul.hMul (HPow.hPow (a z) (OfNat.ofNat 2)) (SSZ.M1.gnormSq g z)) :=
+  _
+
+theorem SSZ.M1.hasDerivAt_exp_half (t : Real) :
+  HasDerivAt (fun (x : Real) => Real.exp (HDiv.hDiv x (OfNat.ofNat 2)))
+    (HDiv.hDiv (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 2)) t :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant (t : Real) : HasDerivAt SSZ.M1.lapseMajorant (SSZ.M1.lapseMajorantDeriv t) t :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorant._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.hasDerivAt_lapseMajorantDeriv (t : Real) :
+  HasDerivAt SSZ.M1.lapseMajorantDeriv (SSZ.M1.lapseMajorantSecondDeriv t) t :=
+  _
+
+theorem SSZ.M1.integrable_fieldGradientSq (y : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZPaper.Korrektur.Analytic.fieldGradientSq y x)
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.integrable_lapseMajorant_pow6 (y : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HPow.hPow (abs (SSZ.M1.lapseMajorant (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))) (OfNat.ofNat 6))
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.integral_le_const_mul_of_ae_le (A B : SSZPaper.Korrektur.Analytic.Space → Real) (c : Real)
+  (hA : MeasureTheory.AEStronglyMeasurable A MeasureTheory.MeasureSpace.volume)
+  (hB : MeasureTheory.Integrable B MeasureTheory.MeasureSpace.volume)
+  (hnn :
+    Filter.Eventually (fun (x : SSZPaper.Korrektur.Analytic.Space) => LE.le (OfNat.ofNat 0) (A x))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+  (h :
+    Filter.Eventually (fun (x : SSZPaper.Korrektur.Analytic.Space) => LE.le (A x) (HMul.hMul c (B x)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :
+  And (MeasureTheory.Integrable A MeasureTheory.MeasureSpace.volume)
+    (LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : SSZPaper.Korrektur.Analytic.Space) => A x))
+      (HMul.hMul c
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => B x)))) :=
+  _
+
+theorem SSZ.M1.lapseMajorant._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.lapseMajorant.eq_1 (t : Real) :
+  Eq (SSZ.M1.lapseMajorant t)
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))))
+      (HDiv.hDiv (OfNat.ofNat 2) (HAdd.hAdd (Real.exp t) (OfNat.ofNat 1)))) :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_abs_le (t : Real) : LE.le (abs (SSZ.M1.lapseMajorantDeriv t)) (OfNat.ofNat 4) := _
+
+theorem SSZ.M1.lapseMajorantDeriv_abs_le_of_ge (t : Real)
+  (h : LE.le (OfNat.ofNat 1) (Real.exp (HDiv.hDiv t (OfNat.ofNat 2)))) :
+  LE.le (abs (SSZ.M1.lapseMajorantDeriv t)) (OfNat.ofNat 4) :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_abs_le_of_le (t : Real)
+  (h : LE.le (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  LE.le (abs (SSZ.M1.lapseMajorantDeriv t)) (HMul.hMul (OfNat.ofNat 3) (Real.exp (HDiv.hDiv t (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_abs_le_one (t : Real) : LE.le (abs (SSZ.M1.lapseMajorantDeriv t)) (OfNat.ofNat 1) := _
+
+theorem SSZ.M1.lapseMajorantDeriv_closed (t : Real) :
+  Eq (SSZ.M1.lapseMajorantDeriv t)
+    (HDiv.hDiv
+      (HMul.hMul (Real.exp (HDiv.hDiv t (OfNat.ofNat 2)))
+        (HSub.hSub
+          (HSub.hSub (HPow.hPow (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))) (OfNat.ofNat 2))
+            (HMul.hMul (OfNat.ofNat 2) (Real.exp (HDiv.hDiv t (OfNat.ofNat 2))))) (OfNat.ofNat 1)))
+      (HPow.hPow (HAdd.hAdd (Real.exp t) (OfNat.ofNat 1)) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le (t : Real) :
+  LE.le (HPow.hPow (SSZ.M1.lapseMajorantDeriv t) (OfNat.ofNat 4))
+    (HMul.hMul (OfNat.ofNat 256) (Real.exp (HMul.hMul (OfNat.ofNat 2) t))) :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp (t : Real) :
+  LE.le (HPow.hPow (SSZ.M1.lapseMajorantDeriv t) (OfNat.ofNat 4))
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 256) (OfNat.ofNat 81)) (Real.exp (HMul.hMul (OfNat.ofNat 2) t))) :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapseMajorantDeriv_pow4_le_exp._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapseMajorantSecondDeriv._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.lapseMajorantSecondDeriv._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.lapseMajorantSecondDeriv_abs_le (t : Real) :
+  LE.le (abs (SSZ.M1.lapseMajorantSecondDeriv t)) (OfNat.ofNat 4) :=
+  _
+
+theorem SSZ.M1.lapseMajorant_abs_le_of_abs_le (t : Real) (ht : LE.le (abs t) (OfNat.ofNat 1)) :
+  LE.le (abs (SSZ.M1.lapseMajorant t)) (HMul.hMul (OfNat.ofNat 2) (abs t)) :=
+  _
+
+theorem SSZ.M1.lapseMajorant_abs_le_two (t : Real) : LE.le (abs (SSZ.M1.lapseMajorant t)) (OfNat.ofNat 2) := _
+
+theorem SSZ.M1.lapseMajorant_pow6_le (t : Real) :
+  LE.le (HPow.hPow (abs (SSZ.M1.lapseMajorant t)) (OfNat.ofNat 6))
+    (HMul.hMul (OfNat.ofNat 64) (HPow.hPow t (OfNat.ofNat 6))) :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (hO1 :
+    (forall (v : SSZPaper.Korrektur.Analytic.Space → Real)
+      (g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real),
+    SSZ.M1.MorreyMixed v g))
+  (hchain :
+    SSZPaper.Korrektur.Analytic.WeakGradient
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      SSZ.M1.lapseMajorant (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (SSZ.M1.morreyGrad y))
+  (hW4int :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)))
+        (HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y x) (OfNat.ofNat 2)))
+      MeasureTheory.MeasureSpace.volume) :
+  Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    LE.le
+      (HPow.hPow
+        (Max.max (OfNat.ofNat 0)
+          (HSub.hSub (OfNat.ofNat 1)
+            (Real.exp (HDiv.hDiv (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x) (OfNat.ofNat 2))))) (OfNat.ofNat 3))
+      (HMul.hMul (SSZ.M1.morreyC p)
+        (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p y) (SSZPaper.Korrektur.Analytic.W4 p y))))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapse_cube_estimate_of_morrey._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.lapse_le_majorant (t : Real) :
+  LE.le (Max.max (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 1) (Real.exp (HDiv.hDiv t (OfNat.ofNat 2)))))
+    (abs (SSZ.M1.lapseMajorant t)) :=
+  _
+
+theorem SSZ.M1.lipschitzWith_lapseMajorant : LipschitzWith (OfNat.ofNat 1) SSZ.M1.lapseMajorant := _
+
+theorem SSZ.M1.lipschitzWith_lapseMajorantDeriv : LipschitzWith (OfNat.ofNat 4) SSZ.M1.lapseMajorantDeriv := _
+
+theorem SSZ.M1.majorant_grad_bounds (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (hW4int :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)))
+        (HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y x) (OfNat.ofNat 2)))
+      MeasureTheory.MeasureSpace.volume) :
+  And
+    (MeasureTheory.Integrable (fun (z : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gnormSq (SSZ.M1.morreyGrad y) z)
+      MeasureTheory.MeasureSpace.volume)
+    (And
+      (LE.le
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (z : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gnormSq (SSZ.M1.morreyGrad y) z))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZPaper.Korrektur.Analytic.fieldGradientSq y x)))
+      (And
+        (MeasureTheory.Integrable
+          (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (SSZ.M1.gnormSq (SSZ.M1.morreyGrad y) z) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+        (LE.le
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+            HPow.hPow (SSZ.M1.gnormSq (SSZ.M1.morreyGrad y) z) (OfNat.ofNat 2)))
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 256) (OfNat.ofNat 81))
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+              HMul.hMul (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)))
+                (HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y x) (OfNat.ofNat 2)))))))) :=
+  _
+
+theorem SSZ.M1.morreyC._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 35) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.morreyK._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 80) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.morreyK._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.morreyK._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 15) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.morreyProfile_aestronglyMeasurable (y : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  And
+    (MeasureTheory.AEStronglyMeasurable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      SSZ.M1.lapseMajorant (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) MeasureTheory.MeasureSpace.volume)
+    (forall (i : Fin (OfNat.ofNat 3)),
+    MeasureTheory.AEStronglyMeasurable (SSZ.M1.morreyGrad y i) MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.one_sub_exp_half_le (t : Real) (ht : LE.le t (OfNat.ofNat 0)) :
+  LE.le (HSub.hSub (OfNat.ofNat 1) (Real.exp (HDiv.hDiv t (OfNat.ofNat 2)))) (Neg.neg t) :=
+  _
+
+theorem SSZ.M1.quartic_positive_infimum_of_obligations (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (hO1 :
+    (forall (v : SSZPaper.Korrektur.Analytic.Space → Real)
+      (g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real),
+    SSZ.M1.MorreyMixed v g)) (hO2 : SSZ.M1.MajorantChainRule) :
+  SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p :=
+  _
+
+theorem SSZ.M1.segmentProfile_aestronglyMeasurable (y : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  And
+    (MeasureTheory.AEStronglyMeasurable (SSZPaper.Korrektur.Analytic.SegmentProfile.y y)
+      MeasureTheory.MeasureSpace.volume)
+    (forall (i : Fin (OfNat.ofNat 3)),
+    MeasureTheory.AEStronglyMeasurable (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i)
+      MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.sqrt_mul_le (a b c d : Real) (ha : LE.le (OfNat.ofNat 0) a) (h1 : LE.le a c) (h2 : LE.le b d) :
+  LE.le (HMul.hMul (Real.sqrt a) (Real.sqrt b)) (Real.sqrt (HMul.hMul c d)) :=
+  _
+
+theorem SSZ.M1.sqrt_mul_le_add (a b : Real) (ha : LE.le (OfNat.ofNat 0) a) (hb : LE.le (OfNat.ofNat 0) b) :
+  LE.le (Real.sqrt (HMul.hMul a b)) (HDiv.hDiv (HAdd.hAdd a b) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.M1.sqrt_sq_mul (k x : Real) (hk : LE.le (OfNat.ofNat 0) k) :
+  Eq (Real.sqrt (HMul.hMul (HPow.hPow k (OfNat.ofNat 2)) x)) (HMul.hMul k (Real.sqrt x)) :=
+  _
+
+theorem SSZ.M1.sum_pow_le (s : Real) (hs : LE.le (OfNat.ofNat 0) s) :
+  LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow s (OfNat.ofNat 5)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow s (OfNat.ofNat 4))))
+          (HMul.hMul (OfNat.ofNat 6) (HPow.hPow s (OfNat.ofNat 3))))
+        (HMul.hMul (OfNat.ofNat 4) (HPow.hPow s (OfNat.ofNat 2)))) s)
+    (HMul.hMul (OfNat.ofNat 8) (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow s (OfNat.ofNat 2))) (OfNat.ofNat 3))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

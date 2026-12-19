@@ -1,0 +1,114 @@
+[
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.chargeFloor._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.chargeFloor.eq_1",
+  "type": "∀ (Q E : ℝ), SSZ.M1.chargeFloor Q E = Q ^ 2 / (4 * E)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.charge_loss",
+  "type": "∀ {Q a b d : ℝ},\n  0 < a →\n    0 < b →\n      a / 2 ≤ b →\n        a ≤ d →\n          ∀ {z : ℝ}, 0 ≤ z → d - b ≤ z → SSZPaper.chargeTerm Q b - SSZPaper.chargeTerm Q d ≤ Q ^ 2 / (2 * a ^ 2) * z"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.charge_loss._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.charge_loss._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.charge_loss._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.charge_loss._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.charge_loss._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.charge_loss._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.charge_loss._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.mass_floor",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E : ℝ},\n  0 < E →\n    ∀ (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      SSZPaper.Korrektur.Analytic.quarticFunctional p Q s ≤ E → SSZ.M1.chargeFloor Q E ≤ SSZ.M1.massJ s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.removal_cost",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q e : ℝ},\n  0 < Q →\n    ∀ (s u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n        ∀ {z err loss : ℕ → ℝ},\n          Filter.Tendsto z Filter.atTop (nhds 0) →\n            Filter.Tendsto err Filter.atTop (nhds 0) →\n              (∀ᶠ (n : ℕ) in Filter.atTop,\n                  0 ≤ z n ∧\n                    0 ≤ loss n ∧\n                      SSZ.M1.massJ (s n) - SSZ.M1.massJ (u n) ≤ z n ∧\n                        SSZ.M1.localPart p (u n) + loss n ≤ SSZ.M1.localPart p (s n) + err n) →\n                Filter.Tendsto loss Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.vanishing_charge_piece",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q e : ℝ},\n  0 < Q →\n    ∀ (s u v : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n        Filter.Tendsto (fun n => SSZ.M1.massJ (v n)) Filter.atTop (nhds 0) →\n          ∀ {err : ℕ → ℝ},\n            Filter.Tendsto err Filter.atTop (nhds 0) →\n              (∀ᶠ (n : ℕ) in Filter.atTop,\n                  |SSZ.M1.massJ (u n) + SSZ.M1.massJ (v n) - SSZ.M1.massJ (s n)| ≤ err n ∧\n                    SSZ.M1.localPart p (u n) + SSZ.M1.localPart p (v n) ≤ SSZ.M1.localPart p (s n) + err n) →\n                Filter.Tendsto (fun n => SSZ.M1.localPart p (v n)) Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.chargeTerm.eq_1",
+  "type": "∀ (Q I : ℝ), SSZPaper.chargeTerm Q I = Q ^ 2 / (4 * I)"
+ }
+]

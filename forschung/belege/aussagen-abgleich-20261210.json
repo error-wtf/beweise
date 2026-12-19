@@ -1175,6 +1175,46 @@
    "bytegleich": false
   },
   {
+   "modul": "RH-PTATG/MoebiusProducerReduction",
+   "repo": "forschung/riemann/ptatg/MoebiusProducerReduction.lean",
+   "original": "quellen/ssz-vorlagen/PTATG/skelett/MoebiusProducerReduction.lean",
+   "sha256_original": "46699493097956e43bbf774cc76901b039a45287b6b0400e9d8c63e9798552ff",
+   "sha256": "f9c0ef3780d07af0c46e10b914ee157e8041ec88aef3f599302b4bf68b1a21d4",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 20,
+   "entfernt": [],
+   "hinzugefuegt": [
+    "afOf",
+    "afOf_apply_ne",
+    "afOf_apply_zero",
+    "afOf_dconv",
+    "afSub_apply",
+    "dconv_apply_ne",
+    "dconv_apply_zero",
+    "dconv_done_expand",
+    "dconv_eq_af_mul",
+    "muLe_add_muGt",
+    "mu_zero",
+    "reindex_triple",
+    "vaughanK_eq_sum_Icc'"
+   ],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "vaughanK_eq_sum_Icc",
+     "art": "Aussage",
+     "vorlage": "theorem vaughanK_eq_sum_Icc (W : ℝ → ℂ) {R X y : ℝ} {N : ℕ} (hy : 0 < y) (hN : R * X / y < N) (hsupp : ∀ y : ℝ, y ∉ Set.Icc 1 R → W y = 0) : vaughanK W y = ∑ m ∈ Finset.Icc 1 N, W ((m : ℝ) * y) / (m : ℂ) := by",
+     "fassung": "theorem vaughanK_eq_sum_Icc (W : ℝ → ℂ) {R X y : ℝ} {N : ℕ} (hy : 0 < y) (hX : 1 ≤ X) (hN : R * X / y < N) (hsupp : ∀ y : ℝ, y ∉ Set.Icc 1 R → W y = 0) : vaughanK W y = ∑ m ∈ Finset.Icc 1 N, W ((m : ℝ) * y) / (m : ℂ) := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
    "modul": "SSZ-Core/Audit",
    "repo": "forschung/ssz/carmen-core/Audit.lean",
    "original": "quellen/ssz-vorlagen/SSZ_V15_Back_to_the_Core/core/Audit.lean",
@@ -2134,6 +2174,236 @@
    "bytegleich": false
   },
   {
+   "modul": "SSZ-V25/CatMapDynamics",
+   "repo": "forschung/ssz/phasemodelle/v25/CatMapDynamics.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/CatMapDynamics.lean",
+   "sha256_original": "898569627ff8927dda94f33b24745128c3c688249ef63744d34bdfe66c8fd538",
+   "sha256": "a03190c32566ffd0a92a6b27cb1be504bc79779477f5737a62c42e3d37e6f55d",
+   "korrekturarten": [
+    "Aussage",
+    "Beweis"
+   ],
+   "deklarationen": 27,
+   "entfernt": [
+    "catM4_ergodic",
+    "catM4_mixing",
+    "catMap_ergodic",
+    "catMap_mixing",
+    "goldBH_ergodic",
+    "goldBH_mixing",
+    "goldBH_sq_ergodic",
+    "goldBH_sq_mixing",
+    "torusMap_ergodic",
+    "torusMap_mixing"
+   ],
+   "hinzugefuegt": [
+    "catM_pow_entries",
+    "fourier_sum_index",
+    "fourier_sum_smul_coord",
+    "toCircle_sum"
+   ],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "torus_iterate_conjugacy",
+     "art": "Aussage",
+     "vorlage": "theorem torus_iterate_conjugacy (k : ℕ) (x : UnitAddTorus (Fin 4)) : (torusMap catM4)^[k] (intAction conjU x) = intAction conjU ((torusMap (goldBH * goldBH))^[k] x) := by",
+     "fassung": "theorem torus_iterate_conjugacy (k : ℕ) (x : UnitAddTorus (Fin 4)) : (torusMap (goldBH * goldBH))^[k] (intAction conjU x) = intAction conjU ((torusMap catM4)^[k] x) := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-V25/FivePhaseTorusConjugacy",
+   "repo": "forschung/ssz/phasemodelle/v25/FivePhaseTorusConjugacy.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/FivePhaseTorusConjugacy.lean",
+   "sha256_original": "464f6076aa69c20446481ca408c4eaec72f12f4c8561fedbd3f0d8be782a9bb7",
+   "sha256": "4ca5b74cf0f2e19527ce4a5942edea09953fe5d3fe803d442ccb0a42704a2812",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 29,
+   "entfernt": [],
+   "hinzugefuegt": [
+    "basisVR_entry",
+    "basisVR_mulVec_coe",
+    "conjUR_entry",
+    "conjUR_mulVec_coe",
+    "conjUR_mulVec_invR",
+    "conjUR_mul_invR",
+    "conjU_catM",
+    "conjU_fibQ",
+    "conjU_mulVec_inv",
+    "conjUinvR",
+    "conjUinvR_entry",
+    "conjUinvR_mulVec_coe",
+    "conjUinvR_mulVec_conjUR",
+    "conjUinvR_mul_conjUR",
+    "conjUinv_mulVec_conjU",
+    "goldBHR",
+    "goldBHR_sq_conjU",
+    "goldBHR_sq_eq",
+    "goldBHR_sq_mul_conjUR",
+    "goldBH_pow_fib_aux",
+    "goldBR_basisVR",
+    "intertwineR",
+    "mapMatR"
+   ],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "torus_conjugacy_catM",
+     "art": "Aussage",
+     "vorlage": "theorem torus_conjugacy_catM (x : Fin 4 → UnitAddCircle) : intAction catM4 (intAction conjU x) = intAction conjU (intAction goldBH (intAction goldBH x)) := by",
+     "fassung": "theorem torus_conjugacy_catM (x : Fin 4 → UnitAddCircle) : intAction goldBH (intAction goldBH (intAction conjU x)) = intAction conjU (intAction catM4 x) := by"
+    },
+    {
+     "name": "torus_conjugacy_fibQ",
+     "art": "Aussage",
+     "vorlage": "theorem torus_conjugacy_fibQ (x : Fin 4 → UnitAddCircle) : intAction fibQ4 (intAction conjU x) = intAction conjU (intAction goldBH x) := by",
+     "fassung": "theorem torus_conjugacy_fibQ (x : Fin 4 → UnitAddCircle) : intAction goldBH (intAction conjU x) = intAction conjU (intAction fibQ4 x) := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-V25/OFFEN_CatMapDynamics",
+   "repo": "forschung/ssz/phasemodelle/v25/OFFEN_CatMapDynamics.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/CatMapDynamics.lean",
+   "sha256_original": "898569627ff8927dda94f33b24745128c3c688249ef63744d34bdfe66c8fd538",
+   "sha256": "3bb0fa464e1c03fe408cc13c1a6954171a8384693e2ad597756e071a271ac765",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 27,
+   "entfernt": [
+    "catM4_measurePreserving",
+    "catM_transpose_pow_ne_one",
+    "catMap_measurePreserving",
+    "goldBH_measurePreserving",
+    "goldBH_pow_fib_real",
+    "goldBH_sq_measurePreserving",
+    "mFourier_torusMap",
+    "relative_torus_lyapunov",
+    "torusHaar",
+    "torusHaar_isAddHaarMeasure",
+    "torusHaar_isProbabilityMeasure",
+    "torusMap",
+    "torusMap_add",
+    "torusMap_bijective",
+    "torusMap_continuous",
+    "torusMap_measurePreserving",
+    "torus_iterate_conjugacy"
+   ],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "torusMap_ergodic",
+     "art": "Aussage",
+     "vorlage": "theorem torusMap_ergodic {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → (A ^ k)ᵀ ≠ 1) : Ergodic (torusMap A) (torusHaar n) := by",
+     "fassung": "theorem torusMap_ergodic {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → ((A ^ k)ᵀ - 1).det ≠ 0) : Ergodic (torusMap A) (torusHaar n) := by"
+    },
+    {
+     "name": "torusMap_mixing",
+     "art": "Aussage",
+     "vorlage": "theorem torusMap_mixing {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → (A ^ k)ᵀ ≠ 1) (g h' : UnitAddTorus n → ℂ) (hg : Continuous g) (hh : Continuous h') : Tendsto (fun k : ℕ => ∫ x, g ((torusMap A)^[k] x) * h' x ∂(torusHaar n)) atTop (𝓝 ((∫ x, g x ∂(torusHaar n)) * (∫ x, h' x ∂(torusHaar n)))) := by",
+     "fassung": "theorem torusMap_mixing {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → ((A ^ k)ᵀ - 1).det ≠ 0) (g h' : UnitAddTorus n → ℂ) (hg : Continuous g) (hh : Continuous h') : Tendsto (fun k : ℕ => ∫ x, g ((torusMap A)^[k] x) * h' x ∂(torusHaar n)) atTop (𝓝 ((∫ x, g x ∂(torusHaar n)) * (∫ x, h' x ∂(torusHaar n)))) := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-V25/SegmentationReconstruction",
+   "repo": "forschung/ssz/phasemodelle/v25/SegmentationReconstruction.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SegmentationReconstruction.lean",
+   "sha256_original": "7562751339bec93f5d6ba7fa8b31a2346664146727163b2bb8aff1b02f2ad512",
+   "sha256": "04bb9b66d679da646af5e0657d0f63408d0636015c2b88a4ec4ec1041cb25c6c",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 27,
+   "entfernt": [
+    "arcChord_even",
+    "arcChord_limit_pi",
+    "arcChord_limit_two",
+    "arcChord_quadratic",
+    "arcChord_scale",
+    "arcChord_second_order",
+    "arcHalf_eq_integral",
+    "chordHalf_eq_dist",
+    "invSeg_above_paperSub",
+    "invSeg_error_asymptotic",
+    "invSeg_tendsto_pi",
+    "logSpiral_deriv",
+    "paperSub_strictAnti",
+    "paperSub_tendsto_two",
+    "paperSub_value_zero",
+    "phiSeg_eq",
+    "phiSeg_tendsto_pi",
+    "spiral_curvature",
+    "spiral_deriv_deriv",
+    "spiral_hasDerivAt",
+    "spiral_speed",
+    "twoScale_arcChord"
+   ],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "arcChord_eq",
+     "art": "Aussage",
+     "vorlage": "theorem arcChord_eq (R k : ℝ) (hk : k ≠ 0) : arcChord R k = 2 * Real.sqrt (1 + k ^ 2) / k * Real.tanh (Real.pi * k / 2) := by",
+     "fassung": "theorem arcChord_eq (R k : ℝ) (hk : k ≠ 0) (hR : R ≠ 0) : arcChord R k = 2 * Real.sqrt (1 + k ^ 2) / k * Real.tanh (Real.pi * k / 2) := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-V25/SpiralScalingCorrections",
+   "repo": "forschung/ssz/phasemodelle/v25/SpiralScalingCorrections.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingCorrections.lean",
+   "sha256_original": "e6d29a36ccc35454b064d671b8273fd33e8e4987a7cf08b9839047871644de0e",
+   "sha256": "2ac30a2376c1ec1f43aafcd360557e13bf89585db1ee66dc5a85a83486b12b98",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 16,
+   "entfernt": [],
+   "hinzugefuegt": [],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "scaling_threshold_shifts",
+     "art": "Aussage",
+     "vorlage": "theorem scaling_threshold_shifts (s0 ℓ : ℝ) (hs0 : 0 < s0) (hℓ : 0 < ℓ) : Nat.ceil (Real.log ((φ : ℝ) * s0 / ℓ) / Real.log φ) = Nat.ceil (Real.log (s0 / ℓ) / Real.log φ) + 1 := by",
+     "fassung": "theorem scaling_threshold_shifts (s0 ℓ : ℝ) (hs0 : 0 < s0) (hℓ : 0 < ℓ) (hsℓ : ℓ ≤ s0) : Nat.ceil (Real.log ((φ : ℝ) * s0 / ℓ) / Real.log φ) = Nat.ceil (Real.log (s0 / ℓ) / Real.log φ) + 1 := by"
+    },
+    {
+     "name": "radius_from_sigma",
+     "art": "Aussage",
+     "vorlage": "theorem radius_from_sigma (σ : ℝ) : Real.log ((φ : ℝ) ^ σ) = σ * Real.log φ := by",
+     "fassung": "theorem radius_from_sigma (σ : ℝ) : Real.log ((φ : ℝ) ^ σ) = σ * Real.log φ :="
+    }
+   ],
+   "bytegleich": false
+  },
+  {
    "modul": "SSZ-Uhr/BandLimit",
    "repo": "forschung/ssz/traversal-uhr/BandLimit.lean",
    "original": "quellen/ssz-vorlagen/forschungszweig-20261208/forschung/ssz/traversal-uhr/BandLimit.lean",
@@ -2173,13 +2443,13 @@
   }
  ],
  "zahlen": {
-  "dateien": 108,
+  "dateien": 114,
   "bytegleich": 13,
-  "geaendert": 95,
+  "geaendert": 101,
   "nur_beweisintern": 77,
-  "mit_abweichung": 12,
-  "abweichungen": 20,
-  "entfernt": 1,
-  "hinzugefuegt": 5
+  "mit_abweichung": 18,
+  "abweichungen": 29,
+  "entfernt": 50,
+  "hinzugefuegt": 45
  }
 }

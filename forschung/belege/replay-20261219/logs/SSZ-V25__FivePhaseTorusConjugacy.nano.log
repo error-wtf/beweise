@@ -1,0 +1,278 @@
+theorem CarmenCore.V25.catM4R.eq_1 :
+  Eq CarmenCore.V25.catM4R (Matrix.map CarmenCore.V25.catM4 (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+theorem CarmenCore.V25.conjUR.eq_1 :
+  Eq CarmenCore.V25.conjUR (Matrix.map CarmenCore.V25.conjU (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+theorem CarmenCore.V25.conjU_bijective_int : Function.Bijective (Matrix.mulVec CarmenCore.V25.conjU) := _
+
+theorem CarmenCore.V25.conjU_bijective_real : Function.Bijective (Matrix.mulVec CarmenCore.V25.conjUR) := _
+
+theorem CarmenCore.V25.conjU_det : Eq (Matrix.det CarmenCore.V25.conjU) (Neg.neg (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.conjU_mul_inv : Eq (HMul.hMul CarmenCore.V25.conjU CarmenCore.V25.conjUinv) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.conjU_nonsing_inv : Eq (Inv.inv CarmenCore.V25.conjU) CarmenCore.V25.conjUinv := _
+
+theorem CarmenCore.V25.conjUinv_mul : Eq (HMul.hMul CarmenCore.V25.conjUinv CarmenCore.V25.conjU) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.conjugation_catM :
+  Eq
+    (HMul.hMul (HMul.hMul CarmenCore.V25.conjUinv (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH))
+      CarmenCore.V25.conjU) CarmenCore.V25.catM4 :=
+  _
+
+theorem CarmenCore.V25.conjugation_fibQ :
+  Eq (HMul.hMul (HMul.hMul CarmenCore.V25.conjUinv CarmenCore.V25.goldBH) CarmenCore.V25.conjU) CarmenCore.V25.fibQ4 :=
+  _
+
+theorem CarmenCore.V25.five_phase_sq_conjugate_real (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq
+    (Matrix.mulVec CarmenCore.V25.goldBR
+      (Matrix.mulVec CarmenCore.V25.goldBR
+        (Matrix.mulVec CarmenCore.V25.basisVR (Matrix.mulVec CarmenCore.V25.conjUR y))))
+    (Matrix.mulVec CarmenCore.V25.basisVR
+      (Matrix.mulVec CarmenCore.V25.conjUR (Matrix.mulVec CarmenCore.V25.catM4R y))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_fib (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Eq (HPow.hPow CarmenCore.V25.goldBH k)
+    (HAdd.hAdd (HSMul.hSMul (Nat.cast (Nat.fib k)) CarmenCore.V25.goldBH)
+      (HSMul.hSMul (Nat.cast (Nat.fib (HSub.hSub k (OfNat.ofNat 1)))) (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq_conjugated :
+  Eq (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH)
+    (HMul.hMul (HMul.hMul CarmenCore.V25.conjU CarmenCore.V25.catM4) CarmenCore.V25.conjUinv) :=
+  _
+
+theorem CarmenCore.V25.mem_phaseLreal (x : Fin (OfNat.ofNat 5) → Real) :
+  Iff (Membership.mem CarmenCore.V25.phaseLreal x)
+    (Exists
+      (fun (z : Fin (OfNat.ofNat 5) → Int) =>
+      And (Eq (Finset.sum Finset.univ (fun (x : Fin (OfNat.ofNat 5)) => z x)) (OfNat.ofNat 0))
+        (Eq x (fun (i : Fin (OfNat.ofNat 5)) => Int.cast (z i))))) :=
+  _
+
+theorem CarmenCore.V25.phaseLreal.eq_1 :
+  Eq CarmenCore.V25.phaseLreal (AddSubgroup.map CarmenCore.V25.phaseLtoR CarmenCore.V25.phaseL) :=
+  _
+
+theorem CarmenCore.V25.phaseLtoR._proof_1 :
+  Eq (fun (i : Fin (OfNat.ofNat 5)) => Int.cast (OfNat.ofNat 0 i)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.phaseLtoR._proof_2 (z w : Fin (OfNat.ofNat 5) → Int) :
+  Eq (fun (i : Fin (OfNat.ofNat 5)) => Int.cast (HAdd.hAdd z w i))
+    (HAdd.hAdd (fun (i : Fin (OfNat.ofNat 5)) => Int.cast (z i)) (fun (i : Fin (OfNat.ofNat 5)) => Int.cast (w i))) :=
+  _
+
+theorem CarmenCore.V25.relTorusMap.eq_1 (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (CarmenCore.V25.relTorusMap y) (Matrix.mulVec CarmenCore.V25.basisVR (Matrix.mulVec CarmenCore.V25.conjUR y)) :=
+  _
+
+theorem CarmenCore.V25.relTorus_conjugacy (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR (Matrix.mulVec CarmenCore.V25.goldBR (CarmenCore.V25.relTorusMap y)))
+    (CarmenCore.V25.relTorusMap (Matrix.mulVec CarmenCore.V25.catM4R y)) :=
+  _
+
+theorem CarmenCore.V25.relTorus_injective (y₁ y₂ : Fin (OfNat.ofNat 4) → Real)
+  (h :
+    Membership.mem CarmenCore.V25.phaseLreal
+      (HSub.hSub (CarmenCore.V25.relTorusMap y₁) (CarmenCore.V25.relTorusMap y₂))) :
+  forall (i : Fin (OfNat.ofNat 4)), Exists (fun (k : Int) => Eq (HSub.hSub (y₁ i) (y₂ i)) (Int.cast k)) :=
+  _
+
+theorem CarmenCore.V25.relTorus_injective._simp_1_2.{v u_2 u_3} :
+  forall {m : Type u_2} {n : Type u_3} {α : Type v}
+    [inst._@.Mathlib.Data.Matrix.Mul.3536847218._hygCtx._hyg.10 : NonUnitalNonAssocRing α]
+    [inst._@.Mathlib.Data.Matrix.Mul.3536847218._hygCtx._hyg.13 : Fintype n] (A : Matrix m n α) (x y : n → α),
+  Eq (HSub.hSub (Matrix.mulVec A x) (Matrix.mulVec A y)) (Matrix.mulVec A (HSub.hSub x y)) :=
+  _
+
+theorem CarmenCore.V25.relTorus_onto (x : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (x : Fin (OfNat.ofNat 5)) => x x)) (OfNat.ofNat 0)) :
+  Exists
+    (fun (y : Fin (OfNat.ofNat 4) → Real) =>
+    Membership.mem CarmenCore.V25.phaseLreal (HSub.hSub (CarmenCore.V25.relTorusMap y) x)) :=
+  _
+
+theorem CarmenCore.V25.relTorus_welldefined (y₁ y₂ : Fin (OfNat.ofNat 4) → Real)
+  (h : (forall (i : Fin (OfNat.ofNat 4)), Exists (fun (k : Int) => Eq (HSub.hSub (y₁ i) (y₂ i)) (Int.cast k)))) :
+  Membership.mem CarmenCore.V25.phaseLreal
+    (HSub.hSub (CarmenCore.V25.relTorusMap y₁) (CarmenCore.V25.relTorusMap y₂)) :=
+  _
+
+theorem CarmenCore.V25.relTorus_welldefined._simp_1_2.{v u_2 u_3} :
+  forall {m : Type u_2} {n : Type u_3} {α : Type v}
+    [inst._@.Mathlib.Data.Matrix.Mul.3536847218._hygCtx._hyg.10 : NonUnitalNonAssocRing α]
+    [inst._@.Mathlib.Data.Matrix.Mul.3536847218._hygCtx._hyg.13 : Fintype n] (A : Matrix m n α) (x y : n → α),
+  Eq (HSub.hSub (Matrix.mulVec A x) (Matrix.mulVec A y)) (Matrix.mulVec A (HSub.hSub x y)) :=
+  _
+
+theorem CarmenCore.V25.torus_U_bijection (x : Fin (OfNat.ofNat 4) → UnitAddCircle) :
+  And (Eq (CarmenCore.V25.intAction CarmenCore.V25.conjU (CarmenCore.V25.intAction CarmenCore.V25.conjUinv x)) x)
+    (Eq (CarmenCore.V25.intAction CarmenCore.V25.conjUinv (CarmenCore.V25.intAction CarmenCore.V25.conjU x)) x) :=
+  _
+
+theorem CarmenCore.V25.torus_U_bijective : Function.Bijective (CarmenCore.V25.intAction CarmenCore.V25.conjU) := _
+
+theorem CarmenCore.V25.torus_conjugacy_catM (x : Fin (OfNat.ofNat 4) → UnitAddCircle) :
+  Eq
+    (CarmenCore.V25.intAction CarmenCore.V25.goldBH
+      (CarmenCore.V25.intAction CarmenCore.V25.goldBH (CarmenCore.V25.intAction CarmenCore.V25.conjU x)))
+    (CarmenCore.V25.intAction CarmenCore.V25.conjU (CarmenCore.V25.intAction CarmenCore.V25.catM4 x)) :=
+  _
+
+theorem CarmenCore.V25.torus_conjugacy_fibQ (x : Fin (OfNat.ofNat 4) → UnitAddCircle) :
+  Eq (CarmenCore.V25.intAction CarmenCore.V25.goldBH (CarmenCore.V25.intAction CarmenCore.V25.conjU x))
+    (CarmenCore.V25.intAction CarmenCore.V25.conjU (CarmenCore.V25.intAction CarmenCore.V25.fibQ4 x)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.basisVR_entry (i : Fin (OfNat.ofNat 5))
+  (j : Fin (OfNat.ofNat 4)) :
+  Eq (CarmenCore.V25.basisVR i j) (Int.cast (CarmenCore.V25.basisV i j)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.basisVR_mulVec_coe (k : Fin (OfNat.ofNat 4) → Int) :
+  Eq (Matrix.mulVec CarmenCore.V25.basisVR (fun (j : Fin (OfNat.ofNat 4)) => Int.cast (k j)))
+    (fun (i : Fin (OfNat.ofNat 5)) => Int.cast (Matrix.mulVec CarmenCore.V25.basisV k i)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUR_entry (i j : Fin (OfNat.ofNat 4)) :
+  Eq (CarmenCore.V25.conjUR i j) (Int.cast (CarmenCore.V25.conjU i j)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUR_mulVec_coe (k : Fin (OfNat.ofNat 4) → Int) :
+  Eq (Matrix.mulVec CarmenCore.V25.conjUR (fun (j : Fin (OfNat.ofNat 4)) => Int.cast (k j)))
+    (fun (i : Fin (OfNat.ofNat 4)) => Int.cast (Matrix.mulVec CarmenCore.V25.conjU k i)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUR_mulVec_invR (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Matrix.mulVec CarmenCore.V25.conjUR (Matrix.mulVec _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR y))
+    y :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUR_mul_invR :
+  Eq (HMul.hMul CarmenCore.V25.conjUR _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR) (OfNat.ofNat 1) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUR_mul_invR._simp_1_3 (A :
+    Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Int) :
+  Eq (Matrix.map A (DFunLike.coe (Algebra.algebraMap Int Real)))
+    (DFunLike.coe (RingHom.mapMatrix (Algebra.algebraMap Int Real)) A) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjU_catM :
+  Eq (HMul.hMul CarmenCore.V25.conjU CarmenCore.V25.catM4)
+    (HMul.hMul (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH) CarmenCore.V25.conjU) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjU_fibQ :
+  Eq (HMul.hMul CarmenCore.V25.conjU CarmenCore.V25.fibQ4) (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.conjU) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjU_mulVec_inv (y : Fin (OfNat.ofNat 4) → Int) :
+  Eq (Matrix.mulVec CarmenCore.V25.conjU (Matrix.mulVec CarmenCore.V25.conjUinv y)) y :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR.eq_1 :
+  Eq _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR
+    (Matrix.map CarmenCore.V25.conjUinv (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR_entry (i j : Fin (OfNat.ofNat 4)) :
+  Eq (_private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR i j) (Int.cast (CarmenCore.V25.conjUinv i j)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR_mulVec_coe (k : Fin (OfNat.ofNat 4) → Int) :
+  Eq
+    (Matrix.mulVec _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR
+      (fun (j : Fin (OfNat.ofNat 4)) => Int.cast (k j)))
+    (fun (i : Fin (OfNat.ofNat 4)) => Int.cast (Matrix.mulVec CarmenCore.V25.conjUinv k i)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR_mulVec_conjUR (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Matrix.mulVec _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR (Matrix.mulVec CarmenCore.V25.conjUR y))
+    y :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR_mul_conjUR :
+  Eq (HMul.hMul _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR CarmenCore.V25.conjUR) (OfNat.ofNat 1) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR_mul_conjUR._simp_1_3 (A :
+    Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Int) :
+  Eq (Matrix.map A (DFunLike.coe (Algebra.algebraMap Int Real)))
+    (DFunLike.coe (RingHom.mapMatrix (Algebra.algebraMap Int Real)) A) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinv_mulVec_conjU (y : Fin (OfNat.ofNat 4) → Int) :
+  Eq (Matrix.mulVec CarmenCore.V25.conjUinv (Matrix.mulVec CarmenCore.V25.conjU y)) y :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR.eq_1 :
+  Eq _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR
+    (Matrix.map CarmenCore.V25.goldBH (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR_sq_conjU (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq
+    (Matrix.mulVec _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR
+      (Matrix.mulVec _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR (Matrix.mulVec CarmenCore.V25.conjUR y)))
+    (Matrix.mulVec CarmenCore.V25.conjUR (Matrix.mulVec CarmenCore.V25.catM4R y)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR_sq_eq :
+  Eq
+    (HMul.hMul _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR
+      _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR)
+    (HMul.hMul (HMul.hMul CarmenCore.V25.conjUR CarmenCore.V25.catM4R)
+      _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.conjUinvR) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR_sq_eq._simp_1_5 (A :
+    Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Int) :
+  Eq (Matrix.map A (DFunLike.coe (Algebra.algebraMap Int Real)))
+    (DFunLike.coe (RingHom.mapMatrix (Algebra.algebraMap Int Real)) A) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR_sq_mul_conjUR :
+  Eq
+    (HMul.hMul
+      (HMul.hMul _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR
+        _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR) CarmenCore.V25.conjUR)
+    (HMul.hMul CarmenCore.V25.conjUR CarmenCore.V25.catM4R) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBH_pow_fib_aux (n : Nat) :
+  Eq (HPow.hPow CarmenCore.V25.goldBH (HAdd.hAdd n (OfNat.ofNat 1)))
+    (HAdd.hAdd (HSMul.hSMul (Nat.cast (Nat.fib (HAdd.hAdd n (OfNat.ofNat 1)))) CarmenCore.V25.goldBH)
+      (HSMul.hSMul (Nat.cast (Nat.fib n)) (OfNat.ofNat 1))) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBR_basisVR :
+  Eq (HMul.hMul CarmenCore.V25.goldBR CarmenCore.V25.basisVR)
+    (HMul.hMul CarmenCore.V25.basisVR _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.intertwineR (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR (Matrix.mulVec CarmenCore.V25.basisVR y))
+    (Matrix.mulVec CarmenCore.V25.basisVR
+      (Matrix.mulVec _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.goldBHR y)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacy.0.CarmenCore.V25.mapMatR (A :
+    Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Int) :
+  Eq (DFunLike.coe (RingHom.mapMatrix (Algebra.algebraMap Int Real)) A)
+    (Matrix.map A (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,11 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SagnacFormal.sagnac_full_holonomy",
+  "type": "∀ {θ : ℝ → ℂ} {α : ℂ} {ν : ℂ} {K : Matrix (Fin 3) (Fin 3) ℝ} {fh : ℝ},\n  MeasureTheory.Integrable (fun y => Complex.exp (Complex.I * α * ↑y) * θ y) MeasureTheory.volume →\n    (∀ (x : ℝ), volterraUminus θ α x - volterraUplus θ α x = 0) →\n      (∀ (a b c d e f x y z : ℝ),\n          0 < a →\n            0 < a * c - b * b →\n              0 < Sylvester3x3.det3 a b c d e f → x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 → 0 < Sylvester3x3.q3 a b c d e f x y z) →\n        (∀ (K' G' : Matrix (Fin 3) (Fin 3) ℝ) (fh' ν' : ℝ),\n            G' = fh' • K' → (ν' ^ 2 • K' - G').det = (ν' ^ 2 - fh') ^ 3 * K'.det) →\n          (∀ (a b c d e f u v : ℝ),\n              0 < a → b * b < a * c → 0 < a * c - b * b → 0 < a * u * u + 2 * b * u * v + c * v * v) →\n            ∀ (x : ℝ), 0 = 0"
+ }
+]

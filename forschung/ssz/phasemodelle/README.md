@@ -27,6 +27,13 @@ Taktiken, `<;>`-Ketten und Linter-Hinweise korrigiert, in `v21/PhaseMass.lean` a
 `noncomputable` an `massSq` ergänzt (Name, Binder und Rumpf unverändert). Alle Deklarationen sind gegen die
 Archivfassungen abgeglichen; keine Aussage wurde geändert.
 
+## V25 (Neuformalisierung vom 18./19. Dezember 2026)
+
+Anders als V16 bis V24 ist [V25](v25/README.md) keine Entwurfsfassung aus einem Archiv, sondern eine Neuformalisierung
+mit 24 Dateien: 21 bewiesene oder widerlegte Module (294 öffentliche Aussagen) und drei offene Tore (63 Aussagen,
+nicht bewiesen). Sieben eingefrorene Aussagen waren falsch; fünf davon sind formal widerlegt. Was bewiesen, was
+offen und was nur unter Voraussetzung gilt, steht in der [V25-Übersicht](v25/README.md).
+
 ## Grenzen
 
 Es sind algebraische Vergleichsmodelle: keine Formalisierung der partiellen Differentialgleichungen, keine

@@ -1,0 +1,257 @@
+theorem SSZ.D064.branch.eq_1 (c w k : Real) : Eq (SSZ.D064.branch c w k) (Original.freq w (HMul.hMul c k)) := _
+
+theorem SSZ.D064.common_dispersion :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → (forall (w : Real),
+  And (HasDerivAt (deriv (SSZ.D064.branch c w)) (SSZ.D064.dispersion c w k) k)
+    (And (HasDerivAt (deriv (SSZ.D064.branch c (Neg.neg w))) (SSZ.D064.dispersion c w k) k)
+      (And (LE.le (OfNat.ofNat 0) (SSZ.D064.dispersion c w k))
+        (Iff (Eq (SSZ.D064.dispersion c w k) (OfNat.ofNat 0)) (Eq w (OfNat.ofNat 0)))))) :=
+  _
+
+theorem SSZ.D064.common_dispersion._simp_1_2.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.651393078._hygCtx._hyg.8 : GroupWithZero G₀] {a b : G₀},
+  Eq (Eq (HDiv.hDiv a b) (OfNat.ofNat 0)) (Or (Eq a (OfNat.ofNat 0)) (Eq b (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.D064.common_speed :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → (forall (w : Real),
+  And (HasDerivAt (SSZ.D064.branch c w) (SSZ.D064.vg c w k) k)
+    (And (HasDerivAt (SSZ.D064.branch c (Neg.neg w)) (SSZ.D064.vg c w k) k)
+      (And (Eq (deriv (SSZ.D064.branch c w) k) (deriv (SSZ.D064.branch c (Neg.neg w)) k))
+        (And (LT.lt (OfNat.ofNat 0) (SSZ.D064.vg c w k)) (LE.le (SSZ.D064.vg c w k) c))))) :=
+  _
+
+theorem SSZ.D064.dispersion.eq_1 (c w k : Real) :
+  Eq (SSZ.D064.dispersion c w k)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow c (OfNat.ofNat 2))) (HPow.hPow w (OfNat.ofNat 2)))
+      (HPow.hPow (SSZ.D064.rad c w k) (OfNat.ofNat 3))) :=
+  _
+
+theorem SSZ.D064.dispersion_formula :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → (forall (w : Real),
+  HasDerivAt (SSZ.D064.vg c w) (SSZ.D064.dispersion c w k) k) :=
+  _
+
+theorem SSZ.D064.frequency_offset :
+  forall {c : Real},
+  LT.lt (OfNat.ofNat 0) c → (forall (w : Real),
+  Filter.Tendsto (fun (k : Real) => HSub.hSub (SSZ.D064.branch c w k) (HMul.hMul c k)) Filter.atTop
+    (nhds (HDiv.hDiv w (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.D064.large_wave_number :
+  forall {c : Real},
+  LT.lt (OfNat.ofNat 0) c → (forall (w : Real),
+  And (Filter.Tendsto (SSZ.D064.phase c w) Filter.atTop (nhds c))
+    (And (Filter.Tendsto (SSZ.D064.vg c w) Filter.atTop (nhds c))
+      (Filter.Tendsto (SSZ.D064.dispersion c w) Filter.atTop (nhds (OfNat.ofNat 0))))) :=
+  _
+
+theorem SSZ.D064.no_rotation :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → And (Eq (SSZ.D064.branch c (OfNat.ofNat 0) k) (HMul.hMul c k))
+    (And (Eq (SSZ.D064.phase c (OfNat.ofNat 0) k) c)
+      (And (Eq (SSZ.D064.vg c (OfNat.ofNat 0) k) c) (Eq (SSZ.D064.dispersion c (OfNat.ofNat 0) k) (OfNat.ofNat 0)))) :=
+  _
+
+theorem SSZ.D064.normalize_wave_number :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → (forall (w : Real),
+  And (Eq (SSZ.D064.phase c w k) (SSZ.D064.branch c (HDiv.hDiv w k) (OfNat.ofNat 1)))
+    (And (Eq (SSZ.D064.vg c w k) (SSZ.D064.vg c (HDiv.hDiv w k) (OfNat.ofNat 1)))
+      (Eq (SSZ.D064.dispersion c w k) (HDiv.hDiv (SSZ.D064.dispersion c (HDiv.hDiv w k) (OfNat.ofNat 1)) k)))) :=
+  _
+
+theorem SSZ.D064.normalize_wave_number._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.normalize_wave_number._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.normalize_wave_number._simp_1_5.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.normalize_wave_number._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.normalize_wave_number._simp_1_7.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.normalize_wave_number._simp_1_8.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.normalize_wave_number._simp_1_9.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.omega.eq_1 (w₀ r₀ p r : Real) :
+  Eq (SSZ.D064.omega w₀ r₀ p r) (HMul.hMul w₀ (HPow.hPow (HDiv.hDiv r₀ r) p)) :=
+  _
+
+theorem SSZ.D064.phase.eq_1 (c w k : Real) : Eq (SSZ.D064.phase c w k) (HDiv.hDiv (SSZ.D064.branch c w k) k) := _
+
+theorem SSZ.D064.phase_order :
+  forall {c k w : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → LT.lt (OfNat.ofNat 0) w → And
+    (LT.lt (SSZ.D064.phase c (Neg.neg w) k) c) (LT.lt c (SSZ.D064.phase c w k)) :=
+  _
+
+theorem SSZ.D064.phase_pair :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → (forall (w : Real),
+  And (LT.lt (OfNat.ofNat 0) (SSZ.D064.phase c w k))
+    (And (LT.lt (OfNat.ofNat 0) (SSZ.D064.phase c (Neg.neg w) k))
+      (And (Eq (HMul.hMul (SSZ.D064.phase c w k) (SSZ.D064.phase c (Neg.neg w) k)) (HPow.hPow c (OfNat.ofNat 2)))
+        (Eq (HSub.hSub (SSZ.D064.phase c w k) (SSZ.D064.phase c (Neg.neg w) k)) (HDiv.hDiv w k))))) :=
+  _
+
+theorem SSZ.D064.product (w x : Real) :
+  Eq (HMul.hMul (Original.freq w x) (Original.freq (Neg.neg w) x)) (HPow.hPow x (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.D064.rad._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D064.radial_order :
+  forall {r₀ p w₀ : Real},
+  LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) w₀ → StrictAntiOn
+    (SSZ.D064.omega w₀ r₀ p) (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.D064.radial_scaling :
+  forall {r₀ p : Real},
+  LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) p → (forall (w₀ : Real),
+  And (Eq (SSZ.D064.omega w₀ r₀ p r₀) w₀)
+    (And (Filter.Tendsto (SSZ.D064.omega w₀ r₀ p) Filter.atTop (nhds (OfNat.ofNat 0)))
+      (Ne w₀ (OfNat.ofNat 0) → Filter.Tendsto (fun (r : Real) => abs (SSZ.D064.omega w₀ r₀ p r))
+        (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) Filter.atTop))) :=
+  _
+
+theorem SSZ.D064.speed_loss :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → (forall (w : Real),
+  And
+    (Eq (HSub.hSub c (SSZ.D064.vg c w k))
+      (HDiv.hDiv (HMul.hMul c (HPow.hPow w (OfNat.ofNat 2)))
+        (HMul.hMul (SSZ.D064.rad c w k) (HAdd.hAdd (SSZ.D064.rad c w k) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c) k)))))
+    (And (LE.le (OfNat.ofNat 0) (HSub.hSub c (SSZ.D064.vg c w k)))
+      (LE.le (HSub.hSub c (SSZ.D064.vg c w k))
+        (HDiv.hDiv (HPow.hPow w (OfNat.ofNat 2))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 8) c) (HPow.hPow k (OfNat.ofNat 2))))))) :=
+  _
+
+theorem SSZ.D064.speed_strict :
+  forall {c k w : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → Ne w (OfNat.ofNat 0) → LT.lt (SSZ.D064.vg c w k) c :=
+  _
+
+theorem SSZ.D064.vg._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D064.vg.eq_1 (c w k : Real) :
+  Eq (SSZ.D064.vg c w k)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow c (OfNat.ofNat 2))) k) (SSZ.D064.rad c w k)) :=
+  _
+
+theorem SSZ.D064.weak_remainder :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → (forall (w : Real),
+  let a : Real := HSub.hSub (Original.freq w x) (HAdd.hAdd x (HDiv.hDiv w (OfNat.ofNat 2)));
+  And
+    (Eq (HSub.hSub (HDiv.hDiv (HPow.hPow w (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 8) x)) a)
+      (HDiv.hDiv (HPow.hPow a (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) x)))
+    (And (LE.le (OfNat.ofNat 0) (HSub.hSub (HDiv.hDiv (HPow.hPow w (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 8) x)) a))
+      (LE.le (HSub.hSub (HDiv.hDiv (HPow.hPow w (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 8) x)) a)
+        (HDiv.hDiv (HPow.hPow w (OfNat.ofNat 4)) (HMul.hMul (OfNat.ofNat 128) (HPow.hPow x (OfNat.ofNat 3))))))) :=
+  _
+
+theorem SSZ.D064.weak_remainder._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.weak_remainder._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.weak_remainder._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.weak_remainder._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.weak_remainder._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.weak_remainder._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.weak_remainder._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.D064.zero_limit :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → And
+    (Filter.Tendsto (fun (w : Real) => SSZ.D064.branch c w k) (nhds (OfNat.ofNat 0)) (nhds (HMul.hMul c k)))
+    (And (Filter.Tendsto (fun (w : Real) => SSZ.D064.phase c w k) (nhds (OfNat.ofNat 0)) (nhds c))
+      (And (Filter.Tendsto (fun (w : Real) => SSZ.D064.vg c w k) (nhds (OfNat.ofNat 0)) (nhds c))
+        (Filter.Tendsto (fun (w : Real) => SSZ.D064.dispersion c w k) (nhds (OfNat.ofNat 0))
+          (nhds (OfNat.ofNat 0))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

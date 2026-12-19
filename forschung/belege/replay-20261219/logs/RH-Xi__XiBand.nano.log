@@ -1,0 +1,123 @@
+theorem RHPhaseParity.X_band :
+  forall {x t : Real},
+  LE.le (abs x) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LE.le (abs t)
+      (HDiv.hDiv (OfNat.ofNat 649) (OfNat.ofNat 100)) →
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 40000))
+    (Complex.re (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I)))) :=
+  _
+
+theorem RHPhaseParity.X_real_lower :
+  forall {x : Real},
+  LE.le (abs x) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → (forall (t : Real),
+  LE.le
+    (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (HMul.hMul
+        (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))
+          (HDiv.hDiv (HPow.hPow t (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+        (HSub.hSub (HDiv.hDiv Real.pi (OfNat.ofNat 6)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))))
+    (Complex.re (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))) :=
+  _
+
+theorem RHPhaseParity.X_real_moments :
+  And
+    (Eq
+      (Complex.re
+        (RHPhaseParity.X
+          (HAdd.hAdd (Complex.ofReal (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+            (HMul.hMul (Complex.ofReal (OfNat.ofNat 0)) Complex.I)))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+    (Eq
+      (Complex.re
+        (RHPhaseParity.X
+          (HAdd.hAdd (Complex.ofReal (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+            (HMul.hMul (Complex.ofReal (OfNat.ofNat 0)) Complex.I)))) (HDiv.hDiv Real.pi (OfNat.ofNat 6))) :=
+  _
+
+theorem RHPhaseParity.cosh_cos_lower :
+  forall {x : Real},
+  LE.le (abs x) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → (forall (t v : Real),
+  LE.le
+    (HSub.hSub (Real.cosh (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) v))
+      (HMul.hMul
+        (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))
+          (HDiv.hDiv (HPow.hPow t (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+        (HSub.hSub (Real.cosh (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) v))
+          (Real.cosh (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) v)))))
+    (HMul.hMul (Real.cosh (HMul.hMul x v)) (Real.cos (HMul.hMul t v)))) :=
+  _
+
+theorem RHPhaseParity.cosh_gap (u : Real) :
+  Eq (HSub.hSub (Real.cosh (HMul.hMul (OfNat.ofNat 3) u)) (Real.cosh u))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (Real.cosh u)) (HPow.hPow (Real.sinh u) (OfNat.ofNat 2))) :=
+  _
+
+theorem RHPhaseParity.cosh_gap_horizontal (u : Real) :
+  LE.le (HSub.hSub (Real.cosh u) (OfNat.ofNat 1))
+    (HDiv.hDiv (HSub.hSub (Real.cosh (HMul.hMul (OfNat.ofNat 3) u)) (Real.cosh u)) (OfNat.ofNat 8)) :=
+  _
+
+theorem RHPhaseParity.cosh_gap_vertical (v : Real) :
+  LE.le (HMul.hMul (Real.cosh (HDiv.hDiv v (OfNat.ofNat 2))) (HPow.hPow v (OfNat.ofNat 2)))
+    (HSub.hSub (Real.cosh (HMul.hMul (OfNat.ofNat 3) (HDiv.hDiv v (OfNat.ofNat 2))))
+      (Real.cosh (HDiv.hDiv v (OfNat.ofNat 2)))) :=
+  _
+
+theorem RHPhaseParity.cosh_re (x t v : Real) :
+  Eq
+    (Complex.re
+      (Complex.cosh
+        (HMul.hMul (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I)) (Complex.ofReal v))))
+    (HMul.hMul (Real.cosh (HMul.hMul x v)) (Real.cos (HMul.hMul t v))) :=
+  _
+
+theorem RHPhaseParity.realTerm.eq_1 (x t v : Real) :
+  Eq (RHPhaseParity.realTerm x t v)
+    (HMul.hMul (RHPhaseParity.thetaWeight v) (HMul.hMul (Real.cosh (HMul.hMul x v)) (Real.cos (HMul.hMul t v)))) :=
+  _
+
+theorem RHPhaseParity.real_rep (x t : Real) :
+  And
+    (MeasureTheory.IntegrableOn (RHPhaseParity.realTerm x t) (Set.Ioi (OfNat.ofNat 0))
+      MeasureTheory.MeasureSpace.volume)
+    (Eq (Complex.re (RHPhaseParity.X (HAdd.hAdd (Complex.ofReal x) (HMul.hMul (Complex.ofReal t) Complex.I))))
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+        (fun (v : Real) => RHPhaseParity.realTerm x t v))) :=
+  _
+
+theorem RHPhaseParity.rh_iff_high :
+  Iff RiemannHypothesis
+    (forall (s : Complex),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → LT.lt (Complex.re s) (OfNat.ofNat 1) → LT.lt
+        (HDiv.hDiv (OfNat.ofNat 649) (OfNat.ofNat 100)) (Complex.im s) →
+    Ne (RHPhaseParity.xi s) (OfNat.ofNat 0)) :=
+  _
+
+theorem RHPhaseParity.rh_of_P_high (h :
+    (forall (x t : Real),
+    LT.lt (OfNat.ofNat 0) x → LT.lt x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt
+        (HDiv.hDiv (OfNat.ofNat 649) (OfNat.ofNat 100)) t →
+    LE.le (OfNat.ofNat 0) (RHPhaseParity.P x t))) :
+  RiemannHypothesis :=
+  _
+
+theorem RHPhaseParity.xi_band :
+  forall {s : Complex},
+  LE.le (OfNat.ofNat 0) (Complex.re s) → LE.le (Complex.re s) (OfNat.ofNat 1) → LE.le (abs (Complex.im s))
+      (HDiv.hDiv (OfNat.ofNat 649) (OfNat.ofNat 100)) →
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 40000)) (Complex.re (RHPhaseParity.xi s)) :=
+  _
+
+theorem RHPhaseParity.zeta_zero_height :
+  forall {s : Complex},
+  Eq (riemannZeta s) (OfNat.ofNat 0) → Not
+      (Exists
+        (fun (n : Nat) => Eq s (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1))))) →
+  Ne s (OfNat.ofNat 1) → LT.lt (HDiv.hDiv (OfNat.ofNat 649) (OfNat.ofNat 100)) (abs (Complex.im s)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

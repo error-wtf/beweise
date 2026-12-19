@@ -1,0 +1,235 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaSeriesDifferentiation.gaussianMoment.eq_1",
+  "type": "∀ (k : ℕ) (y : ℝ),\n  ThetaSeriesDifferentiation.gaussianMoment k y = ∑' (n : ℕ), ThetaSeriesDifferentiation.momentMode k n y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaSeriesDifferentiation.gaussianMoment_hasDerivAt",
+  "type": "∀ (k : ℕ) (y : ℝ),\n  0 < y →\n    HasDerivAt (ThetaSeriesDifferentiation.gaussianMoment k) (-ThetaSeriesDifferentiation.gaussianMoment (k + 1) y) y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaSeriesDifferentiation.gaussianMoment_summable",
+  "type": "∀ (k : ℕ) (y : ℝ), 0 < y → Summable fun n => ThetaSeriesDifferentiation.momentMode k n y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaSeriesDifferentiation.logThetaDifferential_eq_series",
+  "type": "∀ (x : ℝ),\n  (iteratedDeriv 2 ThetaJacobiInversion.weightedLogTheta x - ThetaJacobiInversion.weightedLogTheta x / 4) / 4 =\n    ↑(Real.exp (x / 2)) * ThetaMellinExchange.thetaSeries (Real.exp x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaSeriesDifferentiation.momentMode.eq_1",
+  "type": "∀ (k n : ℕ) (y : ℝ),\n  ThetaSeriesDifferentiation.momentMode k n y =\n    ↑(ThetaMellinExchange.modeParameter n) ^ k * ThetaModeMellin.negExp (ThetaMellinExchange.modeParameter n * y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaSeriesDifferentiation.thetaSeries_eq_gaussianMoments",
+  "type": "∀ (t : ℝ),\n  0 < t →\n    ThetaMellinExchange.thetaSeries t =\n      2 * ↑t ^ 4 * ThetaSeriesDifferentiation.gaussianMoment 2 (t ^ 2) -\n        3 * ↑t ^ 2 * ThetaSeriesDifferentiation.gaussianMoment 1 (t ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaSeriesDifferentiation.thetaSeries_inv",
+  "type": "∀ (t : ℝ), 0 < t → ThetaMellinExchange.thetaSeries t⁻¹ = ↑t * ThetaMellinExchange.thetaSeries t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.V.eq_1",
+  "type": "∀ (x : ℝ), ThetaSeriesDifferentiation.V✝ x = ↑(ThetaSeriesDifferentiation.v✝ x)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.W._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.g.eq_1",
+  "type": "∀ (k : ℕ) (x : ℝ),\n  ThetaSeriesDifferentiation.g✝ k x = ThetaSeriesDifferentiation.gaussianMoment k (ThetaSeriesDifferentiation.v✝ x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.hA",
+  "type": "∀ (x : ℝ),\n  HasDerivAt ThetaSeriesDifferentiation.A✝ (-4 * ThetaSeriesDifferentiation.V✝ x * ThetaSeriesDifferentiation.g✝ 1 x) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.hV",
+  "type": "∀ (x : ℝ), HasDerivAt ThetaSeriesDifferentiation.V✝ (2 * ThetaSeriesDifferentiation.V✝ x) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.hW",
+  "type": "∀ (x : ℝ), HasDerivAt ThetaSeriesDifferentiation.W✝ (ThetaSeriesDifferentiation.W✝ x / 2) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.hg",
+  "type": "∀ (k : ℕ) (x : ℝ),\n  HasDerivAt (ThetaSeriesDifferentiation.g✝ k)\n    (-2 * ThetaSeriesDifferentiation.V✝ x * ThetaSeriesDifferentiation.g✝ (k + 1) x) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.hv",
+  "type": "∀ (x : ℝ), HasDerivAt ThetaSeriesDifferentiation.v✝ (2 * ThetaSeriesDifferentiation.v✝ x) x"
+ },
+ {
+  "axioms": [],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.logThetaDifferential_eq_series._simp_1_3",
+  "type": "∀ {M : Type u_2} [inst : Monoid M] (a : M) (m n : ℕ), (a ^ m) ^ n = a ^ (m * n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.majorant.eq_1",
+  "type": "∀ (a : ℝ) (k n : ℕ),\n  ThetaSeriesDifferentiation.majorant✝ a k n = Real.pi ^ k * (↑(n + 1) ^ (2 * k) * Real.exp (-(a * Real.pi) * ↑(n + 1)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.majorant_summable",
+  "type": "∀ {a : ℝ}, 0 < a → ∀ (k : ℕ), Summable (ThetaSeriesDifferentiation.majorant✝ a k)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.modeParameter_pos",
+  "type": "∀ (n : ℕ), 0 < ThetaMellinExchange.modeParameter n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.momentMode_hasDerivAt",
+  "type": "∀ (k n : ℕ) (y : ℝ),\n  HasDerivAt (ThetaSeriesDifferentiation.momentMode k n) (-ThetaSeriesDifferentiation.momentMode (k + 1) n y) y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.norm_momentMode_le",
+  "type": "∀ (k n : ℕ) {a y : ℝ},\n  0 < a → a ≤ y → ‖ThetaSeriesDifferentiation.momentMode k n y‖ ≤ ThetaSeriesDifferentiation.majorant✝ a k n"
+ },
+ {
+  "axioms": [],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.thetaSeries_inv._simp_1_1",
+  "type": "∀ {G : Type u_1} [inst : Semigroup G] (a b c : G), a * (b * c) = a * b * c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.thetaSeries_inv._simp_1_2",
+  "type": "∀ (r s : ℝ), ↑r * ↑s = ↑(r * s)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.v.eq_1",
+  "type": "∀ (x : ℝ), ThetaSeriesDifferentiation.v✝ x = Real.exp x ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.weighted_eq",
+  "type": "∀ (x : ℝ), ThetaJacobiInversion.weightedLogTheta x = ThetaSeriesDifferentiation.W✝ x * ThetaSeriesDifferentiation.A✝ x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.weighted_hasDerivAt",
+  "type": "∀ (x : ℝ),\n  HasDerivAt ThetaJacobiInversion.weightedLogTheta\n    (ThetaSeriesDifferentiation.W✝ x *\n      (ThetaSeriesDifferentiation.A✝ x / 2 - 4 * ThetaSeriesDifferentiation.V✝ x * ThetaSeriesDifferentiation.g✝ 1 x))\n    x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaSeriesDifferentiation.0.ThetaSeriesDifferentiation.weighted_second",
+  "type": "∀ (x : ℝ),\n  iteratedDeriv 2 ThetaJacobiInversion.weightedLogTheta x =\n    ThetaSeriesDifferentiation.W✝ x *\n      (ThetaSeriesDifferentiation.A✝ x / 4 - 12 * ThetaSeriesDifferentiation.V✝ x * ThetaSeriesDifferentiation.g✝ 1 x +\n        8 * ThetaSeriesDifferentiation.V✝ x ^ 2 * ThetaSeriesDifferentiation.g✝ 2 x)"
+ }
+]

@@ -1,0 +1,541 @@
+theorem RH.ProducerReduction.Hcut.eq_1 (R X : Real) :
+  Eq (RH.ProducerReduction.Hcut R X) (Nat.floor (Real.sqrt (HMul.hMul R X))) :=
+  _
+
+theorem RH.ProducerReduction.Hcut_bounds (R X : Real) (hR : LT.lt (OfNat.ofNat 0) R) (hX : LT.lt (OfNat.ofNat 0) X) :
+  And (LE.le (Nat.cast (RH.ProducerReduction.Hcut R X)) (Real.sqrt (HMul.hMul R X)))
+    (LT.lt (Real.sqrt (HMul.hMul R X)) (HAdd.hAdd (Nat.cast (RH.ProducerReduction.Hcut R X)) (OfNat.ofNat 1))) :=
+  _
+
+theorem RH.ProducerReduction.Hcut_sq_le (R X : Real) (hR : LT.lt (OfNat.ofNat 0) R) (hX : LT.lt (OfNat.ofNat 0) X) :
+  LE.le (HPow.hPow (Nat.cast (RH.ProducerReduction.Hcut R X)) (OfNat.ofNat 2)) (HMul.hMul R X) :=
+  _
+
+theorem RH.ProducerReduction.T_W.eq_1 (W : Real → Complex) (X : Real) :
+  Eq (RH.ProducerReduction.T_W W X)
+    (tsum
+      (fun (n : Nat) =>
+      ite (Eq n (OfNat.ofNat 0)) (OfNat.ofNat 0)
+        (HMul.hMul (HDiv.hDiv (RH.ProducerReduction.μ n) (Nat.cast n)) (W (HDiv.hDiv (Nat.cast n) X))))
+      (SummationFilter.unconditional Nat)) :=
+  _
+
+theorem RH.ProducerReduction.T_W_eq_sum_Icc (W : Real → Complex) :
+  forall {R X : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) X → LT.lt (HMul.hMul R X) (Nat.cast N) → (forall (y : Real),
+    Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+  Eq (RH.ProducerReduction.T_W W X)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (n : Nat) =>
+      HMul.hMul (HDiv.hDiv (RH.ProducerReduction.μ n) (Nat.cast n)) (W (HDiv.hDiv (Nat.cast n) X)))) :=
+  _
+
+theorem RH.ProducerReduction.T_W_eq_sum_Icc._proof_1_3 :
+  forall {N : Nat} (n : Nat), And (LE.le (OfNat.ofNat 1) n) (LE.le n N) → Eq n (OfNat.ofNat 0) → False :=
+  _
+
+theorem RH.ProducerReduction.T_W_eq_sum_Icc._proof_1_4 :
+  forall {N : Nat} (n : Nat),
+  LE.le (OfNat.ofNat 1) n → Not (And (LE.le (OfNat.ofNat 1) n) (LE.le n N)) → Not (LT.lt N n) → False :=
+  _
+
+theorem RH.ProducerReduction.T_W_eq_sum_Icc._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ProducerReduction.T_W_eq_sum_Icc._simp_1_5.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.2403729426._hygCtx._hyg.3 : Preorder α] {a b x : α},
+  Eq (Membership.mem (Set.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ProducerReduction.T_W_eq_sum_Icc._simp_1_6 (p q : Prop) : Eq (Not (And p q)) (Or (Not p) (Not q)) := _
+
+theorem RH.ProducerReduction.dconv.eq_1 (f g : Nat → Complex) (n : Nat) :
+  Eq (RH.ProducerReduction.dconv f g n)
+    (ite (Eq n (OfNat.ofNat 0)) (OfNat.ofNat 0)
+      (Finset.sum (Nat.divisors n) (fun (d : Nat) => HMul.hMul (f d) (g (HDiv.hDiv n d))))) :=
+  _
+
+theorem RH.ProducerReduction.done.eq_1 (x._@.MoebiusProducerReduction.326792413._hygCtx._hyg.11 : Nat) :
+  Eq (RH.ProducerReduction.done x._@.MoebiusProducerReduction.326792413._hygCtx._hyg.11) (OfNat.ofNat 1) :=
+  _
+
+theorem RH.ProducerReduction.moebius_decomposition (H n : Nat) :
+  Eq (RH.ProducerReduction.μ n)
+    (HAdd.hAdd
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (RH.ProducerReduction.μLe H n))
+        (RH.ProducerReduction.dconv
+          (RH.ProducerReduction.dconv (RH.ProducerReduction.μLe H) (RH.ProducerReduction.μLe H))
+          RH.ProducerReduction.done n))
+      (RH.ProducerReduction.dconv
+        (RH.ProducerReduction.dconv (RH.ProducerReduction.μGt H) (RH.ProducerReduction.μGt H))
+        RH.ProducerReduction.done n)) :=
+  _
+
+theorem RH.ProducerReduction.moebius_middle (H n : Nat) (hn1 : LT.lt H n)
+  (hn2 : LT.lt n (HPow.hPow (HAdd.hAdd H (OfNat.ofNat 1)) (OfNat.ofNat 2))) :
+  Eq (RH.ProducerReduction.μ n)
+    (Neg.neg
+      (RH.ProducerReduction.dconv
+        (RH.ProducerReduction.dconv (RH.ProducerReduction.μLe H) (RH.ProducerReduction.μLe H))
+        RH.ProducerReduction.done n)) :=
+  _
+
+theorem RH.ProducerReduction.moebius_sum_divisors (n : Nat) (hn : Ne n (OfNat.ofNat 0)) :
+  Eq (Finset.sum (Nat.divisors n) (fun (d : Nat) => RH.ProducerReduction.μ d))
+    (ite (Eq n (OfNat.ofNat 1)) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+theorem RH.ProducerReduction.n_above_cut (R X n : Real) (hR : LT.lt (OfNat.ofNat 1) R) (hX : LT.lt R X)
+  (hn1 : LE.le X n) (hn2 : LE.le n (HMul.hMul R X)) :
+  LT.lt (Nat.cast (RH.ProducerReduction.Hcut R X)) n :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction (W : Real → Complex) :
+  forall {R X : Real},
+  LT.lt (OfNat.ofNat 1) R → LT.lt R X → (forall (y : Real),
+    Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+  Eq (RH.ProducerReduction.T_W W X)
+    (Neg.neg
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) (RH.ProducerReduction.Hcut R X))
+        (fun (a : Nat) =>
+        Finset.sum (Finset.Icc (OfNat.ofNat 1) (RH.ProducerReduction.Hcut R X))
+          (fun (b : Nat) =>
+          HMul.hMul
+            (HDiv.hDiv (HMul.hMul (RH.ProducerReduction.μ a) (RH.ProducerReduction.μ b))
+              (HMul.hMul (Nat.cast a) (Nat.cast b)))
+            (RH.ProducerReduction.vaughanK W (HDiv.hDiv (HMul.hMul (Nat.cast a) (Nat.cast b)) X)))))) :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_13 :
+  forall {R X : Real} (a : Nat),
+  And (LE.le (OfNat.ofNat 1) a) (LE.le a (HAdd.hAdd (Nat.ceil (HMul.hMul R X)) (OfNat.ofNat 1))) → Not
+      (And (LE.le (OfNat.ofNat 1) a) (LE.le a (RH.ProducerReduction.Hcut R X))) →
+  Not (LT.lt (RH.ProducerReduction.Hcut R X) a) → False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_14 :
+  forall {R X : Real} (a : Nat),
+  Nat → And (LE.le (OfNat.ofNat 1) a) (LE.le a (RH.ProducerReduction.Hcut R X)) → Not (LT.lt (OfNat.ofNat 0) a) →
+  False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_15 :
+  forall {R X : Real},
+  Nat → (forall (b : Nat),
+  And (LE.le (OfNat.ofNat 1) b) (LE.le b (RH.ProducerReduction.Hcut R X)) → Not (LT.lt (OfNat.ofNat 0) b) →
+  False) :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_16 :
+  forall {R X : Real},
+  Nat → Nat → Not (LT.lt (Nat.ceil (HMul.hMul R X)) (HAdd.hAdd (Nat.ceil (HMul.hMul R X)) (OfNat.ofNat 1))) →
+  False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_17 :
+  forall {R X : Real} (a b m : Nat),
+  And (LE.le (OfNat.ofNat 1) m)
+      (LE.le m (HDiv.hDiv (HAdd.hAdd (Nat.ceil (HMul.hMul R X)) (OfNat.ofNat 1)) (HMul.hMul a b))) →
+  Eq m (OfNat.ofNat 0) → False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_19 :
+  forall {R X : Real} (a : Nat),
+  Nat → And (LE.le (OfNat.ofNat 1) a) (LE.le a (RH.ProducerReduction.Hcut R X)) → Nat → Eq a (OfNat.ofNat 0) →
+  False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_2 :
+  forall {R X : Real} (n : Nat),
+  And (LE.le (OfNat.ofNat 1) n) (LE.le n (HAdd.hAdd (Nat.ceil (HMul.hMul R X)) (OfNat.ofNat 1))) → Eq n
+      (OfNat.ofNat 0) →
+  False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_20 :
+  forall {R X : Real},
+  Nat → (forall (b : Nat),
+  And (LE.le (OfNat.ofNat 1) b) (LE.le b (RH.ProducerReduction.Hcut R X)) → Nat → Eq b (OfNat.ofNat 0) → False) :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._proof_1_3 :
+  forall {R X : Real},
+  Not (LT.lt (Nat.ceil (HMul.hMul R X)) (HAdd.hAdd (Nat.ceil (HMul.hMul R X)) (OfNat.ofNat 1))) → False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_1.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_10.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_11.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.2403729426._hygCtx._hyg.3 : Preorder α] {a b x : α},
+  Eq (Membership.mem (Set.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_12 (p q : Prop) : Eq (Not (And p q)) (Or (Not p) (Not q)) := _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_5.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_6.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_7.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_8.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ProducerReduction.producer_reduction._simp_1_9.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ProducerReduction.tail_vanishes (H n : Nat)
+  (hn : LT.lt n (HPow.hPow (HAdd.hAdd H (OfNat.ofNat 1)) (OfNat.ofNat 2))) :
+  Eq
+    (RH.ProducerReduction.dconv (RH.ProducerReduction.dconv (RH.ProducerReduction.μGt H) (RH.ProducerReduction.μGt H))
+      RH.ProducerReduction.done n) (OfNat.ofNat 0) :=
+  _
+
+theorem RH.ProducerReduction.tail_vanishes._proof_1_2 (H n : Nat)
+  (hn : LT.lt n (HPow.hPow (HAdd.hAdd H (OfNat.ofNat 1)) (OfNat.ofNat 2))) (d : Nat) (hdn : LE.le d n) (e : Nat)
+  (hdd : Eq (HMul.hMul e (HDiv.hDiv d e)) d) (hge : LE.le (HPow.hPow (HAdd.hAdd H (OfNat.ofNat 1)) (OfNat.ofNat 2)) d) :
+  False :=
+  _
+
+theorem RH.ProducerReduction.vaughanK.eq_1 (W : Real → Complex) (y : Real) :
+  Eq (RH.ProducerReduction.vaughanK W y)
+    (tsum
+      (fun (m : Nat) =>
+      ite (Eq m (OfNat.ofNat 0)) (OfNat.ofNat 0) (HDiv.hDiv (W (HMul.hMul (Nat.cast m) y)) (Nat.cast m)))
+      (SummationFilter.unconditional Nat)) :=
+  _
+
+theorem RH.ProducerReduction.vaughanK_eq_sum_Icc (W : Real → Complex) :
+  forall {R X y : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) y → LE.le (OfNat.ofNat 1) X → LT.lt (HDiv.hDiv (HMul.hMul R X) y) (Nat.cast N) →
+  (forall (y : Real), Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) → Eq
+    (RH.ProducerReduction.vaughanK W y)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (m : Nat) => HDiv.hDiv (W (HMul.hMul (Nat.cast m) y)) (Nat.cast m))) :=
+  _
+
+theorem RH.ProducerReduction.μ.eq_1 (n : Nat) :
+  Eq (RH.ProducerReduction.μ n) (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) :=
+  _
+
+theorem RH.ProducerReduction.μGt.eq_1 (H n : Nat) :
+  Eq (RH.ProducerReduction.μGt H n) (ite (LT.lt H n) (RH.ProducerReduction.μ n) (OfNat.ofNat 0)) :=
+  _
+
+theorem RH.ProducerReduction.μGt_vanishes (H n : Nat) (hn : LE.le n H) :
+  Eq (RH.ProducerReduction.μGt H n) (OfNat.ofNat 0) :=
+  _
+
+theorem RH.ProducerReduction.μLe.eq_1 (H n : Nat) :
+  Eq (RH.ProducerReduction.μLe H n) (ite (LE.le n H) (RH.ProducerReduction.μ n) (OfNat.ofNat 0)) :=
+  _
+
+theorem RH.ProducerReduction.μLe_vanishes (H n : Nat) (hn : LT.lt H n) :
+  Eq (RH.ProducerReduction.μLe H n) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf._proof_1 (f : Nat → Complex) :
+  Eq (ite (Eq (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 0) (f (OfNat.ofNat 0))) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf_apply_ne (f : Nat → Complex) :
+  forall {n : Nat},
+  Ne n (OfNat.ofNat 0) → Eq (DFunLike.coe (_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf f) n)
+    (f n) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf_apply_zero (f : Nat → Complex) :
+  Eq (DFunLike.coe (_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf f) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf_dconv (f g : Nat → Complex) :
+  Eq (_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf (RH.ProducerReduction.dconv f g))
+    (HMul.hMul (_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf f)
+      (_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf g)) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.afSub_apply (u v : ArithmeticFunction Complex)
+  (m : Nat) :
+  Eq (DFunLike.coe (HSub.hSub u v) m) (HSub.hSub (DFunLike.coe u m) (DFunLike.coe v m)) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_apply_ne (f g : Nat → Complex) :
+  forall {n : Nat},
+  Ne n (OfNat.ofNat 0) → Eq (RH.ProducerReduction.dconv f g n)
+    (Finset.sum (Nat.divisors n) (fun (d : Nat) => HMul.hMul (f d) (g (HDiv.hDiv n d)))) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_apply_zero (f g : Nat → Complex) :
+  Eq (RH.ProducerReduction.dconv f g (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_done_expand (f g : Nat → Complex) :
+  forall {n : Nat},
+  Ne n (OfNat.ofNat 0) → Eq (RH.ProducerReduction.dconv (RH.ProducerReduction.dconv f g) RH.ProducerReduction.done n)
+    (Finset.sum (Nat.divisors n)
+      (fun (d : Nat) => Finset.sum (Nat.divisors d) (fun (e : Nat) => HMul.hMul (f e) (g (HDiv.hDiv d e))))) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_eq_af_mul (f g : Nat → Complex) (n : Nat) :
+  Eq (RH.ProducerReduction.dconv f g n)
+    (DFunLike.coe
+      (HMul.hMul (_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf f)
+        (_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf g)) n) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.muLe_add_muGt (H n : Nat) :
+  Eq (HAdd.hAdd (RH.ProducerReduction.μLe H n) (RH.ProducerReduction.μGt H n)) (RH.ProducerReduction.μ n) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.mu_zero :
+  Eq (RH.ProducerReduction.μ (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple (K : Nat)
+  (G : Nat → Nat → Nat → Complex) :
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) K)
+      (fun (n : Nat) =>
+      Finset.sum (Nat.divisors n)
+        (fun (d : Nat) => Finset.sum (Nat.divisors d) (fun (e : Nat) => G (HDiv.hDiv d e) e n))))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) K)
+      (fun (a : Nat) =>
+      Finset.sum (Finset.Icc (OfNat.ofNat 1) K)
+        (fun (b : Nat) =>
+        Finset.sum (Finset.Icc (OfNat.ofNat 1) (HDiv.hDiv K (HMul.hMul a b)))
+          (fun (m : Nat) => G a b (HMul.hMul (HMul.hMul a b) m))))) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_10 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat)) (h3 : LE.le (OfNat.ofNat 1) (Prod.fst (Prod.snd p)))
+  (a._@._internal.0.MoebiusProducerReduction.2269000698._hygCtx._hyg.3959 :
+    Not (LT.lt (OfNat.ofNat 0) (Prod.fst (Prod.snd p)))) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_11 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat))
+  (hprod : LE.le (HMul.hMul (HMul.hMul (Prod.fst p) (Prod.fst (Prod.snd p))) (Prod.snd (Prod.snd p))) K)
+  (hable :
+    LE.le (HMul.hMul (Prod.fst p) (Prod.fst (Prod.snd p)))
+      (HMul.hMul (HMul.hMul (Prod.fst p) (Prod.fst (Prod.snd p))) (Prod.snd (Prod.snd p))))
+  (a._@._internal.0.MoebiusProducerReduction.2269000698._hygCtx._hyg.4080 :
+    Not (LE.le (HMul.hMul (Prod.fst p) (Prod.fst (Prod.snd p))) K)) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_12 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat)) (h1 : LE.le (OfNat.ofNat 1) (Prod.fst p))
+  (a._@._internal.0.MoebiusProducerReduction.2269000698._hygCtx._hyg.4487 : Not (LT.lt (OfNat.ofNat 0) (Prod.fst p))) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_13 (K a : Nat)
+  (ha : And (LE.le (OfNat.ofNat 1) a) (LE.le a K))
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) a)) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_3 :
+  forall {N : Nat} (n : Nat), And (LE.le (OfNat.ofNat 1) n) (LE.le n N) → Eq n (OfNat.ofNat 0) → False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_4 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat)) (h3 : LE.le (OfNat.ofNat 1) (Prod.fst (Prod.snd p)))
+  (hdd : Eq (OfNat.ofNat 0) (Prod.fst (Prod.snd p))) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_5 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat)) (h1 : LE.le (OfNat.ofNat 1) (Prod.fst p)) (hnd : Eq (OfNat.ofNat 0) (Prod.fst p)) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_6 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat)) (h5 : LE.le (OfNat.ofNat 1) (Prod.snd (Prod.snd p)))
+  (a._@._internal.0.MoebiusProducerReduction.2269000698._hygCtx._hyg.3543 :
+    Not (LT.lt (OfNat.ofNat 0) (Prod.snd (Prod.snd p)))) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_7 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat)) (h3 : LE.le (OfNat.ofNat 1) (Prod.fst (Prod.snd p)))
+  (hdd :
+    Eq (HMul.hMul (Prod.snd (Prod.snd p)) (HDiv.hDiv (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p))))
+      (Prod.fst (Prod.snd p)))
+  (hdd' :
+    Eq (HMul.hMul (HDiv.hDiv (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p))) (Prod.snd (Prod.snd p)))
+      (Prod.fst (Prod.snd p)))
+  (a._@._internal.0.MoebiusProducerReduction.2269000698._hygCtx._hyg.3647 :
+    Not (LT.lt (OfNat.ofNat 0) (Prod.fst (Prod.snd p)))) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_8 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat))
+  (left._@.MoebiusProducerReduction.2269000698._hygCtx._hyg.3239 : LE.le (Prod.fst (Prod.snd p)) K)
+  (hdd :
+    Eq (HMul.hMul (Prod.snd (Prod.snd p)) (HDiv.hDiv (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p))))
+      (Prod.fst (Prod.snd p)))
+  (hdd' :
+    Eq (HMul.hMul (HDiv.hDiv (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p))) (Prod.snd (Prod.snd p)))
+      (Prod.fst (Prod.snd p)))
+  (hdele : LE.le (HDiv.hDiv (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p))) (Prod.fst (Prod.snd p)))
+  (a._@._internal.0.MoebiusProducerReduction.2269000698._hygCtx._hyg.3709 :
+    Not (LE.le (HDiv.hDiv (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p))) K)) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_9 (K : Nat)
+  (p : Prod Nat (Prod Nat Nat)) (h2 : LE.le (Prod.fst p) K)
+  (hnd : Eq (HMul.hMul (Prod.fst (Prod.snd p)) (HDiv.hDiv (Prod.fst p) (Prod.fst (Prod.snd p)))) (Prod.fst p))
+  (hnd' : Eq (HMul.hMul (HDiv.hDiv (Prod.fst p) (Prod.fst (Prod.snd p))) (Prod.fst (Prod.snd p))) (Prod.fst p))
+  (hndle : LE.le (HDiv.hDiv (Prod.fst p) (Prod.fst (Prod.snd p))) (Prod.fst p))
+  (a._@._internal.0.MoebiusProducerReduction.2269000698._hygCtx._hyg.3713 :
+    Not (LE.le (HDiv.hDiv (Prod.fst p) (Prod.fst (Prod.snd p))) K)) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._simp_1_1.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} {p : Prod α β},
+  Eq (Membership.mem (SProd.sprod s t) p) (And (Membership.mem s (Prod.fst p)) (Membership.mem t (Prod.snd p))) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc' (W : Real → Complex) :
+  forall {R y : Real} {N : Nat},
+  LT.lt (OfNat.ofNat 0) y → LT.lt (HDiv.hDiv R y) (HAdd.hAdd (Nat.cast N) (OfNat.ofNat 1)) → (forall (y : Real),
+    Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+  Eq (RH.ProducerReduction.vaughanK W y)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (m : Nat) => HDiv.hDiv (W (HMul.hMul (Nat.cast m) y)) (Nat.cast m))) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._proof_1_12 :
+  forall {N : Nat} (m : Nat), LT.lt N m → Not (LE.le (HAdd.hAdd N (OfNat.ofNat 1)) m) → False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._proof_1_3 :
+  forall {N : Nat} (n : Nat), And (LE.le (OfNat.ofNat 1) n) (LE.le n N) → Eq n (OfNat.ofNat 0) → False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._proof_1_4 :
+  forall {N : Nat} (n : Nat),
+  LE.le (OfNat.ofNat 1) n → Not (And (LE.le (OfNat.ofNat 1) n) (LE.le n N)) → Not (LT.lt N n) → False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_10.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_11.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_13.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Set.Defs.2403729426._hygCtx._hyg.3 : Preorder α] {a b x : α},
+  Eq (Membership.mem (Set.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_14 (p q : Prop) :
+  Eq (Not (And p q)) (Or (Not p) (Not q)) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_5.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_6.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_7.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_8.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_9.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,19 @@
+theorem JumpLog.expanded :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → And (Ne (JumpTransfer.J s) (OfNat.ofNat 0))
+    (And (LSeriesSummable JumpLog.Λc s)
+      (Eq (HDiv.hDiv (deriv JumpTransfer.J s) (JumpTransfer.J s))
+        (HSub.hSub
+          (HAdd.hAdd
+            (HSub.hSub
+              (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) s) (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub s (OfNat.ofNat 1))))
+              (HDiv.hDiv (Complex.ofReal (Real.log Real.pi)) (OfNat.ofNat 2)))
+            (HDiv.hDiv (Complex.digamma (HDiv.hDiv s (OfNat.ofNat 2))) (OfNat.ofNat 2))) (LSeries JumpLog.Λc s)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

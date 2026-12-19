@@ -1,0 +1,22 @@
+theorem CarmenCore.cos_pi_fifth :
+  Eq (Real.cos (HDiv.hDiv Real.pi (OfNat.ofNat 5))) (HDiv.hDiv CarmenCore.golden (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.golden_ne_half_pi : Ne CarmenCore.golden (HDiv.hDiv Real.pi (OfNat.ofNat 2)) := _
+
+theorem CarmenCore.pi_eq_five_arccos_golden_half :
+  Eq Real.pi (HMul.hMul (OfNat.ofNat 5) (Real.arccos (HDiv.hDiv CarmenCore.golden (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.quarter_turn_double (θq : Real) (h : Eq θq (HDiv.hDiv Real.pi (OfNat.ofNat 2))) :
+  Eq (HMul.hMul (OfNat.ofNat 2) θq) Real.pi :=
+  _
+
+theorem CarmenCore.two_golden_ne_pi : Ne (HMul.hMul (OfNat.ofNat 2) CarmenCore.golden) Real.pi := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

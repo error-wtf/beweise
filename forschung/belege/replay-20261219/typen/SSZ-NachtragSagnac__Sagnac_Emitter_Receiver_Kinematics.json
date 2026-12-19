@@ -1,0 +1,64 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SagnacKinematics.coordinate_delay",
+  "type": "∀ {L c v tp tm : ℝ},\n  0 < L →\n    -c < v →\n      v < c →\n        SagnacKinematics.FirstReturn L (c - v) tp →\n          SagnacKinematics.FirstReturn L (c + v) tm → tp - tm = 2 * L * v / (c ^ 2 - v ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SagnacKinematics.detector_delay",
+  "type": "∀ {L c v tp tm : ℝ},\n  0 < L →\n    -c < v →\n      v < c →\n        SagnacKinematics.FirstReturn L (c - v) tp →\n          SagnacKinematics.FirstReturn L (c + v) tm →\n            SagnacKinematics.detectorFactor c v * (tp - tm) =\n              SagnacKinematics.detectorFactor c v * (2 * L * v / (c ^ 2 - v ^ 2))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SagnacKinematics.first_return",
+  "type": "∀ {L speed : ℝ}, 0 < L → 0 < speed → SagnacKinematics.FirstReturn L speed (L / speed)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SagnacKinematics.first_return._proof_1_1",
+  "type": "∀ (n : ℤ), 0 < n → ¬1 ≤ n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SagnacKinematics.first_return_eq",
+  "type": "∀ {L speed t : ℝ}, 0 < L → 0 < speed → SagnacKinematics.FirstReturn L speed t → t = L / speed"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SagnacKinematics.first_returns",
+  "type": "∀ {L c v : ℝ},\n  0 < L →\n    -c < v →\n      v < c →\n        SagnacKinematics.FirstReturn L (c - v) (L / (c - v)) ∧ SagnacKinematics.FirstReturn L (c + v) (L / (c + v))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SagnacKinematics.tangent_ray_not_on_ring",
+  "type": "∀ {c t : ℝ}, 0 < c → 0 < t → ∀ (R : ℝ), R ^ 2 + (c * t) ^ 2 ≠ R ^ 2"
+ }
+]

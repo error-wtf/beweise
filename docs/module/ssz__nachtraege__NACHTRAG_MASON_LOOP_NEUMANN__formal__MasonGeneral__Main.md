@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`MasonGeneral.Main`](../../eigen/ssz/nachtraege/NACHTRAG_MASON_LOOP_NEUMANN/formal/MasonGeneral/Main.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-NachtragMason__MasonGeneral_Main.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-NachtragMason__MasonGeneral_Main.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 0 Theorem-Einträge | [`MasonGeneral.Main`](../../eigen/ssz/nachtraege/NACHTRAG_MASON_LOOP_NEUMANN/formal/MasonGeneral/Main.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261219/logs/SSZ-NachtragMason__MasonGeneral_Main.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261219/typen/SSZ-NachtragMason__MasonGeneral_Main.json) |
 
 ## Fachliche Einordnung
 

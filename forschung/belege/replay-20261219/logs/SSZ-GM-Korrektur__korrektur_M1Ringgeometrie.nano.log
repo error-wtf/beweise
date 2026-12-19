@@ -1,0 +1,71 @@
+theorem SSZ.M1.annulus_finite (a : SSZPaper.Korrektur.Analytic.Space) :
+  forall {R : Real},
+  LT.lt (OfNat.ofNat 0) R → Ne (DFunLike.coe MeasureTheory.MeasureSpace.volume (SSZ.M1.annulus a R)) Top.top :=
+  _
+
+theorem SSZ.M1.annulus_measurable (a : SSZPaper.Korrektur.Analytic.Space) (R : Real) :
+  MeasurableSet (SSZ.M1.annulus a R) :=
+  _
+
+theorem SSZ.M1.annulus_volume_cost (a : SSZPaper.Korrektur.Analytic.Space) :
+  forall {R C : Real},
+  LT.lt (OfNat.ofNat 0) R → LT.lt (OfNat.ofNat 0) C → LE.le
+    (HMul.hMul (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume (SSZ.M1.annulus a R))
+      (HPow.hPow (HDiv.hDiv C R) (OfNat.ofNat 3)))
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 32) Real.pi) (HPow.hPow C (OfNat.ofNat 3))) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZ.M1.euBall_nested (a : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r R : Real}, LE.le (OfNat.ofNat 0) r → LE.le r R → LE.le (SSZ.M1.EuBall a r) (SSZ.M1.EuBall a R) :=
+  _
+
+theorem SSZ.M1.radial_erase :
+  forall {C : Real},
+  (forall (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space),
+    LE.le (abs (SSZ.M1.partialD SSZ.M1.radialWindow i x)) C) →
+  (forall (a : SSZPaper.Korrektur.Analytic.Space) {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  And (SSZ.M1.Erase (SSZ.M1.radialMask a R _) (Compl.compl (SSZ.M1.EuBall a R)) (SSZ.M1.annulus a R) (HDiv.hDiv C R))
+    (Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      And
+        (Not (Membership.mem (Compl.compl (SSZ.M1.EuBall a R)) x) → SSZ.M1.FlatMask
+          (SSZ.M1.complementMask (SSZ.M1.radialMask a R _)) x (OfNat.ofNat 0))
+        (And
+          (Membership.mem (Compl.compl (SSZ.M1.EuBall a R)) x → Not (Membership.mem (SSZ.M1.annulus a R) x) →
+          SSZ.M1.FlatMask (SSZ.M1.complementMask (SSZ.M1.radialMask a R _)) x (OfNat.ofNat 1))
+          (Membership.mem (SSZ.M1.annulus a R) x → (forall (i : Fin (OfNat.ofNat 3)),
+          LE.le (abs (SSZ.M1.partialD (SSZ.M1.Mask.a (SSZ.M1.complementMask (SSZ.M1.radialMask a R _))) i x))
+            (HDiv.hDiv C R))))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem SSZ.M1.radial_maskJ_compare :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  SSZ.M1.SafeField (Prod.snd (Subtype.val s)) → MeasureTheory.Integrable (SSZ.M1.shellData s)
+      MeasureTheory.MeasureSpace.volume →
+  (forall (a : SSZPaper.Korrektur.Analytic.Space) {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  And
+    (LE.le
+      (abs
+        (HSub.hSub (SSZ.M1.maskJ (SSZ.M1.radialMask a R _) s)
+          (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall a R))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.jSite s x))))
+      (HMul.hMul (OfNat.ofNat 256)
+        (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.annulus a R))
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData s x))))
+    (LE.le
+      (abs
+        (HSub.hSub (SSZ.M1.maskJ (SSZ.M1.complementMask (SSZ.M1.radialMask a R _)) s)
+          (MeasureTheory.integral
+            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Compl.compl (SSZ.M1.EuBall a R)))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.jSite s x))))
+      (HMul.hMul (OfNat.ofNat 256)
+        (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.annulus a R))
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData s x))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

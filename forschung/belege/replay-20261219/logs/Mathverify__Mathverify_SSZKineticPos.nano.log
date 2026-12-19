@@ -1,0 +1,18 @@
+theorem SSZKineticPos.det_of_row_dominance (a b c : Real) (_ha : LT.lt (OfNat.ofNat 0) a)
+  (_hc : LT.lt (OfNat.ofNat 0) c) (hdom : And (LT.lt (abs b) a) (LT.lt (abs b) c)) :
+  LT.lt (HMul.hMul b b) (HMul.hMul a c) :=
+  _
+
+theorem SSZKineticPos.quadForm_2x2_pos (a b c u v : Real) (ha : LT.lt (OfNat.ofNat 0) a)
+  (hdet : LT.lt (HMul.hMul b b) (HMul.hMul a c)) (huv : Or (Ne u (OfNat.ofNat 0)) (Ne v (OfNat.ofNat 0))) :
+  LT.lt (OfNat.ofNat 0)
+    (HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul a u) u) (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) u) v))
+      (HMul.hMul (HMul.hMul c v) v)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,88 @@
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola.{u_1} :
+  forall {A : Type u_1} [inst._@.LocalHyperbola.2603984399._hygCtx._hyg.3 : AddCommMonoid A] (a : Nat → A)
+    (x N : Nat),
+  Eq (Finset.sum (Finset.Ioc N x) (fun (n : Nat) => HSMul.hSMul (HDiv.hDiv x n) (a n)))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) (HDiv.hDiv x (HAdd.hAdd N (OfNat.ofNat 1))))
+      (fun (q : Nat) => Finset.sum (Finset.Ioc N (HDiv.hDiv x q)) (fun (x : Nat) => a x))) :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._proof_1_1 (N n : Nat) (this : LT.lt N n)
+  (a._@._internal.0.LocalHyperbola.2603984399._hygCtx._hyg.203 : Not (LT.lt (OfNat.ofNat 0) n)) :
+  False :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._proof_1_2 (N n : Nat) (this : LT.lt N n)
+  (a._@._internal.0.LocalHyperbola.2603984399._hygCtx._hyg.256 : Not (LE.le (HAdd.hAdd N (OfNat.ofNat 1)) n)) :
+  False :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._proof_1_3 (N n : Nat)
+  (a._@._internal.0.LocalHyperbola.2603984399._hygCtx._hyg.260 :
+    Not (LT.lt (OfNat.ofNat 0) (HAdd.hAdd N (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._proof_1_6 (x N n : Nat)
+  (hh : LE.le (HDiv.hDiv x n) (HDiv.hDiv x (HAdd.hAdd N (OfNat.ofNat 1)))) (q : Nat)
+  (a._@._internal.0.LocalHyperbola.2603984399._hygCtx._hyg.353 :
+    Not
+      (Iff
+        (And (And (LE.le (OfNat.ofNat 1) q) (LE.le q (HDiv.hDiv x (HAdd.hAdd N (OfNat.ofNat 1)))))
+          (LE.le q (HDiv.hDiv x n))) (And (LE.le (OfNat.ofNat 1) q) (LE.le q (HDiv.hDiv x n))))) :
+  False :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._proof_1_7 (q : Nat) (this : LE.le (OfNat.ofNat 1) q)
+  (a._@._internal.0.LocalHyperbola.2603984399._hygCtx._hyg.203 : Not (LT.lt (OfNat.ofNat 0) q)) :
+  False :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._proof_1_9 (x N q n : Nat) (hx : LE.le (HDiv.hDiv x q) x)
+  (a._@._internal.0.LocalHyperbola.2603984399._hygCtx._hyg.569 :
+    Not
+      (Iff (And (And (LT.lt N n) (LE.le n x)) (LE.le n (HDiv.hDiv x q))) (And (LT.lt N n) (LE.le n (HDiv.hDiv x q))))) :
+  False :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._simp_1_4.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._simp_1_5.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RHResearch.LocalArithmetic.high_floor_hyperbola._simp_1_8.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.984255124._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.984255124._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Ioc a b) x) (And (LT.lt a x) (LE.le x b)) :=
+  _
+
+theorem RHResearch.LocalArithmetic.quotient_cell :
+  forall {x n q : Nat},
+  LT.lt (OfNat.ofNat 0) n → LT.lt (OfNat.ofNat 0) q → Iff (Eq (HDiv.hDiv x n) q)
+    (And (LT.lt (HDiv.hDiv x (HAdd.hAdd q (OfNat.ofNat 1))) n) (LE.le n (HDiv.hDiv x q))) :=
+  _
+
+theorem RHResearch.LocalArithmetic.quotient_cell._proof_1_1 :
+  forall {n q : Nat}, LT.lt (OfNat.ofNat 0) q → Not (LT.lt (OfNat.ofNat 0) (HAdd.hAdd q (OfNat.ofNat 1))) → False :=
+  _
+
+theorem RHResearch.LocalArithmetic.quotient_cell._proof_1_2 :
+  forall {x n q : Nat},
+  Not
+      (Iff (Eq (HDiv.hDiv x n) q)
+        (And (LT.lt (HDiv.hDiv x n) (HAdd.hAdd q (OfNat.ofNat 1))) (LE.le q (HDiv.hDiv x n)))) →
+  False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

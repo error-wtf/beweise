@@ -1,0 +1,136 @@
+theorem CarmenCore.centeredChart.eq_1 (a b c : Real) :
+  Eq (CarmenCore.centeredChart a b c)
+    (Matrix.vecCons a
+      (Matrix.vecCons b (Matrix.vecCons c (Matrix.vecCons (HSub.hSub (HSub.hSub (Neg.neg a) b) c) Matrix.vecEmpty)))) :=
+  _
+
+theorem CarmenCore.centered_chart (a b c : Real) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 4)) => CarmenCore.centeredChart a b c i)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.centered_chart_injective (a b c A B C : Real)
+  (h : Eq (CarmenCore.centeredChart a b c) (CarmenCore.centeredChart A B C)) :
+  And (Eq a A) (And (Eq b B) (Eq c C)) :=
+  _
+
+theorem CarmenCore.centered_chart_surjective (x : Fin (OfNat.ofNat 4) → Real)
+  (h : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 4)) => x i)) (OfNat.ofNat 0)) :
+  Eq (CarmenCore.centeredChart (x (OfNat.ofNat 0)) (x (OfNat.ofNat 1)) (x (OfNat.ofNat 2))) x :=
+  _
+
+theorem CarmenCore.cycle_chart_det :
+  Eq
+    (CarmenCore.det3 (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 1)
+      (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 0)) (Neg.neg (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.cycle_reverses_volume (a b c d e f g h i : Real) :
+  Eq
+    (CarmenCore.det3 (HSub.hSub (HSub.hSub (Neg.neg a) d) g) (HSub.hSub (HSub.hSub (Neg.neg b) e) h)
+      (HSub.hSub (HSub.hSub (Neg.neg c) f) i) a b c d e f) (Neg.neg (CarmenCore.det3 a b c d e f g h i)) :=
+  _
+
+theorem CarmenCore.cyclicQ._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.cyclic_centered (p a : Real) :
+  Eq (CarmenCore.cyclicQ p (HSub.hSub (Neg.neg (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) p)) a a a a)
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.cyclic_decomposition (p q a b c d : Real) :
+  Eq (CarmenCore.cyclicQ p q a b c d)
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HMul.hMul (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) p)) q) (OfNat.ofNat 4))
+          (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 2)))
+        (HMul.hMul (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) q) (OfNat.ofNat 2))
+          (HAdd.hAdd (HPow.hPow (HSub.hSub a c) (OfNat.ofNat 2)) (HPow.hPow (HSub.hSub b d) (OfNat.ofNat 2)))))
+      (HMul.hMul (HDiv.hDiv (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) p)) q) (OfNat.ofNat 4))
+        (HPow.hPow (HSub.hSub (HAdd.hAdd (HSub.hSub a b) c) d) (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.cyclic_family_nonnegative (p a b c d : Real) (hl : LE.le (Neg.neg (OfNat.ofNat 1)) p)
+  (hu : LE.le p (OfNat.ofNat 0)) :
+  LE.le (OfNat.ofNat 0)
+    (CarmenCore.cyclicQ p (HSub.hSub (Neg.neg (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) p)) a b c d) :=
+  _
+
+theorem CarmenCore.cyclic_invariance (p q a b c d : Real) :
+  Eq (CarmenCore.cyclicQ p q a b c d) (CarmenCore.cyclicQ p q b c d a) :=
+  _
+
+theorem CarmenCore.cyclic_nonregular_example :
+  And
+    (forall (a b c d : Real),
+    LE.le (OfNat.ofNat 0)
+      (CarmenCore.cyclicQ (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4))
+        (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2)) a b c d))
+    (Ne (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4)) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.cyclic_planar_countermodel (a b c d : Real) :
+  Eq (CarmenCore.cyclicQ (OfNat.ofNat 0) (Neg.neg (OfNat.ofNat 1)) a b c d)
+    (HAdd.hAdd (HPow.hPow (HSub.hSub a c) (OfNat.ofNat 2)) (HPow.hPow (HSub.hSub b d) (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.cyclic_strict_centered (p a b c d : Real) (hl : LT.lt (Neg.neg (OfNat.ofNat 1)) p)
+  (hu : LT.lt p (OfNat.ofNat 0)) (hc : Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 0))
+  (hn : Or (Ne a (OfNat.ofNat 0)) (Or (Ne b (OfNat.ofNat 0)) (Or (Ne c (OfNat.ofNat 0)) (Ne d (OfNat.ofNat 0))))) :
+  LT.lt (OfNat.ofNat 0)
+    (CarmenCore.cyclicQ p (HSub.hSub (Neg.neg (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) p)) a b c d) :=
+  _
+
+theorem CarmenCore.det3.eq_1 (a b c d e f g h i : Real) :
+  Eq (CarmenCore.det3 a b c d e f g h i)
+    (HAdd.hAdd
+      (HSub.hSub (HMul.hMul a (HSub.hSub (HMul.hMul e i) (HMul.hMul f h)))
+        (HMul.hMul b (HSub.hSub (HMul.hMul d i) (HMul.hMul f g))))
+      (HMul.hMul c (HSub.hSub (HMul.hMul d h) (HMul.hMul e g)))) :=
+  _
+
+theorem CarmenCore.equal_pairs_select_tetrahedron (p q : Real)
+  (h : Eq (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) p)) q) (OfNat.ofNat 0)) (he : Eq p q) :
+  And (Eq p (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)))
+    (Eq q (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3))) :=
+  _
+
+theorem CarmenCore.gram._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 11) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.gram.eq_1 (i j : Fin (OfNat.ofNat 4)) :
+  Eq (CarmenCore.gram i j)
+    (HDiv.hDiv
+      (Finset.sum Finset.univ
+        (fun (k : Fin (OfNat.ofNat 4)) => HMul.hMul (CarmenCore.labelVector i k) (CarmenCore.labelVector j k)))
+      (OfNat.ofNat 12)) :=
+  _
+
+theorem CarmenCore.labelVector._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.labelVector.eq_1 (i k : Fin (OfNat.ofNat 4)) :
+  Eq (CarmenCore.labelVector i k) (ite (Eq i k) (OfNat.ofNat 3) (Neg.neg (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.label_centered (i : Fin (OfNat.ofNat 4)) :
+  Eq (Finset.sum Finset.univ (fun (k : Fin (OfNat.ofNat 4)) => CarmenCore.labelVector i k)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.label_gram (i j : Fin (OfNat.ofNat 4)) :
+  Eq (CarmenCore.gram i j) (ite (Eq i j) (OfNat.ofNat 1) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3))) :=
+  _
+
+theorem CarmenCore.label_offdiag (i j : Fin (OfNat.ofNat 4)) (h : Ne i j) :
+  Eq (CarmenCore.gram i j) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) :=
+  _
+
+theorem CarmenCore.label_sum_zero (k : Fin (OfNat.ofNat 4)) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 4)) => CarmenCore.labelVector i k)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.label_unit (i : Fin (OfNat.ofNat 4)) : Eq (CarmenCore.gram i i) (OfNat.ofNat 1) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

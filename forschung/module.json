@@ -713,6 +713,91 @@
    ]
   },
   {
+   "id": "SSZ-V25",
+   "titel": "SSZ: Phasenmodell V25 - Goldene Phasendynamik, Katzabbildung, Einheitskreisuebergang, Traegheit, Uhrenrate, Phasenmetrik und geometrische Rekonstruktion (mit offenen Toeren)",
+   "quellen": [
+    {
+     "wurzel": "forschung/ssz/phasemodelle/v25"
+    }
+   ],
+   "module": [
+    "GoldenPhaseCatMap",
+    "RelativePhaseLattice",
+    "RelativePhaseMetric",
+    "InertiaJacobian",
+    "EulerPhiTransposition",
+    "SpiralScalingCorrections",
+    "SpiralScalingCorrectionsErratum",
+    "UnitCircleTransition",
+    "FibonacciModularPeriod",
+    "UnitCircleLorentz",
+    "MetricBridgeForms",
+    "ClockRateReconstruction",
+    "ClockReconstructionSufficiency",
+    "MetricBridgeSeries",
+    "GoldenPhaseSelfSimilarity",
+    "FivePhaseTorusConjugacy",
+    "FivePhaseTorusConjugacyErratum",
+    "CatMapDynamics",
+    "CatMapDynamicsErratum",
+    "SegmentationReconstruction",
+    "SegmentationReconstructionErratum"
+   ],
+   "tore": [
+    "OFFEN_CatMapDynamics",
+    "OFFEN_SegmentationReconstruction",
+    "SpiralScalingBounds"
+   ],
+   "tore_grund": {
+    "OFFEN_CatMapDynamics": "Offenes Ziel (19.12.2026): Ergodizitaet und Mischen der Torusdynamik (torusMap_ergodic, torusMap_mixing und acht Spezialisierungen). Der Fourier-Parseval-Beweis ist nicht formalisiert. Die uebrigen 15 Aussagen des Skeletts sind bewiesen in CatMapDynamics. Wird die Datei gruen, ist das Ziel erreicht und der Lauf bricht ab, damit die Eintragung geprueft wird.",
+    "OFFEN_SegmentationReconstruction": "Offenes Ziel (19.12.2026): 22 Aussagen der geometrischen Rekonstruktion des pi-phi-Papers (Skaleninvarianz, Grenzwaerte pi und 2, Fehlerentwicklungen, inverse Euler-Segmentierung). Der Arbeitsstand des 18.12.2026 kompilierte nicht. Bewiesen ist allein die geschlossene Bogen-Sehnen-Formel (SegmentationReconstruction).",
+    "SpiralScalingBounds": "Offenes Ziel (19.12.2026): alle 31 Aussagen (spiralPi-Schranken, polygonale pi-Naeherungen, Cutoff-Aussagen, exponentieller Grenzwert). Zwei Arbeitsrunden ohne gefuehrten Beweis; keine Aussage wurde falsch befunden. Das Skelett steht unveraendert mit sorry."
+   },
+   "tore_erwartet": {
+    "OFFEN_CatMapDynamics": "declaration uses `sorry`",
+    "OFFEN_SegmentationReconstruction": "declaration uses `sorry`",
+    "SpiralScalingBounds": "declaration uses `sorry`"
+   },
+   "korrekturen": [
+    {
+     "art": "Aussage",
+     "modul": [
+      "SpiralScalingCorrections"
+     ],
+     "text": "`scaling_threshold_shifts`: Der Entwurf behauptete die Schwellwertverschiebung ohne die Voraussetzung `ℓ ≤ s₀`; die Aussage ist falsch. Jetzt mit genau dieser Voraussetzung bewiesen; die ursprüngliche Behauptung ist widerlegt (`SpiralScalingCorrectionsErratum`)."
+    },
+    {
+     "art": "Aussage",
+     "modul": [
+      "FivePhaseTorusConjugacy"
+     ],
+     "text": "`torus_conjugacy_catM`, `torus_conjugacy_fibQ`: Der Entwurf stand in vertauschter Kompositionsrichtung (widerspricht `conjugation_catM`). Jetzt in der Richtung `B_H² · U = U · (M ⊕ M)` bzw. `B_H · U = U · (Q ⊕ Q)` bewiesen; die ursprünglichen Behauptungen sind widerlegt (`FivePhaseTorusConjugacyErratum`)."
+    },
+    {
+     "art": "Aussage",
+     "modul": [
+      "CatMapDynamics",
+      "OFFEN_CatMapDynamics"
+     ],
+     "text": "`torus_iterate_conjugacy`: Richtung korrigiert (widerlegt in `CatMapDynamicsErratum`). `torusMap_ergodic`, `torusMap_mixing`: Die Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` genügt nicht (parabolische Matrix); jetzt `((A ^ k)ᵀ - 1).det ≠ 0`; die beiden Aussagen sind offen und stehen im Tor `OFFEN_CatMapDynamics`."
+    },
+    {
+     "art": "Aussage",
+     "modul": [
+      "SegmentationReconstruction"
+     ],
+     "text": "`arcChord_eq`: Der Entwurf traf keine Voraussetzung an `R`; für `R = 0` ist die Aussage falsch (Bogen und Sehne sind 0). Jetzt mit `R ≠ 0` bewiesen; die ursprüngliche Behauptung ist widerlegt (`SegmentationReconstructionErratum`)."
+    },
+    {
+     "art": "Beweis",
+     "modul": [
+      "CatMapDynamics"
+     ],
+     "text": "Nur Beweisinternes: aktuelle Lemma-Syntax (`if_pos`/`if_neg` → `ite_eq_left`/`ite_eq_right`)."
+    }
+   ]
+  },
+  {
    "id": "RH-Eigen",
    "titel": "RIEMANN: eigener Replay-Quellsatz (Theta-, Xi-, Mellin- und Volterra-Resultate, arithmetische Bausteine)",
    "quellen": [
@@ -799,6 +884,30 @@
     "XiFourierReduction"
    ],
    "tore": []
+  },
+  {
+   "id": "RH-PTATG",
+   "titel": "RIEMANN: Prime Torus Arithmetic Tensor Geometry - exakte Tensoridentitaeten und ihre Grenzen; exakte Moebius-Producer-Reduktion (keine RH-Abschaetzung)",
+   "quellen": [
+    {
+     "wurzel": "forschung/riemann/ptatg"
+    }
+   ],
+   "module": [
+    "PrimeTorusTensor",
+    "MoebiusProducerReduction",
+    "MoebiusProducerReductionErratum"
+   ],
+   "tore": [],
+   "korrekturen": [
+    {
+     "art": "Aussage",
+     "modul": [
+      "MoebiusProducerReduction"
+     ],
+     "text": "`vaughanK_eq_sum_Icc`: Der Entwurf folgerte die endliche Summe aus `R·X/y < N` allein; die Aussage ist falsch (Gegenbeispiel R = 2, X = 1/2, y = 1/10, N = 11). Jetzt mit der zusätzlichen Voraussetzung `1 ≤ X` bewiesen; die ursprüngliche Behauptung ist widerlegt (`MoebiusProducerReductionErratum`)."
+    }
+   ]
   },
   {
    "id": "SSZ-Portal",

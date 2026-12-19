@@ -1,0 +1,121 @@
+theorem SSZ.D053.exact_threshold :
+  forall {g : Real → Real} {C p R B : Real},
+  LT.lt (OfNat.ofNat 0) C → LT.lt (OfNat.ofNat 0) R → MeasureTheory.AEStronglyMeasurable g
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioc (OfNat.ofNat 0) R)) →
+  (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → And
+      (LE.le (HMul.hMul C (HPow.hPow x p)) (HSub.hSub (OfNat.ofNat 1) (g x)))
+      (LE.le (HSub.hSub (OfNat.ofNat 1) (g x)) (HMul.hMul B (HPow.hPow x p)))) →
+  Iff (IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R)
+    (LT.lt (OfNat.ofNat 1) p) :=
+  _
+
+theorem SSZ.D053.finite_core :
+  forall {g : Real → Real} {C p R : Real},
+  LT.lt (OfNat.ofNat 0) R → LT.lt (OfNat.ofNat 1) p → MeasureTheory.AEStronglyMeasurable g
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioc (OfNat.ofNat 0) R)) →
+  (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → And (LE.le (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 1) (g x)))
+      (LE.le (HSub.hSub (OfNat.ofNat 1) (g x)) (HMul.hMul C (HPow.hPow x p)))) →
+  IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R :=
+  _
+
+theorem SSZ.D053.infinite_core :
+  forall {g : Real → Real} {C p R : Real},
+  LT.lt (OfNat.ofNat 0) C → LT.lt (OfNat.ofNat 0) R → LE.le p (OfNat.ofNat 1) → (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → LE.le (HMul.hMul C (HPow.hPow x p))
+      (HSub.hSub (OfNat.ofNat 1) (g x))) →
+  Not (IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R) :=
+  _
+
+theorem SSZ.D053.kernel.eq_1 (g : Real → Real) (x : Real) :
+  Eq (SSZ.D053.kernel g x) (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) (g x)) (HPow.hPow x (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.D053.log_divergence :
+  forall {g : Real → Real} {C R : Real},
+  LT.lt (OfNat.ofNat 0) C → LT.lt (OfNat.ofNat 0) R → (forall (t : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) t → IntervalIntegrable (SSZ.D053.kernel g)
+      MeasureTheory.MeasureSpace.volume t R) →
+  (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → LE.le (HMul.hMul C x) (HSub.hSub (OfNat.ofNat 1) (g x))) →
+  Filter.Tendsto
+    (fun (t : Real) => intervalIntegral (fun (x : Real) => SSZ.D053.kernel g x) t R MeasureTheory.MeasureSpace.volume)
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) Filter.atTop :=
+  _
+
+theorem SSZ.D053.log_lower :
+  forall {g : Real → Real} {C t R : Real},
+  LT.lt (OfNat.ofNat 0) t → LE.le t R → IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.MeasureSpace.volume t
+      R →
+  (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → LE.le (HMul.hMul C x) (HSub.hSub (OfNat.ofNat 1) (g x))) →
+  LE.le (HMul.hMul C (HSub.hSub (Real.log R) (Real.log t)))
+    (intervalIntegral (fun (x : Real) => SSZ.D053.kernel g x) t R MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.D053.original_finite_iff :
+  forall {C t R : Real},
+  LE.le (OfNat.ofNat 0) C → LT.lt (OfNat.ofNat 0) t → LT.lt (OfNat.ofNat 0) R → Iff
+    (IntervalIntegrable (SSZ.D053.kernel (SSZ.D053.profile C t)) MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R)
+    (Eq C (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.D053.original_not_integrable :
+  forall {C t R : Real},
+  LT.lt (OfNat.ofNat 0) C → LT.lt (OfNat.ofNat 0) t → LT.lt (OfNat.ofNat 0) R → Not
+    (IntervalIntegrable (SSZ.D053.kernel (SSZ.D053.profile C t)) MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R) :=
+  _
+
+theorem SSZ.D053.power_compare :
+  forall {g : Real → Real} {C p t R : Real},
+  LT.lt (OfNat.ofNat 0) t → LE.le t R → IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.MeasureSpace.volume t
+      R →
+  (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → LE.le (HMul.hMul C (HPow.hPow x p))
+      (HSub.hSub (OfNat.ofNat 1) (g x))) →
+  LE.le
+    (HMul.hMul C
+      (intervalIntegral (fun (x : Real) => HPow.hPow x (HSub.hSub p (OfNat.ofNat 2))) t R
+        MeasureTheory.MeasureSpace.volume))
+    (intervalIntegral (fun (x : Real) => SSZ.D053.kernel g x) t R MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.D053.power_divergence :
+  forall {g : Real → Real} {C p R : Real},
+  LT.lt (OfNat.ofNat 0) C → LT.lt (OfNat.ofNat 0) R → LT.lt p (OfNat.ofNat 1) → (forall (t : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) t → IntervalIntegrable (SSZ.D053.kernel g)
+      MeasureTheory.MeasureSpace.volume t R) →
+  (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → LE.le (HMul.hMul C (HPow.hPow x p))
+      (HSub.hSub (OfNat.ofNat 1) (g x))) →
+  Filter.Tendsto
+    (fun (t : Real) => intervalIntegral (fun (x : Real) => SSZ.D053.kernel g x) t R MeasureTheory.MeasureSpace.volume)
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) Filter.atTop :=
+  _
+
+theorem SSZ.D053.power_lower :
+  forall {g : Real → Real} {C p t R : Real},
+  LT.lt (OfNat.ofNat 0) t → LE.le t R → LT.lt p (OfNat.ofNat 1) → IntervalIntegrable (SSZ.D053.kernel g)
+      MeasureTheory.MeasureSpace.volume t R →
+  (forall (x : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) R) x → LE.le (HMul.hMul C (HPow.hPow x p))
+      (HSub.hSub (OfNat.ofNat 1) (g x))) →
+  LE.le
+    (HMul.hMul C
+      (HDiv.hDiv (HSub.hSub (HPow.hPow t (HSub.hSub p (OfNat.ofNat 1))) (HPow.hPow R (HSub.hSub p (OfNat.ofNat 1))))
+        (HSub.hSub (OfNat.ofNat 1) p)))
+    (intervalIntegral (fun (x : Real) => SSZ.D053.kernel g x) t R MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.D053.profile.eq_1 (a rc r : Real) :
+  Eq (SSZ.D053.profile a rc r)
+    (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a (Real.exp (Neg.neg (HPow.hPow (HDiv.hDiv r rc) (OfNat.ofNat 2)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

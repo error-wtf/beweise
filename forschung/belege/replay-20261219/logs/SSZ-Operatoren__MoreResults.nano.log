@@ -1,0 +1,40 @@
+theorem PhysicsMethod.radial_cover.{u_1} :
+  forall {E : Type u_1} [inst._@.MoreResults.3294959688._hygCtx._hyg.3 : NormedAddCommGroup E]
+    [inst._@.MoreResults.3294959688._hygCtx._hyg.6 : InnerProductSpace Real E] {I G : Set Real}
+    (K : Real → ContinuousLinearMap (RingHom.id Real) E E) (b L h : Real),
+  LE.le (OfNat.ofNat 0) L → (forall (r : Real),
+    Membership.mem I r → Exists (fun (s : Real) => And (Membership.mem G s) (LE.le (abs (HSub.hSub r s)) h))) →
+  (forall (r : Real),
+    Membership.mem I r → (forall (s : Real),
+    Membership.mem G s → LE.le (Norm.norm (HSub.hSub (K r) (K s))) (HMul.hMul L (abs (HSub.hSub r s))))) →
+  (forall (s : Real),
+    Membership.mem G s → (forall (v : E),
+    Eq (Norm.norm v) (OfNat.ofNat 1) → LE.le b (Inner.inner Real v (DFunLike.coe (K s) v)))) →
+  (forall (r : Real),
+  Membership.mem I r → (forall (v : E),
+  Eq (Norm.norm v) (OfNat.ofNat 1) → LE.le (HSub.hSub b (HMul.hMul L h))
+    (Inner.inner Real v (DFunLike.coe (K r) v)))) :=
+  _
+
+theorem PhysicsMethod.stencil_fourth_selects (cx cy cd c0 : Real)
+  (norm : Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) cx) (HMul.hMul (OfNat.ofNat 4) cd)) (OfNat.ofNat 2))
+  (square : Eq cx cy)
+  (fourth :
+    Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) cx) (HMul.hMul (OfNat.ofNat 4) cd))
+      (HMul.hMul (OfNat.ofNat 3) (HMul.hMul (OfNat.ofNat 4) cd)))
+  (mass :
+    Eq
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd c0 (HMul.hMul (OfNat.ofNat 2) cx)) (HMul.hMul (OfNat.ofNat 2) cy))
+        (HMul.hMul (OfNat.ofNat 4) cd)) (OfNat.ofNat 0)) :
+  And (Eq cd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6)))
+    (And (Eq cx (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)))
+      (And (Eq cy (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)))
+        (Eq c0 (HDiv.hDiv (Neg.neg (OfNat.ofNat 10)) (OfNat.ofNat 3))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

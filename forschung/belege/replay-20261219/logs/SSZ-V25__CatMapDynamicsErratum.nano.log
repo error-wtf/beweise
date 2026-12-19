@@ -1,0 +1,14 @@
+theorem CarmenCore.V25.CatMapDynamicsErratum.torus_iterate_conjugacy_original_false :
+  Not
+    (forall (k : Nat) (x : UnitAddTorus (Fin (OfNat.ofNat 4))),
+    Eq (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.catM4) k (CarmenCore.V25.intAction CarmenCore.V25.conjU x))
+      (CarmenCore.V25.intAction CarmenCore.V25.conjU
+        (Nat.iterate (CarmenCore.V25.torusMap (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH)) k x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

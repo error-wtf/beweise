@@ -1,0 +1,11 @@
+AUDIT_THM E067LeanA.symbol_under_identity : ∀ (K G : Matrix (Fin 3) (Fin 3) ℝ) (fh ν : ℝ),
+  G = fh • K → (ν ^ 2 • K - G).det = (ν ^ 2 - fh) ^ 3 * K.det
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM E067LeanA.no_other_roots : ∀ (K G : Matrix (Fin 3) (Fin 3) ℝ) (fh ν : ℝ),
+  K.det ≠ 0 → G = fh • K → ν ^ 2 ≠ fh → (ν ^ 2 • K - G).det ≠ 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM E067LeanA.det_smul_three : ∀ (K : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ), (c • K).det = c ^ 3 * K.det
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM E067LeanA.Z_positivity : ∀ (φ : ℝ), 2 - φ > 0 → 0 < 1 / (2 - φ) + 3 / (2 * (2 - φ) ^ 2)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 4

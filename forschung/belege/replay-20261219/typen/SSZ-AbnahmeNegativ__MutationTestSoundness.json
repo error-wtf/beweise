@@ -1,0 +1,15 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "Audit.detection_has_witness",
+  "type": "∀ {α : Type} (f m : α → Bool) (xs : List α), Audit.detects f m xs = true → ∃ x, x ∈ xs ∧ f x ≠ m x"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.detects.eq_1",
+  "type": "∀ {α : Type} (f mutant : α → Bool) (cases : List α), Audit.detects f mutant cases = cases.any fun x => f x != mutant x"
+ }
+]

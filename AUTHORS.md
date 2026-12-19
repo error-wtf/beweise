@@ -20,7 +20,16 @@ Zum Umfang: Von der Angabe erfasst sind nach Zuordnung von ZCode vom 10.12.2026 
 Die RH-Bestände (`eigen/riemann/`, `forschung/riemann/`, `quellen/riemann-forschung/`, `quellen/riemann-suite/`)
 sind von dieser Angabe nicht erfasst; für sie gilt Absatz 2 oben.
 
-## Was Zeitangaben belegen
+## Nachtrag 19. Dezember 2026: Phasenmodell V25 und PTATG
+
+Die Module unter `forschung/ssz/phasemodelle/v25/` (24 Dateien) und `forschung/riemann/ptatg/` (3 Dateien) sind am 18. und
+19. Dezember 2026 neu entstanden: Aussagen und Beweise wurden im Cross-Agent-Audit formalisiert – Orchestrierung,
+Skelette und eigene Beweise durch ZCode, Beweisarbeit durch Unteragenten derselben Modellfamilie. Sie fallen nicht unter
+die Angabe vom 10. Dezember 2026 (sie entstand später); eine Angabe der menschlichen Urheber gerade zu diesen Dateien liegt
+nicht vor. Eine Assistenzrolle begründet keinen Urheberschaftsanspruch. Was den Beweisen vertraut, ist allein der
+Kernel-Check (Lean, leanchecker, Nanoda) im [strengen Replay](forschung/belege/quittung.json); siehe die Grenzen in der
+[V25-Übersicht](forschung/ssz/phasemodelle/v25/README.md) und in [riemann/ptatg](forschung/riemann/ptatg/README.md).
+
 
 - Veröffentlichungsdatum: separate externe Quelle oder datierter Upstream-Commit.
 - Git-Autor und Git-Autorzeit: überlieferte Metadaten des Commit-Objekts, sofern der Blob exakt mit der aufgenommenen Datei übereinstimmt. Labels wie `root` oder `error-wtf` sind keine Personenidentifikation. Eine Dateipfadhistorie beweist nicht den Entstehungstag jedes Satzes.

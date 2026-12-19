@@ -1,0 +1,172 @@
+theorem SszItem9.ClassicalOn._proof_1 : ContinuousSMul Real Real := _
+
+theorem SszItem9.ClassicalOn.raw :
+  forall {M r p : Real} {I : Set Real} {f : Real → Real},
+  SszItem9.ClassicalOn p M f I → Membership.mem I r → SszItem9.sszt_eq p M f r :=
+  _
+
+theorem SszItem9.classical_of_raw :
+  forall {M p : Real} {I : Set Real} {f : Real → Real},
+  Ne M (OfNat.ofNat 0) → (forall (s : Real),
+    Membership.mem I s → And (LT.lt (OfNat.ofNat 0) s)
+      (And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (f s))) (SszItem9.sszt_eq p M f s))) →
+  SszItem9.ClassicalOn p M f I :=
+  _
+
+theorem SszItem9.classification :
+  forall {M r₀ x : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn (OfNat.ofNat 3) M f I → Membership.mem I r₀ → Eq (f r₀) x → And
+    (LE.le I (SszItem9.domain M (SszItem9.initialC M r₀ x)))
+    (Set.EqOn f (SszItem9.value M (SszItem9.initialC M r₀ x)) I) :=
+  _
+
+theorem SszItem9.constant_on_interval :
+  forall {r r₀ : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → (forall (s : Real), Membership.mem I s → HasDerivAt f (OfNat.ofNat 0) s) → Membership.mem I
+      r₀ →
+  Membership.mem I r → Eq (f r) (f r₀) :=
+  _
+
+theorem SszItem9.constant_on_interval._simp_1_1.{u_4} :
+  forall {E : Type u_4} [inst._@.Mathlib.Analysis.Normed.Group.Basic.961705708._hygCtx._hyg.8 : NormedAddGroup E]
+    {a : E},
+  Eq (LE.le (Norm.norm a) (OfNat.ofNat 0)) (Eq a (OfNat.ofNat 0)) :=
+  _
+
+theorem SszItem9.constant_on_interval._simp_1_2.{u_3} :
+  forall {G : Type u_3} [inst._@.Mathlib.Algebra.Group.Basic.1964277017._hygCtx._hyg.6 : AddGroup G] {a b : G},
+  Eq (Eq (HSub.hSub a b) (OfNat.ofNat 0)) (Eq a b) :=
+  _
+
+theorem SszItem9.derivative_over_radius :
+  forall {r : Real} (c : Real),
+  LT.lt (OfNat.ofNat 0) r → HasDerivAt (fun (s : Real) => HDiv.hDiv c s)
+    (HDiv.hDiv (Neg.neg c) (HPow.hPow r (OfNat.ofNat 2))) r :=
+  _
+
+theorem SszItem9.domain._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SszItem9.domain_connected : forall {M C : Real}, IsPreconnected (SszItem9.domain M C) := _
+
+theorem SszItem9.domain_iff :
+  forall {M C r : Real},
+  Iff (Membership.mem (SszItem9.domain M C) r)
+    (And (LT.lt (OfNat.ofNat 0) r) (LT.lt (HMul.hMul (OfNat.ofNat 2) M) (HMul.hMul C r))) :=
+  _
+
+theorem SszItem9.domain_open : forall {M C : Real}, IsOpen (SszItem9.domain M C) := _
+
+theorem SszItem9.initialC.eq_1 (M s x : Real) :
+  Eq (SszItem9.initialC M s x)
+    (HAdd.hAdd (HPow.hPow (Inv.inv (HAdd.hAdd (OfNat.ofNat 1) x)) (OfNat.ofNat 2))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) s)) :=
+  _
+
+theorem SszItem9.initial_mem :
+  forall {M r₀ x : Real},
+  LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Membership.mem
+    (SszItem9.domain M (SszItem9.initialC M r₀ x)) r₀ :=
+  _
+
+theorem SszItem9.initial_value :
+  forall {x : Real} (M r₀ : Real),
+  LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Eq (SszItem9.value M (SszItem9.initialC M r₀ x) r₀) x :=
+  _
+
+theorem SszItem9.integral_constant :
+  forall {M r r₀ : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn (OfNat.ofNat 3) M f I → Membership.mem I r₀ → Membership.mem I r →
+  Eq (SszItem9.initialC M r (f r)) (SszItem9.initialC M r₀ (f r₀)) :=
+  _
+
+theorem SszItem9.mass_zero_constant :
+  forall {r r₀ p : Real} {I : Set Real} {f : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn p (OfNat.ofNat 0) f I → Membership.mem I r₀ → Membership.mem I r →
+  Eq (f r) (f r₀) :=
+  _
+
+theorem SszItem9.maximal_ivp :
+  forall {r₀ x : Real} (M : Real),
+  LT.lt (OfNat.ofNat 0) r₀ → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) x) → Exists
+    (fun (J : Set Real) =>
+    Exists
+      (fun (F : Real → Real) =>
+      And (IsOpen J)
+        (And (IsPreconnected J)
+          (And (Membership.mem J r₀)
+            (And (Eq (F r₀) x)
+              (And (SszItem9.ClassicalOn (OfNat.ofNat 3) M F J)
+                (forall (I : Set Real) (g : Real → Real),
+                IsPreconnected I → Membership.mem I r₀ → Eq (g r₀) x → SszItem9.ClassicalOn (OfNat.ofNat 3) M
+                    g I →
+                And (LE.le I J) (Set.EqOn g F I)))))))) :=
+  _
+
+theorem SszItem9.solution (M C : Real) :
+  SszItem9.ClassicalOn (OfNat.ofNat 3) M (SszItem9.value M C) (SszItem9.domain M C) :=
+  _
+
+theorem SszItem9.solution._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.solution._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.solution._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.solution._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.solution._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.solution._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.solution._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SszItem9.uniqueness :
+  forall {M r₀ : Real} {I : Set Real} {f g : Real → Real},
+  IsPreconnected I → SszItem9.ClassicalOn (OfNat.ofNat 3) M f I → SszItem9.ClassicalOn (OfNat.ofNat 3) M g I →
+  Membership.mem I r₀ → Eq (f r₀) (g r₀) → Set.EqOn f g I :=
+  _
+
+theorem SszItem9.value.eq_1 (M C s : Real) :
+  Eq (SszItem9.value M C s)
+    (HSub.hSub (Inv.inv (Real.sqrt (HSub.hSub C (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) M) s)))) (OfNat.ofNat 1)) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

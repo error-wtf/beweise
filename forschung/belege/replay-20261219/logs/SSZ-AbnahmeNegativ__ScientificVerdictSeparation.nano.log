@@ -1,0 +1,58 @@
+theorem Audit.Claim.ofNat_ctorIdx (x : Audit.Claim) : Eq (Audit.Claim.ofNat (Audit.Claim.ctorIdx x)) x := _
+
+theorem Audit.Claim.proved.sizeOf_spec : Eq (SizeOf.sizeOf Audit.Claim.proved) (OfNat.ofNat 1) := _
+
+theorem Audit.Claim.refuted.sizeOf_spec : Eq (SizeOf.sizeOf Audit.Claim.refuted) (OfNat.ofNat 1) := _
+
+theorem Audit.Claim.unresolved.sizeOf_spec : Eq (SizeOf.sizeOf Audit.Claim.unresolved) (OfNat.ofNat 1) := _
+
+theorem Audit.Verdict.mk.inj :
+  forall {red : Bool} {observation : Audit.Outcome} {theoremState : Audit.Claim} {red : Bool}
+    {observation : Audit.Outcome} {theoremState : Audit.Claim},
+  Eq (Audit.Verdict.mk red observation theoremState) (Audit.Verdict.mk red observation theoremState) → And
+    (Eq red red) (And (Eq observation observation) (Eq theoremState theoremState)) :=
+  _
+
+theorem Audit.Verdict.mk.injEq (red : Bool) (observation : Audit.Outcome) (theoremState : Audit.Claim) (red : Bool)
+  (observation : Audit.Outcome) (theoremState : Audit.Claim) :
+  Eq (Eq (Audit.Verdict.mk red observation theoremState) (Audit.Verdict.mk red observation theoremState))
+    (And (Eq red red) (And (Eq observation observation) (Eq theoremState theoremState))) :=
+  _
+
+theorem Audit.Verdict.mk.sizeOf_spec (red : Bool) (observation : Audit.Outcome) (theoremState : Audit.Claim) :
+  Eq (SizeOf.sizeOf (Audit.Verdict.mk red observation theoremState))
+    (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf red)) (SizeOf.sizeOf observation))
+      (SizeOf.sizeOf theoremState)) :=
+  _
+
+theorem Audit.instDecidableEqClaim._proof_1 (x._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1
+    y._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1 :
+    Audit.Claim)
+  (h._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1 :
+    Eq (Audit.Claim.ctorIdx x._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1)
+      (Audit.Claim.ctorIdx y._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1)) :
+  Eq x._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1
+    y._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1 :=
+  _
+
+theorem Audit.instDecidableEqClaim._proof_2 (x._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1
+    y._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1 :
+    Audit.Claim)
+  (h._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1 :
+    Not
+      (Eq (Audit.Claim.ctorIdx x._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1)
+        (Audit.Claim.ctorIdx y._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1)))
+  (h._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1 :
+    Eq x._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1
+      y._@.ScientificVerdictSeparation.3414683039._hygCtx._hyg.1) :
+  False :=
+  _
+
+theorem Audit.successful_refutation :
+  Exists
+    (fun (v : Audit.Verdict) =>
+    And (Eq (Audit.replay v) Bool.true) (Eq (Audit.Verdict.theoremState v) Audit.Claim.refuted)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+

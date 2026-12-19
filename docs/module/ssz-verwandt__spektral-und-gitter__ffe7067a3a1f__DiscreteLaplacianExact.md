@@ -14,7 +14,7 @@ Die Zuordnung gilt für bytegleichen Quelltext im unten genannten Laufkontext, n
 
 | Lauf | Status | Geprüfte Quellstelle | Beleg |
 |---|---|---|---|
-| Strichter Replay 10.12. | `STRICT_FULL`; 61 Theorem-Einträge | [`DiscreteLaplacianExact`](../../eigen/ssz-verwandt/spektral-und-gitter/ffe7067a3a1f/DiscreteLaplacianExact.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261211/logs/SSZ-Einzelbezug__DiscreteLaplacianExact.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261211/typen/SSZ-Einzelbezug__DiscreteLaplacianExact.json) |
+| Strichter Replay 10.12. | `STRICT_FULL`; 61 Theorem-Einträge | [`DiscreteLaplacianExact`](../../eigen/ssz-verwandt/spektral-und-gitter/ffe7067a3a1f/DiscreteLaplacianExact.lean) | [Quittung](../../forschung/belege/quittung.json) · [Rohlog](../../forschung/belege/replay-20261219/logs/SSZ-Einzelbezug__DiscreteLaplacianExact.compile.log) · [Theorem-Typen](../../forschung/belege/replay-20261219/typen/SSZ-Einzelbezug__DiscreteLaplacianExact.json) |
 
 ## Fachliche Einordnung
 

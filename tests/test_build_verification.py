@@ -61,7 +61,9 @@ class VerificationReportTests(unittest.TestCase):
         q = json.loads((ROOT / 'forschung/belege/quittung.json').read_text(encoding='utf-8'))
         erlaubt = {'propext', 'Classical.choice', 'Quot.sound'}
         m1 = [z for z in ziele if z['korrekturfassung_m1']]
-        self.assertEqual(sorted(z['id'] for z in m1), ['T02', 'T06'])
+        # Seit dem 15.12.2026 sind auch T07 und T08 in der Korrekturfassung bewiesen (Kopf von CHANGELOG und README.md);
+        # der Test zählte bis dahin nur T02 und T06 (vorbestehende Abweichung, am 19.12.2026 nachgezogen).
+        self.assertEqual(sorted(z['id'] for z in m1), ['T02', 'T06', 'T07', 'T08'])
         for z in ziele:
             k = z['korrekturfassung_m1']
             if k is None:

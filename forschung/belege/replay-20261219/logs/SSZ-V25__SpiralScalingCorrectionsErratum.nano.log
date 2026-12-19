@@ -1,0 +1,14 @@
+theorem CarmenCore.V25.SpiralScalingCorrectionsErratum.scaling_threshold_shifts_original_false :
+  Not
+    (forall (s0 ℓ : Real),
+    LT.lt (OfNat.ofNat 0) s0 → LT.lt (OfNat.ofNat 0) ℓ → Eq
+      (Nat.ceil (HDiv.hDiv (Real.log (HDiv.hDiv (HMul.hMul Real.goldenRatio s0) ℓ)) (Real.log Real.goldenRatio)))
+      (HAdd.hAdd (Nat.ceil (HDiv.hDiv (Real.log (HDiv.hDiv s0 ℓ)) (Real.log Real.goldenRatio))) (OfNat.ofNat 1))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

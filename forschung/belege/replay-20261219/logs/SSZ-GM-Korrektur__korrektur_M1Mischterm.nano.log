@@ -1,0 +1,76 @@
+theorem SSZ.M1.gain.eq_1 (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZ.M1.gain p u x)
+    (HMul.hMul
+      (Real.exp
+        (HMul.hMul (Neg.neg (OfNat.ofNat 2))
+          (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+      (HSub.hSub
+        (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))
+          (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x))
+        (SSZPaper.Korrektur.Analytic.potential p
+          (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x)))) :=
+  _
+
+theorem SSZ.M1.mix.eq_1 :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq (SSZ.M1.mix p s x)
+    (HMul.hMul (abs (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val s)) x))
+      (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val s)) x)) :=
+  _
+
+theorem SSZ.M1.mix_errors (p : SSZPaper.Korrektur.Analytic.Parameters) (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hy : SSZ.M1.SafeField (Prod.snd (Subtype.val s)))
+  (hm : MeasureTheory.Integrable (SSZ.M1.mix p s) MeasureTheory.MeasureSpace.volume)
+  (hr : MeasureTheory.Integrable (SSZ.M1.rho2 p s) MeasureTheory.MeasureSpace.volume) :
+  And
+    (LE.le (abs (HSub.hSub (SSZ.M1.massJ s) (SSZPaper.Korrektur.Analytic.normSq (Prod.fst (Subtype.val s)))))
+      (HMul.hMul (OfNat.ofNat 1024)
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.mix p s x))))
+    (And (MeasureTheory.Integrable (SSZ.M1.gain p s) MeasureTheory.MeasureSpace.volume)
+      (And
+        (LE.le
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gain p s x))
+          (HMul.hMul
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 16) (SSZPaper.Korrektur.Analytic.Parameters.lam p))
+              (SSZPaper.Korrektur.Analytic.Parameters.b p))
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.rho2 p s x))))
+        (LE.le (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2)) (SSZ.M1.massJ s))
+          (HAdd.hAdd
+            (HAdd.hAdd (SSZPaper.Korrektur.Analytic.weightedV p (Prod.fst (Subtype.val s)) (Prod.snd (Subtype.val s)))
+              (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gain p s x)))
+            (HMul.hMul
+              (HMul.hMul (OfNat.ofNat 512) (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2)))
+              (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.mix p s x))))))) :=
+  _
+
+theorem SSZ.M1.mix_integral :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  MeasureTheory.Integrable (SSZ.M1.shellData p s) MeasureTheory.MeasureSpace.volume → MeasureTheory.Integrable
+      (SSZ.M1.rho2 p s) MeasureTheory.MeasureSpace.volume →
+  (forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → And (MeasureTheory.Integrable (SSZ.M1.mix p s) MeasureTheory.MeasureSpace.volume)
+    (LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.mix p s x))
+      (HAdd.hAdd
+        (HMul.hMul a
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData p s x)))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow a (OfNat.ofNat 5)))
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.rho2 p s x)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

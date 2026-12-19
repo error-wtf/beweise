@@ -1,0 +1,160 @@
+theorem SSZ.M1.defectDensity.eq_1 (p : SSZPaper.Korrektur.Analytic.Parameters) (t : Real)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (x : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZ.M1.defectDensity p t u x)
+    (HMul.hMul
+      (Real.exp
+        (HMul.hMul (Neg.neg (OfNat.ofNat 2))
+          (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+      (HMul.hMul (HDiv.hDiv (SSZPaper.Korrektur.Analytic.Parameters.lam p) (SSZPaper.Korrektur.Analytic.Parameters.b p))
+        (SSZ.M1.logDefect t
+          (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.b p)
+            (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x))))) :=
+  _
+
+theorem SSZ.M1.defect_decomposition (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 1) t → (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Eq (SSZ.M1.defectDensity p t u)
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HSub.hSub
+      (HMul.hMul t
+        (HMul.hMul
+          (Real.exp
+            (HMul.hMul (Neg.neg (OfNat.ofNat 2))
+              (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+          (SSZPaper.Korrektur.Analytic.potential p (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x))))
+      (HMul.hMul
+        (Real.exp
+          (HMul.hMul (Neg.neg (OfNat.ofNat 2))
+            (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+        (SSZPaper.Korrektur.Analytic.potential p
+          (SSZPaper.Korrektur.Analytic.density (SSZ.M1.scaleMatter t (Prod.fst (Subtype.val u))) x))))) :=
+  _
+
+theorem SSZ.M1.defect_integrable (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 1) t → (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  MeasureTheory.Integrable (SSZ.M1.defectDensity p t u) MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.defect_nonneg (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 1) t → (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  LE.le (OfNat.ofNat 0) (SSZ.M1.defectDensity p t u x)) :=
+  _
+
+theorem SSZ.M1.exact_scaling_gap (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t : Real} (ht : LT.lt (OfNat.ofNat 1) t) (Q : Real) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Eq
+    (HSub.hSub (HMul.hMul t (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u))
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p (HMul.hMul t Q) (SSZ.M1.scaled p _ u)))
+    (HAdd.hAdd
+      (HMul.hMul (HSub.hSub t (OfNat.ofNat 1))
+        (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p (Prod.snd (Subtype.val u)))
+          (SSZPaper.Korrektur.Analytic.W4 p (Prod.snd (Subtype.val u)))))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.defectDensity p t u x))) :=
+  _
+
+theorem SSZ.M1.potential_defect (p : SSZPaper.Korrektur.Analytic.Parameters) (t r : Real) :
+  Eq
+    (HSub.hSub (HMul.hMul t (SSZPaper.Korrektur.Analytic.potential p r))
+      (SSZPaper.Korrektur.Analytic.potential p (HMul.hMul t r)))
+    (HMul.hMul (HDiv.hDiv (SSZPaper.Korrektur.Analytic.Parameters.lam p) (SSZPaper.Korrektur.Analytic.Parameters.b p))
+      (SSZ.M1.logDefect t (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.b p) r))) :=
+  _
+
+theorem SSZ.M1.potential_meas (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (f : SSZPaper.Korrektur.Analytic.MatterProfile) :
+  MeasureTheory.AEStronglyMeasurable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    SSZPaper.Korrektur.Analytic.potential p (SSZPaper.Korrektur.Analytic.density f x))
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.potential_scale_le (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t r : Real},
+  LT.lt (OfNat.ofNat 1) t → LE.le (OfNat.ofNat 0) r → LE.le
+    (SSZPaper.Korrektur.Analytic.potential p (HMul.hMul t r))
+    (HMul.hMul t (SSZPaper.Korrektur.Analytic.potential p r)) :=
+  _
+
+theorem SSZ.M1.scaleMatter.eq_1 (t : Real) (f : SSZPaper.Korrektur.Analytic.MatterProfile) :
+  Eq (SSZ.M1.scaleMatter t f)
+    (SSZPaper.Korrektur.Analytic.MatterProfile.mk
+      (SSZ.M1.scaleReal (Real.sqrt t) (SSZPaper.Korrektur.Analytic.MatterProfile.re f))
+      (SSZ.M1.scaleReal (Real.sqrt t) (SSZPaper.Korrektur.Analytic.MatterProfile.im f))) :=
+  _
+
+theorem SSZ.M1.scaleReal._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.scaleReal._proof_2 (a : Real) (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  MeasureTheory.MemLp
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul a (SSZPaper.Korrektur.Analytic.RealProfile.f f x))
+    (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.scaleReal._proof_3 (a : Real) (f : SSZPaper.Korrektur.Analytic.RealProfile) (i : Fin (OfNat.ofNat 3)) :
+  MeasureTheory.MemLp
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul a (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x))
+    (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.scaleReal._proof_4 (a : Real) (f : SSZPaper.Korrektur.Analytic.RealProfile) (i : Fin (OfNat.ofNat 3))
+  (φ : SSZPaper.Korrektur.Analytic.Space → Real) (hφ : ContDiff Real (WithTop.some Top.top) φ)
+  (hc : HasCompactSupport φ) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul (HMul.hMul a (SSZPaper.Korrektur.Analytic.RealProfile.f f x))
+        (DFunLike.coe (fderiv Real φ x) (Pi.single i (OfNat.ofNat 1)))))
+    (Neg.neg
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HMul.hMul (HMul.hMul a (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x)) (φ x)))) :=
+  _
+
+theorem SSZ.M1.scaleReal.eq_1 (a : Real) (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  Eq (SSZ.M1.scaleReal a f)
+    (SSZPaper.Korrektur.Analytic.RealProfile.mk
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul a (SSZPaper.Korrektur.Analytic.RealProfile.f f x))
+      (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul a (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x)) _ _ _) :=
+  _
+
+theorem SSZ.M1.scale_admissible (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 1) t → (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  SSZPaper.Korrektur.Analytic.QuarticAdmissible p (SSZ.M1.scaleMatter t (Prod.fst (Subtype.val u)))
+    (Prod.snd (Subtype.val u))) :=
+  _
+
+theorem SSZ.M1.scale_density :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → (forall (f : SSZPaper.Korrektur.Analytic.MatterProfile),
+  Eq (SSZPaper.Korrektur.Analytic.density (SSZ.M1.scaleMatter t f))
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul t (SSZPaper.Korrektur.Analytic.density f x))) :=
+  _
+
+theorem SSZ.M1.scale_gradient :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → (forall (f : SSZPaper.Korrektur.Analytic.MatterProfile),
+  Eq (SSZPaper.Korrektur.Analytic.matterGradientSq (SSZ.M1.scaleMatter t f))
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul t (SSZPaper.Korrektur.Analytic.matterGradientSq f x))) :=
+  _
+
+theorem SSZ.M1.scale_weightedNorm :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → (forall (f : SSZPaper.Korrektur.Analytic.MatterProfile)
+    (y : SSZPaper.Korrektur.Analytic.SegmentProfile),
+  Eq (SSZPaper.Korrektur.Analytic.weightedNorm (SSZ.M1.scaleMatter t f) y)
+    (HMul.hMul t (SSZPaper.Korrektur.Analytic.weightedNorm f y))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

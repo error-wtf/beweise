@@ -74,8 +74,11 @@ class ReadmeNumbers(unittest.TestCase):
         # `.red.lean` (eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb). Er bleibt aus der Summe heraus und ist in
         # der README mit Namen genannt.
         tore=[r for r in self.quittung['module'] if r['status']=='OFFEN_ERWARTET_ROT']
-        zusatz=sorted(r['id'].split('/',1)[1] for r in tore if r['id'].endswith('.red'))
-        self.assertEqual(zusatz,['ClosureEvaluatorSoundness.red'])
+        # Seit dem 19.12.2026 drei weitere Tore der Gruppe SSZ-V25; sie gehoerten nie zu den 105 Dateien vom 10.12.2026
+        # (Neuformalisierung vom 18./19.12.2026). Die README nennt sie mit Namen in Backticks.
+        zusatz=sorted([r['id'].split('/',1)[1] for r in tore if r['id'].endswith('.red') or r['gruppe']=='SSZ-V25'])
+        self.assertEqual(zusatz,['ClosureEvaluatorSoundness.red','OFFEN_CatMapDynamics','OFFEN_SegmentationReconstruction',
+                            'SpiralScalingBounds'])
         for name in zusatz:
             self.assertIn('`'+name+'`',self.text)
         self.assertEqual(self.zahl(r'(\d+) bytegleiche Doppelgaben, (\d+) bestandener Axiom-Prüfaufbau – zusammen mit den (\d+) neuen bewusst roten Toren die (\d+) am 10\.12\.2026 ausgeschlossenen Dateien'),

@@ -1,0 +1,675 @@
+theorem CarmenCore.V25.H_eq_range (x : Fin (OfNat.ofNat 5) → Real) :
+  Iff (Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0))
+    (Exists (fun (y : Fin (OfNat.ofNat 4) → Real) => Eq (Matrix.mulVec CarmenCore.V25.basisVR y) x)) :=
+  _
+
+theorem CarmenCore.V25.H_eq_range._proof_1_3 (j : Fin (OfNat.ofNat 4)) (hj : LT.lt (Fin.val j) (OfNat.ofNat 4))
+  (a._@._internal._hyg.0 : Eq (OfNat.ofNat 4) (Fin.val j)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.auxFib4.eq_1 :
+  Eq CarmenCore.V25.auxFib4
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 1)
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.auxFib4_eq_reindex :
+  Eq CarmenCore.V25.auxFib4
+    (DFunLike.coe (Matrix.reindex finSumFinEquiv finSumFinEquiv)
+      (Matrix.fromBlocks CarmenCore.V25.auxQ2 (OfNat.ofNat 0) (OfNat.ofNat 0) CarmenCore.V25.auxQ2)) :=
+  _
+
+theorem CarmenCore.V25.auxFib4_sub_reindex (x : Real) :
+  Eq
+    (HSub.hSub (HSMul.hSMul x (OfNat.ofNat 1))
+      (Matrix.map CarmenCore.V25.auxFib4 (DFunLike.coe (Algebra.algebraMap Int Real))))
+    (DFunLike.coe (Matrix.reindex finSumFinEquiv finSumFinEquiv)
+      (HSub.hSub (HSMul.hSMul x (OfNat.ofNat 1))
+        (Matrix.fromBlocks (Matrix.map CarmenCore.V25.auxQ2 (DFunLike.coe (Algebra.algebraMap Int Real)))
+          (OfNat.ofNat 0) (OfNat.ofNat 0)
+          (Matrix.map CarmenCore.V25.auxQ2 (DFunLike.coe (Algebra.algebraMap Int Real)))))) :=
+  _
+
+theorem CarmenCore.V25.auxQ2.eq_1 :
+  Eq CarmenCore.V25.auxQ2
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.auxQ2_sub (x : Real) :
+  Eq
+    (HSub.hSub (HSMul.hSMul x (OfNat.ofNat 1))
+      (Matrix.map CarmenCore.V25.auxQ2 (DFunLike.coe (Algebra.algebraMap Int Real))))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (HSub.hSub x (OfNat.ofNat 1)) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons x Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.auxU.eq_1 :
+  Eq CarmenCore.V25.auxU
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.auxU_goldBH_conj :
+  Eq CarmenCore.V25.goldBH (HMul.hMul (HMul.hMul CarmenCore.V25.auxU CarmenCore.V25.auxFib4) CarmenCore.V25.auxUinv) :=
+  _
+
+theorem CarmenCore.V25.auxU_map_mul_inv :
+  Eq
+    (HMul.hMul (Matrix.map CarmenCore.V25.auxU (DFunLike.coe (Algebra.algebraMap Int Real)))
+      (Matrix.map CarmenCore.V25.auxUinv (DFunLike.coe (Algebra.algebraMap Int Real)))) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.auxU_mul_inv : Eq (HMul.hMul CarmenCore.V25.auxU CarmenCore.V25.auxUinv) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.auxUinv.eq_1 :
+  Eq CarmenCore.V25.auxUinv
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1)
+                  (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.auxUinv_goldBH_auxU :
+  Eq (HMul.hMul (HMul.hMul CarmenCore.V25.auxUinv CarmenCore.V25.goldBH) CarmenCore.V25.auxU) CarmenCore.V25.auxFib4 :=
+  _
+
+theorem CarmenCore.V25.auxUinv_mul : Eq (HMul.hMul CarmenCore.V25.auxUinv CarmenCore.V25.auxU) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.aux_circle_coe_sum.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseLattice.4005196111._hygCtx._hyg.3 : Fintype n] (a : n → Real),
+  Eq (Finset.sum Finset.univ (fun (j : n) => QuotientAddGroup.mk (a j)))
+    (QuotientAddGroup.mk (Finset.sum Finset.univ (fun (zero : n) => a zero))) :=
+  _
+
+theorem CarmenCore.V25.aux_circle_coe_sum._simp_1_1.{u_1} :
+  forall {G : Type u_1} [inst._@.Mathlib.GroupTheory.QuotientGroup.Defs.1900712667._hygCtx._hyg.6 : AddGroup G]
+    (N : AddSubgroup G) [nN : AddSubgroup.Normal N] (x : G),
+  Eq (QuotientAddGroup.mk x) (DFunLike.coe (QuotientAddGroup.mk' N) x) :=
+  _
+
+theorem CarmenCore.V25.aux_conj (x : Real) :
+  Eq
+    (HSub.hSub (HSMul.hSMul x (OfNat.ofNat 1))
+      (Matrix.map CarmenCore.V25.goldBH (DFunLike.coe (Algebra.algebraMap Int Real))))
+    (HMul.hMul
+      (HMul.hMul (Matrix.map CarmenCore.V25.auxU (DFunLike.coe (Algebra.algebraMap Int Real)))
+        (HSub.hSub (HSMul.hSMul x (OfNat.ofNat 1))
+          (Matrix.map CarmenCore.V25.auxFib4 (DFunLike.coe (Algebra.algebraMap Int Real)))))
+      (Matrix.map CarmenCore.V25.auxUinv (DFunLike.coe (Algebra.algebraMap Int Real)))) :=
+  _
+
+theorem CarmenCore.V25.aux_goldBH_pow_fib (k : Nat) :
+  Eq (HPow.hPow CarmenCore.V25.goldBH (HAdd.hAdd k (OfNat.ofNat 1)))
+    (HAdd.hAdd (HSMul.hSMul (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 1)))) CarmenCore.V25.goldBH)
+      (HSMul.hSMul (Nat.cast (Nat.fib k)) (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.aux_goldBR_pow_not_fix (t : Nat) (ht : LE.le (OfNat.ofNat 1) t) :
+  Ne
+    (Matrix.mulVec (HPow.hPow CarmenCore.V25.goldBR t)
+      (Matrix.mulVec CarmenCore.V25.basisVR
+        (Matrix.vecCons (OfNat.ofNat 1)
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))))
+    (Matrix.mulVec CarmenCore.V25.basisVR
+      (Matrix.vecCons (OfNat.ofNat 1)
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.aux_goldBR_pow_not_fix._proof_1_1 (t : Nat) (ht : LE.le (OfNat.ofNat 1) t)
+  (a._@._internal.0.RelativePhaseLattice.1919153950._hygCtx._hyg.123 :
+    Not (Eq t (HAdd.hAdd (HSub.hSub t (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.aux_goldBR_pow_not_fix._proof_1_3 (m : Nat)
+  (ht : LE.le (OfNat.ofNat 1) (HAdd.hAdd m (OfNat.ofNat 1)))
+  (a._@._internal.0.RelativePhaseLattice.1919153950._hygCtx._hyg.777 :
+    Not (LT.lt (OfNat.ofNat 0) (HAdd.hAdd m (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.aux_pow_intertwine (k : Nat) :
+  Eq (HMul.hMul (HPow.hPow CarmenCore.V25.goldB k) CarmenCore.V25.basisV)
+    (HMul.hMul CarmenCore.V25.basisV (HPow.hPow CarmenCore.V25.goldBH k)) :=
+  _
+
+theorem CarmenCore.V25.aux_pow_intertwine_real (k : Nat) :
+  Eq (HMul.hMul (HPow.hPow CarmenCore.V25.goldBR k) CarmenCore.V25.basisVR)
+    (HMul.hMul CarmenCore.V25.basisVR
+      (Matrix.map (HPow.hPow CarmenCore.V25.goldBH k) (DFunLike.coe (Algebra.algebraMap Int Real)))) :=
+  _
+
+theorem CarmenCore.V25.basisV.eq_1 :
+  Eq CarmenCore.V25.basisV
+    (DFunLike.coe Matrix.of
+      (fun (i : Fin (OfNat.ofNat 5)) (j : Fin (OfNat.ofNat 4)) =>
+      ite (Eq (Fin.val i) (Fin.val j)) (OfNat.ofNat 1)
+        (ite (Eq (Fin.val i) (OfNat.ofNat 4)) (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 0)))) :=
+  _
+
+theorem CarmenCore.V25.basisVR.eq_1 :
+  Eq CarmenCore.V25.basisVR (Matrix.map CarmenCore.V25.basisV (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+theorem CarmenCore.V25.basisVR_col_sum_aux (j : Fin (OfNat.ofNat 4)) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => CarmenCore.V25.basisVR i j)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.basisVR_mulVec_sum_real_aux (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => Matrix.mulVec CarmenCore.V25.basisVR y i))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.basisV_col_sum_aux (j : Fin (OfNat.ofNat 4)) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => CarmenCore.V25.basisV i j)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.basisV_gram (a b : Fin (OfNat.ofNat 4)) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 5)) => HMul.hMul (CarmenCore.V25.basisV i a) (CarmenCore.V25.basisV i b)))
+    (ite (Eq a b) (OfNat.ofNat 2) (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.basisV_injective_int : Function.Injective (Matrix.mulVec CarmenCore.V25.basisV) := _
+
+theorem CarmenCore.V25.basisV_injective_real : Function.Injective (Matrix.mulVec CarmenCore.V25.basisVR) := _
+
+theorem CarmenCore.V25.basisV_mem_L (y : Fin (OfNat.ofNat 4) → Int) :
+  Membership.mem CarmenCore.V25.phaseL (Matrix.mulVec CarmenCore.V25.basisV y) :=
+  _
+
+theorem CarmenCore.V25.basisV_mulVec_sum_int_aux (y : Fin (OfNat.ofNat 4) → Int) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => Matrix.mulVec CarmenCore.V25.basisV y i))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.basisV_sum (y : Fin (OfNat.ofNat 4) → Int) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => Matrix.mulVec CarmenCore.V25.basisV y i))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.cyc5.eq_1 :
+  Eq CarmenCore.V25.cyc5
+    (DFunLike.coe Matrix.of
+      (fun (i j : Fin (OfNat.ofNat 5)) =>
+      ite (Eq (Fin.val i) (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 1)) (OfNat.ofNat 5))) (OfNat.ofNat 1)
+        (OfNat.ofNat 0))) :=
+  _
+
+theorem CarmenCore.V25.cyc5_ne_one : Ne CarmenCore.V25.cyc5 (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.cyc5_pow_five : Eq (HPow.hPow CarmenCore.V25.cyc5 (OfNat.ofNat 5)) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.cyc5_pow_four_aux :
+  Eq (HPow.hPow CarmenCore.V25.cyc5 (OfNat.ofNat 4))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 1)
+                (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 0)
+                    (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))))
+              (Matrix.vecCons
+                (Matrix.vecCons (OfNat.ofNat 1)
+                  (Matrix.vecCons (OfNat.ofNat 0)
+                    (Matrix.vecCons (OfNat.ofNat 0)
+                      (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+                Matrix.vecEmpty)))))) :=
+  _
+
+theorem CarmenCore.V25.cyc5_pow_four_transpose :
+  Eq (HPow.hPow CarmenCore.V25.cyc5 (OfNat.ofNat 4)) (Matrix.transpose CarmenCore.V25.cyc5) :=
+  _
+
+theorem CarmenCore.V25.cyc5_pow_ne_one (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) (hlt : LT.lt k (OfNat.ofNat 5)) :
+  Ne (HPow.hPow CarmenCore.V25.cyc5 k) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.cyc5_pow_three_aux :
+  Eq (HPow.hPow CarmenCore.V25.cyc5 (OfNat.ofNat 3))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (OfNat.ofNat 1)
+              (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 1)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 0)
+                    (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+              (Matrix.vecCons
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 1)
+                    (Matrix.vecCons (OfNat.ofNat 0)
+                      (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+                Matrix.vecEmpty)))))) :=
+  _
+
+theorem CarmenCore.V25.cyc5_pow_two_aux :
+  Eq (HPow.hPow CarmenCore.V25.cyc5 (OfNat.ofNat 2))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 1)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1)
+                  (Matrix.vecCons (OfNat.ofNat 0)
+                    (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+              (Matrix.vecCons
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 0)
+                    (Matrix.vecCons (OfNat.ofNat 1)
+                      (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+                Matrix.vecEmpty)))))) :=
+  _
+
+theorem CarmenCore.V25.goldB.eq_1 :
+  Eq CarmenCore.V25.goldB
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 1)
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 1)
+              (Matrix.vecCons (OfNat.ofNat 1)
+                (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 1)
+                (Matrix.vecCons (OfNat.ofNat 1)
+                  (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 1)
+                    (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))))
+              (Matrix.vecCons
+                (Matrix.vecCons (OfNat.ofNat 1)
+                  (Matrix.vecCons (OfNat.ofNat 0)
+                    (Matrix.vecCons (OfNat.ofNat 0)
+                      (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))))
+                Matrix.vecEmpty)))))) :=
+  _
+
+theorem CarmenCore.V25.goldBH.eq_1 :
+  Eq CarmenCore.V25.goldBH
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 0)
+            (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 1)
+              (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 1)
+                (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+                (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+                  (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_charpoly (x : Real) :
+  Eq
+    (Matrix.det
+      (HSub.hSub (HSMul.hSMul x (OfNat.ofNat 1))
+        (Matrix.map CarmenCore.V25.goldBH (DFunLike.coe (Algebra.algebraMap Int Real)))))
+    (HPow.hPow (HSub.hSub (HSub.hSub (HPow.hPow x (OfNat.ofNat 2)) x) (OfNat.ofNat 1)) (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.goldBH_det : Eq (Matrix.det CarmenCore.V25.goldBH) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.goldBH_pow_ne_one (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (HPow.hPow CarmenCore.V25.goldBH k) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_ne_one._proof_1_1 (t : Nat) (ht : LE.le (OfNat.ofNat 1) t)
+  (a._@._internal.0.RelativePhaseLattice.1919153950._hygCtx._hyg.123 :
+    Not (Eq t (HAdd.hAdd (HSub.hSub t (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_ne_one._proof_1_2 (m : Nat) (ht : LE.le (OfNat.ofNat 1) (HAdd.hAdd m (OfNat.ofNat 1)))
+  (a._@._internal.0.RelativePhaseLattice.1919153950._hygCtx._hyg.777 :
+    Not (LT.lt (OfNat.ofNat 0) (HAdd.hAdd m (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_ne_one._proof_1_4 (m : Nat)
+  (hfib : LT.lt (OfNat.ofNat 0) (Nat.fib (HAdd.hAdd m (OfNat.ofNat 1))))
+  (h03 : Eq (HMul.hMul (Nat.cast (Nat.fib (HAdd.hAdd m (OfNat.ofNat 1)))) (Neg.neg (OfNat.ofNat 1))) (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq :
+  Eq (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH) (HAdd.hAdd CarmenCore.V25.goldBH (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.goldBR.eq_1 :
+  Eq CarmenCore.V25.goldBR (Matrix.map CarmenCore.V25.goldB (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+theorem CarmenCore.V25.goldBR_col_sum_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => CarmenCore.V25.goldBR i j)) (OfNat.ofNat 3) :=
+  _
+
+theorem CarmenCore.V25.goldBR_sq_matrix_aux :
+  Eq (HMul.hMul CarmenCore.V25.goldBR CarmenCore.V25.goldBR)
+    (HAdd.hAdd (HAdd.hAdd CarmenCore.V25.goldBR (OfNat.ofNat 1))
+      (DFunLike.coe Matrix.of
+        (fun (x._@.RelativePhaseLattice.4033346376._hygCtx._hyg.16
+            x._@.RelativePhaseLattice.4033346376._hygCtx._hyg.19 :
+            Fin (OfNat.ofNat 5)) =>
+        OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.goldB_col_sum_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => CarmenCore.V25.goldB i j)) (OfNat.ofNat 3) :=
+  _
+
+theorem CarmenCore.V25.goldB_det : Eq (Matrix.det CarmenCore.V25.goldB) (OfNat.ofNat 3) := _
+
+theorem CarmenCore.V25.goldB_eq :
+  Eq CarmenCore.V25.goldB
+    (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) CarmenCore.V25.cyc5) (HPow.hPow CarmenCore.V25.cyc5 (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.V25.goldB_intertwine :
+  Eq (HMul.hMul CarmenCore.V25.goldB CarmenCore.V25.basisV) (HMul.hMul CarmenCore.V25.basisV CarmenCore.V25.goldBH) :=
+  _
+
+theorem CarmenCore.V25.goldB_inv_int (x : Fin (OfNat.ofNat 5) → Int)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldB (HSub.hSub (Matrix.mulVec CarmenCore.V25.goldB x) x)) x :=
+  _
+
+theorem CarmenCore.V25.goldB_inv_real (x : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR (HSub.hSub (Matrix.mulVec CarmenCore.V25.goldBR x) x)) x :=
+  _
+
+theorem CarmenCore.V25.goldB_mem_H_real (x : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => Matrix.mulVec CarmenCore.V25.goldBR x i))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.goldB_mem_H_real._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem CarmenCore.V25.goldB_mem_L (x : Fin (OfNat.ofNat 5) → Int) (hx : Membership.mem CarmenCore.V25.phaseL x) :
+  Membership.mem CarmenCore.V25.phaseL (Matrix.mulVec CarmenCore.V25.goldB x) :=
+  _
+
+theorem CarmenCore.V25.goldB_mem_L._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem CarmenCore.V25.goldB_ones :
+  Eq
+    (Matrix.mulVec CarmenCore.V25.goldB
+      (fun (x._@.RelativePhaseLattice.1658914797._hygCtx._hyg.19 : Fin (OfNat.ofNat 5)) => OfNat.ofNat 1))
+    (fun (x._@.RelativePhaseLattice.1314385206._hygCtx._hyg.23 : Fin (OfNat.ofNat 5)) => OfNat.ofNat 3) :=
+  _
+
+theorem CarmenCore.V25.goldB_pow_ne_id_on_H (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Exists
+    (fun (x : Fin (OfNat.ofNat 5) → Real) =>
+    And (Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0))
+      (Ne (Matrix.mulVec (HPow.hPow CarmenCore.V25.goldBR k) x) x)) :=
+  _
+
+theorem CarmenCore.V25.goldB_pow_ne_id_on_H._proof_1_1 (hk : LE.le (OfNat.ofNat 1) (OfNat.ofNat 0)) : False := _
+
+theorem CarmenCore.V25.goldB_sq_int (x : Fin (OfNat.ofNat 5) → Int)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldB (Matrix.mulVec CarmenCore.V25.goldB x))
+    (HAdd.hAdd (Matrix.mulVec CarmenCore.V25.goldB x) x) :=
+  _
+
+theorem CarmenCore.V25.goldB_sq_matrix :
+  Eq (HMul.hMul CarmenCore.V25.goldB CarmenCore.V25.goldB)
+    (HAdd.hAdd (HAdd.hAdd CarmenCore.V25.goldB (OfNat.ofNat 1))
+      (DFunLike.coe Matrix.of
+        (fun (x._@.RelativePhaseLattice.1658914797._hygCtx._hyg.16
+            x._@.RelativePhaseLattice.1658914797._hygCtx._hyg.19 :
+            Fin (OfNat.ofNat 5)) =>
+        OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.goldB_sq_real (x : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR (Matrix.mulVec CarmenCore.V25.goldBR x))
+    (HAdd.hAdd (Matrix.mulVec CarmenCore.V25.goldBR x) x) :=
+  _
+
+theorem CarmenCore.V25.goldB_symm : Eq (Matrix.transpose CarmenCore.V25.goldB) CarmenCore.V25.goldB := _
+
+theorem CarmenCore.V25.intAction.eq_1.{u_1 u_2} :
+  forall {n : Type u_1} [inst._@.RelativePhaseLattice.1475920522._hygCtx._hyg.3 : Fintype n] {M : Type u_2}
+    [inst._@.RelativePhaseLattice.1475920522._hygCtx._hyg.7 : AddCommGroup M] (A : Matrix n n Int) (x : n → M)
+    (i : n),
+  Eq (CarmenCore.V25.intAction A x i) (Finset.sum Finset.univ (fun (j : n) => HSMul.hSMul (A i j) (x j))) :=
+  _
+
+theorem CarmenCore.V25.intAction_circle.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseLattice.1612882065._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int)
+    (y : n → Int),
+  Eq (CarmenCore.V25.intAction A (fun (j : n) => QuotientAddGroup.mk (Int.cast (y j))))
+    (fun (i : n) => QuotientAddGroup.mk (Int.cast (Matrix.mulVec A y i))) :=
+  _
+
+theorem CarmenCore.V25.intAction_circle._simp_1_2.{u_1} :
+  forall {«𝕜» : Type u_1}
+    [inst._@.Mathlib.Topology.Instances.AddCircle.Defs.3350614691._hygCtx._hyg.4 : AddCommGroup «𝕜»] (p : «𝕜»)
+    {n : Int} {x : «𝕜»},
+  Eq (HSMul.hSMul n (QuotientAddGroup.mk x)) (QuotientAddGroup.mk (HSMul.hSMul n x)) :=
+  _
+
+theorem CarmenCore.V25.intAction_mul.{u_1 u_2} :
+  forall {n : Type u_1} [inst._@.RelativePhaseLattice.3980599312._hygCtx._hyg.3 : Fintype n] {M : Type u_2}
+    [inst._@.RelativePhaseLattice.3980599312._hygCtx._hyg.7 : AddCommGroup M] (A B : Matrix n n Int) (x : n → M),
+  Eq (CarmenCore.V25.intAction (HMul.hMul A B) x) (CarmenCore.V25.intAction A (CarmenCore.V25.intAction B x)) :=
+  _
+
+theorem CarmenCore.V25.intAction_mulVec.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseLattice.2805812675._hygCtx._hyg.3 : Fintype n]
+    [inst._@.RelativePhaseLattice.2805812675._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int) (x : n → Int),
+  Eq (CarmenCore.V25.intAction A x) (Matrix.mulVec A x) :=
+  _
+
+theorem CarmenCore.V25.intAction_one.{u_1 u_2} :
+  forall {n : Type u_1} [inst._@.RelativePhaseLattice.136582504._hygCtx._hyg.3 : Fintype n]
+    [inst._@.RelativePhaseLattice.136582504._hygCtx._hyg.6 : DecidableEq n] {M : Type u_2}
+    [inst._@.RelativePhaseLattice.136582504._hygCtx._hyg.10 : AddCommGroup M] (x : n → M),
+  Eq (CarmenCore.V25.intAction (OfNat.ofNat 1) x) x :=
+  _
+
+theorem CarmenCore.V25.intAction_real.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseLattice.4164289585._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int)
+    (x : n → Real),
+  Eq (CarmenCore.V25.intAction A x) (Matrix.mulVec (Matrix.map A (DFunLike.coe (Algebra.algebraMap Int Real))) x) :=
+  _
+
+theorem CarmenCore.V25.mem_phaseL (x : Fin (OfNat.ofNat 5) → Int) :
+  Iff (Membership.mem CarmenCore.V25.phaseL x)
+    (Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.ones_mulVec.{u_1} :
+  forall {α : Type u_1} [inst._@.RelativePhaseLattice.1425311941._hygCtx._hyg.3 : CommRing α]
+    (x : Fin (OfNat.ofNat 5) → α),
+  Eq
+    (Matrix.mulVec
+      (DFunLike.coe Matrix.of
+        (fun (x._@.RelativePhaseLattice.1425311941._hygCtx._hyg.21
+            x._@.RelativePhaseLattice.1425311941._hygCtx._hyg.24 :
+            Fin (OfNat.ofNat 5)) =>
+        OfNat.ofNat 1)) x)
+    (fun (x._@.RelativePhaseLattice.1425311941._hygCtx._hyg.35 : Fin (OfNat.ofNat 5)) =>
+    Finset.sum Finset.univ (fun (x : Fin (OfNat.ofNat 5)) => x x)) :=
+  _
+
+theorem CarmenCore.V25.phaseL.eq_1 : Eq CarmenCore.V25.phaseL (AddMonoidHom.ker CarmenCore.V25.phaseSum) := _
+
+theorem CarmenCore.V25.phaseL_eq_range (x : Fin (OfNat.ofNat 5) → Int) :
+  Iff (Membership.mem CarmenCore.V25.phaseL x)
+    (Exists (fun (y : Fin (OfNat.ofNat 4) → Int) => Eq (Matrix.mulVec CarmenCore.V25.basisV y) x)) :=
+  _
+
+theorem CarmenCore.V25.phaseL_eq_range._proof_1_2 (x : Fin (OfNat.ofNat 5) → Int) (j : Fin (OfNat.ofNat 4))
+  (hj : LT.lt (Fin.val j) (OfNat.ofNat 4)) (a._@._internal._hyg.0 : Eq (OfNat.ofNat 4) (Fin.val j)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.phaseL_eq_range._proof_1_3 (x : Fin (OfNat.ofNat 5) → Int)
+  (hxcs :
+    Eq
+      (HAdd.hAdd (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 4)) => x (Fin.castSucc i)))
+        (x (Fin.last (OfNat.ofNat 4)))) (OfNat.ofNat 0))
+  (a._@._internal.0.RelativePhaseLattice.562139482._hygCtx._hyg.413 :
+    Not
+      (Eq (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 4)) => x (Fin.castSucc j)))
+        (Neg.neg (x (Fin.last (OfNat.ofNat 4)))))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.phaseSum._proof_1 :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => OfNat.ofNat 0 i)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.phaseSum._proof_2 (x y : Fin (OfNat.ofNat 5) → Int) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => HAdd.hAdd x y i))
+    (HAdd.hAdd (Finset.sum Finset.univ (fun (x : Fin (OfNat.ofNat 5)) => x x))
+      (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => y i))) :=
+  _
+
+theorem CarmenCore.V25.phaseSum.eq_1 :
+  Eq CarmenCore.V25.phaseSum
+    (AddMonoidHom.mk
+      (ZeroHom.mk
+        (fun (x : Fin (OfNat.ofNat 5) → Int) => Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) _)
+      _) :=
+  _
+
+theorem finSumFinEquiv.eq_1 :
+  forall {m n : Nat},
+  Eq finSumFinEquiv
+    (Equiv.mk (Sum.elim (Fin.castAdd n) (Fin.natAdd m))
+      (fun (i : Fin (HAdd.hAdd m n)) => Fin.addCases Sum.inl Sum.inr i) _ _) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

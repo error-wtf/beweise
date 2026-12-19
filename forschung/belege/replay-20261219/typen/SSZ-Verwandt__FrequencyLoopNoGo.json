@@ -1,0 +1,38 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FrequencyLoopNoGo.closed_chain",
+  "type": "∀ (ν : ℕ → ℝ), (∀ (i : ℕ), 0 < ν i) → ∀ (n : ℕ), ν n = ν 0 → FrequencyLoopNoGo.loop ν n = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FrequencyLoopNoGo.indistinguishable",
+  "type": "∀ (ν μ : ℕ → ℝ),\n  (∀ (i : ℕ), 0 < ν i) →\n    (∀ (i : ℕ), 0 < μ i) → ∀ (n : ℕ), ν n = ν 0 → μ n = μ 0 → FrequencyLoopNoGo.loop ν n = FrequencyLoopNoGo.loop μ n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FrequencyLoopNoGo.loop.eq_1",
+  "type": "∀ (ν : ℕ → ℝ) (n : ℕ), FrequencyLoopNoGo.loop ν n = ∑ i ∈ Finset.range n, Real.log (ν i / ν (i + 1))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "FrequencyLoopNoGo.open_chain",
+  "type": "∀ (ν : ℕ → ℝ), (∀ (i : ℕ), 0 < ν i) → ∀ (n : ℕ), FrequencyLoopNoGo.loop ν n = Real.log (ν 0) - Real.log (ν n)"
+ }
+]

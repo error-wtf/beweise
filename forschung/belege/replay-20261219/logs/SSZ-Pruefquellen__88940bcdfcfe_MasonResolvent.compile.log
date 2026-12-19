@@ -1,0 +1,79 @@
+AUDIT_THM mason_two_kernel : ∀ (a b c d f₁ f₂ : ℝ),
+  Eq.{1}
+    (HSMul.hSMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} b c))
+      (Matrix.of.{0, 0, 0}
+        (Matrix.vecCons.{0} (Matrix.vecCons.{0} f₁ Matrix.vecEmpty.{0})
+          (Matrix.vecCons.{0} (Matrix.vecCons.{0} f₂ Matrix.vecEmpty.{0}) Matrix.vecEmpty.{0}))))
+    (HMul.hMul.{0, 0, 0}
+      (Matrix.of.{0, 0, 0}
+        (Matrix.vecCons.{0} (Matrix.vecCons.{0} a (Matrix.vecCons.{0} b Matrix.vecEmpty.{0}))
+          (Matrix.vecCons.{0} (Matrix.vecCons.{0} c (Matrix.vecCons.{0} d Matrix.vecEmpty.{0})) Matrix.vecEmpty.{0})))
+      (Matrix.of.{0, 0, 0}
+        (Matrix.vecCons.{0}
+          (Matrix.vecCons.{0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} d f₁) (HMul.hMul.{0, 0, 0} b f₂))
+            Matrix.vecEmpty.{0})
+          (Matrix.vecCons.{0}
+            (Matrix.vecCons.{0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} a f₂) (HMul.hMul.{0, 0, 0} c f₁))
+              Matrix.vecEmpty.{0})
+            Matrix.vecEmpty.{0}))))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_geom_sum : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] (K : Matrix.{0, 0, 0} n n ℝ)
+  (N : ℕ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 K)
+      (∑ k ∈ Finset.range (HAdd.hAdd.{0, 0, 0} N 1), HPow.hPow.{0, 0, 0} K k))
+    (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} K (HAdd.hAdd.{0, 0, 0} N 1)))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_instance_two_thirds : Eq.{1}
+  (HSMul.hSMul.{0, 0, 0} 15
+    (Matrix.of.{0, 0, 0}
+      (Matrix.vecCons.{0} (Matrix.vecCons.{0} 5 Matrix.vecEmpty.{0})
+        (Matrix.vecCons.{0} (Matrix.vecCons.{0} 1 Matrix.vecEmpty.{0}) Matrix.vecEmpty.{0}))))
+  (HMul.hMul.{0, 0, 0}
+    (Matrix.of.{0, 0, 0}
+      (Matrix.vecCons.{0} (Matrix.vecCons.{0} 5 (Matrix.vecCons.{0} (-5) Matrix.vecEmpty.{0}))
+        (Matrix.vecCons.{0} (Matrix.vecCons.{0} 2 (Matrix.vecCons.{0} 1 Matrix.vecEmpty.{0})) Matrix.vecEmpty.{0})))
+    (Matrix.of.{0, 0, 0}
+      (Matrix.vecCons.{0} (Matrix.vecCons.{0} 10 Matrix.vecEmpty.{0})
+        (Matrix.vecCons.{0} (Matrix.vecCons.{0} (-5) Matrix.vecEmpty.{0}) Matrix.vecEmpty.{0}))))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_nilpotent_inverse : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n]
+  (K : Matrix.{0, 0, 0} n n ℝ) (N : ℕ),
+  Eq.{1} (HPow.hPow.{0, 0, 0} K (HAdd.hAdd.{0, 0, 0} N 1)) 0 →
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 K)
+        (∑ k ∈ Finset.range (HAdd.hAdd.{0, 0, 0} N 1), HPow.hPow.{0, 0, 0} K k))
+      1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM ssz_block_kernel : ∀ (b v w R₁ R₂ : ℝ),
+  Eq.{1}
+    (HSMul.hSMul.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 b) w) (HMul.hMul.{0, 0, 0} v v))
+      (Matrix.of.{0, 0, 0}
+        (Matrix.vecCons.{0} (Matrix.vecCons.{0} R₁ Matrix.vecEmpty.{0})
+          (Matrix.vecCons.{0} (Matrix.vecCons.{0} R₂ Matrix.vecEmpty.{0}) Matrix.vecEmpty.{0}))))
+    (HMul.hMul.{0, 0, 0}
+      (Matrix.of.{0, 0, 0}
+        (Matrix.vecCons.{0} (Matrix.vecCons.{0} (HMul.hMul.{0, 0, 0} 2 b) (Matrix.vecCons.{0} v Matrix.vecEmpty.{0}))
+          (Matrix.vecCons.{0} (Matrix.vecCons.{0} v (Matrix.vecCons.{0} (HMul.hMul.{0, 0, 0} 2 w) Matrix.vecEmpty.{0}))
+            Matrix.vecEmpty.{0})))
+      (Matrix.of.{0, 0, 0}
+        (Matrix.vecCons.{0}
+          (Matrix.vecCons.{0}
+            (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 w) R₁) (HMul.hMul.{0, 0, 0} v R₂))
+            Matrix.vecEmpty.{0})
+          (Matrix.vecCons.{0}
+            (Matrix.vecCons.{0}
+              (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 b) R₂) (HMul.hMul.{0, 0, 0} v R₁))
+              Matrix.vecEmpty.{0})
+            Matrix.vecEmpty.{0}))))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_geom_sum._abel_1_1 : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n]
+  (K : Matrix.{0, 0, 0} n n ℝ) (N : ℕ),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} K (HAdd.hAdd.{0, 0, 0} N 1)))
+      (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} K (HAdd.hAdd.{0, 0, 0} N 1))
+        (HPow.hPow.{0, 0, 0} K (HAdd.hAdd.{0, 0, 0} N 2))))
+    (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} K (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} N 1) 1)))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 6

@@ -1,0 +1,66 @@
+theorem SSZ.M1.charge_limit (Q : Real) :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall {f : Nat → Real},
+  Filter.Tendsto f Filter.atTop (nhds a) → Filter.Tendsto (fun (n : Nat) => SSZPaper.chargeTerm Q (f n)) Filter.atTop
+    (nhds (SSZPaper.chargeTerm Q a))) :=
+  _
+
+theorem SSZ.M1.charge_remainder (Q q : Real) :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → Eq
+    (HSub.hSub (HAdd.hAdd (SSZPaper.chargeTerm q a) (SSZPaper.chargeTerm (HSub.hSub Q q) b))
+      (SSZPaper.chargeTerm Q (HAdd.hAdd a b)))
+    (HMul.hMul (HDiv.hDiv (HAdd.hAdd a b) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) a) b))
+      (HPow.hPow (HSub.hSub q (SSZ.M1.portion Q a b)) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.charge_split (Q : Real) :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → Eq
+    (HAdd.hAdd (SSZPaper.chargeTerm (SSZ.M1.portion Q a b) a) (SSZPaper.chargeTerm (SSZ.M1.portion Q b a) b))
+    (SSZPaper.chargeTerm Q (HAdd.hAdd a b)) :=
+  _
+
+theorem SSZ.M1.energy_parts (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : Real)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  Eq (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u)
+    (HAdd.hAdd (SSZPaper.chargeTerm Q (SSZ.M1.massJ u)) (SSZ.M1.localPart u)) :=
+  _
+
+theorem SSZ.M1.no_local_split (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q e a b : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → (forall (s :
+      Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p) (u v : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+  Filter.Tendsto (fun (n : Nat) => SSZ.M1.massJ (s n)) Filter.atTop (nhds (HAdd.hAdd a b)) → Filter.Tendsto
+      (fun (n : Nat) => SSZ.M1.massJ (u n)) Filter.atTop (nhds a) →
+  Filter.Tendsto (fun (n : Nat) => SSZ.M1.massJ (v n)) Filter.atTop (nhds b) → (forall {err : Nat → Real},
+  Filter.Tendsto err Filter.atTop (nhds (OfNat.ofNat 0)) → Filter.Eventually
+      (fun (n : Nat) =>
+      LE.le (HAdd.hAdd (SSZ.M1.localPart (u n)) (SSZ.M1.localPart (v n))) (HAdd.hAdd (SSZ.M1.localPart (s n)) (err n)))
+      Filter.atTop →
+  False)) :=
+  _
+
+theorem SSZ.M1.portion_add (Q : Real) :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → Eq (HAdd.hAdd (SSZ.M1.portion Q a b) (SSZ.M1.portion Q b a))
+    Q :=
+  _
+
+theorem SSZ.M1.portion_optimal (Q q : Real) :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → And
+    (LE.le (SSZPaper.chargeTerm Q (HAdd.hAdd a b))
+      (HAdd.hAdd (SSZPaper.chargeTerm q a) (SSZPaper.chargeTerm (HSub.hSub Q q) b)))
+    (Iff
+      (Eq (HAdd.hAdd (SSZPaper.chargeTerm q a) (SSZPaper.chargeTerm (HSub.hSub Q q) b))
+        (SSZPaper.chargeTerm Q (HAdd.hAdd a b))) (Eq q (SSZ.M1.portion Q a b))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

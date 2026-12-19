@@ -1,0 +1,11 @@
+AUDIT_THM ConstraintElim.dphi_direction_positive : ∀ (a b c d e f : ℝ),
+  LT.lt.{0} 0 c → LT.lt.{0} 0 (Sylvester3x3.q3 a b c d e f 0 1 0)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM ConstraintElim.nonzero_dphi_diag_blocks_projection : ∀ (a b c d e f : ℝ),
+  Ne.{1} c 0 → ¬∀ (x y z : ℝ), Eq.{1} (Sylvester3x3.q3 a b c d e f x y z) (Sylvester3x3.q3 a b c d e f x 0 z)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM ConstraintElim.projection_invariant_iff : ∀ (a b c d e f : ℝ),
+  (∀ (x y z : ℝ), Eq.{1} (Sylvester3x3.q3 a b c d e f x y z) (Sylvester3x3.q3 a b c d e f x 0 z)) ↔
+    Eq.{1} b 0 ∧ Eq.{1} c 0 ∧ Eq.{1} e 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 3

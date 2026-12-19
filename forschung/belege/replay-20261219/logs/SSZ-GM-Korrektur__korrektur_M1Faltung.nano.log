@@ -1,0 +1,67 @@
+theorem SSZ.M1.ae_eq_zero_of_forall_integral_mul_eq_zero_conv :
+  forall {u : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.LocallyIntegrable u MeasureTheory.MeasureSpace.volume → (forall (test :
+        SSZPaper.Korrektur.Analytic.Space → Real),
+    ContDiff Real (WithTop.some Top.top) test → HasCompactSupport test → Eq
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul (u x) (test x))) (OfNat.ofNat 0)) →
+  Filter.Eventually (fun (x : SSZPaper.Korrektur.Analytic.Space) => Eq (u x) (OfNat.ofNat 0))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.integral_sub_left_eq (x₀ : SSZPaper.Korrektur.Analytic.Space)
+  (F : SSZPaper.Korrektur.Analytic.Space → Real) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (t : SSZPaper.Korrektur.Analytic.Space) => F (HSub.hSub x₀ t)))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (s : SSZPaper.Korrektur.Analytic.Space) => F s)) :=
+  _
+
+theorem SSZ.M1.kern._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.kern._proof_2 (n : Nat) :
+  LT.lt (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.M1.kern._proof_3 (n : Nat) :
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 2)))
+    (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZ.M1.kern_ratio (n : Nat) :
+  LE.le (ContDiffBump.rOut (SSZ.M1.kern n)) (HMul.hMul (OfNat.ofNat 2) (ContDiffBump.rIn (SSZ.M1.kern n))) :=
+  _
+
+theorem SSZ.M1.kern_tendsto :
+  Filter.Tendsto (fun (n : Nat) => ContDiffBump.rOut (SSZ.M1.kern n)) Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.kern_test_compact (n : Nat) (x₀ : SSZPaper.Korrektur.Analytic.Space) :
+  HasCompactSupport
+    (fun (s : SSZPaper.Korrektur.Analytic.Space) =>
+    ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume (HSub.hSub x₀ s)) :=
+  _
+
+theorem SSZ.M1.kern_test_smooth (n : Nat) (x₀ : SSZPaper.Korrektur.Analytic.Space) :
+  ContDiff Real (WithTop.some Top.top)
+    (fun (s : SSZPaper.Korrektur.Analytic.Space) =>
+    ContDiffBump.normed (SSZ.M1.kern n) MeasureTheory.MeasureSpace.volume (HSub.hSub x₀ s)) :=
+  _
+
+theorem SSZ.M1.weakGradient_unique_conv :
+  forall {f : SSZPaper.Korrektur.Analytic.Space → Real}
+    {g h : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real},
+  (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.LocallyIntegrable (g i) MeasureTheory.MeasureSpace.volume) →
+  (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.LocallyIntegrable (h i) MeasureTheory.MeasureSpace.volume) →
+  SSZPaper.Korrektur.Analytic.WeakGradient f g → SSZPaper.Korrektur.Analytic.WeakGradient f h → (forall (i :
+      Fin (OfNat.ofNat 3)),
+  Filter.Eventually (fun (x : SSZPaper.Korrektur.Analytic.Space) => Eq (g i x) (h i x))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

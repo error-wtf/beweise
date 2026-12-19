@@ -2,9 +2,9 @@
 
 Generiert aus der Replay-Quittung [belege/quittung.json](belege/quittung.json) und der Modulliste [module.json](module.json) durch `tools/build_research_register.py`; `--check` läuft im Release-Tor (`tools/check_release.py`). Keine handgeschriebene Zeile. Fachliche Einordnung, Grenzen und Korrekturen: [PRUEFSTAND.md](PRUEFSTAND.md) und [belege/kontrollen.txt](belege/kontrollen.txt).
 
-Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-15T05:04:24Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (5833 Theoreme, davon 3048 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 5833 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2292 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261211](belege/replay-20261211).
+Stand des Laufs: **ABGESCHLOSSEN**, 2026-12-19T06:53:11Z, Lean 4.35.0-rc4. Jedes Modul wurde mit `-DwarningAsError=true` frisch kompiliert, jedes im Modul deklarierte Theorem mit elaboriertem Typ und Axiombasis eingelesen (6843 Theoreme, davon 3612 direkt im Quelltext deklariert, der Rest automatisch erzeugte Hilfssätze; 6843 öffentliche zusätzlich mit Nanoda nachgerechnet) und die `#print axioms`-Zeilen der Quellen vom Kernel aufgelöst (2292 Abfragen eigener Sätze). Erlaubte Axiome: nur `propext`, `Classical.choice`, `Quot.sound`; deklarierte Axiome und `sorry` sind ausgeschlossen. Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}. Rohbelege: [belege/replay-20261219](belege/replay-20261219).
 
-**39 Gruppen, 409 gezählte Module, 4 Basisabhängigkeiten, 14 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
+**41 Gruppen, 433 gezählte Module, 4 Basisabhängigkeiten, 17 offene Tore.** Ein Modulbuild ist kein Beweis der physikalischen Zielaussage; die Tore bleiben rot, bis die ursprünglichen Zieltypen bewiesen sind. Korrekturen gegenüber der Vorlage sind je Modul aufgeführt: **Aussage** (ein Typ wurde geändert oder eine falsche Aussage entfernt), **Deklaration** (Binder, Schlüsselwort, Sonde – der Typ ist gleich oder nur alpha-äquivalent), **Beweis** (nur Taktiken und Hilfssätze im Beweis).
 
 ## Mathverify – Mathverify: Riemann-Hilbert-Ableitung, Lyapunov-, Schur- und PPN-Bausteine (Projektschnappschuss mit Korrektur-Overlay)
 
@@ -219,6 +219,17 @@ Korrekturen und Ausnahmen:
 
 Korrekturen und Ausnahmen:
 - **Vorlage (Original einer korrigierten Fassung)** `LyapunovEntries` (Modul `LyapunovEntries`): Registriertes Original der korrigierten Fassung `forschung/mathverify-korrektur/Mathverify/LyapunovEntries.lean` (Herkunftsliste, SHA-256 des Originals ea9373918c1a…): Die Korrektur ist im Replay streng geprüft; die Aussagen sind mit `tools/compare_statements.py` verglichen.
+
+## RH-PTATG – RIEMANN: Prime Torus Arithmetic Tensor Geometry - exakte Tensoridentitaeten und ihre Grenzen; exakte Moebius-Producer-Reduktion (keine RH-Abschaetzung)
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `MoebiusProducerReduction` | `forschung/riemann/ptatg/MoebiusProducerReduction.lean` | 84 (24) | 84 | 0 | `f9c0ef3780d07af0c46e10b914ee157e8041ec88aef3f599302b4bf68b1a21d4` |
+| Forschung | `MoebiusProducerReductionErratum` | `forschung/riemann/ptatg/MoebiusProducerReductionErratum.lean` | 5 (1) | 5 | 0 | `479c6bfd93618e4b3d4b2b5db7f6e76533edfb9aca9433fd4688605b139087d0` |
+| Forschung | `PrimeTorusTensor` | `forschung/riemann/ptatg/PrimeTorusTensor.lean` | 41 (26) | 41 | 0 | `4633717c0a675de295352ad5ae4eed87079a233d31fc56ea41bf6de6fb74ea17` |
+
+Korrekturen und Ausnahmen:
+- **Aussage** `MoebiusProducerReduction`: `vaughanK_eq_sum_Icc`: Der Entwurf folgerte die endliche Summe aus `R·X/y < N` allein; die Aussage ist falsch (Gegenbeispiel R = 2, X = 1/2, y = 1/10, N = 11). Jetzt mit der zusätzlichen Voraussetzung `1 ≤ X` bewiesen; die ursprüngliche Behauptung ist widerlegt (`MoebiusProducerReductionErratum`).
 
 ## RH-Xi – RH – zentrierte Xi-Funktion, analytische Reduktionen und explizite Schranken
 
@@ -1025,6 +1036,46 @@ Korrekturen und Ausnahmen:
 
 Korrekturen und Ausnahmen:
 - **Beweis** `DiscretePhaseResonance`: Nur Beweisinternes: überzählige Taktiken, `<;>`-Ketten, Linter-Hinweise. Aussagen unverändert.
+
+## SSZ-V25 – SSZ: Phasenmodell V25 - Goldene Phasendynamik, Katzabbildung, Einheitskreisuebergang, Traegheit, Uhrenrate, Phasenmetrik und geometrische Rekonstruktion (mit offenen Toeren)
+
+| Rolle | Modul | Quelle | Theoreme (davon im Quelltext) | Nanoda | Abfragen | SHA-256 der Quelle |
+|---|---|---|---:|---:|---:|---|
+| Forschung | `CatMapDynamics` | `forschung/ssz/phasemodelle/v25/CatMapDynamics.lean` | 30 (19) | 30 | 0 | `a03190c32566ffd0a92a6b27cb1be504bc79779477f5737a62c42e3d37e6f55d` |
+| Forschung | `CatMapDynamicsErratum` | `forschung/ssz/phasemodelle/v25/CatMapDynamicsErratum.lean` | 1 (1) | 1 | 0 | `cb8a28a7bab3229f348569010c6a632dc1664b706343074bd8f1320be4c8beec` |
+| Forschung | `ClockRateReconstruction` | `forschung/ssz/phasemodelle/v25/ClockRateReconstruction.lean` | 61 (34) | 61 | 0 | `7c8b047d428cd0d8e2284eb30859609cb38dc1c73a60e292d12855bef996ab26` |
+| Forschung | `ClockReconstructionSufficiency` | `forschung/ssz/phasemodelle/v25/ClockReconstructionSufficiency.lean` | 51 (44) | 51 | 0 | `fe4de686a6b6df3ec6c96a494e0d4416021bc3334cc8d3b484397d8aadc5b924` |
+| Forschung | `EulerPhiTransposition` | `forschung/ssz/phasemodelle/v25/EulerPhiTransposition.lean` | 32 (18) | 32 | 0 | `8272f563015fe358716ad57236fc628644a49f6e4279839bd5f655deb49cf621` |
+| Forschung | `FibonacciModularPeriod` | `forschung/ssz/phasemodelle/v25/FibonacciModularPeriod.lean` | 89 (26) | 89 | 0 | `b71f9f91253f64774d0171f2a1be3230687bf0a241a7d3199cd0e156ea4889b1` |
+| Forschung | `FivePhaseTorusConjugacy` | `forschung/ssz/phasemodelle/v25/FivePhaseTorusConjugacy.lean` | 54 (41) | 54 | 0 | `4ca5b74cf0f2e19527ce4a5942edea09953fe5d3fe803d442ccb0a42704a2812` |
+| Forschung | `FivePhaseTorusConjugacyErratum` | `forschung/ssz/phasemodelle/v25/FivePhaseTorusConjugacyErratum.lean` | 10 (5) | 10 | 0 | `a298daa5c541bc538f91779fa14d8eee91f7e1c5f9053a367d26b6ec5a14f55f` |
+| Forschung | `GoldenPhaseCatMap` | `forschung/ssz/phasemodelle/v25/GoldenPhaseCatMap.lean` | 53 (28) | 53 | 0 | `e7e3d3243e63898aa7b2a1184ee0785ad09a449be2bc85b6422603c02686efba` |
+| Forschung | `GoldenPhaseSelfSimilarity` | `forschung/ssz/phasemodelle/v25/GoldenPhaseSelfSimilarity.lean` | 96 (72) | 96 | 0 | `d363f6b429fccf72a162d0caca8d26f0d3273707f8626b7de4dd331015d13406` |
+| Forschung | `InertiaJacobian` | `forschung/ssz/phasemodelle/v25/InertiaJacobian.lean` | 35 (21) | 35 | 0 | `7ed0af4af51f041f0d6b972fb5f88eae5bb4575201abee8cc5af3caca508d989` |
+| Forschung | `MetricBridgeForms` | `forschung/ssz/phasemodelle/v25/MetricBridgeForms.lean` | 28 (15) | 28 | 0 | `f8bb34555a43842956ade6321519eae4235ebd04f7c1717e55e6b09776cf775a` |
+| Forschung | `MetricBridgeSeries` | `forschung/ssz/phasemodelle/v25/MetricBridgeSeries.lean` | 26 (25) | 26 | 0 | `93ee24ee68604a7f88b926677e814d603a57c6aedf089f845cacaeca4583bd81` |
+| Forschung | `RelativePhaseLattice` | `forschung/ssz/phasemodelle/v25/RelativePhaseLattice.lean` | 88 (59) | 88 | 0 | `8729aea44b6cae6fd526c4e9c1531718698730c5cab4d72f91a7191789f6544f` |
+| Forschung | `RelativePhaseMetric` | `forschung/ssz/phasemodelle/v25/RelativePhaseMetric.lean` | 35 (23) | 35 | 0 | `8c6fb56a966338f6ae815dcac505a4b1c34e551139e32e528b98f6cd4247fec5` |
+| Forschung | `SegmentationReconstruction` | `forschung/ssz/phasemodelle/v25/SegmentationReconstruction.lean` | 12 (1) | 12 | 0 | `04bb9b66d679da646af5e0657d0f63408d0636015c2b88a4ec4ec1041cb25c6c` |
+| Forschung | `SegmentationReconstructionErratum` | `forschung/ssz/phasemodelle/v25/SegmentationReconstructionErratum.lean` | 1 (1) | 1 | 0 | `ab6a7edcaf593b253496875ddd9aac6ad86710586e493f783f647cdc79188977` |
+| Forschung | `SpiralScalingCorrections` | `forschung/ssz/phasemodelle/v25/SpiralScalingCorrections.lean` | 39 (13) | 39 | 0 | `2ac30a2376c1ec1f43aafcd360557e13bf89585db1ee66dc5a85a83486b12b98` |
+| Forschung | `SpiralScalingCorrectionsErratum` | `forschung/ssz/phasemodelle/v25/SpiralScalingCorrectionsErratum.lean` | 1 (1) | 1 | 0 | `7da38d13a3339633bac73bbb01dfd01fa4d58ed9f54ad497ab165b1e5afe8eef` |
+| Forschung | `UnitCircleLorentz` | `forschung/ssz/phasemodelle/v25/UnitCircleLorentz.lean` | 36 (27) | 36 | 0 | `4c3e8ddb51cb0285619a6498610bd2d5c0edfd2b8f420675e6c938faaa07febd` |
+| Forschung | `UnitCircleTransition` | `forschung/ssz/phasemodelle/v25/UnitCircleTransition.lean` | 102 (39) | 102 | 0 | `2dbba0dcf61d968bf73189b7771702ddc6c41e043d50d65ec842cd38f2d58e65` |
+| Tor (offen) | `OFFEN_CatMapDynamics` | `forschung/ssz/phasemodelle/v25/OFFEN_CatMapDynamics.lean` | – | – | 0 | `3bb0fa464e1c03fe408cc13c1a6954171a8384693e2ad597756e071a271ac765` |
+| Tor (offen) | `OFFEN_SegmentationReconstruction` | `forschung/ssz/phasemodelle/v25/OFFEN_SegmentationReconstruction.lean` | – | – | 0 | `61198ea0a09c73511d5cc1f68f165e63bd379b62a0a09d283b292dec1502b34b` |
+| Tor (offen) | `SpiralScalingBounds` | `forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean` | – | – | 0 | `acec0125152d0b76d405f574903548c581f04293979b2153a42a675af995bcaf` |
+
+Korrekturen und Ausnahmen:
+- **Aussage** `CatMapDynamics`: `torus_iterate_conjugacy`: Richtung korrigiert (widerlegt in `CatMapDynamicsErratum`). `torusMap_ergodic`, `torusMap_mixing`: Die Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` genügt nicht (parabolische Matrix); jetzt `((A ^ k)ᵀ - 1).det ≠ 0`; die beiden Aussagen sind offen und stehen im Tor `OFFEN_CatMapDynamics`.
+- **Beweis** `CatMapDynamics`: Nur Beweisinternes: aktuelle Lemma-Syntax (`if_pos`/`if_neg` → `ite_eq_left`/`ite_eq_right`).
+- **Aussage** `FivePhaseTorusConjugacy`: `torus_conjugacy_catM`, `torus_conjugacy_fibQ`: Der Entwurf stand in vertauschter Kompositionsrichtung (widerspricht `conjugation_catM`). Jetzt in der Richtung `B_H² · U = U · (M ⊕ M)` bzw. `B_H · U = U · (Q ⊕ Q)` bewiesen; die ursprünglichen Behauptungen sind widerlegt (`FivePhaseTorusConjugacyErratum`).
+- **Aussage** `SegmentationReconstruction`: `arcChord_eq`: Der Entwurf traf keine Voraussetzung an `R`; für `R = 0` ist die Aussage falsch (Bogen und Sehne sind 0). Jetzt mit `R ≠ 0` bewiesen; die ursprüngliche Behauptung ist widerlegt (`SegmentationReconstructionErratum`).
+- **Aussage** `SpiralScalingCorrections`: `scaling_threshold_shifts`: Der Entwurf behauptete die Schwellwertverschiebung ohne die Voraussetzung `ℓ ≤ s₀`; die Aussage ist falsch. Jetzt mit genau dieser Voraussetzung bewiesen; die ursprüngliche Behauptung ist widerlegt (`SpiralScalingCorrectionsErratum`).
+- **Aussage** `OFFEN_CatMapDynamics`: `torus_iterate_conjugacy`: Richtung korrigiert (widerlegt in `CatMapDynamicsErratum`). `torusMap_ergodic`, `torusMap_mixing`: Die Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` genügt nicht (parabolische Matrix); jetzt `((A ^ k)ᵀ - 1).det ≠ 0`; die beiden Aussagen sind offen und stehen im Tor `OFFEN_CatMapDynamics`.
+- **Tor (offen)** `OFFEN_CatMapDynamics` (Modul `OFFEN_CatMapDynamics`): Offenes Ziel (19.12.2026): Ergodizitaet und Mischen der Torusdynamik (torusMap_ergodic, torusMap_mixing und acht Spezialisierungen). Der Fourier-Parseval-Beweis ist nicht formalisiert. Die uebrigen 15 Aussagen des Skeletts sind bewiesen in CatMapDynamics. Wird die Datei gruen, ist das Ziel erreicht und der Lauf bricht ab, damit die Eintragung geprueft wird.
+- **Tor (offen)** `OFFEN_SegmentationReconstruction` (Modul `OFFEN_SegmentationReconstruction`): Offenes Ziel (19.12.2026): 22 Aussagen der geometrischen Rekonstruktion des pi-phi-Papers (Skaleninvarianz, Grenzwaerte pi und 2, Fehlerentwicklungen, inverse Euler-Segmentierung). Der Arbeitsstand des 18.12.2026 kompilierte nicht. Bewiesen ist allein die geschlossene Bogen-Sehnen-Formel (SegmentationReconstruction).
+- **Tor (offen)** `SpiralScalingBounds` (Modul `SpiralScalingBounds`): Offenes Ziel (19.12.2026): alle 31 Aussagen (spiralPi-Schranken, polygonale pi-Naeherungen, Cutoff-Aussagen, exponentieller Grenzwert). Zwei Arbeitsrunden ohne gefuehrten Beweis; keine Aussage wurde falsch befunden. Das Skelett steht unveraendert mit sorry.
 
 ## SSZ-Verwandt – SSZ-verwandt: Frequenzketten, Rindler-Vergleich, radiale Transformation, FLRW-Lapse
 

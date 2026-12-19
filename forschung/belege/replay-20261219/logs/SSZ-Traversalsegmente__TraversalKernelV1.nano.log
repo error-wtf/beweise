@@ -1,0 +1,44 @@
+theorem closure_forbidden :
+  forall {S : Type 0} (Iso : S → S → Prop) (card : S → Nat),
+  (forall (a b : S), Iso a b → Eq (card a) (card b)) → (forall (step : S → S),
+  (forall (s : S), GE.ge (card (step s)) (card s)) → (forall (s0 : S) (N : Nat),
+  GT.gt (card (iterateStep step N s0)) (card s0) → Not (Iso (iterateStep step N s0) s0))) :=
+  _
+
+theorem closure_forbidden._proof_1_1 :
+  forall {S : Type 0} (card : S → Nat) (step : S → S) (s0 : S) (N : Nat),
+  GT.gt (card (iterateStep step N s0)) (card s0) → Eq (card (iterateStep step N s0)) (card s0) → False :=
+  _
+
+theorem mono_iterate :
+  forall {S : Type 0} (card : S → Nat) (step : S → S),
+  (forall (s : S), GE.ge (card (step s)) (card s)) → (forall (t : Nat) (s : S),
+  GE.ge (card (iterateStep step t s)) (card s)) :=
+  _
+
+theorem mono_iterate._proof_1_1 :
+  forall {S : Type 0} (card : S → Nat) (step : S → S) (n : Nat) (s : S),
+  GE.ge (card (iterateStep step (HAdd.hAdd n (OfNat.ofNat 1)) s)) (card (iterateStep step n s)) → GE.ge
+      (card (iterateStep step n s)) (card s) →
+  Not (GE.ge (card (iterateStep step (HAdd.hAdd n (OfNat.ofNat 1)) s)) (card s)) → False :=
+  _
+
+theorem reversible_cycle_exists :
+  Exists
+    (fun (a : Nat) =>
+    Exists (fun (b : Nat) => And (Ne a b) (And (Eq (removeEdge (addEdge a)) a) (Ne (addEdge a) a)))) :=
+  _
+
+theorem reversible_cycle_exists._proof_1_1 (a._@._internal._hyg.0 : Eq (OfNat.ofNat 1) (OfNat.ofNat 2)) : False := _
+
+theorem reversible_cycle_exists._proof_1_2 (a._@._internal._hyg.0 :
+    Eq (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) (OfNat.ofNat 1)) :
+  False :=
+  _
+
+theorem reversible_return : Eq (removeEdge (addEdge (OfNat.ofNat 1))) (OfNat.ofNat 1) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

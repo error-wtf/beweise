@@ -1,0 +1,28 @@
+theorem RHResearch.PrimePowerRenewal.doubling_pole_distance (a b : Real) (ha : LE.le a (OfNat.ofNat 1)) :
+  LE.le (HAdd.hAdd (HPow.hPow (HSub.hSub (Neg.neg (OfNat.ofNat 1)) a) (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+    (HAdd.hAdd (HPow.hPow (HSub.hSub (OfNat.ofNat 3) a) (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) :=
+  _
+
+theorem RHResearch.PrimePowerRenewal.logMoebius._proof_1 :
+  Eq
+    (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius (OfNat.ofNat 0)))
+      (Real.log (Nat.cast (OfNat.ofNat 0)))) (OfNat.ofNat 0) :=
+  _
+
+theorem RHResearch.PrimePowerRenewal.logMoebius.eq_1 :
+  Eq RHResearch.PrimePowerRenewal.logMoebius
+    (ZeroHom.mk
+      (fun (n : Nat) => HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (Real.log (Nat.cast n))) _) :=
+  _
+
+theorem RHResearch.PrimePowerRenewal.log_moebius_eq_neg_mangoldt_mul :
+  Eq RHResearch.PrimePowerRenewal.logMoebius
+    (Neg.neg (HMul.hMul ArithmeticFunction.vonMangoldt (ArithmeticFunction.ofInt ArithmeticFunction.moebius))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

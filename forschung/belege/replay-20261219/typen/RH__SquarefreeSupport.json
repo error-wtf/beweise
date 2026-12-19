@@ -1,0 +1,122 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.abel",
+  "type": "∀ {α : Type u_1} [inst : CommRing α] (a f : ℕ → α) (D : ℕ),\n  ∑ k ∈ Finset.range (D + 1), a k * f k =\n    (∑ i ∈ Finset.range (D + 1), a i) * f D -\n      ∑ k ∈ Finset.range D, (∑ i ∈ Finset.range (k + 1), a i) * (f (k + 1) - f k)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.moebiusSq_sum",
+  "type": "∀ {n : ℕ}, ArithmeticFunction.moebius n ^ 2 = ∑ d ∈ n.divisors, if d * d ∣ n then ArithmeticFunction.moebius d else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.moebiusSq_sum._simp_1_1",
+  "type": "∀ {n m : ℕ}, (n ∈ m.divisors) = (n ∣ m ∧ m ≠ 0)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SquarefreeSupport.moebiusSq_sum._simp_1_2",
+  "type": "∀ {a b c : Prop}, ((a ∧ b) ∧ c) = (a ∧ b ∧ c)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.reindex",
+  "type": "∀ (g : ℕ → ℝ) (N : ℕ),\n  ∑ n ∈ Finset.Ico 1 (N + 1), ↑(ArithmeticFunction.moebius n) ^ 2 * g n =\n    ∑ d ∈ Finset.Ico 1 (N + 1),\n      ↑(ArithmeticFunction.moebius d) * ∑ m ∈ Finset.Ico 1 (N + 1), if d * d * m ≤ N then g (d * d * m) else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.reindex._proof_1_1",
+  "type": "∀ (N n : ℕ), 1 ≤ n → n = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.transferTrivial",
+  "type": "∀ {f : ℕ → ℝ} {Y L F : ℝ},\n  0 ≤ L →\n    0 ≤ F →\n      0 < Y →\n        (∀ (k : ℕ), |f k| ≤ F) →\n          (∀ (k : ℕ), |f (k + 1) - f k| ≤ L / Y) →\n            ∀ (D : ℕ),\n              |∑ k ∈ Finset.range (D + 1), ↑(ArithmeticFunction.moebius k) * f k| ≤\n                F * (↑D + 1) + L * ↑D * (↑D + 1) / (2 * Y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.weightFactor",
+  "type": "∀ {w : ℕ → ℝ} {N d m : ℕ},\n  1 ≤ d →\n    (if d * d * m ≤ N then w (d * d * m) / (↑d * ↑d * ↑m) else 0) =\n      1 / ↑(d * d) * if d * d * m ≤ N then w (d * d * m) / ↑m else 0"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SquarefreeSupport.weightFactor._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SquarefreeSupport.weightFactor._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SquarefreeSupport.weightFactor._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SquarefreeSupport.weightFactor._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SquarefreeSupport.weightFactor._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SquarefreeSupport.weightFactor._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SquarefreeSupport.weightFactor._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ }
+]

@@ -1,0 +1,16 @@
+theorem RichardsonErrorBound.cancel_and_bound (s exactValue lead ec ef Bc Bf : Real) (hs : LT.lt (OfNat.ofNat 1) s)
+  (hc : LE.le (abs ec) Bc) (hf : LE.le (abs ef) Bf) :
+  LE.le
+    (abs
+      (HSub.hSub
+        (RichardsonErrorBound.extrapolate s (HAdd.hAdd (HAdd.hAdd exactValue lead) ec)
+          (HAdd.hAdd (HAdd.hAdd exactValue (HDiv.hDiv lead s)) ef)) exactValue))
+    (HDiv.hDiv (HAdd.hAdd (HMul.hMul s Bf) Bc) (HSub.hSub s (OfNat.ofNat 1))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

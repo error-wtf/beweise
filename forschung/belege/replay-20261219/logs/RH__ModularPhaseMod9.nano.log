@@ -1,0 +1,578 @@
+theorem RH.ModularPhaseMod9.aMod9.eq_1 (k : Fin (OfNat.ofNat 6)) (n : Nat) :
+  Eq (RH.ModularPhaseMod9.aMod9 k n)
+    (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (RH.ModularPhaseMod9.chi9 k n)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9.eq_1 (k : Fin (OfNat.ofNat 6)) (n : Nat) :
+  Eq (RH.ModularPhaseMod9.chi9 k n) (RH.ModularPhaseMod9.chi9ZMod k (Nat.cast n)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9ZMod._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 8) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.chi9ZMod.eq_1 (k : Fin (OfNat.ofNat 6)) (x : ZMod (OfNat.ofNat 9)) :
+  Eq (RH.ModularPhaseMod9.chi9ZMod k x)
+    (dite (IsUnit x)
+      (fun (h : IsUnit x) =>
+      HPow.hPow RH.ModularPhaseMod9.zeta6 (HMul.hMul (Fin.val k) (Fin.val (RH.ModularPhaseMod9.dlog9 (IsUnit.unit _)))))
+      (fun (h : Not (IsUnit x)) => OfNat.ofNat 0)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9ZMod_mul (k : Fin (OfNat.ofNat 6)) (x y : ZMod (OfNat.ofNat 9)) :
+  Eq (RH.ModularPhaseMod9.chi9ZMod k (HMul.hMul x y))
+    (HMul.hMul (RH.ModularPhaseMod9.chi9ZMod k x) (RH.ModularPhaseMod9.chi9ZMod k y)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9ZMod_mul._simp_1_2.{u_2} :
+  forall {M : Type u_2} [inst._@.Mathlib.Algebra.Group.Monoid.188216872._hygCtx._hyg.4 : Monoid M] (a : M) (m n : Nat),
+  Eq (HMul.hMul (HPow.hPow a m) (HPow.hPow a n)) (HPow.hPow a (HAdd.hAdd m n)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9ZMod_neg (k : Fin (OfNat.ofNat 6)) (x : ZMod (OfNat.ofNat 9)) :
+  Eq (RH.ModularPhaseMod9.chi9ZMod k (Neg.neg x))
+    (HMul.hMul (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (Fin.val k)) (RH.ModularPhaseMod9.chi9ZMod k x)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_eq_zero_of_three_dvd (k : Fin (OfNat.ofNat 6)) :
+  forall {n : Nat}, Dvd.dvd (OfNat.ofNat 3) n → Eq (RH.ModularPhaseMod9.chi9 k n) (OfNat.ofNat 0) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_mul (k : Fin (OfNat.ofNat 6)) (m n : Nat) :
+  Eq (RH.ModularPhaseMod9.chi9 k (HMul.hMul m n))
+    (HMul.hMul (RH.ModularPhaseMod9.chi9 k m) (RH.ModularPhaseMod9.chi9 k n)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_one (k : Fin (OfNat.ofNat 6)) :
+  Eq (RH.ModularPhaseMod9.chi9 k (OfNat.ofNat 1)) (OfNat.ofNat 1) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_orthogonality_col (u v : Units (ZMod (OfNat.ofNat 9))) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (k : Fin (OfNat.ofNat 6)) =>
+      HMul.hMul (RH.ModularPhaseMod9.chi9ZMod k (Units.val u))
+        (Star.star (RH.ModularPhaseMod9.chi9ZMod k (Units.val v))))) (ite (Eq u v) (OfNat.ofNat 6) (OfNat.ofNat 0)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_orthogonality_col._proof_1_2 (u v : Units (ZMod (OfNat.ofNat 9)))
+  (h0 :
+    Eq
+      (HMod.hMod
+        (HSub.hSub (HAdd.hAdd (Fin.val (RH.ModularPhaseMod9.dlog9 u)) (OfNat.ofNat 6))
+          (Fin.val (RH.ModularPhaseMod9.dlog9 v))) (OfNat.ofNat 6)) (OfNat.ofNat 0))
+  (hu : LT.lt (Fin.val (RH.ModularPhaseMod9.dlog9 u)) (OfNat.ofNat 6))
+  (hv : LT.lt (Fin.val (RH.ModularPhaseMod9.dlog9 v)) (OfNat.ofNat 6))
+  (a._@._internal.0.ModularPhaseMod9.4138151056._hygCtx._hyg.596 :
+    Not (Eq (Fin.val (RH.ModularPhaseMod9.dlog9 u)) (Fin.val (RH.ModularPhaseMod9.dlog9 v)))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_orthogonality_row (k l : Fin (OfNat.ofNat 6)) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (u : Units (ZMod (OfNat.ofNat 9))) =>
+      HMul.hMul (RH.ModularPhaseMod9.chi9ZMod k (Units.val u))
+        (Star.star (RH.ModularPhaseMod9.chi9ZMod l (Units.val u))))) (ite (Eq k l) (OfNat.ofNat 6) (OfNat.ofNat 0)) :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_orthogonality_row._proof_1_2 (m : Nat) (hm0 : LT.lt (OfNat.ofNat 0) m)
+  (hm6 : LT.lt m (OfNat.ofNat 6)) (z : Int) (hmz_int : Eq (Nat.cast m) (HMul.hMul (OfNat.ofNat 6) z)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_orthogonality_row._proof_1_4 (k l : Fin (OfNat.ofNat 6))
+  (h0 : Eq (HMod.hMod (HSub.hSub (HAdd.hAdd (Fin.val k) (OfNat.ofNat 6)) (Fin.val l)) (OfNat.ofNat 6)) (OfNat.ofNat 0))
+  (hk : LT.lt (Fin.val k) (OfNat.ofNat 6)) (hl : LT.lt (Fin.val l) (OfNat.ofNat 6))
+  (a._@._internal.0.ModularPhaseMod9.2536055440._hygCtx._hyg.1296 : Not (Eq (Fin.val k) (Fin.val l))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.chi9_periodic (k : Fin (OfNat.ofNat 6)) (n : Nat) :
+  Eq (RH.ModularPhaseMod9.chi9 k (HAdd.hAdd n (OfNat.ofNat 9))) (RH.ModularPhaseMod9.chi9 k n) :=
+  _
+
+theorem RH.ModularPhaseMod9.dlog9._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.dlog9._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.dlog9._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.dlog9._proof_4 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 7) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.dlog9._proof_5 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 6) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.dlog9_bijective : Function.Bijective RH.ModularPhaseMod9.dlog9 := _
+
+theorem RH.ModularPhaseMod9.dlog9_inv (u : Units (ZMod (OfNat.ofNat 9))) :
+  Nat.ModEq (OfNat.ofNat 6) (Fin.val (RH.ModularPhaseMod9.dlog9 (Inv.inv u)))
+    (HSub.hSub (OfNat.ofNat 6) (Fin.val (RH.ModularPhaseMod9.dlog9 u))) :=
+  _
+
+theorem RH.ModularPhaseMod9.dlog9_mul (u v : Units (ZMod (OfNat.ofNat 9))) :
+  Nat.ModEq (OfNat.ofNat 6) (Fin.val (RH.ModularPhaseMod9.dlog9 (HMul.hMul u v)))
+    (HAdd.hAdd (Fin.val (RH.ModularPhaseMod9.dlog9 u)) (Fin.val (RH.ModularPhaseMod9.dlog9 v))) :=
+  _
+
+theorem RH.ModularPhaseMod9.dlog9_neg (u : Units (ZMod (OfNat.ofNat 9))) :
+  Nat.ModEq (OfNat.ofNat 6) (Fin.val (RH.ModularPhaseMod9.dlog9 (Neg.neg u)))
+    (HAdd.hAdd (Fin.val (RH.ModularPhaseMod9.dlog9 u)) (OfNat.ofNat 3)) :=
+  _
+
+theorem RH.ModularPhaseMod9.dlog9_one : Eq (RH.ModularPhaseMod9.dlog9 (OfNat.ofNat 1)) (OfNat.ofNat 0) := _
+
+theorem RH.ModularPhaseMod9.mertensM.eq_1 (N : Nat) :
+  Eq (RH.ModularPhaseMod9.mertensM N)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N) (fun (n : Nat) => DFunLike.coe ArithmeticFunction.moebius n)) :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_O_iff_principal_O (α : Real) (hα : LT.lt (OfNat.ofNat 0) α) :
+  And
+    (Exists
+        (fun (C : Real) =>
+        And (GE.ge C (OfNat.ofNat 0))
+          (forall (N : Nat),
+          GE.ge N (OfNat.ofNat 1) → LE.le (abs (Int.cast (RH.ModularPhaseMod9.principalA N)))
+            (HMul.hMul C (HPow.hPow (Nat.cast N) α)))) →
+    Exists
+      (fun (C' : Real) =>
+      And (GE.ge C' (OfNat.ofNat 0))
+        (forall (N : Nat),
+        GE.ge N (OfNat.ofNat 1) → LE.le (abs (Int.cast (RH.ModularPhaseMod9.mertensM N)))
+          (HMul.hMul C' (HPow.hPow (Nat.cast N) α)))))
+    (Exists
+        (fun (C : Real) =>
+        And (GE.ge C (OfNat.ofNat 0))
+          (forall (N : Nat),
+          GE.ge N (OfNat.ofNat 1) → LE.le (abs (Int.cast (RH.ModularPhaseMod9.mertensM N)))
+            (HMul.hMul C (HPow.hPow (Nat.cast N) α)))) →
+    Exists
+      (fun (C' : Real) =>
+      And (GE.ge C' (OfNat.ofNat 0))
+        (forall (N : Nat),
+        GE.ge N (OfNat.ofNat 1) → LE.le (abs (Int.cast (RH.ModularPhaseMod9.principalA N)))
+          (HMul.hMul C' (HPow.hPow (Nat.cast N) α))))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub (N : Nat) :
+  Eq (RH.ModularPhaseMod9.mertensM N)
+    (HSub.hSub (RH.ModularPhaseMod9.principalA N) (RH.ModularPhaseMod9.principalA (HDiv.hDiv N (OfNat.ofNat 3)))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub._proof_1_6 (N m : Nat)
+  (hn1 : LE.le (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) m))
+  (a._@._internal.0.ModularPhaseMod9.1803538996._hygCtx._hyg.463 : Not (LE.le (OfNat.ofNat 1) m)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub._proof_1_7 (N m : Nat)
+  (hnN : LE.le (HMul.hMul (OfNat.ofNat 3) m) N)
+  (a._@._internal.0.ModularPhaseMod9.1803538996._hygCtx._hyg.467 : Not (LE.le m (HDiv.hDiv N (OfNat.ofNat 3)))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub._proof_1_8 (N m : Nat) (hm1 : LE.le (OfNat.ofNat 1) m)
+  (a._@._internal.0.ModularPhaseMod9.1803538996._hygCtx._hyg.490 :
+    Not (LE.le (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) m))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub._proof_1_9 (N a b : Nat)
+  (hab : Eq (HMul.hMul (OfNat.ofNat 3) a) (HMul.hMul (OfNat.ofNat 3) b))
+  (a._@._internal.0.ModularPhaseMod9.1803538996._hygCtx._hyg.525 : Not (Eq a b)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub._simp_1_3.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub._simp_1_4.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ModularPhaseMod9.mertens_eq_principal_sub._simp_1_5.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} [inst._@.Mathlib.Data.Finset.Image.4086493924._hygCtx._hyg.5 : DecidableEq β]
+    {f : α → β} {s : Finset α} {b : β},
+  Eq (Membership.mem (Finset.image f s) b) (Exists (fun (a : α) => And (Membership.mem s a) (Eq (f a) b))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9DFT.eq_1 (M : Units (ZMod (OfNat.ofNat 9)) → Complex) (k : Fin (OfNat.ofNat 6)) :
+  Eq (RH.ModularPhaseMod9.mod9DFT M k)
+    (Finset.sum Finset.univ
+      (fun (u : Units (ZMod (OfNat.ofNat 9))) =>
+      HMul.hMul (M u) (Star.star (RH.ModularPhaseMod9.chi9ZMod k (Units.val u))))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9IDFT._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.mod9IDFT.eq_1 (Mhat : Fin (OfNat.ofNat 6) → Complex) (u : Units (ZMod (OfNat.ofNat 9))) :
+  Eq (RH.ModularPhaseMod9.mod9IDFT Mhat u)
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6))
+      (Finset.sum Finset.univ
+        (fun (k : Fin (OfNat.ofNat 6)) => HMul.hMul (Mhat k) (RH.ModularPhaseMod9.chi9ZMod k (Units.val u))))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_dft_inversion_and_parseval (M : Units (ZMod (OfNat.ofNat 9)) → Complex) :
+  And
+    (forall (u : Units (ZMod (OfNat.ofNat 9))),
+    Eq (RH.ModularPhaseMod9.mod9IDFT (RH.ModularPhaseMod9.mod9DFT M) u) (M u))
+    (Eq
+      (Finset.sum Finset.univ
+        (fun (k : Fin (OfNat.ofNat 6)) => HPow.hPow (Norm.norm (RH.ModularPhaseMod9.mod9DFT M k)) (OfNat.ofNat 2)))
+      (HMul.hMul (OfNat.ofNat 6)
+        (Finset.sum Finset.univ
+          (fun (u : Units (ZMod (OfNat.ofNat 9))) => HPow.hPow (Norm.norm (M u)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_residue_class_sum_split (N : Nat) (f : Nat → Complex) :
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N) (fun (n : Nat) => ite (Dvd.dvd (OfNat.ofNat 3) n) (OfNat.ofNat 0) (f n)))
+    (Finset.sum
+      (Insert.insert (OfNat.ofNat 1)
+        (Insert.insert (OfNat.ofNat 2)
+          (Insert.insert (OfNat.ofNat 4)
+            (Insert.insert (OfNat.ofNat 5) (Insert.insert (OfNat.ofNat 7) (Singleton.singleton (OfNat.ofNat 8)))))))
+      (fun (r : Nat) =>
+      Finset.sum (Finset.filter (fun (n : Nat) => Eq (HMod.hMod n (OfNat.ofNat 9)) r) (Finset.Icc (OfNat.ofNat 1) N))
+        (fun (a._@._internal._hyg.0 : Nat) => f a._@._internal._hyg.0))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_residue_class_sum_split._proof_1_5 (n : Nat) (h3 : Not (Dvd.dvd (OfNat.ofNat 3) n))
+  (h9 : LT.lt (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 9))
+  (a._@._internal.0.ModularPhaseMod9.2373408564._hygCtx._hyg.331 :
+    Not
+      (Or (Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 1))
+        (Or (Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 2))
+          (Or (Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 4))
+            (Or (Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 5))
+              (Or (Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 7))
+                (Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 8)))))))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_residue_class_sum_split._simp_1_1.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_residue_class_sum_split._simp_1_2.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} {s : Finset α} {t : α → Finset β}
+    [inst._@.Mathlib.Data.Finset.Union.1341132849._hygCtx._hyg.23 : DecidableEq β] {b : β},
+  Eq (Membership.mem (Finset.biUnion s t) b)
+    (Exists (fun (a : α) => And (Membership.mem s a) (Membership.mem (t a) b))) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_residue_class_sum_split._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Data.Finset.Insert.1077251990._hygCtx._hyg.4 : DecidableEq α] {s : Finset α}
+    {a b : α},
+  Eq (Membership.mem (Insert.insert b s) a) (Or (Eq a b) (Membership.mem s a)) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_residue_class_sum_split._simp_1_4.{u_1} :
+  forall {α : Type u_1} {a b : α}, Eq (Membership.mem (Singleton.singleton a) b) (Eq b a) :=
+  _
+
+theorem RH.ModularPhaseMod9.mod9_residue_class_sum_split._simp_1_6.{u_2} :
+  forall {α : Type u_2} {s t : Finset α},
+  Eq (Disjoint s t) (forall {{a : α}}, Membership.mem s a → Not (Membership.mem t a)) :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum (k : Fin (OfNat.ofNat 6)) (N : Nat) :
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (n : Nat) =>
+      HMul.hMul (RH.ModularPhaseMod9.chi9 k n)
+        (Int.cast (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius) n))))
+    (Finset.sum
+      (Finset.filter (fun (p : Prod Nat Nat) => LE.le (HMul.hMul (Prod.fst p) (Prod.snd p)) N)
+        (SProd.sprod (Finset.Icc (OfNat.ofNat 1) N) (Finset.Icc (OfNat.ofNat 1) N)))
+      (fun (p : Prod Nat Nat) =>
+      HMul.hMul (RH.ModularPhaseMod9.aMod9 k (Prod.fst p)) (RH.ModularPhaseMod9.aMod9 k (Prod.snd p)))) :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum._proof_1_4 (N : Nat)
+  (s : Sigma (fun (x._@.Init.Prelude.427477602._hygCtx._hyg.10 : Nat) => Nat))
+  (hs1 : LE.le (OfNat.ofNat 1) (Sigma.fst s)) (hdvd : Eq (Sigma.fst s) (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum._proof_1_5 (N : Nat)
+  (s : Sigma (fun (x._@.Init.Prelude.427477602._hygCtx._hyg.10 : Nat) => Nat))
+  (hs1 : LE.le (OfNat.ofNat 1) (Sigma.fst s))
+  (a._@._internal.0.ModularPhaseMod9.2638564661._hygCtx._hyg.387 : Not (LT.lt (OfNat.ofNat 0) (Sigma.fst s))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum._simp_1_1.{u_1 u_2} :
+  forall {ι : Type u_1} {α : ι → Type u_2} {s : Finset ι} {t : (forall (i : ι), Finset (α i))}
+    {a : Sigma (fun (x : ι) => α x)},
+  Eq (Membership.mem (Finset.sigma s t) a)
+    (And (Membership.mem s (Sigma.fst a)) (Membership.mem (t (Sigma.fst a)) (Sigma.snd a))) :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum._simp_1_3 :
+  forall {n m : Nat}, Eq (Membership.mem (Nat.divisors m) n) (And (Dvd.dvd n m) (Ne m (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum._simp_1_6.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_bilinear_sum._simp_1_7.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} {p : Prod α β},
+  Eq (Membership.mem (SProd.sprod s t) p) (And (Membership.mem s (Prod.fst p)) (Membership.mem t (Prod.snd p))) :=
+  _
+
+theorem RH.ModularPhaseMod9.modular_mumu_convolution (k : Fin (OfNat.ofNat 6)) :
+  forall {n : Nat},
+  Ne n (OfNat.ofNat 0) → Eq
+    (Finset.sum (Nat.divisors n)
+      (fun (d : Nat) => HMul.hMul (RH.ModularPhaseMod9.aMod9 k d) (RH.ModularPhaseMod9.aMod9 k (HDiv.hDiv n d))))
+    (HMul.hMul (RH.ModularPhaseMod9.chi9 k n)
+      (Int.cast (DFunLike.coe (HMul.hMul ArithmeticFunction.moebius ArithmeticFunction.moebius) n))) :=
+  _
+
+theorem RH.ModularPhaseMod9.moebius_three_mul (n : Nat) :
+  Eq (DFunLike.coe ArithmeticFunction.moebius (HMul.hMul (OfNat.ofNat 3) n))
+    (ite (Dvd.dvd (OfNat.ofNat 3) n) (OfNat.ofNat 0) (Neg.neg (DFunLike.coe ArithmeticFunction.moebius n))) :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample (N : Nat) :
+  let f : Nat → Complex :=
+    fun (n : Nat) => ite (Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 1)) (OfNat.ofNat 1) (OfNat.ofNat 0);
+  Eq
+    (Complex.re
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+        (fun (n._@.Init.Prelude.427477602._hygCtx._hyg.38 : Nat) => f n._@.Init.Prelude.427477602._hygCtx._hyg.38)))
+    (Nat.cast (HDiv.hDiv (HAdd.hAdd N (OfNat.ofNat 8)) (OfNat.ofNat 9))) :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._proof_1_10 (a b : Nat)
+  (h :
+    Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) a) (OfNat.ofNat 1))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) b) (OfNat.ofNat 1)))
+  (a._@._internal.0.ModularPhaseMod9.1803538996._hygCtx._hyg.525 : Not (Eq a b)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._proof_1_5 (N n : Nat)
+  (hmod : Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 1))
+  (a._@._internal.0.ModularPhaseMod9.2217229224._hygCtx._hyg.313 :
+    Not (Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) (HDiv.hDiv n (OfNat.ofNat 9))) (OfNat.ofNat 1)) n)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._proof_1_6 (N n : Nat)
+  (hmod : Eq (HMod.hMod n (OfNat.ofNat 9)) (OfNat.ofNat 1)) (hnN : LE.le n N)
+  (a._@._internal.0.ModularPhaseMod9.2217229224._hygCtx._hyg.315 :
+    Not (LT.lt (HDiv.hDiv n (OfNat.ofNat 9)) (HDiv.hDiv (HAdd.hAdd N (OfNat.ofNat 8)) (OfNat.ofNat 9)))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._proof_1_7 (N m : Nat)
+  (a._@._internal.0.ModularPhaseMod9.2217229224._hygCtx._hyg.334 :
+    Not (LE.le (OfNat.ofNat 1) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) m) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._proof_1_8 (N m : Nat)
+  (hm : LT.lt m (HDiv.hDiv (HAdd.hAdd N (OfNat.ofNat 8)) (OfNat.ofNat 9)))
+  (a._@._internal.0.ModularPhaseMod9.2217229224._hygCtx._hyg.338 :
+    Not (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) m) (OfNat.ofNat 1)) N)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._proof_1_9 (N m : Nat)
+  (a._@._internal.0.ModularPhaseMod9.2217229224._hygCtx._hyg.342 :
+    Not (Eq (HMod.hMod (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) m) (OfNat.ofNat 1)) (OfNat.ofNat 9)) (OfNat.ofNat 1))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._simp_1_1.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._simp_1_3.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} [inst._@.Mathlib.Data.Finset.Image.4086493924._hygCtx._hyg.5 : DecidableEq β]
+    {f : α → β} {s : Finset α} {b : β},
+  Eq (Membership.mem (Finset.image f s) b) (Exists (fun (a : α) => And (Membership.mem s a) (Eq (f a) b))) :=
+  _
+
+theorem RH.ModularPhaseMod9.orthogonality_nogo_counterexample._simp_1_4 :
+  forall {n m : Nat}, Eq (Membership.mem (Finset.range n) m) (LT.lt m n) :=
+  _
+
+theorem RH.ModularPhaseMod9.principalA.eq_1 (N : Nat) :
+  Eq (RH.ModularPhaseMod9.principalA N)
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (n : Nat) => ite (Dvd.dvd (OfNat.ofNat 3) n) (OfNat.ofNat 0) (DFunLike.coe ArithmeticFunction.moebius n))) :=
+  _
+
+theorem RH.ModularPhaseMod9.principal_L_series_eq_zeta_factor :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → Eq
+    (tsum (fun (n : Nat) => HDiv.hDiv (RH.ModularPhaseMod9.chi9 (OfNat.ofNat 0) n) (HPow.hPow (Nat.cast n) s))
+      (SummationFilter.unconditional Nat))
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (OfNat.ofNat 3) (Neg.neg s)))
+      (tsum (fun (n : Nat) => HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (Nat.cast n) s))
+        (SummationFilter.unconditional Nat))) :=
+  _
+
+theorem RH.ModularPhaseMod9.principal_L_series_eq_zeta_factor._proof_1_3 (a b : Nat)
+  (hab : Eq (HMul.hMul (OfNat.ofNat 3) a) (HMul.hMul (OfNat.ofNat 3) b))
+  (a._@._internal.0.ModularPhaseMod9.1803538996._hygCtx._hyg.525 : Not (Eq a b)) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.principal_eq_sum_mertens_div (N K : Nat)
+  (hK : LT.lt N (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd K (OfNat.ofNat 1)))) :
+  Eq (RH.ModularPhaseMod9.principalA N)
+    (Finset.sum (Finset.range (HAdd.hAdd K (OfNat.ofNat 1)))
+      (fun (j : Nat) => RH.ModularPhaseMod9.mertensM (HDiv.hDiv N (HPow.hPow (OfNat.ofNat 3) j)))) :=
+  _
+
+theorem RH.ModularPhaseMod9.star_zeta6 :
+  Eq (Star.star RH.ModularPhaseMod9.zeta6) (HPow.hPow RH.ModularPhaseMod9.zeta6 (OfNat.ofNat 5)) :=
+  _
+
+theorem RH.ModularPhaseMod9.zeta6._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem RH.ModularPhaseMod9.zeta6.eq_1 :
+  Eq RH.ModularPhaseMod9.zeta6
+    (Complex.exp (HDiv.hDiv (HMul.hMul Complex.I (Complex.ofReal Real.pi)) (OfNat.ofNat 3))) :=
+  _
+
+theorem RH.ModularPhaseMod9.zeta6_ne_one : Ne RH.ModularPhaseMod9.zeta6 (OfNat.ofNat 1) := _
+
+theorem RH.ModularPhaseMod9.zeta6_normSq :
+  Eq (DFunLike.coe Complex.normSq RH.ModularPhaseMod9.zeta6) (OfNat.ofNat 1) :=
+  _
+
+theorem RH.ModularPhaseMod9.zeta6_pow_mod (a b : Nat) (hab : Nat.ModEq (OfNat.ofNat 6) a b) :
+  Eq (HPow.hPow RH.ModularPhaseMod9.zeta6 a) (HPow.hPow RH.ModularPhaseMod9.zeta6 b) :=
+  _
+
+theorem RH.ModularPhaseMod9.zeta6_pow_mod._proof_1_1 (m n : Nat) (hle : LE.le m n) (k : Nat)
+  (hk : Eq (HSub.hSub n m) (HMul.hMul (OfNat.ofNat 6) k))
+  (a._@._internal.0.ModularPhaseMod9.4242222497._hygCtx._hyg.113 :
+    Not (Eq n (HAdd.hAdd m (HMul.hMul (OfNat.ofNat 6) k)))) :
+  False :=
+  _
+
+theorem RH.ModularPhaseMod9.zeta6_pow_six :
+  Eq (HPow.hPow RH.ModularPhaseMod9.zeta6 (OfNat.ofNat 6)) (OfNat.ofNat 1) :=
+  _
+
+theorem RH.ModularPhaseMod9.zeta6_pow_three :
+  Eq (HPow.hPow RH.ModularPhaseMod9.zeta6 (OfNat.ofNat 3)) (Neg.neg (OfNat.ofNat 1)) :=
+  _
+
+theorem RH.ModularPhaseMod9.zmod9UnitsEquivZMod2ProdZMod3._proof_1 : IsDedekindFiniteMonoid (ZMod (OfNat.ofNat 9)) := _
+
+theorem RH.ModularPhaseMod9.zmod9UnitsEquivZMod2ProdZMod3._proof_2 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) :=
+  _
+
+theorem RH.ModularPhaseMod9.zmod9UnitsEquivZMod2ProdZMod3._proof_3 :
+  Eq (HMul.hMul (OfNat.ofNat 2) (OfNat.ofNat 5)) (OfNat.ofNat 1) :=
+  _
+
+theorem RH.ModularPhaseMod9.zmod9UnitsEquivZMod2ProdZMod3._proof_4 (u : Units (ZMod (OfNat.ofNat 9))) :
+  Eq
+    (HPow.hPow (Units.mkOfMulEqOne (OfNat.ofNat 2) (OfNat.ofNat 5) _)
+      (HMod.hMod
+        (HAdd.hAdd
+          (HMul.hMul (OfNat.ofNat 3)
+            (ZMod.val
+              (Prod.fst
+                (DFunLike.coe Multiplicative.toAdd
+                  (DFunLike.coe Multiplicative.ofAdd
+                    (Prod.mk (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 u)))
+                      (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 u)))))))))
+          (HMul.hMul (OfNat.ofNat 4)
+            (ZMod.val
+              (Prod.snd
+                (DFunLike.coe Multiplicative.toAdd
+                  (DFunLike.coe Multiplicative.ofAdd
+                    (Prod.mk (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 u)))
+                      (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 u)))))))))) (OfNat.ofNat 6))) u :=
+  _
+
+theorem RH.ModularPhaseMod9.zmod9UnitsEquivZMod2ProdZMod3._proof_5 (x :
+    Multiplicative (Prod (ZMod (OfNat.ofNat 2)) (ZMod (OfNat.ofNat 3)))) :
+  Eq
+    (DFunLike.coe Multiplicative.ofAdd
+      (Prod.mk
+        (Nat.cast
+          (Fin.val
+            (RH.ModularPhaseMod9.dlog9
+              (HPow.hPow (Units.mkOfMulEqOne (OfNat.ofNat 2) (OfNat.ofNat 5) _)
+                (HMod.hMod
+                  (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (ZMod.val (Prod.fst (DFunLike.coe Multiplicative.toAdd x))))
+                    (HMul.hMul (OfNat.ofNat 4) (ZMod.val (Prod.snd (DFunLike.coe Multiplicative.toAdd x)))))
+                  (OfNat.ofNat 6))))))
+        (Nat.cast
+          (Fin.val
+            (RH.ModularPhaseMod9.dlog9
+              (HPow.hPow (Units.mkOfMulEqOne (OfNat.ofNat 2) (OfNat.ofNat 5) _)
+                (HMod.hMod
+                  (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (ZMod.val (Prod.fst (DFunLike.coe Multiplicative.toAdd x))))
+                    (HMul.hMul (OfNat.ofNat 4) (ZMod.val (Prod.snd (DFunLike.coe Multiplicative.toAdd x)))))
+                  (OfNat.ofNat 6)))))))) x :=
+  _
+
+theorem RH.ModularPhaseMod9.zmod9UnitsEquivZMod2ProdZMod3._proof_6 (u v : Units (ZMod (OfNat.ofNat 9))) :
+  Eq
+    (DFunLike.coe Multiplicative.ofAdd
+      (Prod.mk (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 (HMul.hMul u v))))
+        (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 (HMul.hMul u v))))))
+    (HMul.hMul
+      (DFunLike.coe Multiplicative.ofAdd
+        (Prod.mk (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 u))) (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 u)))))
+      (DFunLike.coe Multiplicative.ofAdd
+        (Prod.mk (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 v)))
+          (Nat.cast (Fin.val (RH.ModularPhaseMod9.dlog9 v)))))) :=
+  _
+
+theorem RH.ModularPhaseMod9.zmod9_generator_powers :
+  let g : Units (ZMod (OfNat.ofNat 9)) := Units.mkOfMulEqOne (OfNat.ofNat 2) (OfNat.ofNat 5) _;
+  And (Eq (HPow.hPow g (OfNat.ofNat 0)) (OfNat.ofNat 1))
+    (And (Eq (Units.val (HPow.hPow g (OfNat.ofNat 1))) (OfNat.ofNat 2))
+      (And (Eq (Units.val (HPow.hPow g (OfNat.ofNat 2))) (OfNat.ofNat 4))
+        (And (Eq (Units.val (HPow.hPow g (OfNat.ofNat 3))) (OfNat.ofNat 8))
+          (And (Eq (Units.val (HPow.hPow g (OfNat.ofNat 4))) (OfNat.ofNat 7))
+            (And (Eq (Units.val (HPow.hPow g (OfNat.ofNat 5))) (OfNat.ofNat 5))
+              (And (Eq (HPow.hPow g (OfNat.ofNat 6)) (OfNat.ofNat 1))
+                (And (Eq (Inv.inv g) (Units.mkOfMulEqOne (OfNat.ofNat 5) (OfNat.ofNat 2) _))
+                  (And (Eq (HPow.hPow g (OfNat.ofNat 3)) (Neg.neg (OfNat.ofNat 1)))
+                    (Ne (Inv.inv g) (Neg.neg g)))))))))) :=
+  _
+
+theorem RH.ModularPhaseMod9.zmod9_units_card : Eq (Fintype.card (Units (ZMod (OfNat.ofNat 9)))) (OfNat.ofNat 6) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

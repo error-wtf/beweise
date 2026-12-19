@@ -1,0 +1,50 @@
+theorem ThetaZetaMellin.cpow_ofReal_mul :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → (forall (w : Complex),
+  Eq (HPow.hPow (Complex.ofReal (HMul.hMul a b)) w)
+    (HMul.hMul (HPow.hPow (Complex.ofReal a) w) (HPow.hPow (Complex.ofReal b) w))) :=
+  _
+
+theorem ThetaZetaMellin.cpow_ofReal_sq :
+  forall {z : Real},
+  LT.lt (OfNat.ofNat 0) z → (forall (s : Complex),
+  Eq (HPow.hPow (Complex.ofReal (HPow.hPow z (OfNat.ofNat 2))) (Neg.neg (HDiv.hDiv s (OfNat.ofNat 2))))
+    (HPow.hPow (Complex.ofReal z) (Neg.neg s))) :=
+  _
+
+theorem ThetaZetaMellin.log_ofReal_mul_ofReal (a b : Real) (ha : LT.lt (OfNat.ofNat 0) a)
+  (hb : LT.lt (OfNat.ofNat 0) b) :
+  Eq (Complex.log (Complex.ofReal (HMul.hMul a b)))
+    (HAdd.hAdd (Complex.log (Complex.ofReal a)) (Complex.log (Complex.ofReal b))) :=
+  _
+
+theorem ThetaZetaMellin.thetaModeMellinValue_series_tsum_at_two :
+  Eq
+    (tsum
+      (fun (n : Nat) =>
+      ThetaSeriesMellin.thetaModeMellinValue (OfNat.ofNat 2)
+        (HMul.hMul Real.pi (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2))))
+      (SummationFilter.unconditional Nat)) (HDiv.hDiv (Complex.ofReal Real.pi) (OfNat.ofNat 12)) :=
+  _
+
+theorem ThetaZetaMellin.thetaModeMellinValue_series_tsum_eq_zeta (s : Complex)
+  (hs : LT.lt (OfNat.ofNat 1) (Complex.re s)) :
+  Eq
+    (tsum
+      (fun (n : Nat) =>
+      ThetaSeriesMellin.thetaModeMellinValue s
+        (HMul.hMul Real.pi (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2))))
+      (SummationFilter.unconditional Nat))
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (HDiv.hDiv (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))) (OfNat.ofNat 4))
+          (HPow.hPow (Complex.ofReal Real.pi) (Neg.neg (HDiv.hDiv s (OfNat.ofNat 2)))))
+        (Complex.Gamma (HDiv.hDiv s (OfNat.ofNat 2)))) (riemannZeta s)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

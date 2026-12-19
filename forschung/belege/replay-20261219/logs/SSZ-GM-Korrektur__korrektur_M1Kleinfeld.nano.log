@@ -1,0 +1,37 @@
+theorem SSZ.M1.small_field (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → Exists
+    (fun (δ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ)
+      (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LT.lt
+          (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p (Prod.snd (Subtype.val u)))
+            (SSZPaper.Korrektur.Analytic.W4 p (Prod.snd (Subtype.val u)))) δ →
+      Filter.Eventually
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        LT.lt (abs (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)) a)
+        (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem SSZ.M1.small_lapse (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {d : Real},
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) d → LT.lt d (OfNat.ofNat 1) → Exists
+    (fun (δ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ)
+      (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LT.lt
+          (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p (Prod.snd (Subtype.val u)))
+            (SSZPaper.Korrektur.Analytic.W4 p (Prod.snd (Subtype.val u)))) δ →
+      Filter.Eventually
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        And (LE.le d (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+          (LE.le (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+            (OfNat.ofNat 4))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

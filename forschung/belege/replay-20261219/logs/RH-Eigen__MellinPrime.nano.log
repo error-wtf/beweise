@@ -1,0 +1,70 @@
+theorem RHResearch.archLog._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RHResearch.archLog.eq_1 (s : Complex) :
+  Eq (RHResearch.archLog s)
+    (HAdd.hAdd
+      (HSub.hSub (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) s) (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub s (OfNat.ofNat 1))))
+        (HDiv.hDiv (Complex.ofReal (Real.log Real.pi)) (OfNat.ofNat 2)))
+      (HDiv.hDiv (Complex.digamma (HDiv.hDiv s (OfNat.ofNat 2))) (OfNat.ofNat 2))) :=
+  _
+
+theorem RHResearch.primeMellin :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 1)))
+      (fun (x : Real) => tsum (fun (n : Nat) => RHResearch.weightedRamp s n x) (SummationFilter.unconditional Nat)))
+    (HDiv.hDiv (LSeries JumpLog.Λc s) (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1)))) :=
+  _
+
+theorem RHResearch.primeMellin_eq_jumpLog :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → And (Ne (JumpTransfer.J s) (OfNat.ofNat 0))
+    (Eq
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 1)))
+        (fun (x : Real) => tsum (fun (n : Nat) => RHResearch.weightedRamp s n x) (SummationFilter.unconditional Nat)))
+      (HDiv.hDiv (HSub.hSub (RHResearch.archLog s) (HDiv.hDiv (deriv JumpTransfer.J s) (JumpTransfer.J s)))
+        (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1))))) :=
+  _
+
+theorem RHResearch.ramp.eq_1 (n : Nat) (x : Real) :
+  Eq (RHResearch.ramp n x)
+    (Set.indicator (Set.Ioi (Nat.cast n))
+      (fun (y : Real) => HSub.hSub (HDiv.hDiv (Complex.ofReal y) (Nat.cast n)) (OfNat.ofNat 1)) x) :=
+  _
+
+theorem RHResearch.weightedRamp.eq_1 (s : Complex) (n : Nat) (x : Real) :
+  Eq (RHResearch.weightedRamp s n x)
+    (HMul.hMul (HMul.hMul (JumpLog.Λc n) (RHResearch.ramp n x))
+      (HPow.hPow (Complex.ofReal x) (HSub.hSub (Neg.neg s) (OfNat.ofNat 1)))) :=
+  _
+
+theorem RHResearch.weightedRamp_integral :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → (forall (n : Nat),
+  let μ : MeasureTheory.Measure Real :=
+    MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 1));
+  And (MeasureTheory.Integrable (RHResearch.weightedRamp s n) μ)
+    (Eq (MeasureTheory.integral μ (fun (x : Real) => RHResearch.weightedRamp s n x))
+      (HDiv.hDiv (LSeries.term JumpLog.Λc s n) (HMul.hMul s (HSub.hSub s (OfNat.ofNat 1)))))) :=
+  _
+
+theorem RHResearch.weightedRamp_norm_cast (s : Complex) (n : Nat) (x : Real) :
+  Eq (Complex.ofReal (Norm.norm (RHResearch.weightedRamp s n x)))
+    (RHResearch.weightedRamp (Complex.ofReal (Complex.re s)) n x) :=
+  _
+
+theorem RHResearch.weightedRamp_summable :
+  forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → Summable
+    (fun (n : Nat) =>
+    MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 1)))
+      (fun (x : Real) => Norm.norm (RHResearch.weightedRamp s n x))) (SummationFilter.unconditional Nat) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

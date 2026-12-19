@@ -1,0 +1,41 @@
+theorem RHResearch.LocalVolterra.grouped_shifted_integrals (t : Real) :
+  forall {K : Nat},
+  LT.lt (OfNat.ofNat 0) K → Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) K)
+      (fun (k : Nat) =>
+      Finset.sum (Nat.divisors k)
+        (fun (m : Nat) =>
+        intervalIntegral
+          (fun (u : Real) =>
+          HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HSub.hSub u (Real.log (Nat.cast (HDiv.hDiv k m)))))
+            (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius m))
+              (Real.exp (HSub.hSub (HSub.hSub t u) (Real.log (Nat.cast m)))))) (Real.log (Nat.cast (HDiv.hDiv k m)))
+          (HSub.hSub t (Real.log (Nat.cast m))) MeasureTheory.MeasureSpace.volume))) t :=
+  _
+
+theorem RHResearch.LocalVolterra.shifted_pair (t a b c : Real) :
+  Eq
+    (intervalIntegral
+      (fun (u : Real) =>
+      HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HSub.hSub u a)) (HMul.hMul c (Real.exp (HSub.hSub (HSub.hSub t u) b)))) a
+      (HSub.hSub t b) MeasureTheory.MeasureSpace.volume) (HMul.hMul c (HSub.hSub (HSub.hSub t a) b)) :=
+  _
+
+theorem RHResearch.LocalVolterra.shifted_pair_boundary (m n : Nat) (hm : LT.lt (OfNat.ofNat 0) m)
+  (hn : LT.lt (OfNat.ofNat 0) n) :
+  Eq
+    (intervalIntegral
+      (fun (u : Real) =>
+      HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HSub.hSub u (Real.log (Nat.cast n))))
+        (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius m))
+          (Real.exp (HSub.hSub (HSub.hSub (Real.log (Nat.cast (HMul.hMul m n))) u) (Real.log (Nat.cast m))))))
+      (Real.log (Nat.cast n)) (HSub.hSub (Real.log (Nat.cast (HMul.hMul m n))) (Real.log (Nat.cast m)))
+      MeasureTheory.MeasureSpace.volume) (OfNat.ofNat 0) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

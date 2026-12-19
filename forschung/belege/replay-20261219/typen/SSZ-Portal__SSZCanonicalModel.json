@@ -1,0 +1,120 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.branch_exhaustive",
+  "type": "∀ (x : ℝ), x < SSZCanonicalModel.x0 ∨ SSZCanonicalModel.x0 ≤ x ∧ x ≤ SSZCanonicalModel.x1 ∨ SSZCanonicalModel.x1 < x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.impact.eq_1",
+  "type": "∀ (x : ℝ), SSZCanonicalModel.impact x = x * (1 + SSZCanonicalModel.xi x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.only_bridge",
+  "type": "∀ {x : ℝ}, 0 < x → deriv SSZCanonicalModel.impact x = 0 → SSZCanonicalModel.x0 ≤ x ∧ x ≤ SSZCanonicalModel.x1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZCanonicalModel.phi._proof_1",
+  "type": "(4 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZCanonicalModel.phi._proof_2",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.strong.eq_1",
+  "type": "∀ (x : ℝ), SSZCanonicalModel.strong x = 1 - Real.exp (-SSZCanonicalModel.phi / x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.strongImpact.eq_1",
+  "type": "∀ (x : ℝ), SSZCanonicalModel.strongImpact x = x * (2 - Real.exp (-SSZCanonicalModel.phi / x))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.strong_factor_ge_one",
+  "type": "∀ (y : ℝ), 1 ≤ 2 - (1 + y) * Real.exp (-y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.strong_impact_derivative",
+  "type": "∀ {x : ℝ},\n  0 < x →\n    HasDerivAt SSZCanonicalModel.strongImpact\n      (2 - (1 + SSZCanonicalModel.phi / x) * Real.exp (-SSZCanonicalModel.phi / x)) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.strong_positive",
+  "type": "∀ {x : ℝ}, 0 < x → 0 < SSZCanonicalModel.strong x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.weak.eq_1",
+  "type": "∀ (x : ℝ), SSZCanonicalModel.weak x = 1 / (2 * x)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZCanonicalModel.x0._proof_1",
+  "type": "(8 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZCanonicalModel.x1._proof_1",
+  "type": "(10 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZCanonicalModel.xi.eq_1",
+  "type": "∀ (x : ℝ),\n  SSZCanonicalModel.xi x =\n    if x < SSZCanonicalModel.x0 then SSZCanonicalModel.strong x\n    else if SSZCanonicalModel.x1 < x then SSZCanonicalModel.weak x else SSZCanonicalModel.bridge x"
+ }
+]

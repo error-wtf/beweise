@@ -1,0 +1,102 @@
+theorem RHPhaseParity.X_deriv_rep (z : Complex) :
+  Eq (deriv RHPhaseParity.X z)
+    (HMul.hMul (OfNat.ofNat 2)
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (v : Real) => RHPhaseParity.moment (OfNat.ofNat 1) z v))) :=
+  _
+
+theorem RHPhaseParity.k.eq_1 (v : Real) : Eq (RHPhaseParity.k v) (Complex.re (RiemannXiKernel.kernel v)) := _
+
+theorem RHPhaseParity.k_even (v : Real) : Eq (RHPhaseParity.k (Neg.neg v)) (RHPhaseParity.k v) := _
+
+theorem RHPhaseParity.k_pos (v : Real) : LT.lt (OfNat.ofNat 0) (RHPhaseParity.k v) := _
+
+theorem RHPhaseParity.k_real (v : Real) : Eq (Complex.ofReal (RHPhaseParity.k v)) (RiemannXiKernel.kernel v) := _
+
+theorem RHPhaseParity.moment.eq_1 (n : Nat) (z : Complex) (v : Real) :
+  Eq (RHPhaseParity.moment n z v)
+    (HMul.hMul (HPow.hPow (Complex.ofReal v) n)
+      (HMul.hMul (Complex.exp (HMul.hMul z (Complex.ofReal v))) (Complex.ofReal (RHPhaseParity.k v)))) :=
+  _
+
+theorem RHPhaseParity.moment_base (z : Complex) :
+  And (MeasureTheory.Integrable (RHPhaseParity.moment (OfNat.ofNat 0) z) MeasureTheory.MeasureSpace.volume)
+    (Eq (RHPhaseParity.X z)
+      (HMul.hMul (OfNat.ofNat 2)
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (v : Real) => RHPhaseParity.moment (OfNat.ofNat 0) z v)))) :=
+  _
+
+theorem RHPhaseParity.moment_bound (n : Nat) (z : Complex) (v : Real) :
+  forall {y : Complex},
+  Membership.mem (Metric.ball z (OfNat.ofNat 1)) y → LE.le
+    (Norm.norm (RHPhaseParity.moment (HAdd.hAdd n (OfNat.ofNat 1)) y v))
+    (HAdd.hAdd (Norm.norm (RHPhaseParity.moment n (HAdd.hAdd z (OfNat.ofNat 2)) v))
+      (Norm.norm (RHPhaseParity.moment n (HSub.hSub z (OfNat.ofNat 2)) v))) :=
+  _
+
+theorem RHPhaseParity.moment_bound._simp_1_1.{u} :
+  forall {α : Type u}
+    [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.3112555092._hygCtx._hyg.6 : PseudoMetricSpace α] {x y : α}
+    {ε : Real},
+  Eq (Membership.mem (Metric.ball x ε) y) (LT.lt (Dist.dist y x) ε) :=
+  _
+
+theorem RHPhaseParity.moment_diff :
+  forall {n : Nat},
+  (forall (z : Complex), MeasureTheory.Integrable (RHPhaseParity.moment n z) MeasureTheory.MeasureSpace.volume) →
+  (forall (z : Complex),
+  And
+    (MeasureTheory.Integrable (RHPhaseParity.moment (HAdd.hAdd n (OfNat.ofNat 1)) z) MeasureTheory.MeasureSpace.volume)
+    (HasDerivAt
+      (fun (w : Complex) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (v : Real) => RHPhaseParity.moment n w v))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (v : Real) => RHPhaseParity.moment (HAdd.hAdd n (OfNat.ofNat 1)) z v)) z)) :=
+  _
+
+theorem RHPhaseParity.moment_int (n : Nat) (z : Complex) :
+  MeasureTheory.Integrable (RHPhaseParity.moment n z) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem RHPhaseParity.moment_norm (n : Nat) (z : Complex) (v : Real) :
+  Eq (Norm.norm (RHPhaseParity.moment n z v))
+    (HMul.hMul (HMul.hMul (HPow.hPow (abs v) n) (Real.exp (HMul.hMul (Complex.re z) v))) (RHPhaseParity.k v)) :=
+  _
+
+theorem RHPhaseParity.moment_rep (n : Nat) (z : Complex) :
+  Eq (iteratedDeriv n RHPhaseParity.X z)
+    (HMul.hMul (OfNat.ofNat 2)
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (v : Real) => RHPhaseParity.moment n z v))) :=
+  _
+
+theorem RHPhaseParity.moment_step (n : Nat) (z : Complex) (v : Real) :
+  HasDerivAt (fun (w : Complex) => RHPhaseParity.moment n w v) (RHPhaseParity.moment (HAdd.hAdd n (OfNat.ofNat 1)) z v)
+    z :=
+  _
+
+theorem RHPhaseParity.shift_bound :
+  forall {y x v : Real},
+  LT.lt (HSub.hSub x (OfNat.ofNat 1)) y → LT.lt y (HAdd.hAdd x (OfNat.ofNat 1)) → LE.le
+    (HMul.hMul (abs v) (Real.exp (HMul.hMul y v)))
+    (HAdd.hAdd (Real.exp (HMul.hMul (HAdd.hAdd x (OfNat.ofNat 2)) v))
+      (Real.exp (HMul.hMul (HSub.hSub x (OfNat.ofNat 2)) v))) :=
+  _
+
+theorem RiemannXiKernel.param.eq_1 (α : Complex) :
+  Eq (RiemannXiKernel.param α) (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HMul.hMul Complex.I α)) :=
+  _
+
+theorem RiemannXiKernel.xiFourier.eq_1 (α : Complex) :
+  Eq (RiemannXiKernel.xiFourier α)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : Real) =>
+      HMul.hMul (Complex.exp (HMul.hMul (HMul.hMul Complex.I α) (Complex.ofReal x))) (RiemannXiKernel.kernel x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

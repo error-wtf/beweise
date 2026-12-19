@@ -1,0 +1,48 @@
+AUDIT_THM a_u0_expansion : ∀ (a2 s1 w : ℝ),
+  1 - 2 * (w + s1 * w ^ 2) + a2 * (w + s1 * w ^ 2) ^ 2 =
+    1 - 2 * w + (a2 - 2 * s1) * w ^ 2 + 2 * a2 * s1 * w ^ 3 + a2 * s1 ^ 2 * w ^ 4
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM k2_first_order : ∀ (b1 s1 s2 w : ℝ),
+  (1 + s1 * (w + s1 * w ^ 2) + s2 * (w + s1 * w ^ 2) ^ 2) ^ 2 * (1 + b1 * w) =
+    1 + (2 * s1 + b1) * w + (3 * s1 ^ 2 + 2 * s2 + 2 * s1 * b1) * w ^ 2 +
+                  (6 * s1 * s2 + 3 * s1 ^ 2 * b1 + 2 * s1 ^ 3 + 2 * s2 * b1) * w ^ 3 +
+                (6 * s1 * b1 * s2 + 8 * s1 ^ 2 * s2 + 2 * s1 ^ 3 * b1 + s1 ^ 4 + s2 ^ 2) * w ^ 4 +
+              (4 * s1 * s2 ^ 2 + 8 * s1 ^ 2 * s2 * b1 + 6 * s1 ^ 3 * s2 + s1 ^ 4 * b1 + s2 ^ 2 * b1) * w ^ 5 +
+            (4 * s1 * b1 * s2 ^ 2 + 6 * s1 ^ 2 * s2 ^ 2 + 2 * s1 ^ 4 * s2 + 6 * s1 ^ 3 * s2 * b1) * w ^ 6 +
+          (6 * s1 ^ 2 * s2 ^ 2 * b1 + 4 * s1 ^ 3 * s2 ^ 2 + 2 * s1 ^ 4 * s2 * b1) * w ^ 7 +
+        (4 * s1 ^ 3 * s2 ^ 2 * b1 + s1 ^ 4 * s2 ^ 2) * w ^ 8 +
+      b1 * s1 ^ 4 * s2 ^ 2 * w ^ 9
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM ppn_from_isotropy : ∀ (a2 b1 b2 s1 s2 : ℝ),
+  b1 + 2 * s1 = 0 → s1 ^ 2 + 2 * s1 * b1 + b2 + 4 * s2 = 0 → 2 * -s1 = b1 ∧ a2 - 2 * s1 = a2 + b1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM p0_beta_chain : (3 + 2) / 2 = 5 / 2
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM p0_gamma_chain : 2 / 2 = 1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM negprobe_flat_map : ∀ (b1 : ℝ), b1 ≠ 0 → b1 + 2 * 0 ≠ 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM p0_isotropy_residual_check : (-1) ^ 2 + 2 * -1 * 2 + 1 + 4 * (1 / 2) = 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM isotropy_solution : ∀ (b1 b2 s1 s2 : ℝ),
+  b1 + 2 * s1 = 0 → s1 ^ 2 + 2 * s1 * b1 + b2 + 4 * s2 = 0 → s1 = -b1 / 2 ∧ s2 = (3 * b1 ^ 2 - 4 * b2) / 16
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM inversion_remainder : ∀ (s1 s2 w : ℝ),
+  (1 + s1 * (w + s1 * w ^ 2) + s2 * (w + s1 * w ^ 2) ^ 2) * w - (w + s1 * w ^ 2) =
+    (s1 ^ 2 + s2) * w ^ 3 + 2 * s1 * s2 * w ^ 4 + s1 ^ 2 * s2 * w ^ 5
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM p0_isotropic_s1 : 2 + 2 * -1 = 0
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM isotropy_diff : ∀ (b1 b2 s1 s2 u : ℝ),
+  (1 + s1 * u + s2 * u ^ 2) ^ 2 * (1 + b1 * u + b2 * u ^ 2) - (1 - s2 * u ^ 2) ^ 2 =
+    (b1 + 2 * s1) * u + (s1 ^ 2 + 2 * s1 * b1 + b2 + 4 * s2) * u ^ 2 +
+            (2 * s1 * s2 + 2 * s1 * b2 + s1 ^ 2 * b1 + 2 * s2 * b1) * u ^ 3 +
+          (2 * s1 * b1 * s2 + s1 ^ 2 * b2 + 2 * s2 * b2) * u ^ 4 +
+        (2 * s1 * b2 * s2 + b1 * s2 ^ 2) * u ^ 5 +
+      b2 * s2 ^ 2 * u ^ 6
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM gamma_coefficient : ∀ (b1 s1 : ℝ), b1 + 2 * s1 = 0 → -2 * s1 = b1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM beta_coefficient : ∀ (a2 b1 s1 : ℝ), b1 + 2 * s1 = 0 → a2 - 2 * s1 = a2 + b1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 13

@@ -1,0 +1,47 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.collar.eq_1",
+  "type": "∀ (u : SSZPaper.Korrektur.Analytic.Space → ℝ) (R : ℝ),\n  SSZ.M1.collar u R = (SSZ.M1.Ring R).indicator fun x => R⁻¹ * ‖u x‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.collar_bound",
+  "type": "∀ {u : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  MeasureTheory.MemLp u 6 MeasureTheory.volume →\n    ∀ {R : ℝ},\n      1 ≤ R →\n        ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.Ring R, u x ^ 6 ≤ 1 →\n          MeasureTheory.eLpNorm (SSZ.M1.collar u R) 2 MeasureTheory.volume ≤ ENNReal.ofReal 132"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.collar_bound._simp_1_3",
+  "type": "∀ (x : ENNReal) (n : ℕ) (z : ℝ), (x ^ n) ^ z = x ^ (↑n * z)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.eventually_in_ball",
+  "type": "∀ (x : SSZPaper.Korrektur.Analytic.Space), ∀ᶠ (n : ℕ) in Filter.atTop, x ∈ SSZ.M1.EuBall 0 (↑n + 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.ring_six_small",
+  "type": "∀ {u : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  MeasureTheory.MemLp u 6 MeasureTheory.volume →\n    ∀ᶠ (n : ℕ) in Filter.atTop, ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.Ring (↑n + 1), u x ^ 6 ≤ 1"
+ }
+]

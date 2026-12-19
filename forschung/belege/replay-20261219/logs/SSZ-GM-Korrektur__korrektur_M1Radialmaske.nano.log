@@ -1,0 +1,153 @@
+theorem SSZ.M1.FlatMask.eq_1 (m : SSZ.M1.Mask) (x : SSZPaper.Korrektur.Analytic.Space) (c : Real) :
+  Eq (SSZ.M1.FlatMask m x c)
+    (And (Eq (SSZ.M1.Mask.a m x) c)
+      (forall (i : Fin (OfNat.ofNat 3)), Eq (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.M1.Mask.mk.congr_simp (a a : SSZPaper.Korrektur.Analytic.Space → Real) (e_a : Eq a a) :
+  forall (smooth : ContDiff Real (WithTop.some Top.top) a)
+    (bounds :
+      (forall (x : SSZPaper.Korrektur.Analytic.Space), And (LE.le (OfNat.ofNat 0) (a x)) (LE.le (a x) (OfNat.ofNat 1))))
+    (support : (forall (i : Fin (OfNat.ofNat 3)), HasCompactSupport (SSZ.M1.partialD a i))),
+  Eq (SSZ.M1.Mask.mk a _ _ _) (SSZ.M1.Mask.mk a _ _ _) :=
+  _
+
+theorem SSZ.M1.complementMask._proof_1 (m : SSZ.M1.Mask) :
+  ContDiff Real (WithTop.some Top.top)
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => HSub.hSub (OfNat.ofNat 1) (SSZ.M1.Mask.a m x)) :=
+  _
+
+theorem SSZ.M1.complementMask._proof_2 (m : SSZ.M1.Mask) (x : SSZPaper.Korrektur.Analytic.Space) :
+  And (LE.le (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 1) (SSZ.M1.Mask.a m x)))
+    (LE.le (HSub.hSub (OfNat.ofNat 1) (SSZ.M1.Mask.a m x)) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.M1.complementMask._proof_3 (m : SSZ.M1.Mask) (i : Fin (OfNat.ofNat 3)) :
+  HasCompactSupport
+    (SSZ.M1.partialD (fun (x : SSZPaper.Korrektur.Analytic.Space) => HSub.hSub (OfNat.ofNat 1) (SSZ.M1.Mask.a m x))
+      i) :=
+  _
+
+theorem SSZ.M1.complementMask.eq_1 (m : SSZ.M1.Mask) :
+  Eq (SSZ.M1.complementMask m)
+    (SSZ.M1.Mask.mk (fun (x : SSZPaper.Korrektur.Analytic.Space) => HSub.hSub (OfNat.ofNat 1) (SSZ.M1.Mask.a m x)) _ _
+      _) :=
+  _
+
+theorem SSZ.M1.flat_complement :
+  forall {m : SSZ.M1.Mask} {x : SSZPaper.Korrektur.Analytic.Space} {c : Real},
+  SSZ.M1.FlatMask m x c → SSZ.M1.FlatMask (SSZ.M1.complementMask m) x (HSub.hSub (OfNat.ofNat 1) c) :=
+  _
+
+theorem SSZ.M1.flat_of_locally_constant :
+  forall {m : SSZ.M1.Mask} {x : SSZPaper.Korrektur.Analytic.Space} {c : Real},
+  Filter.EventuallyEq (nhds x) (SSZ.M1.Mask.a m)
+      (fun (x._@.korrektur.M1Radialmaske.2533745753._hygCtx._hyg.20 : SSZPaper.Korrektur.Analytic.Space) => c) →
+  SSZ.M1.FlatMask m x c :=
+  _
+
+theorem SSZ.M1.partial_complement (m : SSZ.M1.Mask) (i : Fin (OfNat.ofNat 3)) :
+  Eq (SSZ.M1.partialD (fun (x : SSZPaper.Korrektur.Analytic.Space) => HSub.hSub (OfNat.ofNat 1) (SSZ.M1.Mask.a m x)) i)
+    (Neg.neg (SSZ.M1.partialD (SSZ.M1.Mask.a m) i)) :=
+  _
+
+theorem SSZ.M1.radialMask._proof_1 (a : SSZPaper.Korrektur.Analytic.Space) (R : Real) :
+  ContDiff Real (WithTop.some Top.top)
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.radialWindow (HSMul.hSMul (Inv.inv R) (HSub.hSub x a))) :=
+  _
+
+theorem SSZ.M1.radialMask._proof_2 (a : SSZPaper.Korrektur.Analytic.Space) (R : Real)
+  (x._@.korrektur.M1Radialmaske.2686849111._hygCtx._hyg.47 : SSZPaper.Korrektur.Analytic.Space) :
+  And
+    (LE.le (OfNat.ofNat 0)
+      (SSZ.M1.radialWindow
+        (HSMul.hSMul (Inv.inv R) (HSub.hSub x._@.korrektur.M1Radialmaske.2686849111._hygCtx._hyg.47 a))))
+    (LE.le
+      (SSZ.M1.radialWindow
+        (HSMul.hSMul (Inv.inv R) (HSub.hSub x._@.korrektur.M1Radialmaske.2686849111._hygCtx._hyg.47 a)))
+      (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.M1.radialMask._proof_3 (a : SSZPaper.Korrektur.Analytic.Space) (R : Real) (hR : LT.lt (OfNat.ofNat 0) R)
+  (i : Fin (OfNat.ofNat 3)) :
+  HasCompactSupport
+    (SSZ.M1.partialD
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.radialWindow (HSMul.hSMul (Inv.inv R) (HSub.hSub x a)))
+      i) :=
+  _
+
+theorem SSZ.M1.radialMask.congr_simp (a a : SSZPaper.Korrektur.Analytic.Space) (e_a : Eq a a) :
+  forall (R R : Real) (e_R : Eq R R) (hR : LT.lt (OfNat.ofNat 0) R),
+  Eq (SSZ.M1.radialMask a R _) (SSZ.M1.radialMask a R _) :=
+  _
+
+theorem SSZ.M1.radialMask_deriv :
+  forall {C : Real},
+  (forall (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space),
+    LE.le (abs (SSZ.M1.partialD SSZ.M1.radialWindow i x)) C) →
+  (forall (a : SSZPaper.Korrektur.Analytic.Space) {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (i : Fin (OfNat.ofNat 3))
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  LE.le (abs (SSZ.M1.partialD (SSZ.M1.Mask.a (SSZ.M1.radialMask a R _)) i x)) (HDiv.hDiv C R)) :=
+  _
+
+theorem SSZ.M1.radialMask_inside :
+  forall {a x : SSZPaper.Korrektur.Analytic.Space} {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  Membership.mem (SSZ.M1.EuBall a R) x → SSZ.M1.FlatMask (SSZ.M1.radialMask a R _) x (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.M1.radialMask_outside :
+  forall {a x : SSZPaper.Korrektur.Analytic.Space} {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  Not (Membership.mem (SSZ.M1.EuBall a (HMul.hMul (OfNat.ofNat 2) R)) x) → SSZ.M1.FlatMask (SSZ.M1.radialMask a R _) x
+    (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.M1.radialMask_pair :
+  forall {C : Real},
+  (forall (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space),
+    LE.le (abs (SSZ.M1.partialD SSZ.M1.radialWindow i x)) C) →
+  (forall (a : SSZPaper.Korrektur.Analytic.Space) {R : Real} (hR : LT.lt (OfNat.ofNat 0) R),
+  SSZ.M1.MaskPair (SSZ.M1.radialMask a R _) (SSZ.M1.complementMask (SSZ.M1.radialMask a R _))
+    (SDiff.sdiff (SSZ.M1.EuBall a (HMul.hMul (OfNat.ofNat 2) R)) (SSZ.M1.EuBall a R)) (HDiv.hDiv C R)) :=
+  _
+
+theorem SSZ.M1.radialMask_value (a : SSZPaper.Korrektur.Analytic.Space) :
+  forall {R : Real} (hR : LT.lt (OfNat.ofNat 0) R) (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq (SSZ.M1.Mask.a (SSZ.M1.radialMask a R _) x)
+    (Real.smoothTransition
+      (HSub.hSub (OfNat.ofNat 2) (HDiv.hDiv (SSZ.M1.Esq (HSub.hSub x a)) (HPow.hPow R (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.M1.radialMask_value._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem SSZ.M1.radialWindow._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.radialWindow_bound :
+  Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space),
+      LE.le (abs (SSZ.M1.partialD SSZ.M1.radialWindow i x)) C)) :=
+  _
+
+theorem SSZ.M1.radialWindow_compact : HasCompactSupport SSZ.M1.radialWindow := _
+
+theorem SSZ.M1.radialWindow_compact._simp_1_1.{u} :
+  forall {α : Type u}
+    [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.1390266476._hygCtx._hyg.6 : PseudoMetricSpace α] {x y : α}
+    {ε : Real},
+  Eq (Membership.mem (Metric.closedBall x ε) y) (LE.le (Dist.dist y x) ε) :=
+  _
+
+theorem SSZ.M1.radialWindow_smooth : ContDiff Real (WithTop.some Top.top) SSZ.M1.radialWindow := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

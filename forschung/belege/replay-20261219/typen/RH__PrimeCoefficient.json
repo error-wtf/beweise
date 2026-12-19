@@ -1,0 +1,85 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "PrimeCoefficient.coeff.eq_1",
+  "type": "∀ (d r s : ℕ),\n  PrimeCoefficient.coeff d r s =\n    if r.Coprime s ∧ d.Coprime r ∧ d.Coprime s then ArithmeticFunction.moebius r * ArithmeticFunction.moebius s else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "PrimeCoefficient.deletePrime",
+  "type": "∀ {p d : ℕ},\n  Nat.Prime p →\n    ¬p ∣ d →\n      ∀ (r s : ℕ),\n        PrimeCoefficient.coeff d r s =\n          (PrimeCoefficient.coeff (d * p) r s - if p ∣ r then PrimeCoefficient.coeff (d * p) (r / p) s else 0) -\n            if p ∣ s then PrimeCoefficient.coeff (d * p) r (s / p) else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "PrimeCoefficient.deletePrime._simp_1_2",
+  "type": "∀ {m n k : ℕ}, (m * n).Coprime k = (m.Coprime k ∧ n.Coprime k)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "PrimeCoefficient.gcdCoefficient",
+  "type": "∀ {a b : ℕ},\n  0 < a →\n    ArithmeticFunction.moebius a * ArithmeticFunction.moebius b =\n      ArithmeticFunction.moebius (a.gcd b) ^ 2 * PrimeCoefficient.coeff (a.gcd b) (a / a.gcd b) (b / a.gcd b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.PrimeCoefficient.0.PrimeCoefficient.leftTerm",
+  "type": "∀ {p d : ℕ},\n  Nat.Prime p → ¬p ∣ d → ∀ (r s : ℕ), PrimeCoefficient.coeff d (p * r) s = -PrimeCoefficient.coeff (d * p) r s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.PrimeCoefficient.0.PrimeCoefficient.leftTerm._simp_1_2",
+  "type": "∀ {m n k : ℕ}, (m * n).Coprime k = (m.Coprime k ∧ n.Coprime k)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.PrimeCoefficient.0.PrimeCoefficient.leftTerm._simp_1_3",
+  "type": "∀ {k m n : ℕ}, k.Coprime (m * n) = (k.Coprime m ∧ k.Coprime n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.PrimeCoefficient.0.PrimeCoefficient.swap",
+  "type": "∀ (d r s : ℕ), PrimeCoefficient.coeff d r s = PrimeCoefficient.coeff d s r"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.PrimeCoefficient.0.PrimeCoefficient.swap._simp_1_2",
+  "type": "∀ {a b : Prop}, (a ∧ b) = (b ∧ a)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.PrimeCoefficient.0.PrimeCoefficient.swap._simp_1_3",
+  "type": "∀ {a b c : Prop}, ((a ∧ b) ∧ c) = (a ∧ b ∧ c)"
+ }
+]

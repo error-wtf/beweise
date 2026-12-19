@@ -1,0 +1,47 @@
+theorem TraversalRecurrenceScope.conserved_form (a x y : Real) :
+  Eq (TraversalRecurrenceScope.form a (TraversalRecurrenceScope.step a (Prod.mk x y)))
+    (TraversalRecurrenceScope.form a (Prod.mk x y)) :=
+  _
+
+theorem TraversalRecurrenceScope.endpoint_growth (n : Nat) :
+  Eq (Nat.iterate (TraversalRecurrenceScope.step (OfNat.ofNat 1)) n (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 0)))
+    (Prod.mk (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (Nat.cast n)) :=
+  _
+
+theorem TraversalRecurrenceScope.form.eq_1 (a : Real) (p : Prod Real Real) :
+  Eq (TraversalRecurrenceScope.form a p)
+    (HSub.hSub (TraversalRecurrenceScope.sqNorm p)
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) (Prod.fst p)) (Prod.snd p))) :=
+  _
+
+theorem TraversalRecurrenceScope.form_pos :
+  forall {a x y : Real},
+  LT.lt (abs a) (OfNat.ofNat 1) → Ne (Prod.mk x y) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)) → LT.lt (OfNat.ofNat 0)
+    (TraversalRecurrenceScope.form a (Prod.mk x y)) :=
+  _
+
+theorem TraversalRecurrenceScope.sqNorm.eq_1 (p : Prod Real Real) :
+  Eq (TraversalRecurrenceScope.sqNorm p)
+    (HAdd.hAdd (HPow.hPow (Prod.fst p) (OfNat.ofNat 2)) (HPow.hPow (Prod.snd p) (OfNat.ofNat 2))) :=
+  _
+
+theorem TraversalRecurrenceScope.step._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem TraversalRecurrenceScope.step.eq_1 (a : Real) (p : Prod Real Real) :
+  Eq (TraversalRecurrenceScope.step a p)
+    (Prod.mk (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) (Prod.fst p)) (Prod.snd p)) (Prod.fst p)) :=
+  _
+
+theorem TraversalRecurrenceScope.step_is_euclidean_iff (a : Real) :
+  Iff
+    (forall (x y : Real),
+    Eq (TraversalRecurrenceScope.sqNorm (TraversalRecurrenceScope.step a (Prod.mk x y)))
+      (TraversalRecurrenceScope.sqNorm (Prod.mk x y))) (Eq a (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,81 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_continuous",
+  "type": "Continuous fun p => RHPhaseParity.P p.1 p.2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_near_real",
+  "type": "∀ {x : ℝ}, 0 < x → ∀ᶠ (p : ℝ × ℝ) in nhds (x, 0), 0 < RHPhaseParity.P p.1 p.2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.P_real_pos",
+  "type": "∀ {x : ℝ}, 0 < x → 0 < RHPhaseParity.P x 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.X_cosh",
+  "type": "∀ (z : ℂ),\n  MeasureTheory.IntegrableOn (fun v => ↑(RHPhaseParity.thetaWeight v) * Complex.cosh (z * ↑v)) (Set.Ioi 0)\n      MeasureTheory.volume ∧\n    RHPhaseParity.X z = ∫ (v : ℝ) in Set.Ioi 0, ↑(RHPhaseParity.thetaWeight v) * Complex.cosh (z * ↑v)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.X_deriv_real_pos",
+  "type": "∀ {x : ℝ}, 0 < x → 0 < (deriv RHPhaseParity.X ↑x).re"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.X_sinh",
+  "type": "∀ (z : ℂ),\n  MeasureTheory.IntegrableOn (fun v => ↑(RHPhaseParity.thetaWeight v) * ↑v * Complex.sinh (z * ↑v)) (Set.Ioi 0)\n      MeasureTheory.volume ∧\n    deriv RHPhaseParity.X z = ∫ (v : ℝ) in Set.Ioi 0, ↑(RHPhaseParity.thetaWeight v) * ↑v * Complex.sinh (z * ↑v)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.half_line",
+  "type": "∀ (n : ℕ) (z : ℂ),\n  MeasureTheory.IntegrableOn (fun v => 2 * (RHPhaseParity.moment n z v + RHPhaseParity.moment n z (-v))) (Set.Ioi 0)\n      MeasureTheory.volume ∧\n    iteratedDeriv n RHPhaseParity.X z =\n      ∫ (v : ℝ) in Set.Ioi 0, 2 * (RHPhaseParity.moment n z v + RHPhaseParity.moment n z (-v))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHPhaseParity.thetaWeight._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHPhaseParity.thetaWeight_pos",
+  "type": "∀ (v : ℝ), 0 < RHPhaseParity.thetaWeight v"
+ }
+]

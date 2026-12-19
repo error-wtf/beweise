@@ -1,0 +1,79 @@
+theorem Audit.Inputs.mk.inj :
+  forall {verdict : Audit.Verdict} {deps : List Lean.Name} {build : Bool} {refLock actualLock : Audit.Lock}
+    {required : List Nat} {received : Nat → Option Bool} {author : Bool} {verdict : Audit.Verdict}
+    {deps : List Lean.Name} {build : Bool} {refLock actualLock : Audit.Lock} {required : List Nat}
+    {received : Nat → Option Bool} {author : Bool},
+  Eq (Audit.Inputs.mk verdict deps build refLock actualLock required received author)
+      (Audit.Inputs.mk verdict deps build refLock actualLock required received author) →
+  And (Eq verdict verdict)
+    (And (Eq deps deps)
+      (And (Eq build build)
+        (And (Eq refLock refLock)
+          (And (Eq actualLock actualLock)
+            (And (Eq required required) (And (Eq received received) (Eq author author))))))) :=
+  _
+
+theorem Audit.Inputs.mk.injEq (verdict : Audit.Verdict) (deps : List Lean.Name) (build : Bool)
+  (refLock actualLock : Audit.Lock) (required : List Nat) (received : Nat → Option Bool) (author : Bool)
+  (verdict : Audit.Verdict) (deps : List Lean.Name) (build : Bool) (refLock actualLock : Audit.Lock)
+  (required : List Nat) (received : Nat → Option Bool) (author : Bool) :
+  Eq
+    (Eq (Audit.Inputs.mk verdict deps build refLock actualLock required received author)
+      (Audit.Inputs.mk verdict deps build refLock actualLock required received author))
+    (And (Eq verdict verdict)
+      (And (Eq deps deps)
+        (And (Eq build build)
+          (And (Eq refLock refLock)
+            (And (Eq actualLock actualLock)
+              (And (Eq required required) (And (Eq received received) (Eq author author)))))))) :=
+  _
+
+theorem Audit.Inputs.mk.sizeOf_spec (verdict : Audit.Verdict) (deps : List Lean.Name) (build : Bool)
+  (refLock actualLock : Audit.Lock) (required : List Nat) (received : Nat → Option Bool) (author : Bool) :
+  Eq (SizeOf.sizeOf (Audit.Inputs.mk verdict deps build refLock actualLock required received author))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf verdict)) (SizeOf.sizeOf deps))
+              (SizeOf.sizeOf build)) (SizeOf.sizeOf refLock)) (SizeOf.sizeOf actualLock)) (SizeOf.sizeOf required))
+      (SizeOf.sizeOf author)) :=
+  _
+
+theorem Audit.authorize.eq_1 (i : Audit.Inputs) :
+  Eq (Audit.authorize i)
+    (Bool.and
+      (Bool.and
+        (Bool.and
+          (Bool.and (Bool.and (Audit.Inputs.author i) (Audit.replay (Audit.Inputs.verdict i)))
+            (Decidable.decide (Eq (Audit.Verdict.theoremState (Audit.Inputs.verdict i)) Audit.Claim.proved)))
+          (Audit.policy (Audit.Inputs.build i) (Audit.Inputs.deps i)))
+        (Audit.bound (Audit.Inputs.refLock i) (Audit.Inputs.actualLock i))) (Audit.checks i)) :=
+  _
+
+theorem Audit.checks.eq_1 (i : Audit.Inputs) :
+  Eq (Audit.checks i)
+    (Bool.and (Bool.not (List.isEmpty (Audit.Inputs.required i)))
+      (List.all (Audit.Inputs.required i)
+        (fun (n : Nat) => BEq.beq (Audit.Inputs.received i n) (Option.some Bool.true)))) :=
+  _
+
+theorem Audit.empty_never_passes (i : Audit.Inputs) (h : Eq (Audit.Inputs.required i) List.nil) :
+  Eq (Audit.authorize i) Bool.false :=
+  _
+
+theorem Audit.missing_blocks (i : Audit.Inputs) :
+  forall {n : Nat},
+  Membership.mem (Audit.Inputs.required i) n → Eq (Audit.Inputs.received i n) Option.none → Eq (Audit.authorize i)
+    Bool.false :=
+  _
+
+theorem Audit.release_implies_binding :
+  forall {i : Audit.Inputs},
+  Eq (Audit.authorize i) Bool.true → Eq (Audit.Inputs.refLock i) (Audit.Inputs.actualLock i) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

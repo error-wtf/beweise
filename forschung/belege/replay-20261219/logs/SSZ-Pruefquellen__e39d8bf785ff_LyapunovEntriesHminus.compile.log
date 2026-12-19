@@ -1,0 +1,23 @@
+AUDIT_THM Hm22_entry : ∀ (q φ' β P Φ3 T kk kk' q' dJ22 : ℝ),
+  Eq.{1} T (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 φ') (HDiv.hDiv.{0, 0, 0} Φ3 P)) →
+    Eq.{1} dJ22
+        (HSub.hSub.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} q' (HAdd.hAdd.{0, 0, 0} 1 kk)) P)
+            (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} q kk') P))
+          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} q (HAdd.hAdd.{0, 0, 0} 1 kk)) Φ3)
+            (HPow.hPow.{0, 0, 0} P 2))) →
+      Eq.{1} q' (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} φ' β)) q) →
+        Eq.{1} dJ22
+          (HDiv.hDiv.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} q
+              (HAdd.hAdd.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} T (HMul.hMul.{0, 0, 0} 2 β)) (HAdd.hAdd.{0, 0, 0} 1 kk)) kk'))
+            P)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM schur_structure : ∀ (q kk0 : ℂ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I q) kk0)
+      (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I q) kk0)))
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} q kk0) (HMul.hMul.{0, 0, 0} q kk0))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 2

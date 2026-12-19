@@ -1,0 +1,87 @@
+theorem SSZ.D049.factor.eq_1 (x : Real) :
+  Eq (SSZ.D049.factor x)
+    (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) x)))) :=
+  _
+
+theorem SSZ.D049.nearest_rows :
+  And
+    (SSZ.D049.rowBounds (OfNat.ofNat 10) (OfScientific.ofScientific 5409 Bool.true 5)
+      (OfScientific.ofScientific 128143 Bool.true 3))
+    (And
+      (SSZ.D049.rowBounds (OfNat.ofNat 5) (OfScientific.ofScientific 11803 Bool.true 5)
+        (OfScientific.ofScientific 135916 Bool.true 3))
+      (And
+        (SSZ.D049.rowBounds (OfNat.ofNat 3) (OfScientific.ofScientific 22474 Bool.true 5)
+          (OfScientific.ofScientific 148889 Bool.true 3))
+        (And
+          (SSZ.D049.rowBounds (OfNat.ofNat 2) (OfScientific.ofScientific 41421 Bool.true 5)
+            (OfScientific.ofScientific 171922 Bool.true 3))
+          (And
+            (SSZ.D049.rowBounds (OfScientific.ofScientific 15 Bool.true 1) (OfScientific.ofScientific 73205 Bool.true 5)
+              (OfScientific.ofScientific 210560 Bool.true 3))
+            (And
+              (SSZ.D049.rowBounds (OfScientific.ofScientific 12 Bool.true 1)
+                (OfScientific.ofScientific 144949 Bool.true 5) (OfScientific.ofScientific 297777 Bool.true 3))
+              (SSZ.D049.rowBounds (OfScientific.ofScientific 11 Bool.true 1)
+                (OfScientific.ofScientific 231662 Bool.true 5) (OfScientific.ofScientific 403192 Bool.true 3))))))) :=
+  _
+
+theorem SSZ.D049.printed_z_discrepancies :
+  And
+    (LT.lt (OfScientific.ofScientific 5 Bool.true 6)
+      (HSub.hSub (OfScientific.ofScientific 22475 Bool.true 5)
+        (HSub.hSub (SSZ.D049.factor (OfNat.ofNat 3)) (OfNat.ofNat 1))))
+    (LT.lt (OfScientific.ofScientific 5 Bool.true 6)
+      (HSub.hSub (OfScientific.ofScientific 231663 Bool.true 5)
+        (HSub.hSub (SSZ.D049.factor (OfScientific.ofScientific 11 Bool.true 1)) (OfNat.ofNat 1)))) :=
+  _
+
+theorem SSZ.D049.rowBounds.eq_1 (x z nm : Real) :
+  Eq (SSZ.D049.rowBounds x z nm)
+    (And
+      (LT.lt (abs (HSub.hSub (HSub.hSub (SSZ.D049.factor x) (OfNat.ofNat 1)) z))
+        (OfScientific.ofScientific 5 Bool.true 6))
+      (LT.lt (abs (HSub.hSub (HMul.hMul (OfScientific.ofScientific 121567 Bool.true 3) (SSZ.D049.factor x)) nm))
+        (OfScientific.ofScientific 5 Bool.true 4))) :=
+  _
+
+theorem SSZ.D049.rowBounds_of_sq :
+  forall {x z w : Real},
+  LT.lt (OfNat.ofNat 1) x → LE.le (OfNat.ofNat 0) z → LT.lt (OfNat.ofNat 1) w → LT.lt
+      (HPow.hPow (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) z) (OfScientific.ofScientific 5 Bool.true 6)) (OfNat.ofNat 2))
+      (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) x))) →
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) x)))
+      (HPow.hPow (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) z) (OfScientific.ofScientific 5 Bool.true 6))
+        (OfNat.ofNat 2)) →
+  LT.lt
+      (HPow.hPow
+        (HDiv.hDiv (HSub.hSub w (OfScientific.ofScientific 5 Bool.true 4))
+          (OfScientific.ofScientific 121567 Bool.true 3)) (OfNat.ofNat 2))
+      (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) x))) →
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) x)))
+      (HPow.hPow
+        (HDiv.hDiv (HAdd.hAdd w (OfScientific.ofScientific 5 Bool.true 4))
+          (OfScientific.ofScientific 121567 Bool.true 3)) (OfNat.ofNat 2)) →
+  SSZ.D049.rowBounds x z w :=
+  _
+
+theorem SSZ.D049.text_wavelengths :
+  And
+    (LT.lt
+      (abs
+        (HSub.hSub (HMul.hMul (OfScientific.ofScientific 121567 Bool.true 3) (SSZ.D049.factor (OfNat.ofNat 2)))
+          (OfNat.ofNat 172))) (OfScientific.ofScientific 5 Bool.true 1))
+    (LT.lt
+      (abs
+        (HSub.hSub
+          (HMul.hMul (OfScientific.ofScientific 121567 Bool.true 3)
+            (SSZ.D049.factor (OfScientific.ofScientific 11 Bool.true 1))) (OfNat.ofNat 403)))
+      (OfScientific.ofScientific 5 Bool.true 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

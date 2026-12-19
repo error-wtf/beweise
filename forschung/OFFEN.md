@@ -1,13 +1,13 @@
 # Offene Verpflichtungen – was verifiziert ist und was nicht
 
-Stand 13. Dezember 2026 (vierundzwanzigster strikter Replay). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
+Stand 19. Dezember 2026 (Gesamtlauf vom 19.12.2026; die Absätze zu M1 stammen vom 13.12.2026). Diese Seite trennt die maschinell verifizierten mathematischen Teilresultate von dem, was
 offen bleibt. Sie ändert kein Prüfurteil; sie bündelt es. Maßgeblich sind [Prüfstand](PRUEFSTAND.md) und
 [Satzregister](SATZREGISTER.md).
 
 ## Verifiziert
 
 Jeder Satz in [SATZINDEX.json](SATZINDEX.json) und [SATZREGISTER.md](SATZREGISTER.md) ist mit seinem elaborierten Typ
-und seiner Axiombasis festgehalten: 4556 Theoreme in 340 Modulen, 4365 öffentliche zusätzlich mit Nanoda
+und seiner Axiombasis festgehalten: 6843 Theoreme in 433 Modulen, 6843 zusätzlich mit Nanoda
 nachgerechnet, nur `propext`, `Classical.choice`, `Quot.sound`, kein `sorry`, keine deklarierten Axiome. Das gilt
 für die Aussagen *unter ihren Voraussetzungen*. Welche Voraussetzungen das sind, steht im jeweiligen Typ. Seit dem zweiten Lauf
 vom 10. Dezember 2026 gehören die eigenen Quellsätze dazu (RH-Replay, Portal V2, verwandte Beweise); was davon nicht gedeckt ist,
@@ -41,6 +41,11 @@ Die [direkte Abschätzung](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERL
 | Volle Faltung μ∗μ | [MuMuCoefficients.lean](riemann/prim-inversion/MuMuCoefficients.lean) | Träger und Werte sind für kubikfreie n bewiesen; Potenzschranke und Gleichwertigkeit mit der vollen Faltung sind durch die Boxmessungen nicht belegt. |
 | Herleitung von Gitterweite, Metrikfunktionen, Uhrenauswahl | [Traversal-Uhr](ssz/traversal-uhr/README.md) | Die Sätze gelten innerhalb der jeweiligen Modellannahmen; aus SSZ-Postulaten ist nichts davon hergeleitet. Kein Existenz- oder Stabilitätsnachweis eines frei reisenden Solitonenzweigs. |
 | Partielle Differentialgleichungen, Metrik aus Phasen | [Phasenmodelle V16–V24](ssz/phasemodelle/README.md) | Algebraische Vergleichsmodelle; keine Herleitung der Metrik aus den Phasen. |
+| Ergodizität und Mischen der Torusdynamik (`torusMap_ergodic`, `torusMap_mixing`, acht Spezialisierungen) | [OFFEN_CatMapDynamics.lean](ssz/phasemodelle/v25/OFFEN_CatMapDynamics.lean) | Bewusst rotes Tor (10 Aussagen). Der Fourier–Parseval-Beweis ist nicht formalisiert. Die Hypothese der ursprünglichen Fassung (`∀ k ≥ 1, (A^k)ᵀ ≠ 1`) genügt nicht (parabolische Matrix); jetzt gefordert: `((A^k)ᵀ − 1).det ≠ 0`. Eine formale Widerlegung der ursprünglichen Fassung liegt nicht vor. |
+| Geometrische Rekonstruktion: Skaleninvarianz, Grenzwerte π und 2, Fehlerentwicklungen, inverse Euler-Segmentierung | [OFFEN_SegmentationReconstruction.lean](ssz/phasemodelle/v25/OFFEN_SegmentationReconstruction.lean) | Bewusst rotes Tor (22 Aussagen), nicht bewiesen. Bewiesen ist allein die Bogen-Sehnen-Formel `arcChord_eq`. |
+| Analytische Schranken zur Segmentierung von π (drei Modelle von `π_eff`, Cutoff-Aussagen, exponentieller Grenzwert) | [SpiralScalingBounds.lean](ssz/phasemodelle/v25/SpiralScalingBounds.lean) | Bewusst rotes Tor (31 Aussagen), nicht bewiesen. |
+| Metrische Struktur aus Phasen, Trägheit und Uhr: `h^Phase = h^Trägheit = h^Uhr` und Anschluss `h^SSZ → h^PPN` | [Phasenmodell V25](ssz/phasemodelle/v25/README.md) | Bewiesen sind bedingte Rekonstruktionssätze (Metrik bzw. Wirkung vorausgesetzt), `clock_reconstruction` und die Eindeutigkeit der Metrik je Lesart; die Gleichheit der drei Routen und der PPN-Anschluss sind nicht hergeleitet. |
+| Abschätzung der bilinearen Summe im Möbius-Producer-Reduction-Theorem | [riemann/ptatg](riemann/ptatg/README.md) | Nur die exakte Identität ist bewiesen; jede Abschätzung und damit jeder Bezug zur RH bleibt offen. |
 | Eindeutigkeit der Lösung für `p = 3` | [Item 9](mathverify-korrektur/Mathverify/SszItem9Unterbestimmung.lean) | Nur als Skizze im Kommentar (Picard–Lindelöf); nicht formalisiert. |
 | `huir_sorry_test : 1 = 2` | `GoalTest.lean` im Mathverify-Schnappschuss | Bewusste Lücke (Negativkontrolle); ausgenommen, zählt nicht als Beweis. |
 | 71 Lean-Pfade ohne strengen Replay-Beleg (15 bewusst rote Tore oder Ausnahmen, 55 Originale streng geprüfter Korrekturen, 1 bestandener Axiom-Prüfaufbau; 49 davon ohne jeden erfassten Lauf) | [Prüfstatus je Datei](../docs/PRUEFSTATUS.md), [Pfade ohne strengen Beleg](abdeckung/PFADE_OHNE_STRENGEN_BELEG.md) | Historische Fassungen in Hash-Ordnern, Prüf- und Gegenprobedateien unter `eigen/`. Nicht Teil der gezählten Quittung, nicht als geprüft gezählt; ältere Läufe bleiben als Historie sichtbar. |

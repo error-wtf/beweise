@@ -1,0 +1,101 @@
+theorem ReferenceQuantumWalk.coin.eq_1 (θ : Real) :
+  Eq (ReferenceQuantumWalk.coin θ)
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (Complex.ofReal (Real.cos θ))
+          (Matrix.vecCons (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal (Real.sin θ))) Matrix.vecEmpty))
+        (Matrix.vecCons
+          (Matrix.vecCons (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal (Real.sin θ)))
+            (Matrix.vecCons (Complex.ofReal (Real.cos θ)) Matrix.vecEmpty)) Matrix.vecEmpty))) :=
+  _
+
+theorem ReferenceQuantumWalk.coin_two_sided (θ : Real) :
+  And
+    (Eq (HMul.hMul (Matrix.conjTranspose (ReferenceQuantumWalk.coin θ)) (ReferenceQuantumWalk.coin θ))
+      (OfNat.ofNat 1))
+    (Eq (HMul.hMul (ReferenceQuantumWalk.coin θ) (Matrix.conjTranspose (ReferenceQuantumWalk.coin θ)))
+      (OfNat.ofNat 1)) :=
+  _
+
+theorem ReferenceQuantumWalk.density.eq_1 (v : Fin (OfNat.ofNat 2) → Complex) :
+  Eq (ReferenceQuantumWalk.density v)
+    (HAdd.hAdd (DFunLike.coe Complex.normSq (v (OfNat.ofNat 0))) (DFunLike.coe Complex.normSq (v (OfNat.ofNat 1)))) :=
+  _
+
+theorem ReferenceQuantumWalk.density_coin (θ : Real) (v : Fin (OfNat.ofNat 2) → Complex) :
+  Eq (ReferenceQuantumWalk.density (Matrix.mulVec (ReferenceQuantumWalk.coin θ) v)) (ReferenceQuantumWalk.density v) :=
+  _
+
+theorem ReferenceQuantumWalk.locality_on_integers (θ : Int → Real) (ψ : ReferenceQuantumWalk.State Int) (x : Int)
+  (hl : Eq (ψ (HSub.hSub x (OfNat.ofNat 1))) (OfNat.ofNat 0))
+  (hr : Eq (ψ (HAdd.hAdd x (OfNat.ofNat 1))) (OfNat.ofNat 0)) :
+  Eq
+    (ReferenceQuantumWalk.update (fun (z : Int) => HSub.hSub z (OfNat.ofNat 1))
+      (fun (a : Int) => HAdd.hAdd a (OfNat.ofNat 1)) θ ψ x) (OfNat.ofNat 0) :=
+  _
+
+theorem ReferenceQuantumWalk.ntimes_probability.{u_1} :
+  forall {X : Type u_1} [inst._@.ReferenceQuantumWalk.4205277264._hygCtx._hyg.3 : Fintype X] (l r : Equiv X X)
+    (θ : Nat → X → Real) (ψ : ReferenceQuantumWalk.State X) (n : Nat),
+  Eq
+    (ReferenceQuantumWalk.probability
+      (Nat.rec ψ
+        (fun (j : Nat) (v : ReferenceQuantumWalk.State X) =>
+        ReferenceQuantumWalk.update (DFunLike.coe l) (DFunLike.coe r) (θ j) v) n))
+    (ReferenceQuantumWalk.probability ψ) :=
+  _
+
+theorem ReferenceQuantumWalk.onSite.eq_1.{u_1} :
+  forall {X : Type u_1} (θ : X → Real) (ψ : ReferenceQuantumWalk.State X) (x : X),
+  Eq (ReferenceQuantumWalk.onSite θ ψ x) (Matrix.mulVec (ReferenceQuantumWalk.coin (θ x)) (ψ x)) :=
+  _
+
+theorem ReferenceQuantumWalk.probability.eq_1.{u_1} :
+  forall {X : Type u_1} [inst._@.ReferenceQuantumWalk.2669449080._hygCtx._hyg.3 : Fintype X]
+    (ψ : ReferenceQuantumWalk.State X),
+  Eq (ReferenceQuantumWalk.probability ψ)
+    (Finset.sum Finset.univ (fun (x : X) => ReferenceQuantumWalk.density (ψ x))) :=
+  _
+
+theorem ReferenceQuantumWalk.probability_update.{u_1} :
+  forall {X : Type u_1} [inst._@.ReferenceQuantumWalk.386421118._hygCtx._hyg.3 : Fintype X] (l r : Equiv X X)
+    (θ : X → Real) (ψ : ReferenceQuantumWalk.State X),
+  Eq (ReferenceQuantumWalk.probability (ReferenceQuantumWalk.update (DFunLike.coe l) (DFunLike.coe r) θ ψ))
+    (ReferenceQuantumWalk.probability ψ) :=
+  _
+
+theorem ReferenceQuantumWalk.transport._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem ReferenceQuantumWalk.transport.eq_1.{u_1} :
+  forall {X : Type u_1} (l : X → X) (r : X → X) (ψ : ReferenceQuantumWalk.State X) (x : X),
+  Eq (ReferenceQuantumWalk.transport l r ψ x)
+    (Matrix.vecCons (ψ (l x) (OfNat.ofNat 0)) (Matrix.vecCons (ψ (r x) (OfNat.ofNat 1)) Matrix.vecEmpty)) :=
+  _
+
+theorem ReferenceQuantumWalk.undo.eq_1.{u_1} :
+  forall {X : Type u_1} (l r : Equiv X X) (θ : X → Real) (ψ : ReferenceQuantumWalk.State X) (x : X),
+  Eq (ReferenceQuantumWalk.undo l r θ ψ x)
+    (Matrix.mulVec (Matrix.conjTranspose (ReferenceQuantumWalk.coin (θ x)))
+      (ReferenceQuantumWalk.transport (DFunLike.coe (Equiv.symm l)) (DFunLike.coe (Equiv.symm r)) ψ x)) :=
+  _
+
+theorem ReferenceQuantumWalk.update.eq_1.{u_1} :
+  forall {X : Type u_1} (l : X → X) (r : X → X) (θ : X → Real) (ψ : ReferenceQuantumWalk.State X),
+  Eq (ReferenceQuantumWalk.update l r θ ψ) (ReferenceQuantumWalk.transport l r (ReferenceQuantumWalk.onSite θ ψ)) :=
+  _
+
+theorem ReferenceQuantumWalk.update_reversible.{u_1} :
+  forall {X : Type u_1} (l r : Equiv X X) (θ : X → Real),
+  And
+    (Function.LeftInverse (ReferenceQuantumWalk.undo l r θ)
+      (ReferenceQuantumWalk.update (DFunLike.coe l) (DFunLike.coe r) θ))
+    (Function.RightInverse (ReferenceQuantumWalk.undo l r θ)
+      (ReferenceQuantumWalk.update (DFunLike.coe l) (DFunLike.coe r) θ)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

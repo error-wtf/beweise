@@ -1,0 +1,56 @@
+theorem SSZ.M1.quartic_ratio_drop (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q P e v : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt Q P → SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q)
+      e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p P) v → LT.lt (HMul.hMul v Q)
+    (HMul.hMul P e) :=
+  _
+
+theorem SSZ.M1.quartic_strict_scaling (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q e t v : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 1) t → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p (HMul.hMul t Q)) v → LT.lt v
+    (HMul.hMul t e) :=
+  _
+
+theorem SSZ.M1.quartic_strict_subadditivity (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q P e f v : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 0) P → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p P) f → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p (HAdd.hAdd Q P)) v →
+  LT.lt v (HAdd.hAdd e f) :=
+  _
+
+theorem SSZ.M1.quartic_subadditivity_all (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q P : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 0) P → Exists
+    (fun (e : Real) =>
+    Exists
+      (fun (f : Real) =>
+      Exists
+        (fun (v : Real) =>
+        And (SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e)
+          (And (SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p P) f)
+            (And (SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p (HAdd.hAdd Q P)) v)
+              (LT.lt v (HAdd.hAdd e f))))))) :=
+  _
+
+theorem SSZ.M1.uniform_scaling_gap (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q e t : Real},
+  LT.lt (OfNat.ofNat 0) Q → (forall (ht : LT.lt (OfNat.ofNat 1) t),
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e → Exists
+    (fun (δ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ)
+      (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LT.lt (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) (HAdd.hAdd e δ) → LE.le δ
+        (SSZ.M1.gap p _ Q u)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

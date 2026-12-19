@@ -1,0 +1,100 @@
+theorem SSZ.M1.logDefect.eq_1 (t x : Real) :
+  Eq (SSZ.M1.logDefect t x)
+    (HSub.hSub (HMul.hMul t (Real.log (HAdd.hAdd (OfNat.ofNat 1) x)))
+      (Real.log (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul t x)))) :=
+  _
+
+theorem SSZ.M1.logDefect_deriv :
+  forall {t x : Real},
+  LT.lt (OfNat.ofNat 1) t → LE.le (OfNat.ofNat 0) x → HasDerivAt (SSZ.M1.logDefect t)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul t (HSub.hSub t (OfNat.ofNat 1))) x)
+      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) x) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul t x)))) x :=
+  _
+
+theorem SSZ.M1.logDefect_pos :
+  forall {t x : Real},
+  LT.lt (OfNat.ofNat 1) t → LT.lt (OfNat.ofNat 0) x → LT.lt (OfNat.ofNat 0) (SSZ.M1.logDefect t x) :=
+  _
+
+theorem SSZ.M1.logGain.eq_1 (x : Real) : Eq (SSZ.M1.logGain x) (HSub.hSub x (Real.log (HAdd.hAdd (OfNat.ofNat 1) x))) :=
+  _
+
+theorem SSZ.M1.logGain_deriv :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → HasDerivAt SSZ.M1.logGain (HDiv.hDiv x (HAdd.hAdd (OfNat.ofNat 1) x)) x :=
+  _
+
+theorem SSZ.M1.logGain_le_defect :
+  forall {t x R : Real},
+  LT.lt (OfNat.ofNat 1) t → LE.le (OfNat.ofNat 0) x → LE.le x R → LE.le
+    (HMul.hMul (HMul.hMul t (HSub.hSub t (OfNat.ofNat 1))) (SSZ.M1.logGain x))
+    (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul t R)) (SSZ.M1.logDefect t x)) :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_10.{u} :
+  forall {α : Type u} [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.3 : AddGroup α]
+    [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.6 : LE α]
+    [inst._@.Mathlib.Algebra.Order.Group.Unbundled.Basic.2821275991._hygCtx._hyg.9 : AddRightMono α] {a b : α},
+  Eq (LE.le (OfNat.ofNat 0) (HSub.hSub a b)) (LE.le b a) :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.logGain_le_defect._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.logGain_ratio :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 1) t → Filter.Tendsto (fun (x : Real) => HDiv.hDiv (SSZ.M1.logGain x) (SSZ.M1.logDefect t x))
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul t (HSub.hSub t (OfNat.ofNat 1))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

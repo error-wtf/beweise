@@ -1,0 +1,200 @@
+theorem CarmenCore.V25.catM4_measurePreserving :
+  MeasureTheory.MeasurePreserving (CarmenCore.V25.torusMap CarmenCore.V25.catM4)
+    (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.V25.catM_transpose_pow_ne_one (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (Matrix.transpose (HPow.hPow CarmenCore.V25.catM k)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.catM_transpose_pow_ne_one._proof_1_1 (k : Nat) (a : Int) (ha : LE.le (OfNat.ofNat 2) a)
+  (e00 : Eq (ite True (OfNat.ofNat 1) (OfNat.ofNat 0)) a) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catMap_measurePreserving :
+  MeasureTheory.MeasurePreserving (CarmenCore.V25.torusMap CarmenCore.V25.catM)
+    (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2))) (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_measurePreserving :
+  MeasureTheory.MeasurePreserving (CarmenCore.V25.torusMap CarmenCore.V25.goldBH)
+    (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_fib_real (x : Fin (OfNat.ofNat 4) → Real) (k : Nat) :
+  Eq
+    (Matrix.mulVec
+      (HPow.hPow (Matrix.map CarmenCore.V25.goldBH (DFunLike.coe (Algebra.algebraMap Int Real)))
+        (HAdd.hAdd k (OfNat.ofNat 1))) x)
+    (HAdd.hAdd
+      (HSMul.hSMul (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 1))))
+        (Matrix.mulVec (Matrix.map CarmenCore.V25.goldBH (DFunLike.coe (Algebra.algebraMap Int Real))) x))
+      (HSMul.hSMul (Nat.cast (Nat.fib k)) x)) :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq_measurePreserving :
+  MeasureTheory.MeasurePreserving (CarmenCore.V25.torusMap (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH))
+    (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.V25.mFourier_torusMap.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamics.790934612._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int)
+    (k : n → Int) (x : UnitAddTorus n),
+  Eq (DFunLike.coe (UnitAddTorus.mFourier k) (CarmenCore.V25.torusMap A x))
+    (DFunLike.coe (UnitAddTorus.mFourier (Matrix.mulVec (Matrix.transpose A) k)) x) :=
+  _
+
+theorem CarmenCore.V25.relative_torus_lyapunov :
+  And
+    (Eq (Real.log (HPow.hPow Real.goldenRatio (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) (Real.log Real.goldenRatio)))
+    (Eq (Real.log (HPow.hPow (Inv.inv Real.goldenRatio) (OfNat.ofNat 2)))
+      (Neg.neg (HMul.hMul (OfNat.ofNat 2) (Real.log Real.goldenRatio)))) :=
+  _
+
+theorem CarmenCore.V25.torusHaar._proof_1 : Fact (LT.lt (OfNat.ofNat 0) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.torusHaar_isAddHaarMeasure.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapDynamics.3737401695._hygCtx._hyg.3 : Fintype n],
+  MeasureTheory.Measure.IsAddHaarMeasure (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.torusHaar_isProbabilityMeasure.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapDynamics.656939775._hygCtx._hyg.3 : Fintype n],
+  MeasureTheory.IsProbabilityMeasure (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.torusMap.eq_1.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamics.3864851938._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int),
+  Eq (CarmenCore.V25.torusMap A) (CarmenCore.V25.intAction A) :=
+  _
+
+theorem CarmenCore.V25.torusMap_add.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamics.238367341._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int)
+    (x y : UnitAddTorus n),
+  Eq (CarmenCore.V25.torusMap A (HAdd.hAdd x y))
+    (HAdd.hAdd (CarmenCore.V25.torusMap A x) (CarmenCore.V25.torusMap A y)) :=
+  _
+
+theorem CarmenCore.V25.torusMap_bijective.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamics.356009334._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapDynamics.356009334._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → Function.Bijective (CarmenCore.V25.torusMap A) :=
+  _
+
+theorem CarmenCore.V25.torusMap_continuous.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamics.2562872680._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int),
+  Continuous (CarmenCore.V25.torusMap A) :=
+  _
+
+theorem CarmenCore.V25.torusMap_measurePreserving.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamics.4131090680._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapDynamics.4131090680._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → MeasureTheory.MeasurePreserving (CarmenCore.V25.torusMap A) (CarmenCore.V25.torusHaar n)
+    (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.torus_iterate_conjugacy (k : Nat) (x : UnitAddTorus (Fin (OfNat.ofNat 4))) :
+  Eq
+    (Nat.iterate (CarmenCore.V25.torusMap (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH)) k
+      (CarmenCore.V25.intAction CarmenCore.V25.conjU x))
+    (CarmenCore.V25.intAction CarmenCore.V25.conjU (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.catM4) k x)) :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Exists
+    (fun (a : Int) =>
+    Exists
+      (fun (b : Int) =>
+      Exists
+        (fun (c : Int) =>
+        Exists
+          (fun (d : Int) =>
+          And (Eq (HPow.hPow CarmenCore.V25.catM k (OfNat.ofNat 0) (OfNat.ofNat 0)) a)
+            (And (Eq (HPow.hPow CarmenCore.V25.catM k (OfNat.ofNat 0) (OfNat.ofNat 1)) b)
+              (And (Eq (HPow.hPow CarmenCore.V25.catM k (OfNat.ofNat 1) (OfNat.ofNat 0)) c)
+                (And (Eq (HPow.hPow CarmenCore.V25.catM k (OfNat.ofNat 1) (OfNat.ofNat 1)) d)
+                  (And (LE.le (OfNat.ofNat 2) a)
+                    (And (LE.le (OfNat.ofNat 1) b) (And (LE.le (OfNat.ofNat 1) c) (LE.le (OfNat.ofNat 1) d))))))))))) :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_1 (k : Nat) (a b c d : Int)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.606 :
+    Not
+      (Eq (HAdd.hAdd (HMul.hMul a (OfNat.ofNat 2)) (HMul.hMul b (OfNat.ofNat 1)))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) a) b))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_2 (k : Nat) (a b c d : Int)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.645 :
+    Not (Eq (HAdd.hAdd (HMul.hMul a (OfNat.ofNat 1)) (HMul.hMul b (OfNat.ofNat 1))) (HAdd.hAdd a b))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_3 (k : Nat) (a b c d : Int)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.684 :
+    Not
+      (Eq (HAdd.hAdd (HMul.hMul c (OfNat.ofNat 2)) (HMul.hMul d (OfNat.ofNat 1)))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) c) d))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_4 (k : Nat) (a b c d : Int)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.723 :
+    Not (Eq (HAdd.hAdd (HMul.hMul c (OfNat.ofNat 1)) (HMul.hMul d (OfNat.ofNat 1))) (HAdd.hAdd c d))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_5 (k : Nat) (a b c d : Int)
+  (ha : LE.le (OfNat.ofNat 2) a) (hb : LE.le (OfNat.ofNat 1) b)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.728 :
+    Not (LE.le (OfNat.ofNat 2) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) a) b))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_6 (k : Nat) (a b c d : Int)
+  (ha : LE.le (OfNat.ofNat 2) a) (hb : LE.le (OfNat.ofNat 1) b)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.733 : Not (LE.le (OfNat.ofNat 1) (HAdd.hAdd a b))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_7 (k : Nat) (a b c d : Int)
+  (hc : LE.le (OfNat.ofNat 1) c) (hd : LE.le (OfNat.ofNat 1) d)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.738 :
+    Not (LE.le (OfNat.ofNat 1) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) c) d))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.catM_pow_entries._proof_1_8 (k : Nat) (a b c d : Int)
+  (hc : LE.le (OfNat.ofNat 1) c) (hd : LE.le (OfNat.ofNat 1) d)
+  (a._@._internal.0.CatMapDynamics.840049826._hygCtx._hyg.743 : Not (LE.le (OfNat.ofNat 1) (HAdd.hAdd c d))) :
+  False :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.fourier_sum_index.{u_1} :
+  forall {d : Type u_1} [inst._@.CatMapDynamics.212525660._hygCtx._hyg.3 : Fintype d] (m : d → Int)
+    (z : UnitAddCircle),
+  Eq (DFunLike.coe (fourier (Finset.sum Finset.univ (fun (a : d) => m a))) z)
+    (Finset.prod Finset.univ (fun (i : d) => DFunLike.coe (fourier (m i)) z)) :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.fourier_sum_smul_coord.{u_1} :
+  forall {d : Type u_1} [inst._@.CatMapDynamics.3647323139._hygCtx._hyg.3 : Fintype d] (m : Int) (c : d → Int)
+    (y : d → UnitAddCircle),
+  Eq (DFunLike.coe (fourier m) (Finset.sum Finset.univ (fun (j : d) => HSMul.hSMul (c j) (y j))))
+    (Finset.prod Finset.univ (fun (j : d) => DFunLike.coe (fourier (HMul.hMul m (c j))) (y j))) :=
+  _
+
+theorem _private.CatMapDynamics.0.CarmenCore.V25.toCircle_sum.{u_1} :
+  forall {d : Type u_1} [inst._@.CatMapDynamics.3494041455._hygCtx._hyg.3 : Fintype d] (w : d → UnitAddCircle),
+  Eq (AddCircle.toCircle (Finset.sum Finset.univ (fun (emptyCollection : d) => w emptyCollection)))
+    (Finset.prod Finset.univ (fun (j : d) => AddCircle.toCircle (w j))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

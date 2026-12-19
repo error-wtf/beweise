@@ -1,0 +1,473 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.C1.smul",
+  "type": "∀ {F : SSZ.D064.Field}, SSZ.D064.C1 F → ∀ (c : ℝ), SSZ.D064.C1 (c • F)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D064.C2._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.C2.toC1",
+  "type": "∀ {F : SSZ.D064.Field}, SSZ.D064.C2 F → SSZ.D064.C1 F"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P.eq_1",
+  "type": "∀ (i : Fin 4) (f : SSZ.D064.Scalar) (x : SSZ.D064.Point), SSZ.D064.P i f x = (fderiv ℝ f x) (Pi.single i 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_add",
+  "type": "∀ (i : Fin 4) {f g : SSZ.D064.Scalar},\n  Differentiable ℝ f → Differentiable ℝ g → SSZ.D064.P i (f + g) = SSZ.D064.P i f + SSZ.D064.P i g"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_comm",
+  "type": "∀ (i j : Fin 4) {f : SSZ.D064.Scalar}, ContDiff ℝ 2 f → SSZ.D064.P i (SSZ.D064.P j f) = SSZ.D064.P j (SSZ.D064.P i f)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_const",
+  "type": "∀ (i : Fin 4) (c : ℝ), (SSZ.D064.P i fun x => c) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_diff",
+  "type": "∀ (i : Fin 4) {f : SSZ.D064.Scalar}, ContDiff ℝ 2 f → Differentiable ℝ (SSZ.D064.P i f)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_mul",
+  "type": "∀ (i : Fin 4) {f g : SSZ.D064.Scalar},\n  Differentiable ℝ f → Differentiable ℝ g → SSZ.D064.P i (f * g) = f * SSZ.D064.P i g + g * SSZ.D064.P i f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_neg",
+  "type": "∀ (i : Fin 4) (f : SSZ.D064.Scalar), SSZ.D064.P i (-f) = -SSZ.D064.P i f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_second",
+  "type": "∀ (i j : Fin 4) {f : SSZ.D064.Scalar},\n  ContDiff ℝ 2 f →\n    ∀ (x : SSZ.D064.Point),\n      SSZ.D064.P i (SSZ.D064.P j f) x = ((fderiv ℝ (fderiv ℝ f) x) (Pi.single i 1)) (Pi.single j 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_smul",
+  "type": "∀ (i : Fin 4) (c : ℝ) {f : SSZ.D064.Scalar}, Differentiable ℝ f → SSZ.D064.P i (c • f) = c • SSZ.D064.P i f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_sub",
+  "type": "∀ (i : Fin 4) {f g : SSZ.D064.Scalar},\n  Differentiable ℝ f → Differentiable ℝ g → SSZ.D064.P i (f - g) = SSZ.D064.P i f - SSZ.D064.P i g"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.P_zero",
+  "type": "∀ (i : Fin 4), SSZ.D064.P i 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.RotSystem.ampere",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field},\n  SSZ.D064.RotSystem c W E B → SSZ.D064.pd 0 E = c • SSZ.D064.curl B + SSZ.D064.cross W E"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.RotSystem.divB",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.divergence B = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.RotSystem.divE",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.divergence E = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.RotSystem.elec",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.C2 E"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.RotSystem.faraday",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field},\n  SSZ.D064.RotSystem c W E B → SSZ.D064.pd 0 B = -c • SSZ.D064.curl E + SSZ.D064.cross W B"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.RotSystem.magn",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.C2 B"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.RotSystem.rot",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.C1 W"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.advect.eq_1",
+  "type": "∀ (w : Fin 3 → ℝ) (F : SSZ.D064.Field),\n  SSZ.D064.advect w F = w 0 • SSZ.D064.pd 1 F + w 1 • SSZ.D064.pd 2 F + w 2 • SSZ.D064.pd 3 F"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.constant_wave",
+  "type": "∀ {c : ℝ} {w : Fin 3 → ℝ} {E B : SSZ.D064.Field},\n  SSZ.D064.RotSystem c (SSZ.D064.uniform w) E B →\n    SSZ.D064.pd 0 (SSZ.D064.pd 0 E) - c ^ 2 • SSZ.D064.lap E =\n      SSZ.D064.cross (SSZ.D064.uniform w) (SSZ.D064.pd 0 E) - c • SSZ.D064.advect w B"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.cross.eq_1",
+  "type": "∀ (F G : SSZ.D064.Field), SSZ.D064.cross F G = ![F 1 * G 2 - F 2 * G 1, F 2 * G 0 - F 0 * G 2, F 0 * G 1 - F 1 * G 0]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.cross_C1",
+  "type": "∀ {F G : SSZ.D064.Field}, SSZ.D064.C1 F → SSZ.D064.C1 G → SSZ.D064.C1 (SSZ.D064.cross F G)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D064.curl._proof_1",
+  "type": "NeZero (3 + 1)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D064.curl._proof_2",
+  "type": "NeZero (2 + 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.curl.eq_1",
+  "type": "∀ (F : SSZ.D064.Field),\n  SSZ.D064.curl F =\n    ![SSZ.D064.P 2 (F 2) - SSZ.D064.P 3 (F 1), SSZ.D064.P 3 (F 0) - SSZ.D064.P 1 (F 2),\n      SSZ.D064.P 1 (F 1) - SSZ.D064.P 2 (F 0)]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.curl_C1",
+  "type": "∀ {F : SSZ.D064.Field}, SSZ.D064.C2 F → SSZ.D064.C1 (SSZ.D064.curl F)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.curl_add",
+  "type": "∀ {F G : SSZ.D064.Field}, SSZ.D064.C1 F → SSZ.D064.C1 G → SSZ.D064.curl (F + G) = SSZ.D064.curl F + SSZ.D064.curl G"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.curl_curl",
+  "type": "∀ {F : SSZ.D064.Field},\n  SSZ.D064.C2 F → SSZ.D064.curl (SSZ.D064.curl F) = SSZ.D064.grad (SSZ.D064.divergence F) - SSZ.D064.lap F"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.curl_curl_zero",
+  "type": "∀ {F : SSZ.D064.Field}, SSZ.D064.C2 F → SSZ.D064.divergence F = 0 → SSZ.D064.curl (SSZ.D064.curl F) = -SSZ.D064.lap F"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.curl_smul",
+  "type": "∀ (c : ℝ) {F : SSZ.D064.Field}, SSZ.D064.C1 F → SSZ.D064.curl (c • F) = c • SSZ.D064.curl F"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.curl_uniform_cross",
+  "type": "∀ {F : SSZ.D064.Field},\n  SSZ.D064.C1 F →\n    ∀ (w : Fin 3 → ℝ),\n      SSZ.D064.curl (SSZ.D064.cross (SSZ.D064.uniform w) F) =\n        (fun i => w i • SSZ.D064.divergence F) - SSZ.D064.advect w F"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.divergence.eq_1",
+  "type": "∀ (F : SSZ.D064.Field), SSZ.D064.divergence F = SSZ.D064.P 1 (F 0) + SSZ.D064.P 2 (F 1) + SSZ.D064.P 3 (F 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.divergence_cross",
+  "type": "∀ {F G : SSZ.D064.Field},\n  SSZ.D064.C1 F →\n    SSZ.D064.C1 G →\n      SSZ.D064.divergence (SSZ.D064.cross F G) = SSZ.D064.dot G (SSZ.D064.curl F) - SSZ.D064.dot F (SSZ.D064.curl G)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.divergence_curl",
+  "type": "∀ {F : SSZ.D064.Field}, SSZ.D064.C2 F → SSZ.D064.divergence (SSZ.D064.curl F) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.divergence_pd",
+  "type": "∀ {F : SSZ.D064.Field},\n  SSZ.D064.C2 F → ∀ (i : Fin 4), SSZ.D064.P i (SSZ.D064.divergence F) = SSZ.D064.divergence (SSZ.D064.pd i F)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.divergence_source",
+  "type": "∀ {F G W : SSZ.D064.Field} {c : ℝ},\n  SSZ.D064.C2 F →\n    SSZ.D064.C2 G →\n      SSZ.D064.C1 W →\n        SSZ.D064.divergence F = 0 →\n          SSZ.D064.pd 0 F = c • SSZ.D064.curl G + SSZ.D064.cross W F →\n            SSZ.D064.dot F (SSZ.D064.curl W) = SSZ.D064.dot W (SSZ.D064.curl F)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.divergence_source._abel_1_1",
+  "type": "∀ {F G W : SSZ.D064.Field} {c : ℝ},\n  c • SSZ.D064.P 1 (SSZ.D064.curl G 0) + SSZ.D064.P 1 (SSZ.D064.cross W F 0) +\n        (c • SSZ.D064.P 2 (SSZ.D064.curl G 1) + SSZ.D064.P 2 (SSZ.D064.cross W F 1)) +\n      (c • SSZ.D064.P 3 (SSZ.D064.curl G 2) + SSZ.D064.P 3 (SSZ.D064.cross W F 2)) =\n    c • SSZ.D064.P 1 (SSZ.D064.curl G 0) + c • SSZ.D064.P 2 (SSZ.D064.curl G 1) + c • SSZ.D064.P 3 (SSZ.D064.curl G 2) +\n      (SSZ.D064.P 1 (SSZ.D064.cross W F 0) + SSZ.D064.P 2 (SSZ.D064.cross W F 1) + SSZ.D064.P 3 (SSZ.D064.cross W F 2))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.dot.eq_1",
+  "type": "∀ (F G : SSZ.D064.Field), SSZ.D064.dot F G = F 0 * G 0 + F 1 * G 1 + F 2 * G 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.energy_flux",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field},\n  SSZ.D064.RotSystem c W E B →\n    SSZ.D064.P 0 (SSZ.D064.dot E E + SSZ.D064.dot B B) = (-2 * c) • SSZ.D064.divergence (SSZ.D064.cross E B)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.grad.eq_1",
+  "type": "∀ (f : SSZ.D064.Scalar), SSZ.D064.grad f = ![SSZ.D064.P 1 f, SSZ.D064.P 2 f, SSZ.D064.P 3 f]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.lap.eq_1",
+  "type": "∀ (F : SSZ.D064.Field),\n  SSZ.D064.lap F = SSZ.D064.pd 1 (SSZ.D064.pd 1 F) + SSZ.D064.pd 2 (SSZ.D064.pd 2 F) + SSZ.D064.pd 3 (SSZ.D064.pd 3 F)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.magnetic_wave",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field},\n  SSZ.D064.RotSystem c W E B →\n    SSZ.D064.pd 0 (SSZ.D064.pd 0 B) - c ^ 2 • SSZ.D064.lap B =\n      -c • SSZ.D064.curl (SSZ.D064.cross W E) + SSZ.D064.cross (SSZ.D064.pd 0 W) B + SSZ.D064.cross W (SSZ.D064.pd 0 B)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.pd.eq_1",
+  "type": "∀ (i : Fin 4) (F : SSZ.D064.Field) (j : Fin 3), SSZ.D064.pd i F j = SSZ.D064.P i (F j)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.pd_add",
+  "type": "∀ (i : Fin 4) {F G : SSZ.D064.Field},\n  SSZ.D064.C1 F → SSZ.D064.C1 G → SSZ.D064.pd i (F + G) = SSZ.D064.pd i F + SSZ.D064.pd i G"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.pd_cross",
+  "type": "∀ (i : Fin 4) {F G : SSZ.D064.Field},\n  SSZ.D064.C1 F →\n    SSZ.D064.C1 G →\n      SSZ.D064.pd i (SSZ.D064.cross F G) = SSZ.D064.cross (SSZ.D064.pd i F) G + SSZ.D064.cross F (SSZ.D064.pd i G)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.pd_curl",
+  "type": "∀ (i : Fin 4) {F : SSZ.D064.Field}, SSZ.D064.C2 F → SSZ.D064.pd i (SSZ.D064.curl F) = SSZ.D064.curl (SSZ.D064.pd i F)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.pd_smul",
+  "type": "∀ (i : Fin 4) (c : ℝ) {F : SSZ.D064.Field}, SSZ.D064.C1 F → SSZ.D064.pd i (c • F) = c • SSZ.D064.pd i F"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.rotation_constraints",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field},\n  SSZ.D064.RotSystem c W E B →\n    SSZ.D064.dot E (SSZ.D064.curl W) = SSZ.D064.dot W (SSZ.D064.curl E) ∧\n      SSZ.D064.dot B (SSZ.D064.curl W) = SSZ.D064.dot W (SSZ.D064.curl B)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.time_norm",
+  "type": "∀ {F : SSZ.D064.Field}, SSZ.D064.C1 F → SSZ.D064.P 0 (SSZ.D064.dot F F) = 2 * SSZ.D064.dot F (SSZ.D064.pd 0 F)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D064.wave",
+  "type": "∀ {c : ℝ} {W E B : SSZ.D064.Field},\n  SSZ.D064.RotSystem c W E B →\n    SSZ.D064.pd 0 (SSZ.D064.pd 0 E) - c ^ 2 • SSZ.D064.lap E =\n      c • SSZ.D064.curl (SSZ.D064.cross W B) + SSZ.D064.cross (SSZ.D064.pd 0 W) E + SSZ.D064.cross W (SSZ.D064.pd 0 E)"
+ }
+]

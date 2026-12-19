@@ -1,6 +1,6 @@
 # Abdeckung der Manuskriptaussagen durch formale Beweise
 
-Erzeugt von `tools/check_coverage.py`; Replay-Beleg `belege/replay-20261211` (5833 Theoreme in 409 Modulen).
+Erzeugt von `tools/check_coverage.py`; Replay-Beleg `belege/replay-20261219` (6843 Theoreme in 433 Modulen).
 
 Jede Aussage (Claim) eines Manuskripts hat eine feste Nummer, ein wörtliches Zitat mit Fundstelle, einen mathematischen Status, einen Abdeckungsgrad und – soweit Lean-Sätze genannt sind – den aus dem Replay-Beleg belegten Verifikationsstatus. Die Verifikation ist nie die Behauptung eines Auditors: Jede genannte Lean-Konstante muss im elaborierten Typprotokoll des strikten Replays stehen. Automatisch erzeugte Hilfssätze (1815 in den geprüften Einheiten) sind Beweisbestandteile ohne Manuskriptgegenstand und werden nicht gezählt.
 

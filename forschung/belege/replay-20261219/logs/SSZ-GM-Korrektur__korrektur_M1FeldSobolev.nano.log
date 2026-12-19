@@ -1,0 +1,54 @@
+theorem SSZ.M1.collar_grad (R : Real) (hr : LT.lt (OfNat.ofNat 0) R) (u : SSZPaper.Korrektur.Analytic.Space → Real)
+  (x : SSZPaper.Korrektur.Analytic.Space) (i : Fin (OfNat.ofNat 3)) :
+  LE.le
+    (HMul.hMul (Norm.norm (u x))
+      (Norm.norm (DFunLike.coe (fderiv Real (SSZ.M1.cut (OfNat.ofNat 0) R) x) (Pi.single i (OfNat.ofNat 1)))))
+    (HMul.hMul (OfNat.ofNat 5) (SSZ.M1.collar u R x)) :=
+  _
+
+theorem SSZ.M1.fieldH_C1 (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : Nat) (R : Real) :
+  ContDiff Real (OfNat.ofNat 1) (SSZ.M1.fieldH f n R) :=
+  _
+
+theorem SSZ.M1.fieldH_L6 (f : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  forall {B : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le (OfNat.ofNat 132) B → (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.grad f i x) (OfNat.ofNat 2))) B) →
+  (forall (n : Nat) (R : Real),
+  LT.lt (OfNat.ofNat 0) R → LE.le
+      (MeasureTheory.eLpNorm (SSZ.M1.collar (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.SegmentProfile.y f)) R)
+        (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) (ENNReal.ofReal (OfNat.ofNat 132)) →
+  LE.le (MeasureTheory.eLpNorm (SSZ.M1.fieldH f n R) (OfNat.ofNat 6) MeasureTheory.MeasureSpace.volume)
+    (SSZ.M1.sobBound B)) :=
+  _
+
+theorem SSZ.M1.fieldH_bound (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : Nat) (R : Real)
+  (hR : LT.lt (OfNat.ofNat 0) R) (x : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le (Norm.norm (fderiv Real (SSZ.M1.fieldH f n R) x))
+    (HMul.hMul (OfNat.ofNat 5)
+      (Finset.sum Finset.univ
+        (fun (i : Fin (OfNat.ofNat 3)) =>
+        HAdd.hAdd (Norm.norm (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.SegmentProfile.grad f i) x))
+          (SSZ.M1.collar (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.SegmentProfile.y f)) R x)))) :=
+  _
+
+theorem SSZ.M1.field_smooth_C1 (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : Nat) :
+  ContDiff Real (OfNat.ofNat 1) (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.SegmentProfile.y f)) :=
+  _
+
+theorem SSZ.M1.field_smooth_grad (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : Nat)
+  (x : SSZPaper.Korrektur.Analytic.Space) (i : Fin (OfNat.ofNat 3)) :
+  Eq
+    (DFunLike.coe (fderiv Real (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.SegmentProfile.y f)) x)
+      (Pi.single i (OfNat.ofNat 1))) (SSZ.M1.smoothAt n (SSZPaper.Korrektur.Analytic.SegmentProfile.grad f i) x) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

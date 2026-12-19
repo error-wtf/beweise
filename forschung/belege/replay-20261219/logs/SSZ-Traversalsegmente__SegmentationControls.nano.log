@@ -1,0 +1,36 @@
+theorem SSZSegmentation.lin.eq_1 (a b t : Real) :
+  Eq (SSZSegmentation.lin a b t) (HAdd.hAdd a (HMul.hMul (HSub.hSub b a) t)) :=
+  _
+
+theorem SegmentationControls.first_moment_strict :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt
+    (intervalIntegral (fun (t : Real) => SSZSegmentation.geo a b t) (OfNat.ofNat 0) (OfNat.ofNat 1)
+      MeasureTheory.MeasureSpace.volume)
+    (intervalIntegral (fun (t : Real) => SSZSegmentation.lin a b t) (OfNat.ofNat 0) (OfNat.ofNat 1)
+      MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SegmentationControls.fixed_integrand_partition :
+  forall {F : Real → Real},
+  Continuous F → (forall (grid : Nat → Real) (n : Nat),
+  Eq
+    (Finset.sum (Finset.range n)
+      (fun (i : Nat) =>
+      intervalIntegral (fun (x : Real) => F x) (grid i) (grid (HAdd.hAdd i (OfNat.ofNat 1)))
+        MeasureTheory.MeasureSpace.volume))
+    (intervalIntegral (fun (x : Real) => F x) (grid (OfNat.ofNat 0)) (grid n) MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem SegmentationControls.geo_lt_lin :
+  forall {a b t : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt (OfNat.ofNat 0) t → LT.lt t (OfNat.ofNat 1) → LT.lt
+    (SSZSegmentation.geo a b t) (SSZSegmentation.lin a b t) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

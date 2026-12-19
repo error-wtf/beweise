@@ -1,0 +1,29 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.coeffCutoff12",
+  "type": "∀ (k : ℕ),\n  MeasureTheory.Integrable (RHResearch.FourierLaguerreEnergy.signal k) MeasureTheory.volume →\n    MeasureTheory.MemLp (RHResearch.FourierLaguerreEnergy.signal k) 2 MeasureTheory.volume →\n      ∀ {tail : ℝ},\n        ∫ (t : ℝ) in (Set.Icc 0 (12 * ↑k))ᶜ, ‖RHResearch.FourierLaguerreEnergy.signal k t‖ ≤ tail →\n          ‖RHResearch.FourierLaguerreEnergy.coeff k 0‖ ≤\n            √(12 * ↑k) * √((∫ (τ : ℝ), ‖RHResearch.FourierLaguerreEnergy.coeff k τ‖ ^ 2) / (2 * Real.pi)) + tail"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.cutoffAtZero",
+  "type": "∀ (f : ℝ → ℂ),\n  MeasureTheory.Integrable f MeasureTheory.volume →\n    MeasureTheory.MemLp f 2 MeasureTheory.volume →\n      ∀ {T tail : ℝ},\n        0 ≤ T →\n          ∫ (t : ℝ) in (Set.Icc 0 T)ᶜ, ‖f t‖ ≤ tail →\n            ‖RHResearch.FourierLaguerreEnergy.radian f 0‖ ≤\n              √T * √((∫ (τ : ℝ), ‖RHResearch.FourierLaguerreEnergy.radian f τ‖ ^ 2) / (2 * Real.pi)) + tail"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.cutoffAtZero._simp_1_1",
+  "type": "∀ (x : ℝ), x ^ (1 / 2) = √x"
+ }
+]
