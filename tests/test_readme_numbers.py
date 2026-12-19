@@ -74,11 +74,17 @@ class ReadmeNumbers(unittest.TestCase):
         # `.red.lean` (eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb). Er bleibt aus der Summe heraus und ist in
         # der README mit Namen genannt.
         tore=[r for r in self.quittung['module'] if r['status']=='OFFEN_ERWARTET_ROT']
-        # Seit dem 19.12.2026 drei weitere Tore der Gruppe SSZ-V25; sie gehoerten nie zu den 105 Dateien vom 10.12.2026.
-        # Nach dem Nachmittagslauf ist SpiralScalingBounds bewiesen (Modul statt Tor) und faellt aus der Liste.
-        # (Neuformalisierung vom 18./19.12.2026). Die README nennt sie mit Namen in Backticks.
-        zusatz=sorted([r['id'].split('/',1)[1] for r in tore if r['id'].endswith('.red') or r['gruppe']=='SSZ-V25'])
-        self.assertEqual(zusatz,['ClosureEvaluatorSoundness.red','OFFEN_CatMapDynamics','OFFEN_SegmentationReconstruction'])
+        # Die beiden letzten V25-Tore aus 0f96326 müssen jetzt als geprüfte Module vorliegen.
+        v25={r['modul']: r for r in self.quittung['module'] if r['gruppe']=='SSZ-V25'}
+        self.assertEqual(len(v25), 26)
+        self.assertEqual({r['status'] for r in v25.values()}, {'STRENG_NANODA'})
+        for name in ('SpiralScalingBounds', 'SegmentationReconstruction2', 'CatMapErgodicity',
+                     'CatMapDynamicsErgodicErratum'):
+            self.assertGreater(v25[name]['theoreme'], 0)
+            self.assertEqual(v25[name]['nanoda'], v25[name]['theoreme'])
+            self.assertIn(name, self.text)
+        zusatz=sorted(r['id'].split('/',1)[1] for r in tore if r['id'].endswith('.red') or r['gruppe']=='SSZ-V25')
+        self.assertEqual(zusatz,['ClosureEvaluatorSoundness.red'])
         for name in zusatz:
             self.assertIn('`'+name+'`',self.text)
         self.assertEqual(self.zahl(r'(\d+) bytegleiche Doppelgaben, (\d+) bestandener Axiom-Prüfaufbau – zusammen mit den (\d+) neuen bewusst roten Toren die (\d+) am 10\.12\.2026 ausgeschlossenen Dateien'),

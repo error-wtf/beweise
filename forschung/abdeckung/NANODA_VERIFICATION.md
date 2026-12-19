@@ -1,8 +1,8 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-19T13:58:42Z, Beleg `belege/replay-20261219`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-19T21:31:21Z, Beleg `belege/replay-20261219`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**7305 Deklarationen: 7305 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 7305 mit Nanoda nachgerechnete und 656 private Sätze.
+**7538 Deklarationen: 7538 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 7538 mit Nanoda nachgerechnete und 709 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
@@ -50,7 +50,7 @@ Stand des strikten Replays: 2026-12-19T13:58:42Z, Beleg `belege/replay-20261219`
 | SSZ-V22 | 13 | 13 | 0 | 0 | 0 |
 | SSZ-V23 | 14 | 14 | 0 | 0 | 0 |
 | SSZ-V24 | 14 | 14 | 0 | 0 | 0 |
-| SSZ-V25 | 995 | 995 | 0 | 0 | 252 |
+| SSZ-V25 | 1228 | 1228 | 0 | 0 | 305 |
 | SSZ-Verwandt | 40 | 40 | 0 | 0 | 2 |
 | Tor-Kontrollen | 1 | 1 | 0 | 0 | 0 |
 

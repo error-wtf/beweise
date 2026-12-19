@@ -22,11 +22,9 @@ sauber getrennt von jeder physikalischen Hypothese:
   Ableitungen von `D²`. Die Übereinstimmung ist eine bedingte Identität: beide Routen setzen dieselbe Metrik
   voraus; keine von ihnen leitet die Metrik aus den Phasen her.
 
-**Nicht bewiesen (offen, separat als OFFEN geführt):** die *Hinlänglichkeit* des Prüfkriteriums – dass nämlich
-jede dreimal stetig differenzierbare Uhrenfunktion mit überall verschwindender dritter Richtungsableitung die
-Uhrenrate einer symmetrischen Metrik ist (mehrdimensionale Taylor-Entwicklung; Aussage `clock_reconstruction` in
-`WORK/skeletons/OFFEN_ClockReconstruction.lean`). Eine frühere Fassung dieses Textes behauptete, Notwendigkeit und
-Hinlänglichkeit seien beide bewiesen; das war falsch.
+* **Hinlänglichkeit.** `clock_reconstruction` im Modul `ClockReconstructionSufficiency` (im Namensraum
+  `CarmenCore.V25.ClockRoute`) liefert zu jeder solchen `C³`-Funktion für `c ≠ 0` eine symmetrische
+  Matrix. `clock_unique` beweist die Eindeutigkeit. Die Lorentz-Signatur folgt daraus allein nicht.
 
 Nicht behauptet: dass die SSZ eine Uhrenfunktion `D²` liefert, die das Kriterium erfüllt. HERMES / ZCode, 18.12.2026.
 -/

@@ -5,6 +5,7 @@ der Ortsangaben, Reihenfolge).
 Die Vergleiche gegen die Ortsordner laufen nur, wo diese vorhanden sind (frischer Klon: übersprungen)."""
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -19,6 +20,56 @@ OHNE_ORT = 'Ortsordner fehlen auf diesem Rechner'
 
 def kopie(wert):
     return json.loads(json.dumps(wert))
+
+
+class NachtragTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name) / 'lean'
+        self.ordner = self.base / 'm1'
+        self.ordner.mkdir(parents=True)
+        self.p = self.ordner / 'A.lean'
+        self.p.write_bytes(b'beispiel')
+        self.soll = {'m1': (1, vv.sha(b'm1/A.lean\0' + vv.sha(b'beispiel').encode() + b'\n'))}
+
+    def pruefen(self):
+        return vv.nachtraege_pruefen(self.base, list(self.base.rglob('*.lean')), self.soll)
+
+    def test_pfad_und_inhalt(self):
+        self.assertEqual(self.pruefen(), {'m1': 1})
+        self.p.write_bytes(b'geaendert')
+        with self.assertRaisesRegex(SystemExit, 'contents differ'):
+            self.pruefen()
+        self.p.write_bytes(b'beispiel')
+        self.p.rename(self.ordner / 'B.lean')
+        with self.assertRaisesRegex(SystemExit, 'paths or contents differ'):
+            self.pruefen()
+
+    def test_zusaetzliche_und_fehlende_datei(self):
+        neu = self.ordner / 'Neu.lean'
+        neu.write_bytes(b'neu')
+        with self.assertRaisesRegex(SystemExit, 'count differs'):
+            self.pruefen()
+        neu.unlink()
+        self.p.unlink()
+        with self.assertRaisesRegex(SystemExit, 'count differs'):
+            self.pruefen()
+
+    def test_fremde_datei_bleibt_im_historischen_abgleich(self):
+        # Auch eine neu angelegte Datei direkt unter lean/ bleibt meldepflichtig.
+        self.p.unlink()
+        self.ordner.rmdir()
+        (self.base / 'Alt.lean').write_bytes(b'alt')
+        (self.base / 'Neu.lean').write_bytes(b'neu')
+        with self.assertRaisesRegex(SystemExit, 'Lean file missing from the repo: lean/Neu.lean'):
+            vv.sammeln(ROOT, self.base.parent, ['lean'], {vv.sha(b'alt'): ['Alt.lean']})
+
+    def test_symlink_ist_keine_kopie(self):
+        self.p.unlink()
+        self.p.symlink_to(self.base / 'fehlt')
+        with self.assertRaisesRegex(SystemExit, 'invalid supplementary file'):
+            self.pruefen()
 
 
 class VerifyVersionsTests(unittest.TestCase):

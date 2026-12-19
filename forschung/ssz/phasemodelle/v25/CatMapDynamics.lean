@@ -1,24 +1,20 @@
 import FivePhaseTorusConjugacy
 
 /-!
-# Torusdynamik (Teil 4): Haar-Maß, Gruppenwirkung, Maßerhaltung, Fourier-Transport; Ergodizität und Mischung offen
+# Torusdynamik auf dem Einheitstorus
 
-Stand 19.12.2026 (Änderungsprotokoll Nr. 15). Dieses Modul enthält die *bewiesenen* Teile der Torusdynamik:
-`torusHaar n` ist ein additives Haar-Maß (Wahrscheinlichkeitsmaß); `torusMap A` ist ein Gruppenhomomorphismus,
-stetig, für einheitliche Determinante bijektiv und maßerhaltend; Charaktere werden durch die Transponierte
-transportiert (`mFourier_torusMap`). Dazu die Maßerhaltung für `catM`, `B_H`, `B_H²` und `M ⊕ M`, die
-Iterierten-Konjugation `(B_H²)ᵏ U = U (M ⊕ M)ᵏ`, die Fibonacci-Potenzen von `B_H` und die Lyapunov-Exponenten.
+Dieses Modul konstruiert das Haar-Wahrscheinlichkeitsmaß `torusHaar` und die ganzzahlige Wirkung `torusMap`.
+Für unimodulares `A` ist die Wirkung stetig, bijektiv und maßerhaltend. `mFourier_torusMap` beschreibt den
+Transport der Charaktere durch die Transponierte. Die Iterierten erfüllen `(B_H²)ᵏ U = U (M ⊕ M)ᵏ`.
+`CatMapDynamicsErratum` widerlegt die vertauschte Richtung.
 
-**Offen und nicht bewiesen** (eigener Tor `OFFEN_CatMapDynamics.lean`): die Ergodizität und das Mischen der
-Torusdynamik (`torusMap_ergodic`, `torusMap_mixing` und die acht Spezialisierungen) – der Fourier–Parseval-Beweis
-ist nicht formalisiert. Drei Aussagen des ursprünglichen Skeletts waren falsch und stehen hier korrigiert
-(`torusMap_ergodic`, `torusMap_mixing`: die Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` genügt nicht, gefordert ist
-`((A ^ k)ᵀ - 1).det ≠ 0`; `torus_iterate_conjugacy`: Kompositionsrichtung; Widerlegung in `CatMapDynamicsErratum`).
-Kontinuierlicher Torus und diskretes Gitter sind zu unterscheiden: auf dem kontinuierlichen Torus gibt es
-keine Wiederkehr nach endlich vielen Schritten (`catMR_pow_ne_one`).
+`CatMapErgodicity` beweist Ergodizität und Mischung für unimodulares `A` unter der Bedingung
+`det((A^k)ᵀ − I) ≠ 0` für jedes `k ≥ 1`. Die schwächere Voraussetzung `(A^k)ᵀ ≠ I` lässt Scherungen zu.
+`CatMapDynamicsErgodicErratum` gibt ein Gegenbeispiel. Die Aussage `catMR_pow_ne_one` betrifft die
+gesamte lineare Abbildung. Einzelne Punkte wie der Ursprung können auch auf dem stetigen Torus periodisch sein.
 
-Agent C5: Grundgerüst und sieben Beweise. Orchestrator: Korrektur der zwei unvollendeten Beweise, acht weitere
-Beweise, Zerlegung in bewiesenen Teil und offenes Tor. HERMES CROSS AGENT AUDIT, 19.12.2026. -/
+HERMES CROSS AGENT AUDIT, 19.12.2026. Grundgerüst und sieben Beweise von C5, Ergänzungen und Korrekturen von ZCode.
+-/
 
 open Matrix Real MeasureTheory Set Filter
 open MeasureTheory.Measure
@@ -230,7 +226,7 @@ theorem catMap_measurePreserving :
     exact isUnit_one
   exact torusMap_measurePreserving catM hd
 
-/-- Der goldene Operator `B_H` auf dem relativen Phasentorus ist maßerhaltend. Ergodizität und Mischen sind offen (`OFFEN_CatMapDynamics`). -/
+/-- Der goldene Operator `B_H` auf dem relativen Phasentorus ist maßerhaltend. Ergodizität und Mischung folgen in `CatMapErgodicity`. -/
 theorem goldBH_measurePreserving :
     MeasurePreserving (torusMap goldBH) (torusHaar (Fin 4)) (torusHaar (Fin 4)) := by
   have hd : IsUnit goldBH.det := by
@@ -239,7 +235,7 @@ theorem goldBH_measurePreserving :
   exact torusMap_measurePreserving goldBH hd
 
 /-- Das Quadrat `B_H²` – konjugiert zu `M ⊕ M`, zwei entkoppelten Cat-Maps – ist ebenfalls maßerhaltend.
-Ergodizität und Mischen sind offen (`OFFEN_CatMapDynamics`). -/
+Ergodizität und Mischung folgen in `CatMapErgodicity`. -/
 theorem goldBH_sq_measurePreserving :
     MeasurePreserving (torusMap (goldBH * goldBH)) (torusHaar (Fin 4)) (torusHaar (Fin 4)) := by
   have hd : IsUnit (goldBH * goldBH).det := by
@@ -247,7 +243,7 @@ theorem goldBH_sq_measurePreserving :
     exact isUnit_one
   exact torusMap_measurePreserving _ hd
 
-/-- `M ⊕ M` auf dem 4-Torus ist maßerhaltend. Ergodizität und Mischen sind offen (`OFFEN_CatMapDynamics`). -/
+/-- `M ⊕ M` auf dem 4-Torus ist maßerhaltend. Ergodizität und Mischung folgen in `CatMapErgodicity`. -/
 theorem catM4_measurePreserving :
     MeasurePreserving (torusMap catM4) (torusHaar (Fin 4)) (torusHaar (Fin 4)) := by
   have hd : IsUnit catM4.det := by

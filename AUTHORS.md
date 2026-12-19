@@ -22,7 +22,7 @@ sind von dieser Angabe nicht erfasst; für sie gilt Absatz 2 oben.
 
 ## Nachtrag 19. Dezember 2026: Phasenmodell V25 und PTATG
 
-Die Module unter `forschung/ssz/phasemodelle/v25/` (25 Dateien) und `forschung/riemann/ptatg/` (3 Dateien) sind am 18. bis
+Die Module unter `forschung/ssz/phasemodelle/v25/` (26 Dateien) und `forschung/riemann/ptatg/` (3 Dateien) sind am 18. bis
 19. Dezember 2026 neu entstanden: Aussagen und Beweise wurden im Cross-Agent-Audit formalisiert – Orchestrierung,
 Skelette und eigene Beweise durch ZCode, Beweisarbeit durch Unteragenten derselben Modellfamilie. Sie fallen nicht unter
 die Angabe vom 10. Dezember 2026 (sie entstand später); eine Angabe der menschlichen Urheber gerade zu diesen Dateien liegt
@@ -32,6 +32,7 @@ Kernel-Check (Lean, leanchecker, Nanoda) im [strengen Replay](forschung/belege/q
 
 Nachtrag 19.12.2026, Nachmittag: `SpiralScalingBounds.lean` (31 Aussagen) und `SpiralScalingBoundsErratum.lean` sind am 19.12.2026 bewiesen worden (ZCode: Orchestrierung und eigene Beweise; ein nicht kompilierender Agentenentwurf war Ausgangspunkt, ohne dass ein Schluss daraus unverändert blieb). Die Vorlage `quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingBounds.lean` ist das am 18.12.2026 eingefrorene Aussagenskelett.
 
+Nachtrag 19.12.2026, eigener konformer Lauf: `SegmentationReconstruction2.lean` (22 Zielaussagen), `CatMapErgodicity.lean` (10 Zielaussagen) und `CatMapDynamicsErgodicErratum.lean` sind am 19.12.2026 bewiesen beziehungsweise formal widerlegend geprüft worden (ZCode: Orchestrierung und eigene Beweise; die Typen und Axiombasen stehen in der neuen Quittung). Die Tordateien bleiben im Git-Verlauf.
 
 - Veröffentlichungsdatum: separate externe Quelle oder datierter Upstream-Commit.
 - Git-Autor und Git-Autorzeit: überlieferte Metadaten des Commit-Objekts, sofern der Blob exakt mit der aufgenommenen Datei übereinstimmt. Labels wie `root` oder `error-wtf` sind keine Personenidentifikation. Eine Dateipfadhistorie beweist nicht den Entstehungstag jedes Satzes.

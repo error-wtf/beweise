@@ -10,15 +10,16 @@ import FivePhaseTorusConjugacyErratum
 (Gegenbeispiel: Lift `(0, 1/8, 0, 0)`, Koordinate `1`: links `1/8`, rechts `0`). Richtig ist die umgekehrte Richtung
 (`torus_iterate_conjugacy` in `CatMapDynamics`).
 
-(2) **Mathematisch widerlegt, formal noch nicht (kein Lean-Satz).** Die ursprünglichen Aussagen `torusMap_ergodic`
-und `torusMap_mixing` hatten nur die Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1`. Sie reicht nicht: Für die parabolische Matrix
-`P = !![1, 1; 0, 1]` ist `P^k = !![1, k; 0, 1] ≠ 1` für alle `k ≥ 1` (Determinante `1`), aber `P` lässt die zweite
-Koordinate jedes Punktes unverändert; die Menge der Punkte mit zweiter Koordinate in `[0, 1/2)` ist invariant und hat
-Haar-Maß `1/2`. Also ist die Wirkung von `P` weder ergodisch noch mischend. Die formalen Widerlegungen dieser beiden
-Aussagen sind *offen*; die korrigierten Aussagen verlangen `((A ^ k)ᵀ - 1).det ≠ 0` für alle `k ≥ 1` und stehen
-ebenfalls offen (Tor `OFFEN_CatMapDynamics`).
+(2) `CatMapDynamicsErgodicErratum` widerlegt die beiden ursprünglichen Sätze über Ergodizität und
+Mischung. Die Scherung `P = !![1, 1; 0, 1]` hat Determinante 1 und keine positive Potenz ist die
+Identität. Trotzdem bleibt die zweite Koordinate fest. Für sie liefert ein Fourier-Charakter mit
+Mittelwert null eine konstante Korrelation von 1 mit seinem konjugierten Charakter.
 
-Änderungsprotokoll Nr. 15. HERMES CROSS AGENT AUDIT, 19.12.2026, ZCode (Orchestrator). -/
+`CatMapErgodicity` beweist die korrigierten Fassungen unter der Bedingung `det((A^k)ᵀ − I) ≠ 0`
+für alle `k ≥ 1` und der bereits vorhandenen Unimodularität von `A`.
+
+HERMES CROSS AGENT AUDIT, 19.12.2026. Änderungsprotokoll Nr. 15, 29 und 31.
+-/
 
 open Matrix Real
 

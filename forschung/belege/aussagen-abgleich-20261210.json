@@ -2178,7 +2178,7 @@
    "repo": "forschung/ssz/phasemodelle/v25/CatMapDynamics.lean",
    "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/CatMapDynamics.lean",
    "sha256_original": "898569627ff8927dda94f33b24745128c3c688249ef63744d34bdfe66c8fd538",
-   "sha256": "a03190c32566ffd0a92a6b27cb1be504bc79779477f5737a62c42e3d37e6f55d",
+   "sha256": "d94ffb74339e23ed4a24a8ec15157a95f0ef68ffe4e3226bba6761a7dac810b4",
    "korrekturarten": [
     "Aussage",
     "Beweis"
@@ -2212,6 +2212,124 @@
      "art": "Aussage",
      "vorlage": "theorem torus_iterate_conjugacy (k : ℕ) (x : UnitAddTorus (Fin 4)) : (torusMap catM4)^[k] (intAction conjU x) = intAction conjU ((torusMap (goldBH * goldBH))^[k] x) := by",
      "fassung": "theorem torus_iterate_conjugacy (k : ℕ) (x : UnitAddTorus (Fin 4)) : (torusMap (goldBH * goldBH))^[k] (intAction conjU x) = intAction conjU ((torusMap catM4)^[k] x) := by"
+    }
+   ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-V25/CatMapErgodicity",
+   "repo": "forschung/ssz/phasemodelle/v25/CatMapErgodicity.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/CatMapDynamics.lean",
+   "sha256_original": "898569627ff8927dda94f33b24745128c3c688249ef63744d34bdfe66c8fd538",
+   "sha256": "78586d70bc34c1efd7327b39745a552505d470055d7cd59e6ba3d065d43ca81b",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 27,
+   "entfernt": [
+    "catM4_measurePreserving",
+    "catM_transpose_pow_ne_one",
+    "catMap_measurePreserving",
+    "goldBH_measurePreserving",
+    "goldBH_pow_fib_real",
+    "goldBH_sq_measurePreserving",
+    "mFourier_torusMap",
+    "relative_torus_lyapunov",
+    "torusHaar",
+    "torusHaar_isAddHaarMeasure",
+    "torusHaar_isProbabilityMeasure",
+    "torusMap",
+    "torusMap_add",
+    "torusMap_bijective",
+    "torusMap_continuous",
+    "torusMap_measurePreserving",
+    "torus_iterate_conjugacy"
+   ],
+   "hinzugefuegt": [
+    "Continuous.memLp_torusHaar",
+    "ContinuousMap.integrable_comp_iterate",
+    "ContinuousMap.integrable_torusHaar",
+    "catM4_hyp",
+    "catM4_pow_sub_one_det_ne_zero",
+    "catM_hyp",
+    "catM_pow_sub_one_int_det_ne_zero",
+    "cmulMap",
+    "compOp",
+    "compOp_coeFn",
+    "compOp_toLp_coeFn",
+    "continuous_comp_iterate",
+    "det_pow_sub_one_conj",
+    "det_transpose_pow_sub_one",
+    "ergodic_of_integral_indicator",
+    "eventually_integral_mFourier_mul",
+    "eventually_transpose_pow_mulVec_ne",
+    "exists_trigPoly_approx",
+    "four_errors_le",
+    "goldBH_det_factor",
+    "goldBH_det_smul_add",
+    "goldBH_hyp",
+    "goldBH_pow_sub_one_det_ne_zero",
+    "goldBH_pow_sub_one_real",
+    "goldBH_sq_hyp",
+    "goldBH_sq_pow",
+    "hyp_of_det",
+    "indicator_const_preimage",
+    "int_cast_real",
+    "integrableLp",
+    "integrable_mul_continuous",
+    "integralMul",
+    "integralMul_add_left",
+    "integralMul_add_right",
+    "integralMul_apply",
+    "integralMul_one",
+    "integral_comp_mul",
+    "integral_comp_mul_cont",
+    "integral_comp_mul_indicator",
+    "integral_cont_indicator",
+    "integral_fourier_ne_zero'",
+    "integral_mFourier",
+    "integral_mFourier_mul",
+    "integral_prod_torusHaar",
+    "integral_subLp",
+    "integral_toLp",
+    "isUnit_catM4_det",
+    "isUnit_catM_det",
+    "isUnit_goldBH_det",
+    "isUnit_goldBH_sq_det",
+    "mFourier_torusMap_iterate",
+    "mixing_trigPoly",
+    "norm_integralMul_le",
+    "norm_integralMul_sub_le",
+    "norm_integral_le",
+    "norm_integral_sub_le",
+    "norm_meanProduct_sub_le",
+    "norm_oneLp_le",
+    "oneLp",
+    "oneLp_coeFn",
+    "pow_conj",
+    "tendsto_integralMul_of_dense",
+    "tendsto_integral_comp_mul",
+    "tendsto_integral_mFourier_mul",
+    "trigPoly",
+    "trigPolyLp",
+    "trigPoly_eq_sum"
+   ],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [
+    {
+     "name": "torusMap_ergodic",
+     "art": "Aussage",
+     "vorlage": "theorem torusMap_ergodic {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → (A ^ k)ᵀ ≠ 1) : Ergodic (torusMap A) (torusHaar n) := by",
+     "fassung": "theorem torusMap_ergodic {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → ((A ^ k)ᵀ - 1).det ≠ 0) : Ergodic (torusMap A) (torusHaar n) := by"
+    },
+    {
+     "name": "torusMap_mixing",
+     "art": "Aussage",
+     "vorlage": "theorem torusMap_mixing {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → (A ^ k)ᵀ ≠ 1) (g h' : UnitAddTorus n → ℂ) (hg : Continuous g) (hh : Continuous h') : Tendsto (fun k : ℕ => ∫ x, g ((torusMap A)^[k] x) * h' x ∂(torusHaar n)) atTop (𝓝 ((∫ x, g x ∂(torusHaar n)) * (∫ x, h' x ∂(torusHaar n)))) := by",
+     "fassung": "theorem torusMap_mixing {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → ((A ^ k)ᵀ - 1).det ≠ 0) (g h' : UnitAddTorus n → ℂ) (hg : Continuous g) (hh : Continuous h') : Tendsto (fun k : ℕ => ∫ x, g ((torusMap A)^[k] x) * h' x ∂(torusHaar n)) atTop (𝓝 ((∫ x, g x ∂(torusHaar n)) * (∫ x, h' x ∂(torusHaar n)))) := by"
     }
    ],
    "bytegleich": false
@@ -2273,61 +2391,11 @@
    "bytegleich": false
   },
   {
-   "modul": "SSZ-V25/OFFEN_CatMapDynamics",
-   "repo": "forschung/ssz/phasemodelle/v25/OFFEN_CatMapDynamics.lean",
-   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/CatMapDynamics.lean",
-   "sha256_original": "898569627ff8927dda94f33b24745128c3c688249ef63744d34bdfe66c8fd538",
-   "sha256": "3bb0fa464e1c03fe408cc13c1a6954171a8384693e2ad597756e071a271ac765",
-   "korrekturarten": [
-    "Aussage"
-   ],
-   "deklarationen": 27,
-   "entfernt": [
-    "catM4_measurePreserving",
-    "catM_transpose_pow_ne_one",
-    "catMap_measurePreserving",
-    "goldBH_measurePreserving",
-    "goldBH_pow_fib_real",
-    "goldBH_sq_measurePreserving",
-    "mFourier_torusMap",
-    "relative_torus_lyapunov",
-    "torusHaar",
-    "torusHaar_isAddHaarMeasure",
-    "torusHaar_isProbabilityMeasure",
-    "torusMap",
-    "torusMap_add",
-    "torusMap_bijective",
-    "torusMap_continuous",
-    "torusMap_measurePreserving",
-    "torus_iterate_conjugacy"
-   ],
-   "hinzugefuegt": [],
-   "beispiele": [
-    0,
-    0
-   ],
-   "abweichungen": [
-    {
-     "name": "torusMap_ergodic",
-     "art": "Aussage",
-     "vorlage": "theorem torusMap_ergodic {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → (A ^ k)ᵀ ≠ 1) : Ergodic (torusMap A) (torusHaar n) := by",
-     "fassung": "theorem torusMap_ergodic {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → ((A ^ k)ᵀ - 1).det ≠ 0) : Ergodic (torusMap A) (torusHaar n) := by"
-    },
-    {
-     "name": "torusMap_mixing",
-     "art": "Aussage",
-     "vorlage": "theorem torusMap_mixing {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → (A ^ k)ᵀ ≠ 1) (g h' : UnitAddTorus n → ℂ) (hg : Continuous g) (hh : Continuous h') : Tendsto (fun k : ℕ => ∫ x, g ((torusMap A)^[k] x) * h' x ∂(torusHaar n)) atTop (𝓝 ((∫ x, g x ∂(torusHaar n)) * (∫ x, h' x ∂(torusHaar n)))) := by",
-     "fassung": "theorem torusMap_mixing {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (h : ∀ k : ℕ, 1 ≤ k → ((A ^ k)ᵀ - 1).det ≠ 0) (g h' : UnitAddTorus n → ℂ) (hg : Continuous g) (hh : Continuous h') : Tendsto (fun k : ℕ => ∫ x, g ((torusMap A)^[k] x) * h' x ∂(torusHaar n)) atTop (𝓝 ((∫ x, g x ∂(torusHaar n)) * (∫ x, h' x ∂(torusHaar n)))) := by"
-    }
-   ],
-   "bytegleich": false
-  },
-  {
    "modul": "SSZ-V25/SegmentationReconstruction",
    "repo": "forschung/ssz/phasemodelle/v25/SegmentationReconstruction.lean",
    "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SegmentationReconstruction.lean",
    "sha256_original": "7562751339bec93f5d6ba7fa8b31a2346664146727163b2bb8aff1b02f2ad512",
-   "sha256": "04bb9b66d679da646af5e0657d0f63408d0636015c2b88a4ec4ec1041cb25c6c",
+   "sha256": "541890be22a5d2951a23a45d9ff70ca1dc594838d512366fd853b45dca345fae",
    "korrekturarten": [
     "Aussage"
    ],
@@ -2369,6 +2437,70 @@
      "fassung": "theorem arcChord_eq (R k : ℝ) (hk : k ≠ 0) (hR : R ≠ 0) : arcChord R k = 2 * Real.sqrt (1 + k ^ 2) / k * Real.tanh (Real.pi * k / 2) := by"
     }
    ],
+   "bytegleich": false
+  },
+  {
+   "modul": "SSZ-V25/SegmentationReconstruction2",
+   "repo": "forschung/ssz/phasemodelle/v25/SegmentationReconstruction2.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SegmentationReconstruction.lean",
+   "sha256_original": "7562751339bec93f5d6ba7fa8b31a2346664146727163b2bb8aff1b02f2ad512",
+   "sha256": "013a5a1de31bf6b2f808a377aa146dcebe8191ceaaa9cf8009418a2804744ed0",
+   "korrekturarten": [
+    "Aussage"
+   ],
+   "deklarationen": 27,
+   "entfernt": [
+    "arcChord",
+    "arcChord_eq",
+    "arcHalf",
+    "chordHalf",
+    "spiral"
+   ],
+   "hinzugefuegt": [
+    "HasDerivAt.add'",
+    "HasDerivAt.mul'",
+    "HasDerivAt.sub'",
+    "arcChord_eq_formula",
+    "arcChord_null",
+    "arcChord_one_anti_Ici",
+    "arcChord_zero",
+    "asym_id_abstract",
+    "contDiff_tanh",
+    "hasDerivAt_T1",
+    "hasDerivAt_T2",
+    "hasDerivAt_T3",
+    "hasDerivAt_T4",
+    "hasDerivAt_cos'",
+    "hasDerivAt_exp_scale",
+    "hasDerivAt_id'",
+    "hasDerivAt_mul_const",
+    "hasDerivAt_pow'",
+    "hasDerivAt_sin'",
+    "hasDerivAt_tanh",
+    "invSeg_err_pos",
+    "invSeg_tendsto_pi_pos",
+    "iterDeriv_tanh_succ",
+    "spiralPi_asym_id",
+    "spiralPi_quad_err",
+    "spiralPi_second_order",
+    "sqrt_expansion",
+    "tanh_d1",
+    "tanh_d2",
+    "tanh_d3",
+    "tanh_d4",
+    "tanh_d5",
+    "taylor_tanh_5",
+    "tendsto_nhds_eq",
+    "tendsto_scale_zero",
+    "tendsto_tanh_scaled",
+    "tendsto_taylor_tanh",
+    "tendsto_zero_mul_continuous"
+   ],
+   "beispiele": [
+    0,
+    0
+   ],
+   "abweichungen": [],
    "bytegleich": false
   },
   {
@@ -2557,13 +2689,13 @@
   }
  ],
  "zahlen": {
-  "dateien": 115,
+  "dateien": 116,
   "bytegleich": 13,
-  "geaendert": 102,
+  "geaendert": 103,
   "nur_beweisintern": 77,
   "mit_abweichung": 19,
   "abweichungen": 39,
-  "entfernt": 50,
-  "hinzugefuegt": 78
+  "entfernt": 55,
+  "hinzugefuegt": 183
  }
 }

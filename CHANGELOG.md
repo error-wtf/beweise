@@ -1,5 +1,13 @@
 # Änderungen am Archiv
 
+## 19.12.2026 (eigener konformer Lauf) – beide V25-Tore aufgelöst; Gesamt-Replay (438 Module)
+
+**Vollständiger strikter eigener Replay vom 19. Dezember 2026** (2026-12-19T18:07:18Z bis 2026-12-19T21:31:21Z). Der [Replay](forschung/belege/quittung.json) umfasst **438 gezählte Module in 41 Gruppen** mit **7191 diagnostizierten Theoremen** und **7191 mit Nanoda nachgerechneten Theoremen** (3833 direkt im Quelltext deklariert, 2292 `#print axioms`-Abfragen, 14 erwartete rote Tore, `fehlgeschlagen: []`, nur Standardaxiome).
+- **`SegmentationReconstruction2` ist bewiesen** (22 Zielaussagen). Das Tor `OFFEN_SegmentationReconstruction` ist aufgelöst.
+- **`CatMapErgodicity` ist bewiesen** (10 Zielaussagen). Das Tor `OFFEN_CatMapDynamics` ist aufgelöst; die korrigierten Aussagen verlangen `det((A^k)ᵀ − I) ≠ 0` für alle `k ≥ 1`.
+- **`CatMapDynamicsErgodicErratum` widerlegt die beiden ursprünglichen Torusbehauptungen in jedem Universum**. In V25 und PTATG sind damit alle neun falsch eingefrorenen Aussagen formal widerlegt.
+- **Repo:** 26 V25-Module, keine V25-Tore, 7 Korrektureinträge, Herkunftsliste 116 Einträge; Versionsgraph, AUTHORS und Zähltests nachgezogen.
+
 ## 19.12.2026 (Nachmittag) – `SpiralScalingBounds` bewiesen, neunte falsche Aussage berichtigt; zweiter Gesamtreplay (435 Module, 6958 Theoreme)
 
 **Vollständiger strikter Replay vom 19. Dezember 2026, zweiter Lauf** (2026-12-19T10:29:27Z bis 2026-12-19T13:58:42Z). Der [Replay](forschung/belege/quittung.json) umfasst **435 gezählte Module in 41 Gruppen** mit **6958 diagnostizierten Theoremen** und **6958 mit Nanoda nachgerechneten Theoremen** (3677 direkt im Quelltext deklarierte Sätze, 2292 `#print axioms`-Abfragen, 16 erwartete rote Tore, `fehlgeschlagen: []`, nur Standardaxiome). Rohbelege: [belege/replay-20261219/](forschung/belege/replay-20261219/) – dasselbe Verzeichnis wie beim Vormittagslauf; dessen Belege bleiben im Git-Verlauf (Commit `1d796a0`).

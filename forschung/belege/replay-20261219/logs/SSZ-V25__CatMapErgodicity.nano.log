@@ -1,0 +1,992 @@
+theorem CarmenCore.V25.Continuous.memLp_torusHaar.{u_1 u_2} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.479372544._hygCtx._hyg.3 : Fintype n] {E : Type u_2}
+    [inst._@.CatMapErgodicity.479372544._hygCtx._hyg.7 : NormedAddCommGroup E] {f : UnitAddTorus n → E},
+  Continuous f → (forall (p : ENNReal),
+  MeasureTheory.MemLp f p (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.ContinuousMap.integrable_comp_iterate.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2950098226._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int) (k : Nat)
+    (p q : ContinuousMap (UnitAddTorus n) Complex),
+  MeasureTheory.Integrable
+    (fun (x : UnitAddTorus n) =>
+    HMul.hMul (DFunLike.coe p (Nat.iterate (CarmenCore.V25.torusMap A) k x)) (DFunLike.coe q x))
+    (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.ContinuousMap.integrable_torusHaar.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3524330824._hygCtx._hyg.3 : Fintype n]
+    (p : ContinuousMap (UnitAddTorus n) Complex),
+  MeasureTheory.Integrable (fun (x : UnitAddTorus n) => DFunLike.coe p x) (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.catM4_ergodic :
+  Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.catM4) (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.V25.catM4_hyp :
+  forall (k : Nat),
+  LE.le (OfNat.ofNat 1) k → Ne
+    (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow CarmenCore.V25.catM4 k)) (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.catM4_mixing (g h : UnitAddTorus (Fin (OfNat.ofNat 4)) → Complex) (hg : Continuous g)
+  (hh : Continuous h) :
+  Filter.Tendsto
+    (fun (k : Nat) =>
+    MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+      (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) =>
+      HMul.hMul (g (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.catM4) k x)) (h x))) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) => g x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) => h x)))) :=
+  _
+
+theorem CarmenCore.V25.catM4_pow_sub_one_det_ne_zero (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (Matrix.det (HSub.hSub (HPow.hPow CarmenCore.V25.catM4 k) (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.catM_hyp :
+  forall (k : Nat),
+  LE.le (OfNat.ofNat 1) k → Ne
+    (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow CarmenCore.V25.catM k)) (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.catM_pow_sub_one_int_det_ne_zero (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (Matrix.det (HSub.hSub (HPow.hPow CarmenCore.V25.catM k) (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.catM_pow_sub_one_int_det_ne_zero._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.CatMapErgodicity.3493667469._hygCtx._hyg.331 :
+    Not (LE.le (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) k))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catMap_ergodic :
+  Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.catM) (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.V25.catMap_mixing (g h : UnitAddTorus (Fin (OfNat.ofNat 2)) → Complex) (hg : Continuous g)
+  (hh : Continuous h) :
+  Filter.Tendsto
+    (fun (k : Nat) =>
+    MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+      (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) =>
+      HMul.hMul (g (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.catM) k x)) (h x))) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) => g x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) => h x)))) :=
+  _
+
+theorem CarmenCore.V25.cmulMap._proof_1 : IsBoundedSMul Complex Complex := _
+
+theorem CarmenCore.V25.cmulMap._proof_2 : IsScalarTower Complex Complex Complex := _
+
+theorem CarmenCore.V25.cmulMap.eq_1 : Eq CarmenCore.V25.cmulMap (ContinuousLinearMap.lsmul Complex Complex) := _
+
+theorem CarmenCore.V25.cmulMap_apply (a b : Complex) :
+  Eq (DFunLike.coe (DFunLike.coe CarmenCore.V25.cmulMap a) b) (HMul.hMul b a) :=
+  _
+
+theorem CarmenCore.V25.compOp._proof_1.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2362548078._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2362548078._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+  MeasureTheory.MeasurePreserving (Nat.iterate (CarmenCore.V25.torusMap A) k) (CarmenCore.V25.torusHaar n)
+    (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.compOp.congr_simp.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2362548078._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2362548078._hygCtx._hyg.6 : DecidableEq n] (A A : Matrix n n Int) (e_A : Eq A A)
+    (hA : IsUnit (Matrix.det A)) (k k : Nat),
+  Eq k k → Eq (CarmenCore.V25.compOp A _ k) (CarmenCore.V25.compOp A _ k) :=
+  _
+
+theorem CarmenCore.V25.compOp.eq_1.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2362548078._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2362548078._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    (hA : IsUnit (Matrix.det A)) (k : Nat),
+  Eq (CarmenCore.V25.compOp A _ k)
+    (MeasureTheory.Lp.compMeasurePreserving (Nat.iterate (CarmenCore.V25.torusMap A) k) _) :=
+  _
+
+theorem CarmenCore.V25.compOp_coeFn.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2075440035._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2075440035._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    (hA : IsUnit (Matrix.det A)) (k : Nat)
+    (u :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Filter.Eventually
+    (fun (x : UnitAddTorus n) =>
+    Eq (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe (CarmenCore.V25.compOp A _ k) u)) x)
+      (MeasureTheory.AEEqFun.cast (Subtype.val u) (Nat.iterate (CarmenCore.V25.torusMap A) k x)))
+    (MeasureTheory.ae (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.compOp_norm.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2989040490._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2989040490._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    (hA : IsUnit (Matrix.det A)) (k : Nat)
+    (u :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq (Norm.norm (DFunLike.coe (CarmenCore.V25.compOp A _ k) u)) (Norm.norm u) :=
+  _
+
+theorem CarmenCore.V25.compOp_toLp_coeFn.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.361094306._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.361094306._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    (hA : IsUnit (Matrix.det A)) (k : Nat) (g : ContinuousMap (UnitAddTorus n) Complex),
+  Filter.Eventually
+    (fun (x : UnitAddTorus n) =>
+    Eq
+      (MeasureTheory.AEEqFun.cast
+        (Subtype.val
+          (DFunLike.coe (CarmenCore.V25.compOp A _ k)
+            (DFunLike.coe (ContinuousMap.toLp (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n) Complex) g))) x)
+      (DFunLike.coe g (Nat.iterate (CarmenCore.V25.torusMap A) k x))) (MeasureTheory.ae (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.continuous_comp_iterate.{u_1 u_2} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1464934437._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int) (k : Nat)
+    {E : Type u_2} [inst._@.CatMapErgodicity.1464934437._hygCtx._hyg.16 : TopologicalSpace E]
+    {f : UnitAddTorus n → E},
+  Continuous f → Continuous (fun (x : UnitAddTorus n) => f (Nat.iterate (CarmenCore.V25.torusMap A) k x)) :=
+  _
+
+theorem CarmenCore.V25.det_pow_sub_one_conj.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2487907270._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2487907270._hygCtx._hyg.6 : DecidableEq n] {U V M N : Matrix n n Int},
+  Eq (HMul.hMul U V) (OfNat.ofNat 1) → Eq (HMul.hMul V U) (OfNat.ofNat 1) → Eq M (HMul.hMul (HMul.hMul U N) V) →
+  (forall (k : Nat),
+  Eq (Matrix.det (HSub.hSub (HPow.hPow M k) (OfNat.ofNat 1)))
+    (Matrix.det (HSub.hSub (HPow.hPow N k) (OfNat.ofNat 1)))) :=
+  _
+
+theorem CarmenCore.V25.det_transpose_pow_sub_one.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1711868327._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.1711868327._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int) (k : Nat),
+  Eq (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+    (Matrix.det (HSub.hSub (HPow.hPow A k) (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.ergodic_of_integral_indicator.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.661185042._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.661185042._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  Ergodic (CarmenCore.V25.torusMap A) (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.ergodic_of_integral_indicator._simp_1_1.{u} :
+  forall {α : Type u} (s : Set α) (x : α), Eq (Membership.mem (Compl.compl s) x) (Not (Membership.mem s x)) :=
+  _
+
+theorem CarmenCore.V25.ergodic_of_integral_indicator._simp_1_2 (p : Prop) : Eq (Not (Not p)) p := _
+
+theorem CarmenCore.V25.eventually_integral_mFourier_mul.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3364053686._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.3364053686._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  (forall (a b : n → Int),
+  Filter.Eventually
+    (fun (k : Nat) =>
+    Eq
+      (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+        (fun (x : UnitAddTorus n) =>
+        HMul.hMul (DFunLike.coe (UnitAddTorus.mFourier a) (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+          (DFunLike.coe (UnitAddTorus.mFourier b) x)))
+      (HMul.hMul
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier a) x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier b) x)))) Filter.atTop) :=
+  _
+
+theorem CarmenCore.V25.eventually_transpose_pow_mulVec_ne.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3417620207._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.3417620207._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  (forall (a b : n → Int),
+  Ne a (OfNat.ofNat 0) → Filter.Eventually
+    (fun (k : Nat) => Ne (Matrix.mulVec (Matrix.transpose (HPow.hPow A k)) a) b) Filter.atTop) :=
+  _
+
+theorem CarmenCore.V25.eventually_transpose_pow_mulVec_ne._proof_1_1 :
+  forall {k l : Nat} (d : Nat),
+  Not (Eq (HAdd.hAdd (HAdd.hAdd k d) (OfNat.ofNat 1)) (HAdd.hAdd k (HAdd.hAdd d (OfNat.ofNat 1)))) → False :=
+  _
+
+theorem CarmenCore.V25.eventually_transpose_pow_mulVec_ne._proof_1_2 :
+  forall {k l : Nat},
+  LT.lt k l → (forall (d : Nat),
+  Eq l (HAdd.hAdd (HAdd.hAdd k d) (OfNat.ofNat 1)) → Not (LE.le (OfNat.ofNat 1) (HAdd.hAdd d (OfNat.ofNat 1))) →
+  False) :=
+  _
+
+theorem CarmenCore.V25.exists_trigPoly_approx.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1794893904._hygCtx._hyg.3 : Fintype n]
+    (u :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)) {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (p : ContinuousMap (UnitAddTorus n) Complex) =>
+    And (Membership.mem (CarmenCore.V25.trigPoly n) p)
+      (LT.lt
+        (Norm.norm
+          (HSub.hSub (DFunLike.coe (ContinuousMap.toLp (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n) Complex) p) u))
+        ε)) :=
+  _
+
+theorem CarmenCore.V25.four_errors_le :
+  forall {a b δ ε : Real},
+  LE.le (OfNat.ofNat 0) δ → LE.le (OfNat.ofNat 0) a → LE.le (OfNat.ofNat 0) b → LE.le δ (OfNat.ofNat 1) →
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) δ) (HAdd.hAdd (HAdd.hAdd a b) (OfNat.ofNat 1))) ε → LE.le
+    (HAdd.hAdd (HAdd.hAdd (HMul.hMul δ b) (HMul.hMul (HAdd.hAdd a δ) δ))
+      (HAdd.hAdd (HMul.hMul δ (HAdd.hAdd b δ)) (HMul.hMul a δ))) ε :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_factor (k : Nat) :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (HPow.hPow (HSub.hSub (Nat.cast (Nat.fib k)) (OfNat.ofNat 1)) (OfNat.ofNat 2))
+        (HMul.hMul (HSub.hSub (Nat.cast (Nat.fib k)) (OfNat.ofNat 1))
+          (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 1))))))
+      (HPow.hPow (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 1)))) (OfNat.ofNat 2)))
+    (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (HAdd.hAdd k (OfNat.ofNat 1))))
+      (Nat.cast (CarmenCore.V25.lucas (HAdd.hAdd k (OfNat.ofNat 1))))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add (F d : Real) (hF : Ne F (OfNat.ofNat 0)) :
+  Eq
+    (Matrix.det
+      (HAdd.hAdd (HSMul.hSMul F (Matrix.map CarmenCore.V25.goldBH (DFunLike.coe (Algebra.algebraMap Int Real))))
+        (HSMul.hSMul d (OfNat.ofNat 1))))
+    (HPow.hPow (HSub.hSub (HAdd.hAdd (HPow.hPow d (OfNat.ofNat 2)) (HMul.hMul d F)) (HPow.hPow F (OfNat.ofNat 2)))
+      (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.goldBH_det_smul_add._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.goldBH_ergodic :
+  Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.goldBH) (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_hyp (k : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 1) k) :
+  Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow CarmenCore.V25.goldBH k)) (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.goldBH_hyp._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.GoldenPhaseCatMap.937368763._hygCtx._hyg.71 :
+    Not (Eq k (HAdd.hAdd (HSub.hSub k (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.goldBH_mixing (g h : UnitAddTorus (Fin (OfNat.ofNat 4)) → Complex) (hg : Continuous g)
+  (hh : Continuous h) :
+  Filter.Tendsto
+    (fun (k : Nat) =>
+    MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+      (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) =>
+      HMul.hMul (g (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.goldBH) k x)) (h x))) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) => g x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) => h x)))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_sub_one_det_ne_zero (k : Nat) :
+  Ne (Matrix.det (HSub.hSub (HPow.hPow CarmenCore.V25.goldBH (HAdd.hAdd k (OfNat.ofNat 1))) (OfNat.ofNat 1)))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_sub_one_det_ne_zero._proof_1_1 (k : Nat) (hk : GT.gt k (OfNat.ofNat 0))
+  (a._@._internal.0.CatMapErgodicity.1665272880._hygCtx._hyg.309 :
+    Not (LE.le (OfNat.ofNat 2) (HAdd.hAdd k (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.goldBH_pow_sub_one_real (k : Nat) :
+  Eq
+    (Matrix.map (HSub.hSub (HPow.hPow CarmenCore.V25.goldBH (HAdd.hAdd k (OfNat.ofNat 1))) (OfNat.ofNat 1))
+      (DFunLike.coe (Algebra.algebraMap Int Real)))
+    (HAdd.hAdd
+      (HSMul.hSMul (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 1))))
+        (Matrix.map CarmenCore.V25.goldBH (DFunLike.coe (Algebra.algebraMap Int Real))))
+      (HSMul.hSMul (HSub.hSub (Nat.cast (Nat.fib k)) (OfNat.ofNat 1)) (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq_ergodic :
+  Ergodic (CarmenCore.V25.torusMap (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH))
+    (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq_hyp (k : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 1) k) :
+  Ne
+    (Matrix.det
+      (HSub.hSub (Matrix.transpose (HPow.hPow (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH) k))
+        (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq_hyp._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.CatMapErgodicity.4069407111._hygCtx._hyg.105 :
+    Not
+      (Eq (HMul.hMul (OfNat.ofNat 2) k)
+        (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq_mixing (g h : UnitAddTorus (Fin (OfNat.ofNat 4)) → Complex) (hg : Continuous g)
+  (hh : Continuous h) :
+  Filter.Tendsto
+    (fun (k : Nat) =>
+    MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+      (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) =>
+      HMul.hMul (g (Nat.iterate (CarmenCore.V25.torusMap (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH)) k x))
+        (h x))) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) => g x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 4)))
+          (fun (x : UnitAddTorus (Fin (OfNat.ofNat 4))) => h x)))) :=
+  _
+
+theorem CarmenCore.V25.goldBH_sq_pow (k : Nat) :
+  Eq (HPow.hPow (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH) k)
+    (HPow.hPow CarmenCore.V25.goldBH (HMul.hMul (OfNat.ofNat 2) k)) :=
+  _
+
+theorem CarmenCore.V25.hyp_of_det.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3941128422._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.3941128422._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (HPow.hPow A k) (OfNat.ofNat 1))) (OfNat.ofNat 0)) →
+  (forall (k : Nat),
+  LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.indicator_const_preimage.{u_1 u_2} :
+  forall {α : Type u_1} {M : Type u_2} [inst._@.CatMapErgodicity.424929193._hygCtx._hyg.4 : Zero M] (s : Set α)
+    (f : α → α) (c : M) (x : α),
+  Eq (Set.indicator s (fun (x._@.Init.Omega.Logic.2170911966._hygCtx._hyg.85 : α) => c) (f x))
+    (Set.indicator (Set.preimage f s) (fun (x._@.Init.Omega.Logic.2170911966._hygCtx._hyg.85 : α) => c) x) :=
+  _
+
+theorem CarmenCore.V25.instFactLtRealOfNat_catMapErgodicity : Fact (LT.lt (OfNat.ofNat 0) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.int_cast_real (m : Int) : Eq (DFunLike.coe (Algebra.algebraMap Int Real) m) (Int.cast m) := _
+
+theorem CarmenCore.V25.integrableLp.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3906169906._hygCtx._hyg.3 : Fintype n]
+    (u :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  MeasureTheory.Integrable (MeasureTheory.AEEqFun.cast (Subtype.val u)) (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.integrable_mul_continuous.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.856616887._hygCtx._hyg.3 : Fintype n]
+    {f g : UnitAddTorus n → Complex},
+  Continuous f → Continuous g → MeasureTheory.Integrable (fun (x : UnitAddTorus n) => HMul.hMul (f x) (g x))
+    (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.integralMul._proof_1 : IsTopologicalAddGroup Complex := _
+
+theorem CarmenCore.V25.integralMul._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.integralMul.eq_1.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.670889048._hygCtx._hyg.3 : Fintype n]
+    (u v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq (CarmenCore.V25.integralMul u v)
+    (MeasureTheory.L1.integral (ContinuousLinearMap.holder (OfNat.ofNat 1) CarmenCore.V25.cmulMap v u)) :=
+  _
+
+theorem CarmenCore.V25.integralMul_add_left.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3160136739._hygCtx._hyg.3 : Fintype n]
+    (u u' v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq (CarmenCore.V25.integralMul (HAdd.hAdd u u') v)
+    (HAdd.hAdd (CarmenCore.V25.integralMul u v) (CarmenCore.V25.integralMul u' v)) :=
+  _
+
+theorem CarmenCore.V25.integralMul_add_right.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.796217776._hygCtx._hyg.3 : Fintype n]
+    (u v v' :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq (CarmenCore.V25.integralMul u (HAdd.hAdd v v'))
+    (HAdd.hAdd (CarmenCore.V25.integralMul u v) (CarmenCore.V25.integralMul u v')) :=
+  _
+
+theorem CarmenCore.V25.integralMul_apply.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1512707194._hygCtx._hyg.3 : Fintype n]
+    (u v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq (CarmenCore.V25.integralMul u v)
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val u) x) (MeasureTheory.AEEqFun.cast (Subtype.val v) x))) :=
+  _
+
+theorem CarmenCore.V25.integralMul_one.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1528914984._hygCtx._hyg.3 : Fintype n]
+    (u :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq (CarmenCore.V25.integralMul u CarmenCore.V25.oneLp)
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val u) x)) :=
+  _
+
+theorem CarmenCore.V25.integral_comp_mul.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2383173116._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2383173116._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    (hA : IsUnit (Matrix.det A)) (k : Nat) (g : ContinuousMap (UnitAddTorus n) Complex)
+    (v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe g (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+        (MeasureTheory.AEEqFun.cast (Subtype.val v) x)))
+    (CarmenCore.V25.integralMul
+      (DFunLike.coe (CarmenCore.V25.compOp A _ k)
+        (DFunLike.coe (ContinuousMap.toLp (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n) Complex) g)) v) :=
+  _
+
+theorem CarmenCore.V25.integral_comp_mul_cont.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2816734719._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2816734719._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    (hA : IsUnit (Matrix.det A)) (k : Nat) (p q : ContinuousMap (UnitAddTorus n) Complex),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe p (Nat.iterate (CarmenCore.V25.torusMap A) k x)) (DFunLike.coe q x)))
+    (CarmenCore.V25.integralMul
+      (DFunLike.coe (CarmenCore.V25.compOp A _ k)
+        (DFunLike.coe (ContinuousMap.toLp (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n) Complex) p))
+      (DFunLike.coe (ContinuousMap.toLp (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n) Complex) q)) :=
+  _
+
+theorem CarmenCore.V25.integral_comp_mul_indicator.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1262363378._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.1262363378._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall {s : Set (UnitAddTorus n)},
+  Eq (Set.preimage (CarmenCore.V25.torusMap A) s) s → (forall (p : ContinuousMap (UnitAddTorus n) Complex) (k : Nat),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe p (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+        (Set.indicator s (fun (x : UnitAddTorus n) => OfNat.ofNat 1) x)))
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe p x) (Set.indicator s (fun (x : UnitAddTorus n) => OfNat.ofNat 1) x))))) :=
+  _
+
+theorem CarmenCore.V25.integral_cont_indicator.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2359691983._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.2359691983._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  (forall {s : Set (UnitAddTorus n)},
+  MeasurableSet s → Eq (Set.preimage (CarmenCore.V25.torusMap A) s) s → (forall (p :
+      ContinuousMap (UnitAddTorus n) Complex),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe p x)
+        (Set.indicator s (fun (x._@.CatMapErgodicity.2359691983._hygCtx._hyg.109 : UnitAddTorus n) => OfNat.ofNat 1)
+          x)))
+    (HMul.hMul (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => DFunLike.coe p x))
+      (Complex.ofReal (ENNReal.toReal (DFunLike.coe (CarmenCore.V25.torusHaar n) s)))))) :=
+  _
+
+theorem CarmenCore.V25.integral_fourier_ne_zero' :
+  forall {m : Int},
+  Ne m (OfNat.ofNat 0) → Eq
+    (MeasureTheory.integral AddCircle.haarAddCircle (fun (x : UnitAddCircle) => DFunLike.coe (fourier m) x))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.integral_mFourier.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapErgodicity.2070846834._hygCtx._hyg.3 : Fintype n] (k : n → Int),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier k) x))
+    (ite (Eq k (OfNat.ofNat 0)) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.integral_mFourier_mul.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapErgodicity.2675879884._hygCtx._hyg.3 : Fintype n] (a b : n → Int),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe (UnitAddTorus.mFourier a) x) (DFunLike.coe (UnitAddTorus.mFourier b) x)))
+    (ite (Eq (HAdd.hAdd a b) (OfNat.ofNat 0)) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.integral_prod_torusHaar.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapErgodicity.3207281422._hygCtx._hyg.3 : Fintype n] (f : n → UnitAddCircle → Complex),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) => Finset.prod Finset.univ (fun (a : n) => f a (x a))))
+    (Finset.prod Finset.univ
+      (fun (i : n) => MeasureTheory.integral AddCircle.haarAddCircle (fun (x : AddCircle (OfNat.ofNat 1)) => f i x))) :=
+  _
+
+theorem CarmenCore.V25.integral_subLp.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2536838643._hygCtx._hyg.3 : Fintype n]
+    (u v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val (HSub.hSub u v)) x))
+    (HSub.hSub
+      (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+        (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val u) x))
+      (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+        (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val v) x))) :=
+  _
+
+theorem CarmenCore.V25.integral_toLp.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.251265686._hygCtx._hyg.3 : Fintype n]
+    (p : ContinuousMap (UnitAddTorus n) Complex),
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      MeasureTheory.AEEqFun.cast
+        (Subtype.val (DFunLike.coe (ContinuousMap.toLp (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n) Complex) p)) x))
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => DFunLike.coe p x)) :=
+  _
+
+theorem CarmenCore.V25.isUnit_catM4_det : IsUnit (Matrix.det CarmenCore.V25.catM4) := _
+
+theorem CarmenCore.V25.isUnit_catM_det : IsUnit (Matrix.det CarmenCore.V25.catM) := _
+
+theorem CarmenCore.V25.isUnit_goldBH_det : IsUnit (Matrix.det CarmenCore.V25.goldBH) := _
+
+theorem CarmenCore.V25.isUnit_goldBH_sq_det :
+  IsUnit (Matrix.det (HMul.hMul CarmenCore.V25.goldBH CarmenCore.V25.goldBH)) :=
+  _
+
+theorem CarmenCore.V25.mFourier_torusMap_iterate.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1041927053._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.1041927053._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int) (k : Nat) (c : n → Int)
+    (x : UnitAddTorus n),
+  Eq (DFunLike.coe (UnitAddTorus.mFourier c) (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+    (DFunLike.coe (UnitAddTorus.mFourier (Matrix.mulVec (Matrix.transpose (HPow.hPow A k)) c)) x) :=
+  _
+
+theorem CarmenCore.V25.mixing_trigPoly.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1470373503._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.1470373503._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  (forall {p q : ContinuousMap (UnitAddTorus n) Complex},
+  Membership.mem (CarmenCore.V25.trigPoly n) p → Membership.mem (CarmenCore.V25.trigPoly n) q → Exists
+    (fun (K : Nat) =>
+    forall (k : Nat),
+    GE.ge k K → Eq
+      (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+        (fun (x : UnitAddTorus n) =>
+        HMul.hMul (DFunLike.coe p (Nat.iterate (CarmenCore.V25.torusMap A) k x)) (DFunLike.coe q x)))
+      (HMul.hMul (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => DFunLike.coe p x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => DFunLike.coe q x))))) :=
+  _
+
+theorem CarmenCore.V25.norm_integralMul_le.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1010537974._hygCtx._hyg.3 : Fintype n]
+    (u v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  LE.le (Norm.norm (CarmenCore.V25.integralMul u v)) (HMul.hMul (Norm.norm u) (Norm.norm v)) :=
+  _
+
+theorem CarmenCore.V25.norm_integralMul_sub_le.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1028552621._hygCtx._hyg.3 : Fintype n]
+    {C :
+      AddMonoidHom
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x))},
+  (forall (u :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+    Eq (Norm.norm (DFunLike.coe C u)) (Norm.norm u)) →
+  (forall (Q v P R :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  LE.le
+    (Norm.norm
+      (HSub.hSub (CarmenCore.V25.integralMul (DFunLike.coe C Q) v) (CarmenCore.V25.integralMul (DFunLike.coe C P) R)))
+    (HAdd.hAdd (HMul.hMul (Norm.norm (HSub.hSub Q P)) (Norm.norm v))
+      (HMul.hMul (Norm.norm P) (Norm.norm (HSub.hSub v R))))) :=
+  _
+
+theorem CarmenCore.V25.norm_integral_le.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.91690099._hygCtx._hyg.3 : Fintype n]
+    (u :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  LE.le
+    (Norm.norm
+      (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+        (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val u) x))) (Norm.norm u) :=
+  _
+
+theorem CarmenCore.V25.norm_integral_sub_le.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.123951387._hygCtx._hyg.3 : Fintype n]
+    (u v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  LE.le
+    (Norm.norm
+      (HSub.hSub
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val u) x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val v) x)))) (Norm.norm (HSub.hSub u v)) :=
+  _
+
+theorem CarmenCore.V25.norm_meanProduct_sub_le.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3249871810._hygCtx._hyg.3 : Fintype n]
+    (Q v P R :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  LE.le
+    (Norm.norm
+      (HSub.hSub
+        (HMul.hMul
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val P) x))
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val R) x)))
+        (HMul.hMul
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val Q) x))
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val v) x)))))
+    (HAdd.hAdd (HMul.hMul (Norm.norm (HSub.hSub P Q)) (Norm.norm R))
+      (HMul.hMul (Norm.norm Q) (Norm.norm (HSub.hSub R v)))) :=
+  _
+
+theorem CarmenCore.V25.norm_oneLp_le.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1123048236._hygCtx._hyg.3 : Fintype n],
+  LE.le (Norm.norm CarmenCore.V25.oneLp) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.oneLp._proof_1 : ContinuousAdd Complex := _
+
+theorem CarmenCore.V25.oneLp._proof_2.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1775202324._hygCtx._hyg.3 : Fintype n],
+  AddSubmonoidClass (AddSubgroup (MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)))
+    (MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.oneLp._proof_3.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1775202324._hygCtx._hyg.3 : Fintype n],
+  MeasureTheory.IsFiniteMeasure (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.oneLp.eq_1.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.1775202324._hygCtx._hyg.3 : Fintype n],
+  Eq CarmenCore.V25.oneLp
+    (DFunLike.coe (MeasureTheory.Lp.const (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.oneLp_coeFn.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.2607157143._hygCtx._hyg.3 : Fintype n],
+  Filter.Eventually
+    (fun (x : UnitAddTorus n) => Eq (MeasureTheory.AEEqFun.cast (Subtype.val CarmenCore.V25.oneLp) x) (OfNat.ofNat 1))
+    (MeasureTheory.ae (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.pow_conj.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.17853701._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.17853701._hygCtx._hyg.6 : DecidableEq n] {U V M N : Matrix n n Int},
+  Eq (HMul.hMul U V) (OfNat.ofNat 1) → Eq (HMul.hMul V U) (OfNat.ofNat 1) → Eq M (HMul.hMul (HMul.hMul U N) V) →
+  (forall (k : Nat),
+  Eq (HPow.hPow M k) (HMul.hMul (HMul.hMul U (HPow.hPow N k)) V)) :=
+  _
+
+theorem CarmenCore.V25.tendsto_integralMul_of_dense.{u_2} :
+  forall {n : Type u_2} [inst._@.CatMapErgodicity.468681136._hygCtx._hyg.10 : Fintype n]
+    {«𝒞» :
+      Nat → AddMonoidHom
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x))},
+  (forall (k : Nat)
+      (u :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+    Eq (Norm.norm (DFunLike.coe («𝒞» k) u)) (Norm.norm u)) →
+  (forall (Q v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x))
+    (D :
+      Set
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x))),
+  (forall (w :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)) {ε : Real},
+    LT.lt (OfNat.ofNat 0) ε → Exists
+      (fun (p :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+            Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)) =>
+      And (Membership.mem D p) (LT.lt (Norm.norm (HSub.hSub p w)) ε))) →
+  (forall (p :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+    Membership.mem D p → (forall (r :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+          Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+    Membership.mem D r → Exists
+      (fun (K : Nat) =>
+      forall (k : Nat),
+      GE.ge k K → Eq (CarmenCore.V25.integralMul (DFunLike.coe («𝒞» k) p) r)
+        (HMul.hMul
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val p) x))
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val r) x)))))) →
+  Filter.Tendsto (fun (k : Nat) => CarmenCore.V25.integralMul (DFunLike.coe («𝒞» k) Q) v) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val Q) x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val v) x))))) :=
+  _
+
+theorem CarmenCore.V25.tendsto_integral_comp_mul.{u_2} :
+  forall {n : Type u_2} [inst._@.CatMapErgodicity.2726419472._hygCtx._hyg.10 : Fintype n]
+    [inst._@.CatMapErgodicity.2726419472._hygCtx._hyg.13 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  (forall (G : ContinuousMap (UnitAddTorus n) Complex)
+    (v :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (UnitAddTorus n) Complex (CarmenCore.V25.torusHaar n)) =>
+        Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n)) x)),
+  Filter.Tendsto
+    (fun (k : Nat) =>
+    MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe G (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+        (MeasureTheory.AEEqFun.cast (Subtype.val v) x))) Filter.atTop
+    (nhds
+      (HMul.hMul (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => DFunLike.coe G x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => MeasureTheory.AEEqFun.cast (Subtype.val v) x))))) :=
+  _
+
+theorem CarmenCore.V25.tendsto_integral_comp_mul._simp_1_2.{u v} :
+  forall {α : Type u} {β : Type v} (f : α → β) (s : Set α) (y : β),
+  Eq (Membership.mem (Set.image f s) y) (Exists (fun (a : α) => And (Membership.mem s a) (Eq (f a) y))) :=
+  _
+
+theorem CarmenCore.V25.tendsto_integral_mFourier_mul.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3541567558._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.3541567558._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  (forall (a b : n → Int),
+  Filter.Tendsto
+    (fun (k : Nat) =>
+    MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) =>
+      HMul.hMul (DFunLike.coe (UnitAddTorus.mFourier a) (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+        (DFunLike.coe (UnitAddTorus.mFourier b) x))) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier a) x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+          (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier b) x))))) :=
+  _
+
+theorem CarmenCore.V25.torusHaar.eq_1.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapDynamics.4016955622._hygCtx._hyg.3 : Fintype n],
+  Eq (CarmenCore.V25.torusHaar n)
+    (MeasureTheory.Measure.pi (fun (x._@.CatMapDynamics.4016955622._hygCtx._hyg.16 : n) => AddCircle.haarAddCircle)) :=
+  _
+
+theorem CarmenCore.V25.torusHaar_probability.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapDynamics.656939775._hygCtx._hyg.3 : Fintype n],
+  MeasureTheory.IsProbabilityMeasure (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.torusMap_ergodic.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.661185042._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.661185042._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  Ergodic (CarmenCore.V25.torusMap A) (CarmenCore.V25.torusHaar n) :=
+  _
+
+theorem CarmenCore.V25.torusMap_mixing.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3795793393._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapErgodicity.3795793393._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int),
+  IsUnit (Matrix.det A) → (forall (k : Nat),
+    LE.le (OfNat.ofNat 1) k → Ne (Matrix.det (HSub.hSub (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)))
+      (OfNat.ofNat 0)) →
+  (forall (g h' : UnitAddTorus n → Complex),
+  Continuous g → Continuous h' → Filter.Tendsto
+    (fun (k : Nat) =>
+    MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) => HMul.hMul (g (Nat.iterate (CarmenCore.V25.torusMap A) k x)) (h' x))) Filter.atTop
+    (nhds
+      (HMul.hMul (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => g x))
+        (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => h' x))))) :=
+  _
+
+theorem CarmenCore.V25.trigPoly._proof_1 : ContinuousAdd Complex := _
+
+theorem CarmenCore.V25.trigPoly._proof_2 : ContinuousConstSMul Complex Complex := _
+
+theorem CarmenCore.V25.trigPolyLp._proof_1 : ContinuousConstSMul Complex Complex := _
+
+theorem CarmenCore.V25.trigPolyLp._proof_2.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapErgodicity.1550991808._hygCtx._hyg.10 : Fintype n], BorelSpace (n → UnitAddCircle) :=
+  _
+
+theorem CarmenCore.V25.trigPolyLp._proof_3.{u_1} :
+  forall {d : Type u_1}, SecondCountableTopologyEither (UnitAddTorus d) Complex :=
+  _
+
+theorem CarmenCore.V25.trigPolyLp._proof_4.{u_1} : forall {d : Type u_1}, CompactSpace (d → UnitAddCircle) := _
+
+theorem CarmenCore.V25.trigPolyLp.eq_1.{u_2} (n : Type u_2) :
+  forall [inst._@.CatMapErgodicity.1550991808._hygCtx._hyg.10 : Fintype n],
+  Eq (CarmenCore.V25.trigPolyLp n)
+    (Set.image
+      (fun (p : ContinuousMap (UnitAddTorus n) Complex) =>
+      DFunLike.coe (ContinuousMap.toLp (OfNat.ofNat 2) (CarmenCore.V25.torusHaar n) Complex) p)
+      (Set.ofPred
+        (fun (p : ContinuousMap (UnitAddTorus n) Complex) => Membership.mem (CarmenCore.V25.trigPoly n) p))) :=
+  _
+
+theorem CarmenCore.V25.trigPoly_eq_sum.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapErgodicity.3556673700._hygCtx._hyg.3 : Fintype n]
+    {p : ContinuousMap (UnitAddTorus n) Complex},
+  Membership.mem (CarmenCore.V25.trigPoly n) p → Exists
+    (fun (c : Finsupp (n → Int) Complex) =>
+    Eq
+      (Finset.sum (Finsupp.support c) (fun (i : n → Int) => HSMul.hSMul (DFunLike.coe c i) (UnitAddTorus.mFourier i)))
+      p) :=
+  _
+
+theorem instFactLeENNRealOfNat_catMapErgodicity : Fact (LE.le (OfNat.ofNat 1) (OfNat.ofNat 2)) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

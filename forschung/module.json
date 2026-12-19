@@ -714,7 +714,7 @@
   },
   {
    "id": "SSZ-V25",
-   "titel": "SSZ: Phasenmodell V25 - Goldene Phasendynamik, Katzabbildung, Einheitskreisuebergang, Traegheit, Uhrenrate, Phasenmetrik und geometrische Rekonstruktion (mit offenen Toeren)",
+   "titel": "SSZ: Phasenmodell V25 - Goldene Phasendynamik, Katzabbildung, Einheitskreisuebergang, Traegheit, Uhrenrate, Phasenmetrik und geometrische Rekonstruktion",
    "quellen": [
     {
      "wurzel": "forschung/ssz/phasemodelle/v25"
@@ -740,23 +740,17 @@
     "FivePhaseTorusConjugacyErratum",
     "CatMapDynamics",
     "CatMapDynamicsErratum",
+    "CatMapDynamicsErgodicErratum",
     "SegmentationReconstruction",
     "SegmentationReconstructionErratum",
     "SpiralScalingBounds",
-    "SpiralScalingBoundsErratum"
+    "SpiralScalingBoundsErratum",
+    "SegmentationReconstruction2",
+    "CatMapErgodicity"
    ],
-   "tore": [
-    "OFFEN_CatMapDynamics",
-    "OFFEN_SegmentationReconstruction"
-   ],
-   "tore_grund": {
-    "OFFEN_CatMapDynamics": "Offenes Ziel (19.12.2026): Ergodizitaet und Mischen der Torusdynamik (torusMap_ergodic, torusMap_mixing und acht Spezialisierungen). Der Fourier-Parseval-Beweis ist nicht formalisiert. Die uebrigen 15 Aussagen des Skeletts sind bewiesen in CatMapDynamics. Wird die Datei gruen, ist das Ziel erreicht und der Lauf bricht ab, damit die Eintragung geprueft wird.",
-    "OFFEN_SegmentationReconstruction": "Offenes Ziel (19.12.2026): 22 Aussagen der geometrischen Rekonstruktion des pi-phi-Papers (Skaleninvarianz, Grenzwaerte pi und 2, Fehlerentwicklungen, inverse Euler-Segmentierung). Der Arbeitsstand des 18.12.2026 kompilierte nicht. Bewiesen ist allein die geschlossene Bogen-Sehnen-Formel (SegmentationReconstruction)."
-   },
-   "tore_erwartet": {
-    "OFFEN_CatMapDynamics": "declaration uses `sorry`",
-    "OFFEN_SegmentationReconstruction": "declaration uses `sorry`"
-   },
+   "tore": [],
+   "tore_grund": {},
+   "tore_erwartet": {},
    "korrekturen": [
     {
      "art": "Aussage",
@@ -776,9 +770,9 @@
      "art": "Aussage",
      "modul": [
       "CatMapDynamics",
-      "OFFEN_CatMapDynamics"
+      "CatMapErgodicity"
      ],
-     "text": "`torus_iterate_conjugacy`: Richtung korrigiert (widerlegt in `CatMapDynamicsErratum`). `torusMap_ergodic`, `torusMap_mixing`: Die Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` genügt nicht (parabolische Matrix); jetzt `((A ^ k)ᵀ - 1).det ≠ 0`; die beiden Aussagen sind offen und stehen im Tor `OFFEN_CatMapDynamics`."
+     "text": "Die korrekte Iteration erfüllt (B_H²)^k U = U (M ⊕ M)^k. CatMapDynamicsErratum widerlegt die vertauschte Richtung. Für Ergodizität und Mischung genügt (A^k)ᵀ ≠ I für alle k ≥ 1 nicht. CatMapDynamicsErgodicErratum zeigt dies an einer Scherung. CatMapErgodicity beweist die beiden korrigierten Aussagen für unimodulares A mit det((A^k)ᵀ − I) ≠ 0 für jedes k ≥ 1 sowie acht Spezialisierungen. Die zehn Zieltypen stimmen mit OFFEN_CatMapDynamics aus 0f96326 überein. Das Folgemodul ergänzt 67 benannte Deklarationen. Die übrigen 17 Deklarationen der Vorlage gehören zum ersten Modul CatMapDynamics."
     },
     {
      "art": "Aussage",
@@ -800,6 +794,13 @@
       "CatMapDynamics"
      ],
      "text": "Nur Beweisinternes: aktuelle Lemma-Syntax (`if_pos`/`if_neg` → `ite_eq_left`/`ite_eq_right`)."
+    },
+    {
+     "art": "Aussage",
+     "modul": [
+      "SegmentationReconstruction2"
+     ],
+     "text": "Alle 22 Aussagen von OFFEN_SegmentationReconstruction aus 0f96326 sind typgleich bewiesen. Der Aussagenabgleich erfasst 38 zusätzliche benannte Deklarationen. Die vier Definitionen und der bereits korrigierte Satz arcChord_eq stehen im ersten Modul SegmentationReconstruction. Keine der 22 Aussagen erfordert eine neue Voraussetzung."
     }
    ]
   },

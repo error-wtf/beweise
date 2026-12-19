@@ -1,24 +1,20 @@
 import Mathlib
 
 /-!
-# Geometrische Rekonstruktion (Teil 1): Kurve, Bogen, Sehne und das Bogen-Sehnen-Verhältnis
+# Geometrische Rekonstruktion der logarithmischen Spirale
 
-Rekonstruktion der geometrischen Grundidee von „Segmented Spacetime – π and φ as Structural Constants"
-(Auftrag „Geometrische Rekonstruktion des π-ϕ-Papers", 18.12.2026) aus der Kurve selbst, ohne Rückgriff auf
-die Formeln des Papiers. Stand 19.12.2026 (Änderungsprotokoll Nr. 20): Dieses Modul enthält die Definitionen
-(logarithmische Spirale, Bogenlänge der Halbdrehung, Sehne, Bogen-Sehnen-Verhältnis `Π = 2·Bogen/Sehne`) und
-*davon bewiesen* nur die geschlossene Formel `arcChord_eq`. Sie trägt gegenüber dem Skelett die zusätzliche
-Voraussetzung `R ≠ 0`: die eingefrorene Fassung war für `R = 0` falsch (Bogen und Sehne sind dann beide `0`,
-also `Π = 0`, während die rechte Seite `2·√(1+k²)/k·tanh(πk/2)` für `k ≠ 0` nicht verschwindet); Widerlegung in
-`SegmentationReconstructionErratum`.
+Teil 1 definiert Kurve, Bogen, Sehne und Quotient aus „Segmented Spacetime – π and φ as Structural Constants“.
+Für `R ≠ 0` und `k ≠ 0` liefert `arcChord_eq` die geschlossene Formel. Für `R = 0` ist sie falsch,
+wie `SegmentationReconstructionErratum` zeigt. Bei `k = 0` ist `arcChord` durch Definition gleich π.
+Den einseitigen Grenzwert für `R = 1` beweist erst `arcChord_limit_pi` in `SegmentationReconstruction2`.
 
-**Offen und nicht bewiesen** (eigener Tor `OFFEN_SegmentationReconstruction.lean`, 21 Aussagen): die
-Ableitungen der Spirale, die Integral- und Abstandsdarstellungen, Skaleninvarianz, Geradheit, die Grenzwerte
-`π` und `2`, die Fehlerentwicklungen zweiter und vierter Ordnung, die zwei Skalierungen und die inverse
-Euler-Segmentierung. Die Arbeitshypothese der inversen Segmentierung ist damit formal nicht gestützt.
+Teil 2 beweist außerdem die Ableitungen, die Integral- und Abstandsdarstellung, die Skaleninvarianz,
+den Grenzwert 2, die Fehlerentwicklungen und die Aussagen zur inversen Segmentierung.
+Bei `R > 0` und `k ≠ 0` sind `arcHalf` und `chordHalf` geometrische Längen. Außerhalb dieses Bereichs
+gelten jeweils nur die Aussagen mit ihren angegebenen Voraussetzungen.
 
-Agent C3 (Befund und Arbeitsstand, nicht integrierbar); Korrektur, Beweis und Zerlegung: Orchestrator.
-HERMES CROSS AGENT AUDIT, 19.12.2026. -/
+HERMES CROSS AGENT AUDIT, 19.12.2026. Grundlagen von C3, Korrektur und Beweise von ZCode.
+-/
 
 open Filter Real
 open scoped Topology
@@ -32,10 +28,10 @@ namespace CarmenCore.V25.Reconstruction
 noncomputable def spiral (R k : ℝ) (θ : ℝ) : ℝ × ℝ :=
   (R * Real.exp (k * θ) * Real.cos θ, R * Real.exp (k * θ) * Real.sin θ)
 
-/-- Bogenlänge der Halbdrehung `[0, π]` (Form des Papiers S. 2/3). -/
+/-- Für `R > 0` und `k ≠ 0` die Bogenlänge der Halbdrehung `[0, π]` (Form des Papiers S. 2/3). -/
 noncomputable def arcHalf (R k : ℝ) : ℝ := R * Real.sqrt (1 + k ^ 2) * (Real.exp (Real.pi * k) - 1) / k
 
-/-- Euklidischer Abstand der Endpunkte einer Halbdrehung: `r(0) = (R, 0)`, `r(π) = (−R·e^{kπ}, 0)`. -/
+/-- Für `R ≥ 0` der Abstand der Endpunkte einer Halbdrehung: `r(0) = (R, 0)`, `r(π) = (−R·e^{kπ}, 0)`. -/
 noncomputable def chordHalf (R k : ℝ) : ℝ := R * (Real.exp (Real.pi * k) + 1)
 
 /-- Auf den vollen Kreis normiertes Bogen-Sehnen-Verhältnis `Π = 2·Bogen/Sehne`. -/

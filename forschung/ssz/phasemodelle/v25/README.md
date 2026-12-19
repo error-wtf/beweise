@@ -15,7 +15,7 @@ Es gibt keine Manuskriptfassung und keine Autorenfreigabe einer solchen. Maßgeb
 Lean `v4.35.0-rc4`, Mathlib `2da3ab0a`. Reproduktion mit dem strikten Replay des Repos
 ([docs/REPRODUZIEREN.md](../../../../docs/REPRODUZIEREN.md)).
 
-## Module (25 Dateien: 23 bewiesen oder widerlegt, 2 offene Tore)
+## Module (26 Dateien: 26 bewiesen oder widerlegt, keine offenen Tore)
 
 | Teil | Modul | öffentl. Aussagen | Inhalt |
 |---|---|---:|---|
@@ -40,14 +40,15 @@ Lean `v4.35.0-rc4`, Mathlib `2da3ab0a`. Reproduktion mit dem strikten Replay des
 | Widerlegung | [FivePhaseTorusConjugacyErratum](FivePhaseTorusConjugacyErratum.lean) | 2 | Negation der beiden vertauscht gerichteten Torus-Konjugationen |
 | Widerlegung | [CatMapDynamicsErratum](CatMapDynamicsErratum.lean) | 1 | Negation der vertauscht gerichteten Iterierten-Konjugation |
 | Widerlegung | [SegmentationReconstructionErratum](SegmentationReconstructionErratum.lean) | 1 | Negation von `arcChord_eq` ohne Voraussetzung an `R` |
-| **Tor** | [OFFEN_CatMapDynamics](OFFEN_CatMapDynamics.lean) | 10 | **offen:** Ergodizität und Mischen |
-| **Tor** | [OFFEN_SegmentationReconstruction](OFFEN_SegmentationReconstruction.lean) | 22 | **offen:** Skaleninvarianz, Grenzwerte, Fehlerentwicklungen, inverse Segmentierung |
+| Geometrie | [SegmentationReconstruction2](SegmentationReconstruction2.lean) | 22 | Ableitungen, Bogenintegral, Skaleninvarianz, Grenzwerte π und 2, Fehlerentwicklungen und inverse Segmentierung; alle 22 Zielaussagen des aufgelösten Tores bewiesen |
+| Widerlegung | [CatMapDynamicsErgodicErratum](CatMapDynamicsErgodicErratum.lean) | 4 | Formale Widerlegungen der parabolischen Gegenbeispiele und der beiden ursprünglichen Torusbehauptungen |
+| Torusdynamik | [CatMapErgodicity](CatMapErgodicity.lean) | 10 | Ergodizität und Mischen unter `det((A^k)ᵀ − I) ≠ 0` für alle `k ≥ 1` sowie acht Spezialisierungen; alle zehn Zielaussagen des aufgelösten Tores bewiesen |
 | Analytik | [SpiralScalingBounds](SpiralScalingBounds.lean) | 31 | Spiralquotient `Π(k) = 2·U(π)/D` der Halbdrehung: `2 < Π(k) < π` für `k > 0`, streng fallend, Grenzwerte `π` (`k → 0`) und `2` (`k → ∞`), beidseitige Schranken des Fehlers durch Vielfache von `k²`; `N`-Eck `N·sin(π/N)`; die Paper-Modelle konvergieren nicht gegen `π`; Abbruchbedingung hängt an `s₀`; `2φ ≠ π`. Bewiesen am 19.12.2026 |
 | Widerlegung | [SpiralScalingBoundsErratum](SpiralScalingBoundsErratum.lean) | 1 | Negation von `paper_cutoff_insoluble` ohne Voraussetzung `0 < s₀` |
 
 ## Trennung in vier Schichten
 
-**1. Bewiesene Algebra und Geometrie.** Jeder Satz der 23 bewiesenen Module gilt unter seinen Voraussetzungen, von
+**1. Bewiesene Algebra und Geometrie.** Jeder Satz der 26 bewiesenen Module gilt unter seinen Voraussetzungen, von
 Lean geprüft und von Nanoda nachgerechnet, abhängig nur von `propext`, `Classical.choice`, `Quot.sound`: die
 Fibonacci- und Katzabbildungs-Identitäten, die modularen Perioden, die Gitter- und Torus-Konjugation, die
 Eigenstruktur des goldenen Operators, die Maßerhaltung, die Trägheits-Identitäten, die Boost-Identitäten, die
@@ -55,8 +56,7 @@ Spiralformeln und die Rekonstruktionssätze der Uhrrate.
 
 **2. Geometrische Deutung.** `H` trägt den goldenen Operator mit einem expandierenden Eigenraum (Faktor `φ`, Bild
 der Phasenabbildung `Θ`) und einem dazu senkrechten kontrahierenden Eigenraum (Faktor `−φ⁻¹`, für `B²` der Faktor
-`φ⁻²`). Auf dem Quotienten `H/L` ist `B²` zur Verdopplung `M ⊕ M` der Arnold-Katzabbildung konjugiert. Ob `B²`
-ergodisch oder mischend ist, ist **nicht bewiesen** (Tor `OFFEN_CatMapDynamics`).
+`φ⁻²`). Auf dem Quotienten `H/L` ist `B²` zur Verdopplung `M ⊕ M` der Arnold-Katzabbildung konjugiert. Die zehn registrierten Aussagen zu Ergodizität und Mischen sind in `CatMapErgodicity` unter ihren jeweils ausdrücklich genannten Matrix- und Determinantenvoraussetzungen bewiesen.
 
 **3. Physikalische Hypothese (nicht hergeleitet).** Welche dieser Ebenen der inneren und der äußeren Segmentierung
 entspricht, ist eine Zuordnung, die aus den bewiesenen Sätzen nicht folgt.
@@ -87,10 +87,7 @@ ist allein die Eindeutigkeit der Metrik unter je einer Lesart (`MetricBridgeSeri
 
 ## Aussagen, die im eingefrorenen Skelett falsch waren
 
-Neun gesperrte Aussagen waren falsch. Sieben sind formal widerlegt (Negation der ursprünglichen Aussage bewiesen
-im Modul `…Erratum`), die korrigierte Aussage ist jeweils bewiesen. Zwei sind nur mathematisch widerlegt; für sie
-liegt kein Lean-Satz vor, und sie bleiben offen. Die Korrekturen sind berichtigte Aussagen mit neuen Beweisen, keine
-Beweise der ursprünglichen Behauptungen.
+In V25 und PTATG waren neun gesperrte Aussagen falsch. Alle neun sind jetzt formal widerlegt (Negation der ursprünglichen Aussage bewiesen im jeweiligen Erratum-Modul), die korrigierte Aussage ist jeweils bewiesen. Die Korrekturen sind berichtigte Aussagen mit neuen Beweisen, keine Beweise der ursprünglichen Behauptungen.
 
 | Ursprüngliche Aussage | Gegenbeispiel bzw. Grund | Korrektur |
 |---|---|---|
@@ -99,17 +96,12 @@ Beweise der ursprünglichen Behauptungen.
 | `torus_iterate_conjugacy` (vertauschte Richtung) | für `k = 1` wie oben | Richtung umgekehrt |
 | `arcChord_eq` ohne Voraussetzung an `R` | `R = 0`, `k = 1`: links `0`, rechts `2√2·tanh(π/2)` | Voraussetzung `R ≠ 0` ergänzt |
 | `paper_cutoff_insoluble` ohne Voraussetzung `0 < s₀` | `s₀ = −1`, `ℓ = −2`, `n = 2`: links `−φ² ≈ −2,618`, rechts `−2` | Voraussetzung `0 < s₀` ergänzt (Berichtigung 19.12.2026, 11:15 Uhr; bis dahin stand hier „Sieben … Fünf …") |
-| `torusMap_ergodic`, `torusMap_mixing` mit der Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` | parabolische Matrix `[[1,1],[0,1]]`: keine Potenz ist die Identität, die zweite Koordinate ist aber invariant; die Aussage ist damit falsch | Hypothese `((A^k)ᵀ − 1).det ≠ 0` gefordert; die Aussagen bleiben offen im Tor. **Kein formaler Widerlegungsbeweis** |
+| `torusMap_ergodic`, `torusMap_mixing` mit der Hypothese `∀ k ≥ 1, (A^k)ᵀ ≠ 1` | parabolische Matrix `[[1,1],[0,1]]`: keine Potenz ist die Identität, die zweite Koordinate ist aber invariant; die Aussage ist damit falsch | Hypothese `((A^k)ᵀ − 1).det ≠ 0` gefordert; ursprünglich in `CatMapDynamicsErgodicErratum` widerlegt, korrigierte Fassungen in `CatMapErgodicity` bewiesen |
 
-## Offene Tore (32 Aussagen, nicht bewiesen)
+## Aufgelöste Tore
 
-Der Replay verlangt, dass diese beiden Dateien rot bleiben, und zwar genau wegen `declaration uses 'sorry'`. Sie
-werden nirgends als bewiesen gezählt.
-
-| Datei | Aussagen | Was fehlt |
-|---|---:|---|
-| `OFFEN_CatMapDynamics` | 10 | Fourier–Parseval-Beweis der Ergodizität und des Mischens für `torusMap`, `catM`, `B_H`, `B_H²`, `M ⊕ M` |
-| `OFFEN_SegmentationReconstruction` | 22 | Skaleninvarianz, Grenzwerte `π` und `2`, Fehlerentwicklungen, inverse Euler-Segmentierung. Der Arbeitsstand vom 18.12.2026 kompilierte nicht und ist nicht integriert. |
+Die beiden am 18.12.2026 eingefrorenen Tore sind am 19.12.2026 durch `SegmentationReconstruction2` und
+`CatMapErgodicity` ersetzt. Ihre Dateien bleiben bytegleich im Git-Verlauf; die Zieltypen sind im neuen Replay geprüft. Es gibt in `SSZ-V25` keine offenen Tore mehr.
 
 ## Vorgeschichte der Aussagen
 
