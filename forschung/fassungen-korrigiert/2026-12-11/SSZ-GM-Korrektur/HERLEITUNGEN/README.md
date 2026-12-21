@@ -29,3 +29,25 @@ Quittungen und Manifest liegen unter `../PRUEFUNG/`.
 ## Ergänzung vom 13. Dezember 2026 durch ZCode
 
 [Verschiebungsinvarianz und Nichtverschwinden der Materie](M1_Verschiebung_Nichtverschwunden.md) — Translationssinvarianz von Integralen, Integrabilität und L^p (`M1Verschiebung`, 6 Sätze); Verschiebungsinvarianz der schwachen Gradientenrelation (`M1SchwachVerschiebung`, 9 Sätze, inkl. `weakGradient_comp_add_right`); Markov-Chebyshev für die Materiedichte und Nichtverschwinden als erster Baustein der T08-Kompaktheitsstraße (`M1Nichtverschwunden`, 2 Sätze). Befund: die Variablensubstitution `y = x + a` ist in der gepinnten Mathlib bedingungslos (`MeasurePreserving.integral_comp` ohne Integrierbarkeitshypothese). Alle Sätze kernelgeprüft, nur `propext`/`Classical.choice`/`Quot.sound`, 0 `sorryAx`.
+
+## Ergänzung vom 21. Dezember 2026 (T04, T01, T05, T03 sowie T09-Vorarbeiten)
+
+Alle nachfolgenden 14 Module sind unter Lean 4 v4.35.0-rc4 mit `-DwarningAsError=true`, **0 `sorry`** und 0 eigenen `axiom`-Deklarationen lokal kompiliert (`OLEAN_OK`). Die Einbindung in das zentrale Voll-Replay (`forschung/module.json` / Nanoda) steht als nächster Schritt nach Abschluss von T09 aus.
+
+| Dokument | Lean-Modul | Ziel | Stand |
+|---|---|---|---|
+| [M1_FlatTightness.md](M1_FlatTightness.md) | `M1FlatTightness.lean` | T04/T01 | lokal geprüft (`OLEAN_OK`, 0 `sorry`) |
+| [M1_FlatClosure.md](M1_FlatClosure.md) | `M1FlatClosure.lean` | **T04** (`FlatCompactnessTarget`) | **bewiesen** (lokal geprüft, 0 `sorry`) |
+| [M1_FlatThreshold.md](M1_FlatThreshold.md) | `M1FlatThreshold.lean` | **T01** (`FlatThresholdTarget`) | **bewiesen** (lokal geprüft, 0 `sorry`) |
+| [M1_CapCore.md](M1_CapCore.md) | `M1CapCore.lean` | T03/T05 | lokal geprüft (`OLEAN_OK`, 0 `sorry`) |
+| [M1_CapSplit.md](M1_CapSplit.md) | `M1CapSplit.lean` | T03/T05 | lokal geprüft (`OLEAN_OK`, 0 `sorry`) |
+| [M1_CapBinding.md](M1_CapBinding.md) | `M1CapBinding.lean` | T03/T05 | lokal geprüft (`OLEAN_OK`, 0 `sorry`) |
+| [M1_CapTightness.md](M1_CapTightness.md) | `M1CapTightness.lean` | T03/T05 | lokal geprüft (`OLEAN_OK`, 0 `sorry`) |
+| [M1_CapDichotomy.md](M1_CapDichotomy.md) | `M1CapDichotomy.lean` | T03/T05 | lokal geprüft (`OLEAN_OK`, 0 `sorry`) |
+| [M1_CapNoSplit.md](M1_CapNoSplit.md) | `M1CapNoSplit.lean` | T03/T05 | lokal geprüft (`OLEAN_OK`, 0 `sorry`) |
+| [M1_CapClosure.md](M1_CapClosure.md) | `M1CapClosure.lean` | **T05** & **T03** (`CapCompactnessTarget`, `CappedGravityExistenceTarget`) | **bewiesen** (lokal geprüft, 0 `sorry`, Standardaxiome) |
+| [M1_RadialHardy.md](M1_RadialHardy.md) | `M1RadialHardy.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
+| [M1_PlateauCore.md](M1_PlateauCore.md) | `M1PlateauCore.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
+| [M1_PointCapacity.md](M1_PointCapacity.md) | `M1PointCapacity.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
+| [M1_PlateauRecovery.md](M1_PlateauRecovery.md) | `M1PlateauRecovery.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
+
