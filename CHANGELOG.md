@@ -2,9 +2,10 @@
 
 ## 21.12.2026 (Closure: A11-DIRECT/ALT & V27-Kanonisches Budget)
 
-- **Neu (`beweisversuche/RH_A11/`, gesamt 37/37 `#print axioms`, 0 `sorry`, nur Standardaxiome):**
+- **Neu (`beweisversuche/RH_A11/`, gesamt 44/44 `#print axioms`, 0 `sorry`, nur Standardaxiome):**
   - [ElementaryMellinKernel.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/ElementaryMellinKernel.lean) ([Doku](forschung/riemann/prim-inversion/A11_ElementaryMellinKernel.md)) — **14/14**: `A=6/5, B=3/2, C=15/8, q=5/4`, Nullmoment, geschlossene Mellin-Formel `Ŵ_*(s) = -A^s(q^s-1)²/s` und **Nichtverschwindung für alle `Re(s) ≠ 0`**.
   - [FiniteTaylorContinuation.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/FiniteTaylorContinuation.lean) ([Doku](forschung/riemann/prim-inversion/A11_FiniteTaylorContinuation.md)) — **4/4**: `compact_interval_uniform_ball`, `laplace_step_left` (Tonelli ohne abstrakte Konvergenzabszisse), `laplace_finite_continuation` und `off_axis_contradiction_of_product_identity`.
+  - [ZetaPoleFactor.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/ZetaPoleFactor.lean) ([Doku](forschung/riemann/prim-inversion/A11_ZetaPoleFactor.md)) — **7/7**: `zetaJ_differentiable` (`J(s) = s·ζ(1+s)` ganz, `J(0) = 1`), `zetaJ_ne_zero_of_re_nonneg`, `nontrivial_zero_mem_open_strip` und **`riemannHypothesis_of_elem_product_identity`** (bedingte Reduktion direkt auf Mathlibs `RiemannHypothesis`).
 - **Neu (`beweisversuche/V26_SagnacClosure/`, gesamt 135/135 `#print axioms`, 0 `sorry`, nur Standardaxiome):**
   - [CanonicalDiophantineBudget.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/CanonicalDiophantineBudget.lean) ([Doku](forschung/ssz/phasemodelle/v25/V27_CanonicalDiophantineBudget.md)) — **8/8**: `coprime_add_mul`, `gcd_add_two_mul`, kanonische Minimalrepräsentation `(k_min, m_min, N_min)`, Charakterisierung `diophantine_scale_iff_dvd_kMin` und Trivialität jeder endlichen Untergruppe von `PosRat`.
 - **Ehrlich weiterhin offen (nicht abgeschlossen):** globale Anbindung von A11 an Mathlibs `riemannZeta`, unbedingter arithmetischer RH-Producer (`R(X,Y(X)) ≤ C_ε X^{-1/2+ε}`), **`RiemannHypothesis`**, M1/T09 (`CAP-DEFICIT`, obere Schranke, Straffheit), unabhängige physikalische Selektion von `D_in = sech η`, physikalische Bedeutung von `τ, N, m` und gemeinsame dynamische 3D-Metrik.
