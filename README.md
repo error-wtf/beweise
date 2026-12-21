@@ -70,8 +70,9 @@ Forschung (Stand des strikten Replays vom 21.12.2026: 458 geprüfte Lean-Module 
   - [ChebyshevRamp.lean](forschung/riemann/prim-inversion/ChebyshevRamp.lean) ($A(X)=\int_1^X \psi(t)/t^2\,dt$ und $R'(X)=(\psi(X)-X)/X^2$)
   - [MoebiusMangoldt.lean](forschung/riemann/prim-inversion/MoebiusMangoldt.lean) ($(\mu*\Lambda)(n)=-\mu(n)\log n$ und Torus-Fourier-Brücke $M_H\Lambda_H$)
   - [VaughanKernelMellin.lean](forschung/riemann/prim-inversion/VaughanKernelMellin.lean) (Nullmoment von $W(y)=y^2\varphi''(y)$, $\widehat{K}_M(s)=\zeta(1+s)\widehat{W}_M(s)$ und Zeta-gewichtete Torus-Darstellung)
-- **RH-PTATG:** [Prime Torus Arithmetic Tensor Geometry und exakte Möbius-Producer-Reduktion](forschung/riemann/ptatg/README.md) — drei Module mit Tensoridentitäten, Phasenblindheit der Tensornorm und exakter Producer-Reduktion; kein RH-Beweis und keine RH-Abschätzung.
-- **Offen:** Unbedingter arithmetischer Nachweis der einseitigen kritischen Schranke (`UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER` / $R(X) \le C_\varepsilon X^{-1/2+\varepsilon}$) sowie analytische Fortsetzung von $\widehat{K}_M(s)$ auf $\operatorname{Re}(s)=-1/2$.
+- **RH-PTATG:** [Prime Torus Arithmetic Tensor Geometry und exakte Möbius-Producer-Reduktion](forschung/riemann/ptatg/README.md) — drei Module (`STRENG_NANODA`, bereits im `main`-Replay `1de3149`) mit Tensoridentitäten, Phasenblindheit der Tensornorm und exakter Producer-Reduktion; kein RH-Beweis und keine RH-Abschätzung.
+- **A11-Nichtverschwindung (außerhalb des Voll-Replays, `beweisversuche/RH_A11/`, 11/11 `#print axioms`, 0 `sorry`):** [CanonicalMellinNonvanishing.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/CanonicalMellinNonvanishing.lean) ([Doku](forschung/riemann/prim-inversion/A11_CanonicalMellinNonvanishing.md)) — Produktkonvergenz und Nichtverschwindung des kanonischen dyadischen Mellin-Zählers $\widehat{W}_h(s) \neq 0$ für $-1 < \operatorname{Re}(s) < 0$, $\operatorname{Re}(s) \neq -1/2$.
+- **Offen:** Vollständiges Landau-Argument (Poisson–Fourier-Inversion), unbedingter arithmetischer Nachweis der einseitigen kritischen Schranke (`UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER` / $R(X) \le C_\varepsilon X^{-1/2+\varepsilon}$) und damit **`RiemannHypothesis`**.
 
 ## Quellen, Nachweise und Reproduktion
 

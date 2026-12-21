@@ -1,5 +1,12 @@
 # Änderungen am Archiv
 
+## 21.12.2026 (RH / A11) – Nichtverschwindung des kanonischen dyadischen Mellin-Zählers
+
+- **Neu unter `forschung/abdeckung/dossiers/beweisversuche/RH_A11/`** (außerhalb des Voll-Replays, sodass `quittung.json` und `Release`-CI grün bleiben): [CanonicalMellinNonvanishing.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/CanonicalMellinNonvanishing.lean) ([Doku](forschung/riemann/prim-inversion/A11_CanonicalMellinNonvanishing.md)) — **11/11 Sätze** mit Lean 4 `v4.35.0-rc4`, `-DwarningAsError=true`, **0 `sorry`**, ausschließlich Standardaxiomen (`propext`, `Classical.choice`, `Quot.sound`):
+  - `canonicalTerm_norm_summable`, `canonicalG_multipliable`, `canonicalG_ne_zero_of_re_ne_zero` (über `Complex.cexp_tsum_eq_tprod`) und `canonicalMellinNumerator_ne_zero_off_axis` ($\widehat{W}_h(s) \neq 0$ für $-1 < \operatorname{Re}(s) < 0$, $\operatorname{Re}(s) \neq -1/2$).
+- **Hinweis zur Branch-Lage:** `PrimeTorusTensor.lean`, `MoebiusProducerReduction.lean` und `MoebiusProducerReductionErratum.lean` (`5f7014d`) sind bereits in `main` integriert (`STRENG_NANODA`).
+- **Offen:** Vollständiger Landau-Consumer (Poisson–Fourier-Inversion), unbedingter arithmetischer Producer ($\mathcal{R}(X, Y(X)) \le C_\varepsilon X^{-1/2+\varepsilon}$) und **`RiemannHypothesis`**.
+
 ## 21.12.2026 (V26) – Gewichteter Sagnac-Varianzsatz (endlich & Maßraum-Integral)
 
 - **Neu unter `forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/`** (außerhalb des Voll-Replays, sodass `quittung.json` und `Release`-CI grün bleiben): [SagnacTraversalVariance.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/SagnacTraversalVariance.lean) ([Doku](forschung/ssz/phasemodelle/v25/V26_SagnacTraversalVariance.md) · [Abdeckungsmatrix A–I](forschung/ssz/phasemodelle/v25/V26_ABDECKUNG.md)) — **30/30 Sätze** mit Lean 4 `v4.35.0-rc4`, `-DwarningAsError=true`, **0 `sorry`**, ausschließlich Standardaxiomen (`propext`, `Classical.choice`, `Quot.sound`):
