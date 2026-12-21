@@ -1,5 +1,13 @@
 # Änderungen am Archiv
 
+## 21.12.2026 (Nachtrag) – M1/T09: drei lokal geprüfte Hilfsmodule ergänzt (T09 weiterhin offen)
+
+Nach dem gemeinsamen `main`-Stand `1de3149` (Release-CI grün, Strikt-Replay auf GitHub laufend) wurden drei weitere T09-Vorbereitungsmodule unter `forschung/abdeckung/dossiers/beweisversuche/T09_Vorarbeiten/` (mit `#print axioms`-Compile-Protokollen, außerhalb des Voll-Replays, damit `quittung.json` und `Release`-CI konsistent grün bleiben) samt erklärender Herleitungs-`.md`-Dateien unter `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/` ergänzt. Alle drei kompilieren mit Lean 4 v4.35.0-rc4, `-DwarningAsError=true`, **0 `sorry`** und ausschließlich Standardaxiomen (`propext`, `Classical.choice`, `Quot.sound`).
+- [M1BoundedExtraction.lean](forschung/abdeckung/dossiers/beweisversuche/T09_Vorarbeiten/M1BoundedExtraction.lean) ([Doku](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_BoundedExtraction.md)): Cantor-Diagonalisierung für gleichmäßig `L^∞`-beschränkte Feldfolgen mit lokaler f.ü.-Konvergenz, Fatou-Schranke auf `y^6` und schwacher Gradientenidentifikation.
+- [M1BoundedTightMin.lean](forschung/abdeckung/dossiers/beweisversuche/T09_Vorarbeiten/M1BoundedTightMin.lean) ([Doku](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_BoundedTightMin.md)): globaler Minimierer für beschränkte, straffe quartische Folgen (`bounded_tight_quartic_global_min`).
+- [M1PlateauMatterPos.lean](forschung/abdeckung/dossiers/beweisversuche/T09_Vorarbeiten/M1PlateauMatterPos.lean) ([Doku](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_PlateauMatterPos.md)): strikte Positivität des Materie- und Potenzialterms (`weightedV_pos`, `matter_term_pos`) und Anschluss an `M1PlateauDeficit.deficit_of_weighted_bound`.
+- **Offen:** **T09** (`FinitePlateauTarget`) und **RH** (`RiemannHypothesis`, unbedingter arithmetischer Producer inkl. Landau A11) bleiben ausdrücklich offen.
+
 ## 21.12.2026 – Gemeinsamer `main`-Integrationslauf: 458 Module, 7.823 Theoreme
 
 **Vollständiger strikter Replay von 2026-12-21T13:41:33Z bis 2026-12-21T15:38:02Z.** Zusammengeführt wurden `07e6b11` (M1/PR 1) und `5f7014d` (V25/PTATG); `research/prime-inversion-traversal` war bereits enthalten. Die [Quittung](forschung/belege/quittung.json) umfasst **458 gezählte Module in 41 Gruppen**, **7.823 diagnostizierte und 7.823 mit Nanoda nachgerechnete Theoreme** (4.046 direkt im Quelltext deklariert, 2.345 `#print axioms`-Abfragen), 14 erwartete rote Tore und `fehlgeschlagen: []`. Die erweiterte [Verifikationsdatenbank](forschung/abdeckung/LEAN_KERNEL_VERIFICATION.md) zählt **8.170 Deklarationen**, kernel und Nanoda jeweils 8.170 OK.
