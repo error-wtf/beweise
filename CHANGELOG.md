@@ -1,5 +1,15 @@
 # Änderungen am Archiv
 
+## 21.12.2026 (V27) – Diskrete Euler–Sagnac-Schließung, diophantische Anzahlformel & HTML-Upgrade
+
+- **Neu (`beweisversuche/V26_SagnacClosure/`, gesamt 127/127 `#print axioms`, 0 `sorry`, nur Standardaxiome):**
+  - [DiscreteSagnacTicks.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DiscreteSagnacTicks.lean) ([Doku](forschung/ssz/phasemodelle/v25/V27_DiscreteSagnacTicks.md)) — **16/16**: `τ`-Unabhängigkeit, Einheitskreis, `gcd`-Kürzung, festes Segmentbudget `N` (`N-1` Stufen, Schrittweite `2/N`, Ruhe iff `Even N`), Dichtheit in `(-1, 1)`.
+  - [SagnacDiophantineClosure.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/SagnacDiophantineClosure.lean) ([Doku](forschung/ssz/phasemodelle/v25/V27_SagnacDiophantineClosure.md)) — **8/8**: Faktorisierung `2ab = m(a+b) ↔ (2a-m)(2b-m) = m²` in `ℤ`, Positivität beider Faktoren, exakte Teilerbijektion und **exakte Anzahlformel `C(m)`** (ungerade `m`: `∏(2v_p+1)`; gerade `m`: `(2v_2-1)∏_{p≠2}(2v_p+1)`).
+  - [RationalLorentzGroup.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/RationalLorentzGroup.lean) ([Doku](forschung/ssz/phasemodelle/v25/V27_RationalLorentzGroup.md)) — **7/7**: `CommGroup PosRat`, Möbius-Addition, Dichtheit, formale Nicht-Abgeschlossenheits-Gegenbeispiele für festes `N = 4` und festes `m = 6`, Irrationalität von `φ^(2n)` für `n ∈ ℤ \ {0}`.
+- **Erweitert:** [EulerClosureGate.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/EulerClosureGate.lean) erfordert nun **11 Zertifikate** einschließlich der allgemeinen endlichen und maßtheoretischen Varianzsätze aus `SagnacTraversalVariance.lean`.
+- **Aktualisiert (Offline-Tool):** [docs/SSZ_Euler_Transformation_Controller.html](docs/SSZ_Euler_Transformation_Controller.html) — 7 Quantisierungs-/Snap-Modi (*Continuous*, *Integer Tick*, *Fixed Segment Budget*, *Diophantine Homogeneous* inkl. `BigInt`-Primfaktorzerlegung & Teilertabelle, *Golden Rapidities*, *Euler Angle Snap*, *Independent Traversal Profile*), Kreuzfader-Sync mit Vorzeichen, Klammerungs-Warnung für `z_sum`, absolute/normierte Zeiten getrennt, `V` als Konsistenzresiduum markiert.
+- **Weiterhin offen:** RH/A11 (holomorphe Produktidentität, Konvergenzabszissen-Widerspruch, Poisson–Fourier-Inversion, unbedingter arithmetischer Producer, `RiemannHypothesis`), M1/T09 (`CAP-DEFICIT`, obere Schranke, Straffheit), unabhängige physikalische Selektion von `D_in = sech η` und gemeinsame dynamische 3D-Metrik.
+
 ## 21.12.2026 (A11-DIRECT & V26-No-Go) – Direkte Taylor–Laplace-Reihe & Nicht-Eindeutigkeit von `sech η`
 
 - **Neu (`beweisversuche/RH_A11/`, 19/19 `#print axioms`, 0 `sorry`):** [LandauTaylorDirect.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/LandauTaylorDirect.lean) ([Doku](forschung/riemann/prim-inversion/A11_LandauTaylorDirect.md)) — **3/3**: `pow_div_factorial_le_exp_div_pow`, `moment_integrableOn_of_laplace_shift` und `laplace_hasSum_taylor_moments` (direkter Reihen-Integral-Austausch ohne wiederholte Differentiation unter dem Integral).

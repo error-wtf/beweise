@@ -67,8 +67,26 @@ structure EulerMathematicalClosure : Prop where
       segDEff Finset.univ ℓ2 β2 c = 1 ∧
       segTHarmonic Finset.univ ℓ2 β2 c = (segLength Finset.univ ℓ2 / c) / (1 - b ^ 2) ∧
       segLength Finset.univ ℓ2 / c < segTHarmonic Finset.univ ℓ2 β2 c
+  /-- 10. Allgemeiner endlicher Sagnac-Varianzsatz und Konstanz-Charakterisierung. -/
+  traversalVarianceFinite :
+    ∀ {ι : Type*} (s : Finset ι) (ℓ β : ι → ℝ) (c : ℝ),
+      s.Nonempty → 0 < c → (∀ i ∈ s, 0 < ℓ i) → (∀ i ∈ s, |β i| < 1) →
+        segTHarmonic s ℓ β c - segLength s ℓ / c =
+          (1 / c) * ∑ i ∈ s, ℓ i * weight (β i) * (β i - segBetaEff s ℓ β c) ^ 2 ∧
+        (segTHarmonic s ℓ β c = segLength s ℓ / c ↔
+          ∀ i ∈ s, β i = segBetaEff s ℓ β c)
+  /-- 11. Allgemeiner maßtheoretischer Sagnac-Varianzsatz und f.ü.-Konstanz-Charakterisierung. -/
+  traversalVarianceIntegral :
+    ∀ {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+      [MeasureTheory.IsFiniteMeasure μ] (β : X → ℝ) (c : ℝ),
+      μ Set.univ ≠ 0 → 0 < c → MeasureTheory.AEStronglyMeasurable β μ →
+      (∀ x, |β x| < 1) → MeasureTheory.Integrable (fun x => weight (β x)) μ →
+        intTHarmonic μ β c - μ.real Set.univ / c =
+          (1 / c) * ∫ x, weight (β x) * (β x - intBetaEff μ β c) ^ 2 ∂μ ∧
+        (intTHarmonic μ β c = μ.real Set.univ / c ↔
+          β =ᵐ[μ] fun _ => intBetaEff μ β c)
 
-/-- **Unbedingte Instanziierung aller neun mathematischen V26-Zertifikate.** -/
+/-- **Unbedingte Instanziierung aller elf mathematischen V26/V27-Zertifikate.** -/
 theorem eulerMathematicalClosure_holds : EulerMathematicalClosure where
   unitCircle := fun ha hb => beta_sq_add_clockD_sq ha hb
   cayleyRoundTrip := fun ha hb => ⟨eulerZ_eq_cayleyZ ha hb, invCayley_cayleyZ (ratioQ _ _)⟩
@@ -81,5 +99,11 @@ theorem eulerMathematicalClosure_holds : EulerMathematicalClosure where
   circleHyperbolaSeparation := ⟨genJ_sq, genK_sq, genJ_not_similar_genK⟩
   goldenSpiralClosure := ⟨goldenSpiral_quarter, fun hR => goldenSpiral_injective hR, golden_step_one⟩
   traversalVariance := fun {c} hc {_} hb hb_ne => two_seg_zero_beta_eff_counterexample c hb hb_ne hc
+  traversalVarianceFinite := fun s ℓ β c hs hc hℓ hβ =>
+    ⟨harmonic_time_sub_rest_eq_variance s ℓ β c hs hc hℓ hβ,
+     harmonic_time_eq_rest_iff_const s ℓ β c hs hc hℓ hβ⟩
+  traversalVarianceIntegral := fun μ _ β c hμ hc hm hβ hw =>
+    ⟨integral_harmonic_time_sub_rest_eq_variance μ β c hμ hc hm hβ hw,
+     integral_harmonic_time_eq_rest_iff_ae_const μ β c hμ hc hm hβ hw⟩
 
 end SSZ.V26.Closure
