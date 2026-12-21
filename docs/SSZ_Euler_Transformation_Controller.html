@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSZ · Dual Euler Transformation Controller (V26)</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b22; --border: #30363d;
+    --fg: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --ok: #3fb950; --warn: #d29922; --err: #f85149; --gold: #e3b341;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.45; }
+  header { padding: 18px 24px; border-bottom: 1px solid var(--border); background: #0b0e12; }
+  header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+  main { max-width: 1120px; margin: 20px auto; padding: 0 20px 40px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ctrl { margin-bottom: 12px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
+  .ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button { background: #21262d; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .metric { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; margin-top: 2px; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .err { color: var(--err); } .gold { color: var(--gold); }
+  svg { width: 100%; height: auto; display: block; background: #0d1117; border: 1px solid var(--border); border-radius: 8px; }
+  .note { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); }
+</style>
+</head>
+<body>
+<header>
+  <h1>SSZ · Dual Euler Transformation Controller (V26)</h1>
+  <p>Vollständig offline · Rückführbar auf <code>V26_SagnacClosure/</code> (96/96 kernelgeprüfte Lean-4-Sätze, 0 <code>sorry</code>)</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Unabhängige Laufzeit- &amp; Richtungsregler</h2>
+    <div class="ctrl">
+      <label><span>Vorwärtslaufzeit <code>t₊ / T₀</code></span><span id="lbl-tp">2.500000</span></label>
+      <input id="tp" type="range" min="0.10" max="12.00" step="0.005" value="2.50">
+    </div>
+    <div class="ctrl">
+      <label><span>Rückwärtslaufzeit <code>t₋ / T₀</code></span><span id="lbl-tm">0.625000</span></label>
+      <input id="tm" type="range" min="0.10" max="12.00" step="0.005" value="0.625">
+    </div>
+    <div class="ctrl">
+      <label><span>Unabhängige Referenzlaufzeit <code>T₀</code></span><span id="lbl-t0">1.000000</span></label>
+      <input id="t0" type="range" min="0.20" max="4.00" step="0.005" value="1.00">
+    </div>
+    <div class="ctrl">
+      <label><span>Crossfader Geschwindigkeit <code>β</code> (homogen)</span><span id="lbl-b">0.600000</span></label>
+      <input id="beta" type="range" min="0" max="0.98" step="0.002" value="0.60">
+    </div>
+    <div class="ctrl">
+      <label><span>Jogwheel räumliche Richtung <code>α</code> (getrennt von <code>θ_E</code>)</span><span id="lbl-a">35.0°</span></label>
+      <input id="alpha" type="range" min="0" max="360" step="0.5" value="35">
+    </div>
+    <div class="btns">
+      <button type="button" id="p-rest">Rest Frame (β=0)</button>
+      <button type="button" id="p-rel">Relativistic (β=0.60, 35°)</button>
+      <button type="button" id="p-ultra">Ultra-Fast (β=0.92, 140°)</button>
+      <button type="button" id="p-var">Nichtuniform (+0.6 / −0.6)</button>
+      <button type="button" id="p-phi">Goldener Schritt (q=φ)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Dual-Euler-Ebene &amp; Geschwindigkeitsvektor</h2>
+    <svg id="plot" viewBox="-1.35 -1.35 2.7 1.65" aria-label="Dual-Euler Einheitskreis">
+      <line x1="-1.25" y1="0" x2="1.25" y2="0" stroke="#30363d" stroke-width="0.01"/>
+      <line x1="0" y1="-1.25" x2="0" y2="0.2" stroke="#30363d" stroke-width="0.01"/>
+      <path d="M -1 0 A 1 1 0 0 1 1 0" fill="none" stroke="#58a6ff" stroke-width="0.015"/>
+      <circle cx="0" cy="0" r="1" fill="none" stroke="#21262d" stroke-width="0.008" stroke-dasharray="0.04 0.04"/>
+      <line id="vec-rel" x1="0" y1="0" x2="0.6" y2="-0.8" stroke="#3fb950" stroke-width="0.018"/>
+      <line id="vec-sum" x1="0" y1="0" x2="0.6" y2="-0.8" stroke="#e3b341" stroke-width="0.014" stroke-dasharray="0.04 0.03"/>
+      <circle id="pt-rel" cx="0.6" cy="-0.8" r="0.035" fill="#3fb950"/>
+      <circle id="pt-sum" cx="0.6" cy="-0.8" r="0.028" fill="#e3b341"/>
+      <line id="vec-dir" x1="0" y1="0" x2="0.49" y2="-0.34" stroke="#a371f7" stroke-width="0.014"/>
+      <circle id="pt-dir" cx="0.49" cy="-0.34" r="0.024" fill="#a371f7"/>
+      <text x="-1.2" y="0.16" fill="#8b949e" font-size="0.08">Grün: z_rel = β + iD_rel</text>
+      <text x="-0.08" y="0.16" fill="#e3b341" font-size="0.08">Gold: z_sum = β + iD_sum</text>
+    </svg>
+  </section>
+
+  <section class="card" style="grid-column: 1 / -1;">
+    <h2>Messgrößen &amp; Invariantenmonitor</h2>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="metric"><div class="k">β = (t₊−t₋)/(t₊+t₋)</div><div class="v" id="m-b">0</div></div>
+      <div class="metric"><div class="k">D_rel = 2√(t₊t₋)/(t₊+t₋)</div><div class="v ok" id="m-dr">1</div></div>
+      <div class="metric"><div class="k">D_sum = √(2T₀/(t₊+t₋))</div><div class="v gold" id="m-ds">1</div></div>
+      <div class="metric"><div class="k">Varianzdefekt V = D_rel²−D_sum²</div><div class="v" id="m-v">0</div></div>
+      <div class="metric"><div class="k">Rapidität η = ½ ln(t₊/t₋)</div><div class="v" id="m-eta">0</div></div>
+      <div class="metric"><div class="k">Parameter q = √(t₊/t₋)</div><div class="v" id="m-q">1</div></div>
+      <div class="metric"><div class="k">Euler-Winkel θ_E</div><div class="v" id="m-th">90.000°</div></div>
+      <div class="metric"><div class="k">Harmonisch T_H = 2t₊t₋/(t₊+t₋)</div><div class="v" id="m-tharm">1</div></div>
+      <div class="metric"><div class="k">vₓ/c = β cos α</div><div class="v" id="m-vx">0</div></div>
+      <div class="metric"><div class="k">vᵧ/c = β sin α</div><div class="v" id="m-vy">0</div></div>
+      <div class="metric"><div class="k">Kontrolle β² + D_rel²</div><div class="v ok" id="m-c1">1</div></div>
+      <div class="metric"><div class="k">Kontrolle (vₓ²+vᵧ²)/c² + D_rel²</div><div class="v ok" id="m-c2">1</div></div>
+    </div>
+  </section>
+
+  <p class="note">
+    <strong>Methodischer Hinweis (Anti-Zirkularität):</strong> Dieser Rechner visualisiert ausschließlich die algebraischen,
+    komplexen und varianztheoretischen Identitäten aus <code>EulerSagnacController.lean</code>, <code>SagnacTraversalVariance.lean</code>,
+    <code>DualEulerReconstruction.lean</code> und <code>MultidimensionalEulerController.lean</code>.
+    Die Laufzeitfader <code>t₊</code>, <code>t₋</code> und <code>T₀</code> sind unabhängig einstellbar, sodass ein Profildefekt
+    <code>V ≠ 0</code> sichtbar bleibt. Eine physikalische Selektion von <code>D_in = sech η</code> (vgl. <code>ClockSelectionNoGo.lean</code>)
+    und eine Gleichsetzung von <code>V</code> mit Raumzeitkrümmung sind ausdrücklich <strong>nicht</strong> bewiesen.
+  </p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const PHI = (1 + Math.sqrt(5)) / 2;
+function fmt(x, d=6) { return Number.isFinite(x) ? x.toFixed(d) : '—'; }
+function update() {
+  const tp = parseFloat($('tp').value);
+  const tm = parseFloat($('tm').value);
+  const t0 = parseFloat($('t0').value);
+  const alphaDeg = parseFloat($('alpha').value);
+  const alpha = alphaDeg * Math.PI / 180;
+  const S = tp + tm;
+  const b = (tp - tm) / S;
+  const dRel = 2 * Math.sqrt(tp * tm) / S;
+  const dSum = Math.sqrt(2 * t0 / S);
+  const tH = 2 * tp * tm / S;
+  const V = dRel * dRel - dSum * dSum;
+  const q = Math.sqrt(tp / tm);
+  const eta = Math.log(q);
+  const thDeg = (2 * Math.atan(Math.exp(-eta))) * 180 / Math.PI;
+  const vx = b * Math.cos(alpha);
+  const vy = b * Math.sin(alpha);
+  $('lbl-tp').textContent = fmt(tp);
+  $('lbl-tm').textContent = fmt(tm);
+  $('lbl-t0').textContent = fmt(t0);
+  $('lbl-b').textContent = fmt(Math.abs(b));
+  $('lbl-a').textContent = fmt(alphaDeg, 1) + '°';
+  $('m-b').textContent = fmt(b);
+  $('m-dr').textContent = fmt(dRel);
+  $('m-ds').textContent = fmt(dSum);
+  const mv = $('m-v');
+  mv.textContent = fmt(V);
+  mv.className = 'v ' + (Math.abs(V) < 1e-4 ? 'ok' : (V > 0 ? 'gold' : 'err'));
+  $('m-eta').textContent = fmt(eta);
+  $('m-q').textContent = fmt(q);
+  $('m-th').textContent = fmt(thDeg, 3) + '°';
+  $('m-tharm').textContent = fmt(tH);
+  $('m-vx').textContent = fmt(vx);
+  $('m-vy').textContent = fmt(vy);
+  $('m-c1').textContent = fmt(b*b + dRel*dRel, 12);
+  $('m-c2').textContent = fmt(vx*vx + vy*vy + dRel*dRel, 12);
+  $('vec-rel').setAttribute('x2', b); $('vec-rel').setAttribute('y2', -dRel);
+  $('pt-rel').setAttribute('cx', b); $('pt-rel').setAttribute('cy', -dRel);
+  const dsClamped = Math.min(dSum, 1.2);
+  $('vec-sum').setAttribute('x2', b); $('vec-sum').setAttribute('y2', -dsClamped);
+  $('pt-sum').setAttribute('cx', b); $('pt-sum').setAttribute('cy', -dsClamped);
+  $('vec-dir').setAttribute('x2', vx); $('vec-dir').setAttribute('y2', -vy);
+  $('pt-dir').setAttribute('cx', vx); $('pt-dir').setAttribute('cy', -vy);
+}
+function setHomog(b, aDeg) {
+  const t0 = parseFloat($('t0').value);
+  $('tp').value = (t0 / (1 - b)).toFixed(4);
+  $('tm').value = (t0 / (1 + b)).toFixed(4);
+  $('beta').value = Math.abs(b);
+  if (aDeg !== undefined) $('alpha').value = aDeg;
+  update();
+}
+$('beta').addEventListener('input', () => setHomog(parseFloat($('beta').value)));
+['tp','tm','t0','alpha'].forEach(id => $(id).addEventListener('input', update));
+$('p-rest').onclick = () => { $('t0').value = 1; setHomog(0, 0); };
+$('p-rel').onclick = () => { $('t0').value = 1; setHomog(0.60, 35); };
+$('p-ultra').onclick = () => { $('t0').value = 1; setHomog(0.92, 140); };
+$('p-var').onclick = () => { $('t0').value = 1; $('tp').value = 1.5625; $('tm').value = 1.5625; $('beta').value = 0; update(); };
+$('p-phi').onclick = () => { $('t0').value = 1; setHomog((PHI*PHI - 1) / (PHI*PHI + 1), 0); };
+update();
+</script>
+</body>
+</html>
