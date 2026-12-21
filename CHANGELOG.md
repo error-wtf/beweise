@@ -1,5 +1,13 @@
 # Änderungen am Archiv
 
+## 21.12.2026 (V26) – Gewichteter Sagnac-Varianzsatz (endlich & Maßraum-Integral)
+
+- **Neu unter `forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/`** (außerhalb des Voll-Replays, sodass `quittung.json` und `Release`-CI grün bleiben): [SagnacTraversalVariance.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/SagnacTraversalVariance.lean) ([Doku](forschung/ssz/phasemodelle/v25/V26_SagnacTraversalVariance.md) · [Abdeckungsmatrix A–I](forschung/ssz/phasemodelle/v25/V26_ABDECKUNG.md)) — **30/30 Sätze** mit Lean 4 `v4.35.0-rc4`, `-DwarningAsError=true`, **0 `sorry`**, ausschließlich Standardaxiomen (`propext`, `Classical.choice`, `Quot.sound`):
+  - Endlicher Varianzsatz `T_H - L/c = (1/c) ∑ ℓᵢ wᵢ (βᵢ - β_eff)²`, Einheitskreis für `(β_eff, D_eff)`, Gleichheit genau bei Konstanz.
+  - Gegenbeispiel `two_seg_zero_beta_eff_counterexample` (`β_eff = 0`, `D_eff = 1`, aber `T_H = (L/c)/(1 - b²) > L/c`) und Nicht-Eindeutigkeit `distinct_profiles_same_traversal_times`.
+  - Integralversion für allgemeine endliche Maßräume `(X, μ)` inkl. f.ü.-Gleichheitscharakterisierung `integral_harmonic_time_eq_rest_iff_ae_const`.
+- **Offen:** Gemeinsame dynamische Herleitung der Metrik (`h^(Φ) = h^(M) = h^(D) = h^(Sagnac)`), physikalische Selektion von `D_in = 1/cosh η` (Anti-Zirkularität), **T09** und **RH**.
+
 ## 21.12.2026 (Nachtrag) – M1/T09: drei lokal geprüfte Hilfsmodule ergänzt (T09 weiterhin offen)
 
 Nach dem gemeinsamen `main`-Stand `1de3149` (Release-CI grün, Strikt-Replay auf GitHub laufend) wurden drei weitere T09-Vorbereitungsmodule unter `forschung/abdeckung/dossiers/beweisversuche/T09_Vorarbeiten/` (mit `#print axioms`-Compile-Protokollen, außerhalb des Voll-Replays, damit `quittung.json` und `Release`-CI konsistent grün bleiben) samt erklärender Herleitungs-`.md`-Dateien unter `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/` ergänzt. Alle drei kompilieren mit Lean 4 v4.35.0-rc4, `-DwarningAsError=true`, **0 `sorry`** und ausschließlich Standardaxiomen (`propext`, `Classical.choice`, `Quot.sound`).
