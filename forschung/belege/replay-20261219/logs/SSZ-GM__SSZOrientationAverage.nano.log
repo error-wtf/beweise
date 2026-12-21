@@ -1,0 +1,201 @@
+theorem SSZPaper.Orientation.cycle_remainder_bound (n r err : Real) (hn : LT.lt (OfNat.ofNat 0) n)
+  (hr : LE.le (OfNat.ofNat 0) r) (hr5 : LE.le r (OfNat.ofNat 4)) (he : LE.le (abs err) (HMul.hMul (OfNat.ofNat 2) r)) :
+  LE.le (abs (HDiv.hDiv err n)) (HDiv.hDiv (OfNat.ofNat 8) n) :=
+  _
+
+theorem SSZPaper.Orientation.equal_configuration_weight (s1 s2 s3 s4 s5 : Real) :
+  Eq
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv s1 (OfNat.ofNat 4)) (HDiv.hDiv s2 (OfNat.ofNat 4)))
+            (HDiv.hDiv s3 (OfNat.ofNat 4))) (HDiv.hDiv s4 (OfNat.ofNat 4))) (HDiv.hDiv s5 (OfNat.ofNat 4)))
+      (OfNat.ofNat 5)) (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd s1 s2) s3) s4) s5) (OfNat.ofNat 20)) :=
+  _
+
+theorem SSZPaper.Orientation.golden_conditions (b : Real)
+  (h : Eq (HPow.hPow b (OfNat.ofNat 2)) (HAdd.hAdd b (OfNat.ofNat 1))) :
+  And
+    (Eq (HAdd.hAdd (HPow.hPow (HSub.hSub b (OfNat.ofNat 1)) (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+      (OfNat.ofNat 3)) (Eq (HMul.hMul (HSub.hSub b (OfNat.ofNat 1)) b) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZPaper.Orientation.golden_fourth (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) :
+  Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 4)) (HPow.hPow b (OfNat.ofNat 4))) (OfNat.ofNat 7) :=
+  _
+
+theorem SSZPaper.Orientation.golden_sixth (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) :
+  Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 6)) (HPow.hPow b (OfNat.ofNat 6))) (OfNat.ofNat 18) :=
+  _
+
+theorem SSZPaper.Orientation.normalized_fourth (a b x y z : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) :
+  Eq (HDiv.hDiv (SSZPaper.Orientation.rawMoment (OfNat.ofNat 4) a b x y z) (OfNat.ofNat 9))
+    (HDiv.hDiv
+      (HPow.hPow
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+          (HPow.hPow z (OfNat.ofNat 2))) (OfNat.ofNat 2)) (OfNat.ofNat 5)) :=
+  _
+
+theorem SSZPaper.Orientation.normalized_second (a b x y z : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3)) :
+  Eq (HDiv.hDiv (SSZPaper.Orientation.rawMoment (OfNat.ofNat 2) a b x y z) (OfNat.ofNat 3))
+    (HDiv.hDiv
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2)))
+      (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZPaper.Orientation.pairPower.eq_1 (k : Nat) (u : Real) :
+  Eq (SSZPaper.Orientation.pairPower k u) (HAdd.hAdd (HPow.hPow u k) (HPow.hPow (Neg.neg u) k)) :=
+  _
+
+theorem SSZPaper.Orientation.rawMoment._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 19) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Orientation.rawMoment.eq_1 (k : Nat) (a b x y z : Real) :
+  Eq (SSZPaper.Orientation.rawMoment k a b x y z)
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd
+                  (HAdd.hAdd
+                    (HAdd.hAdd
+                      (HAdd.hAdd (SSZPaper.Orientation.pairPower k (HAdd.hAdd (HAdd.hAdd x y) z))
+                        (SSZPaper.Orientation.pairPower k (HSub.hSub (HAdd.hAdd x y) z)))
+                      (SSZPaper.Orientation.pairPower k (HAdd.hAdd (HSub.hSub x y) z)))
+                    (SSZPaper.Orientation.pairPower k (HSub.hSub (HSub.hSub x y) z)))
+                  (SSZPaper.Orientation.pairPower k (HAdd.hAdd (HMul.hMul a y) (HMul.hMul b z))))
+                (SSZPaper.Orientation.pairPower k (HSub.hSub (HMul.hMul a y) (HMul.hMul b z))))
+              (SSZPaper.Orientation.pairPower k (HAdd.hAdd (HMul.hMul b x) (HMul.hMul a z))))
+            (SSZPaper.Orientation.pairPower k (HSub.hSub (HMul.hMul b x) (HMul.hMul a z))))
+          (SSZPaper.Orientation.pairPower k (HAdd.hAdd (HMul.hMul a x) (HMul.hMul b y))))
+        (SSZPaper.Orientation.pairPower k (HSub.hSub (HMul.hMul a x) (HMul.hMul b y)))) (OfNat.ofNat 20)) :=
+  _
+
+theorem SSZPaper.Orientation.raw_five (a b x y z : Real) :
+  Eq (SSZPaper.Orientation.rawMoment (OfNat.ofNat 5) a b x y z) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.Orientation.raw_four (a b x y z : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) :
+  Eq (SSZPaper.Orientation.rawMoment (OfNat.ofNat 4) a b x y z)
+    (HDiv.hDiv
+      (HMul.hMul (OfNat.ofNat 9)
+        (HPow.hPow
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+            (HPow.hPow z (OfNat.ofNat 2))) (OfNat.ofNat 2))) (OfNat.ofNat 5)) :=
+  _
+
+theorem SSZPaper.Orientation.raw_one (a b x y z : Real) :
+  Eq (SSZPaper.Orientation.rawMoment (OfNat.ofNat 1) a b x y z) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.Orientation.raw_six (a b x y z : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) :
+  Eq (SSZPaper.Orientation.rawMoment (OfNat.ofNat 6) a b x y z)
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HMul.hMul (OfNat.ofNat 4)
+            (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 6)) (HPow.hPow y (OfNat.ofNat 6)))
+              (HPow.hPow z (OfNat.ofNat 6))))
+          (HMul.hMul (HAdd.hAdd (OfNat.ofNat 6) (HMul.hMul (OfNat.ofNat 3) (HPow.hPow a (OfNat.ofNat 2))))
+            (HAdd.hAdd
+              (HAdd.hAdd (HMul.hMul (HPow.hPow x (OfNat.ofNat 4)) (HPow.hPow y (OfNat.ofNat 2)))
+                (HMul.hMul (HPow.hPow y (OfNat.ofNat 4)) (HPow.hPow z (OfNat.ofNat 2))))
+              (HMul.hMul (HPow.hPow z (OfNat.ofNat 4)) (HPow.hPow x (OfNat.ofNat 2))))))
+        (HMul.hMul (HAdd.hAdd (OfNat.ofNat 6) (HMul.hMul (OfNat.ofNat 3) (HPow.hPow b (OfNat.ofNat 2))))
+          (HAdd.hAdd
+            (HAdd.hAdd (HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 4)))
+              (HMul.hMul (HPow.hPow y (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 4))))
+            (HMul.hMul (HPow.hPow z (OfNat.ofNat 2)) (HPow.hPow x (OfNat.ofNat 4))))))
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 36) (HPow.hPow x (OfNat.ofNat 2))) (HPow.hPow y (OfNat.ofNat 2)))
+        (HPow.hPow z (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZPaper.Orientation.raw_three (a b x y z : Real) :
+  Eq (SSZPaper.Orientation.rawMoment (OfNat.ofNat 3) a b x y z) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.Orientation.raw_two (a b x y z : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3)) :
+  Eq (SSZPaper.Orientation.rawMoment (OfNat.ofNat 2) a b x y z)
+    (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.Orientation.raw_zero (a b x y z : Real) :
+  Eq (SSZPaper.Orientation.rawMoment (OfNat.ofNat 0) a b x y z) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZPaper.Orientation.sixth_axis (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) :
+  Eq
+    (HDiv.hDiv (SSZPaper.Orientation.rawMoment (OfNat.ofNat 6) a b (OfNat.ofNat 1) (OfNat.ofNat 0) (OfNat.ofNat 0))
+      (OfNat.ofNat 27)) (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 27)) :=
+  _
+
+theorem SSZPaper.Orientation.sixth_axis_difference :
+  Eq (HSub.hSub (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 27)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 7)))
+    (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 189)) :=
+  _
+
+theorem SSZPaper.Orientation.tetraOK._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Orientation.tetra_config_1 (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) (hd : Eq (HSub.hSub b a) (OfNat.ofNat 1)) :
+  SSZPaper.Orientation.tetraOK
+    (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))))
+    (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 1)))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 1)))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1)))) :=
+  _
+
+theorem SSZPaper.Orientation.tetra_config_2 (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) (hd : Eq (HSub.hSub b a) (OfNat.ofNat 1)) :
+  SSZPaper.Orientation.tetraOK (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 1)))
+    (Prod.mk (OfNat.ofNat 0) (Prod.mk (Neg.neg a) (Neg.neg b))) (Prod.mk (Neg.neg a) (Prod.mk b (OfNat.ofNat 0)))
+    (Prod.mk b (Prod.mk (OfNat.ofNat 0) a)) :=
+  _
+
+theorem SSZPaper.Orientation.tetra_config_3 (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) (hd : Eq (HSub.hSub b a) (OfNat.ofNat 1)) :
+  SSZPaper.Orientation.tetraOK (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1))))
+    (Prod.mk (Neg.neg a) (Prod.mk (Neg.neg b) (OfNat.ofNat 0))) (Prod.mk b (Prod.mk (OfNat.ofNat 0) (Neg.neg a)))
+    (Prod.mk (OfNat.ofNat 0) (Prod.mk a b)) :=
+  _
+
+theorem SSZPaper.Orientation.tetra_config_4 (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) (hd : Eq (HSub.hSub b a) (OfNat.ofNat 1)) :
+  SSZPaper.Orientation.tetraOK (Prod.mk (OfNat.ofNat 1) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))))
+    (Prod.mk (Neg.neg b) (Prod.mk (OfNat.ofNat 0) (Neg.neg a))) (Prod.mk (OfNat.ofNat 0) (Prod.mk (Neg.neg a) b))
+    (Prod.mk a (Prod.mk b (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZPaper.Orientation.tetra_config_5 (a b : Real)
+  (h2 : Eq (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 3))
+  (hab : Eq (HMul.hMul a b) (OfNat.ofNat 1)) (hd : Eq (HSub.hSub b a) (OfNat.ofNat 1)) :
+  SSZPaper.Orientation.tetraOK (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 1)))
+    (Prod.mk (OfNat.ofNat 0) (Prod.mk a (Neg.neg b))) (Prod.mk (Neg.neg b) (Prod.mk (OfNat.ofNat 0) a))
+    (Prod.mk a (Prod.mk (Neg.neg b) (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

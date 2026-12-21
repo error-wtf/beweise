@@ -1,0 +1,54 @@
+[
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHAuditProfileOrigin.bigT._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHAuditProfileOrigin.bigT.eq_1",
+  "type": "∀ (Φ : ℝ → ℝ) (x : ℝ),\n  RHAuditProfileOrigin.bigT Φ x = (2 * deriv Φ x * deriv (deriv Φ) x - deriv (deriv (deriv Φ)) x) / deriv (deriv Φ) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHAuditProfileOrigin.bigT_origin_zero",
+  "type": "∀ {Φ : ℝ → ℝ},\n  (∀ (x : ℝ), Φ (-x) = Φ x) →\n    Differentiable ℝ Φ →\n      Differentiable ℝ (deriv Φ) →\n        Differentiable ℝ (deriv (deriv Φ)) →\n          0 < deriv (deriv Φ) 0 →\n            deriv Φ 0 = 0 ∧ deriv (deriv (deriv Φ)) 0 = 0 ∧ RHAuditProfileOrigin.bigT Φ 0 = 0 ∧ deriv (deriv Φ) 0 ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHAuditProfileOrigin.even_deriv_at_zero",
+  "type": "∀ {g : ℝ → ℝ}, (∀ (x : ℝ), g (-x) = g x) → DifferentiableAt ℝ g 0 → deriv g 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHAuditProfileOrigin.even_second_deriv",
+  "type": "∀ {f : ℝ → ℝ},\n  (∀ (x : ℝ), f (-x) = f x) →\n    Differentiable ℝ f → Differentiable ℝ (deriv f) → ∀ (x : ℝ), deriv (deriv f) (-x) = deriv (deriv f) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHAuditProfileOrigin.profile_origin_odd_moments",
+  "type": "∀ {Φ : ℝ → ℝ},\n  (∀ (x : ℝ), Φ (-x) = Φ x) →\n    Differentiable ℝ Φ →\n      Differentiable ℝ (deriv Φ) → Differentiable ℝ (deriv (deriv Φ)) → deriv Φ 0 = 0 ∧ deriv (deriv (deriv Φ)) 0 = 0"
+ }
+]

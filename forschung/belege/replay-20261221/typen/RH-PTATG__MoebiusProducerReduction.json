@@ -1,0 +1,713 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.Hcut.eq_1",
+  "type": "∀ (R X : ℝ), RH.ProducerReduction.Hcut R X = ⌊√(R * X)⌋₊"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.Hcut_bounds",
+  "type": "∀ (R X : ℝ),\n  0 < R → 0 < X → ↑(RH.ProducerReduction.Hcut R X) ≤ √(R * X) ∧ √(R * X) < ↑(RH.ProducerReduction.Hcut R X) + 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.Hcut_sq_le",
+  "type": "∀ (R X : ℝ), 0 < R → 0 < X → ↑(RH.ProducerReduction.Hcut R X) ^ 2 ≤ R * X"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.T_W.eq_1",
+  "type": "∀ (W : ℝ → ℂ) (X : ℝ),\n  RH.ProducerReduction.T_W W X = ∑' (n : ℕ), if n = 0 then 0 else RH.ProducerReduction.μ n / ↑n * W (↑n / X)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.T_W_eq_sum_Icc",
+  "type": "∀ (W : ℝ → ℂ) {R X : ℝ} {N : ℕ},\n  0 < X →\n    R * X < ↑N →\n      (∀ y ∉ Set.Icc 1 R, W y = 0) →\n        RH.ProducerReduction.T_W W X = ∑ n ∈ Finset.Icc 1 N, RH.ProducerReduction.μ n / ↑n * W (↑n / X)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.T_W_eq_sum_Icc._proof_1_3",
+  "type": "∀ {N : ℕ} (n : ℕ), 1 ≤ n ∧ n ≤ N → n = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.T_W_eq_sum_Icc._proof_1_4",
+  "type": "∀ {N : ℕ} (n : ℕ), 1 ≤ n → ¬(1 ≤ n ∧ n ≤ N) → ¬N < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.T_W_eq_sum_Icc._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.T_W_eq_sum_Icc._simp_1_5",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] {a b x : α}, (x ∈ Set.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.T_W_eq_sum_Icc._simp_1_6",
+  "type": "∀ {a b : Prop}, (¬(a ∧ b)) = (¬a ∨ ¬b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.dconv.eq_1",
+  "type": "∀ (f g : ℕ → ℂ) (n : ℕ), RH.ProducerReduction.dconv f g n = if n = 0 then 0 else ∑ d ∈ n.divisors, f d * g (n / d)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.done.eq_1",
+  "type": "∀ (x : ℕ), RH.ProducerReduction.done x = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.moebius_decomposition",
+  "type": "∀ (H n : ℕ),\n  RH.ProducerReduction.μ n =\n    2 * RH.ProducerReduction.μLe H n -\n        RH.ProducerReduction.dconv\n          (RH.ProducerReduction.dconv (RH.ProducerReduction.μLe H) (RH.ProducerReduction.μLe H))\n          RH.ProducerReduction.done n +\n      RH.ProducerReduction.dconv (RH.ProducerReduction.dconv (RH.ProducerReduction.μGt H) (RH.ProducerReduction.μGt H))\n        RH.ProducerReduction.done n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.moebius_middle",
+  "type": "∀ (H n : ℕ),\n  H < n →\n    n < (H + 1) ^ 2 →\n      RH.ProducerReduction.μ n =\n        -RH.ProducerReduction.dconv\n            (RH.ProducerReduction.dconv (RH.ProducerReduction.μLe H) (RH.ProducerReduction.μLe H))\n            RH.ProducerReduction.done n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.moebius_sum_divisors",
+  "type": "∀ (n : ℕ), n ≠ 0 → ∑ d ∈ n.divisors, RH.ProducerReduction.μ d = if n = 1 then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.n_above_cut",
+  "type": "∀ (R X n : ℝ), 1 < R → R < X → X ≤ n → n ≤ R * X → ↑(RH.ProducerReduction.Hcut R X) < n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction",
+  "type": "∀ (W : ℝ → ℂ) {R X : ℝ},\n  1 < R →\n    R < X →\n      (∀ y ∉ Set.Icc 1 R, W y = 0) →\n        RH.ProducerReduction.T_W W X =\n          -∑ a ∈ Finset.Icc 1 (RH.ProducerReduction.Hcut R X),\n              ∑ b ∈ Finset.Icc 1 (RH.ProducerReduction.Hcut R X),\n                RH.ProducerReduction.μ a * RH.ProducerReduction.μ b / (↑a * ↑b) *\n                  RH.ProducerReduction.vaughanK W (↑a * ↑b / X)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_13",
+  "type": "∀ {R X : ℝ} (a : ℕ),\n  1 ≤ a ∧ a ≤ ⌈R * X⌉₊ + 1 → ¬(1 ≤ a ∧ a ≤ RH.ProducerReduction.Hcut R X) → ¬RH.ProducerReduction.Hcut R X < a → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_14",
+  "type": "∀ {R X : ℝ} (a b : ℕ), 1 ≤ a ∧ a ≤ RH.ProducerReduction.Hcut R X → ¬0 < a → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_15",
+  "type": "∀ {R X : ℝ} (a b : ℕ), 1 ≤ b ∧ b ≤ RH.ProducerReduction.Hcut R X → ¬0 < b → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_16",
+  "type": "∀ {R X : ℝ} (a b : ℕ), ¬⌈R * X⌉₊ < ⌈R * X⌉₊ + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_17",
+  "type": "∀ {R X : ℝ} (a b m : ℕ), 1 ≤ m ∧ m ≤ (⌈R * X⌉₊ + 1) / (a * b) → m = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_19",
+  "type": "∀ {R X : ℝ} (a b : ℕ), 1 ≤ a ∧ a ≤ RH.ProducerReduction.Hcut R X → ∀ (m : ℕ), a = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_2",
+  "type": "∀ {R X : ℝ} (n : ℕ), 1 ≤ n ∧ n ≤ ⌈R * X⌉₊ + 1 → n = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_20",
+  "type": "∀ {R X : ℝ} (a b : ℕ), 1 ≤ b ∧ b ≤ RH.ProducerReduction.Hcut R X → ∀ (m : ℕ), b = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._proof_1_3",
+  "type": "∀ {R X : ℝ}, ¬⌈R * X⌉₊ < ⌈R * X⌉₊ + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_1",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_10",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_11",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] {a b x : α}, (x ∈ Set.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_12",
+  "type": "∀ {a b : Prop}, (¬(a ∧ b)) = (¬a ∨ ¬b)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_6",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_8",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.producer_reduction._simp_1_9",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.tail_vanishes",
+  "type": "∀ (H n : ℕ),\n  n < (H + 1) ^ 2 →\n    RH.ProducerReduction.dconv (RH.ProducerReduction.dconv (RH.ProducerReduction.μGt H) (RH.ProducerReduction.μGt H))\n        RH.ProducerReduction.done n =\n      0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.tail_vanishes._proof_1_2",
+  "type": "∀ (H n : ℕ), n < (H + 1) ^ 2 → ∀ d ≤ n, ∀ (e : ℕ), e * (d / e) = d → (H + 1) ^ 2 ≤ d → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.vaughanK.eq_1",
+  "type": "∀ (W : ℝ → ℂ) (y : ℝ), RH.ProducerReduction.vaughanK W y = ∑' (m : ℕ), if m = 0 then 0 else W (↑m * y) / ↑m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.vaughanK_eq_sum_Icc",
+  "type": "∀ (W : ℝ → ℂ) {R X y : ℝ} {N : ℕ},\n  0 < y →\n    1 ≤ X →\n      R * X / y < ↑N →\n        (∀ y ∉ Set.Icc 1 R, W y = 0) → RH.ProducerReduction.vaughanK W y = ∑ m ∈ Finset.Icc 1 N, W (↑m * y) / ↑m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.μ.eq_1",
+  "type": "∀ (n : ℕ), RH.ProducerReduction.μ n = ↑(ArithmeticFunction.moebius n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.μGt.eq_1",
+  "type": "∀ (H n : ℕ), RH.ProducerReduction.μGt H n = if H < n then RH.ProducerReduction.μ n else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.μGt_vanishes",
+  "type": "∀ (H n : ℕ), n ≤ H → RH.ProducerReduction.μGt H n = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.μLe.eq_1",
+  "type": "∀ (H n : ℕ), RH.ProducerReduction.μLe H n = if n ≤ H then RH.ProducerReduction.μ n else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.ProducerReduction.μLe_vanishes",
+  "type": "∀ (H n : ℕ), H < n → RH.ProducerReduction.μLe H n = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf._proof_1",
+  "type": "∀ (f : ℕ → ℂ), (if 0 = 0 then 0 else f 0) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf_apply_ne",
+  "type": "∀ (f : ℕ → ℂ) {n : ℕ}, n ≠ 0 → (RH.ProducerReduction.afOf✝ f) n = f n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf_apply_zero",
+  "type": "∀ (f : ℕ → ℂ), (RH.ProducerReduction.afOf✝ f) 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.afOf_dconv",
+  "type": "∀ (f g : ℕ → ℂ),\n  RH.ProducerReduction.afOf✝ (RH.ProducerReduction.dconv f g) =\n    RH.ProducerReduction.afOf✝ f * RH.ProducerReduction.afOf✝ g"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.afSub_apply",
+  "type": "∀ (u v : ArithmeticFunction ℂ) (m : ℕ), (u - v) m = u m - v m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_apply_ne",
+  "type": "∀ (f g : ℕ → ℂ) {n : ℕ}, n ≠ 0 → RH.ProducerReduction.dconv f g n = ∑ d ∈ n.divisors, f d * g (n / d)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_apply_zero",
+  "type": "∀ (f g : ℕ → ℂ), RH.ProducerReduction.dconv f g 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_done_expand",
+  "type": "∀ (f g : ℕ → ℂ) {n : ℕ},\n  n ≠ 0 →\n    RH.ProducerReduction.dconv (RH.ProducerReduction.dconv f g) RH.ProducerReduction.done n =\n      ∑ d ∈ n.divisors, ∑ e ∈ d.divisors, f e * g (d / e)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.dconv_eq_af_mul",
+  "type": "∀ (f g : ℕ → ℂ) (n : ℕ),\n  RH.ProducerReduction.dconv f g n = (RH.ProducerReduction.afOf✝ f * RH.ProducerReduction.afOf✝ g) n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.muLe_add_muGt",
+  "type": "∀ (H n : ℕ), RH.ProducerReduction.μLe H n + RH.ProducerReduction.μGt H n = RH.ProducerReduction.μ n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.mu_zero",
+  "type": "RH.ProducerReduction.μ 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple",
+  "type": "∀ (K : ℕ) (G : ℕ → ℕ → ℕ → ℂ),\n  ∑ n ∈ Finset.Icc 1 K, ∑ d ∈ n.divisors, ∑ e ∈ d.divisors, G (d / e) e n =\n    ∑ a ∈ Finset.Icc 1 K, ∑ b ∈ Finset.Icc 1 K, ∑ m ∈ Finset.Icc 1 (K / (a * b)), G a b (a * b * m)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_10",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ), 1 ≤ p.2.1 → ¬0 < p.2.1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_11",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ), p.1 * p.2.1 * p.2.2 ≤ K → p.1 * p.2.1 ≤ p.1 * p.2.1 * p.2.2 → ¬p.1 * p.2.1 ≤ K → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_12",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ), 1 ≤ p.1 → ¬0 < p.1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_13",
+  "type": "∀ (K a : ℕ), 1 ≤ a ∧ a ≤ K → ¬0 < a → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_3",
+  "type": "∀ (K n : ℕ), 1 ≤ n ∧ n ≤ K → n = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_4",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ), 1 ≤ p.2.1 → 0 = p.2.1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_5",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ), 1 ≤ p.1 → 0 = p.1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_6",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ), 1 ≤ p.2.2 → ¬0 < p.2.2 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_7",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ),\n  1 ≤ p.2.1 → p.2.2 * (p.2.1 / p.2.2) = p.2.1 → p.2.1 / p.2.2 * p.2.2 = p.2.1 → ¬0 < p.2.1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_8",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ),\n  p.2.1 ≤ K →\n    p.2.2 * (p.2.1 / p.2.2) = p.2.1 → p.2.1 / p.2.2 * p.2.2 = p.2.1 → p.2.1 / p.2.2 ≤ p.2.1 → ¬p.2.1 / p.2.2 ≤ K → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._proof_1_9",
+  "type": "∀ (K : ℕ) (p : ℕ × ℕ × ℕ),\n  p.1 ≤ K → p.2.1 * (p.1 / p.2.1) = p.1 → p.1 / p.2.1 * p.2.1 = p.1 → p.1 / p.2.1 ≤ p.1 → ¬p.1 / p.2.1 ≤ K → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._simp_1_1",
+  "type": "∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} {p : α × β}, (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.reindex_triple._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'",
+  "type": "∀ (W : ℝ → ℂ) {R y : ℝ} {N : ℕ},\n  0 < y →\n    R / y < ↑N + 1 →\n      (∀ t ∉ Set.Icc 1 R, W t = 0) → RH.ProducerReduction.vaughanK W y = ∑ m ∈ Finset.Icc 1 N, W (↑m * y) / ↑m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._proof_1_12",
+  "type": "∀ {N : ℕ} (m : ℕ), N < m → ¬N + 1 ≤ m → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._proof_1_3",
+  "type": "∀ {N : ℕ} (m : ℕ), 1 ≤ m ∧ m ≤ N → m = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._proof_1_4",
+  "type": "∀ {N : ℕ} (m : ℕ), 1 ≤ m → ¬(1 ≤ m ∧ m ≤ N) → ¬N < m → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_10",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_11",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_13",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] {a b x : α}, (x ∈ Set.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_14",
+  "type": "∀ {a b : Prop}, (¬(a ∧ b)) = (¬a ∨ ¬b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_6",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_7",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_8",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.MoebiusProducerReduction.0.RH.ProducerReduction.vaughanK_eq_sum_Icc'._simp_1_9",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ }
+]

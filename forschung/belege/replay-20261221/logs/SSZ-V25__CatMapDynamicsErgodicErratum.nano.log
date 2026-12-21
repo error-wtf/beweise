@@ -1,0 +1,286 @@
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.P.eq_1.{u} :
+  Eq CarmenCore.V25.CatMapDynamicsErgodicErratum.P
+    (DFunLike.coe (Matrix.reindexRingEquiv Int (Equiv.symm Equiv.ulift))
+      CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.P_det.{u_1} :
+  Eq (Matrix.det CarmenCore.V25.CatMapDynamicsErgodicErratum.P) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.P_pow.{u} (k : Nat) :
+  Eq (HPow.hPow CarmenCore.V25.CatMapDynamicsErgodicErratum.P (HAdd.hAdd k (OfNat.ofNat 1)))
+    (DFunLike.coe (Matrix.reindexRingEquiv Int (Equiv.symm Equiv.ulift))
+      (HPow.hPow CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic (HAdd.hAdd k (OfNat.ofNat 1)))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.P_pow_transpose_ne_one.{u_1} (k : Nat)
+  (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (Matrix.transpose (HPow.hPow CarmenCore.V25.CatMapDynamicsErgodicErratum.P k)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.P_pow_transpose_ne_one._proof_1_2 (k : Nat)
+  (hk : LE.le (OfNat.ofNat 1) k) (j : Nat) (hj : Eq k (HAdd.hAdd (OfNat.ofNat 1) j))
+  (hp : Eq (HAdd.hAdd (Nat.cast j) (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.P_transpose_fixed.{u_1} :
+  Eq
+    (Matrix.mulVec (Matrix.transpose CarmenCore.V25.CatMapDynamicsErgodicErratum.P)
+      CarmenCore.V25.CatMapDynamicsErgodicErratum.c) CarmenCore.V25.CatMapDynamicsErgodicErratum.c :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.c._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.c.eq_1.{u} (i : ULift (Fin (OfNat.ofNat 2))) :
+  Eq (CarmenCore.V25.CatMapDynamicsErgodicErratum.c i)
+    (ite (Eq (ULift.down i) (OfNat.ofNat 1)) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.c_ne_zero.{u_1} :
+  Ne CarmenCore.V25.CatMapDynamicsErgodicErratum.c (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.instFactLtRealOfNat_catMapDynamicsErgodicErratum :
+  Fact (LT.lt (OfNat.ofNat 0) (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.integral_dualChar :
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+      (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) =>
+      DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.dualChar x)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.integral_fourier_ne_zero :
+  forall {m : Int},
+  Ne m (OfNat.ofNat 0) → Eq
+    (MeasureTheory.integral AddCircle.haarAddCircle (fun (x : UnitAddCircle) => DFunLike.coe (fourier m) x))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.integral_mFourier_ne_zero.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamicsErgodicErratum.3176179932._hygCtx._hyg.3 : Fintype n] {k : n → Int},
+  Ne k (OfNat.ofNat 0) → Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+      (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier k) x)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.integral_secondChar :
+  Eq
+    (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+      (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) =>
+      DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar x)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.mFourier_iterate_of_fixed.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamicsErgodicErratum.639990900._hygCtx._hyg.3 : Fintype n] (A : Matrix n n Int)
+    {c : n → Int},
+  Eq (Matrix.mulVec (Matrix.transpose A) c) c → (forall (k : Nat) (x : UnitAddTorus n),
+  Eq (DFunLike.coe (UnitAddTorus.mFourier c) (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+    (DFunLike.coe (UnitAddTorus.mFourier c) x)) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.mFourier_norm.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamicsErgodicErratum.3563919844._hygCtx._hyg.3 : Fintype n] (c : n → Int)
+    (x : UnitAddTorus n),
+  Eq (Norm.norm (DFunLike.coe (UnitAddTorus.mFourier c) x)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.not_ergodic_of_fixed_character.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamicsErgodicErratum.986106660._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapDynamicsErgodicErratum.986106660._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    {c : n → Int},
+  Eq (Matrix.mulVec (Matrix.transpose A) c) c → Ne c (OfNat.ofNat 0) → Not
+    (Ergodic (CarmenCore.V25.torusMap A) (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.not_ergodic_parabolic :
+  Not
+    (Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic)
+      (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.not_ergodic_parabolicU.{u} :
+  Not
+    (Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.CatMapDynamicsErgodicErratum.P)
+      (CarmenCore.V25.torusHaar (ULift (Fin (OfNat.ofNat 2))))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.not_mixing_of_fixed_character.{u_1} :
+  forall {n : Type u_1} [inst._@.CatMapDynamicsErgodicErratum.1582705607._hygCtx._hyg.3 : Fintype n]
+    [inst._@.CatMapDynamicsErgodicErratum.1582705607._hygCtx._hyg.6 : DecidableEq n] (A : Matrix n n Int)
+    {c : n → Int},
+  Eq (Matrix.mulVec (Matrix.transpose A) c) c → Ne c (OfNat.ofNat 0) → Not
+    (Filter.Tendsto
+      (fun (k : Nat) =>
+      MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+        (fun (x : UnitAddTorus n) =>
+        HMul.hMul (DFunLike.coe (UnitAddTorus.mFourier c) (Nat.iterate (CarmenCore.V25.torusMap A) k x))
+          (DFunLike.coe (UnitAddTorus.mFourier (Neg.neg c)) x))) Filter.atTop
+      (nhds
+        (HMul.hMul
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier c) x))
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+            (fun (x : UnitAddTorus n) => DFunLike.coe (UnitAddTorus.mFourier (Neg.neg c)) x))))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.not_mixing_of_fixed_character._simp_1_1.{u_1} :
+  forall {d : Type u_1} [inst._@.Mathlib.Analysis.Fourier.AddCircleMulti.3497779791._hygCtx._hyg.3 : Fintype d]
+    {n : d → Int} {x : UnitAddTorus d} {m : d → Int},
+  Eq (HMul.hMul (DFunLike.coe (UnitAddTorus.mFourier m) x) (DFunLike.coe (UnitAddTorus.mFourier n) x))
+    (DFunLike.coe (UnitAddTorus.mFourier (HAdd.hAdd m n)) x) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.not_mixing_parabolic :
+  Not
+    (Filter.Tendsto
+      (fun (k : Nat) =>
+      MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+        (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) =>
+        HMul.hMul
+          (DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar
+            (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic) k x))
+          (DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.dualChar x))) Filter.atTop
+      (nhds
+        (HMul.hMul
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+            (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) =>
+            DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar x))
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar (Fin (OfNat.ofNat 2)))
+            (fun (x : UnitAddTorus (Fin (OfNat.ofNat 2))) =>
+            DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.dualChar x))))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.not_mixing_parabolicU.{u} :
+  Not
+    (Filter.Tendsto
+      (fun (k : Nat) =>
+      MeasureTheory.integral (CarmenCore.V25.torusHaar (ULift (Fin (OfNat.ofNat 2))))
+        (fun (x : UnitAddTorus (ULift (Fin (OfNat.ofNat 2)))) =>
+        HMul.hMul
+          (DFunLike.coe (UnitAddTorus.mFourier CarmenCore.V25.CatMapDynamicsErgodicErratum.c)
+            (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.CatMapDynamicsErgodicErratum.P) k x))
+          (DFunLike.coe (UnitAddTorus.mFourier (Neg.neg CarmenCore.V25.CatMapDynamicsErgodicErratum.c)) x)))
+      Filter.atTop
+      (nhds
+        (HMul.hMul
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar (ULift (Fin (OfNat.ofNat 2))))
+            (fun (x : UnitAddTorus (ULift (Fin (OfNat.ofNat 2)))) =>
+            DFunLike.coe (UnitAddTorus.mFourier CarmenCore.V25.CatMapDynamicsErgodicErratum.c) x))
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar (ULift (Fin (OfNat.ofNat 2))))
+            (fun (x : UnitAddTorus (ULift (Fin (OfNat.ofNat 2)))) =>
+            DFunLike.coe (UnitAddTorus.mFourier (Neg.neg CarmenCore.V25.CatMapDynamicsErgodicErratum.c)) x))))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic.eq_1 :
+  Eq CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic_det :
+  Eq (Matrix.det CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic_pow (k : Nat) :
+  Eq (HPow.hPow CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic (HAdd.hAdd k (OfNat.ofNat 1)))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (HAdd.hAdd (Nat.cast k) (OfNat.ofNat 1)) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic_pow._proof_1_2 (k : Nat)
+  (a._@._internal.0.CatMapDynamicsErgodicErratum.2203404684._hygCtx._hyg.119 :
+    Not
+      (Eq (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast k) (OfNat.ofNat 1)))
+        (HAdd.hAdd (Nat.cast k) (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic_pow_transpose_ne_one (k : Nat)
+  (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (Matrix.transpose (HPow.hPow CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic k)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic_pow_transpose_ne_one._proof_1_1 (k : Nat)
+  (hk : LE.le (OfNat.ofNat 1) k) (j : Nat) (hj : Eq k (HAdd.hAdd (OfNat.ofNat 1) j))
+  (hp : Eq (HAdd.hAdd (Nat.cast j) (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar.eq_1 :
+  Eq CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar
+    (UnitAddTorus.mFourier (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar_dualChar (x : UnitAddTorus (Fin (OfNat.ofNat 2))) :
+  Eq
+    (HMul.hMul (DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar x)
+      (DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.dualChar x)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar_iterate (k : Nat)
+  (x : UnitAddTorus (Fin (OfNat.ofNat 2))) :
+  Eq
+    (DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar
+      (Nat.iterate (CarmenCore.V25.torusMap CarmenCore.V25.CatMapDynamicsErgodicErratum.parabolic) k x))
+    (DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar x) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar_norm (x : UnitAddTorus (Fin (OfNat.ofNat 2))) :
+  Eq (Norm.norm (DFunLike.coe CarmenCore.V25.CatMapDynamicsErgodicErratum.secondChar x)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.torusMap_ergodic_original_false.{u_1} :
+  Not
+    (forall {n : Type u_1} [inst._@.CatMapDynamicsErgodicErratum.1967529469._hygCtx._hyg.8 : Fintype n]
+      [inst._@.CatMapDynamicsErgodicErratum.1967529469._hygCtx._hyg.11 : DecidableEq n] (A : Matrix n n Int),
+    IsUnit (Matrix.det A) → (forall (k : Nat),
+      LE.le (OfNat.ofNat 1) k → Ne (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)) →
+    Ergodic (CarmenCore.V25.torusMap A) (CarmenCore.V25.torusHaar n)) :=
+  _
+
+theorem CarmenCore.V25.CatMapDynamicsErgodicErratum.torusMap_mixing_original_false.{u_1} :
+  Not
+    (forall {n : Type u_1} [inst._@.CatMapDynamicsErgodicErratum.1096405880._hygCtx._hyg.8 : Fintype n]
+      [inst._@.CatMapDynamicsErgodicErratum.1096405880._hygCtx._hyg.11 : DecidableEq n] (A : Matrix n n Int),
+    IsUnit (Matrix.det A) → (forall (k : Nat),
+      LE.le (OfNat.ofNat 1) k → Ne (Matrix.transpose (HPow.hPow A k)) (OfNat.ofNat 1)) →
+    (forall (g : UnitAddTorus n → Complex) (h' : UnitAddTorus n → Complex),
+    Continuous g → Continuous h' → Filter.Tendsto
+      (fun (k : Nat) =>
+      MeasureTheory.integral (CarmenCore.V25.torusHaar n)
+        (fun (x : UnitAddTorus n) => HMul.hMul (g (Nat.iterate (CarmenCore.V25.torusMap A) k x)) (h' x))) Filter.atTop
+      (nhds
+        (HMul.hMul (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => g x))
+          (MeasureTheory.integral (CarmenCore.V25.torusHaar n) (fun (x : UnitAddTorus n) => h' x)))))) :=
+  _
+
+theorem CarmenCore.V25.torusHaar.eq_1.{u_1} (n : Type u_1) :
+  forall [inst._@.CatMapDynamics.4016955622._hygCtx._hyg.3 : Fintype n],
+  Eq (CarmenCore.V25.torusHaar n)
+    (MeasureTheory.Measure.pi (fun (x._@.CatMapDynamics.4016955622._hygCtx._hyg.16 : n) => AddCircle.haarAddCircle)) :=
+  _
+
+theorem Matrix.reindexRingEquiv.eq_1.{u_1 u_2 u_9} :
+  forall {m : Type u_1} {n : Type u_2} (R : Type u_9)
+    [inst._@.Mathlib.LinearAlgebra.Matrix.Reindex.1882504184._hygCtx._hyg.12 : Fintype m]
+    [inst._@.Mathlib.LinearAlgebra.Matrix.Reindex.1882504184._hygCtx._hyg.15 : Fintype n]
+    [inst._@.Mathlib.LinearAlgebra.Matrix.Reindex.1882504184._hygCtx._hyg.21 : Mul R]
+    [inst._@.Mathlib.LinearAlgebra.Matrix.Reindex.1882504184._hygCtx._hyg.24 : AddCommMonoid R] (e : Equiv m n),
+  Eq (Matrix.reindexRingEquiv R e) (RingEquiv.mk (AddEquiv.toEquiv (Matrix.reindexAddEquiv R e e)) _ _) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

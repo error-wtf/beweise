@@ -1,0 +1,241 @@
+theorem CarmenCore.V25.MetricBridge.J_invariant_is_circle (B : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real)
+  (hB : Eq (Matrix.transpose B) B)
+  (hJ :
+    Eq (HMul.hMul (HMul.hMul (Matrix.transpose CarmenCore.V25.MetricBridge.Jr) B) CarmenCore.V25.MetricBridge.Jr) B) :
+  Exists (fun (c : Real) => Eq B (HSMul.hSMul c (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.Jr.eq_1 :
+  Eq CarmenCore.V25.MetricBridge.Jr
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.Kr.eq_1 :
+  Eq CarmenCore.V25.MetricBridge.Kr
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.no_common_form (B : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real)
+  (hB : Eq (Matrix.transpose B) B)
+  (hJ : Eq (HMul.hMul (HMul.hMul (Matrix.transpose CarmenCore.V25.MetricBridge.Jr) B) CarmenCore.V25.MetricBridge.Jr) B)
+  (hS :
+    (forall (lam : Real),
+    Ne lam (OfNat.ofNat 0) → Eq
+      (HMul.hMul (HMul.hMul (Matrix.transpose (CarmenCore.V25.MetricBridge.recip lam)) B)
+        (CarmenCore.V25.MetricBridge.recip lam)) B)) :
+  Eq B (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.no_common_form_one (B : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real)
+  (hB : Eq (Matrix.transpose B) B)
+  (hJ : Eq (HMul.hMul (HMul.hMul (Matrix.transpose CarmenCore.V25.MetricBridge.Jr) B) CarmenCore.V25.MetricBridge.Jr) B)
+  (lam : Real) (hl0 : Ne lam (OfNat.ofNat 0)) (hl1 : Ne lam (OfNat.ofNat 1)) (hlm : Ne lam (Neg.neg (OfNat.ofNat 1)))
+  (hS :
+    Eq
+      (HMul.hMul (HMul.hMul (Matrix.transpose (CarmenCore.V25.MetricBridge.recip lam)) B)
+        (CarmenCore.V25.MetricBridge.recip lam)) B) :
+  Eq B (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.projP_of_sum_zero (X : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 3)) Real)
+  (hX :
+    (forall (j : Fin (OfNat.ofNat 3)),
+    Eq (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => X a j)) (OfNat.ofNat 0))) :
+  Eq (HMul.hMul CarmenCore.V25.projP X) X :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip.eq_1 (lam : Real) :
+  Eq (CarmenCore.V25.MetricBridge.recip lam)
+    (Matrix.diagonal (Matrix.vecCons lam (Matrix.vecCons (Inv.inv lam) Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_eq_square_iff (D : Real) (hD : LT.lt (OfNat.ofNat 0) D) :
+  Iff (Eq (HPow.hPow (Inv.inv D) (OfNat.ofNat 2)) (HPow.hPow D (OfNat.ofNat 2))) (Eq D (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_invariant_is_lightcone (B :
+    Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) (hB : Eq (Matrix.transpose B) B)
+  (hS :
+    (forall (lam : Real),
+    Ne lam (OfNat.ofNat 0) → Eq
+      (HMul.hMul (HMul.hMul (Matrix.transpose (CarmenCore.V25.MetricBridge.recip lam)) B)
+        (CarmenCore.V25.MetricBridge.recip lam)) B)) :
+  Exists (fun (c : Real) => Eq B (HSMul.hSMul c CarmenCore.V25.MetricBridge.Kr)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_invariant_one_is_lightcone (B :
+    Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) (hB : Eq (Matrix.transpose B) B) (lam : Real)
+  (hl0 : Ne lam (OfNat.ofNat 0)) (hl1 : Ne lam (OfNat.ofNat 1)) (hlm : Ne lam (Neg.neg (OfNat.ofNat 1)))
+  (hS :
+    Eq
+      (HMul.hMul (HMul.hMul (Matrix.transpose (CarmenCore.V25.MetricBridge.recip lam)) B)
+        (CarmenCore.V25.MetricBridge.recip lam)) B) :
+  Exists (fun (c : Real) => Eq B (HSMul.hSMul c CarmenCore.V25.MetricBridge.Kr)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square (D : Real) (hD : Ne D (OfNat.ofNat 0)) :
+  Eq (HSub.hSub (HPow.hPow (Inv.inv D) (OfNat.ofNat 2)) (HPow.hPow D (OfNat.ofNat 2)))
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HPow.hPow D (OfNat.ofNat 4))) (HPow.hPow (Inv.inv D) (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.recip_minus_square._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.tetra.eq_1 :
+  Eq CarmenCore.V25.MetricBridge.tetra
+    (Matrix.vecCons
+      (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 1)
+          (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty)))
+        (Matrix.vecCons
+          (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+            (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty)))
+          (Matrix.vecCons
+            (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+              (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))
+            Matrix.vecEmpty)))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.tetra_outer :
+  Eq
+    (HMul.hMul (Matrix.transpose (DFunLike.coe Matrix.of CarmenCore.V25.MetricBridge.tetra))
+      (DFunLike.coe Matrix.of CarmenCore.V25.MetricBridge.tetra)) (HSMul.hSMul (OfNat.ofNat 4) (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.tetra_phaseMetric (κ : Real) :
+  Eq
+    (CarmenCore.V25.phaseMetricTensor
+      (fun (a : Fin (OfNat.ofNat 4)) => HSMul.hSMul κ (CarmenCore.V25.MetricBridge.tetra a)))
+    (HSMul.hSMul (HPow.hPow κ (OfNat.ofNat 2)) (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.tetra_phaseMetric._simp_1_1.{u_1 u_2 u_3} :
+  forall {M : Type u_1} {N : Type u_2} {γ : Type u_3}
+    [inst._@.Mathlib.Algebra.BigOperators.GroupWithZero.Action.1025506094._hygCtx._hyg.5 : AddCommMonoid N]
+    [inst._@.Mathlib.Algebra.BigOperators.GroupWithZero.Action.1025506094._hygCtx._hyg.8 : DistribSMul M N] {r : M}
+    {f : γ → N} {s : Finset γ},
+  Eq (Finset.sum s (fun (x : γ) => HSMul.hSMul r (f x))) (HSMul.hSMul r (Finset.sum s (fun (h : γ) => f h))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.tetra_phaseMetric._simp_1_2.{u_1 u_7 u_8} :
+  forall {ι : Type u_1} {α : Type u_7} {M : α → Type u_8}
+    [inst._@.Mathlib.Algebra.BigOperators.Pi.4108281423._hygCtx._hyg.12 : (forall (a : α), AddCommMonoid (M a))]
+    (a : α) (s : Finset ι) (g : ι → (forall (x : α), M x)),
+  Eq
+    (Finset.sum s
+      (fun (val._@.Init.Data.Option.Basic.3640351540._hygCtx._hyg.71 : ι) =>
+      g val._@.Init.Data.Option.Basic.3640351540._hygCtx._hyg.71 a))
+    (Finset.sum s
+      (fun (h._@.Init.Classical.2191930617._hygCtx._hyg.317 : ι) => g h._@.Init.Classical.2191930617._hygCtx._hyg.317)
+      a) :=
+  _
+
+theorem CarmenCore.V25.MetricBridge.tetra_sum :
+  Eq (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => CarmenCore.V25.MetricBridge.tetra a)) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.MetricBridgeForms.0.CarmenCore.V25.MetricBridge.conjJ_entries (B :
+    Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) :
+  Eq (HMul.hMul (HMul.hMul (Matrix.transpose CarmenCore.V25.MetricBridge.Jr) B) CarmenCore.V25.MetricBridge.Jr)
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (B (OfNat.ofNat 1) (OfNat.ofNat 1))
+          (Matrix.vecCons (Neg.neg (B (OfNat.ofNat 1) (OfNat.ofNat 0))) Matrix.vecEmpty))
+        (Matrix.vecCons
+          (Matrix.vecCons (Neg.neg (B (OfNat.ofNat 0) (OfNat.ofNat 1)))
+            (Matrix.vecCons (B (OfNat.ofNat 0) (OfNat.ofNat 0)) Matrix.vecEmpty)) Matrix.vecEmpty))) :=
+  _
+
+theorem _private.MetricBridgeForms.0.CarmenCore.V25.MetricBridge.lightcone_of_diag_zero (B :
+    Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) (hB : Eq (Matrix.transpose B) B)
+  (hp : Eq (B (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 0))
+  (hr : Eq (B (OfNat.ofNat 1) (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  Exists (fun (c : Real) => Eq B (HSMul.hSMul c CarmenCore.V25.MetricBridge.Kr)) :=
+  _
+
+theorem _private.MetricBridgeForms.0.CarmenCore.V25.MetricBridge.ones_mul (X :
+    Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 3)) Real)
+  (hX :
+    (forall (j : Fin (OfNat.ofNat 3)),
+    Eq (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => X a j)) (OfNat.ofNat 0))) :
+  Eq
+    (HMul.hMul
+      (DFunLike.coe Matrix.of
+        (fun (x._@.RelativePhaseMetric.1829911923._hygCtx._hyg.23 x._@.RelativePhaseMetric.1829911923._hygCtx._hyg.25 :
+            Fin (OfNat.ofNat 4)) =>
+        OfNat.ofNat 1)) X) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.MetricBridgeForms.0.CarmenCore.V25.MetricBridge.recip_entries (B :
+    Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real) (lam : Real) :
+  Eq
+    (HMul.hMul (HMul.hMul (Matrix.transpose (CarmenCore.V25.MetricBridge.recip lam)) B)
+      (CarmenCore.V25.MetricBridge.recip lam))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (HMul.hMul (HMul.hMul lam (B (OfNat.ofNat 0) (OfNat.ofNat 0))) lam)
+          (Matrix.vecCons (HMul.hMul (HMul.hMul lam (B (OfNat.ofNat 0) (OfNat.ofNat 1))) (Inv.inv lam))
+            Matrix.vecEmpty))
+        (Matrix.vecCons
+          (Matrix.vecCons (HMul.hMul (HMul.hMul (Inv.inv lam) (B (OfNat.ofNat 1) (OfNat.ofNat 0))) lam)
+            (Matrix.vecCons (HMul.hMul (HMul.hMul (Inv.inv lam) (B (OfNat.ofNat 1) (OfNat.ofNat 1))) (Inv.inv lam))
+              Matrix.vecEmpty)) Matrix.vecEmpty))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

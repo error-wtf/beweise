@@ -1,0 +1,159 @@
+[
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.Analytic.TwoSidedMorreyCubeBound._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Analytic.TwoSidedMorreyCubeBound._proof_2",
+  "type": "MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Analytic.Space) SSZPaper.Analytic.Space"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Analytic.cap_existence_from_compactness",
+  "type": "∀ (p : SSZPaper.Analytic.Parameters),\n  (∀ cap > 0, Nonempty (SSZPaper.Analytic.CapDomain p cap)) →\n    (∀ cap > 0, ∀ Q > 0, ∃ u, SSZPaper.Analytic.capFunctional p cap Q u < p.m * Q) →\n      SSZPaper.Analytic.CapCompactnessTarget p → SSZPaper.Analytic.CappedGravityExistenceTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Analytic.flat_minimum_from_compactness",
+  "type": "∀ (p : SSZPaper.Analytic.Parameters) (Q e : ℝ),\n  0 < Q →\n    e < p.m * Q →\n      SSZPaper.InfimumWitness (SSZPaper.Analytic.flatFunctional p Q) e →\n        SSZPaper.Analytic.FlatCompactnessTarget p → ∃ f, SSZPaper.GlobalMinimum (SSZPaper.Analytic.flatFunctional p Q) f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Analytic.quartic_existence_from_compactness",
+  "type": "∀ (p : SSZPaper.Analytic.Parameters),\n  SSZPaper.Analytic.QuarticPositiveInfimumTarget p →\n    (∀ Q > 0, ∃ u, SSZPaper.Analytic.quarticFunctional p Q u < p.m * Q) →\n      SSZPaper.Analytic.QuarticCompactnessTarget p → SSZPaper.Analytic.QuarticSmallChargeTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.Analytic.two_sided_lapse_from_morrey",
+  "type": "∀ (p : SSZPaper.Analytic.Parameters) (Q C : ℝ),\n  0 < C →\n    SSZPaper.Analytic.TwoSidedMorreyCubeBound p Q C →\n      ∀ (u : SSZPaper.Analytic.QuarticDomain p),\n        SSZPaper.Analytic.quarticFunctional p Q u ≤ 1 / (8 * C) →\n          ∀ᵐ (x : SSZPaper.Analytic.Space), 1 / 4 ≤ Real.exp ((↑u).2.y x) ∧ Real.exp ((↑u).2.y x) ≤ 9 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.clipped_cube_implies_two_sided_lapse",
+  "type": "∀ (y : ℝ), |min 1 (Real.exp (y / 2) - 1)| ^ 3 ≤ 1 / 8 → 1 / 4 ≤ Real.exp y ∧ Real.exp y ≤ 9 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.clipped_exp_lapse_bounds",
+  "type": "∀ (y : ℝ), |min 1 (Real.exp (y / 2) - 1)| ≤ 1 / 2 → 1 / 4 ≤ Real.exp y ∧ Real.exp y ≤ 9 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.minimizing_sequence_from_witness",
+  "type": "∀ {X : Type u_1} (E : X → ℝ) (e : ℝ), SSZPaper.InfimumWitness E e → ∃ seq, SSZPaper.Analytic.MinimizingSequence E e seq"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.negative_linear_dominates",
+  "type": "∀ (base a B R E : ℝ), 0 < R → B < a * R → E ≤ base - a / R + B / R ^ 2 → E < base"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.negative_linear_dominates._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.negative_linear_dominates._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.negative_linear_dominates._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.negative_linear_dominates._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.negative_linear_dominates._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.negative_linear_dominates._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.negative_linear_dominates._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.positive_binding_phase_boundary",
+  "type": "∀ (e : ℝ → ℝ) (m qmin : ℝ),\n  0 < qmin →\n    (∀ q > 0, e q ≤ m * q) →\n      (∀ (q : ℝ), 0 < q → q ≤ qmin → m * q ≤ e q) →\n        (∃ q > 0, e q < m * q) →\n          (∀ (q r : ℝ), 0 < q → q ≤ r → e q < m * q → e r < m * r) →\n            (∀ (q : ℝ), 0 < q → e q < m * q → ∃ r, 0 < r ∧ r < q ∧ e r < m * r) →\n              ∃ qc ≥ qmin, (∀ (q : ℝ), 0 < q → q ≤ qc → e q = m * q) ∧ ∀ (q : ℝ), qc < q → e q < m * q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.strict_subadditive_of_ratio",
+  "type": "∀ (e : ℝ → ℝ) (q r : ℝ),\n  0 < q → 0 < r → e (q + r) / (q + r) < e q / q → e (q + r) / (q + r) < e r / r → e (q + r) < e q + e r"
+ }
+]

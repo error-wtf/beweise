@@ -1,0 +1,171 @@
+theorem antiDiffusionAmplifier (n : Nat) (c δ : Fin n → Real) (k : Real) :
+  Eq
+    (HSub.hSub
+      (Complex.ofReal
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) => HMul.hMul (c j) (HSub.hSub (OfNat.ofNat 1) (Real.cos (HMul.hMul k (δ j))))))))
+      (HMul.hMul Complex.I
+        (Complex.ofReal (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.sin (HMul.hMul k (δ j))))))))
+    (HSub.hSub (OfNat.ofNat 1)
+      (Finset.sum Finset.univ
+        (fun (j : Fin n) =>
+        HMul.hMul (Complex.ofReal (c j))
+          (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+            (OfNat.ofNat 1))))) :=
+  _
+
+theorem antiDiffusion_grows (n : Nat) (c δ : Fin n → Real) (hc : (forall (j : Fin n), LE.le (OfNat.ofNat 0) (c j)))
+  (k : Real) :
+  LE.le (OfNat.ofNat 1)
+    (Norm.norm
+      (HSub.hSub (OfNat.ofNat 1)
+        (Finset.sum Finset.univ
+          (fun (j : Fin n) =>
+          HMul.hMul (Complex.ofReal (c j))
+            (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+              (OfNat.ofNat 1)))))) :=
+  _
+
+theorem antiDiffusion_modulusOne (n : Nat) (c δ : Fin n → Real)
+  (hc : (forall (j : Fin n), LE.le (OfNat.ofNat 0) (c j))) (k : Real)
+  (h :
+    Eq
+      (Norm.norm
+        (HSub.hSub (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) =>
+            HMul.hMul (Complex.ofReal (c j))
+              (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+                (OfNat.ofNat 1)))))) (OfNat.ofNat 1)) :
+  And
+    (Eq
+      (Finset.sum Finset.univ
+        (fun (j : Fin n) => HMul.hMul (c j) (HSub.hSub (OfNat.ofNat 1) (Real.cos (HMul.hMul k (δ j))))))
+      (OfNat.ofNat 0))
+    (Eq (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.sin (HMul.hMul k (δ j)))))
+      (OfNat.ofNat 0)) :=
+  _
+
+theorem antiDiffusion_sqNorm (n : Nat) (c δ : Fin n → Real) (k : Real) :
+  Eq
+    (HPow.hPow
+      (Norm.norm
+        (HSub.hSub (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) =>
+            HMul.hMul (Complex.ofReal (c j))
+              (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+                (OfNat.ofNat 1)))))) (OfNat.ofNat 2))
+    (HAdd.hAdd
+      (HPow.hPow
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) => HMul.hMul (c j) (HSub.hSub (OfNat.ofNat 1) (Real.cos (HMul.hMul k (δ j)))))))
+        (OfNat.ofNat 2))
+      (HPow.hPow (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.sin (HMul.hMul k (δ j)))))
+        (OfNat.ofNat 2))) :=
+  _
+
+theorem diffusionAmplifier (n : Nat) (c δ : Fin n → Real) (k : Real) :
+  Eq
+    (HAdd.hAdd
+      (Complex.ofReal
+        (HSub.hSub (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) => HMul.hMul (c j) (HSub.hSub (OfNat.ofNat 1) (Real.cos (HMul.hMul k (δ j))))))))
+      (HMul.hMul Complex.I
+        (Complex.ofReal (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.sin (HMul.hMul k (δ j))))))))
+    (HAdd.hAdd (OfNat.ofNat 1)
+      (Finset.sum Finset.univ
+        (fun (j : Fin n) =>
+        HMul.hMul (Complex.ofReal (c j))
+          (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+            (OfNat.ofNat 1))))) :=
+  _
+
+theorem diffusion_contractive (n : Nat) (c δ : Fin n → Real) (hc : (forall (j : Fin n), LE.le (OfNat.ofNat 0) (c j)))
+  (hsum : LE.le (Finset.sum Finset.univ (fun (x : Fin n) => c x)) (OfNat.ofNat 1)) (k : Real) :
+  LE.le
+    (Norm.norm
+      (HAdd.hAdd (OfNat.ofNat 1)
+        (Finset.sum Finset.univ
+          (fun (j : Fin n) =>
+          HMul.hMul (Complex.ofReal (c j))
+            (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+              (OfNat.ofNat 1)))))) (OfNat.ofNat 1) :=
+  _
+
+theorem diffusion_modulusOne (n : Nat) (c δ : Fin n → Real) (hc : (forall (j : Fin n), LE.le (OfNat.ofNat 0) (c j)))
+  (hsum : LT.lt (Finset.sum Finset.univ (fun (x : Fin n) => c x)) (OfNat.ofNat 1)) (k : Real)
+  (h :
+    Eq
+      (Norm.norm
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) =>
+            HMul.hMul (Complex.ofReal (c j))
+              (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+                (OfNat.ofNat 1)))))) (OfNat.ofNat 1)) :
+  And
+    (Eq
+      (Finset.sum Finset.univ
+        (fun (j : Fin n) => HMul.hMul (c j) (HSub.hSub (OfNat.ofNat 1) (Real.cos (HMul.hMul k (δ j))))))
+      (OfNat.ofNat 0))
+    (Eq (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.sin (HMul.hMul k (δ j)))))
+      (OfNat.ofNat 0)) :=
+  _
+
+theorem diffusion_pairwise (n : Nat) (c δ : Fin n → Real) (k : Real) :
+  Eq
+    (HSub.hSub
+      (HSub.hSub (HPow.hPow (Finset.sum Finset.univ (fun (x : Fin n) => c x)) (OfNat.ofNat 2))
+        (HPow.hPow (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.cos (HMul.hMul k (δ j)))))
+          (OfNat.ofNat 2)))
+      (HPow.hPow (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.sin (HMul.hMul k (δ j)))))
+        (OfNat.ofNat 2)))
+    (Finset.sum Finset.univ
+      (fun (j : Fin n) =>
+      Finset.sum Finset.univ
+        (fun (l : Fin n) =>
+        HMul.hMul (HMul.hMul (c j) (c l))
+          (HSub.hSub (OfNat.ofNat 1) (Real.cos (HSub.hSub (HMul.hMul k (δ j)) (HMul.hMul k (δ l)))))))) :=
+  _
+
+theorem diffusion_pairwise._simp_1_1.{u_1 u_5} :
+  forall {ι : Type u_1} {G : Type u_5} {s : Finset ι}
+    [inst._@.Mathlib.Algebra.BigOperators.Group.Finset.Defs.194527827._hygCtx._hyg.17 : SubtractionCommMonoid G]
+    (f g : ι → G),
+  Eq
+    (HSub.hSub (Finset.sum s (fun (h : ι) => f h))
+      (Finset.sum s
+        (fun (a._@.Init.Core.2325902595._hygCtx._hyg.44 : ι) => g a._@.Init.Core.2325902595._hygCtx._hyg.44)))
+    (Finset.sum s (fun (x : ι) => HSub.hSub (f x) (g x))) :=
+  _
+
+theorem diffusion_sqNorm (n : Nat) (c δ : Fin n → Real) (k : Real) :
+  Eq
+    (HPow.hPow
+      (Norm.norm
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) =>
+            HMul.hMul (Complex.ofReal (c j))
+              (HSub.hSub (Complex.exp (HMul.hMul Complex.I (HMul.hMul (Complex.ofReal k) (Complex.ofReal (δ j)))))
+                (OfNat.ofNat 1)))))) (OfNat.ofNat 2))
+    (HAdd.hAdd
+      (HPow.hPow
+        (HSub.hSub (OfNat.ofNat 1)
+          (Finset.sum Finset.univ
+            (fun (j : Fin n) => HMul.hMul (c j) (HSub.hSub (OfNat.ofNat 1) (Real.cos (HMul.hMul k (δ j)))))))
+        (OfNat.ofNat 2))
+      (HPow.hPow (Finset.sum Finset.univ (fun (j : Fin n) => HMul.hMul (c j) (Real.sin (HMul.hMul k (δ j)))))
+        (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

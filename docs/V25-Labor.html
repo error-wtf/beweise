@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V25 · Lichtlaufzeiten und Streuung</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1220px;background:#f3f4ef;color:#172e31;font:16px/1.5 system-ui}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}h1{font-size:clamp(34px,5vw,63px);margin:14px 0}h2{font-size:29px;margin:9px 0}header{border-top:4px solid;padding:18px 0}small,strong{color:#096d66;letter-spacing:.08em}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{background:white;border:1px solid #d5dad6;padding:clamp(15px,2.4vw,32px);min-width:0}svg{width:100%;display:block;background:#f7f9f8;margin:18px 0}text{font:13px system-ui;fill:#41555a}label{display:flex;justify-content:space-between;align-items:center;margin-top:12px}input{width:100%;accent-color:#096d66}button,select{background:white;color:inherit;border:1px solid #9aafac;padding:8px;font:inherit;cursor:pointer}button:hover{background:#e2f5ee}output,b{font-variant-numeric:tabular-nums}p{font-size:15px}table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid #e4e6e5}td+td{text-align:right;font-variant-numeric:tabular-nums}footer{margin:18px 0}button{margin:5px 3px 0 0}@media(max-width:820px){main{grid-template-columns:1fr}}
+</style>
+<header><small>SSZ &nbsp; / &nbsp; V25 &nbsp; · &nbsp; RECHENLABOR</small><h1>Was verrät das Licht?</h1>Zwei unabhängige Modellrechnungen mit synthetischen Daten. Alle Berechnungen laufen lokal.</header>
+<main><article><strong>01 &nbsp; RING</strong><h2>Zwei gerichtete Zeiten</h2>
+<p>Der Beobachter bewegt sich entlang der x-Achse. Der blaue Pfeil zeigt die ursprüngliche Richtung, der orange Pfeil die Richtung nach dem passiven Boost.</p>
+<svg id="circle" viewBox="0 0 420 268" role="img" aria-label="Lichtaberration am Einheitskreis"></svg>
+<label for="eta">Verhältnis t₊ / t₋ <output id="ratio"></output></label><input id="eta" type="range" min="-2" max="2" step="any" value="0.6931471805599453">
+<label for="ang">Einfallswinkel zu +x <output id="deg"></output></label><input id="ang" type="range" min="0" max="360" value="90">
+<div><button id="rest">Gleiche Zeiten</button><button id="gold">q = φ</button><button id="sample">4 zu 1</button><button id="swap">Zeiten tauschen</button></div>
+<table id="results"></table><p>β = (t₊ − t₋)/(t₊ + t₋). Bei einem Ring mit zeitabhängiger Rotation liefern volle Umläufe im Allgemeinen keine momentane Geschwindigkeit.</p></article>
+<article><strong>02 &nbsp; STREUUNG</strong><h2>Vom Winkel zum Profil</h2>
+<p>Das Testprofil ergänzt die GR-Schwachfeldentwicklung um ε/ρ². Die Kurve zeigt den Zusatzwinkel gegenüber GR in Milliradiant. Längen in GM/c².</p>
+<svg id="plot" viewBox="0 0 420 268" role="img" aria-label="Abweichung der Lichtablenkung von der GR-Referenz über dem Stoßparameter"></svg>
+<label for="eps">Profilstärke ε <output id="strength"></output></label><input id="eps" type="range" min="-1" max="1" step=".01" value=".4">
+<label for="b">Stoßparameter b <output id="radius"></output></label><input id="b" type="range" min="20" max="100" step="1" value="40">
+<label for="end">Messgrenze B <select id="end"><option value="1.25">1,25 b</option><option value="2">2 b</option><option value="5">5 b</option><option value="Infinity" selected>Unendlich</option></select></label>
+<table id="scatter"></table><p>Für die Inversion wird ρ = b ausgewertet. Bei endlichem B wird der Zusatzwinkel jenseits der Grenze auf null gesetzt. Der entstehende Fehler zeigt die Wirkung dieser Annahme. ε ist frei gewählt.</p>
+</article></main><footer>Die beiden Versuche teilen keine Messdaten. Ein Zusammenhang zwischen der Ringasymmetrie und ε wäre eine zusätzliche Modellannahme.</footer>
+<script>
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value), fmt=(x,n=5)=>x.toFixed(n).replace('.',','), out=(id,x)=>el(id).textContent=x;
+const rows=(id,data)=>el(id).innerHTML=data.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('');
+const line=(x,y,X,Y,c='#cbd7d6',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
+function draw(){
+ const t=num('eta'),q=Math.exp(t),beta=Math.tanh(t),D=1/Math.cosh(t),a=num('ang')*Math.PI/180,x=Math.cos(a),y=Math.sin(a),X=(x-beta)/(1-beta*x),Y=D*y/(1-beta*x);
+ out('ratio',fmt(q*q));out('deg',num('ang')+'°');
+ function arrow(u,v,c){let h=210+106*u,k=134-106*v;return line(210,134,h,k,c,3)+'<path fill="'+c+'" d="M'+h+' '+k+' l'+(-12*u-5*v)+' '+(12*v-5*u)+' l'+(10*v)+' '+(10*u)+'Z"/>'}
+ el('circle').innerHTML=line(63,134,358,134)+line(210,14,210,254)+'<circle cx="210" cy="134" r="106" fill="none" stroke="#698981"/>'+txt(366,139,'x')+txt(219,18,'y')+arrow(x,y,'#266799')+arrow(X,Y,'#cc5419');
+ rows('results',[['Rapidität η',fmt(t)],['q',fmt(q)],['β und D',fmt(beta)+' · '+fmt(D)],['v′ₓ/c und v′ᵧ/c',fmt(X)+' · '+fmt(Y)],['Norm der Richtung',fmt(Math.hypot(X,Y),8)]]);
+ const e=num('eps'),b=num('b'),k=num('end'),C=Math.PI*e/2,delta=r=>C/r**2,gr=4/b+15*Math.PI/(4*b*b);
+ out('strength',fmt(e,2));out('radius',b);
+ let s=txt(10,18,'Δα [mrad]')+txt(391,250,'b'),path='';
+ for(let i=-4;i<=4;i+=2){s+=line(45,133-i*24,390,133-i*24)+txt(15,138-i*24,i)}
+ for(let i=20;i<=100;i+=20)s+=txt(38+(i-20)*4.3,250,i);
+ for(let i=20;i<=100;i+=.25)path+=(i===20?'M':' L')+(45+(i-20)*4.3)+' '+(133-24000*delta(i));
+ let bx=45+(b-20)*4.3,by=133-24000*delta(b);
+ el('plot').innerHTML=s+'<path d="'+path+'" stroke="#096d66" stroke-width="3" fill="none"/>'+line(bx,by,bx,231,'#cc5419',1.5)+'<circle cx="'+bx+'" cy="'+by+'" r="5" fill="#cc5419"/>';
+ const u=Math.sqrt(1-1/k**2), estimate=e*(u+1/(2*k*k*u));
+ rows('scatter',[['GR bis Ordnung b⁻²',fmt(gr*1000)+' mrad'],['Zusatz Δα',fmt(delta(b)*1000)+' mrad'],['Gesamtwinkel',fmt((gr+delta(b))*1000)+' mrad'],['Rekonstruiertes ε',fmt(estimate)],['Absoluter Fehler',fmt(Math.abs(e-estimate),7)]]);
+}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);
+for(const [id,t] of [['rest',0],['gold',Math.log((1+Math.sqrt(5))/2)],['sample',Math.log(2)]])el(id).onclick=()=>{el('eta').value=t;el('ang').value=90;draw()};
+el('swap').onclick=()=>{el('eta').value=-num('eta');draw()};draw();
+</script></html>

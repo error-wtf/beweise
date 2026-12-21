@@ -1,0 +1,134 @@
+theorem SSZ.M1.Mask.bounds (self : SSZ.M1.Mask) :
+  forall (x : SSZPaper.Korrektur.Analytic.Space),
+  And (LE.le (OfNat.ofNat 0) (SSZ.M1.Mask.a self x)) (LE.le (SSZ.M1.Mask.a self x) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.M1.Mask.mk.inj :
+  forall {a : SSZPaper.Korrektur.Analytic.Space → Real} {smooth : ContDiff Real (WithTop.some Top.top) a}
+    {bounds :
+      (forall (x : SSZPaper.Korrektur.Analytic.Space), And (LE.le (OfNat.ofNat 0) (a x)) (LE.le (a x) (OfNat.ofNat 1)))}
+    {support : (forall (i : Fin (OfNat.ofNat 3)), HasCompactSupport (SSZ.M1.partialD a i))}
+    {a : SSZPaper.Korrektur.Analytic.Space → Real} {smooth : ContDiff Real (WithTop.some Top.top) a}
+    {bounds :
+      (forall (x : SSZPaper.Korrektur.Analytic.Space), And (LE.le (OfNat.ofNat 0) (a x)) (LE.le (a x) (OfNat.ofNat 1)))}
+    {support : (forall (i : Fin (OfNat.ofNat 3)), HasCompactSupport (SSZ.M1.partialD a i))},
+  Eq (SSZ.M1.Mask.mk a _ _ _) (SSZ.M1.Mask.mk a _ _ _) → Eq a a :=
+  _
+
+theorem SSZ.M1.Mask.mk.injEq (a : SSZPaper.Korrektur.Analytic.Space → Real)
+  (smooth : ContDiff Real (WithTop.some Top.top) a)
+  (bounds :
+    (forall (x : SSZPaper.Korrektur.Analytic.Space), And (LE.le (OfNat.ofNat 0) (a x)) (LE.le (a x) (OfNat.ofNat 1))))
+  (support : (forall (i : Fin (OfNat.ofNat 3)), HasCompactSupport (SSZ.M1.partialD a i)))
+  (a : SSZPaper.Korrektur.Analytic.Space → Real) (smooth : ContDiff Real (WithTop.some Top.top) a)
+  (bounds :
+    (forall (x : SSZPaper.Korrektur.Analytic.Space), And (LE.le (OfNat.ofNat 0) (a x)) (LE.le (a x) (OfNat.ofNat 1))))
+  (support : (forall (i : Fin (OfNat.ofNat 3)), HasCompactSupport (SSZ.M1.partialD a i))) :
+  Eq (Eq (SSZ.M1.Mask.mk a _ _ _) (SSZ.M1.Mask.mk a _ _ _)) (Eq a a) :=
+  _
+
+theorem SSZ.M1.Mask.mk.sizeOf_spec (a : SSZPaper.Korrektur.Analytic.Space → Real)
+  (smooth : ContDiff Real (WithTop.some Top.top) a)
+  (bounds :
+    (forall (x : SSZPaper.Korrektur.Analytic.Space), And (LE.le (OfNat.ofNat 0) (a x)) (LE.le (a x) (OfNat.ofNat 1))))
+  (support : (forall (i : Fin (OfNat.ofNat 3)), HasCompactSupport (SSZ.M1.partialD a i))) :
+  Eq (SizeOf.sizeOf (SSZ.M1.Mask.mk a _ _ _)) (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf _)) :=
+  _
+
+theorem SSZ.M1.Mask.smooth (self : SSZ.M1.Mask) : ContDiff Real (WithTop.some Top.top) (SSZ.M1.Mask.a self) := _
+
+theorem SSZ.M1.Mask.support (self : SSZ.M1.Mask) :
+  forall (i : Fin (OfNat.ofNat 3)), HasCompactSupport (SSZ.M1.partialD (SSZ.M1.Mask.a self) i) :=
+  _
+
+theorem SSZ.M1.mask_density (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.MatterProfile)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZPaper.Korrektur.Analytic.density (SSZ.M1.maskedMatter m f) x)
+    (HMul.hMul (HPow.hPow (SSZ.M1.Mask.a m x) (OfNat.ofNat 2)) (SSZPaper.Korrektur.Analytic.density f x)) :=
+  _
+
+theorem SSZ.M1.mask_lp (m : SSZ.M1.Mask) :
+  forall {f : SSZPaper.Korrektur.Analytic.Space → Real} {q : ENNReal},
+  MeasureTheory.MemLp f q MeasureTheory.MeasureSpace.volume → MeasureTheory.MemLp (HMul.hMul (SSZ.M1.Mask.a m) f) q
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.mask_weak (m : SSZ.M1.Mask) :
+  forall {f : SSZPaper.Korrektur.Analytic.Space → Real}
+    {g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.LocallyIntegrable f MeasureTheory.MeasureSpace.volume → (forall (i : Fin (OfNat.ofNat 3)),
+    MeasureTheory.LocallyIntegrable (g i) MeasureTheory.MeasureSpace.volume) →
+  SSZPaper.Korrektur.Analytic.WeakGradient f g → SSZPaper.Korrektur.Analytic.WeakGradient
+    (HMul.hMul (SSZ.M1.Mask.a m) f)
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HAdd.hAdd (HMul.hMul (SSZ.M1.Mask.a m x) (g i x)) (HMul.hMul (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (f x))) :=
+  _
+
+theorem SSZ.M1.maskedField._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.maskedField._proof_2 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  MeasureTheory.MemLp (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.SegmentProfile.y f)) (OfNat.ofNat 6)
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.maskedField._proof_3 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (i : Fin (OfNat.ofNat 3)) :
+  MeasureTheory.MemLp
+    (HAdd.hAdd (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.SegmentProfile.grad f i))
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (SSZPaper.Korrektur.Analytic.SegmentProfile.y f x)))
+    (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.maskedField._proof_4 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  SSZPaper.Korrektur.Analytic.WeakGradient
+    (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.SegmentProfile.y f))
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HAdd.hAdd (HMul.hMul (SSZ.M1.Mask.a m x) (SSZPaper.Korrektur.Analytic.SegmentProfile.grad f i x))
+      (HMul.hMul (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (SSZPaper.Korrektur.Analytic.SegmentProfile.y f x))) :=
+  _
+
+theorem SSZ.M1.maskedMatter.eq_1 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.MatterProfile) :
+  Eq (SSZ.M1.maskedMatter m f)
+    (SSZPaper.Korrektur.Analytic.MatterProfile.mk (SSZ.M1.maskedReal m (SSZPaper.Korrektur.Analytic.MatterProfile.re f))
+      (SSZ.M1.maskedReal m (SSZPaper.Korrektur.Analytic.MatterProfile.im f))) :=
+  _
+
+theorem SSZ.M1.maskedReal._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.maskedReal._proof_2 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  MeasureTheory.MemLp (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.RealProfile.f f)) (OfNat.ofNat 2)
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.maskedReal._proof_3 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.RealProfile)
+  (i : Fin (OfNat.ofNat 3)) :
+  MeasureTheory.MemLp
+    (HAdd.hAdd (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.RealProfile.grad f i))
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (SSZPaper.Korrektur.Analytic.RealProfile.f f x)))
+    (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.maskedReal._proof_4 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  SSZPaper.Korrektur.Analytic.WeakGradient (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.RealProfile.f f))
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HAdd.hAdd (HMul.hMul (SSZ.M1.Mask.a m x) (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x))
+      (HMul.hMul (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (SSZPaper.Korrektur.Analytic.RealProfile.f f x))) :=
+  _
+
+theorem SSZ.M1.maskedReal.eq_1 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  Eq (SSZ.M1.maskedReal m f)
+    (SSZPaper.Korrektur.Analytic.RealProfile.mk
+      (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.RealProfile.f f))
+      (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HAdd.hAdd (HMul.hMul (SSZ.M1.Mask.a m x) (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x))
+        (HMul.hMul (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (SSZPaper.Korrektur.Analytic.RealProfile.f f x))) _ _ _) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

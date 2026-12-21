@@ -1,0 +1,44 @@
+theorem Exclusion.commonSign :
+  forall {d r s : Nat},
+  Nat.Coprime d r → Nat.Coprime d s → Nat.Coprime r s → Eq
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius (HMul.hMul d r))
+      (DFunLike.coe ArithmeticFunction.moebius (HMul.hMul d s)))
+    (HMul.hMul (HPow.hPow (DFunLike.coe ArithmeticFunction.moebius d) (OfNat.ofNat 2))
+      (DFunLike.coe ArithmeticFunction.moebius (HMul.hMul r s))) :=
+  _
+
+theorem Exclusion.finiteInverse.{u_1} :
+  forall {α : Type u_1} [inst._@.Exclusion.2232524752._hygCtx._hyg.3 : AddCommGroup α] (D : AddMonoidHom α α)
+    (x : α) (n : Nat),
+  Eq (Finset.sum (Finset.range n) (fun (j : Nat) => Nat.iterate (DFunLike.coe D) j (HSub.hSub x (DFunLike.coe D x))))
+    (HSub.hSub x (Nat.iterate (DFunLike.coe D) n x)) :=
+  _
+
+theorem Exclusion.finiteInverse._abel_1_1.{u_1} :
+  forall {α : Type u_1} [inst._@.Exclusion.2232524752._hygCtx._hyg.3 : AddCommGroup α] (D : AddMonoidHom α α)
+    (x : α) (n : Nat),
+  Eq
+    (HAdd.hAdd (HSub.hSub x (Nat.iterate (DFunLike.coe D) n x))
+      (HSub.hSub (Nat.iterate (DFunLike.coe D) n x) (Nat.iterate (DFunLike.coe D) n (DFunLike.coe D x))))
+    (HSub.hSub x (Nat.iterate (DFunLike.coe D) n (DFunLike.coe D x))) :=
+  _
+
+theorem Exclusion.insertSign :
+  forall {p n : Nat},
+  Nat.Prime p → Nat.Coprime p n → Eq (DFunLike.coe ArithmeticFunction.moebius (HMul.hMul p n))
+    (Neg.neg (DFunLike.coe ArithmeticFunction.moebius n)) :=
+  _
+
+theorem Exclusion.oneSided (q : Nat → Real) (n : Nat) :
+  forall {l C : Real},
+  LE.le (OfNat.ofNat 0) l → LT.lt l (OfNat.ofNat 1) → LE.le (OfNat.ofNat 0) C → (forall (j : Nat),
+    Membership.mem (Finset.range n) j → LE.le (q j) (HMul.hMul C (HPow.hPow l j))) →
+  LE.le (Finset.sum (Finset.range n) (fun (k : Nat) => q k)) (HDiv.hDiv C (HSub.hSub (OfNat.ofNat 1) l)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

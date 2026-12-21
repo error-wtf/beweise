@@ -1,0 +1,156 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.blowup_aux",
+  "type": "∀ {M C : ℝ} {l : Filter ℝ},\n  Filter.Tendsto (fun s => C - 2 * M / s) l (nhds 0) →\n    (∀ᶠ (s : ℝ) in l, s ∈ SszItem9.domain M C) → Filter.Tendsto (SszItem9.value M C) l Filter.atTop"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.central_limit",
+  "type": "∀ {M : ℝ}, M < 0 → ∀ (C : ℝ), Filter.Tendsto (SszItem9.value M C) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-1))"
+ },
+ {
+  "axioms": [],
+  "name": "SszItem9.central_limit._simp_1_1",
+  "type": "∀ {G : Type u_1} [inst : SubNegMonoid G] (a b : G), a + -b = a - b"
+ },
+ {
+  "axioms": [],
+  "name": "SszItem9.central_limit._simp_1_2",
+  "type": "∀ {G : Type u_1} [inst : DivInvMonoid G] (a b : G), a * b⁻¹ = a / b"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.endpoint_zero",
+  "type": "∀ {M C : ℝ}, M ≠ 0 → C ≠ 0 → Filter.Tendsto (fun s => C - 2 * M / s) (nhds (2 * M / C)) (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.far_blowup",
+  "type": "∀ {M : ℝ}, M < 0 → Filter.Tendsto (SszItem9.value M 0) Filter.atTop Filter.atTop"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.far_limit",
+  "type": "∀ {C : ℝ} (M : ℝ), 0 < C → Filter.Tendsto (SszItem9.value M C) Filter.atTop (nhds ((√C)⁻¹ - 1))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.left_blowup",
+  "type": "∀ {M C : ℝ},\n  0 < M → 0 < C → Filter.Tendsto (SszItem9.value M C) (nhdsWithin (2 * M / C) (Set.Ioi (2 * M / C))) Filter.atTop"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.negative_parameter_domain",
+  "type": "∀ {M C : ℝ}, C < 0 → SszItem9.domain M C = Set.Ioo 0 (2 * M / C)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.no_global_positive_mass",
+  "type": "∀ {M : ℝ}, 0 < M → ¬∃ f, ∀ (s : ℝ), 0 < s → 0 < 1 + f s ∧ SszItem9.sszt_eq 3 M f s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.nonpositive_initial_cases",
+  "type": "∀ {M r₀ x : ℝ},\n  M ≤ 0 →\n    0 < r₀ →\n      0 < 1 + x →\n        0 ≤ SszItem9.initialC M r₀ x ∧ SszItem9.domain M (SszItem9.initialC M r₀ x) = Set.Ioi 0 ∨\n          M < 0 ∧\n            SszItem9.initialC M r₀ x < 0 ∧\n              r₀ < 2 * M / SszItem9.initialC M r₀ x ∧\n                SszItem9.domain M (SszItem9.initialC M r₀ x) = Set.Ioo 0 (2 * M / SszItem9.initialC M r₀ x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.nonpositive_mass_domain",
+  "type": "∀ {M C : ℝ}, M ≤ 0 → 0 ≤ C → M < 0 ∨ 0 < C → SszItem9.domain M C = Set.Ioi 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.parameter_unique",
+  "type": "∀ {M C r x : ℝ}, r ∈ SszItem9.domain M C → SszItem9.value M C r = x → C = SszItem9.initialC M r x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.positive_domain",
+  "type": "∀ {M C : ℝ}, 0 < M → 0 < C → SszItem9.domain M C = Set.Ioi (2 * M / C)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.positive_mass_initial",
+  "type": "∀ {M r₀ x : ℝ},\n  0 < M →\n    0 < r₀ →\n      0 < 1 + x →\n        0 < SszItem9.initialC M r₀ x ∧ 0 < 2 * M / SszItem9.initialC M r₀ x ∧ 2 * M / SszItem9.initialC M r₀ x < r₀"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.right_blowup",
+  "type": "∀ {M C : ℝ},\n  M < 0 → C < 0 → Filter.Tendsto (SszItem9.value M C) (nhdsWithin (2 * M / C) (Set.Iio (2 * M / C))) Filter.atTop"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.shift_quarter_mass",
+  "type": "∀ (M C r : ℝ), SszItem9.sol_p3 (4 * M) (-2 * C) r = SszItem9.value M C r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SszItem9.sol_p3.eq_1",
+  "type": "∀ (M C r : ℝ), SszItem9.sol_p3 M C r = (-2 / (M / r + C)) ^ (1 / 2) - 1"
+ }
+]

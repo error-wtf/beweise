@@ -1,0 +1,63 @@
+theorem SSZ.M1.ae_subseq_nonneg (d : Nat → SSZPaper.Korrektur.Analytic.Space → Real)
+  (hi : (forall (n : Nat), MeasureTheory.Integrable (d n) MeasureTheory.MeasureSpace.volume))
+  (hd : (forall (n : Nat) (x : SSZPaper.Korrektur.Analytic.Space), LE.le (OfNat.ofNat 0) (d n x)))
+  (ht :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : SSZPaper.Korrektur.Analytic.Space) => d n x))
+      Filter.atTop (nhds (OfNat.ofNat 0))) :
+  Exists
+    (fun (i : Nat → Nat) =>
+    And (StrictMono i)
+      (Filter.Eventually
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        Filter.Tendsto (fun (n : Nat) => d (i n) x) Filter.atTop (nhds (OfNat.ofNat 0)))
+        (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem SSZ.M1.moving_integral_zero (d g : Nat → SSZPaper.Korrektur.Analytic.Space → Real)
+  (b : SSZPaper.Korrektur.Analytic.Space → Real)
+  (hi : (forall (n : Nat), MeasureTheory.Integrable (d n) MeasureTheory.MeasureSpace.volume))
+  (hg : (forall (n : Nat), MeasureTheory.Integrable (g n) MeasureTheory.MeasureSpace.volume))
+  (hb : MeasureTheory.Integrable b MeasureTheory.MeasureSpace.volume)
+  (hn : (forall (x : SSZPaper.Korrektur.Analytic.Space), LE.le (OfNat.ofNat 0) (b x)))
+  (hd : (forall (n : Nat) (x : SSZPaper.Korrektur.Analytic.Space), LE.le (OfNat.ofNat 0) (d n x)))
+  (hle :
+    (forall (n : Nat),
+    Filter.Eventually (fun (x : SSZPaper.Korrektur.Analytic.Space) => LE.le (d n x) (g n x))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)))
+  (ht :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : SSZPaper.Korrektur.Analytic.Space) => g n x))
+      Filter.atTop
+      (nhds
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => b x))))
+  (ha :
+    Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => HSub.hSub (g n x) (d n x)) Filter.atTop (nhds (b x)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : SSZPaper.Korrektur.Analytic.Space) => d n x))
+    Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.uniform_shift_ae (y : Nat → SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (z : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : Nat → SSZPaper.Korrektur.Analytic.Space)
+  (h : SSZPaper.Korrektur.Analytic.FieldUniformConvergence y z a) :
+  Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.SegmentProfile.y (y n) (HAdd.hAdd x (a n)))
+      Filter.atTop (nhds (SSZPaper.Korrektur.Analytic.SegmentProfile.y z x)))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,52 @@
+theorem SSZ.M1.free_threshold (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t Q e : Real} (ht : LT.lt (OfNat.ofNat 1) t) (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (s n)) Filter.atTop (nhds e) →
+  Filter.Tendsto (fun (n : Nat) => SSZ.M1.gap p _ Q (s n)) Filter.atTop (nhds (OfNat.ofNat 0)) → LE.le
+    (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q) e :=
+  _
+
+theorem SSZ.M1.gain_vanishes (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t Q e : Real} (ht : LT.lt (OfNat.ofNat 1) t) (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (s n)) Filter.atTop (nhds e) →
+  Filter.Tendsto (fun (n : Nat) => SSZ.M1.gap p _ Q (s n)) Filter.atTop (nhds (OfNat.ofNat 0)) → And
+    (Filter.Eventually
+      (fun (n : Nat) => MeasureTheory.Integrable (SSZ.M1.gain p (s n)) MeasureTheory.MeasureSpace.volume) Filter.atTop)
+    (Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.gain p (s n) x)) Filter.atTop (nhds (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.M1.gap.congr_simp (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t t : Real} (e_t : Eq t t) (ht : LT.lt (OfNat.ofNat 1) t) (Q Q : Real),
+  Eq Q Q → (forall (u u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Eq u u → Eq (SSZ.M1.gap p _ Q u) (SSZ.M1.gap p _ Q u)) :=
+  _
+
+theorem SSZ.M1.gap.eq_1 (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t : Real} (ht : LT.lt (OfNat.ofNat 1) t) (Q : Real) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Eq (SSZ.M1.gap p _ Q u)
+    (HSub.hSub (HMul.hMul t (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u))
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p (HMul.hMul t Q) (SSZ.M1.scaled p _ u))) :=
+  _
+
+theorem SSZ.M1.gap_limits (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {t Q : Real} (ht : LT.lt (OfNat.ofNat 1) t) (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Filter.Tendsto (fun (n : Nat) => SSZ.M1.gap p _ Q (s n)) Filter.atTop (nhds (OfNat.ofNat 0)) → And
+    (Filter.Tendsto
+      (fun (n : Nat) =>
+      HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p (Prod.snd (Subtype.val (s n))))
+        (SSZPaper.Korrektur.Analytic.W4 p (Prod.snd (Subtype.val (s n))))) Filter.atTop (nhds (OfNat.ofNat 0)))
+    (Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.defectDensity p t (s n) x)) Filter.atTop
+      (nhds (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

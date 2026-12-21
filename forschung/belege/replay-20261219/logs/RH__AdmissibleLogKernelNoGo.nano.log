@@ -1,0 +1,199 @@
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_1 : IsTopologicalAddGroup Complex := _
+
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_2 : ContinuousAdd Complex := _
+
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_3 : IsTopologicalAddGroup Complex := _
+
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_4 :
+  AddSubmonoidClass (AddSubgroup (MeasureTheory.AEEqFun Real Complex MeasureTheory.MeasureSpace.volume))
+    (MeasureTheory.AEEqFun Real Complex MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_5 : IsBoundedSMul Complex Complex := _
+
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_6 (H : Nat) (ε : Real)
+  (h₁ h₂ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Real Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume) x)) :
+  Eq
+    (HMul.hMul
+      (HDiv.hDiv (OfNat.ofNat 1)
+        (Complex.ofReal
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε)))))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (t : Real) =>
+        HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val (HAdd.hAdd h₁ h₂)) t)
+          (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H t))))
+    (HAdd.hAdd
+      (HMul.hMul
+        (HDiv.hDiv (OfNat.ofNat 1)
+          (Complex.ofReal
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε)))))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val h₁) t)
+            (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H t))))
+      (HMul.hMul
+        (HDiv.hDiv (OfNat.ofNat 1)
+          (Complex.ofReal
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε)))))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val h₂) t)
+            (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H t))))) :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_7 (H : Nat) (ε : Real) (a : Complex)
+  (h :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Real Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume) x)) :
+  Eq
+    (HMul.hMul
+      (HDiv.hDiv (OfNat.ofNat 1)
+        (Complex.ofReal
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε)))))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (t : Real) =>
+        HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val (HSMul.hSMul a h)) t)
+          (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H t))))
+    (HSMul.hSMul (DFunLike.coe (RingHom.id Complex) a)
+      (HMul.hMul
+        (HDiv.hDiv (OfNat.ofNat 1)
+          (Complex.ofReal
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε)))))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val h) t)
+            (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H t))))) :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.T_H_op._proof_8 (H : Nat) (ε : Real)
+  (h :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Real Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (MeasureTheory.Lp Complex (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume) x)) :
+  LE.le
+    (Norm.norm
+      (HMul.hMul
+        (HDiv.hDiv (OfNat.ofNat 1)
+          (Complex.ofReal
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε)))))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val h) t)
+            (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H t)))))
+    (HMul.hMul
+      (HMul.hMul
+        (Norm.norm
+          (HDiv.hDiv (OfNat.ofNat 1)
+            (Complex.ofReal
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε))))))
+        (HPow.hPow (Nat.cast H) (OfNat.ofNat 2))) (Norm.norm h)) :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.admissibleLogKernel_of_integrable :
+  forall {khat : Real → Complex},
+  MeasureTheory.Integrable khat MeasureTheory.MeasureSpace.volume → RH.SignedNearFrequencyProducer.AdmissibleLogKernel
+    (RH.AdmissibleLogKernelNoGo.K_of_khat khat) (RH.AdmissibleLogKernelNoGo.k_of_khat khat) khat :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.k_of_khat._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RH.AdmissibleLogKernelNoGo.norm_M_poly_le (H : Nat) (t : Real) :
+  LE.le (Norm.norm (RH.TorusMoebiusMellin.M_poly H t)) (Nat.cast H) :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound (ε : Real)
+  (h_univ :
+    (forall (khat : Real → Complex),
+    MeasureTheory.Integrable khat MeasureTheory.MeasureSpace.volume → Exists
+      (fun (K : Real → Complex) =>
+      Exists
+        (fun (k : Real → Complex) =>
+        RH.SignedNearFrequencyProducer.SignedPhaseIIIProducerTarget (OfNat.ofNat 1) ε K k khat)))) :
+  Exists
+    (fun (M : Real) =>
+    And (LE.le (OfNat.ofNat 0) M)
+      (forall (H : Nat),
+      LE.le (OfNat.ofNat 1) H → (forall (t : Real),
+      LE.le (HPow.hPow (Norm.norm (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))
+        (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) M)
+          (HPow.hPow (Nat.cast H) (HMul.hMul (OfNat.ofNat 2) ε)))))) :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound._simp_1_5.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound._simp_1_7.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound._simp_1_8.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.AdmissibleLogKernelNoGo.universal_admissible_producer_implies_M_poly_sup_bound._simp_1_9.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.T_H_op_apply_eq (H : Nat)
+  (hH : LE.le (OfNat.ofNat 1) H) (ε : Real) :
+  forall {khat : Real → Complex} (hkhat : MeasureTheory.Integrable khat MeasureTheory.MeasureSpace.volume),
+  Eq (DFunLike.coe (RH.AdmissibleLogKernelNoGo.T_H_op H ε) (MeasureTheory.MemLp.toLp khat _))
+    (HMul.hMul (Complex.ofReal (HPow.hPow (Nat.cast H) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) ε))))
+      (RH.SignedNearFrequencyProducer.I_fourier H (HPow.hPow (Nat.cast H) (OfNat.ofNat 2)) khat)) :=
+  _
+
+theorem _private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.continuous_M_poly (H : Nat) :
+  Continuous (RH.TorusMoebiusMellin.M_poly H) :=
+  _
+
+theorem _private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.continuous_kernelWeight (H : Nat) :
+  Continuous (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H) :=
+  _
+
+theorem _private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.norm_kernelWeight_le (H : Nat) (t : Real) :
+  LE.le (Norm.norm (_private.AdmissibleLogKernelNoGo.0.RH.AdmissibleLogKernelNoGo.kernelWeight H t))
+    (HPow.hPow (Nat.cast H) (OfNat.ofNat 2)) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -36,10 +36,10 @@ class VersionGraphTests(unittest.TestCase):
 
     def test_bauen_auf_echten_daten_und_zahlen(self):
         z = self.graph['zahlen']
-        self.assertEqual(z['knoten'], 99)
+        self.assertEqual(z['knoten'], 101)
         self.assertEqual(z['knoten_je_art'], {'manuskript_pdf': 27, 'manuskript_tex': 18,
                                              'forschungsbericht_pdf': 8, 'originalarbeit_pdf': 24,
-                                             'abbildung_pdf': 2, 'sonstiges_pdf': 1, 'lean_gruppe': 19})
+                                             'abbildung_pdf': 2, 'sonstiges_pdf': 1, 'lean_gruppe': 21})
         self.assertEqual(z['kanten'], 91)
         self.assertEqual(z['kanten_je_art'], {'vorgaenger_fassung': 32, 'fassung_in_gesamtmanuskript': 24,
                                               'formalisiert_durch': 24, 'vorlage_von': 0, 'kopie_von': 0,
@@ -74,7 +74,7 @@ class VersionGraphTests(unittest.TestCase):
 
     def test_lean_knoten_stimmen_mit_module_json(self):
         lean = [k for k in self.eingabe['knoten'] if k['id'].startswith(vg.LEAN_PRÄFIX)]
-        self.assertEqual(len(lean), 19)
+        self.assertEqual(len(lean), 21)
         vg.prüfe_lean_knoten(lean, self.module)              # echte Daten bestehen
         gruppen = {g['id']: g for g in self.module['gruppen']}
         for k in lean:

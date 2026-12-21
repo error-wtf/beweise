@@ -1,0 +1,168 @@
+theorem SSZPaper.Korrektur.Plateau.affine_energy.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (s t a : Real) (x : X),
+  Ne (J x) (OfNat.ofNat 0) → Eq
+    (SSZPaper.Korrektur.Plateau.energy J H (HAdd.hAdd (HMul.hMul a s) (HMul.hMul (HSub.hSub (OfNat.ofNat 1) a) t)) x)
+    (HAdd.hAdd (HMul.hMul a (SSZPaper.Korrektur.Plateau.energy J H s x))
+      (HMul.hMul (HSub.hSub (OfNat.ofNat 1) a) (SSZPaper.Korrektur.Plateau.energy J H t x))) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.concrete_J_positive (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Korrektur.Plateau.J4 p u) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.concrete_energy_identity (p : SSZPaper.Korrektur.Analytic.Parameters) (Q : Real)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  Eq (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u)
+    (SSZPaper.Korrektur.Plateau.energy (SSZPaper.Korrektur.Plateau.J4 p) (SSZPaper.Korrektur.Plateau.H4 p)
+      (HPow.hPow Q (OfNat.ofNat 2)) u) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.concrete_plateau_no_minimum (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (q Q E : Real) (hq : LT.lt (OfNat.ofNat 0) q) (hQ : LT.lt q Q)
+  (heq : SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p q) E)
+  (heQ : SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) E) :
+  Not
+    (Exists
+      (fun (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) =>
+      SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u)) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.core_gap_inner (A B Δ r z : Real) (hr : LT.lt (OfNat.ofNat 0) r)
+  (hrange : LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 2) A) r) Δ)
+  (hcore : LE.le Δ (HAdd.hAdd (HMul.hMul A r) (HDiv.hDiv (HMul.hMul B z) r))) :
+  LE.le (HMul.hMul Δ r) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) B) z) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.core_gap_outer (A B Δ z : Real) (hA : LT.lt (OfNat.ofNat 0) A)
+  (h : LE.le (HMul.hMul Δ (HDiv.hDiv Δ (HMul.hMul (OfNat.ofNat 2) A))) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) B) z)) :
+  LE.le (HPow.hPow Δ (OfNat.ofNat 2)) (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 4) A) B) z) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.energy._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Korrektur.Plateau.hardy_gap_combination (Δ J Js Jw T V A B μ C : Real)
+  (hμ : LT.lt (OfNat.ofNat 0) μ) (hT : LE.le (OfNat.ofNat 0) T) (hV : LE.le (OfNat.ofNat 0) V)
+  (hJ : Eq J (HAdd.hAdd Js Jw))
+  (hs :
+    LE.le (HMul.hMul (HPow.hPow Δ (OfNat.ofNat 2)) Js)
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 16) (HPow.hPow B (OfNat.ofNat 2))) T))
+  (hw :
+    LE.le (HMul.hMul (HMul.hMul (HPow.hPow μ (OfNat.ofNat 2)) (HPow.hPow Δ (OfNat.ofNat 2))) Jw)
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 4) A) B) V))
+  (hC1 : LE.le (HMul.hMul (OfNat.ofNat 16) (HPow.hPow B (OfNat.ofNat 2))) (HPow.hPow C (OfNat.ofNat 2)))
+  (hC2 :
+    LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) A) B)
+      (HMul.hMul (HPow.hPow μ (OfNat.ofNat 2)) (HPow.hPow C (OfNat.ofNat 2)))) :
+  LE.le (HMul.hMul (HPow.hPow Δ (OfNat.ofNat 2)) J) (HMul.hMul (HPow.hPow C (OfNat.ofNat 2)) (HAdd.hAdd T V)) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.infimum_concave.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (s t a e d k : Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → LE.le (OfNat.ofNat 0) a → LE.le a (OfNat.ofNat 1) →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Plateau.energy J H s) e → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Plateau.energy J H t) d →
+  SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Plateau.energy J H (HAdd.hAdd (HMul.hMul a s) (HMul.hMul (HSub.hSub (OfNat.ofNat 1) a) t)))
+      k →
+  LE.le (HAdd.hAdd (HMul.hMul a e) (HMul.hMul (HSub.hSub (OfNat.ofNat 1) a) d)) k :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.infimum_monotone.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (s t e d : Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → LE.le s t → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Plateau.energy J H s) e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Plateau.energy J H t) d → LE.le e d :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap (Q C Δ J L : Real) (hQ : LE.le (OfNat.ofNat 0) Q)
+  (hC : LT.lt (OfNat.ofNat 0) C) (hΔ : LE.le (OfNat.ofNat 0) Δ) (hJ : LT.lt (OfNat.ofNat 0) J)
+  (hL : LE.le (OfNat.ofNat 0) L)
+  (hgap : LE.le (HMul.hMul (HPow.hPow Δ (OfNat.ofNat 2)) J) (HMul.hMul (HPow.hPow C (OfNat.ofNat 2)) L)) :
+  LE.le (HMul.hMul Q Δ)
+    (HMul.hMul C (HAdd.hAdd (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) J)) L)) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.matter_energy_gap._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.plateau_excludes_attainment.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (s t E : Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → LT.lt t s → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Plateau.energy J H t) E →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Plateau.energy J H s) E → Not
+    (Exists (fun (x : X) => SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Plateau.energy J H s) x)) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.plateau_from_upper_and_lower.{u_1} :
+  forall {X : Type u_1} (E : X → Real) (e C : Real),
+  SSZPaper.InfimumWitness E e → (forall (x : X), LE.le C (E x)) → LE.le e C → Eq e C :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.plateau_lower_bound (Q C E W M : Real) (hC : LT.lt (OfNat.ofNat 0) C)
+  (hQ : LE.le C Q) (hW : LT.lt W E) (hM : LE.le (HMul.hMul Q (HSub.hSub E W)) (HMul.hMul C M)) :
+  LE.le E (HAdd.hAdd W M) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.plateau_strict_bound (Q C E W M : Real) (hC : LT.lt (OfNat.ofNat 0) C)
+  (hQ : LT.lt C Q) (hW : LT.lt W E) (hM : LE.le (HMul.hMul Q (HSub.hSub E W)) (HMul.hMul C M)) :
+  LT.lt E (HAdd.hAdd W M) :=
+  _
+
+theorem SSZPaper.Korrektur.Plateau.secant_controls_charge_term.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (s t e : Real) (x : X),
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Plateau.energy J H t) e → LE.le
+    (HDiv.hDiv (HSub.hSub s t) (HMul.hMul (OfNat.ofNat 4) (J x)))
+    (HSub.hSub (SSZPaper.Korrektur.Plateau.energy J H s x) e) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

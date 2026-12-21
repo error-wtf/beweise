@@ -1,0 +1,56 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.collar_grad",
+  "type": "∀ (R : ℝ),\n  0 < R →\n    ∀ (u : SSZPaper.Korrektur.Analytic.Space → ℝ) (x : SSZPaper.Korrektur.Analytic.Space) (i : Fin 3),\n      ‖u x‖ * ‖(fderiv ℝ (SSZ.M1.cut 0 R) x) (Pi.single i 1)‖ ≤ 5 * SSZ.M1.collar u R x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.fieldH_C1",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : ℕ) (R : ℝ), ContDiff ℝ 1 (SSZ.M1.fieldH f n R)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.fieldH_L6",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.SegmentProfile) {B : ℝ},\n  0 ≤ B →\n    132 ≤ B →\n      (∀ (i : Fin 3), ∫ (x : SSZPaper.Korrektur.Analytic.Space), f.grad i x ^ 2 ≤ B) →\n        ∀ (n : ℕ) (R : ℝ),\n          0 < R →\n            MeasureTheory.eLpNorm (SSZ.M1.collar (SSZ.M1.smoothAt n f.y) R) 2 MeasureTheory.volume ≤\n                ENNReal.ofReal 132 →\n              MeasureTheory.eLpNorm (SSZ.M1.fieldH f n R) 6 MeasureTheory.volume ≤ SSZ.M1.sobBound B"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.fieldH_bound",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : ℕ) (R : ℝ),\n  0 < R →\n    ∀ (x : SSZPaper.Korrektur.Analytic.Space),\n      ‖fderiv ℝ (SSZ.M1.fieldH f n R) x‖ ≤\n        5 * ∑ i, (‖SSZ.M1.smoothAt n (f.grad i) x‖ + SSZ.M1.collar (SSZ.M1.smoothAt n f.y) R x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.field_smooth_C1",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : ℕ), ContDiff ℝ 1 (SSZ.M1.smoothAt n f.y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.field_smooth_grad",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.SegmentProfile) (n : ℕ) (x : SSZPaper.Korrektur.Analytic.Space) (i : Fin 3),\n  (fderiv ℝ (SSZ.M1.smoothAt n f.y) x) (Pi.single i 1) = SSZ.M1.smoothAt n (f.grad i) x"
+ }
+]

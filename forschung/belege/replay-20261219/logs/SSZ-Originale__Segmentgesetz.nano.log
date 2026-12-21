@@ -1,0 +1,57 @@
+theorem SSZ.D044.aliasing :
+  forall {L : Real},
+  LT.lt (OfNat.ofNat 0) L → (forall (p x y : Real),
+  And (LT.lt y (HAdd.hAdd y (HDiv.hDiv L (OfNat.ofNat 2))))
+    (Eq (SSZ.D044.mode L p (HDiv.hDiv Real.pi (OfNat.ofNat 2)) x (HAdd.hAdd y (HDiv.hDiv L (OfNat.ofNat 2))))
+      (SSZ.D044.mode L p (HDiv.hDiv Real.pi (OfNat.ofNat 2)) x y))) :=
+  _
+
+theorem SSZ.D044.common_clock :
+  forall {A B T : Real},
+  LT.lt (OfNat.ofNat 0) A → LT.lt (OfNat.ofNat 0) B → LT.lt (OfNat.ofNat 0) T → Iff
+    (Eq (HDiv.hDiv (HDiv.hDiv B T) (HDiv.hDiv A T)) (HDiv.hDiv A B)) (Eq A B) :=
+  _
+
+theorem SSZ.D044.degenerate (L p x : Real) : Not (Function.Injective (SSZ.D044.mode L p (OfNat.ofNat 0) x)) := _
+
+theorem SSZ.D044.emission :
+  forall {A B c : Real},
+  LT.lt (OfNat.ofNat 0) A → LT.lt A B → LT.lt (OfNat.ofNat 0) c → And
+    (Eq (HDiv.hDiv c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) A)) (HDiv.hDiv A (OfNat.ofNat 4)))
+    (And (LT.lt (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) B) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) A))
+      (LT.lt (HDiv.hDiv c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) A))
+        (HDiv.hDiv c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) c) B)))) :=
+  _
+
+theorem SSZ.D044.finite_bounds (n : Nat) (L p θ : Fin n → Real) (x y : Real) :
+  And (LE.le (OfNat.ofNat 0) (Finset.sum Finset.univ (fun (i : Fin n) => SSZ.D044.mode (L i) (p i) (θ i) x y)))
+    (LE.le (Finset.sum Finset.univ (fun (i : Fin n) => SSZ.D044.mode (L i) (p i) (θ i) x y)) (Nat.cast n)) :=
+  _
+
+theorem SSZ.D044.mode._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D044.mode.eq_1 (L p θ x y : Real) :
+  Eq (SSZ.D044.mode L p θ x y)
+    (HPow.hPow
+      (abs
+        (Real.sin
+          (HAdd.hAdd
+            (HMul.hMul (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) L)
+              (HAdd.hAdd (HMul.hMul x (Real.cos θ)) (HMul.hMul y (Real.sin θ)))) p))) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.D044.total_energy :
+  forall {c : Real},
+  LT.lt (OfNat.ofNat 0) c → (forall (E₀ Eext : Real),
+  let m : Real := HDiv.hDiv (HAdd.hAdd E₀ Eext) (HPow.hPow c (OfNat.ofNat 2));
+  And (Eq (HAdd.hAdd E₀ Eext) (HMul.hMul m (HPow.hPow c (OfNat.ofNat 2))))
+    (And (Iff (Eq Eext (HMul.hMul m (HPow.hPow c (OfNat.ofNat 2)))) (Eq E₀ (OfNat.ofNat 0)))
+      (Iff (Eq E₀ (HMul.hMul m (HPow.hPow c (OfNat.ofNat 2)))) (Eq Eext (OfNat.ofNat 0))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

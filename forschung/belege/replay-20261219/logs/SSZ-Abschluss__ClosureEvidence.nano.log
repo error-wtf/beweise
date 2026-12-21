@@ -1,0 +1,42 @@
+theorem ClosureEvidence.nodeReady.eq_1 :
+  forall {α : Type 0} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool),
+  Eq (ClosureEvidence.nodeReady summary tests deps result prior)
+    (Bool.and
+      (Bool.and (Bool.and summary (Bool.not (List.isEmpty tests)))
+        (List.all tests (fun (key : α) => BEq.beq (result key) (Option.some Bool.true)))) (List.all deps prior)) :=
+  _
+
+theorem ClosureEvidence.ready_iff :
+  forall {α : Type 0} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool),
+  Iff (Eq (ClosureEvidence.nodeReady summary tests deps result prior) Bool.true)
+    (And (Eq summary Bool.true)
+      (And (Ne tests List.nil)
+        (And (forall (key : α), Membership.mem tests key → Eq (result key) (Option.some Bool.true))
+          (forall (key : α), Membership.mem deps key → Eq (prior key) Bool.true)))) :=
+  _
+
+theorem ClosureEvidence.ready_iff._simp_1_2.{u_1} :
+  forall {α : Type u_1} {p : α → Bool} {l : List α},
+  Eq (Eq (List.all l p) Bool.true) (forall (x : α), Membership.mem l x → Eq (p x) Bool.true) :=
+  _
+
+theorem ClosureEvidence.ready_iff._simp_1_3 : forall {a b c : Prop}, Eq (And (And a b) c) (And a (And b c)) := _
+
+theorem ClosureEvidence.reject_failed_dependency :
+  forall {α : Type 0} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool)
+    {key : α},
+  Membership.mem deps key → Eq (prior key) Bool.false → Eq
+    (ClosureEvidence.nodeReady summary tests deps result prior) Bool.false :=
+  _
+
+theorem ClosureEvidence.reject_missing_test :
+  forall {α : Type 0} (summary : Bool) (tests deps : List α) (result : α → Option Bool) (prior : α → Bool)
+    {key : α},
+  Membership.mem tests key → Eq (result key) Option.none → Eq
+    (ClosureEvidence.nodeReady summary tests deps result prior) Bool.false :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

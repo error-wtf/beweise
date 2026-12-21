@@ -1,0 +1,79 @@
+theorem SSZ.Fusion.clockRate_eq_exp_neg_segSum :
+  forall {xiIn xiOut : Real},
+  LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) xiIn) → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) xiOut) →
+  Eq (SSZ.Fusion.clockRate xiIn xiOut) (Real.exp (Neg.neg (SSZ.Fusion.segSum xiIn xiOut))) :=
+  _
+
+theorem SSZ.Fusion.gaugeTransform_domain :
+  forall {xiIn xiOut : Real} (a : Real),
+  And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (Prod.fst (SSZ.Fusion.gaugeTransform xiIn xiOut a))))
+    (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (Prod.snd (SSZ.Fusion.gaugeTransform xiIn xiOut a)))) :=
+  _
+
+theorem SSZ.Fusion.gaugeTransform_domain._simp_1_1 (x : Real) : Eq (LT.lt (OfNat.ofNat 0) (Real.exp x)) True := _
+
+theorem SSZ.Fusion.gaugeTransform_invariance :
+  forall {xiIn xiOut : Real},
+  LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) xiIn) → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) xiOut) →
+  (forall (a : Real),
+  let p : Prod Real Real := SSZ.Fusion.gaugeTransform xiIn xiOut a;
+  And (Eq (SSZ.Fusion.segSum (Prod.fst p) (Prod.snd p)) (SSZ.Fusion.segSum xiIn xiOut))
+    (And (Eq (SSZ.Fusion.clockRate (Prod.fst p) (Prod.snd p)) (SSZ.Fusion.clockRate xiIn xiOut))
+      (Eq (SSZ.Fusion.segDiff (Prod.fst p) (Prod.snd p))
+        (HAdd.hAdd (SSZ.Fusion.segDiff xiIn xiOut) (HMul.hMul (OfNat.ofNat 2) a))))) :=
+  _
+
+theorem SSZ.Fusion.segDiff_unidentifiable_from_clockRate :
+  forall {D : Real},
+  LT.lt (OfNat.ofNat 0) D → (forall (A : Real),
+  Exists
+    (fun (xiIn : Real) =>
+    Exists
+      (fun (xiOut : Real) =>
+      And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) xiIn))
+        (And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) xiOut))
+          (And (Eq (SSZ.Fusion.clockRate xiIn xiOut) D) (Eq (SSZ.Fusion.segDiff xiIn xiOut) A)))))) :=
+  _
+
+theorem SSZ.Fusion.segDiff_unidentifiable_from_clockRate._simp_1_1 (x : Real) :
+  Eq (LT.lt (OfNat.ofNat 0) (Real.exp x)) True :=
+  _
+
+theorem SSZ.Fusion.tetDir._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZ.Fusion.tetMoment4._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.Fusion.tetMoment4_axis_eq :
+  Eq
+    (SSZ.Fusion.tetMoment4
+      (fun (i : Fin (OfNat.ofNat 3)) => ite (Eq i (OfNat.ofNat 0)) (OfNat.ofNat 1) (OfNat.ofNat 0)))
+    (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 9)) :=
+  _
+
+theorem SSZ.Fusion.tetMoment4_explicit (k : Fin (OfNat.ofNat 3) → Real) :
+  Eq (SSZ.Fusion.tetMoment4 k)
+    (HSub.hSub
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))
+        (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (k i) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2)))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 9))
+        (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (k i) (OfNat.ofNat 4))))) :=
+  _
+
+theorem SSZ.Fusion.tetMoment4_tet_eq :
+  Eq (SSZ.Fusion.tetMoment4 (SSZ.Fusion.tetDir (OfNat.ofNat 0))) (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 27)) :=
+  _
+
+theorem SSZ.Fusion.tetMoment4_unit_bounds (k : Fin (OfNat.ofNat 3) → Real)
+  (hk :
+    Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (k i) (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  And (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 9)) (SSZ.Fusion.tetMoment4 k))
+    (LE.le (SSZ.Fusion.tetMoment4 k) (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 27))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

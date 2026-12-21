@@ -1,0 +1,54 @@
+theorem SSZV20.conformal_scale (r s q : Real) :
+  Eq
+    (HSub.hSub (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) q)
+      (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (HPow.hPow s (OfNat.ofNat 2))))
+    (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (HSub.hSub q (HPow.hPow s (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZV20.contrast_identity (a b c d : Real) :
+  Eq
+    (HSub.hSub
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3))
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul a a) (HMul.hMul b b)) (HMul.hMul c c)) (HMul.hMul d d)))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3))
+        (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 2))))
+    (HMul.hMul (Neg.neg (HDiv.hDiv (OfNat.ofNat 8) (OfNat.ofNat 3)))
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul a b) (HMul.hMul a c)) (HMul.hMul a d)) (HMul.hMul b c))
+          (HMul.hMul b d)) (HMul.hMul c d))) :=
+  _
+
+theorem SSZV20.fixed_basis_no_exchange.{u_1} :
+  forall {V : Type u_1} [inst._@.CausalPhase.1809226522._hygCtx._hyg.3 : AddGroup V] (K : V → V),
+  Function.Injective K → (forall (x y : V),
+  Eq (K x) (K y) → Eq x y) :=
+  _
+
+theorem SSZV20.positive_contrast (a b c d : Real) (ha : LE.le (OfNat.ofNat 0) a) (hb : LE.le (OfNat.ofNat 0) b)
+  (hc : LE.le (OfNat.ofNat 0) c) (hd : LE.le (OfNat.ofNat 0) d) :
+  LE.le (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul a a) (HMul.hMul b b)) (HMul.hMul c c)) (HMul.hMul d d))
+    (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZV20.pure_null (a : Real) :
+  Eq
+    (HSub.hSub (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) (HPow.hPow a (OfNat.ofNat 2)))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) (HPow.hPow a (OfNat.ofNat 2)))) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZV20.radiation_step (φ a : Real) (hφ : Ne φ (OfNat.ofNat 0)) (ha : Ne a (OfNat.ofNat 0)) :
+  Eq (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (HMul.hMul φ a) (OfNat.ofNat 4)))
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow φ (OfNat.ofNat 4)))
+      (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow a (OfNat.ofNat 4)))) :=
+  _
+
+theorem SSZV20.sharp_selector (α : Real) (h : Eq (HSub.hSub (OfNat.ofNat 1) α) (OfNat.ofNat 0)) :
+  Eq α (OfNat.ofNat 1) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,19 @@
+theorem RHResearch.ArithmeticFrequency.levelEnvelope.{u_1} :
+  forall {ι : Type u_1} (blocks : Finset ι) (c v : ι → Real) (H : Real),
+  (forall (i : ι), Membership.mem blocks i → LE.le (abs (c i)) (v i)) → LE.le
+      (Finset.sum blocks (fun (i : ι) => v i)) H →
+  LE.le (Finset.sum blocks (fun (i : ι) => HPow.hPow (c i) (OfNat.ofNat 2))) (HPow.hPow H (OfNat.ofNat 2)) :=
+  _
+
+theorem RHResearch.ArithmeticFrequency.prefixBlockBound.{u_1} :
+  forall {ι : Type u_1} (blocks : Finset ι) (w : ι → Real) (L : Nat),
+  LE.le (Finset.card blocks) L → LE.le (HPow.hPow (Finset.sum blocks (fun (a : ι) => w a)) (OfNat.ofNat 2))
+    (HMul.hMul (Nat.cast L) (Finset.sum blocks (fun (i : ι) => HPow.hPow (w i) (OfNat.ofNat 2)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,121 @@
+theorem SSZPaper.bounded_variation_mass_defect (K T V W M E R : Real)
+  (hE : Eq E (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd K T) V) W))
+  (hv :
+    Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) K) T) (HMul.hMul (OfNat.ofNat 3) V)) W)
+      (OfNat.ofNat 0))
+  (hM : Eq M (HSub.hSub (HSub.hSub (HMul.hMul (OfNat.ofNat 4) K) (HMul.hMul (OfNat.ofNat 2) V)) R)) :
+  Eq (HSub.hSub M E) (Neg.neg R) :=
+  _
+
+theorem SSZPaper.canonical_mass_ppn_conflict (W nu M E gamma : Real) (hW : LT.lt (OfNat.ofNat 0) W)
+  (hM : Eq (HSub.hSub M E) (HMul.hMul (HSub.hSub (OfNat.ofNat 1) nu) W)) (hg : Eq gamma (Neg.neg nu)) :
+  Not (And (Eq M E) (Eq gamma (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZPaper.deflection_second_order_difference (eps : Real) :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) eps)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (HPow.hPow eps (OfNat.ofNat 2))))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) eps)
+        (HMul.hMul (HDiv.hDiv (HMul.hMul (OfNat.ofNat 15) Real.pi) (OfNat.ofNat 4)) (HPow.hPow eps (OfNat.ofNat 2)))))
+    (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4)) (HPow.hPow eps (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.exponential_optical_factor (y : Real) :
+  Eq (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) y)) (HPow.hPow (Real.exp (Neg.neg y)) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZPaper.exponential_static_mass (K T V W M E : Real) (hE : Eq E (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd K T) V) W))
+  (hv :
+    Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) K) T) (HMul.hMul (OfNat.ofNat 3) V)) W)
+      (OfNat.ofNat 0)) (hM : Eq M (HSub.hSub (HMul.hMul (OfNat.ofNat 4) K) (HMul.hMul (OfNat.ofNat 2) V))) :
+  Eq M E :=
+  _
+
+theorem SSZPaper.general_static_mass_difference (K T V W nu J M E : Real)
+  (hE : Eq E (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd K T) V) W))
+  (hv :
+    Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) K) T) (HMul.hMul (OfNat.ofNat 3) V)) W)
+      (OfNat.ofNat 0))
+  (hM :
+    Eq M
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) W)
+              (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) nu)) K))
+            (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) nu) T))
+          (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) nu)) V)) J)) :
+  Eq (HSub.hSub M E) (HAdd.hAdd (HMul.hMul (HSub.hSub (OfNat.ofNat 1) nu) W) J) :=
+  _
+
+theorem SSZPaper.mass_matching_weighted (W nu M E J : Real)
+  (hM : Eq (HSub.hSub M E) (HAdd.hAdd (HMul.hMul (HSub.hSub (OfNat.ofNat 1) nu) W) J))
+  (hJ : Eq J (HMul.hMul (HSub.hSub nu (OfNat.ofNat 1)) W)) :
+  Eq M E :=
+  _
+
+theorem SSZPaper.minimal_scalar_reciprocal_obstruction (r G B A omega f fp : Real) (hr : LT.lt (OfNat.ofNat 0) r)
+  (hG : LT.lt (OfNat.ofNat 0) G) (hB : LT.lt (OfNat.ofNat 0) B) (hA : LT.lt (OfNat.ofNat 0) A)
+  (hw : Ne omega (OfNat.ofNat 0)) (hf : Ne f (OfNat.ofNat 0)) :
+  GT.gt
+    (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 16) Real.pi) G) r)
+      (HAdd.hAdd (HDiv.hDiv (HMul.hMul (HMul.hMul B (HPow.hPow omega (OfNat.ofNat 2))) (HPow.hPow f (OfNat.ofNat 2))) A)
+        (HPow.hPow fp (OfNat.ofNat 2)))) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.optical_lapse_factor (chi : Real) (hc : Ne chi (OfNat.ofNat 0)) :
+  Eq (HDiv.hDiv (HDiv.hDiv (OfNat.ofNat 1) chi) chi) (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow chi (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.ppn_optical_second_order_difference (u : Real) :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) u))
+        (HMul.hMul (OfNat.ofNat 2) (HPow.hPow u (OfNat.ofNat 2))))
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) u))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 4)) (HPow.hPow u (OfNat.ofNat 2)))))
+    (HDiv.hDiv (HPow.hPow u (OfNat.ofNat 2)) (OfNat.ofNat 4)) :=
+  _
+
+theorem SSZPaper.quartic_static_mass (K T V W2 W4 M E : Real)
+  (hE : Eq E (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd K T) V) W2) W4))
+  (hv :
+    Eq
+      (HSub.hSub
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) K) T) (HMul.hMul (OfNat.ofNat 3) V)) W2)
+        W4) (OfNat.ofNat 0))
+  (hM :
+    Eq M
+      (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 4) K) (HMul.hMul (OfNat.ofNat 2) V))
+        (HMul.hMul (OfNat.ofNat 2) W4))) :
+  Eq M E :=
+  _
+
+theorem SSZPaper.stationary_trace_mass (K T V E : Real) (hE : Eq E (HAdd.hAdd (HAdd.hAdd K T) V))
+  (hv :
+    Eq (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) K) T) (HMul.hMul (OfNat.ofNat 3) V))
+      (OfNat.ofNat 0)) :
+  Eq
+    (Neg.neg
+      (HSub.hSub (HSub.hSub (HMul.hMul (OfNat.ofNat 2) K) (HMul.hMul (OfNat.ofNat 2) T)) (HMul.hMul (OfNat.ofNat 4) V)))
+    E :=
+  _
+
+theorem SSZPaper.unweighted_quartic_mass_defect (K T V W2 W4 M E : Real)
+  (hE : Eq E (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd K T) V) W2) W4))
+  (hv :
+    Eq
+      (HSub.hSub
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) K) T) (HMul.hMul (OfNat.ofNat 3) V)) W2)
+        W4) (OfNat.ofNat 0)) (hM : Eq M (HSub.hSub (HMul.hMul (OfNat.ofNat 4) K) (HMul.hMul (OfNat.ofNat 2) V))) :
+  Eq (HSub.hSub M E) (HMul.hMul (Neg.neg (OfNat.ofNat 2)) W4) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -74,7 +74,16 @@ class ReadmeNumbers(unittest.TestCase):
         # `.red.lean` (eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb). Er bleibt aus der Summe heraus und ist in
         # der README mit Namen genannt.
         tore=[r for r in self.quittung['module'] if r['status']=='OFFEN_ERWARTET_ROT']
-        zusatz=sorted(r['id'].split('/',1)[1] for r in tore if r['id'].endswith('.red'))
+        # Die beiden letzten V25-Tore aus 0f96326 müssen jetzt als geprüfte Module vorliegen.
+        v25={r['modul']: r for r in self.quittung['module'] if r['gruppe']=='SSZ-V25'}
+        self.assertEqual(len(v25), 28)
+        self.assertEqual({r['status'] for r in v25.values()}, {'STRENG_NANODA'})
+        for name in ('SpiralScalingBounds', 'SegmentationReconstruction2', 'CatMapErgodicity',
+                     'CatMapDynamicsErgodicErratum', 'SagnacAberration', 'InverseScattering'):
+            self.assertGreater(v25[name]['theoreme'], 0)
+            self.assertEqual(v25[name]['nanoda'], v25[name]['theoreme'])
+            self.assertIn(name, self.text)
+        zusatz=sorted(r['id'].split('/',1)[1] for r in tore if r['id'].endswith('.red') or r['gruppe']=='SSZ-V25')
         self.assertEqual(zusatz,['ClosureEvaluatorSoundness.red'])
         for name in zusatz:
             self.assertIn('`'+name+'`',self.text)

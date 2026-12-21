@@ -1,8 +1,8 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-21T10:58:12Z, Beleg `belege/replay-20261221`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-21T15:38:02Z, Beleg `belege/replay-20261221`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**6788 Deklarationen: 6788 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 6788 mit Nanoda nachgerechnete und 462 private Sätze.
+**8170 Deklarationen: 8170 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 8170 mit Nanoda nachgerechnete und 809 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
@@ -13,6 +13,7 @@ Stand des strikten Replays: 2026-12-21T10:58:12Z, Beleg `belege/replay-20261221`
 | RH | 486 | 486 | 0 | 0 | 62 |
 | RH-Eigen | 528 | 528 | 0 | 0 | 111 |
 | RH-LeanBruecke | 15 | 15 | 0 | 0 | 4 |
+| RH-PTATG | 130 | 130 | 0 | 0 | 42 |
 | RH-Xi | 142 | 142 | 0 | 0 | 5 |
 | SSZ-AbnahmeNegativ | 41 | 41 | 0 | 0 | 0 |
 | SSZ-Abschluss | 59 | 59 | 0 | 0 | 6 |
@@ -49,6 +50,7 @@ Stand des strikten Replays: 2026-12-21T10:58:12Z, Beleg `belege/replay-20261221`
 | SSZ-V22 | 13 | 13 | 0 | 0 | 0 |
 | SSZ-V23 | 14 | 14 | 0 | 0 | 0 |
 | SSZ-V24 | 14 | 14 | 0 | 0 | 0 |
+| SSZ-V25 | 1252 | 1252 | 0 | 0 | 305 |
 | SSZ-Verwandt | 40 | 40 | 0 | 0 | 2 |
 | Tor-Kontrollen | 1 | 1 | 0 | 0 | 0 |
 

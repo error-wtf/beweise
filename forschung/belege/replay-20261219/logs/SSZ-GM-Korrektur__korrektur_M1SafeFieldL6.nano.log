@@ -1,0 +1,75 @@
+theorem SSZ.M1.real_sub_sixth_le (a b : Real) :
+  LE.le (HPow.hPow (HSub.hSub a b) (OfNat.ofNat 6))
+    (HMul.hMul (OfNat.ofNat 32) (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 6)) (HPow.hPow b (OfNat.ofNat 6)))) :=
+  _
+
+theorem SSZ.M1.safeField_abs_le_log4 :
+  forall {y : SSZPaper.Korrektur.Analytic.SegmentProfile},
+  SSZ.M1.SafeField y → Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    LE.le (abs (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (Real.log (OfNat.ofNat 4)))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.safeField_diff_sixth_le_sq :
+  forall {y₁ y₂ : SSZPaper.Korrektur.Analytic.SegmentProfile},
+  SSZ.M1.SafeField y₁ → SSZ.M1.SafeField y₂ → Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    LE.le
+      (HPow.hPow
+        (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.y y₁ x)
+          (SSZPaper.Korrektur.Analytic.SegmentProfile.y y₂ x)) (OfNat.ofNat 6))
+      (HMul.hMul (HPow.hPow (HMul.hMul (OfNat.ofNat 2) (Real.log (OfNat.ofNat 4))) (OfNat.ofNat 4))
+        (HPow.hPow
+          (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.y y₁ x)
+            (SSZPaper.Korrektur.Analytic.SegmentProfile.y y₂ x)) (OfNat.ofNat 2))))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.strong_L6_of_local_L2_and_tight (yn : Nat → SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (hyn_safe : (forall (n : Nat), SSZ.M1.SafeField (yn n)))
+  (hy_safe : SSZ.M1.SafeField y)
+  (hlocal :
+    (forall (R : Real),
+    GT.gt R (OfNat.ofNat 0) → Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall (OfNat.ofNat 0) R))
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow
+          (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x)
+            (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (OfNat.ofNat 2))) Filter.atTop (nhds (OfNat.ofNat 0))))
+  (htight :
+    (forall (ε : Real),
+    GT.gt ε (OfNat.ofNat 0) → Exists
+      (fun (R : Real) =>
+      And (GT.gt R (OfNat.ofNat 0))
+        (And
+          (forall (n : Nat),
+          LT.lt
+            (MeasureTheory.integral
+              (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+                (Compl.compl (SSZ.M1.EuBall (OfNat.ofNat 0) R)))
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+              HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x) (OfNat.ofNat 6))) ε)
+          (LT.lt
+            (MeasureTheory.integral
+              (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+                (Compl.compl (SSZ.M1.EuBall (OfNat.ofNat 0) R)))
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+              HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x) (OfNat.ofNat 6))) ε))))) :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x)
+          (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (OfNat.ofNat 6))) Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,115 @@
+theorem CarmenCore.V25.Timing.aberration :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → (forall (x y z : Real),
+  Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2)))
+      (OfNat.ofNat 1) →
+  (let d : Real := HSub.hSub (HAdd.hAdd p m) (HMul.hMul x (HSub.hSub p m));
+  And (LT.lt (OfNat.ofNat 0) d)
+    (Eq
+      (HAdd.hAdd
+        (HAdd.hAdd (HPow.hPow (HDiv.hDiv (HSub.hSub (HMul.hMul (HAdd.hAdd p m) x) (HSub.hSub p m)) d) (OfNat.ofNat 2))
+          (HPow.hPow (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul p m))) y) d)
+            (OfNat.ofNat 2)))
+        (HPow.hPow (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul p m))) z) d) (OfNat.ofNat 2)))
+      (OfNat.ofNat 1)))) :=
+  _
+
+theorem CarmenCore.V25.Timing.aberration._simp_1_1.{u_1} :
+  forall {K : Type u_1} [inst._@.Mathlib.Algebra.Field.Basic.2560131580._hygCtx._hyg.4 : DivisionSemiring K]
+    (a b c : K),
+  Eq (HAdd.hAdd (HDiv.hDiv a c) (HDiv.hDiv b c)) (HDiv.hDiv (HAdd.hAdd a b) c) :=
+  _
+
+theorem CarmenCore.V25.Timing.clock_factor :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → Eq
+    (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul p m))) (HAdd.hAdd p m))
+    (Inv.inv (InnerSegmentation.gamma (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)))) :=
+  _
+
+theorem CarmenCore.V25.Timing.flat_clock :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → (forall (c : Real),
+  Ne c (OfNat.ofNat 0) → Eq
+    (CarmenCore.V25.ClockRoute.clockRateSq (CarmenCore.V25.ClockRoute.staticMetric (OfNat.ofNat 1) (OfNat.ofNat 1)) c
+      (Matrix.vecCons (HMul.hMul c (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)))
+        (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+    (HPow.hPow (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul p m))) (HAdd.hAdd p m)) (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.V25.Timing.golden_step :
+  Eq (CarmenCore.V25.UnitCircle.shift (HDiv.hDiv Real.pi (OfNat.ofNat 2))) CarmenCore.V25.eulerPhiOp :=
+  _
+
+theorem CarmenCore.V25.Timing.golden_times :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → Eq (Real.sqrt (HDiv.hDiv p m)) Real.goldenRatio → Eq
+    (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)) (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) :=
+  _
+
+theorem CarmenCore.V25.Timing.isotropic_ratio :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → Eq
+    (Real.exp
+      (HMul.hMul (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m))
+        (CarmenCore.chartIsotropic (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m))))) (Real.sqrt (HDiv.hDiv p m)) :=
+  _
+
+theorem CarmenCore.V25.Timing.measured_circle :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → Eq
+    (HAdd.hAdd (HPow.hPow (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)) (OfNat.ofNat 2))
+      (HPow.hPow (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul p m))) (HAdd.hAdd p m)) (OfNat.ofNat 2)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.Timing.passive_cone :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → (forall (t x : Real),
+  And
+    (Eq
+      (CarmenCore.V25.UnitCircleLorentz.lightCone
+        (Matrix.mulVec
+          (CarmenCore.V25.UnitCircleLorentz.boostR
+            (Neg.neg (CarmenCore.chartEta (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)))))
+          (Matrix.vecCons t (Matrix.vecCons x Matrix.vecEmpty))) (OfNat.ofNat 0))
+      (HMul.hMul (Inv.inv (Real.sqrt (HDiv.hDiv p m))) (HAdd.hAdd t x)))
+    (Eq
+      (CarmenCore.V25.UnitCircleLorentz.lightCone
+        (Matrix.mulVec
+          (CarmenCore.V25.UnitCircleLorentz.boostR
+            (Neg.neg (CarmenCore.chartEta (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)))))
+          (Matrix.vecCons t (Matrix.vecCons x Matrix.vecEmpty))) (OfNat.ofNat 1))
+      (HMul.hMul (Real.sqrt (HDiv.hDiv p m)) (HSub.hSub t x)))) :=
+  _
+
+theorem CarmenCore.V25.Timing.physical_range :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → LT.lt (abs (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.Timing.ratio_circle :
+  forall {p m : Real},
+  LT.lt (OfNat.ofNat 0) p → LT.lt (OfNat.ofNat 0) m → (forall (q : Real),
+  Eq q (Real.sqrt (HDiv.hDiv p m)) → And
+    (Eq
+      (HDiv.hDiv (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) (OfNat.ofNat 1))
+        (HAdd.hAdd (HPow.hPow q (OfNat.ofNat 2)) (OfNat.ofNat 1))) (HDiv.hDiv (HSub.hSub p m) (HAdd.hAdd p m)))
+    (Eq (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) q) (HAdd.hAdd (HPow.hPow q (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul p m))) (HAdd.hAdd p m)))) :=
+  _
+
+theorem CarmenCore.V25.Timing.ring_speed :
+  forall {L c v : Real},
+  LT.lt (OfNat.ofNat 0) L → LT.lt (OfNat.ofNat 0) c → LT.lt (abs v) c → Eq
+    (HDiv.hDiv (HSub.hSub (InnerSegmentation.Tplus L c v) (InnerSegmentation.Tminus L c v))
+      (HAdd.hAdd (InnerSegmentation.Tplus L c v) (InnerSegmentation.Tminus L c v))) (HDiv.hDiv v c) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

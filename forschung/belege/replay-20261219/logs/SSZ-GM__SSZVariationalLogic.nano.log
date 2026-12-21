@@ -1,0 +1,89 @@
+theorem SSZPaper.binding_is_upward_closed (e : Real → Real) (m q Q : Real) (hq : LT.lt (OfNat.ofNat 0) q)
+  (hQ : LE.le q Q)
+  (hmon :
+    (forall (x y : Real), LT.lt (OfNat.ofNat 0) x → LE.le x y → LE.le (HDiv.hDiv (e y) y) (HDiv.hDiv (e x) x)))
+  (hb : LT.lt (e q) (HMul.hMul m q)) :
+  LT.lt (e Q) (HMul.hMul m Q) :=
+  _
+
+theorem SSZPaper.charge_sequence_transfer (I Q Qn : Real) (hI : Ne I (OfNat.ofNat 0)) :
+  Eq
+    (HSub.hSub (HDiv.hDiv (HPow.hPow Qn (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) I))
+      (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) I)))
+    (HDiv.hDiv (HMul.hMul (HSub.hSub Qn Q) (HAdd.hAdd Qn Q)) (HMul.hMul (OfNat.ofNat 4) I)) :=
+  _
+
+theorem SSZPaper.collapse_no_global_minimum.{u_1} :
+  forall {X : Type u_1} (E : X → Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (E x)) → (forall (eps : Real),
+    GT.gt eps (OfNat.ofNat 0) → Exists (fun (x : X) => LT.lt (E x) eps)) →
+  And (SSZPaper.InfimumWitness E (OfNat.ofNat 0)) (Not (Exists (fun (x : X) => SSZPaper.GlobalMinimum E x))) :=
+  _
+
+theorem SSZPaper.conservation_stability.{u_1} :
+  forall {X : Type u_1} [inst._@.SSZVariationalLogic.3405236157._hygCtx._hyg.3 : MetricSpace X] (M : Set X)
+    (E Q : X → Real) (flow : Real → X → X) (e q : Real),
+  (forall (t : Real) (x : X), Eq (E (flow t x)) (E x)) → (forall (t : Real) (x : X), Eq (Q (flow t x)) (Q x)) →
+  (forall (eta : Real),
+    GT.gt eta (OfNat.ofNat 0) → Exists
+      (fun (delta : Real) =>
+      And (GT.gt delta (OfNat.ofNat 0))
+        (forall (x : X),
+        Exists (fun (u : X) => And (Membership.mem M u) (LT.lt (Dist.dist x u) delta)) → And
+          (LT.lt (abs (HSub.hSub (E x) e)) eta) (LT.lt (abs (HSub.hSub (Q x) q)) eta)))) →
+  (forall (eps : Real),
+    GT.gt eps (OfNat.ofNat 0) → Exists
+      (fun (eta : Real) =>
+      And (GT.gt eta (OfNat.ofNat 0))
+        (forall (x : X),
+        LT.lt (abs (HSub.hSub (E x) e)) eta → LT.lt (abs (HSub.hSub (Q x) q)) eta → Exists
+          (fun (u : X) => And (Membership.mem M u) (LT.lt (Dist.dist x u) eps))))) →
+  (forall (eps : Real),
+  GT.gt eps (OfNat.ofNat 0) → Exists
+    (fun (delta : Real) =>
+    And (GT.gt delta (OfNat.ofNat 0))
+      (forall (x : X),
+      Exists (fun (u : X) => And (Membership.mem M u) (LT.lt (Dist.dist x u) delta)) → (forall (t : Real),
+      Exists (fun (u : X) => And (Membership.mem M u) (LT.lt (Dist.dist (flow t x) u) eps)))))) :=
+  _
+
+theorem SSZPaper.exact_threshold_mass_remainder (Q m E q e : Real) (hE : Eq E (HMul.hMul m Q))
+  (hrem : LE.le (HAdd.hAdd e (HMul.hMul m (HSub.hSub Q q))) E) (hbound : LE.le (HMul.hMul m q) e) :
+  Eq e (HMul.hMul m q) :=
+  _
+
+theorem SSZPaper.infimum_witness_unique.{u_1} :
+  forall {X : Type u_1} (E : X → Real) (e d : Real),
+  SSZPaper.InfimumWitness E e → SSZPaper.InfimumWitness E d → Eq e d :=
+  _
+
+theorem SSZPaper.lower_bound_excludes_zero_infimum.{u_1} :
+  forall {X : Type u_1} (E : X → Real) (a : Real),
+  LT.lt (OfNat.ofNat 0) a → (forall (x : X), LE.le a (E x)) → Not (SSZPaper.InfimumWitness E (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZPaper.minimizer_attains_infimum.{u_1} :
+  forall {X : Type u_1} (E : X → Real) (e : Real) (x : X),
+  SSZPaper.InfimumWitness E e → SSZPaper.GlobalMinimum E x → Eq (E x) e :=
+  _
+
+theorem SSZPaper.no_minimizer_below_threshold.{u_1} :
+  forall {X : Type u_1} (E : Real → X → Real) (m Q Qc : Real),
+  LT.lt Q Qc → (forall (q : Real), LE.le Q q → LT.lt q Qc → (forall (f : X), LE.le (HMul.hMul m q) (E q f))) →
+  (forall (f : X) (q : Real),
+    LT.lt Q q → LT.lt q Qc → Eq (E Q f) (HMul.hMul m Q) → Exists
+      (fun (g : X) => LT.lt (E q g) (HMul.hMul m q))) →
+  Not (Exists (fun (f : X) => Eq (E Q f) (HMul.hMul m Q))) :=
+  _
+
+theorem SSZPaper.strict_subadditivity_excludes_split (e : Real → Real) (Q q : Real)
+  (hs : LT.lt (e Q) (HAdd.hAdd (e q) (e (HSub.hSub Q q)))) (hrem : LE.le (HAdd.hAdd (e q) (e (HSub.hSub Q q))) (e Q)) :
+  False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

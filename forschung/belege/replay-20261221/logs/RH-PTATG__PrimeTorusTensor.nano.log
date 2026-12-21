@@ -1,0 +1,280 @@
+theorem PTATG.cast_pred_add_one :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 1) n → Eq (HAdd.hAdd (Nat.cast (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 1)) (Nat.cast n) :=
+  _
+
+theorem PTATG.cast_pred_add_one._proof_1_1 :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 1) n → Not (Eq (HAdd.hAdd (HSub.hSub n (OfNat.ofNat 1)) (OfNat.ofNat 1)) n) → False :=
+  _
+
+theorem PTATG.cos_nat_pi_mul_ne_zero (m : Nat) :
+  Ne (Complex.cos (HMul.hMul (Complex.ofReal Real.pi) (Nat.cast m))) (OfNat.ofNat 0) :=
+  _
+
+theorem PTATG.cos_nat_pi_mul_ne_zero._proof_1_1 (m : Nat) (he : Eq (HMod.hMod m (OfNat.ofNat 2)) (OfNat.ofNat 0))
+  (a._@._internal.0.PrimeTorusTensor.849370334._hygCtx._hyg.69 :
+    Not (Eq m (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv m (OfNat.ofNat 2))))) :
+  False :=
+  _
+
+theorem PTATG.cos_nat_pi_mul_ne_zero._proof_1_2 (m : Nat) (ho : Eq (HMod.hMod m (OfNat.ofNat 2)) (OfNat.ofNat 1))
+  (a._@._internal.0.PrimeTorusTensor.849370334._hygCtx._hyg.228 :
+    Not (Eq m (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv m (OfNat.ofNat 2))) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem PTATG.finset_prod_cpow.{u_1} :
+  forall {ι : Type u_1} (p : ι → Nat) (S : Finset ι) (w : Complex),
+  (forall (i : ι), Membership.mem S i → LT.lt (OfNat.ofNat 0) (p i)) → Eq
+    (Finset.prod S (fun (i : ι) => HPow.hPow (Nat.cast (p i)) w)) (HPow.hPow (Nat.cast (Finset.prod S p)) w) :=
+  _
+
+theorem PTATG.log_ge_half (x : Real) (h0 : LE.le (OfNat.ofNat 0) x) (h1 : LE.le x (OfNat.ofNat 1)) :
+  LE.le (HDiv.hDiv x (OfNat.ofNat 2)) (Real.log (HAdd.hAdd (OfNat.ofNat 1) x)) :=
+  _
+
+theorem PTATG.nat_prime_cpow_sq :
+  forall {p : Nat},
+  LT.lt (OfNat.ofNat 0) p → (forall (s : Complex),
+  Eq (HPow.hPow (Nat.cast p) (Neg.neg (HMul.hMul (OfNat.ofNat 2) s)))
+    (HPow.hPow (HPow.hPow (Nat.cast p) (Neg.neg s)) (OfNat.ofNat 2))) :=
+  _
+
+theorem PTATG.not_summable_tendsto_sum_range :
+  forall {f : Nat → Real},
+  (forall (n : Nat), LE.le (OfNat.ofNat 0) (f n)) → Not (Summable f (SummationFilter.unconditional Nat)) →
+  Filter.Tendsto (fun (n : Nat) => Finset.sum (Finset.range n) (fun (x : Nat) => f x)) Filter.atTop Filter.atTop :=
+  _
+
+theorem PTATG.primeComponent_cpow (σ t : Real) :
+  forall {p : Nat},
+  LT.lt (OfNat.ofNat 0) p → Eq (PTATG.primeComponent σ t p)
+    (HPow.hPow (Nat.cast p) (Neg.neg (HAdd.hAdd (Complex.ofReal σ) (HMul.hMul (Complex.ofReal t) Complex.I)))) :=
+  _
+
+theorem PTATG.primeComponent_norm (σ t : Real) :
+  forall {p : Nat},
+  LT.lt (OfNat.ofNat 0) p → Eq (Norm.norm (PTATG.primeComponent σ t p)) (HPow.hPow (Nat.cast p) (Neg.neg σ)) :=
+  _
+
+theorem PTATG.primeTensor_cpow.{u_1} (σ t : Real) :
+  forall {ι : Type u_1} (p : ι → Nat) (S : Finset ι),
+  (forall (i : ι), LT.lt (OfNat.ofNat 0) (p i)) → Eq (PTATG.primeTensor σ t p S)
+    (HPow.hPow (Nat.cast (Finset.prod S p))
+      (Neg.neg (HAdd.hAdd (Complex.ofReal σ) (HMul.hMul (Complex.ofReal t) Complex.I)))) :=
+  _
+
+theorem PTATG.primeTensor_norm_sq.{u_1} (σ t : Real) :
+  forall {ι : Type u_1} [inst._@.PrimeTorusTensor.2192656093._hygCtx._hyg.9 : Fintype ι] (p : ι → Nat),
+  (forall (i : ι), LT.lt (OfNat.ofNat 0) (p i)) → Eq
+    (Finset.sum Finset.univ (fun (S : Finset ι) => HPow.hPow (Norm.norm (PTATG.primeTensor σ t p S)) (OfNat.ofNat 2)))
+    (Finset.prod Finset.univ
+      (fun (i : ι) =>
+      HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Nat.cast (p i)) (HMul.hMul (Neg.neg (OfNat.ofNat 2)) σ)))) :=
+  _
+
+theorem PTATG.primeTensor_norm_sq_critical.{u_1} (t : Real) :
+  forall {ι : Type u_1} [inst._@.PrimeTorusTensor.3213370851._hygCtx._hyg.6 : Fintype ι] (p : ι → Nat),
+  (forall (i : ι), LT.lt (OfNat.ofNat 0) (p i)) → Eq
+    (Finset.sum Finset.univ
+      (fun (S : Finset ι) =>
+      HPow.hPow (Norm.norm (PTATG.primeTensor (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) t p S)) (OfNat.ofNat 2)))
+    (Finset.prod Finset.univ
+      (fun (i : ι) => HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (p i))))) :=
+  _
+
+theorem PTATG.primeTensor_phase_blind.{u_1} (σ t₁ t₂ : Real) :
+  forall {ι : Type u_1} [inst._@.PrimeTorusTensor.3764680308._hygCtx._hyg.12 : Fintype ι] (p : ι → Nat),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (S : Finset ι) => HPow.hPow (Norm.norm (PTATG.primeTensor σ t₁ p S)) (OfNat.ofNat 2)))
+    (Finset.sum Finset.univ
+      (fun (S : Finset ι) => HPow.hPow (Norm.norm (PTATG.primeTensor σ t₂ p S)) (OfNat.ofNat 2))) :=
+  _
+
+theorem PTATG.primeTensor_sum.{u_1} (σ t : Real) :
+  forall {ι : Type u_1} [inst._@.PrimeTorusTensor.3793679899._hygCtx._hyg.9 : Fintype ι] (p : ι → Nat),
+  Eq (Finset.sum Finset.univ (fun (S : Finset ι) => PTATG.primeTensor σ t p S))
+    (Finset.prod Finset.univ (fun (i : ι) => HAdd.hAdd (OfNat.ofNat 1) (PTATG.primeComponent σ t (p i)))) :=
+  _
+
+theorem PTATG.prime_component_norm_uncond (σ t : Real) (p : Nat) :
+  Eq (Norm.norm (PTATG.primeComponent σ t p)) (HPow.hPow (Nat.cast p) (Neg.neg σ)) :=
+  _
+
+theorem PTATG.prime_tensor_norm_sq_aux.{u_1} (σ t : Real) :
+  forall {ι : Type u_1} [inst._@.PrimeTorusTensor.2022662617._hygCtx._hyg.9 : Fintype ι] (p : ι → Nat),
+  Eq
+    (Finset.sum Finset.univ (fun (S : Finset ι) => HPow.hPow (Norm.norm (PTATG.primeTensor σ t p S)) (OfNat.ofNat 2)))
+    (Finset.prod Finset.univ
+      (fun (i : ι) =>
+      HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (HPow.hPow (Nat.cast (p i)) (Neg.neg σ)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem PTATG.prime_tprod (s : Complex) (hs : LT.lt (OfNat.ofNat 1) (Complex.re s)) :
+  Eq
+    (tprod (fun (p : Nat.Primes) => HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Nat.cast (Subtype.val p)) (Neg.neg s)))
+      (SummationFilter.unconditional Nat.Primes))
+    (HDiv.hDiv (riemannZeta s) (riemannZeta (HMul.hMul (OfNat.ofNat 2) s))) :=
+  _
+
+theorem PTATG.prod_one_add_eq_sum_powerset.{u_1 u_2} :
+  forall {ι : Type u_1} {R : Type u_2} [inst._@.PrimeTorusTensor.3699779394._hygCtx._hyg.4 : CommSemiring R]
+    (a : ι → R) (s : Finset ι),
+  Eq (Finset.prod s (fun (i : ι) => HAdd.hAdd (OfNat.ofNat 1) (a i)))
+    (Finset.sum (Finset.powerset s) (fun (t : Finset ι) => Finset.prod t (fun (y : ι) => a y))) :=
+  _
+
+theorem PTATG.prod_primesBelow_converges (σ : Real) (hσ : LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) σ) :
+  Exists
+    (fun (B : Real) =>
+    forall (n : Nat),
+    LE.le
+      (Finset.prod (Nat.primesBelow n)
+        (fun (p : Nat) => HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Nat.cast p) (HMul.hMul (Neg.neg (OfNat.ofNat 2)) σ))))
+      B) :=
+  _
+
+theorem PTATG.prod_primesBelow_diverges (σ : Real) (hσ : LE.le σ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    Finset.prod (Nat.primesBelow n)
+      (fun (p : Nat) => HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Nat.cast p) (HMul.hMul (Neg.neg (OfNat.ofNat 2)) σ))))
+    Filter.atTop Filter.atTop :=
+  _
+
+theorem PTATG.prod_primesBelow_mono (σ₁ σ₂ : Real) (h : LE.le σ₂ σ₁) (n : Nat) :
+  LE.le
+    (Finset.prod (Nat.primesBelow n)
+      (fun (p : Nat) => HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Nat.cast p) (HMul.hMul (Neg.neg (OfNat.ofNat 2)) σ₁))))
+    (Finset.prod (Nat.primesBelow n)
+      (fun (p : Nat) =>
+      HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Nat.cast p) (HMul.hMul (Neg.neg (OfNat.ofNat 2)) σ₂)))) :=
+  _
+
+theorem PTATG.prod_sq_eq_prod_sq.{u_1 u_2} :
+  forall {ι : Type u_1} {M : Type u_2} [inst._@.PrimeTorusTensor.2589385908._hygCtx._hyg.4 : CommMonoid M]
+    (f : ι → M) (S : Finset ι),
+  Eq (HPow.hPow (Finset.prod S (fun (h : ι) => f h)) (OfNat.ofNat 2))
+    (Finset.prod S (fun (i : ι) => HPow.hPow (f i) (OfNat.ofNat 2))) :=
+  _
+
+theorem PTATG.prod_univ_one_add_eq_sum.{u_1 u_2} :
+  forall {ι : Type u_1} [inst._@.PrimeTorusTensor.2370190934._hygCtx._hyg.3 : Fintype ι] {R : Type u_2}
+    [inst._@.PrimeTorusTensor.2370190934._hygCtx._hyg.7 : CommSemiring R] (a : ι → R),
+  Eq (Finset.prod Finset.univ (fun (i : ι) => HAdd.hAdd (OfNat.ofNat 1) (a i)))
+    (Finset.sum Finset.univ (fun (S : Finset ι) => Finset.prod S (fun (h : ι) => a h))) :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation :
+  Iff RiemannHypothesis
+    (forall (s : Complex),
+    LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Complex.re s) → Ne s (OfNat.ofNat 1) → Ne
+      (HDiv.hDiv (riemannZeta s) (riemannZeta (HMul.hMul (OfNat.ofNat 2) s))) (OfNat.ofNat 0)) :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._proof_1_1 (j : Nat) (hj0 : GT.gt j (OfNat.ofNat 0))
+  (a._@._internal.0.PrimeTorusTensor.1193667425._hygCtx._hyg.597 : Not (LE.le (OfNat.ofNat 1) j)) :
+  False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._proof_1_12 (j : Nat) (hj0 : GT.gt j (OfNat.ofNat 0))
+  (ho1 : Eq (HMod.hMod j (OfNat.ofNat 2)) (OfNat.ofNat 1))
+  (a._@._internal.0.PrimeTorusTensor.1193667425._hygCtx._hyg.1421 :
+    Not (LT.lt (OfNat.ofNat 1) (HAdd.hAdd j (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._proof_1_2 (j : Nat) (hj0 : GT.gt j (OfNat.ofNat 0))
+  (he0 : Eq (HMod.hMod j (OfNat.ofNat 2)) (OfNat.ofNat 0))
+  (a._@._internal.0.PrimeTorusTensor.1193667425._hygCtx._hyg.643 : Not (LE.le (OfNat.ofNat 2) j)) :
+  False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._proof_1_3 (m : Nat) (he : Eq (HMod.hMod m (OfNat.ofNat 2)) (OfNat.ofNat 0))
+  (a._@._internal.0.PrimeTorusTensor.849370334._hygCtx._hyg.69 :
+    Not (Eq m (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv m (OfNat.ofNat 2))))) :
+  False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._proof_1_4 (j : Nat) (ho1 : Eq (HMod.hMod j (OfNat.ofNat 2)) (OfNat.ofNat 1))
+  (a._@._internal.0.PrimeTorusTensor.1193667425._hygCtx._hyg.942 :
+    Not
+      (Eq (HAdd.hAdd j (OfNat.ofNat 1))
+        (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv (HAdd.hAdd j (OfNat.ofNat 1)) (OfNat.ofNat 2))))) :
+  False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._simp_1_10.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._simp_1_11.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._simp_1_5.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._simp_1_6.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._simp_1_7.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._simp_1_8.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem PTATG.ptatg_RH_reformulation._simp_1_9.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem PTATG.real_cast_cpow_ne_one :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 1) x → (forall (s : Complex),
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → Ne (HPow.hPow (Complex.ofReal x) (Neg.neg s)) (OfNat.ofNat 1)) :=
+  _
+
+theorem PTATG.real_cast_cpow_norm :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → (forall (s : Complex),
+  Eq (Norm.norm (HPow.hPow (Complex.ofReal x) (Neg.neg s))) (HPow.hPow x (Neg.neg (Complex.re s)))) :=
+  _
+
+theorem PTATG.real_cast_cpow_sq :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → (forall (s : Complex),
+  Eq (HPow.hPow (Complex.ofReal x) (Neg.neg (HMul.hMul (OfNat.ofNat 2) s)))
+    (HPow.hPow (HPow.hPow (Complex.ofReal x) (Neg.neg s)) (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

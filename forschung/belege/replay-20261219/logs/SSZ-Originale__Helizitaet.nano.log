@@ -1,0 +1,83 @@
+theorem Original.freq._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem Original.freq._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem Original.freq.eq_1 (w x : Real) :
+  Eq (Original.freq w x)
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (Real.sqrt (HAdd.hAdd (HPow.hPow w (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow x (OfNat.ofNat 2)))))
+        w) (OfNat.ofNat 2)) :=
+  _
+
+theorem Original.freq_solution (w : Real) :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → And (LT.lt (OfNat.ofNat 0) (Original.freq w x))
+    (Eq
+      (HSub.hSub (HSub.hSub (HPow.hPow (Original.freq w x) (OfNat.ofNat 2)) (HMul.hMul w (Original.freq w x)))
+        (HPow.hPow x (OfNat.ofNat 2))) (OfNat.ofNat 0)) :=
+  _
+
+theorem Original.freq_unique (w : Real) :
+  forall {x z : Real},
+  LT.lt (OfNat.ofNat 0) x → LT.lt (OfNat.ofNat 0) z → Eq
+      (HSub.hSub (HSub.hSub (HPow.hPow z (OfNat.ofNat 2)) (HMul.hMul w z)) (HPow.hPow x (OfNat.ofNat 2)))
+      (OfNat.ofNat 0) →
+  Eq z (Original.freq w x) :=
+  _
+
+theorem Original.group_speed :
+  forall {c k : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) k → (forall (w : Real),
+  And
+    (HasDerivAt (fun (t : Real) => Original.freq w (HMul.hMul c t))
+      (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow c (OfNat.ofNat 2))) k)
+        (Real.sqrt
+          (HAdd.hAdd (HPow.hPow w (OfNat.ofNat 2))
+            (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HMul.hMul c k) (OfNat.ofNat 2)))))) k)
+    (And
+      (LT.lt (OfNat.ofNat 0)
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow c (OfNat.ofNat 2))) k)
+          (Real.sqrt
+            (HAdd.hAdd (HPow.hPow w (OfNat.ofNat 2))
+              (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HMul.hMul c k) (OfNat.ofNat 2)))))))
+      (LE.le
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow c (OfNat.ofNat 2))) k)
+          (Real.sqrt
+            (HAdd.hAdd (HPow.hPow w (OfNat.ofNat 2))
+              (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HMul.hMul c k) (OfNat.ofNat 2)))))) c))) :=
+  _
+
+theorem Original.helicity_gap (w x : Real) : Eq (HSub.hSub (Original.freq w x) (Original.freq (Neg.neg w) x)) w := _
+
+theorem Original.printed_minus (w : Real) :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → And
+    (Eq
+      (HSub.hSub (HDiv.hDiv w (OfNat.ofNat 2))
+        (HDiv.hDiv
+          (Real.sqrt
+            (HAdd.hAdd (HPow.hPow w (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow x (OfNat.ofNat 2)))))
+          (OfNat.ofNat 2))) (Neg.neg (Original.freq (Neg.neg w) x)))
+    (LT.lt
+      (HSub.hSub (HDiv.hDiv w (OfNat.ofNat 2))
+        (HDiv.hDiv
+          (Real.sqrt
+            (HAdd.hAdd (HPow.hPow w (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow x (OfNat.ofNat 2)))))
+          (OfNat.ofNat 2))) (OfNat.ofNat 0)) :=
+  _
+
+theorem Original.weak_rotation_bound (w : Real) :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → And
+    (LE.le (OfNat.ofNat 0) (HSub.hSub (Original.freq w x) (HAdd.hAdd x (HDiv.hDiv w (OfNat.ofNat 2)))))
+    (LE.le (HSub.hSub (Original.freq w x) (HAdd.hAdd x (HDiv.hDiv w (OfNat.ofNat 2))))
+      (HDiv.hDiv (HPow.hPow w (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 8) x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

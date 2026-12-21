@@ -1,0 +1,97 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.diffSegment._proof_1",
+  "type": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile), MeasureTheory.MemLp (y.y - z.y) 6 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.diffSegment._proof_2",
+  "type": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile) (i : Fin 3),\n  MeasureTheory.MemLp (y.grad i - z.grad i) 2 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.diff_four_integrable",
+  "type": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2) MeasureTheory.volume →\n    MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq z x ^ 2) MeasureTheory.volume →\n      MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.M1.diffSegment y z) x ^ 2)\n        MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.diff_gradient_four",
+  "type": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile) (x : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.M1.diffSegment y z) x ^ 2 ≤\n    8 * (SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2 + SSZPaper.Korrektur.Analytic.fieldGradientSq z x ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.distance_four_bound",
+  "type": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2) MeasureTheory.volume →\n    MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq z x ^ 2) MeasureTheory.volume →\n      SSZPaper.Korrektur.Analytic.fieldDistanceFourth y z a ≤\n        8 *\n          ((∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.fieldGradientSq y x ^ 2) +\n            ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.fieldGradientSq z x ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.shiftSegment._proof_1",
+  "type": "(5 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.shiftSegment._proof_2",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  MeasureTheory.MemLp (fun x => y.y (x + a)) 6 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.shiftSegment._proof_3",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.shiftSegment._proof_4",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : SSZPaper.Korrektur.Analytic.Space) (i : Fin 3),\n  MeasureTheory.MemLp (fun x => y.grad i (x + a)) 2 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.shiftSegment._proof_5",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.WeakGradient (fun x => y.y (x + a)) fun i x => y.grad i (x + a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.weak_field_sub",
+  "type": "∀ (y z : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZPaper.Korrektur.Analytic.WeakGradient (fun x => y.y x - z.y x) fun i x => y.grad i x - z.grad i x"
+ }
+]

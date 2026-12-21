@@ -1,9 +1,9 @@
 # Kernel-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-21T10:58:12Z, Beleg `belege/replay-20261221` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
+Stand des strikten Replays: 2026-12-21T15:38:02Z, Beleg `belege/replay-20261221` (ABGESCHLOSSEN), Lean Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release).
 Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokollen; Maschinenfassung [LEAN_KERNEL_VERIFICATION.json](LEAN_KERNEL_VERIFICATION.json).
 
-**6788 Einträge im Typprotokoll (6568 verschiedene Namen): 6788 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
+**8170 Einträge im Typprotokoll (7949 verschiedene Namen): 8170 LEAN_OK, 0 mit fremden Axiomen, 0 nicht im strengen Lauf.**
 
 | Gruppe | Module | gezählt | Theoreme (Quittung) | Typprotokoll | davon LEAN_OK |
 |---|---:|---:|---:|---:|---:|
@@ -14,6 +14,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 | RH | 24 | 24 | 486 | 486 | 486 |
 | RH-Eigen | 53 | 53 | 528 | 528 | 528 |
 | RH-LeanBruecke | 2 | 2 | 15 | 15 | 15 |
+| RH-PTATG | 3 | 3 | 130 | 130 | 130 |
 | RH-Xi | 10 | 10 | 142 | 142 | 142 |
 | SSZ-AbnahmeNegativ | 8 | 8 | 41 | 41 | 41 |
 | SSZ-Abschluss | 4 | 3 | 59 | 59 | 59 |
@@ -50,6 +51,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 | SSZ-V22 | 1 | 1 | 13 | 13 | 13 |
 | SSZ-V23 | 1 | 1 | 14 | 14 | 14 |
 | SSZ-V24 | 1 | 1 | 14 | 14 | 14 |
+| SSZ-V25 | 28 | 28 | 1252 | 1252 | 1252 |
 | SSZ-Verwandt | 4 | 4 | 40 | 40 | 40 |
 | Tor-Kontrollen | 1 | 0 | 1 | 1 | 1 |
 
@@ -59,7 +61,7 @@ Erzeugt von `tools/build_verification.py` aus der Quittung und den Typprotokolle
 - Im Quelltext deklarierte Axiome: 1.
 - Module mit `#print axioms`-Abfragen zu Konstanten anderer Module: 36 (`SSZ-ArbeitsFassungen/CheckScope`, `SSZ-Core/Audit`, `SSZ-Einzelbezug/AxiomsCheck`, `SSZ-Einzelbezug/CheckConditioning`, `SSZ-Einzelbezug/CheckSegmentedEnergyExact`, `SSZ-Identifizierbarkeit/axiom_check`, `SSZ-Identifizierbarkeit/axiom_check_nogo`, `SSZ-Identifizierbarkeit/e9cadbc84612.axiom_check`, `SSZ-Identifizierbarkeit/nogo_axiom_check`, `SSZ-Identifizierbarkeit/rank2_axiom_check`, `SSZ-NachtragMason/CheckE067MasonAlgebra`, `SSZ-NachtragMason/CheckMasonCertificate`, `SSZ-NachtragMason/CheckMasonNeumann`, `SSZ-NachtragMason/CheckMasonResolventRefined`, `SSZ-NachtragMason/MasonGeneral.Main`, `SSZ-NachtragMason/Neumann.AxiomCheck`, `SSZ-Operatoren/CheckDynamicSchur`, `SSZ-Operatoren/CheckMultiField`, `SSZ-Operatoren/CheckNonlinear`, `SSZ-Operatoren/CheckRadial`, `SSZ-Operatoren/E067_LEAN_B_Consumer`, `SSZ-Portal/Check`, `SSZ-PortalHistorisch/10cca1b0b9dc.Check`, `SSZ-PortalHistorisch/b78ee50a52cd.Check`, `SSZ-PortalHistorisch/d5227e195889.Check`, `SSZ-ProfilQNM/CheckP0`, `SSZ-ProfilQNM/CheckQNMFluxOrientation`, `SSZ-ProfilQNM/CheckSSZProfileComparison`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@103b192f5603.SSZProfileDisambiguation`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@368a32a2c764.SSZProfileDisambiguation`, `SSZ-ProfilQNM/ca73181f4439.CheckSSZProfileDisambiguation@3d2d8122a72d.SSZProfileDisambiguation`, `SSZ-Pruefquellen/NamedAxiomReadback`, `SSZ-RadialP0/AxiomCheck`, `SSZ-TransportFehler/640911706a83.CheckRichardsonErrorBound`, `SSZ-Traversalsegmente/CheckReferenceWalk`, `SSZ-V16/Audit`).
 - Negativkontrollen des Laufs: {'axiom_sichtbar': True, 'sorry_rot': True, 'nanoda_lehnt_ab': True}.
-- Namen, die in zwei Gruppen stehen: 158 (`ClosureEvidence.nodeReady.eq_1` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff._simp_1_2` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff._simp_1_3` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden).
+- Namen, die in zwei Gruppen stehen: 159 (`CarmenCore.V25.torusHaar.eq_1` in `SSZ-V25/CatMapDynamicsErgodicErratum` und `SSZ-V25/CatMapErgodicity`, Quellen verschieden; `ClosureEvidence.nodeReady.eq_1` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden; `ClosureEvidence.ready_iff._simp_1_2` in `SSZ-Abschluss/8702c2c14213.ClosureEvidence` und `SSZ-Abschluss/ClosureEvidence`, Quellen verschieden).
 
 ## Grenzen
 

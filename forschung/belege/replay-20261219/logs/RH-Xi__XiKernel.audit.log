@@ -1,0 +1,18 @@
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_norm","type":"∀ (n : ℕ) (z : ℂ) (v : ℝ), ‖RHPhaseParity.moment n z v‖ = |v| ^ n * Real.exp (z.re * v) * RHPhaseParity.k v"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.k.eq_1","type":"∀ (v : ℝ), RHPhaseParity.k v = (RiemannXiKernel.kernel v).re"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_rep","type":"∀ (n : ℕ) (z : ℂ), iteratedDeriv n RHPhaseParity.X z = 2 * ∫ (v : ℝ), RHPhaseParity.moment n z v"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment.eq_1","type":"∀ (n : ℕ) (z : ℂ) (v : ℝ), RHPhaseParity.moment n z v = ↑v ^ n * (Complex.exp (z * ↑v) * ↑(RHPhaseParity.k v))"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.shift_bound","type":"∀ {y x v : ℝ}, x - 1 < y → y < x + 1 → |v| * Real.exp (y * v) ≤ Real.exp ((x + 2) * v) + Real.exp ((x - 2) * v)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_diff","type":"∀ {n : ℕ},\n  (∀ (z : ℂ), MeasureTheory.Integrable (RHPhaseParity.moment n z) MeasureTheory.volume) →\n    ∀ (z : ℂ),\n      MeasureTheory.Integrable (RHPhaseParity.moment (n + 1) z) MeasureTheory.volume ∧\n        HasDerivAt (fun w => ∫ (v : ℝ), RHPhaseParity.moment n w v) (∫ (v : ℝ), RHPhaseParity.moment (n + 1) z v) z"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.X_deriv_rep","type":"∀ (z : ℂ), deriv RHPhaseParity.X z = 2 * ∫ (v : ℝ), RHPhaseParity.moment 1 z v"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RiemannXiKernel.xiFourier.eq_1","type":"∀ (α : ℂ), RiemannXiKernel.xiFourier α = ∫ (x : ℝ), Complex.exp (Complex.I * α * ↑x) * RiemannXiKernel.kernel x"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_int","type":"∀ (n : ℕ) (z : ℂ), MeasureTheory.Integrable (RHPhaseParity.moment n z) MeasureTheory.volume"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.k_even","type":"∀ (v : ℝ), RHPhaseParity.k (-v) = RHPhaseParity.k v"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_bound","type":"∀ (n : ℕ) (z : ℂ) (v : ℝ) {y : ℂ},\n  y ∈ Metric.ball z 1 →\n    ‖RHPhaseParity.moment (n + 1) y v‖ ≤ ‖RHPhaseParity.moment n (z + 2) v‖ + ‖RHPhaseParity.moment n (z - 2) v‖"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_bound._simp_1_1","type":"∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.ball x ε) = (dist y x < ε)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_base","type":"∀ (z : ℂ),\n  MeasureTheory.Integrable (RHPhaseParity.moment 0 z) MeasureTheory.volume ∧\n    RHPhaseParity.X z = 2 * ∫ (v : ℝ), RHPhaseParity.moment 0 z v"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.k_pos","type":"∀ (v : ℝ), 0 < RHPhaseParity.k v"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.moment_step","type":"∀ (n : ℕ) (z : ℂ) (v : ℝ), HasDerivAt (fun w => RHPhaseParity.moment n w v) (RHPhaseParity.moment (n + 1) z v) z"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHPhaseParity.k_real","type":"∀ (v : ℝ), ↑(RHPhaseParity.k v) = RiemannXiKernel.kernel v"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RiemannXiKernel.param.eq_1","type":"∀ (α : ℂ), RiemannXiKernel.param α = 1 / 2 + Complex.I * α"}
+MV_END 17

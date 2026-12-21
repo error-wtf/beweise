@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-11",
- "hinweis": "Die unter 'repo' genannten Dateien wurden am 10.12.2026 erstmals mit Lean 4.35.0-rc4 strikt kompiliert und dabei ggf. korrigiert (siehe forschung/PRUEFSTAND.md). 'original' und 'sha256_original' nennen die unveränderte Vorlage; sie liegt als Datei im Repo (Entwurfsfassungen unter quellen/ssz-vorlagen/, Mathverify unter projekte/mathverify/) und ist dort bytegleich gegen ihren Hash geprüft. Art und Umfang jeder Korrektur stehen je Modul in module.json ('korrekturen') und im Register; der Abgleich der Aussagen zwischen Vorlage und Fassung ist in aussagen-abgleich-20261210.json festgehalten (tools/compare_statements.py). Nachtrag 11.12.2026: Die reparierten Fassungen früher ausgeschlossener Dateien (Auftrag AUS-01) stehen unter forschung/fassungen-korrigiert/2026-12-11/; ihre Vorlagen liegen unverändert am alten Ort. Die Liste trägt weiter den Dateinamen vom 10.12.2026, weil Werkzeuge, Tests und Doku ihn führen.",
+ "stand": "2026-12-19",
+ "hinweis": "Die unter 'repo' genannten Dateien wurden am 10.12.2026 erstmals mit Lean 4.35.0-rc4 strikt kompiliert und dabei ggf. korrigiert (siehe forschung/PRUEFSTAND.md). 'original' und 'sha256_original' nennen die unveränderte Vorlage; sie liegt als Datei im Repo (Entwurfsfassungen unter quellen/ssz-vorlagen/, Mathverify unter projekte/mathverify/) und ist dort bytegleich gegen ihren Hash geprüft. Art und Umfang jeder Korrektur stehen je Modul in module.json ('korrekturen') und im Register; der Abgleich der Aussagen zwischen Vorlage und Fassung ist in aussagen-abgleich-20261210.json festgehalten (tools/compare_statements.py). Nachtrag 11.12.2026: Die reparierten Fassungen früher ausgeschlossener Dateien (Auftrag AUS-01) stehen unter forschung/fassungen-korrigiert/2026-12-11/; ihre Vorlagen liegen unverändert am alten Ort. Die Liste trägt weiter den Dateinamen vom 10.12.2026, weil Werkzeuge, Tests und Doku ihn führen. Nachtrag 19.12.2026: acht Einträge zu SSZ-V25 und RH-PTATG. Dort gibt es keine Entwurfsvorlage aus einem Archiv; Vorlage ist das am 18.12.2026 vor der Beweisarbeit eingefrorene Aussageskelett (Beweise `sorry`) in der Fassung vor der jeweiligen Korrektur (quellen/ssz-vorlagen/SSZ_V25/skelett/, quellen/ssz-vorlagen/PTATG/skelett/). Zu den acht Einträgen gehören sieben Fassungen aus SSZ-V25 und eine aus RH-PTATG. Die Errata widerlegen acht ursprüngliche Aussagen in V25 und eine in RH-PTATG. Die 22 Ziele der Segmentrekonstruktion und die zehn Ziele der Torusdynamik aus Commit 0f96326 stehen jetzt in SegmentationReconstruction2 und CatMapErgodicity. Beide vergleichen wir jeweils mit dem gesamten ursprünglichen Skelett. Die übrigen Bestandteile der Vorlagen stehen in den jeweiligen ersten Modulen.",
  "archive": [
   {
    "name": "SSZ_Lean_Formalisierung_v12_2026-12-09.zip",
@@ -346,6 +346,12 @@
    "fundort": "Repo (unveränderte Vorlage unter quellen/ssz-vorlagen/)"
   },
   {
+   "repo": "forschung/riemann/ptatg/MoebiusProducerReduction.lean",
+   "original": "quellen/ssz-vorlagen/PTATG/skelett/MoebiusProducerReduction.lean",
+   "sha256_original": "46699493097956e43bbf774cc76901b039a45287b6b0400e9d8c63e9798552ff",
+   "fundort": "Repo (eingefrorenes Aussageskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/)"
+  },
+  {
    "repo": "forschung/ssz/carmen-core/Audit.lean",
    "original": "quellen/ssz-vorlagen/SSZ_V15_Back_to_the_Core/core/Audit.lean",
    "sha256_original": "5e58afa733291071a183e7459135a4e64db6a18c652ab3d0b81fe01509244363",
@@ -644,6 +650,48 @@
    "original": "quellen/ssz-vorlagen/SSZ_V24/formal/DiscretePhaseResonance.lean",
    "sha256_original": "8e54c7c0cb1f5aab23b1dbf90f9b7c0771603dd21ce98f6cbb897bdec1dec810",
    "fundort": "Repo (unveränderte Vorlage unter quellen/ssz-vorlagen/)"
+  },
+  {
+   "repo": "forschung/ssz/phasemodelle/v25/CatMapDynamics.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/CatMapDynamics.lean",
+   "sha256_original": "898569627ff8927dda94f33b24745128c3c688249ef63744d34bdfe66c8fd538",
+   "fundort": "Repo (eingefrorenes Aussageskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/)"
+  },
+  {
+   "repo": "forschung/ssz/phasemodelle/v25/CatMapErgodicity.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/CatMapDynamics.lean",
+   "sha256_original": "898569627ff8927dda94f33b24745128c3c688249ef63744d34bdfe66c8fd538",
+   "fundort": "Repo (eingefrorenes Aussagenskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/) Zehn davon am 19.12.2026 als Tor `OFFEN_CatMapDynamics` herausgelöst (zwei mit berichtigter Hypothese) und am selben Tag in `CatMapErgodicity` bewiesen."
+  },
+  {
+   "repo": "forschung/ssz/phasemodelle/v25/FivePhaseTorusConjugacy.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/FivePhaseTorusConjugacy.lean",
+   "sha256_original": "464f6076aa69c20446481ca408c4eaec72f12f4c8561fedbd3f0d8be782a9bb7",
+   "fundort": "Repo (eingefrorenes Aussageskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/)"
+  },
+  {
+   "repo": "forschung/ssz/phasemodelle/v25/SegmentationReconstruction.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SegmentationReconstruction.lean",
+   "sha256_original": "7562751339bec93f5d6ba7fa8b31a2346664146727163b2bb8aff1b02f2ad512",
+   "fundort": "Repo (eingefrorenes Aussageskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/)"
+  },
+  {
+   "repo": "forschung/ssz/phasemodelle/v25/SegmentationReconstruction2.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SegmentationReconstruction.lean",
+   "sha256_original": "7562751339bec93f5d6ba7fa8b31a2346664146727163b2bb8aff1b02f2ad512",
+   "fundort": "Repo (eingefrorenes Aussagenskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/) 22 davon am 19.12.2026 als Tor `OFFEN_SegmentationReconstruction` herausgelöst und am selben Tag in `SegmentationReconstruction2` bewiesen."
+  },
+  {
+   "repo": "forschung/ssz/phasemodelle/v25/SpiralScalingBounds.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingBounds.lean",
+   "sha256_original": "e465644627d821e8ca8f450f56fd116d3020621f40e98e41257cfbabe0df4d1a",
+   "fundort": "Repo (eingefrorenes Aussageskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/)"
+  },
+  {
+   "repo": "forschung/ssz/phasemodelle/v25/SpiralScalingCorrections.lean",
+   "original": "quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingCorrections.lean",
+   "sha256_original": "e6d29a36ccc35454b064d671b8273fd33e8e4987a7cf08b9839047871644de0e",
+   "fundort": "Repo (eingefrorenes Aussageskelett vom 18.12.2026 vor der Korrektur, unter quellen/ssz-vorlagen/)"
   },
   {
    "repo": "forschung/ssz/traversal-uhr/BandLimit.lean",

@@ -1,0 +1,693 @@
+theorem CarmenCore.V25.Bounds.cutoff_iff (s0 ℓ : Real) (hs0 : LT.lt (OfNat.ofNat 0) s0)
+  (hℓ : LT.lt (OfNat.ofNat 0) ℓ) (n : Nat) :
+  Iff (LE.le ℓ (HMul.hMul s0 (HPow.hPow Real.goldenRatio (Neg.neg (Nat.cast n)))))
+    (LE.le (Nat.cast n) (HDiv.hDiv (Real.log (HDiv.hDiv s0 ℓ)) (Real.log Real.goldenRatio))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.cutoff_max (s0 ℓ : Real) (hs0 : LT.lt (OfNat.ofNat 0) s0)
+  (hℓ : LT.lt (OfNat.ofNat 0) ℓ) :
+  And
+    (LE.le ℓ
+      (HMul.hMul s0
+        (HPow.hPow Real.goldenRatio
+          (Neg.neg (Int.cast (Int.floor (HDiv.hDiv (Real.log (HDiv.hDiv s0 ℓ)) (Real.log Real.goldenRatio))))))))
+    (LT.lt
+      (HMul.hMul s0
+        (HPow.hPow Real.goldenRatio
+          (Neg.neg
+            (HAdd.hAdd (Int.cast (Int.floor (HDiv.hDiv (Real.log (HDiv.hDiv s0 ℓ)) (Real.log Real.goldenRatio))))
+              (OfNat.ofNat 1))))) ℓ) :=
+  _
+
+theorem CarmenCore.V25.Bounds.four_phi_ne_two_pi :
+  Ne (HMul.hMul (OfNat.ofNat 4) Real.goldenRatio) (HMul.hMul (OfNat.ofNat 2) Real.pi) :=
+  _
+
+theorem CarmenCore.V25.Bounds.log_goldenRatio_pos : LT.lt (OfNat.ofNat 0) (Real.log Real.goldenRatio) := _
+
+theorem CarmenCore.V25.Bounds.no_universal_depth (ℓ : Real) (hℓ : LT.lt (OfNat.ofNat 0) ℓ) (m : Nat) :
+  Exists
+    (fun (s0 : Real) =>
+    And (LT.lt (OfNat.ofNat 0) s0)
+      (LT.lt (Nat.cast m) (HDiv.hDiv (Real.log (HDiv.hDiv s0 ℓ)) (Real.log Real.goldenRatio)))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.paper_cutoff_insoluble (s0 ℓ : Real) (hs0 : LT.lt (OfNat.ofNat 0) s0)
+  (hs : LT.lt ℓ s0) (n : Nat) :
+  Not (LE.le (HMul.hMul s0 (HPow.hPow Real.goldenRatio (Nat.cast n))) ℓ) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffExp._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.Bounds.piEffExp_eq (N : Nat) :
+  Eq (CarmenCore.V25.Bounds.piEffExp N)
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow Real.goldenRatio (HSub.hSub (OfNat.ofNat 1) (Nat.cast N)))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffExp_ne_pi (N : Nat) : Ne (CarmenCore.V25.Bounds.piEffExp N) Real.pi := _
+
+theorem CarmenCore.V25.Bounds.piEffExp_not_tendsto_pi :
+  Not (Filter.Tendsto CarmenCore.V25.Bounds.piEffExp Filter.atTop (nhds Real.pi)) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffExp_tendsto_zero :
+  Filter.Tendsto CarmenCore.V25.Bounds.piEffExp Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le (N : Nat) (hN : LE.le (OfNat.ofNat 2) N) :
+  LE.le (HSub.hSub Real.pi (CarmenCore.V25.Bounds.piEffPolygon N))
+    (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3))
+      (HMul.hMul (OfNat.ofNat 6) (HPow.hPow (Nat.cast N) (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._proof_1_1 (N : Nat) (hN : LE.le (OfNat.ofNat 2) N)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) N)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le_of_le (N : Nat) (hN : LE.le (OfNat.ofNat 2) N) :
+  forall {E : Real},
+  LT.lt (OfNat.ofNat 0) E → LE.le
+      (Real.sqrt (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (HMul.hMul (OfNat.ofNat 6) E))) (Nat.cast N) →
+  LE.le (HSub.hSub Real.pi (CarmenCore.V25.Bounds.piEffPolygon N)) E :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_err_le_of_le._proof_1_1 (N : Nat) (hN : LE.le (OfNat.ofNat 2) N)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) N)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_lt_pi (N : Nat) (hN : LE.le (OfNat.ofNat 2) N) :
+  LT.lt (CarmenCore.V25.Bounds.piEffPolygon N) Real.pi :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_lt_pi._proof_1_1 (N : Nat) (hN : LE.le (OfNat.ofNat 2) N)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) N)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi :
+  Filter.Tendsto CarmenCore.V25.Bounds.piEffPolygon Filter.atTop (nhds Real.pi) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._proof_1_1 (N : Nat) (hN : LE.le (OfNat.ofNat 1) N)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) N)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffPolygon_tendsto_pi._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_increment_eventually (s0 R0 lam ε : Real) (hs0 : Ne s0 (OfNat.ofNat 0))
+  (hR0 : Ne R0 (OfNat.ofNat 0)) (hlam : LT.lt (OfNat.ofNat 0) lam) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Filter.Eventually
+    (fun (N : Nat) =>
+    LT.lt
+      (abs
+        (HSub.hSub (CarmenCore.V25.Bounds.piEffS7 s0 R0 lam (HAdd.hAdd N (OfNat.ofNat 1)))
+          (CarmenCore.V25.Bounds.piEffS7 s0 R0 lam N))) ε) Filter.atTop :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_not_tendsto_pi (s0 R0 lam : Real) (hs0 : Ne s0 (OfNat.ofNat 0))
+  (hR0 : Ne R0 (OfNat.ofNat 0)) (hlam : LT.lt (OfNat.ofNat 0) lam) :
+  Not (Filter.Tendsto (CarmenCore.V25.Bounds.piEffS7 s0 R0 lam) Filter.atTop (nhds Real.pi)) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero (s0 R0 lam : Real) (hs0 : Ne s0 (OfNat.ofNat 0))
+  (hR0 : Ne R0 (OfNat.ofNat 0)) (hlam : LT.lt (OfNat.ofNat 0) lam) :
+  Filter.Tendsto (CarmenCore.V25.Bounds.piEffS7 s0 R0 lam) Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.piEffS7_tendsto_zero._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.pi_le_piEffCircumscribed (N : Nat) (hN : LE.le (OfNat.ofNat 3) N) :
+  LE.le Real.pi (HMul.hMul (Nat.cast N) (Real.tan (HDiv.hDiv Real.pi (Nat.cast N)))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.pi_le_piEffCircumscribed._proof_1_1 (N : Nat) (hN : LE.le (OfNat.ofNat 3) N)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) N)) :
+  False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.Bounds.spiralPi.eq_1 (k : Real) :
+  Eq (CarmenCore.V25.Bounds.spiralPi k)
+    (HMul.hMul
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2))))) k)
+      (Real.tanh (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds (k : Real) (hk0 : LT.lt (OfNat.ofNat 0) k)
+  (hk1 : LE.le k CarmenCore.V25.Bounds.kGolden) :
+  And
+    (LE.le
+      (HSub.hSub
+        (HSub.hSub
+          (HMul.hMul
+            (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12))
+              (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HPow.hPow k (OfNat.ofNat 2)))
+          (HMul.hMul
+            (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 5)) (OfNat.ofNat 120))
+              (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 24))) (HPow.hPow k (OfNat.ofNat 4))))
+        (HMul.hMul (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 5)) (OfNat.ofNat 240)) (HPow.hPow k (OfNat.ofNat 6))))
+      (HSub.hSub Real.pi (CarmenCore.V25.Bounds.spiralPi k)))
+    (LE.le (HSub.hSub Real.pi (CarmenCore.V25.Bounds.spiralPi k))
+      (HMul.hMul
+        (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12)) (HDiv.hDiv Real.pi (OfNat.ofNat 2)))
+        (HPow.hPow k (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_bounds._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_le (k : Real) (hk : LT.lt (OfNat.ofNat 0) k) :
+  LE.le (HSub.hSub Real.pi (CarmenCore.V25.Bounds.spiralPi k))
+    (HDiv.hDiv (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 3)) (HPow.hPow k (OfNat.ofNat 2))) (OfNat.ofNat 12)) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_err_refined (n : Nat) :
+  LE.le
+    (HSub.hSub Real.pi
+      (CarmenCore.V25.Bounds.spiralPi
+        (HMul.hMul CarmenCore.V25.Bounds.kGolden (HPow.hPow Real.goldenRatio (Neg.neg (Nat.cast n))))))
+    (HMul.hMul
+      (HMul.hMul
+        (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12)) (HDiv.hDiv Real.pi (OfNat.ofNat 2)))
+        (HPow.hPow CarmenCore.V25.Bounds.kGolden (OfNat.ofNat 2)))
+      (HPow.hPow Real.goldenRatio (Neg.neg (HMul.hMul (OfNat.ofNat 2) (Nat.cast n))))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_lt_pi (k : Real) (hk : LT.lt (OfNat.ofNat 0) k) :
+  LT.lt (CarmenCore.V25.Bounds.spiralPi k) Real.pi :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_ne_two_phi (k : Real) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Ne (CarmenCore.V25.Bounds.spiralPi k) (HMul.hMul (OfNat.ofNat 2) Real.goldenRatio) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_refined_tendsto_pi :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    CarmenCore.V25.Bounds.spiralPi
+      (HMul.hMul CarmenCore.V25.Bounds.kGolden (HPow.hPow Real.goldenRatio (Neg.neg (Nat.cast n))))) Filter.atTop
+    (nhds Real.pi) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_strictAnti :
+  StrictAntiOn CarmenCore.V25.Bounds.spiralPi (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_pi :
+  Filter.Tendsto CarmenCore.V25.Bounds.spiralPi (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds Real.pi) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two :
+  Filter.Tendsto CarmenCore.V25.Bounds.spiralPi Filter.atTop (nhds (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_tendsto_two._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Bounds.spiralPi_two_lt (k : Real) (hk : LT.lt (OfNat.ofNat 0) k) :
+  LT.lt (OfNat.ofNat 2) (CarmenCore.V25.Bounds.spiralPi k) :=
+  _
+
+theorem CarmenCore.V25.Bounds.tanh_lower :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+    (Real.tanh x) :=
+  _
+
+theorem CarmenCore.V25.Bounds.tanh_upper :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le x (Real.sqrt (OfNat.ofNat 3)) → LE.le (Real.tanh x)
+    (HAdd.hAdd (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow x (OfNat.ofNat 5))) (OfNat.ofNat 15))) :=
+  _
+
+theorem CarmenCore.V25.Bounds.two_phi_ne_pi : Ne (HMul.hMul (OfNat.ofNat 2) Real.goldenRatio) Real.pi := _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cos_ge_one_sub_sq_half :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le
+    (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 2)) (OfNat.ofNat 2))) (Real.cos x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cosh_ge_one_add_sq_half :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le
+    (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 2)) (OfNat.ofNat 2))) (Real.cosh x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cutoff_iff_real (s0 ℓ r : Real)
+  (hs0 : LT.lt (OfNat.ofNat 0) s0) (hℓ : LT.lt (OfNat.ofNat 0) ℓ) :
+  Iff (LE.le ℓ (HMul.hMul s0 (HPow.hPow Real.goldenRatio (Neg.neg r))))
+    (LE.le r (HDiv.hDiv (Real.log (HDiv.hDiv s0 ℓ)) (Real.log Real.goldenRatio))) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.cutoff_lt_real (s0 ℓ r : Real)
+  (hs0 : LT.lt (OfNat.ofNat 0) s0) (hℓ : LT.lt (OfNat.ofNat 0) ℓ) :
+  Iff (LT.lt (HMul.hMul s0 (HPow.hPow Real.goldenRatio (Neg.neg r))) ℓ)
+    (LT.lt (HDiv.hDiv (Real.log (HDiv.hDiv s0 ℓ)) (Real.log Real.goldenRatio)) r) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.ge_of_hasDerivAt_nonneg_Icc :
+  forall {g g' : Real → Real} {a b : Real},
+  (forall (t : Real), Membership.mem (Set.Icc a b) t → HasDerivAt g (g' t) t) → (forall (t : Real),
+    Membership.mem (Set.Icc a b) t → LE.le (OfNat.ofNat 0) (g' t)) →
+  (forall {x : Real},
+  Membership.mem (Set.Icc a b) x → LE.le (g a) (g x)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.ge_of_hasDerivAt_nonneg_Ici :
+  forall {g g' : Real → Real} {c : Real},
+  (forall (t : Real), Membership.mem (Set.Ici c) t → HasDerivAt g (g' t) t) → (forall (t : Real),
+    Membership.mem (Set.Ici c) t → LE.le (OfNat.ofNat 0) (g' t)) →
+  (forall {x : Real},
+  LE.le c x → LE.le (g c) (g x)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.half_le_sqrt_three :
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Real.sqrt (OfNat.ofNat 3)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.hasDerivAt_tanh (x : Real) :
+  HasDerivAt Real.tanh (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Real.tanh x) (OfNat.ofNat 2))) x :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.kGolden_le_half :
+  LE.le CarmenCore.V25.Bounds.kGolden (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.log_phi_lt_half :
+  LT.lt (Real.log Real.goldenRatio) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.log_phi_lt_one :
+  LT.lt (Real.log Real.goldenRatio) (OfNat.ofNat 1) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.pi_lt_two_phi :
+  LT.lt Real.pi (HMul.hMul (OfNat.ofNat 2) Real.goldenRatio) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sin_ge_cubic :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 6)))
+    (Real.sin x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sin_le_id :
+  forall {x : Real}, LE.le (OfNat.ofNat 0) x → LE.le (Real.sin x) x :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sinh_ge_cubic :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le (HAdd.hAdd x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 6)))
+    (Real.sinh x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sinh_ge_id :
+  forall {x : Real}, LE.le (OfNat.ofNat 0) x → LE.le x (Real.sinh x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_pos :
+  forall {k : Real}, LT.lt (OfNat.ofNat 0) k → LT.lt (OfNat.ofNat 0) (CarmenCore.V25.Bounds.spiralPi k) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_strictAnti_aux :
+  StrictAntiOn CarmenCore.V25.Bounds.spiralPi (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux :
+  Filter.Tendsto CarmenCore.V25.Bounds.spiralPi (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds Real.pi) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.spiralPi_tendsto_pi_aux._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_five_gt :
+  LT.lt (OfScientific.ofScientific 215 Bool.true 2) (Real.sqrt (OfNat.ofNat 5)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_five_lt :
+  LT.lt (Real.sqrt (OfNat.ofNat 5)) (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_five_lt_nine_quarters :
+  LT.lt (Real.sqrt (OfNat.ofNat 5)) (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 4)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_one_add_sq_ge :
+  forall {k : Real},
+  LE.le (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1) → LE.le
+    (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+      (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 4)) (OfNat.ofNat 8)))
+    (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.sqrt_one_add_sq_le :
+  forall {k : Real},
+  LE.le (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2))))
+    (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 2))) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_ge_div_sqrt :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le (HDiv.hDiv x (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow x (OfNat.ofNat 2)))))
+    (Real.tanh x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_le_id :
+  forall {x : Real}, LE.le (OfNat.ofNat 0) x → LE.le (Real.tanh x) x :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_lower5 :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LE.le
+    (HAdd.hAdd (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+      (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 5)) (OfNat.ofNat 10))) (Real.tanh x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_lower_aux :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+    (Real.tanh x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_nonneg :
+  forall {x : Real}, LE.le (OfNat.ofNat 0) x → LE.le (OfNat.ofNat 0) (Real.tanh x) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tanh_upper_aux :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le x (Real.sqrt (OfNat.ofNat 3)) → LE.le (Real.tanh x)
+    (HAdd.hAdd (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow x (OfNat.ofNat 5))) (OfNat.ofNat 15))) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tendsto_sin_div_id_zero_right :
+  Filter.Tendsto (fun (t : Real) => HDiv.hDiv (Real.sin t) t) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.tendsto_tanh_div_id_zero_right :
+  Filter.Tendsto (fun (t : Real) => HDiv.hDiv (Real.tanh t) t) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.SpiralScalingBounds.0.CarmenCore.V25.Bounds.upper_bound_poly (k : Real)
+  (hk2 : LE.le (HPow.hPow k (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))
+  (hπlo :
+    LE.le (HPow.hPow (OfScientific.ofScientific 314 Bool.true 2) (OfNat.ofNat 2)) (HPow.hPow Real.pi (OfNat.ofNat 2)))
+  (hπhi :
+    LE.le (HPow.hPow Real.pi (OfNat.ofNat 2)) (HPow.hPow (OfScientific.ofScientific 315 Bool.true 2) (OfNat.ofNat 2))) :
+  LE.le
+    (HSub.hSub (OfNat.ofNat 1)
+      (HMul.hMul
+        (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 2)) (OfNat.ofNat 12))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (HPow.hPow k (OfNat.ofNat 2))))
+    (HMul.hMul
+      (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+        (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 4)) (OfNat.ofNat 8)))
+      (HAdd.hAdd
+        (HSub.hSub (OfNat.ofNat 1)
+          (HDiv.hDiv (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 2)) (HPow.hPow k (OfNat.ofNat 2))) (OfNat.ofNat 12)))
+        (HDiv.hDiv (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 4)) (HPow.hPow k (OfNat.ofNat 4))) (OfNat.ofNat 160)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

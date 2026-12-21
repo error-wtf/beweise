@@ -1,0 +1,65 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.scalar_composition_nogo",
+  "type": "∀ (S : ℝ → ℝ),\n  (∀ (η : ℝ), 0 < S η) → (∀ (η : ℝ), S (-η) = S η) → (∀ (η₁ η₂ : ℝ), S (η₁ + η₂) = S η₁ * S η₂) → ∀ (η : ℝ), S η = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.spinor_current_identity",
+  "type": "∀ (ψ : Fin 2 → ℂ),\n  have ρp := Complex.normSq (ψ 0);\n  have ρm := Complex.normSq (ψ 1);\n  have S := ρp + ρm;\n  have J := ρp - ρm;\n  S ^ 2 - J ^ 2 = 4 * ρp * ρm"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.spinor_current_lorentz",
+  "type": "∀ {ψ : Fin 2 → ℂ},\n  0 < Complex.normSq (ψ 0) →\n    0 < Complex.normSq (ψ 1) →\n      have ρp := Complex.normSq (ψ 0);\n      have ρm := Complex.normSq (ψ 1);\n      have S := ρp + ρm;\n      have J := ρp - ρm;\n      have n := √(S ^ 2 - J ^ 2);\n      have β := J / S;\n      0 < n ∧ n / S = √(1 - β ^ 2) ∧ S / n = 1 / √(1 - β ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.transfer_invariant_deriv",
+  "type": "∀ {S J : ℝ → ℝ},\n  (∀ (η : ℝ), HasDerivAt S (J η) η) →\n    (∀ (η : ℝ), HasDerivAt J (S η) η) → ∀ (η : ℝ), HasDerivAt (fun x => S x ^ 2 - J x ^ 2) 0 η"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.transfer_lorentz_factor",
+  "type": "∀ (η : ℝ),\n  have S := Real.cosh η;\n  have J := Real.sinh η;\n  have β := J / S;\n  S ^ 2 - J ^ 2 = 1 ∧ S = 1 / √(1 - β ^ 2) ∧ 1 / S = √(1 - β ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.transfer_ode_solution",
+  "type": "∀ (η : ℝ),\n  HasDerivAt Real.cosh (Real.sinh η) η ∧ HasDerivAt Real.sinh (Real.cosh η) η ∧ Real.cosh 0 = 1 ∧ Real.sinh 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.transfer_ode_unique",
+  "type": "∀ {S J : ℝ → ℝ},\n  (∀ (η : ℝ), HasDerivAt S (J η) η) →\n    (∀ (η : ℝ), HasDerivAt J (S η) η) → S 0 = 1 → J 0 = 0 → ∀ (η : ℝ), S η = Real.cosh η ∧ J η = Real.sinh η"
+ }
+]

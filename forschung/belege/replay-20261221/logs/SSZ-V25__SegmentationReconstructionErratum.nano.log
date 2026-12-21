@@ -1,0 +1,15 @@
+theorem CarmenCore.V25.ReconstructionErratum.arcChord_eq_original_false :
+  Not
+    (forall (R k : Real),
+    Ne k (OfNat.ofNat 0) → Eq (CarmenCore.V25.Reconstruction.arcChord R k)
+      (HMul.hMul
+        (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2))))) k)
+        (Real.tanh (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

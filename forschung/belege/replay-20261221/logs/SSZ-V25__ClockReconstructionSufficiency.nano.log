@@ -1,0 +1,524 @@
+theorem CarmenCore.V25.ClockRoute.clock_reconstruction (F : (Fin (OfNat.ofNat 3) → Real) → Real)
+  (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (c : Real) (hc : Ne c (OfNat.ofNat 0)) :
+  Exists
+    (fun (g : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real) =>
+    And (Eq (Matrix.transpose g) g)
+      (forall (v : Fin (OfNat.ofNat 3) → Real), Eq (F v) (CarmenCore.V25.ClockRoute.clockRateSq g c v))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bVec.eq_1 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (i : Fin (OfNat.ofNat 3)) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bVec F i)
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (OfNat.ofNat 0)
+      (Pi.single i (OfNat.ofNat 1))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bij_ident (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (z y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F z y)
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F y) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil.eq_1 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x y)
+    (HSub.hSub (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y)
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (OfNat.ofNat 0) y)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_add_left (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x1 x2 y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F (HAdd.hAdd x1 x2) y)
+    (HAdd.hAdd (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x1 y)
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x2 y)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_add_right (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (x y1 y2 : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x (HAdd.hAdd y1 y2))
+    (HAdd.hAdd (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x y1)
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x y2)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_decomp (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (v w : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F v w)
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      Finset.sum Finset.univ
+        (fun (j : Fin (OfNat.ofNat 3)) =>
+        HMul.hMul (HMul.hMul (v i) (w j))
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F (Pi.single i (OfNat.ofNat 1))
+            (Pi.single j (OfNat.ofNat 1)))))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_pol (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x y)
+    (HDiv.hDiv
+      (HSub.hSub
+        (HSub.hSub (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HAdd.hAdd x y))
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F x))
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F y)) (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_smul_left (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x y : Fin (OfNat.ofNat 3) → Real) (t : Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F (HSMul.hSMul t x) y)
+    (HMul.hMul t (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x y)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_smul_right (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F) (x y : Fin (OfNat.ofNat 3) → Real)
+  (t : Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x (HSMul.hSMul t y))
+    (HMul.hMul t (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x y)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_smul_sum (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (v w : Fin (OfNat.ofNat 3) → Real) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F
+      (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HSMul.hSMul (v i) (Pi.single i (OfNat.ofNat 1))))
+      (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HSMul.hSMul (w i) (Pi.single i (OfNat.ofNat 1)))))
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      Finset.sum Finset.univ
+        (fun (j : Fin (OfNat.ofNat 3)) =>
+        HMul.hMul (HMul.hMul (v i) (w j))
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F (Pi.single i (OfNat.ofNat 1))
+            (Pi.single j (OfNat.ofNat 1)))))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_sum_l (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (g : Fin (OfNat.ofNat 3) → Fin (OfNat.ofNat 3) → Real) (w : Fin (OfNat.ofNat 3) → Real)
+  (s : Finset (Fin (OfNat.ofNat 3))) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F
+      (Finset.sum s (fun (i : Fin (OfNat.ofNat 3)) => g i)) w)
+    (Finset.sum s
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F (g i) w)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_sum_r (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (g : Fin (OfNat.ofNat 3) → Fin (OfNat.ofNat 3) → Real) (w : Fin (OfNat.ofNat 3) → Real)
+  (s : Finset (Fin (OfNat.ofNat 3))) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F w
+      (Finset.sum s (fun (i : Fin (OfNat.ofNat 3)) => g i)))
+    (Finset.sum s
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F w (g i))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_symm (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F x y)
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F y x) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.clockRateSq_recon (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (c : Real) (hc : Ne c (OfNat.ofNat 0)) (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq
+    (CarmenCore.V25.ClockRoute.clockRateSq
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c) c v) (F v) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.const_off_zero (h : Real → Real)
+  (K : Real) (hc : Continuous h) (hne : (forall (r : Real), Ne r (OfNat.ofNat 0) → Eq (h r) K)) :
+  Eq (h (OfNat.ofNat 0)) K :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.contDiff_curve (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (x y : Fin (OfNat.ofNat 3) → Real) :
+  ContDiff Real (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd x (HSMul.hSMul s y))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_dQ_dir (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x y : Fin (OfNat.ofNat 3) → Real) :
+  Continuous
+    (fun (r : Real) => _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F (HSMul.hSMul r x) y) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_smul (x :
+    Fin (OfNat.ofNat 3) → Real) :
+  Continuous (fun (r : Real) => HSMul.hSMul r x) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_smul_add (x y :
+    Fin (OfNat.ofNat 3) → Real) :
+  Continuous (fun (r : Real) => HAdd.hAdd (HSMul.hSMul r x) y) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_smul_sub (x y :
+    Fin (OfNat.ofNat 3) → Real) :
+  Continuous (fun (r : Real) => HSub.hSub (HSMul.hSMul r x) y) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA.eq_1 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y)
+    (deriv (fun (s : Real) => F (HAdd.hAdd x (HSMul.hSMul s y))) (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_add (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (x y z : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x (HAdd.hAdd y z))
+    (HAdd.hAdd (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y)
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x z)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_eq_fderiv (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y)
+    (DFunLike.coe (fderiv Real F x) y) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_neg (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x (Neg.neg y))
+    (Neg.neg (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_smul (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F) (x y : Fin (OfNat.ofNat 3) → Real)
+  (t : Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x (HSMul.hSMul t y))
+    (HMul.hMul t (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_sum (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (g : Fin (OfNat.ofNat 3) → Fin (OfNat.ofNat 3) → Real) (s : Finset (Fin (OfNat.ofNat 3))) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (OfNat.ofNat 0)
+      (Finset.sum s (fun (i : Fin (OfNat.ofNat 3)) => g i)))
+    (Finset.sum s
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (OfNat.ofNat 0) (g i))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_zero_dir (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F) (x : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ_secondDiff (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (z y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F z y)
+    (HSub.hSub (HAdd.hAdd (F (HAdd.hAdd z y)) (F (HSub.hSub z y))) (HMul.hMul (OfNat.ofNat 2) (F z))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.line_poly (f : Real → Real)
+  (hf : ContDiff Real (OfNat.ofNat 3) f)
+  (h3 : (forall (t : Real), Eq (iteratedDeriv (OfNat.ofNat 3) f t) (OfNat.ofNat 0))) (t : Real) :
+  Eq (f t)
+    (HAdd.hAdd (HAdd.hAdd (f (OfNat.ofNat 0)) (HMul.hMul t (deriv f (OfNat.ofNat 0))))
+      (HMul.hMul (HDiv.hDiv (HPow.hPow t (OfNat.ofNat 2)) (OfNat.ofNat 2))
+        (iteratedDeriv (OfNat.ofNat 2) f (OfNat.ofNat 0)))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.master (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x y : Fin (OfNat.ofNat 3) → Real) (s : Real) :
+  Eq (F (HAdd.hAdd x (HSMul.hSMul s y)))
+    (HAdd.hAdd
+      (HAdd.hAdd (F x) (HMul.hMul s (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y)))
+      (HMul.hMul (HDiv.hDiv (HPow.hPow s (OfNat.ofNat 2)) (OfNat.ofNat 2))
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F x y))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.master2 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x y : Fin (OfNat.ofNat 3) → Real) (s : Real) :
+  Eq (HMul.hMul (OfNat.ofNat 2) (F (HAdd.hAdd x (HSMul.hSMul s y))))
+    (HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (F x))
+        (HMul.hMul s
+          (HMul.hMul (OfNat.ofNat 2) (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y))))
+      (HMul.hMul (HPow.hPow s (OfNat.ofNat 2))
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F x y))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.par_ident (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq
+    (HAdd.hAdd (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HAdd.hAdd x y))
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HSub.hSub x y)))
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F x))
+      (HMul.hMul (OfNat.ofNat 2) (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F y))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF.eq_1 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F v)
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F (OfNat.ofNat 0) v) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF_eq_bil (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F v)
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F v v) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat.eq_1 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (i j : Fin (OfNat.ofNat 3)) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat F i j)
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil F (Pi.single i (OfNat.ofNat 1))
+      (Pi.single j (OfNat.ofNat 1))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat_symm (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (i j : Fin (OfNat.ofNat 3)) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat F i j)
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat F j i) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric._proof_1 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric.eq_1 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (c : Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c)
+    (DFunLike.coe Matrix.of
+      (fun (a b : Fin (OfNat.ofNat 4)) =>
+      Fin.cases
+        (Fin.cases (Neg.neg (F (OfNat.ofNat 0)))
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HMul.hMul (Neg.neg (HDiv.hDiv c (OfNat.ofNat 2)))
+            (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bVec F i)) b)
+        (fun (i : Fin (OfNat.ofNat 3)) =>
+        Fin.cases
+          (HMul.hMul (Neg.neg (HDiv.hDiv c (OfNat.ofNat 2)))
+            (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bVec F i))
+          (fun (j : Fin (OfNat.ofNat 3)) =>
+          HMul.hMul (Neg.neg (HDiv.hDiv (HPow.hPow c (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+            (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat F i j)) b) a)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_00 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (c : Real) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c (OfNat.ofNat 0)
+      (OfNat.ofNat 0)) (Neg.neg (F (OfNat.ofNat 0))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_0s (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (c : Real) (i : Fin (OfNat.ofNat 3)) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c (OfNat.ofNat 0)
+      (CarmenCore.V25.ClockRoute.sIdx i))
+    (HMul.hMul (Neg.neg (HDiv.hDiv c (OfNat.ofNat 2)))
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bVec F i)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_s0 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (c : Real) (i : Fin (OfNat.ofNat 3)) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c
+      (CarmenCore.V25.ClockRoute.sIdx i) (OfNat.ofNat 0))
+    (HMul.hMul (Neg.neg (HDiv.hDiv c (OfNat.ofNat 2)))
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bVec F i)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_ss (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (c : Real) (i j : Fin (OfNat.ofNat 3)) :
+  Eq
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c
+      (CarmenCore.V25.ClockRoute.sIdx i) (CarmenCore.V25.ClockRoute.sIdx j))
+    (HMul.hMul (Neg.neg (HDiv.hDiv (HPow.hPow c (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat F i j)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_symm (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (c : Real) :
+  Eq (Matrix.transpose (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c))
+    (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric F c) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_K (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (r : Real) (hr : Ne r (OfNat.ofNat 0)) (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F (HSMul.hSMul r x) y)
+    (HDiv.hDiv
+      (HSub.hSub
+        (HAdd.hAdd (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HAdd.hAdd x y))
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HSub.hSub x y)))
+        (HMul.hMul (OfNat.ofNat 2) (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F x)))
+      (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_T1 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (r : Real) (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq
+    (HAdd.hAdd
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) r)
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (OfNat.ofNat 0) y))
+      (HMul.hMul (HPow.hPow r (OfNat.ofNat 2))
+        (HSub.hSub (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HAdd.hAdd x y))
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F x))))
+    (HAdd.hAdd
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) r)
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (HSMul.hSMul r x) y))
+      (HMul.hMul (HPow.hPow r (OfNat.ofNat 2))
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F (HSMul.hSMul r x) y))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_T2 (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (r : Real) (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq
+    (HAdd.hAdd
+      (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 2)) r)
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (OfNat.ofNat 0) y))
+      (HMul.hMul (HPow.hPow r (OfNat.ofNat 2))
+        (HSub.hSub (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HSub.hSub x y))
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F x))))
+    (HAdd.hAdd
+      (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 2)) r)
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (HSMul.hSMul r x) y))
+      (HMul.hMul (HPow.hPow r (OfNat.ofNat 2))
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ F (HSMul.hSMul r x) y))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_lin (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (r : Real) (x y : Fin (OfNat.ofNat 3) → Real) :
+  Eq
+    (HAdd.hAdd
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 4) r)
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (OfNat.ofNat 0) y))
+      (HMul.hMul (HPow.hPow r (OfNat.ofNat 2))
+        (HSub.hSub (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HAdd.hAdd x y))
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HSub.hSub x y)))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 4) r)
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (HSMul.hSMul r x) y)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.step_ident (F :
+    (Fin (OfNat.ofNat 3) → Real) → Real) (hF : ContDiff Real (OfNat.ofNat 3) F)
+  (h3 :
+    (forall (v w : Fin (OfNat.ofNat 3) → Real) (t : Real),
+    Eq (iteratedDeriv (OfNat.ofNat 3) (fun (s : Real) => F (HAdd.hAdd v (HSMul.hSMul s w))) t) (OfNat.ofNat 0)))
+  (x z y : Fin (OfNat.ofNat 3) → Real) (s : Real) :
+  Eq
+    (HMul.hMul (OfNat.ofNat 2)
+      (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F (HAdd.hAdd x (HSMul.hSMul s z)) y))
+    (HAdd.hAdd
+      (HMul.hMul (OfNat.ofNat 2) (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA F x y))
+      (HSub.hSub
+        (HSub.hSub
+          (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F (HAdd.hAdd (HSMul.hSMul s z) y))
+          (HMul.hMul (HPow.hPow s (OfNat.ofNat 2))
+            (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F z)))
+        (_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF F y))) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.sum_apply_pi (f :
+    Fin (OfNat.ofNat 3) → Fin (OfNat.ofNat 3) → Real) (k : Fin (OfNat.ofNat 3)) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => f i) k)
+    (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => f i k)) :=
+  _
+
+theorem _private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.vec_decomp (v :
+    Fin (OfNat.ofNat 3) → Real) :
+  Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HSMul.hSMul (v i) (Pi.single i (OfNat.ofNat 1)))) v :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

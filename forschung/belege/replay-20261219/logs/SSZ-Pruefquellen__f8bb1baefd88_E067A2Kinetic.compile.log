@@ -1,0 +1,13 @@
+AUDIT_THM ZFactor._proof_2 : (HAdd.hAdd.{0, 0, 0} 1 1).AtLeastTwo
+AUDIT_AXIOMS [propext]
+AUDIT_THM Z_pos_at_domain : LT.lt.{0} 0 (ZFactor (10024 / 10000))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM Z_pos_of_pos : ∀ (F : ℝ), LT.lt.{0} 0 F → LT.lt.{0} 0 (ZFactor F)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM Z_at_10024 : Eq.{1} (ZFactor (10024 / 10000))
+  (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (10024 / 10000))
+    (HDiv.hDiv.{0, 0, 0} 3 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (10024 / 10000) 2))))
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM ZFactor._proof_1 : (HAdd.hAdd.{0, 0, 0} 2 1).AtLeastTwo
+AUDIT_AXIOMS [propext]
+AUDIT_END 5

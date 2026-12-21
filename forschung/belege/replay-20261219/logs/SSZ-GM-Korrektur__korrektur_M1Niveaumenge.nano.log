@@ -1,0 +1,64 @@
+theorem SSZ.M1.level_estimate :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p) {t d : Real},
+  LT.lt (OfNat.ofNat 0) t → LT.lt (OfNat.ofNat 0) d → MeasureTheory.Integrable (SSZ.M1.rho2 s)
+      MeasureTheory.MeasureSpace.volume →
+  MeasureTheory.Integrable (SSZ.M1.shellData s) MeasureTheory.MeasureSpace.volume → MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val s)) x) (OfNat.ofNat 3))
+      MeasureTheory.MeasureSpace.volume →
+  LE.le
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.rho2 s x))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HMul.hMul t
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData s x)))
+        (HMul.hMul d
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            HPow.hPow (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val s)) x) (OfNat.ofNat 3)))))
+      (HMul.hMul
+        (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume
+          (Set.ofPred
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => LE.le (HPow.hPow t (OfNat.ofNat 2)) (SSZ.M1.rho2 s x))))
+        (HPow.hPow (Inv.inv d) (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.M1.level_parameter :
+  forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → (forall (B : Real),
+  Exists (fun (t : Real) => And (GT.gt t (OfNat.ofNat 0)) (LE.le (HMul.hMul t B) (HDiv.hDiv δ (OfNat.ofNat 4))))) :=
+  _
+
+theorem SSZ.M1.minimizing_positive_level (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Exists
+    (fun (Q₀ : Real) =>
+    And (GT.gt Q₀ (OfNat.ofNat 0))
+      (forall (Q : Real),
+      LT.lt (OfNat.ofNat 0) Q → LT.lt Q Q₀ → Exists
+        (fun (ε : Real) =>
+        And (GT.gt ε (OfNat.ofNat 0))
+          (Exists
+            (fun (v : Real) =>
+            And (GT.gt v (OfNat.ofNat 0))
+              (forall (e : Real) (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+              SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+              Filter.Eventually
+                (fun (n : Nat) =>
+                And
+                  (LE.le v
+                    (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume
+                      (Set.ofPred (fun (x : SSZPaper.Korrektur.Analytic.Space) => LE.le ε (SSZ.M1.rho2 (s n) x)))))
+                  (LT.lt
+                    (DFunLike.coe MeasureTheory.MeasureSpace.volume
+                      (Set.ofPred (fun (x : SSZPaper.Korrektur.Analytic.Space) => LE.le ε (SSZ.M1.rho2 (s n) x))))
+                    Top.top)) Filter.atTop)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

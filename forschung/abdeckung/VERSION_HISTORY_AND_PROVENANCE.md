@@ -4,7 +4,7 @@ Stand 2026-12-10. Erzeugt von `tools/build_version_graph.py` aus der gepflegten 
 
 Autoren- und Urheberangaben sind unverändert übernommen; die Weisung vom 10.12.2026 steht in [AUTHORS.md](../../AUTHORS.md). Datumsangaben sind getrennt geführt: `datum` nennt die Angabe im Dokument selbst (mit Quelle), die Dateidaten stehen in der Inventur.
 
-**99 Knoten, 91 Kanten, 12 ungeklärte Punkte.**
+**101 Knoten, 91 Kanten, 12 ungeklärte Punkte.**
 
 ## Kantenarten
 
@@ -28,7 +28,7 @@ Autoren- und Urheberangaben sind unverändert übernommen; die Weisung vom 10.12
 | originalarbeit_pdf | 24 |
 | abbildung_pdf | 2 |
 | sonstiges_pdf | 1 |
-| lean_gruppe | 19 |
+| lean_gruppe | 21 |
 
 ### Core- und Nachtragskette (9. Dezember 2026)
 
@@ -171,13 +171,14 @@ Keine belegbaren Kanten dieser Art zwischen den Einheiten; siehe „Ungeklärte 
 
 ## Lean-Formalisierungen
 
-19 Lean-Gruppen aus forschung/module.json; Toolchain und je Gruppe Korrekturen gegen die Vorlage stehen in der Herkunftsliste `forschung/belege/herkunft-20261210.json` (67 Dateien: 59 unveränderte Vorlagen unter `quellen/ssz-vorlagen/`, 8 unveränderte Schnappschüsse unter `projekte/mathverify/`).
+21 Lean-Gruppen aus forschung/module.json; Toolchain und je Gruppe Korrekturen gegen die Vorlage stehen in der Herkunftsliste `forschung/belege/herkunft-20261210.json` (67 Dateien: 59 unveränderte Vorlagen unter `quellen/ssz-vorlagen/`, 8 unveränderte Schnappschüsse unter `projekte/mathverify/`).
 
 | Gruppe | Module | Korrekturen | Tore | formalisiert |
 |---|---:|---:|---|---|
 | `Mathverify` | 35 | 8 | – | – |
 | `RH` | 24 | 2 | – | – |
 | `RH-Eigen` | 53 | 0 | – | – |
+| `RH-PTATG` | 3 | 1 | – | – |
 | `SSZ-Core` | 16 | 3 | – | D019, D022, D027, D076 |
 | `SSZ-Fassungen` | 10 | 0 | – | – |
 | `SSZ-GM` | 25 | 2 | SSZExactClosureGate, SSZPlateauGate | D005, D012 |
@@ -192,16 +193,17 @@ Keine belegbaren Kanten dieser Art zwischen den Einheiten; siehe „Ungeklärte 
 | `SSZ-V22` | 1 | 1 | – | D058, D060 |
 | `SSZ-V23` | 1 | 1 | – | D023, D079 |
 | `SSZ-V24` | 1 | 1 | – | D061, D063 |
+| `SSZ-V25` | 28 | 7 | – | – |
 | `SSZ-Verwandt` | 4 | 0 | – | – |
 | `Tor-Kontrollen` | 1 | 0 | TorKontrolle_Falsch_Praemisse, TorKontrolle_Falsch_Geschwaecht | – |
 
-Lean-Gruppen ohne Kante zu einem Manuskriptknoten: `LEAN:Mathverify`, `LEAN:RH`, `LEAN:RH-Eigen`, `LEAN:SSZ-Fassungen`, `LEAN:SSZ-Portal`, `LEAN:SSZ-Uhr`, `LEAN:SSZ-Verwandt`, `LEAN:Tor-Kontrollen` – sie formalisieren keine der 80 Einheiten (RH, Portal, Verwandtes, Tore und die v4–v11-Sammeldateien liegen außerhalb des D-Korpus).
+Lean-Gruppen ohne Kante zu einem Manuskriptknoten: `LEAN:Mathverify`, `LEAN:RH`, `LEAN:RH-Eigen`, `LEAN:RH-PTATG`, `LEAN:SSZ-Fassungen`, `LEAN:SSZ-Portal`, `LEAN:SSZ-Uhr`, `LEAN:SSZ-V25`, `LEAN:SSZ-Verwandt`, `LEAN:Tor-Kontrollen` – sie formalisieren keine der 80 Einheiten (RH, Portal, Verwandtes, Tore und die v4–v11-Sammeldateien liegen außerhalb des D-Korpus).
 
 ## Herkunft, Abgleich und Prüfung des Replays
 
-- **Herkunft:** forschung/belege/herkunft-20261210.json nennt je Datei die unveränderte Vorlage mit SHA-256; die Vorlagen liegen im Repo und sind dort bytegleich geprüft. Korrekturen je Gruppe: RH 2, Mathverify 8, SSZ-Uhr 1, SSZ-GM 2, SSZ-GM-Korrektur 1, SSZ-Core 3, SSZ-V16 1, SSZ-V21 1, SSZ-V22 1, SSZ-V23 1, SSZ-V24 1, SSZ-RadialP0 11, SSZ-ProfilQNM 4, SSZ-TransportFehler 2, SSZ-Einzelbezug 1, SSZ-Operatoren 2, SSZ-Traversalsegmente 3, SSZ-TraversalKernelV1 1, SSZ-TransportErg 4, SSZ-Identifizierbarkeit 7.
+- **Herkunft:** forschung/belege/herkunft-20261210.json nennt je Datei die unveränderte Vorlage mit SHA-256; die Vorlagen liegen im Repo und sind dort bytegleich geprüft. Korrekturen je Gruppe: RH 2, Mathverify 8, SSZ-Uhr 1, SSZ-GM 2, SSZ-GM-Korrektur 1, SSZ-Core 3, SSZ-V16 1, SSZ-V21 1, SSZ-V22 1, SSZ-V23 1, SSZ-V24 1, SSZ-V25 7, RH-PTATG 1, SSZ-RadialP0 11, SSZ-ProfilQNM 4, SSZ-TransportFehler 2, SSZ-Einzelbezug 1, SSZ-Operatoren 2, SSZ-Traversalsegmente 3, SSZ-TraversalKernelV1 1, SSZ-TransportErg 4, SSZ-Identifizierbarkeit 7.
 - **Fassungsabgleich V1–V11:** quellen/ssz-vorlagen/fassungen-v1-bis-v11/ABGLEICH.json (Stand 2026-12-10): 24 Ortsordner, 285 Vorkommen, 57 verschiedene Lean-Dateien; 21 davon selbst Quelle des strikten Replays, 36 Vorlagen, deren korrigierte Fassung Quelle ist.
-- **Striktes Replay:** forschung/belege/quittung.json (ABGESCHLOSSEN, Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)): 39 Gruppen, 427 Module, 6441 Theoreme, 14 erwartete Tore.
+- **Striktes Replay:** forschung/belege/quittung.json (ABGESCHLOSSEN, Lean (version 4.35.0-rc4, x86_64-unknown-linux-gnu, commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364, Release)): 41 Gruppen, 458 Module, 7823 Theoreme, 14 erwartete Tore.
 - **Originalarbeiten:** 24 Dateien laut ORIGINALPAPIER_REGISTER.json (21 in SSZ_PROOF.txt genannte Titel, 4 weitere). D022 nennt „26 Originaldateien" – der Unterschied ist ungeklärt.
 
 ## Ungeklärte Punkte

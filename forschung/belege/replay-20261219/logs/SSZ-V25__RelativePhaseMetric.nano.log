@@ -1,0 +1,354 @@
+theorem CarmenCore.V25.Ioi_fin4_aux :
+  And
+    (Eq (Finset.Ioi (OfNat.ofNat 0))
+      (Insert.insert (OfNat.ofNat 1) (Insert.insert (OfNat.ofNat 2) (Singleton.singleton (OfNat.ofNat 3)))))
+    (And (Eq (Finset.Ioi (OfNat.ofNat 1)) (Insert.insert (OfNat.ofNat 2) (Singleton.singleton (OfNat.ofNat 3))))
+      (And (Eq (Finset.Ioi (OfNat.ofNat 2)) (Singleton.singleton (OfNat.ofNat 3)))
+        (Eq (Finset.Ioi (OfNat.ofNat 3)) EmptyCollection.emptyCollection))) :=
+  _
+
+theorem CarmenCore.V25.Ioi_fin4_aux._simp_1_1.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.3176919007._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.3176919007._hygCtx._hyg.7 : LocallyFiniteOrderTop α] {a x : α},
+  Eq (Membership.mem (Finset.Ioi a) x) (LT.lt a x) :=
+  _
+
+theorem CarmenCore.V25.Ioi_fin4_aux._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Data.Finset.Insert.1077251990._hygCtx._hyg.4 : DecidableEq α] {s : Finset α}
+    {a b : α},
+  Eq (Membership.mem (Insert.insert b s) a) (Or (Eq a b) (Membership.mem s a)) :=
+  _
+
+theorem CarmenCore.V25.Ioi_fin4_aux._simp_1_3.{u_1} :
+  forall {α : Type u_1} {a b : α}, Eq (Membership.mem (Singleton.singleton a) b) (Eq b a) :=
+  _
+
+theorem CarmenCore.V25.common_mode_split (θ : Fin (OfNat.ofNat 4) → Real) (a : Real) (i : Fin (OfNat.ofNat 4))
+  (hi : Ne i (OfNat.ofNat 0)) :
+  And
+    (Eq (Matrix.mulVec CarmenCore.V25.modeMatrix (fun (j : Fin (OfNat.ofNat 4)) => HAdd.hAdd (θ j) a) i)
+      (Matrix.mulVec CarmenCore.V25.modeMatrix θ i))
+    (Eq (Matrix.mulVec CarmenCore.V25.modeMatrix (fun (j : Fin (OfNat.ofNat 4)) => HAdd.hAdd (θ j) a) (OfNat.ofNat 0))
+      (HAdd.hAdd (Matrix.mulVec CarmenCore.V25.modeMatrix θ (OfNat.ofNat 0)) (HMul.hMul (OfNat.ofNat 2) a))) :=
+  _
+
+theorem CarmenCore.V25.div_sum_two_aux.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.1824449262._hygCtx._hyg.3 : Fintype n] (T : n → n → Real),
+  Eq
+    (Finset.sum Finset.univ (fun (i : n) => Finset.sum Finset.univ (fun (j : n) => HDiv.hDiv (T i j) (OfNat.ofNat 16))))
+    (HDiv.hDiv (Finset.sum Finset.univ (fun (i : n) => Finset.sum Finset.univ (fun (right : n) => T i right)))
+      (OfNat.ofNat 16)) :=
+  _
+
+theorem CarmenCore.V25.modeMatrix._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.modeMatrix.eq_1 :
+  Eq CarmenCore.V25.modeMatrix
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+          (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+            (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+              (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2)))
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (Real.sqrt (OfNat.ofNat 2)))
+                (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2)))
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (Real.sqrt (OfNat.ofNat 2))) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                (Matrix.vecCons (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))
+                  (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                    (Matrix.vecCons (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2)) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.modeMatrix_orthogonal :
+  Eq (HMul.hMul CarmenCore.V25.modeMatrix (Matrix.transpose CarmenCore.V25.modeMatrix)) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 15) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.phaseMetricTensor.eq_1.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.1379570357._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real),
+  Eq (CarmenCore.V25.phaseMetricTensor g)
+    (DFunLike.coe Matrix.of
+      (fun (i j : n) =>
+      HDiv.hDiv
+        (Finset.sum Finset.univ
+          (fun (a : Fin (OfNat.ofNat 4)) =>
+          Finset.sum (Finset.Ioi a)
+            (fun (b : Fin (OfNat.ofNat 4)) => HMul.hMul (HSub.hSub (g a i) (g b i)) (HSub.hSub (g a j) (g b j)))))
+        (OfNat.ofNat 16))) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_common_shift.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.1024265023._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real) (c : n → Real),
+  Eq (CarmenCore.V25.phaseMetricTensor (fun (a : Fin (OfNat.ofNat 4)) (i : n) => HAdd.hAdd (g a i) (c i)))
+    (CarmenCore.V25.phaseMetricTensor g) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_posDef_iff.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.2454760625._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real),
+  Iff (Matrix.PosDef (CarmenCore.V25.phaseMetricTensor g))
+    (forall (y : n → Real),
+    Ne y (OfNat.ofNat 0) → Exists
+      (fun (a : Fin (OfNat.ofNat 4)) =>
+      Exists
+        (fun (b : Fin (OfNat.ofNat 4)) =>
+        And (Membership.mem (Finset.Ioi a) b) (Ne (dotProduct y (g a)) (dotProduct y (g b)))))) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_posSemidef.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.1593181810._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real),
+  Matrix.PosSemidef (CarmenCore.V25.phaseMetricTensor g) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_projector.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.180339368._hygCtx._hyg.3 : Fintype n]
+    [inst._@.RelativePhaseMetric.180339368._hygCtx._hyg.6 : DecidableEq n] (g : Fin (OfNat.ofNat 4) → n → Real),
+  Eq (CarmenCore.V25.phaseMetricTensor g)
+    (HMul.hMul
+      (HMul.hMul
+        (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+          (Matrix.transpose
+            (DFunLike.coe Matrix.of
+              (fun (a : Fin (OfNat.ofNat 4)) (right._@.Init.SimpLemmas.4131401626._hygCtx._hyg.88 : n) =>
+              g a right._@.Init.SimpLemmas.4131401626._hygCtx._hyg.88)))) CarmenCore.V25.projP)
+      (DFunLike.coe Matrix.of
+        (fun (a : Fin (OfNat.ofNat 4)) (right._@.Init.SimpLemmas.4131401626._hygCtx._hyg.88 : n) =>
+        g a right._@.Init.SimpLemmas.4131401626._hygCtx._hyg.88))) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_quad.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.2902113678._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real) (y : n → Real),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : n) =>
+      Finset.sum Finset.univ
+        (fun (j : n) => HMul.hMul (HMul.hMul (y i) (CarmenCore.V25.phaseMetricTensor g i j)) (y j))))
+    (HDiv.hDiv
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) =>
+        Finset.sum (Finset.Ioi a)
+          (fun (b : Fin (OfNat.ofNat 4)) =>
+          HPow.hPow (HSub.hSub (dotProduct y (g a)) (dotProduct y (g b))) (OfNat.ofNat 2)))) (OfNat.ofNat 16)) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_rank_le.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.2114460421._hygCtx._hyg.3 : Fintype n]
+    [inst._@.RelativePhaseMetric.2114460421._hygCtx._hyg.6 : DecidableEq n] (g : Fin (OfNat.ofNat 4) → n → Real),
+  LE.le (Matrix.rank (CarmenCore.V25.phaseMetricTensor g)) (OfNat.ofNat 3) :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_rank_le._proof_1_2 (hdim :
+    LE.le (OfNat.ofNat 1)
+      (Module.finrank Real
+        (Subtype
+          (fun (x : Fin (OfNat.ofNat 4) → Real) =>
+          Membership.mem (LinearMap.ker (Matrix.mulVecLin CarmenCore.V25.projP)) x))))
+  (hrange :
+    Eq (Matrix.rank CarmenCore.V25.projP)
+      (Module.finrank Real
+        (Subtype
+          (fun (x : Fin (OfNat.ofNat 4) → Real) =>
+          Membership.mem (LinearMap.range (Matrix.mulVecLin CarmenCore.V25.projP)) x))))
+  (hsum :
+    Eq
+      (HAdd.hAdd
+        (Module.finrank Real
+          (Subtype
+            (fun (x : Fin (OfNat.ofNat 4) → Real) =>
+            Membership.mem (LinearMap.range (Matrix.mulVecLin CarmenCore.V25.projP)) x)))
+        (Module.finrank Real
+          (Subtype
+            (fun (x : Fin (OfNat.ofNat 4) → Real) =>
+            Membership.mem (LinearMap.ker (Matrix.mulVecLin CarmenCore.V25.projP)) x)))) (OfNat.ofNat 4))
+  (a._@._internal.0.RelativePhaseMetric.2114460421._hygCtx._hyg.663 :
+    Not
+      (LE.le
+        (Module.finrank Real
+          (Subtype
+            (fun (x : Fin (OfNat.ofNat 4) → Real) =>
+            Membership.mem (LinearMap.range (Matrix.mulVecLin CarmenCore.V25.projP)) x))) (OfNat.ofNat 3))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.phaseMetricTensor_symm.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.2287638326._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real),
+  Eq (Matrix.transpose (CarmenCore.V25.phaseMetricTensor g)) (CarmenCore.V25.phaseMetricTensor g) :=
+  _
+
+theorem CarmenCore.V25.phase_metric_identity (x : Fin (OfNat.ofNat 4) → Real) :
+  Eq
+    (HSub.hSub
+      (HDiv.hDiv (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => HPow.hPow (x a) (OfNat.ofNat 2)))
+        (OfNat.ofNat 4))
+      (HDiv.hDiv (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 4)) => x i)) (OfNat.ofNat 2))
+        (OfNat.ofNat 16)))
+    (HDiv.hDiv
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) =>
+        Finset.sum (Finset.Ioi a) (fun (b : Fin (OfNat.ofNat 4)) => HPow.hPow (HSub.hSub (x a) (x b)) (OfNat.ofNat 2))))
+      (OfNat.ofNat 16)) :=
+  _
+
+theorem CarmenCore.V25.phase_state_metric (θ x : Fin (OfNat.ofNat 4) → Real) :
+  Eq
+    (HSub.hSub
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) =>
+        HPow.hPow
+          (Norm.norm
+            (HMul.hMul
+              (HMul.hMul (HDiv.hDiv Complex.I (OfNat.ofNat 2))
+                (Complex.exp (HMul.hMul Complex.I (Complex.ofReal (θ a))))) (Complex.ofReal (x a)))) (OfNat.ofNat 2)))
+      (HPow.hPow
+        (Norm.norm
+          (Finset.sum Finset.univ
+            (fun (a : Fin (OfNat.ofNat 4)) =>
+            HMul.hMul
+              (DFunLike.coe (starRingEnd Complex)
+                (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                  (Complex.exp (HMul.hMul Complex.I (Complex.ofReal (θ a))))))
+              (HMul.hMul
+                (HMul.hMul (HDiv.hDiv Complex.I (OfNat.ofNat 2))
+                  (Complex.exp (HMul.hMul Complex.I (Complex.ofReal (θ a))))) (Complex.ofReal (x a))))))
+        (OfNat.ofNat 2)))
+    (HSub.hSub
+      (HDiv.hDiv (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => HPow.hPow (x a) (OfNat.ofNat 2)))
+        (OfNat.ofNat 4))
+      (HDiv.hDiv (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 4)) => x i)) (OfNat.ofNat 2))
+        (OfNat.ofNat 16))) :=
+  _
+
+theorem CarmenCore.V25.projP._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.projP._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.projP.eq_1 :
+  Eq CarmenCore.V25.projP
+    (DFunLike.coe Matrix.of
+      (fun (i j : Fin (OfNat.ofNat 4)) =>
+      ite (Eq i j) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))
+        (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4)))) :=
+  _
+
+theorem CarmenCore.V25.projP_eq :
+  Eq CarmenCore.V25.projP
+    (HSub.hSub (OfNat.ofNat 1)
+      (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (DFunLike.coe Matrix.of
+          (fun (x._@.RelativePhaseMetric.1829911923._hygCtx._hyg.23
+              x._@.RelativePhaseMetric.2114460421._hygCtx._hyg.99 :
+              Fin (OfNat.ofNat 4)) =>
+          OfNat.ofNat 1)))) :=
+  _
+
+theorem CarmenCore.V25.projP_idem : Eq (HMul.hMul CarmenCore.V25.projP CarmenCore.V25.projP) CarmenCore.V25.projP := _
+
+theorem CarmenCore.V25.projP_symm : Eq (Matrix.transpose CarmenCore.V25.projP) CarmenCore.V25.projP := _
+
+theorem CarmenCore.V25.quad_diff_prod_aux.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.1732221654._hygCtx._hyg.3 : Fintype n] (y : n → Real)
+    (g : Fin (OfNat.ofNat 4) → n → Real) (a b : Fin (OfNat.ofNat 4)),
+  Eq (HPow.hPow (HSub.hSub (dotProduct y (g a)) (dotProduct y (g b))) (OfNat.ofNat 2))
+    (Finset.sum Finset.univ
+      (fun (i : n) =>
+      Finset.sum Finset.univ
+        (fun (j : n) =>
+        HMul.hMul (HMul.hMul (y i) (HSub.hSub (g a i) (g b i))) (HMul.hMul (y j) (HSub.hSub (g a j) (g b j)))))) :=
+  _
+
+theorem CarmenCore.V25.quad_diff_prod_aux._simp_1_1.{u_1 u_5} :
+  forall {ι : Type u_1} {G : Type u_5} {s : Finset ι}
+    [inst._@.Mathlib.Algebra.BigOperators.Group.Finset.Defs.194527827._hygCtx._hyg.17 : SubtractionCommMonoid G]
+    (f g : ι → G),
+  Eq
+    (HSub.hSub (Finset.sum s (fun (h : ι) => f h))
+      (Finset.sum s
+        (fun (a._@.Init.Core.2325902595._hygCtx._hyg.44 : ι) => g a._@.Init.Core.2325902595._hygCtx._hyg.44)))
+    (Finset.sum s (fun (x : ι) => HSub.hSub (f x) (g x))) :=
+  _
+
+theorem CarmenCore.V25.quad_dot_aux.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.2794979766._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real) (y : n → Real),
+  Eq (dotProduct y (Matrix.mulVec (CarmenCore.V25.phaseMetricTensor g) y))
+    (HDiv.hDiv
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) =>
+        Finset.sum (Finset.Ioi a)
+          (fun (b : Fin (OfNat.ofNat 4)) =>
+          HPow.hPow (HSub.hSub (dotProduct y (g a)) (dotProduct y (g b))) (OfNat.ofNat 2)))) (OfNat.ofNat 16)) :=
+  _
+
+theorem CarmenCore.V25.quad_entry_aux.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.640939226._hygCtx._hyg.3 : Fintype n]
+    (g : Fin (OfNat.ofNat 4) → n → Real) (y : n → Real) (i j : n),
+  Eq (HMul.hMul (HMul.hMul (y i) (CarmenCore.V25.phaseMetricTensor g i j)) (y j))
+    (HDiv.hDiv
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) =>
+        Finset.sum (Finset.Ioi a)
+          (fun (b : Fin (OfNat.ofNat 4)) =>
+          HMul.hMul (HMul.hMul (y i) (HSub.hSub (g a i) (g b i))) (HMul.hMul (y j) (HSub.hSub (g a j) (g b j))))))
+      (OfNat.ofNat 16)) :=
+  _
+
+theorem CarmenCore.V25.sqrt_two_inv_sq_aux :
+  Eq (HMul.hMul (Inv.inv (Real.sqrt (OfNat.ofNat 2))) (Inv.inv (Real.sqrt (OfNat.ofNat 2))))
+    (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.sqrt_two_neg_inv_aux :
+  Eq (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (Real.sqrt (OfNat.ofNat 2)))
+    (Neg.neg (Inv.inv (Real.sqrt (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.sum_Ioi_four_aux (f : Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (a : Fin (OfNat.ofNat 4)) => Finset.sum (Finset.Ioi a) (fun (b : Fin (OfNat.ofNat 4)) => f a b)))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (f (OfNat.ofNat 0) (OfNat.ofNat 1)) (f (OfNat.ofNat 0) (OfNat.ofNat 2)))
+            (f (OfNat.ofNat 0) (OfNat.ofNat 3))) (f (OfNat.ofNat 1) (OfNat.ofNat 2)))
+        (f (OfNat.ofNat 1) (OfNat.ofNat 3))) (f (OfNat.ofNat 2) (OfNat.ofNat 3))) :=
+  _
+
+theorem CarmenCore.V25.sum_swap_four_aux.{u_1} :
+  forall {n : Type u_1} [inst._@.RelativePhaseMetric.1850998651._hygCtx._hyg.3 : Fintype n]
+    (F : n → n → Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : n) =>
+      Finset.sum Finset.univ
+        (fun (j : n) =>
+        Finset.sum Finset.univ
+          (fun (a : Fin (OfNat.ofNat 4)) => Finset.sum (Finset.Ioi a) (fun (b : Fin (OfNat.ofNat 4)) => F i j a b)))))
+    (Finset.sum Finset.univ
+      (fun (a : Fin (OfNat.ofNat 4)) =>
+      Finset.sum (Finset.Ioi a)
+        (fun (b : Fin (OfNat.ofNat 4)) =>
+        Finset.sum Finset.univ (fun (i : n) => Finset.sum Finset.univ (fun (j : n) => F i j a b))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

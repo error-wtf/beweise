@@ -1,0 +1,161 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.affine_closure_tendsto",
+  "type": "∀ (a b x₀ : ℝ), |a| < 1 → Filter.Tendsto (fun n => (fun x => a * x + b)^[n] x₀) Filter.atTop (nhds (b / (1 - a)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.affine_fixedPoint_eq",
+  "type": "∀ (a b : ℝ) (h : |a| < 1), ContractingWith.fixedPoint (fun x => a * x + b) ⋯ = b / (1 - a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt",
+  "type": "∀ (a b : ℝ), |a| < 1 → Function.IsFixedPt (fun x => a * x + b) (b / (1 - a))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RecursiveOperatorClosure.affine_isFixedPt._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.contractingWith_affine",
+  "type": "∀ (a b : ℝ), |a| < 1 → ContractingWith ⟨|a|, ⋯⟩ fun x => a * x + b"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.counterexample_without_strictness",
+  "type": "(LipschitzWith 1 fun x => x + 1) ∧ ¬∃ x, Function.IsFixedPt (fun x => x + 1) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.normalized_closure_fixedPoint",
+  "type": "∀ (sigma beta : ℝ) (habs : |sigma| = 1) (hbeta : 0 ≤ beta) (hlt : beta < 1),\n  ContractingWith.fixedPoint (fun x => sigma * beta * x + 1) ⋯ = 1 / (1 - sigma * beta)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.normalized_closure_tendsto",
+  "type": "∀ (sigma beta : ℝ),\n  |sigma| = 1 →\n    0 ≤ beta →\n      beta < 1 →\n        Filter.Tendsto (fun n => (fun x => sigma * beta * x + 1)^[n] 0) Filter.atTop (nhds (1 / (1 - sigma * beta)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.residual_bound",
+  "type": "∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α},\n  ContractingWith K f → ∀ (x : α) (n : ℕ), dist (f^[n] x) (f^[n + 1] x) ≤ dist x (f x) * ↑K ^ n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.solver_existence_unique",
+  "type": "∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [Nonempty α] [CompleteSpace α],\n  ContractingWith K f → ∃! x, Function.IsFixedPt f x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.solver_tendsto",
+  "type": "∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [inst_1 : Nonempty α] [inst_2 : CompleteSpace α]\n  (hf : ContractingWith K f) (x : α),\n  Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds (ContractingWith.fixedPoint f hf))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.truncation_bound",
+  "type": "∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [inst_1 : Nonempty α] [inst_2 : CompleteSpace α]\n  (hf : ContractingWith K f) (x : α) (n : ℕ),\n  dist (f^[n] x) (ContractingWith.fixedPoint f hf) ≤ dist x (f x) * ↑K ^ n / (1 - ↑K)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RecursiveOperatorClosure.truncation_step_contracts",
+  "type": "∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α} [inst_1 : Nonempty α] [inst_2 : CompleteSpace α]\n  (hf : ContractingWith K f) (x : α) (n : ℕ),\n  dist (f^[n + 1] x) (ContractingWith.fixedPoint f hf) ≤ ↑K * dist (f^[n] x) (ContractingWith.fixedPoint f hf)"
+ }
+]

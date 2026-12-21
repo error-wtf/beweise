@@ -1,0 +1,72 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D044.aliasing",
+  "type": "∀ {L : ℝ},\n  0 < L →\n    ∀ (p x y : ℝ), y < y + L / 2 ∧ SSZ.D044.mode L p (Real.pi / 2) x (y + L / 2) = SSZ.D044.mode L p (Real.pi / 2) x y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D044.common_clock",
+  "type": "∀ {A B T : ℝ}, 0 < A → 0 < B → 0 < T → (B / T / (A / T) = A / B ↔ A = B)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D044.degenerate",
+  "type": "∀ (L p x : ℝ), ¬Function.Injective (SSZ.D044.mode L p 0 x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D044.emission",
+  "type": "∀ {A B c : ℝ},\n  0 < A → A < B → 0 < c → c / (4 * c / A) = A / 4 ∧ 4 * c / B < 4 * c / A ∧ c / (4 * c / A) < c / (4 * c / B)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D044.finite_bounds",
+  "type": "∀ (n : ℕ) (L p θ : Fin n → ℝ) (x y : ℝ),\n  0 ≤ ∑ i, SSZ.D044.mode (L i) (p i) (θ i) x y ∧ ∑ i, SSZ.D044.mode (L i) (p i) (θ i) x y ≤ ↑n"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.D044.mode._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D044.mode.eq_1",
+  "type": "∀ (L p θ x y : ℝ), SSZ.D044.mode L p θ x y = |Real.sin (2 * Real.pi / L * (x * Real.cos θ + y * Real.sin θ) + p)| ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D044.total_energy",
+  "type": "∀ {c : ℝ},\n  0 < c →\n    ∀ (E₀ Eext : ℝ),\n      have m := (E₀ + Eext) / c ^ 2;\n      E₀ + Eext = m * c ^ 2 ∧ (Eext = m * c ^ 2 ↔ E₀ = 0) ∧ (E₀ = m * c ^ 2 ↔ Eext = 0)"
+ }
+]

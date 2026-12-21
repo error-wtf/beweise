@@ -1,0 +1,247 @@
+theorem CarmenCore.V25.inertiaTensor.eq_1 (m S c : Real) (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (CarmenCore.V25.inertiaTensor m S c v)
+    (HAdd.hAdd (HSMul.hSMul (HMul.hMul m S) (OfNat.ofNat 1))
+      (HSMul.hSMul (HDiv.hDiv (HMul.hMul m (HPow.hPow S (OfNat.ofNat 3))) (HPow.hPow c (OfNat.ofNat 2)))
+        (DFunLike.coe Matrix.of (fun (i j : Fin (OfNat.ofNat 3)) => HMul.hMul (v i) (v j))))) :=
+  _
+
+theorem CarmenCore.V25.inertiaTensor_apply (m S c : Real) (v : Fin (OfNat.ofNat 3) → Real)
+  (i j : Fin (OfNat.ofNat 3)) :
+  Eq (CarmenCore.V25.inertiaTensor m S c v i j)
+    (HAdd.hAdd (ite (Eq i j) (HMul.hMul m S) (OfNat.ofNat 0))
+      (HMul.hMul (HDiv.hDiv (HMul.hMul m (HPow.hPow S (OfNat.ofNat 3))) (HPow.hPow c (OfNat.ofNat 2)))
+        (HMul.hMul (v i) (v j)))) :=
+  _
+
+theorem CarmenCore.V25.inertiaTensor_det (m S c : Real) (v : Fin (OfNat.ofNat 3) → Real)
+  (hS : CarmenCore.V25.lorentzConstraint S c v) :
+  Eq (Matrix.det (CarmenCore.V25.inertiaTensor m S c v))
+    (HMul.hMul (HPow.hPow m (OfNat.ofNat 3)) (HPow.hPow S (OfNat.ofNat 5))) :=
+  _
+
+theorem CarmenCore.V25.inertiaTensor_inv (m S c : Real) (v : Fin (OfNat.ofNat 3) → Real)
+  (hS : CarmenCore.V25.lorentzConstraint S c v) (hm : Ne m (OfNat.ofNat 0)) (hS0 : Ne S (OfNat.ofNat 0)) :
+  Eq (Inv.inv (CarmenCore.V25.inertiaTensor m S c v))
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul m S))
+      (HSub.hSub (OfNat.ofNat 1)
+        (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2)))
+          (DFunLike.coe Matrix.of (fun (i j : Fin (OfNat.ofNat 3)) => HMul.hMul (v i) (v j)))))) :=
+  _
+
+theorem CarmenCore.V25.inertiaTensor_long (m S c : Real) (v : Fin (OfNat.ofNat 3) → Real)
+  (hS : CarmenCore.V25.lorentzConstraint S c v) :
+  Eq (Matrix.mulVec (CarmenCore.V25.inertiaTensor m S c v) v)
+    (HSMul.hSMul (HMul.hMul m (HPow.hPow S (OfNat.ofNat 3))) v) :=
+  _
+
+theorem CarmenCore.V25.inertiaTensor_posDef (m S c : Real) (v : Fin (OfNat.ofNat 3) → Real)
+  (hS : CarmenCore.V25.lorentzConstraint S c v) (hm : LT.lt (OfNat.ofNat 0) m) (hS0 : LT.lt (OfNat.ofNat 0) S) :
+  Matrix.PosDef (CarmenCore.V25.inertiaTensor m S c v) :=
+  _
+
+theorem CarmenCore.V25.inertiaTensor_symm (m S c : Real) (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (Matrix.transpose (CarmenCore.V25.inertiaTensor m S c v)) (CarmenCore.V25.inertiaTensor m S c v) :=
+  _
+
+theorem CarmenCore.V25.inertiaTensor_trans (m S c : Real) (v w : Fin (OfNat.ofNat 3) → Real)
+  (hw : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HMul.hMul (v i) (w i))) (OfNat.ofNat 0)) :
+  Eq (Matrix.mulVec (CarmenCore.V25.inertiaTensor m S c v) w) (HSMul.hSMul (HMul.hMul m S) w) :=
+  _
+
+theorem CarmenCore.V25.lapseAt.eq_1 (A : Real) (h : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (c : Real)
+  (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (CarmenCore.V25.lapseAt A h c v)
+    (Real.sqrt
+      (HSub.hSub (HPow.hPow A (OfNat.ofNat 2))
+        (HDiv.hDiv
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) =>
+            Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 3)) => HMul.hMul (HMul.hMul (h i j) (v i)) (v j))))
+          (HPow.hPow c (OfNat.ofNat 2))))) :=
+  _
+
+theorem CarmenCore.V25.lorentzFactor_constraint (c : Real) (v : Fin (OfNat.ofNat 3) → Real)
+  (h :
+    LT.lt (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2)))
+      (HPow.hPow c (OfNat.ofNat 2))) :
+  CarmenCore.V25.lorentzConstraint (CarmenCore.V25.lorentzFactor c v) c v :=
+  _
+
+theorem CarmenCore.V25.metric_reconstruction (m A : Real) (h : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real)
+  (c : Real) (hA : LT.lt (OfNat.ofNat 0) A) (hc : LT.lt (OfNat.ofNat 0) c) (hm : Ne m (OfNat.ofNat 0)) :
+  Eq
+    (HSMul.hSMul (HDiv.hDiv A m)
+      (DFunLike.coe LinearMap.toMatrix'
+        (ContinuousLinearMap.toLinearMap (fderiv Real (CarmenCore.V25.momentumStatic m A h c) (OfNat.ofNat 0))))) h :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt (m A : Real)
+  (h : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (hsymm : Eq (Matrix.transpose h) h) (c : Real)
+  (hc : LT.lt (OfNat.ofNat 0) c) (v : Fin (OfNat.ofNat 3) → Real)
+  (hv : LT.lt (OfNat.ofNat 0) (CarmenCore.V25.lapseAt A h c v)) :
+  HasFDerivAt (CarmenCore.V25.momentumStatic m A h c)
+    (DFunLike.coe LinearMap.toContinuousLinearMap
+      (Matrix.mulVecLin
+        (HAdd.hAdd (HSMul.hSMul (HDiv.hDiv m (CarmenCore.V25.lapseAt A h c v)) h)
+          (HSMul.hSMul
+            (HDiv.hDiv m
+              (HMul.hMul (HPow.hPow c (OfNat.ofNat 2)) (HPow.hPow (CarmenCore.V25.lapseAt A h c v) (OfNat.ofNat 3))))
+            (DFunLike.coe Matrix.of
+              (fun (i j : Fin (OfNat.ofNat 3)) => HMul.hMul (Matrix.mulVec h v i) (Matrix.mulVec h v j))))))) v :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.momentumStatic_hasFDerivAt_zero (m A : Real)
+  (h : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (c : Real) (hA : LT.lt (OfNat.ofNat 0) A)
+  (hc : LT.lt (OfNat.ofNat 0) c) :
+  HasFDerivAt (CarmenCore.V25.momentumStatic m A h c)
+    (DFunLike.coe LinearMap.toContinuousLinearMap (Matrix.mulVecLin (HSMul.hSMul (HDiv.hDiv m A) h))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.momentum_hasFDerivAt (m c : Real) (hc : LT.lt (OfNat.ofNat 0) c)
+  (v : Fin (OfNat.ofNat 3) → Real)
+  (hv :
+    LT.lt (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2)))
+      (HPow.hPow c (OfNat.ofNat 2))) :
+  HasFDerivAt (CarmenCore.V25.momentum m c)
+    (DFunLike.coe LinearMap.toContinuousLinearMap
+      (Matrix.mulVecLin (CarmenCore.V25.inertiaTensor m (CarmenCore.V25.lorentzFactor c v) c v))) v :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.const_div_hasFDerivAt (m y : Real) (hy : Ne y (OfNat.ofNat 0)) :
+  HasFDerivAt (fun (t : Real) => HDiv.hDiv m t)
+    (ContinuousLinearMap.toSpanSingleton Real (Neg.neg (HDiv.hDiv m (HPow.hPow y (OfNat.ofNat 2))))) y :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.inertiaTensor_mulVec_apply (m S c : Real)
+  (v w : Fin (OfNat.ofNat 3) → Real) (i : Fin (OfNat.ofNat 3)) :
+  Eq (Matrix.mulVec (CarmenCore.V25.inertiaTensor m S c v) w i)
+    (HAdd.hAdd (HMul.hMul (HMul.hMul m S) (w i))
+      (HMul.hMul (HDiv.hDiv (HMul.hMul m (HPow.hPow S (OfNat.ofNat 3))) (HPow.hPow c (OfNat.ofNat 2)))
+        (HMul.hMul (v i) (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 3)) => HMul.hMul (v j) (w j)))))) :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.inertiaTensor_mulVec_apply._simp_1_1.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Data.Fintype.Defs.2807319826._hygCtx._hyg.4 : Fintype α] (x : α),
+  Eq (Membership.mem Finset.univ x) True :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.inv_sqrt_deriv (u : Real) (hu : LT.lt (OfNat.ofNat 0) u) :
+  HasDerivAt (fun (t : Real) => HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt t))
+    (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sqrt u)) u))) u :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.kinetic_identity (m S c r : Real)
+  (hS :
+    Eq (HMul.hMul (HPow.hPow S (OfNat.ofNat 2)) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv r (HPow.hPow c (OfNat.ofNat 2)))))
+      (OfNat.ofNat 1)) :
+  Eq
+    (HAdd.hAdd (HMul.hMul m S)
+      (HDiv.hDiv (HMul.hMul (HMul.hMul m (HPow.hPow S (OfNat.ofNat 3))) r) (HPow.hPow c (OfNat.ofNat 2))))
+    (HMul.hMul m (HPow.hPow S (OfNat.ofNat 3))) :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.lapseAt_hasFDerivAt (A : Real)
+  (h : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (c : Real) (v : Fin (OfNat.ofNat 3) → Real)
+  (hv : LT.lt (OfNat.ofNat 0) (CarmenCore.V25.lapseAt A h c v)) :
+  HasFDerivAt (CarmenCore.V25.lapseAt A h c)
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (CarmenCore.V25.lapseAt A h c v)))
+      (HSMul.hSMul (Neg.neg (Inv.inv (HPow.hPow c (OfNat.ofNat 2))))
+        (_private.InertiaJacobian.0.CarmenCore.V25.quadDeriv h v))) v :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.mulVec_hasFDerivAt (h :
+    Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (v : Fin (OfNat.ofNat 3) → Real) :
+  HasFDerivAt (fun (v : Fin (OfNat.ofNat 3) → Real) => Matrix.mulVec h v)
+    (DFunLike.coe LinearMap.toContinuousLinearMap (Matrix.mulVecLin h)) v :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.quadDeriv._proof_1 : ContinuousAdd Real := _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.quadDeriv._proof_2 : SMulCommClass Real Real Real := _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.quadDeriv._proof_3 : ContinuousConstSMul Real Real := _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.quadDeriv.eq_1 (h :
+    Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (_private.InertiaJacobian.0.CarmenCore.V25.quadDeriv h v)
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      Finset.sum Finset.univ
+        (fun (j : Fin (OfNat.ofNat 3)) =>
+        HAdd.hAdd (HSMul.hSMul (HMul.hMul (h i j) (v i)) (ContinuousLinearMap.proj j))
+          (HSMul.hSMul (v j) (HSMul.hSMul (h i j) (ContinuousLinearMap.proj i)))))) :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.quadDeriv_apply (h :
+    Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (v w : Fin (OfNat.ofNat 3) → Real) :
+  Eq (DFunLike.coe (_private.InertiaJacobian.0.CarmenCore.V25.quadDeriv h v) w)
+    (HAdd.hAdd (dotProduct (Matrix.mulVec h v) w) (dotProduct (Matrix.mulVec (Matrix.transpose h) v) w)) :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.quadForm_hasFDerivAt (h :
+    Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (v : Fin (OfNat.ofNat 3) → Real) :
+  HasFDerivAt (_private.InertiaJacobian.0.CarmenCore.V25.quadForm h)
+    (_private.InertiaJacobian.0.CarmenCore.V25.quadDeriv h v) v :=
+  _
+
+theorem _private.InertiaJacobian.0.CarmenCore.V25.quad_hasFDerivAt (v : Fin (OfNat.ofNat 3) → Real) :
+  HasFDerivAt
+    (fun (v : Fin (OfNat.ofNat 3) → Real) =>
+    Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2)))
+    (HSMul.hSMul (OfNat.ofNat 2)
+      (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HSMul.hSMul (v i) (ContinuousLinearMap.proj i)))) v :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

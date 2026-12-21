@@ -1,0 +1,95 @@
+theorem SSZ.M1.fourth_weight_interval :
+  forall {y : Real},
+  And (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (Real.exp y)) (LE.le (Real.exp y) (OfNat.ofNat 4)) → And
+    (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 256)) (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) y)))
+    (LE.le (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) y)) (OfNat.ofNat 256)) :=
+  _
+
+theorem SSZ.M1.maskJ_compare :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask),
+  SSZ.M1.SafeField (Prod.snd (Subtype.val s)) → MeasureTheory.Integrable (SSZ.M1.shellData s)
+      MeasureTheory.MeasureSpace.volume →
+  (forall {A S : Set SSZPaper.Korrektur.Analytic.Space},
+  MeasurableSet A → MeasurableSet S → (forall (x : SSZPaper.Korrektur.Analytic.Space),
+    Not (Membership.mem S x) → And (Membership.mem A x → Eq (SSZ.M1.Mask.a m x) (OfNat.ofNat 1))
+      (Not (Membership.mem A x) → Eq (SSZ.M1.Mask.a m x) (OfNat.ofNat 0))) →
+  LE.le
+    (abs
+      (HSub.hSub (SSZ.M1.maskJ m s)
+        (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume A)
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.jSite s x))))
+    (HMul.hMul (OfNat.ofNat 256)
+      (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume S)
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData s x)))) :=
+  _
+
+theorem SSZ.M1.maskJ_floor :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask),
+  SSZ.M1.SafeField (Prod.snd (Subtype.val s)) → (forall {A : Set SSZPaper.Korrektur.Analytic.Space},
+  MeasurableSet A → (forall (x : SSZPaper.Korrektur.Analytic.Space),
+    Membership.mem A x → Eq (SSZ.M1.Mask.a m x) (OfNat.ofNat 1)) →
+  LE.le
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 256))
+      (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume A)
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val s)) x))) (SSZ.M1.maskJ m s)) :=
+  _
+
+theorem SSZ.M1.maskJ_range :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask),
+  SSZ.M1.SafeField (Prod.snd (Subtype.val s)) → MeasureTheory.Integrable (SSZ.M1.shellData s)
+      MeasureTheory.MeasureSpace.volume →
+  (forall {K : Real},
+  LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData s x)) K →
+  Membership.mem (Set.Icc (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 256) K)) (SSZ.M1.maskJ m s)) :=
+  _
+
+theorem SSZ.M1.maskedJSite._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.maskedJSite.eq_1 :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq (SSZ.M1.maskedJSite s m x)
+    (HMul.hMul
+      (Real.exp
+        (HMul.hMul (Neg.neg (OfNat.ofNat 4))
+          (SSZPaper.Korrektur.Analytic.SegmentProfile.y (SSZ.M1.maskedField m (Prod.snd (Subtype.val s))) x)))
+      (SSZPaper.Korrektur.Analytic.density (SSZ.M1.maskedMatter m (Prod.fst (Subtype.val s))) x)) :=
+  _
+
+theorem SSZ.M1.maskedJSite_integrable :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask),
+  SSZ.M1.SafeField (Prod.snd (Subtype.val s)) → MeasureTheory.Integrable (SSZ.M1.maskedJSite s m)
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.maskedJSite_nonneg :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (x : SSZPaper.Korrektur.Analytic.Space),
+  LE.le (OfNat.ofNat 0) (SSZ.M1.maskedJSite s m x) :=
+  _
+
+theorem SSZ.M1.maskedJSite_upper :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (x : SSZPaper.Korrektur.Analytic.Space),
+  And
+      (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (SSZ.M1.maskedField m (Prod.snd (Subtype.val s))) x)))
+      (LE.le
+        (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (SSZ.M1.maskedField m (Prod.snd (Subtype.val s))) x))
+        (OfNat.ofNat 4)) →
+  LE.le (SSZ.M1.maskedJSite s m x) (HMul.hMul (OfNat.ofNat 256) (SSZ.M1.shellData s x)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

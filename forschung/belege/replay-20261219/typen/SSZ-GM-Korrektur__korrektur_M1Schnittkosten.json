@@ -1,0 +1,82 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CutAt.product",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} {u v : SSZPaper.Korrektur.Analytic.QuarticDomain p}\n  {x : SSZPaper.Korrektur.Analytic.Space} {r : ℝ},\n  SSZ.M1.CutAt p u v x r →\n    ∃ a g,\n      0 ≤ a ∧\n        a ≤ 1 ∧\n          (∀ (i : Fin 3), |g i| ≤ r) ∧\n            SSZPaper.Korrektur.Analytic.density (↑v).1 x = a ^ 2 * SSZPaper.Korrektur.Analytic.density (↑u).1 x ∧\n              (↑v).2.y x = a * (↑u).2.y x ∧\n                (∀ (i : Fin 3), (↑v).1.re.grad i x = a * (↑u).1.re.grad i x + g i * (↑u).1.re.f x) ∧\n                  (∀ (i : Fin 3), (↑v).1.im.grad i x = a * (↑u).1.im.grad i x + g i * (↑u).1.im.f x) ∧\n                    ∀ (i : Fin 3), (↑v).2.grad i x = a * (↑u).2.grad i x + g i * (↑u).2.y x"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.cTwo._proof_1",
+  "type": "(7 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.costFactor._proof_1",
+  "type": "(5 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.costFactor._proof_2",
+  "type": "(15 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.costFactor._proof_3",
+  "type": "(1151 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cut_site_bound",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u v : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (x : SSZPaper.Korrektur.Analytic.Space) {r : ℝ},\n  r ≤ 1 →\n    SSZ.M1.CutAt p u v x r →\n      1 / 4 ≤ Real.exp ((↑u).2.y x) ∧ Real.exp ((↑u).2.y x) ≤ 4 →\n        SSZ.M1.site p v x ≤ SSZ.M1.costFactor p * SSZ.M1.transitionCost u r x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.product_square",
+  "type": "∀ {a g r : ℝ}, 0 ≤ a → a ≤ 1 → |g| ≤ r → ∀ (z w : ℝ), (a * z + g * w) ^ 2 ≤ 2 * z ^ 2 + 2 * r ^ 2 * w ^ 2"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.site._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.site_integral",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  MeasureTheory.Integrable (SSZ.M1.site p u) MeasureTheory.volume ∧\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.site p u x = SSZ.M1.localPart p u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.site_nn",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ SSZ.M1.site p u x"
+ }
+]

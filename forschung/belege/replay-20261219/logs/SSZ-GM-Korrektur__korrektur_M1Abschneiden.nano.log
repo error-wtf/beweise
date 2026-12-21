@@ -1,0 +1,39 @@
+theorem SSZ.M1.cutoffRamp.eq_1 (n : Nat) (b t : Real) :
+  Eq (SSZ.M1.cutoffRamp n b t)
+    (Min.min (OfNat.ofNat 1) (Max.max (OfNat.ofNat 0) (HMul.hMul (Nat.cast n) (HSub.hSub b t)))) :=
+  _
+
+theorem SSZ.M1.cutoffRamp_bounds (n : Nat) (b t : Real) :
+  And (LE.le (OfNat.ofNat 0) (SSZ.M1.cutoffRamp n b t)) (LE.le (SSZ.M1.cutoffRamp n b t) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.M1.cutoffRamp_lip (n : Nat) (b s t : Real) :
+  LE.le (abs (HSub.hSub (SSZ.M1.cutoffRamp n b s) (SSZ.M1.cutoffRamp n b t)))
+    (HMul.hMul (Nat.cast n) (abs (HSub.hSub s t))) :=
+  _
+
+theorem SSZ.M1.cutoffRamp_tendsto (b t : Real) :
+  Filter.Tendsto (fun (n : Nat) => SSZ.M1.cutoffRamp n b t) Filter.atTop
+    (nhds (ite (LT.lt t b) (OfNat.ofNat 1) (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.M1.weak_gradient_cut_primitive (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (b : Real) :
+  forall {B : Real → Real} {C K : NNReal},
+  LipschitzWith K B → (forall (t : Real), LE.le (abs (B t)) (NNReal.toReal C)) →
+  SSZPaper.Korrektur.Analytic.WeakGradient
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    intervalIntegral (fun (s : Real) => ite (LT.lt s b) (B s) (OfNat.ofNat 0)) (OfNat.ofNat 0)
+      (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x) MeasureTheory.MeasureSpace.volume)
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul
+      (ite (LT.lt (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x) b)
+        (B (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)) (OfNat.ofNat 0))
+      (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i x)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

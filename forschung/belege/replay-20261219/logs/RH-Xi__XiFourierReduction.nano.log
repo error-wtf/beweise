@@ -1,0 +1,114 @@
+theorem RHPhaseParity.F_even (x d : Real) : Eq (RHPhaseParity.F x (Neg.neg d)) (RHPhaseParity.F x d) := _
+
+theorem RHPhaseParity.F_neg_x (x d : Real) : Eq (RHPhaseParity.F (Neg.neg x) d) (Neg.neg (RHPhaseParity.F x d)) := _
+
+theorem RHPhaseParity.F_nonneg :
+  forall {x : Real}, LE.le (OfNat.ofNat 0) x → (forall (d : Real), LE.le (OfNat.ofNat 0) (RHPhaseParity.F x d)) :=
+  _
+
+theorem RHPhaseParity.Fkernel._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem RHPhaseParity.Fkernel_cos_prod_integrable (x t : Real) :
+  MeasureTheory.Integrable
+    (fun (p : Prod Real Real) =>
+    HMul.hMul (RHPhaseParity.Fkernel x (Prod.snd p) (Prod.fst p)) (Real.cos (HMul.hMul t (Prod.snd p))))
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem RHPhaseParity.Fkernel_nonneg :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → (forall (d u : Real),
+  LE.le (OfNat.ofNat 0) (RHPhaseParity.Fkernel x d u)) :=
+  _
+
+theorem RHPhaseParity.P_abs_le_integral_F :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → (forall (t : Real),
+  LE.le (abs (RHPhaseParity.P x t))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (d : Real) => RHPhaseParity.F x d))) :=
+  _
+
+theorem RHPhaseParity.P_eq_integral_F_cos (x t : Real) :
+  Eq (RHPhaseParity.P x t)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (d : Real) => HMul.hMul (RHPhaseParity.F x d) (Real.cos (HMul.hMul t d)))) :=
+  _
+
+theorem RHPhaseParity.P_zero_eq_integral_F (x : Real) :
+  Eq (RHPhaseParity.P x (OfNat.ofNat 0))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (d : Real) => RHPhaseParity.F x d)) :=
+  _
+
+theorem RHPhaseParity.signedWeight_uv_eq (x t d u : Real) :
+  Eq
+    (RHPhaseParity.signedWeight x t
+      (Prod.mk (HDiv.hDiv (HAdd.hAdd u d) (OfNat.ofNat 2)) (HDiv.hDiv (HSub.hSub u d) (OfNat.ofNat 2))))
+    (HMul.hMul (OfNat.ofNat 2) (HMul.hMul (RHPhaseParity.Fkernel x d u) (Real.cos (HMul.hMul t d)))) :=
+  _
+
+theorem _private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_1 (q : Prod Real Real) :
+  Eq
+    (Prod.mk
+      (HAdd.hAdd
+        (Prod.fst
+          (Prod.mk (HDiv.hDiv (HAdd.hAdd (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))
+            (HDiv.hDiv (HSub.hSub (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))))
+        (Prod.snd
+          (Prod.mk (HDiv.hDiv (HAdd.hAdd (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))
+            (HDiv.hDiv (HSub.hSub (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2)))))
+      (HSub.hSub
+        (Prod.fst
+          (Prod.mk (HDiv.hDiv (HAdd.hAdd (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))
+            (HDiv.hDiv (HSub.hSub (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))))
+        (Prod.snd
+          (Prod.mk (HDiv.hDiv (HAdd.hAdd (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))
+            (HDiv.hDiv (HSub.hSub (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2)))))) q :=
+  _
+
+theorem _private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_2 (p : Prod Real Real) :
+  Eq
+    (Prod.mk
+      (HDiv.hDiv
+        (HAdd.hAdd (Prod.fst (Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p))))
+          (Prod.snd (Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p)))))
+        (OfNat.ofNat 2))
+      (HDiv.hDiv
+        (HSub.hSub (Prod.fst (Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p))))
+          (Prod.snd (Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p)))))
+        (OfNat.ofNat 2))) p :=
+  _
+
+theorem _private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_3 :
+  Measurable
+    (DFunLike.coe
+      (Equiv.mk
+        (fun (q : Prod Real Real) =>
+        Prod.mk (HDiv.hDiv (HAdd.hAdd (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))
+          (HDiv.hDiv (HSub.hSub (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2)))
+        (fun (p : Prod Real Real) =>
+        Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p))) _ _)) :=
+  _
+
+theorem _private.XiFourierReduction.0.RHPhaseParity.uvOfUD._proof_4 :
+  Measurable
+    (DFunLike.coe
+      (Equiv.symm
+        (Equiv.mk
+          (fun (q : Prod Real Real) =>
+          Prod.mk (HDiv.hDiv (HAdd.hAdd (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2))
+            (HDiv.hDiv (HSub.hSub (Prod.fst q) (Prod.snd q)) (OfNat.ofNat 2)))
+          (fun (p : Prod Real Real) =>
+          Prod.mk (HAdd.hAdd (Prod.fst p) (Prod.snd p)) (HSub.hSub (Prod.fst p) (Prod.snd p))) _ _))) :=
+  _
+
+theorem _private.XiFourierReduction.0.RHPhaseParity.uvOfUD_measurePreserving :
+  MeasureTheory.MeasurePreserving (DFunLike.coe _private.XiFourierReduction.0.RHPhaseParity.uvOfUD)
+    MeasureTheory.MeasureSpace.volume (HSMul.hSMul (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

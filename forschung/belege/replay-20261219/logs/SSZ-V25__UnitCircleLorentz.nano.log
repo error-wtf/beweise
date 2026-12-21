@@ -1,0 +1,210 @@
+theorem CarmenCore.V25.UnitCircleLorentz.Jc.eq_1 :
+  Eq CarmenCore.V25.UnitCircleLorentz.Jc
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.Jc_keeps_circle_form :
+  Eq (HMul.hMul (Matrix.transpose CarmenCore.V25.UnitCircleLorentz.Jc) CarmenCore.V25.UnitCircleLorentz.Jc)
+    (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.Jc_sq :
+  Eq (HMul.hMul CarmenCore.V25.UnitCircleLorentz.Jc CarmenCore.V25.UnitCircleLorentz.Jc) (Neg.neg (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.Kc.eq_1 :
+  Eq CarmenCore.V25.UnitCircleLorentz.Kc
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.Kc_sq :
+  Eq (HMul.hMul CarmenCore.V25.UnitCircleLorentz.Kc CarmenCore.V25.UnitCircleLorentz.Kc) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.Kc_transpose :
+  Eq (Matrix.transpose CarmenCore.V25.UnitCircleLorentz.Kc) CarmenCore.V25.UnitCircleLorentz.Kc :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.Pc.eq_1 :
+  Eq CarmenCore.V25.UnitCircleLorentz.Pc
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons Complex.I Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.PcInv.eq_1 :
+  Eq CarmenCore.V25.UnitCircleLorentz.PcInv
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (Neg.neg Complex.I) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.PcInv_mul_Pc :
+  Eq (HMul.hMul CarmenCore.V25.UnitCircleLorentz.PcInv CarmenCore.V25.UnitCircleLorentz.Pc) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.Pc_inv :
+  Eq (Inv.inv CarmenCore.V25.UnitCircleLorentz.Pc) CarmenCore.V25.UnitCircleLorentz.PcInv :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.boostR.eq_1 (η : Real) :
+  Eq (CarmenCore.V25.UnitCircleLorentz.boostR η)
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (Real.cosh η) (Matrix.vecCons (Real.sinh η) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (Real.sinh η) (Matrix.vecCons (Real.cosh η) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.boost_goldenRatio :
+  Eq (CarmenCore.V25.UnitCircleLorentz.boostR (Real.log Real.goldenRatio))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (HDiv.hDiv (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 2))
+          (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) Matrix.vecEmpty))
+        (Matrix.vecCons
+          (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+            (Matrix.vecCons (HDiv.hDiv (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 2)) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.boost_lightcone_u (η a b : Real) :
+  Eq
+    (CarmenCore.V25.UnitCircleLorentz.lightCone
+      (Matrix.mulVec (CarmenCore.V25.UnitCircleLorentz.boostR η) (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty)))
+      (OfNat.ofNat 0)) (HMul.hMul (Real.exp η) (HAdd.hAdd a b)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.boost_lightcone_w (η a b : Real) :
+  Eq
+    (CarmenCore.V25.UnitCircleLorentz.lightCone
+      (Matrix.mulVec (CarmenCore.V25.UnitCircleLorentz.boostR η) (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty)))
+      (OfNat.ofNat 1)) (HMul.hMul (Real.exp (Neg.neg η)) (HSub.hSub a b)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.circle_unit (x : Real) :
+  Eq (HAdd.hAdd (HPow.hPow (Real.cos x) (OfNat.ofNat 2)) (HPow.hPow (Real.sin x) (OfNat.ofNat 2))) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.conjugate_J :
+  Eq
+    (HMul.hMul (HMul.hMul CarmenCore.V25.UnitCircleLorentz.PcInv CarmenCore.V25.UnitCircleLorentz.Jc)
+      CarmenCore.V25.UnitCircleLorentz.Pc) (HSMul.hSMul (Neg.neg Complex.I) CarmenCore.V25.UnitCircleLorentz.Kc) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.cosh_log_goldenRatio :
+  Eq (Real.cosh (Real.log Real.goldenRatio)) (HDiv.hDiv (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.form_flip :
+  Eq
+    (HMul.hMul (HMul.hMul (Matrix.transpose CarmenCore.V25.UnitCircleLorentz.Jc) CarmenCore.V25.UnitCircleLorentz.Kc)
+      CarmenCore.V25.UnitCircleLorentz.Jc) (Neg.neg CarmenCore.V25.UnitCircleLorentz.Kc) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.hyperbola_unit (x : Real) :
+  Eq (HSub.hSub (HPow.hPow (Real.cosh x) (OfNat.ofNat 2)) (HPow.hPow (Real.sinh x) (OfNat.ofNat 2))) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.inv_goldenRatio :
+  Eq (HDiv.hDiv (OfNat.ofNat 1) Real.goldenRatio) (HSub.hSub Real.goldenRatio (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.lightCone._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.UnitCircleLorentz.lightCone.eq_1 (v : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.UnitCircleLorentz.lightCone v)
+    (Matrix.vecCons (HAdd.hAdd (v (OfNat.ofNat 0)) (v (OfNat.ofNat 1)))
+      (Matrix.vecCons (HSub.hSub (v (OfNat.ofNat 0)) (v (OfNat.ofNat 1))) Matrix.vecEmpty)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.pert._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.UnitCircleLorentz.pert_ne (ε : Real) (hε : Ne ε (OfNat.ofNat 0)) :
+  Ne (CarmenCore.V25.UnitCircleLorentz.pert (OfNat.ofNat 1) ε (HDiv.hDiv Real.pi (OfNat.ofNat 8)))
+    (CarmenCore.V25.UnitCircle.goldenSpiral (OfNat.ofNat 1) (HDiv.hDiv Real.pi (OfNat.ofNat 8))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.pert_quarter_phases (R0 ε : Real) (n : Int) :
+  Eq (CarmenCore.V25.UnitCircleLorentz.pert R0 ε (HMul.hMul (Int.cast n) (HDiv.hDiv Real.pi (OfNat.ofNat 2))))
+    (CarmenCore.V25.UnitCircle.goldenSpiral R0 (HMul.hMul (Int.cast n) (HDiv.hDiv Real.pi (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.qL.eq_1 (v : Fin (OfNat.ofNat 2) → Complex) :
+  Eq (CarmenCore.V25.UnitCircleLorentz.qL v) (dotProduct v (Matrix.mulVec CarmenCore.V25.UnitCircleLorentz.Kc v)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.qL_apply (u w : Complex) :
+  Eq (CarmenCore.V25.UnitCircleLorentz.qL (Matrix.vecCons u (Matrix.vecCons w Matrix.vecEmpty)))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) u) w) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.qL_flip (v : Fin (OfNat.ofNat 2) → Complex) :
+  Eq (CarmenCore.V25.UnitCircleLorentz.qL (Matrix.mulVec CarmenCore.V25.UnitCircleLorentz.Jc v))
+    (Neg.neg (CarmenCore.V25.UnitCircleLorentz.qL v)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.sinh_log_goldenRatio :
+  Eq (Real.sinh (Real.log Real.goldenRatio)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.tanh_log_goldenRatio :
+  Eq (Real.tanh (Real.log Real.goldenRatio)) (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.wick_circle_point (η : Real) :
+  Eq
+    (HAdd.hAdd (HPow.hPow (Complex.ofReal (Real.cosh η)) (OfNat.ofNat 2))
+      (HPow.hPow (HMul.hMul (Complex.ofReal (Real.sinh η)) Complex.I) (OfNat.ofNat 2))) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.wick_cos (η : Real) :
+  Eq (Complex.cos (HMul.hMul (Complex.ofReal η) Complex.I)) (Complex.ofReal (Real.cosh η)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.wick_sin (η : Real) :
+  Eq (Complex.sin (HMul.hMul (Complex.ofReal η) Complex.I)) (HMul.hMul (Complex.ofReal (Real.sinh η)) Complex.I) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.wick_sum_exp (η : Real) :
+  Eq
+    (HSub.hSub (Complex.cos (HMul.hMul (Complex.ofReal η) Complex.I))
+      (HMul.hMul Complex.I (Complex.sin (HMul.hMul (Complex.ofReal η) Complex.I)))) (Complex.ofReal (Real.exp η)) :=
+  _
+
+theorem CarmenCore.V25.UnitCircleLorentz.wick_sum_exp_neg (η : Real) :
+  Eq
+    (HAdd.hAdd (Complex.cos (HMul.hMul (Complex.ofReal η) Complex.I))
+      (HMul.hMul Complex.I (Complex.sin (HMul.hMul (Complex.ofReal η) Complex.I))))
+    (Complex.ofReal (Real.exp (Neg.neg η))) :=
+  _
+
+theorem _private.UnitCircleLorentz.0.CarmenCore.V25.UnitCircleLorentz.lightcone_entries (η a b : Real) :
+  And
+    (Eq
+      (CarmenCore.V25.UnitCircleLorentz.lightCone
+        (Matrix.mulVec (CarmenCore.V25.UnitCircleLorentz.boostR η)
+          (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty))) (OfNat.ofNat 0))
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Real.cosh η) a) (HMul.hMul (Real.sinh η) b))
+        (HAdd.hAdd (HMul.hMul (Real.sinh η) a) (HMul.hMul (Real.cosh η) b))))
+    (Eq
+      (CarmenCore.V25.UnitCircleLorentz.lightCone
+        (Matrix.mulVec (CarmenCore.V25.UnitCircleLorentz.boostR η)
+          (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty))) (OfNat.ofNat 1))
+      (HSub.hSub (HAdd.hAdd (HMul.hMul (Real.cosh η) a) (HMul.hMul (Real.sinh η) b))
+        (HAdd.hAdd (HMul.hMul (Real.sinh η) a) (HMul.hMul (Real.cosh η) b)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

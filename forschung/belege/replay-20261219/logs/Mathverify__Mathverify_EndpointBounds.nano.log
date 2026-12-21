@@ -1,0 +1,23 @@
+theorem endpoint_C_positive (m β α p₀ : Real) (hm : GT.gt m β) (hβ : GT.gt β (OfNat.ofNat 0))
+  (hp₀ : GT.gt p₀ (OfNat.ofNat 0)) :
+  LT.lt (OfNat.ofNat 0)
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (HSub.hSub m β) (OfNat.ofNat 2)))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) p₀)
+        (HPow.hPow
+          (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv m (HSub.hSub m β))) (HDiv.hDiv (abs α) (HSub.hSub m β)))
+          (OfNat.ofNat 2)))) :=
+  _
+
+theorem exp_bound_small :
+  forall {M C R β ε : Real},
+  LT.lt (OfNat.ofNat 0) C → LT.lt (OfNat.ofNat 0) β → LT.lt (OfNat.ofNat 0) ε → LE.le
+      (HDiv.hDiv (Real.log (HDiv.hDiv C ε)) (HMul.hMul (OfNat.ofNat 2) β)) R →
+  LE.le (abs M) (HMul.hMul C (Real.exp (Neg.neg (HMul.hMul (HMul.hMul (OfNat.ofNat 2) β) R)))) → LE.le (abs M) ε :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

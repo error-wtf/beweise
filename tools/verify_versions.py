@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Fassungsabgleich: jede Lean-Datei der gelisteten Ortsordner liegt bytegleich im Repo.
+"""Fassungsabgleich: die 24 historischen Ortsordner vom 10.12.2026 mit ihren damaligen Lean-Dateien.
 
     python3 -IB tools/verify_versions.py [--check]
 
 Die Ortsordner liegen außerhalb des Repos (Wurzel und Pfade stehen in der Abgleichsdatei). Ohne --check – nur
-dort, wo sie vorhanden sind – liest das Werkzeug jeden Ordner, sucht zu jeder Lean-Datei die bytegleiche im Repo
+dort, wo sie vorhanden sind – liest das Werkzeug jeden Ordner, sucht zu jeder damaligen Lean-Datei die bytegleiche im Repo
 und schreibt quellen/ssz-vorlagen/fassungen-v1-bis-v11/ABGLEICH.json. Mit --check wird nichts geschrieben:
   - jede gespeicherte Repo-Datei existiert noch und hat den festgehaltenen SHA-256;
   - jede Datei ist gedeckt: Sie ist selbst Quelle des strikten Replays, oder sie ist Vorlage mit
@@ -15,6 +15,9 @@ und schreibt quellen/ssz-vorlagen/fassungen-v1-bis-v11/ABGLEICH.json. Mit --chec
     richtig gezählt, die Einträge sind nach SHA-256 geordnet;
   - sind die Ortsordner vorhanden, müssen sie noch genau den gespeicherten Bestand ergeben; fehlen sie
     (frischer Klon, CI), wird die Lage der Dateien außerhalb des Repos nicht nachgeprüft; das nennt die Schlusszeile.
+Unter lean/ liegen zusätzlich drei später entpackte Verzeichnisse. Wir prüfen deren Dateinamen und Inhalte
+getrennt gegen die beiden festgeschriebenen ZIP-Bestände. Fremde Dateien und abweichende Inhalte scheitern.
+Für diese Nachträge ist das eine Integritätsprüfung. Die 285 historischen Vorkommen bleiben unverändert.
 Der Abgleich ist kein Beweis: Er sagt, wo eine Datei liegt und ob eine strenge Prüfung sie deckt.
 """
 import argparse
@@ -73,7 +76,37 @@ def repo_dateien(root):
             for k, v in funde.items()}
 
 
-def sammeln(root, wurzel=WURZEL, ordner=ORDNER, index=None):
+# Je Verzeichnis die Anzahl und der SHA-256 des sortierten Verzeichnisses seiner Lean-Dateien.
+# Grundlage sind die Mitglieder von 11.12.2026.zip (m0-pruefung, m1) und quellen.zip (quellen).
+# Ein neuer Name, Umbenennen oder ein fehlendes bzw. geändertes Byte verändert den Hash.
+NACHTRAEGE = {
+    'm0-pruefung': (16, '5afb7c68c9c555fa9edd0a0e3fef50d35a1200e3f06677a5c070f9832e356ab4'),
+    'm1': (1471, '8a2562f62532de3c8ff6e497f707c15a503a0c767cb163e29e33582a296af72a'),
+    'quellen': (190, '0195c0dd9f6ba70e2f72de76d8f764d08bb4ec35d7d269c9c0107e8064f4587a'),
+}
+
+
+def nachtraege_pruefen(base, dateien, soll=NACHTRAEGE):
+    """Prüft nur die drei bekannten Zusatzbestände. Die übrigen Pfade bleiben im historischen Abgleich."""
+    erfasst = {}
+    for name, (anzahl, digest) in soll.items():
+        ordner = base / name
+        if not ordner.exists() and not ordner.is_symlink():
+            continue
+        need(ordner.is_dir() and not ordner.is_symlink(), f'invalid supplementary directory: {name}')
+        pfade = [p for p in dateien if p.is_relative_to(ordner)]
+        need(len(pfade) == anzahl, f'supplementary Lean file count differs: {name}')
+        zeilen = []
+        for p in pfade:
+            need(p.is_file() and not p.is_symlink(), f'invalid supplementary file: {p.name}')
+            zeilen.append((p.relative_to(base).as_posix(), sha(p.read_bytes())))
+        inhalt = ''.join(f'{rel}\0{h}\n' for rel, h in sorted(zeilen))
+        need(sha(inhalt.encode('utf-8')) == digest, f'supplementary paths or contents differ: {name}')
+        erfasst[name] = anzahl
+    return erfasst
+
+
+def sammeln(root, wurzel=WURZEL, ordner=ORDNER, index=None, *, nachtraege=None):
     """Den Abgleich aus den Ortsordnern bilden; None, wenn die Wurzel auf diesem Rechner nicht vorhanden ist."""
     wurzel = Path(wurzel)
     if not wurzel.is_dir():
@@ -84,6 +117,11 @@ def sammeln(root, wurzel=WURZEL, ordner=ORDNER, index=None):
         base = wurzel / rel
         need(base.is_dir(), f'missing local folder: {rel}')
         dateien = sorted(p for p in base.rglob('*.lean') if '.lake' not in p.parts)
+        if rel == 'lean':
+            erfasst = nachtraege_pruefen(base, dateien)
+            if nachtraege is not None:
+                nachtraege.update(erfasst)
+            dateien = [p for p in dateien if p.relative_to(base).parts[0] not in erfasst]
         need(dateien, f'no Lean file in local folder: {rel}')
         pfade.append({'pfad': rel, 'dateien': len(dateien)})
         for p in dateien:
@@ -165,11 +203,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--check', action='store_true', help='nichts schreiben; Abweichungen sind Fehler')
     args = parser.parse_args()
+    nachtraege = {}
     if args.check:
         need(AUSGABE.is_file(), 'stored comparison missing: ' + AUSGABE.relative_to(ROOT).as_posix())
         bericht = json.loads(AUSGABE.read_text(encoding='utf-8'))
         z = pruefen(ROOT, bericht)
-        frisch = sammeln(ROOT)
+        frisch = sammeln(ROOT, nachtraege=nachtraege)
         if frisch is None:
             print('Herkunftsordner nicht vorhanden; geprueft sind Repo-Seite, Zaehlung und Aufbau der Abgleichsdatei, '
                   'nicht die Lage der Dateien außerhalb des Repos.')
@@ -177,7 +216,7 @@ def main():
             frisch['zahlen'] = z
             need(frisch == bericht, 'stored comparison is stale')
     else:
-        bericht = sammeln(ROOT)
+        bericht = sammeln(ROOT, nachtraege=nachtraege)
         need(bericht is not None, 'local folders are not available on this machine')
         arten = deckung(ROOT, bericht['dateien'])
         need(all(arten.values()), 'file not covered by the strict replay: ' +
@@ -188,6 +227,9 @@ def main():
         AUSGABE.write_text(text(bericht), encoding='utf-8')
         z = bericht['zahlen']
         frisch = bericht
+    if nachtraege:
+        print('SUPPLEMENT_INTEGRITY_OK', sum(nachtraege.values()), 'additional Lean files, paths and bytes checked',
+              nachtraege, '(outside the historical replay count)')
     print(f"VERSIONS_OK {z['ordner']} folders; {z['vorkommen']} file occurrences; {z['verschieden']} distinct files; "
           f"{z['streck']} strict sources; {z['vorlage']} drafts whose corrected version is a strict source"
           + ('' if frisch is not None else NICHT_NACHGEPRUEFT))

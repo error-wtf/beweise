@@ -1,0 +1,72 @@
+theorem SSZ.M1.morrey_profile (u : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (hu :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq u x) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume) :
+  Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    LE.le (HPow.hPow (abs (SSZPaper.Korrektur.Analytic.SegmentProfile.y u x)) (OfNat.ofNat 3))
+      (HMul.hMul
+        (HMul.hMul SSZ.M1.morreyK
+          (Real.sqrt
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (z : SSZPaper.Korrektur.Analytic.Space) => SSZPaper.Korrektur.Analytic.fieldGradientSq u z))))
+        (Real.sqrt
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+            HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq u z) (OfNat.ofNat 2))))))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.morrey_shift_diff (y z : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (a : SSZPaper.Korrektur.Analytic.Space)
+  (hy :
+    MeasureTheory.Integrable
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y z) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+  (hz :
+    MeasureTheory.Integrable
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq z z) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume) :
+  Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    LE.le
+      (HPow.hPow
+        (abs
+          (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.y y (HAdd.hAdd x a))
+            (SSZPaper.Korrektur.Analytic.SegmentProfile.y z x))) (OfNat.ofNat 3))
+      (HMul.hMul (HMul.hMul SSZ.M1.morreyK (Real.sqrt (SSZPaper.Korrektur.Analytic.fieldDistanceSq y z a)))
+        (Real.sqrt (SSZPaper.Korrektur.Analytic.fieldDistanceFourth y z a))))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.uniform_of_gradient_sq (u : Nat → SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (z : SSZPaper.Korrektur.Analytic.SegmentProfile) (a : Nat → SSZPaper.Korrektur.Analytic.Space) (B : Real)
+  (hz :
+    MeasureTheory.Integrable
+      (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq z z) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+  (hu :
+    Filter.Eventually
+      (fun (n : Nat) =>
+      And
+        (MeasureTheory.Integrable
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq (u n) x) (OfNat.ofNat 2))
+          MeasureTheory.MeasureSpace.volume)
+        (LE.le
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq (u n) x) (OfNat.ofNat 2))) B)) Filter.atTop)
+  (hs :
+    Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.fieldDistanceSq (u n) z (a n)) Filter.atTop
+      (nhds (OfNat.ofNat 0))) :
+  SSZPaper.Korrektur.Analytic.FieldUniformConvergence u z a :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

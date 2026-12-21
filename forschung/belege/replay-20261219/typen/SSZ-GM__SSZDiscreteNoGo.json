@@ -1,0 +1,105 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.extremal_autocorrelation",
+  "type": "∀ (a : ℤ → ℂ) (l r : ℤ),\n  l ≤ r → (∀ (i : ℤ), i < l ∨ r < i → a i = 0) → ∑ i ∈ Finset.Icc l r, a (i + (r - l)) * star (a i) = a r * star (a l)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.extremal_autocorrelation._proof_1_1",
+  "type": "∀ (l r i : ℤ), l < i → ¬r < i + (r - l) → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.extremal_autocorrelation._proof_1_2",
+  "type": "∀ (l r : ℤ), ¬l + (r - l) = r → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.scalar_finite_support_no_go",
+  "type": "∀ (a : ℤ → ℂ) (l r : ℤ),\n  l ≤ r →\n    a l ≠ 0 →\n      a r ≠ 0 →\n        (∀ (i : ℤ), i < l ∨ r < i → a i = 0) →\n          (∀ (d : ℤ), d ≠ 0 → ∑ i ∈ Finset.Icc l r, a (i + d) * star (a i) = 0) → l = r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.scalar_finite_support_no_go._proof_1_1",
+  "type": "∀ (l r : ℤ), ¬l = r → r - l = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.second_order_double_root_minus",
+  "type": "∀ (A B : ℝ) (n : ℕ),\n  (-1) ^ (n + 2) * (A + B * ↑(n + 2)) = -2 * ((-1) ^ (n + 1) * (A + B * ↑(n + 1))) - (-1) ^ n * (A + B * ↑n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.second_order_double_root_plus",
+  "type": "∀ (A B : ℝ) (n : ℕ), A + B * ↑(n + 2) = 2 * (A + B * ↑(n + 1)) - (A + B * ↑n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.second_order_endpoint_degenerate",
+  "type": "∀ (v : ℝ), SSZPaper.waveEnergy 1 v v = 0 ∧ SSZPaper.waveEnergy (-1) (-v) v = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.second_order_energy_conserved",
+  "type": "∀ (a u v : ℝ), SSZPaper.waveEnergy a (2 * a * u - v) u = SSZPaper.waveEnergy a u v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.second_order_energy_decomposition",
+  "type": "∀ (a u v : ℝ), SSZPaper.waveEnergy a u v = (u - a * v) ^ 2 + (1 - a ^ 2) * v ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZPaper.second_order_energy_nonnegative",
+  "type": "∀ (a u v : ℝ), a ^ 2 ≤ 1 → 0 ≤ SSZPaper.waveEnergy a u v"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZPaper.waveEnergy._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ }
+]

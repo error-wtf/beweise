@@ -1,0 +1,329 @@
+theorem CarmenCore.V25.MetricBridgeSeries.c1_exact (x : Real) (hx : Ne x (Neg.neg (OfNat.ofNat 1))) :
+  Eq
+    (HAdd.hAdd
+      (HSub.hSub (HPow.hPow (Inv.inv (HAdd.hAdd (OfNat.ofNat 1) x)) (OfNat.ofNat 2))
+        (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) x) (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 4) x))
+    (HDiv.hDiv (HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) (HSub.hSub (OfNat.ofNat 2) (HPow.hPow x (OfNat.ofNat 2))))
+      (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) x) (OfNat.ofNat 2))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.c1_remainder_tendsto :
+  Filter.Tendsto
+    (fun (x : Real) =>
+    HDiv.hDiv
+      (HAdd.hAdd
+        (HSub.hSub (HPow.hPow (Inv.inv (HAdd.hAdd (OfNat.ofNat 1) x)) (OfNat.ofNat 2))
+          (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) x) (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 4) x))
+      (HPow.hPow x (OfNat.ofNat 2))) (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0))))
+    (nhds (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.c3_exact (c1 c2 u r : Real) :
+  Eq
+    (HPow.hPow
+      (HAdd.hAdd (OfNat.ofNat 1)
+        (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) r)) (OfNat.ofNat 2))
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+        (HMul.hMul (HAdd.hAdd (HPow.hPow c1 (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) c2))
+          (HPow.hPow u (OfNat.ofNat 2))))
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) c2) (HPow.hPow u (OfNat.ofNat 3)))
+            (HMul.hMul (HPow.hPow c2 (OfNat.ofNat 2)) (HPow.hPow u (OfNat.ofNat 4))))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) r)
+            (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c1 u)) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2))))))
+        (HPow.hPow r (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.c3_quadratic (c1 c2 u : Real) :
+  Eq
+    (HPow.hPow (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c1 u)) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2))))
+      (OfNat.ofNat 2))
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+        (HMul.hMul (HAdd.hAdd (HPow.hPow c1 (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) c2))
+          (HPow.hPow u (OfNat.ofNat 2))))
+      (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) c2) (HPow.hPow u (OfNat.ofNat 3)))
+        (HMul.hMul (HPow.hPow c2 (OfNat.ofNat 2)) (HPow.hPow u (OfNat.ofNat 4))))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.c3_remainder (c1 c2 : Real) (r : Real → Real)
+  (hr :
+    Filter.Tendsto (fun (u : Real) => HDiv.hDiv (r u) (HPow.hPow u (OfNat.ofNat 2)))
+      (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto
+    (fun (u : Real) =>
+    HDiv.hDiv
+      (HSub.hSub
+        (HPow.hPow
+          (HAdd.hAdd (OfNat.ofNat 1)
+            (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) (r u)))
+          (OfNat.ofNat 2))
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+          (HMul.hMul (HAdd.hAdd (HPow.hPow c1 (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) c2))
+            (HPow.hPow u (OfNat.ofNat 2))))) (HPow.hPow u (OfNat.ofNat 2)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.c4_exact (c1 c2 u r : Real)
+  (h :
+    Ne
+      (HAdd.hAdd (OfNat.ofNat 1)
+        (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) r)) (OfNat.ofNat 0)) :
+  Eq
+    (HPow.hPow
+      (Inv.inv
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) r))) (OfNat.ofNat 2))
+    (HSub.hSub
+      (HAdd.hAdd
+        (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+          (HMul.hMul
+            (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow c1 (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) c2))
+            (HPow.hPow u (OfNat.ofNat 2))))
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 2)) r)
+                  (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) c1) c2) (HPow.hPow u (OfNat.ofNat 3))))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (HPow.hPow c2 (OfNat.ofNat 2))) (HPow.hPow u (OfNat.ofNat 4))))
+              (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) c1) u) r))
+            (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) c2) (HPow.hPow u (OfNat.ofNat 2))) r))
+          (HMul.hMul (OfNat.ofNat 3) (HPow.hPow r (OfNat.ofNat 2)))))
+      (HDiv.hDiv
+        (HMul.hMul
+          (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) r)
+            (OfNat.ofNat 3))
+          (HAdd.hAdd (OfNat.ofNat 4)
+            (HMul.hMul (OfNat.ofNat 3)
+              (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) r))))
+        (HPow.hPow
+          (HAdd.hAdd (OfNat.ofNat 1)
+            (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) r))
+          (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.c4_quadratic (c1 c2 u : Real)
+  (h :
+    Ne (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c1 u)) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2))))
+      (OfNat.ofNat 0)) :
+  Eq
+    (HPow.hPow
+      (Inv.inv (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c1 u)) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))))
+      (OfNat.ofNat 2))
+    (HSub.hSub
+      (HAdd.hAdd
+        (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+          (HMul.hMul
+            (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow c1 (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) c2))
+            (HPow.hPow u (OfNat.ofNat 2))))
+        (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) c1) c2) (HPow.hPow u (OfNat.ofNat 3)))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (HPow.hPow c2 (OfNat.ofNat 2))) (HPow.hPow u (OfNat.ofNat 4)))))
+      (HDiv.hDiv
+        (HMul.hMul (HMul.hMul (HPow.hPow u (OfNat.ofNat 3)) (HPow.hPow (HAdd.hAdd c1 (HMul.hMul c2 u)) (OfNat.ofNat 3)))
+          (HAdd.hAdd (OfNat.ofNat 4)
+            (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))))))
+        (HPow.hPow (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c1 u)) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2))))
+          (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.c4_remainder (c1 c2 : Real) (r : Real → Real)
+  (hr :
+    Filter.Tendsto (fun (u : Real) => HDiv.hDiv (r u) (HPow.hPow u (OfNat.ofNat 2)))
+      (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto
+    (fun (u : Real) =>
+    HDiv.hDiv
+      (HSub.hSub
+        (HPow.hPow
+          (Inv.inv
+            (HAdd.hAdd (OfNat.ofNat 1)
+              (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2)))) (r u))))
+          (OfNat.ofNat 2))
+        (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+          (HMul.hMul
+            (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow c1 (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) c2))
+            (HPow.hPow u (OfNat.ofNat 2))))) (HPow.hPow u (OfNat.ofNat 2)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.d1_clock_rate (D c : Real) (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (CarmenCore.V25.ClockRoute.clockRateSq (CarmenCore.V25.MetricBridgeSeries.ppnMetric D) c v)
+    (HSub.hSub (HPow.hPow D (OfNat.ofNat 2))
+      (HMul.hMul
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2))) (HPow.hPow (Inv.inv D) (OfNat.ofNat 2)))
+        (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2))))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.d_one_iff_xi_zero (x : Real) :
+  Iff (Eq (Inv.inv (HAdd.hAdd (OfNat.ofNat 1) x)) (OfNat.ofNat 1)) (Eq x (OfNat.ofNat 0)) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.inv_sq_expansion (x : Real) (hx : Ne x (Neg.neg (OfNat.ofNat 1))) :
+  Eq (HPow.hPow (Inv.inv (HAdd.hAdd (OfNat.ofNat 1) x)) (OfNat.ofNat 2))
+    (HSub.hSub
+      (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x))
+        (HMul.hMul (OfNat.ofNat 3) (HPow.hPow x (OfNat.ofNat 2))))
+      (HDiv.hDiv (HMul.hMul (HPow.hPow x (OfNat.ofNat 3)) (HAdd.hAdd (OfNat.ofNat 4) (HMul.hMul (OfNat.ofNat 3) x)))
+        (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) x) (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.no_common_metric (A D c : Real) (hc : Ne c (OfNat.ofNat 0))
+  (hD : LT.lt (OfNat.ofNat 0) D) (hD1 : Ne D (OfNat.ofNat 1))
+  (g : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real) (hg : Eq (Matrix.transpose g) g) :
+  Not
+    (And
+      (forall (v : Fin (OfNat.ofNat 3) → Real),
+      Eq (CarmenCore.V25.ClockRoute.clockRateSq g c v)
+        (HMul.hMul (HPow.hPow A (OfNat.ofNat 2))
+          (HSub.hSub (OfNat.ofNat 1)
+            (HDiv.hDiv (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2)))
+              (HPow.hPow c (OfNat.ofNat 2))))))
+      (forall (v : Fin (OfNat.ofNat 3) → Real),
+      Eq (CarmenCore.V25.ClockRoute.clockRateSq g c v)
+        (HSub.hSub (HPow.hPow D (OfNat.ofNat 2))
+          (HMul.hMul
+            (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2)))
+              (HPow.hPow (Inv.inv D) (OfNat.ofNat 2)))
+            (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2))))))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.ppnMetric.eq_1 (D : Real) :
+  Eq (CarmenCore.V25.MetricBridgeSeries.ppnMetric D)
+    (CarmenCore.V25.ClockRoute.staticMetric D (HSMul.hSMul (HPow.hPow (Inv.inv D) (OfNat.ofNat 2)) (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.reading_lorentz (A c : Real) (hc : Ne c (OfNat.ofNat 0))
+  (g : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real) (hg : Eq (Matrix.transpose g) g)
+  (h :
+    (forall (v : Fin (OfNat.ofNat 3) → Real),
+    Eq (CarmenCore.V25.ClockRoute.clockRateSq g c v)
+      (HMul.hMul (HPow.hPow A (OfNat.ofNat 2))
+        (HSub.hSub (OfNat.ofNat 1)
+          (HDiv.hDiv (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2)))
+            (HPow.hPow c (OfNat.ofNat 2))))))) :
+  Eq g (CarmenCore.V25.ClockRoute.staticMetric A (HSMul.hSMul (HPow.hPow A (OfNat.ofNat 2)) (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.reading_ppn (D c : Real) (hc : Ne c (OfNat.ofNat 0))
+  (g : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real) (hg : Eq (Matrix.transpose g) g)
+  (h :
+    (forall (v : Fin (OfNat.ofNat 3) → Real),
+    Eq (CarmenCore.V25.ClockRoute.clockRateSq g c v)
+      (HSub.hSub (HPow.hPow D (OfNat.ofNat 2))
+        (HMul.hMul
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2))) (HPow.hPow (Inv.inv D) (OfNat.ofNat 2)))
+          (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2))))))) :
+  Eq g (CarmenCore.V25.MetricBridgeSeries.ppnMetric D) :=
+  _
+
+theorem CarmenCore.V25.MetricBridgeSeries.readings_exclude (A D : Real) (hD : LT.lt (OfNat.ofNat 0) D)
+  (h :
+    Eq (CarmenCore.V25.ClockRoute.staticMetric A (HSMul.hSMul (HPow.hPow A (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+      (CarmenCore.V25.MetricBridgeSeries.ppnMetric D)) :
+  Eq D (OfNat.ofNat 1) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.c3_remainder_q (c1 c2 : Real)
+  (q : Real → Real)
+  (hq :
+    Filter.Tendsto q (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0))))
+      (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto
+    (fun (u : Real) =>
+    HDiv.hDiv
+      (HSub.hSub
+        (HPow.hPow
+          (HAdd.hAdd (OfNat.ofNat 1)
+            (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2))))
+              (HMul.hMul (q u) (HPow.hPow u (OfNat.ofNat 2))))) (OfNat.ofNat 2))
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+          (HMul.hMul (HAdd.hAdd (HPow.hPow c1 (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) c2))
+            (HPow.hPow u (OfNat.ofNat 2))))) (HPow.hPow u (OfNat.ofNat 2)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.c4_remainder_q (c1 c2 : Real)
+  (q : Real → Real)
+  (hq :
+    Filter.Tendsto q (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0))))
+      (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto
+    (fun (u : Real) =>
+    HDiv.hDiv
+      (HSub.hSub
+        (HPow.hPow
+          (Inv.inv
+            (HAdd.hAdd (OfNat.ofNat 1)
+              (HAdd.hAdd (HAdd.hAdd (HMul.hMul c1 u) (HMul.hMul c2 (HPow.hPow u (OfNat.ofNat 2))))
+                (HMul.hMul (q u) (HPow.hPow u (OfNat.ofNat 2)))))) (OfNat.ofNat 2))
+        (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c1) u))
+          (HMul.hMul
+            (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow c1 (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) c2))
+            (HPow.hPow u (OfNat.ofNat 2))))) (HPow.hPow u (OfNat.ofNat 2)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.punct_prod (q : Real → Real)
+  (hq :
+    Filter.Tendsto q (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0))))
+      (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto (fun (u : Real) => Prod.mk u (q u))
+    (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0))))
+    (nhds (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0))) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.quad_scaled_one (a : Real)
+  (v : Fin (OfNat.ofNat 3) → Real) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      Finset.sum Finset.univ
+        (fun (j : Fin (OfNat.ofNat 3)) => HMul.hMul (HMul.hMul (HSMul.hSMul a (OfNat.ofNat 1) i j) (v i)) (v j))))
+    (HMul.hMul a (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (v i) (OfNat.ofNat 2)))) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.smul_one_transpose (a : Real) :
+  Eq (Matrix.transpose (HSMul.hSMul a (OfNat.ofNat 1))) (HSMul.hSMul a (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.sq_div_cancel (x : Real)
+  (hx : Ne x (OfNat.ofNat 0)) (b : Real) :
+  Eq (HDiv.hDiv (HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) b) (HPow.hPow x (OfNat.ofNat 2))) b :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.staticMetric_00' (A : Real)
+  (h : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) :
+  Eq (CarmenCore.V25.ClockRoute.staticMetric A h (OfNat.ofNat 0) (OfNat.ofNat 0))
+    (Neg.neg (HPow.hPow A (OfNat.ofNat 2))) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.staticMetric_ss' (A : Real)
+  (h : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) (i j : Fin (OfNat.ofNat 3)) :
+  Eq (CarmenCore.V25.ClockRoute.staticMetric A h (CarmenCore.V25.ClockRoute.sIdx i) (CarmenCore.V25.ClockRoute.sIdx j))
+    (h i j) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.sub_sub_swap' (a b c : Real) :
+  Eq (HSub.hSub (HSub.hSub a b) c) (HSub.hSub (HSub.hSub a c) b) :=
+  _
+
+theorem _private.MetricBridgeSeries.0.CarmenCore.V25.MetricBridgeSeries.tendsto_punct_comp :
+  forall {F : Prod Real Real → Real},
+  ContinuousAt F (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)) → Eq (F (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+      (OfNat.ofNat 0) →
+  (forall (q : Real → Real),
+  Filter.Tendsto q (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0))))
+      (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto (fun (u : Real) => F (Prod.mk u (q u)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.ofPred (fun (x : Real) => Ne x (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

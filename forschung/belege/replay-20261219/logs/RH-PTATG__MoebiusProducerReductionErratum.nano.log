@@ -1,0 +1,35 @@
+theorem RH.ProducerReduction.Erratum.vaughanK_eq_sum_Icc_original_false :
+  Not
+    (forall (W : Real → Complex) {R X y : Real} {N : Nat},
+    LT.lt (OfNat.ofNat 0) y → LT.lt (HDiv.hDiv (HMul.hMul R X) y) (Nat.cast N) → (forall (y : Real),
+      Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+    Eq (RH.ProducerReduction.vaughanK W y)
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+        (fun (m : Nat) => HDiv.hDiv (W (HMul.hMul (Nat.cast m) y)) (Nat.cast m)))) :=
+  _
+
+theorem RH.ProducerReduction.Erratum.vaughanK_eq_sum_Icc_original_false._proof_1_2 (m : Nat)
+  (hm11 : LE.le m (OfNat.ofNat 11))
+  (a._@._internal.0.MoebiusProducerReductionErratum.2698296417._hygCtx._hyg.922 : Not (LT.lt m (OfNat.ofNat 12))) :
+  False :=
+  _
+
+theorem _private.MoebiusProducerReductionErratum.0.RH.ProducerReduction.Erratum.ind._proof_1 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.MoebiusProducerReductionErratum.0.RH.ProducerReduction.Erratum.ind._proof_2 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.MoebiusProducerReductionErratum.0.RH.ProducerReduction.Erratum.ind.eq_1 (t : Real) :
+  Eq (_private.MoebiusProducerReductionErratum.0.RH.ProducerReduction.Erratum.ind t)
+    (ite (Eq t (HDiv.hDiv (OfNat.ofNat 6) (OfNat.ofNat 5))) (OfNat.ofNat 1) (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

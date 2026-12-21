@@ -1,0 +1,997 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.Continuous.memLp_torusHaar",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] {E : Type u_2} [inst_1 : NormedAddCommGroup E] {f : UnitAddTorus n → E},\n  Continuous f → ∀ (p : ENNReal), MeasureTheory.MemLp f p (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.ContinuousMap.integrable_comp_iterate",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (A : Matrix n n ℤ) (k : ℕ) (p q : C(UnitAddTorus n, ℂ)),\n  MeasureTheory.Integrable (fun x => p ((CarmenCore.V25.torusMap A)^[k] x) * q x) (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.ContinuousMap.integrable_torusHaar",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (p : C(UnitAddTorus n, ℂ)),\n  MeasureTheory.Integrable (fun x => p x) (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catM4_ergodic",
+  "type": "Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.catM4) (CarmenCore.V25.torusHaar (Fin 4))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catM4_hyp",
+  "type": "∀ (k : ℕ), 1 ≤ k → ((CarmenCore.V25.catM4 ^ k).transpose - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catM4_mixing",
+  "type": "∀ (g h : UnitAddTorus (Fin 4) → ℂ),\n  Continuous g →\n    Continuous h →\n      Filter.Tendsto\n        (fun k =>\n          ∫ (x : UnitAddTorus (Fin 4)),\n            g ((CarmenCore.V25.torusMap CarmenCore.V25.catM4)^[k] x) * h x ∂CarmenCore.V25.torusHaar (Fin 4))\n        Filter.atTop\n        (nhds\n          ((∫ (x : UnitAddTorus (Fin 4)), g x ∂CarmenCore.V25.torusHaar (Fin 4)) *\n            ∫ (x : UnitAddTorus (Fin 4)), h x ∂CarmenCore.V25.torusHaar (Fin 4)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catM4_pow_sub_one_det_ne_zero",
+  "type": "∀ (k : ℕ), 1 ≤ k → (CarmenCore.V25.catM4 ^ k - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catM_hyp",
+  "type": "∀ (k : ℕ), 1 ≤ k → ((CarmenCore.V25.catM ^ k).transpose - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catM_pow_sub_one_int_det_ne_zero",
+  "type": "∀ (k : ℕ), 1 ≤ k → (CarmenCore.V25.catM ^ k - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catM_pow_sub_one_int_det_ne_zero._proof_1_1",
+  "type": "∀ (k : ℕ), 1 ≤ k → ¬2 ≤ 2 * k → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catMap_ergodic",
+  "type": "Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.catM) (CarmenCore.V25.torusHaar (Fin 2))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.catMap_mixing",
+  "type": "∀ (g h : UnitAddTorus (Fin 2) → ℂ),\n  Continuous g →\n    Continuous h →\n      Filter.Tendsto\n        (fun k =>\n          ∫ (x : UnitAddTorus (Fin 2)),\n            g ((CarmenCore.V25.torusMap CarmenCore.V25.catM)^[k] x) * h x ∂CarmenCore.V25.torusHaar (Fin 2))\n        Filter.atTop\n        (nhds\n          ((∫ (x : UnitAddTorus (Fin 2)), g x ∂CarmenCore.V25.torusHaar (Fin 2)) *\n            ∫ (x : UnitAddTorus (Fin 2)), h x ∂CarmenCore.V25.torusHaar (Fin 2)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.cmulMap._proof_1",
+  "type": "IsBoundedSMul ℂ ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.cmulMap._proof_2",
+  "type": "IsScalarTower ℂ ℂ ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.cmulMap.eq_1",
+  "type": "CarmenCore.V25.cmulMap = ContinuousLinearMap.lsmul ℂ ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.cmulMap_apply",
+  "type": "∀ (a b : ℂ), (CarmenCore.V25.cmulMap a) b = b * a"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.compOp._proof_1",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    ∀ (k : ℕ),\n      MeasureTheory.MeasurePreserving (CarmenCore.V25.torusMap A)^[k] (CarmenCore.V25.torusHaar n)\n        (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.compOp.congr_simp",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A A_1 : Matrix n n ℤ) (e_A : A = A_1) (hA : IsUnit A.det)\n  (k k_1 : ℕ), k = k_1 → CarmenCore.V25.compOp A hA k = CarmenCore.V25.compOp A_1 ⋯ k_1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.compOp.eq_1",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (k : ℕ),\n  CarmenCore.V25.compOp A hA k = MeasureTheory.Lp.compMeasurePreserving (CarmenCore.V25.torusMap A)^[k] ⋯"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.compOp_coeFn",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (k : ℕ)\n  (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  ∀ᵐ (x : UnitAddTorus n) ∂CarmenCore.V25.torusHaar n,\n    ↑↑((CarmenCore.V25.compOp A hA k) u) x = ↑↑u ((CarmenCore.V25.torusMap A)^[k] x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.compOp_norm",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (k : ℕ)\n  (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))), ‖(CarmenCore.V25.compOp A hA k) u‖ = ‖u‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.compOp_toLp_coeFn",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (k : ℕ)\n  (g : C(UnitAddTorus n, ℂ)),\n  ∀ᵐ (x : UnitAddTorus n) ∂CarmenCore.V25.torusHaar n,\n    ↑↑((CarmenCore.V25.compOp A hA k) ((ContinuousMap.toLp 2 (CarmenCore.V25.torusHaar n) ℂ) g)) x =\n      g ((CarmenCore.V25.torusMap A)^[k] x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.continuous_comp_iterate",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (A : Matrix n n ℤ) (k : ℕ) {E : Type u_2} [inst_1 : TopologicalSpace E]\n  {f : UnitAddTorus n → E}, Continuous f → Continuous fun x => f ((CarmenCore.V25.torusMap A)^[k] x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.det_pow_sub_one_conj",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {U V M N : Matrix n n ℤ},\n  U * V = 1 → V * U = 1 → M = U * N * V → ∀ (k : ℕ), (M ^ k - 1).det = (N ^ k - 1).det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.det_transpose_pow_sub_one",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (k : ℕ),\n  ((A ^ k).transpose - 1).det = (A ^ k - 1).det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.ergodic_of_integral_indicator",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      Ergodic (CarmenCore.V25.torusMap A) (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.ergodic_of_integral_indicator._simp_1_1",
+  "type": "∀ {α : Type u} (s : Set α) (x : α), (x ∈ sᶜ) = (x ∉ s)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.ergodic_of_integral_indicator._simp_1_2",
+  "type": "∀ {a : Prop}, (¬¬a) = a"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.eventually_integral_mFourier_mul",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      ∀ (a b : n → ℤ),\n        ∀ᶠ (k : ℕ) in Filter.atTop,\n          ∫ (x : UnitAddTorus n),\n              (UnitAddTorus.mFourier a) ((CarmenCore.V25.torusMap A)^[k] x) *\n                (UnitAddTorus.mFourier b) x ∂CarmenCore.V25.torusHaar n =\n            (∫ (x : UnitAddTorus n), (UnitAddTorus.mFourier a) x ∂CarmenCore.V25.torusHaar n) *\n              ∫ (x : UnitAddTorus n), (UnitAddTorus.mFourier b) x ∂CarmenCore.V25.torusHaar n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.eventually_transpose_pow_mulVec_ne",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      ∀ (a b : n → ℤ), a ≠ 0 → ∀ᶠ (k : ℕ) in Filter.atTop, (A ^ k).transpose.mulVec a ≠ b"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.eventually_transpose_pow_mulVec_ne._proof_1_1",
+  "type": "∀ {k : ℕ} {l : ℕ} (d : ℕ), ¬k + d + 1 = k + (d + 1) → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.eventually_transpose_pow_mulVec_ne._proof_1_2",
+  "type": "∀ {k l : ℕ}, k < l → ∀ (d : ℕ), l = k + d + 1 → ¬1 ≤ d + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.exists_trigPoly_approx",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))) {ε : ℝ},\n  0 < ε → ∃ p ∈ CarmenCore.V25.trigPoly n, ‖(ContinuousMap.toLp 2 (CarmenCore.V25.torusHaar n) ℂ) p - u‖ < ε"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.four_errors_le",
+  "type": "∀ {a b δ ε : ℝ},\n  0 ≤ δ → 0 ≤ a → 0 ≤ b → δ ≤ 1 → 4 * δ * (a + b + 1) ≤ ε → δ * b + (a + δ) * δ + (δ * (b + δ) + a * δ) ≤ ε"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_factor",
+  "type": "∀ (k : ℕ),\n  (↑(Nat.fib k) - 1) ^ 2 + (↑(Nat.fib k) - 1) * ↑(Nat.fib (k + 1)) - ↑(Nat.fib (k + 1)) ^ 2 =\n    1 + (-1) ^ (k + 1) - ↑(CarmenCore.V25.lucas (k + 1))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add",
+  "type": "∀ (F d : ℝ), F ≠ 0 → (F • CarmenCore.V25.goldBH.map ⇑(algebraMap ℤ ℝ) + d • 1).det = (d ^ 2 + d * F - F ^ 2) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.goldBH_det_smul_add._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_ergodic",
+  "type": "Ergodic (CarmenCore.V25.torusMap CarmenCore.V25.goldBH) (CarmenCore.V25.torusHaar (Fin 4))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_hyp",
+  "type": "∀ (k : ℕ), 1 ≤ k → ((CarmenCore.V25.goldBH ^ k).transpose - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_hyp._proof_1_1",
+  "type": "∀ (k : ℕ), 1 ≤ k → ¬k = k - 1 + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_mixing",
+  "type": "∀ (g h : UnitAddTorus (Fin 4) → ℂ),\n  Continuous g →\n    Continuous h →\n      Filter.Tendsto\n        (fun k =>\n          ∫ (x : UnitAddTorus (Fin 4)),\n            g ((CarmenCore.V25.torusMap CarmenCore.V25.goldBH)^[k] x) * h x ∂CarmenCore.V25.torusHaar (Fin 4))\n        Filter.atTop\n        (nhds\n          ((∫ (x : UnitAddTorus (Fin 4)), g x ∂CarmenCore.V25.torusHaar (Fin 4)) *\n            ∫ (x : UnitAddTorus (Fin 4)), h x ∂CarmenCore.V25.torusHaar (Fin 4)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_pow_sub_one_det_ne_zero",
+  "type": "∀ (k : ℕ), (CarmenCore.V25.goldBH ^ (k + 1) - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_pow_sub_one_det_ne_zero._proof_1_1",
+  "type": "∀ k > 0, ¬2 ≤ k + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_pow_sub_one_real",
+  "type": "∀ (k : ℕ),\n  (CarmenCore.V25.goldBH ^ (k + 1) - 1).map ⇑(algebraMap ℤ ℝ) =\n    ↑(Nat.fib (k + 1)) • CarmenCore.V25.goldBH.map ⇑(algebraMap ℤ ℝ) + (↑(Nat.fib k) - 1) • 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_sq_ergodic",
+  "type": "Ergodic (CarmenCore.V25.torusMap (CarmenCore.V25.goldBH * CarmenCore.V25.goldBH)) (CarmenCore.V25.torusHaar (Fin 4))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_sq_hyp",
+  "type": "∀ (k : ℕ), 1 ≤ k → (((CarmenCore.V25.goldBH * CarmenCore.V25.goldBH) ^ k).transpose - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_sq_hyp._proof_1_1",
+  "type": "∀ (k : ℕ), 1 ≤ k → ¬2 * k = 2 * k - 1 + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_sq_mixing",
+  "type": "∀ (g h : UnitAddTorus (Fin 4) → ℂ),\n  Continuous g →\n    Continuous h →\n      Filter.Tendsto\n        (fun k =>\n          ∫ (x : UnitAddTorus (Fin 4)),\n            g ((CarmenCore.V25.torusMap (CarmenCore.V25.goldBH * CarmenCore.V25.goldBH))^[k] x) *\n              h x ∂CarmenCore.V25.torusHaar (Fin 4))\n        Filter.atTop\n        (nhds\n          ((∫ (x : UnitAddTorus (Fin 4)), g x ∂CarmenCore.V25.torusHaar (Fin 4)) *\n            ∫ (x : UnitAddTorus (Fin 4)), h x ∂CarmenCore.V25.torusHaar (Fin 4)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.goldBH_sq_pow",
+  "type": "∀ (k : ℕ), (CarmenCore.V25.goldBH * CarmenCore.V25.goldBH) ^ k = CarmenCore.V25.goldBH ^ (2 * k)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.hyp_of_det",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  (∀ (k : ℕ), 1 ≤ k → (A ^ k - 1).det ≠ 0) → ∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.indicator_const_preimage",
+  "type": "∀ {α : Type u_1} {M : Type u_2} [inst : Zero M] (s : Set α) (f : α → α) (c : M) (x : α),\n  s.indicator (fun x => c) (f x) = (f ⁻¹' s).indicator (fun x => c) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.instFactLtRealOfNat_catMapErgodicity",
+  "type": "Fact (0 < 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.int_cast_real",
+  "type": "∀ (m : ℤ), (algebraMap ℤ ℝ) m = ↑m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integrableLp",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  MeasureTheory.Integrable (↑↑u) (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integrable_mul_continuous",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] {f g : UnitAddTorus n → ℂ},\n  Continuous f → Continuous g → MeasureTheory.Integrable (fun x => f x * g x) (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integralMul._proof_1",
+  "type": "IsTopologicalAddGroup ℂ"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.integralMul._proof_2",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integralMul.eq_1",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  CarmenCore.V25.integralMul u v = MeasureTheory.L1.integral (ContinuousLinearMap.holder 1 CarmenCore.V25.cmulMap v u)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integralMul_add_left",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u u' v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  CarmenCore.V25.integralMul (u + u') v = CarmenCore.V25.integralMul u v + CarmenCore.V25.integralMul u' v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integralMul_add_right",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u v v' : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  CarmenCore.V25.integralMul u (v + v') = CarmenCore.V25.integralMul u v + CarmenCore.V25.integralMul u v'"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integralMul_apply",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  CarmenCore.V25.integralMul u v = ∫ (x : UnitAddTorus n), ↑↑u x * ↑↑v x ∂CarmenCore.V25.torusHaar n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integralMul_one",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  CarmenCore.V25.integralMul u CarmenCore.V25.oneLp = ∫ (x : UnitAddTorus n), ↑↑u x ∂CarmenCore.V25.torusHaar n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_comp_mul",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (k : ℕ)\n  (g : C(UnitAddTorus n, ℂ)) (v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  ∫ (x : UnitAddTorus n), g ((CarmenCore.V25.torusMap A)^[k] x) * ↑↑v x ∂CarmenCore.V25.torusHaar n =\n    CarmenCore.V25.integralMul\n      ((CarmenCore.V25.compOp A hA k) ((ContinuousMap.toLp 2 (CarmenCore.V25.torusHaar n) ℂ) g)) v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_comp_mul_cont",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (hA : IsUnit A.det) (k : ℕ)\n  (p q : C(UnitAddTorus n, ℂ)),\n  ∫ (x : UnitAddTorus n), p ((CarmenCore.V25.torusMap A)^[k] x) * q x ∂CarmenCore.V25.torusHaar n =\n    CarmenCore.V25.integralMul\n      ((CarmenCore.V25.compOp A hA k) ((ContinuousMap.toLp 2 (CarmenCore.V25.torusHaar n) ℂ) p))\n      ((ContinuousMap.toLp 2 (CarmenCore.V25.torusHaar n) ℂ) q)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_comp_mul_indicator",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    ∀ {s : Set (UnitAddTorus n)},\n      CarmenCore.V25.torusMap A ⁻¹' s = s →\n        ∀ (p : C(UnitAddTorus n, ℂ)) (k : ℕ),\n          ∫ (x : UnitAddTorus n),\n              p ((CarmenCore.V25.torusMap A)^[k] x) * s.indicator (fun x => 1) x ∂CarmenCore.V25.torusHaar n =\n            ∫ (x : UnitAddTorus n), p x * s.indicator (fun x => 1) x ∂CarmenCore.V25.torusHaar n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_cont_indicator",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      ∀ {s : Set (UnitAddTorus n)},\n        MeasurableSet s →\n          CarmenCore.V25.torusMap A ⁻¹' s = s →\n            ∀ (p : C(UnitAddTorus n, ℂ)),\n              ∫ (x : UnitAddTorus n), p x * s.indicator (fun x => 1) x ∂CarmenCore.V25.torusHaar n =\n                (∫ (x : UnitAddTorus n), p x ∂CarmenCore.V25.torusHaar n) * ↑((CarmenCore.V25.torusHaar n) s).toReal"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_fourier_ne_zero'",
+  "type": "∀ {m : ℤ}, m ≠ 0 → ∫ (x : UnitAddCircle), (fourier m) x ∂AddCircle.haarAddCircle = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_mFourier",
+  "type": "∀ (n : Type u_1) [inst : Fintype n] (k : n → ℤ),\n  ∫ (x : UnitAddTorus n), (UnitAddTorus.mFourier k) x ∂CarmenCore.V25.torusHaar n = if k = 0 then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_mFourier_mul",
+  "type": "∀ (n : Type u_1) [inst : Fintype n] (a b : n → ℤ),\n  ∫ (x : UnitAddTorus n), (UnitAddTorus.mFourier a) x * (UnitAddTorus.mFourier b) x ∂CarmenCore.V25.torusHaar n =\n    if a + b = 0 then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_prod_torusHaar",
+  "type": "∀ (n : Type u_1) [inst : Fintype n] (f : n → UnitAddCircle → ℂ),\n  ∫ (x : UnitAddTorus n), ∏ i, f i (x i) ∂CarmenCore.V25.torusHaar n =\n    ∏ i, ∫ (x : AddCircle 1), f i x ∂AddCircle.haarAddCircle"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_subLp",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  ∫ (x : UnitAddTorus n), ↑↑(u - v) x ∂CarmenCore.V25.torusHaar n =\n    ∫ (x : UnitAddTorus n), ↑↑u x ∂CarmenCore.V25.torusHaar n -\n      ∫ (x : UnitAddTorus n), ↑↑v x ∂CarmenCore.V25.torusHaar n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.integral_toLp",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (p : C(UnitAddTorus n, ℂ)),\n  ∫ (x : UnitAddTorus n), ↑↑((ContinuousMap.toLp 2 (CarmenCore.V25.torusHaar n) ℂ) p) x ∂CarmenCore.V25.torusHaar n =\n    ∫ (x : UnitAddTorus n), p x ∂CarmenCore.V25.torusHaar n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.isUnit_catM4_det",
+  "type": "IsUnit CarmenCore.V25.catM4.det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.isUnit_catM_det",
+  "type": "IsUnit CarmenCore.V25.catM.det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.isUnit_goldBH_det",
+  "type": "IsUnit CarmenCore.V25.goldBH.det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.isUnit_goldBH_sq_det",
+  "type": "IsUnit (CarmenCore.V25.goldBH * CarmenCore.V25.goldBH).det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.mFourier_torusMap_iterate",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ) (k : ℕ) (c : n → ℤ)\n  (x : UnitAddTorus n),\n  (UnitAddTorus.mFourier c) ((CarmenCore.V25.torusMap A)^[k] x) = (UnitAddTorus.mFourier ((A ^ k).transpose.mulVec c)) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.mixing_trigPoly",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      ∀ {p q : C(UnitAddTorus n, ℂ)},\n        p ∈ CarmenCore.V25.trigPoly n →\n          q ∈ CarmenCore.V25.trigPoly n →\n            ∃ K,\n              ∀ k ≥ K,\n                ∫ (x : UnitAddTorus n), p ((CarmenCore.V25.torusMap A)^[k] x) * q x ∂CarmenCore.V25.torusHaar n =\n                  (∫ (x : UnitAddTorus n), p x ∂CarmenCore.V25.torusHaar n) *\n                    ∫ (x : UnitAddTorus n), q x ∂CarmenCore.V25.torusHaar n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.norm_integralMul_le",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  ‖CarmenCore.V25.integralMul u v‖ ≤ ‖u‖ * ‖v‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.norm_integralMul_sub_le",
+  "type": "∀ {n : Type u_1} [inst : Fintype n]\n  {C : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n)) →+ ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))},\n  (∀ (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))), ‖C u‖ = ‖u‖) →\n    ∀ (Q v P R : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n      ‖CarmenCore.V25.integralMul (C Q) v - CarmenCore.V25.integralMul (C P) R‖ ≤ ‖Q - P‖ * ‖v‖ + ‖P‖ * ‖v - R‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.norm_integral_le",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  ‖∫ (x : UnitAddTorus n), ↑↑u x ∂CarmenCore.V25.torusHaar n‖ ≤ ‖u‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.norm_integral_sub_le",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (u v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  ‖∫ (x : UnitAddTorus n), ↑↑u x ∂CarmenCore.V25.torusHaar n -\n        ∫ (x : UnitAddTorus n), ↑↑v x ∂CarmenCore.V25.torusHaar n‖ ≤\n    ‖u - v‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.norm_meanProduct_sub_le",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (Q v P R : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n  ‖(∫ (x : UnitAddTorus n), ↑↑P x ∂CarmenCore.V25.torusHaar n) *\n          ∫ (x : UnitAddTorus n), ↑↑R x ∂CarmenCore.V25.torusHaar n -\n        (∫ (x : UnitAddTorus n), ↑↑Q x ∂CarmenCore.V25.torusHaar n) *\n          ∫ (x : UnitAddTorus n), ↑↑v x ∂CarmenCore.V25.torusHaar n‖ ≤\n    ‖P - Q‖ * ‖R‖ + ‖Q‖ * ‖R - v‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.norm_oneLp_le",
+  "type": "∀ {n : Type u_1} [inst : Fintype n], ‖CarmenCore.V25.oneLp‖ ≤ 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.oneLp._proof_1",
+  "type": "ContinuousAdd ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.oneLp._proof_2",
+  "type": "∀ {n : Type u_1} [inst : Fintype n],\n  AddSubmonoidClass (AddSubgroup (UnitAddTorus n →ₘ[CarmenCore.V25.torusHaar n] ℂ))\n    (UnitAddTorus n →ₘ[CarmenCore.V25.torusHaar n] ℂ)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.oneLp._proof_3",
+  "type": "∀ {n : Type u_1} [inst : Fintype n], MeasureTheory.IsFiniteMeasure (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.oneLp.eq_1",
+  "type": "∀ {n : Type u_1} [inst : Fintype n], CarmenCore.V25.oneLp = (MeasureTheory.Lp.const 2 (CarmenCore.V25.torusHaar n)) 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.oneLp_coeFn",
+  "type": "∀ {n : Type u_1} [inst : Fintype n], ∀ᵐ (x : UnitAddTorus n) ∂CarmenCore.V25.torusHaar n, ↑↑CarmenCore.V25.oneLp x = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.pow_conj",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {U V M N : Matrix n n ℤ},\n  U * V = 1 → V * U = 1 → M = U * N * V → ∀ (k : ℕ), M ^ k = U * N ^ k * V"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.tendsto_integralMul_of_dense",
+  "type": "∀ {n : Type u_2} [inst : Fintype n]\n  {𝒞 :\n    ℕ → ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n)) →+ ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))},\n  (∀ (k : ℕ) (u : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))), ‖(𝒞 k) u‖ = ‖u‖) →\n    ∀ (Q v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n)))\n      (D : Set ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n      (∀ (w : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))) {ε : ℝ}, 0 < ε → ∃ p ∈ D, ‖p - w‖ < ε) →\n        (∀ p ∈ D,\n            ∀ r ∈ D,\n              ∃ K,\n                ∀ k ≥ K,\n                  CarmenCore.V25.integralMul ((𝒞 k) p) r =\n                    (∫ (x : UnitAddTorus n), ↑↑p x ∂CarmenCore.V25.torusHaar n) *\n                      ∫ (x : UnitAddTorus n), ↑↑r x ∂CarmenCore.V25.torusHaar n) →\n          Filter.Tendsto (fun k => CarmenCore.V25.integralMul ((𝒞 k) Q) v) Filter.atTop\n            (nhds\n              ((∫ (x : UnitAddTorus n), ↑↑Q x ∂CarmenCore.V25.torusHaar n) *\n                ∫ (x : UnitAddTorus n), ↑↑v x ∂CarmenCore.V25.torusHaar n))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.tendsto_integral_comp_mul",
+  "type": "∀ {n : Type u_2} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      ∀ (G : C(UnitAddTorus n, ℂ)) (v : ↥(MeasureTheory.Lp ℂ 2 (CarmenCore.V25.torusHaar n))),\n        Filter.Tendsto\n          (fun k => ∫ (x : UnitAddTorus n), G ((CarmenCore.V25.torusMap A)^[k] x) * ↑↑v x ∂CarmenCore.V25.torusHaar n)\n          Filter.atTop\n          (nhds\n            ((∫ (x : UnitAddTorus n), G x ∂CarmenCore.V25.torusHaar n) *\n              ∫ (x : UnitAddTorus n), ↑↑v x ∂CarmenCore.V25.torusHaar n))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "CarmenCore.V25.tendsto_integral_comp_mul._simp_1_2",
+  "type": "∀ {α : Type u} {β : Type v} (f : α → β) (s : Set α) (y : β), (y ∈ f '' s) = ∃ x ∈ s, f x = y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.tendsto_integral_mFourier_mul",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      ∀ (a b : n → ℤ),\n        Filter.Tendsto\n          (fun k =>\n            ∫ (x : UnitAddTorus n),\n              (UnitAddTorus.mFourier a) ((CarmenCore.V25.torusMap A)^[k] x) *\n                (UnitAddTorus.mFourier b) x ∂CarmenCore.V25.torusHaar n)\n          Filter.atTop\n          (nhds\n            ((∫ (x : UnitAddTorus n), (UnitAddTorus.mFourier a) x ∂CarmenCore.V25.torusHaar n) *\n              ∫ (x : UnitAddTorus n), (UnitAddTorus.mFourier b) x ∂CarmenCore.V25.torusHaar n))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.torusHaar.eq_1",
+  "type": "∀ (n : Type u_1) [inst : Fintype n],\n  CarmenCore.V25.torusHaar n = MeasureTheory.Measure.pi fun x => AddCircle.haarAddCircle"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.torusHaar_probability",
+  "type": "∀ (n : Type u_1) [inst : Fintype n], MeasureTheory.IsProbabilityMeasure (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.torusMap_ergodic",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      Ergodic (CarmenCore.V25.torusMap A) (CarmenCore.V25.torusHaar n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.torusMap_mixing",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A : Matrix n n ℤ),\n  IsUnit A.det →\n    (∀ (k : ℕ), 1 ≤ k → ((A ^ k).transpose - 1).det ≠ 0) →\n      ∀ (g h' : UnitAddTorus n → ℂ),\n        Continuous g →\n          Continuous h' →\n            Filter.Tendsto\n              (fun k =>\n                ∫ (x : UnitAddTorus n), g ((CarmenCore.V25.torusMap A)^[k] x) * h' x ∂CarmenCore.V25.torusHaar n)\n              Filter.atTop\n              (nhds\n                ((∫ (x : UnitAddTorus n), g x ∂CarmenCore.V25.torusHaar n) *\n                  ∫ (x : UnitAddTorus n), h' x ∂CarmenCore.V25.torusHaar n))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPoly._proof_1",
+  "type": "ContinuousAdd ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPoly._proof_2",
+  "type": "ContinuousConstSMul ℂ ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPolyLp._proof_1",
+  "type": "ContinuousConstSMul ℂ ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPolyLp._proof_2",
+  "type": "∀ (n : Type u_1) [Fintype n], BorelSpace (n → UnitAddCircle)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPolyLp._proof_3",
+  "type": "∀ (n : Type u_1), SecondCountableTopologyEither (UnitAddTorus n) ℂ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPolyLp._proof_4",
+  "type": "∀ (n : Type u_1), CompactSpace (n → UnitAddCircle)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPolyLp.eq_1",
+  "type": "∀ (n : Type u_2) [inst : Fintype n],\n  CarmenCore.V25.trigPolyLp n =\n    (fun p => (ContinuousMap.toLp 2 (CarmenCore.V25.torusHaar n) ℂ) p) '' {p | p ∈ CarmenCore.V25.trigPoly n}"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.trigPoly_eq_sum",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] {p : C(UnitAddTorus n, ℂ)},\n  p ∈ CarmenCore.V25.trigPoly n → ∃ c, ∑ i ∈ c.support, c i • UnitAddTorus.mFourier i = p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "instFactLeENNRealOfNat_catMapErgodicity",
+  "type": "Fact (1 ≤ 2)"
+ }
+]

@@ -1,0 +1,126 @@
+[
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "VolterraSourceControl.gaussian._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.gaussian_reflect",
+  "type": "∀ (a x : ℝ), VolterraSourceControl.gaussian a (-x) = VolterraSourceControl.gaussian (-a) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.off_axis_zero",
+  "type": "∃ z, 0 < z.im ∧ z.im < 1 / 2 ∧ VolterraSourceControl.transform z = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.off_axis_zero_at",
+  "type": "VolterraSourceControl.transform (↑Real.pi + Complex.I / 4) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.source.eq_1",
+  "type": "∀ (x : ℝ),\n  VolterraSourceControl.source x =\n    VolterraSourceControl.weight * VolterraSourceControl.gaussian 0 x +\n      (VolterraSourceControl.gaussian 1 x + VolterraSourceControl.gaussian (-1) x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.source_even",
+  "type": "∀ (x : ℝ), VolterraSourceControl.source (-x) = VolterraSourceControl.source x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.source_positive",
+  "type": "∀ (x : ℝ), 0 < VolterraSourceControl.source x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.term.eq_1",
+  "type": "∀ (z : ℂ) (a x : ℝ),\n  VolterraSourceControl.term z a x = Complex.exp (Complex.I * z * ↑x) * ↑(VolterraSourceControl.gaussian a x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.transform_formula",
+  "type": "∀ (z : ℂ),\n  VolterraSourceControl.transform z =\n    (↑Real.pi / (1 / 4)) ^ (1 / 2) * Complex.exp (-z ^ 2) *\n      (↑VolterraSourceControl.weight + Complex.exp (Complex.I * z) + Complex.exp (-(Complex.I * z)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "VolterraSourceControl.weighted_integrable",
+  "type": "∀ (z : ℂ),\n  MeasureTheory.Integrable (fun x => Complex.exp (Complex.I * z * ↑x) * ↑(VolterraSourceControl.source x))\n    MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.VolterraSourceControl.0.VolterraSourceControl.split_integrand",
+  "type": "∀ (z : ℂ) (x : ℝ),\n  Complex.exp (Complex.I * z * ↑x) * ↑(VolterraSourceControl.source x) =\n    ↑VolterraSourceControl.weight * VolterraSourceControl.term z 0 x +\n      (VolterraSourceControl.term z 1 x + VolterraSourceControl.term z (-1) x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.VolterraSourceControl.0.VolterraSourceControl.term_integrable",
+  "type": "∀ (z : ℂ) (a : ℝ), MeasureTheory.Integrable (VolterraSourceControl.term z a) MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.VolterraSourceControl.0.VolterraSourceControl.term_integral",
+  "type": "∀ (z : ℂ) (a : ℝ),\n  ∫ (x : ℝ), VolterraSourceControl.term z a x =\n    (↑Real.pi / (1 / 4)) ^ (1 / 2) * Complex.exp (-z ^ 2) * Complex.exp (Complex.I * z * ↑a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.VolterraSourceControl.0.VolterraSourceControl.term_quadratic",
+  "type": "∀ (z : ℂ) (a x : ℝ),\n  VolterraSourceControl.term z a x = Complex.exp (-1 / 4 * ↑x ^ 2 + (↑a / 2 + Complex.I * z) * ↑x - ↑a ^ 2 / 4)"
+ }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "JumpPrimes.arch._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpPrimes.arch.eq_1",
+  "type": "∀ (s : ℂ), JumpPrimes.arch s = s * (s - 1) / 4 * s.Gammaℝ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpPrimes.normalization",
+  "type": "∀ {s : ℂ}, 1 < s.re → JumpPrimes.uncomplete s = riemannZeta s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpPrimes.prime_identity",
+  "type": "∀ {s : ℂ},\n  1 < s.re →\n    LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) s = -deriv JumpPrimes.uncomplete s / JumpPrimes.uncomplete s"
+ }
+]

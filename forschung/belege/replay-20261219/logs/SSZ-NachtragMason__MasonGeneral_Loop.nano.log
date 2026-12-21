@@ -1,0 +1,145 @@
+theorem Equiv.ofBijective.eq_1.{u v} :
+  forall {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f),
+  Eq (Equiv.ofBijective f _) (Equiv.mk f (Function.surjInv _) _ _) :=
+  _
+
+theorem Mason.cast_negOneUnit_pow.{u_1} :
+  forall {R : Type u_1} [inst._@.MasonGeneral.Loop.484121741._hygCtx._hyg.6 : CommRing R] (j : Nat),
+  Eq (Int.cast (Units.val (HPow.hPow (Neg.neg (OfNat.ofNat 1)) j))) (HPow.hPow (Neg.neg (OfNat.ofNat 1)) j) :=
+  _
+
+theorem Mason.det_one_sub_eq_loop_sum.{u_1} :
+  forall {n : Nat} {R : Type u_1} [inst._@.MasonGeneral.Loop.2823745083._hygCtx._hyg.6 : CommRing R]
+    (A : Matrix (Fin n) (Fin n) R),
+  Eq (Matrix.det (HSub.hSub (OfNat.ofNat 1) A))
+    (Finset.sum Finset.univ (fun (l : Mason.LoopIdx n) => HMul.hMul (Mason.loopSign l) (Mason.loopWeight A l))) :=
+  _
+
+theorem Mason.det_one_sub_eq_loop_sum._proof_1_1 :
+  forall {n : Nat} (σ : Equiv.Perm (Fin n)) (T : Finset (Fin n)),
+  Not
+      (Eq
+        (HAdd.hAdd (HAdd.hAdd (Finset.card (Equiv.Perm.support σ)) (Multiset.card (Equiv.Perm.cycleType σ)))
+          (HAdd.hAdd (Finset.card T) (Finset.card (Equiv.Perm.support σ))))
+        (HAdd.hAdd (HAdd.hAdd (Finset.card T) (Multiset.card (Equiv.Perm.cycleType σ)))
+          (HAdd.hAdd (Finset.card (Equiv.Perm.support σ)) (Finset.card (Equiv.Perm.support σ))))) →
+  False :=
+  _
+
+theorem Mason.det_one_sub_eq_loop_sum._proof_1_2 :
+  forall {n : Nat} (σ : Equiv.Perm (Fin n)),
+  Not
+      (Eq (HAdd.hAdd (Finset.card (Equiv.Perm.support σ)) (Finset.card (Equiv.Perm.support σ)))
+        (HMul.hMul (OfNat.ofNat 2) (Finset.card (Equiv.Perm.support σ)))) →
+  False :=
+  _
+
+theorem Mason.det_one_sub_eq_sum_marked.{u_1} :
+  forall {n : Nat} {R : Type u_1} [inst._@.MasonGeneral.Loop.3157300776._hygCtx._hyg.6 : CommRing R]
+    (A : Matrix (Fin n) (Fin n) R),
+  Eq (Matrix.det (HSub.hSub (OfNat.ofNat 1) A))
+    (Finset.sum Finset.univ
+      (fun (mp : Mason.Marked n) =>
+      HMul.hMul
+        (HMul.hMul
+          (HMul.hMul (Int.cast (Units.val (DFunLike.coe Equiv.Perm.sign (Prod.fst (Subtype.val mp)))))
+            (HPow.hPow (Neg.neg (OfNat.ofNat 1))
+              (HAdd.hAdd (Finset.card (Prod.snd (Subtype.val mp)))
+                (Finset.card (Equiv.Perm.support (Prod.fst (Subtype.val mp)))))))
+          (Finset.prod (Prod.snd (Subtype.val mp)) (fun (i : Fin n) => A i i)))
+        (Finset.prod Finset.univ
+          (fun (x : Subtype (fun (x : Fin n) => Membership.mem (Equiv.Perm.support (Prod.fst (Subtype.val mp))) x)) =>
+          A (DFunLike.coe (Prod.fst (Subtype.val mp)) (Subtype.val x)) (Subtype.val x))))) :=
+  _
+
+theorem Mason.det_one_sub_eq_sum_marked._simp_1_1.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Data.Finset.Lattice.Basic.1269343163._hygCtx._hyg.3 : DecidableEq α]
+    {s t : Finset α} {a : α},
+  Eq (Membership.mem (Union.union s t) a) (Or (Membership.mem s a) (Membership.mem t a)) :=
+  _
+
+theorem Mason.det_one_sub_eq_sum_marked._simp_1_2.{u_1} :
+  forall {α : Type u_1} {s : Finset α}
+    [inst._@.Mathlib.Data.Finset.BooleanAlgebra.4044437257._hygCtx._hyg.8 : Fintype α]
+    [inst._@.Mathlib.Data.Finset.BooleanAlgebra.4044437257._hygCtx._hyg.11 : DecidableEq α] {a : α},
+  Eq (Membership.mem (Compl.compl s) a) (Not (Membership.mem s a)) :=
+  _
+
+theorem Mason.det_one_sub_eq_sum_marked._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Data.Fintype.Defs.2807319826._hygCtx._hyg.4 : Fintype α] (x : α),
+  Eq (Membership.mem Finset.univ x) True :=
+  _
+
+theorem Mason.loopSign.eq_1.{u_1} :
+  forall {n : Nat} {R : Type u_1} [inst._@.MasonGeneral.Loop.1386269748._hygCtx._hyg.6 : CommRing R]
+    (l : Mason.LoopIdx n),
+  Eq (Mason.loopSign l)
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1))
+      (HAdd.hAdd (Finset.card (Prod.fst (Subtype.val l)))
+        (Multiset.card (Equiv.Perm.cycleType (Prod.snd (Subtype.val l)))))) :=
+  _
+
+theorem Mason.loopWeight.eq_1.{u_1} :
+  forall {n : Nat} {R : Type u_1} [inst._@.MasonGeneral.Loop.3926771405._hygCtx._hyg.6 : CommRing R]
+    (A : Matrix (Fin n) (Fin n) R) (l : Mason.LoopIdx n),
+  Eq (Mason.loopWeight A l)
+    (HMul.hMul (Finset.prod (Prod.fst (Subtype.val l)) (fun (i : Fin n) => A i i))
+      (Finset.prod Finset.univ
+        (fun (x : Subtype (fun (x : Fin n) => Membership.mem (Equiv.Perm.support (Prod.snd (Subtype.val l))) x)) =>
+        A (DFunLike.coe (Prod.snd (Subtype.val l)) (Subtype.val x)) (Subtype.val x)))) :=
+  _
+
+theorem Mason.mason_two_loop_sum.{u_1} :
+  forall {R : Type u_1} [inst._@.MasonGeneral.Loop.1592237139._hygCtx._hyg.6 : CommRing R] (a b c d : R),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (l : Mason.LoopIdx (OfNat.ofNat 2)) =>
+      HMul.hMul (Mason.loopSign l)
+        (Mason.loopWeight
+          (DFunLike.coe Matrix.of
+            (DFunLike.coe Matrix.of
+              (Matrix.vecCons (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty))
+                (Matrix.vecCons (Matrix.vecCons c (Matrix.vecCons d Matrix.vecEmpty)) Matrix.vecEmpty)))) l)))
+    (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) (HAdd.hAdd (HAdd.hAdd a d) (HMul.hMul b c))) (HMul.hMul a d)) :=
+  _
+
+theorem Mason.prod_one_sub_eq_sum_powerset.{u_1 u_2} :
+  forall {R : Type u_1} [inst._@.MasonGeneral.Loop.1397440805._hygCtx._hyg.6 : CommRing R] {ι : Type u_2}
+    [inst._@.MasonGeneral.Loop.1397440805._hygCtx._hyg.10 : DecidableEq ι] (f : ι → R) (s : Finset ι),
+  Eq (Finset.prod s (fun (i : ι) => HSub.hSub (OfNat.ofNat 1) (f i)))
+    (Finset.sum (Finset.powerset s)
+      (fun (t : Finset ι) =>
+      HMul.hMul (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (Finset.card t)) (Finset.prod t (fun (a : ι) => f a)))) :=
+  _
+
+theorem Mason.sign_eq_neg_one_pow_add.{u_2} :
+  forall {α : Type u_2} [inst._@.MasonGeneral.Loop.1985600593._hygCtx._hyg.10 : Fintype α]
+    [inst._@.MasonGeneral.Loop.1985600593._hygCtx._hyg.13 : DecidableEq α] (σ : Equiv.Perm α),
+  Eq (DFunLike.coe Equiv.Perm.sign σ)
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1))
+      (HAdd.hAdd (Finset.card (Equiv.Perm.support σ)) (Multiset.card (Equiv.Perm.cycleType σ)))) :=
+  _
+
+theorem Mason.toLoops._proof_1 :
+  forall {n : Nat} (mp : Mason.Marked n),
+  Disjoint (Prod.fst (Prod.mk (Prod.snd (Subtype.val mp)) (Prod.fst (Subtype.val mp))))
+    (Equiv.Perm.support (Prod.snd (Prod.mk (Prod.snd (Subtype.val mp)) (Prod.fst (Subtype.val mp))))) :=
+  _
+
+theorem Mason.toLoops.eq_1 :
+  forall {n : Nat} (mp : Mason.Marked n),
+  Eq (Mason.toLoops mp) (Subtype.mk (Prod.mk (Prod.snd (Subtype.val mp)) (Prod.fst (Subtype.val mp))) _) :=
+  _
+
+theorem Mason.toLoops_bijective : forall {n : Nat}, Function.Bijective Mason.toLoops := _
+
+theorem Mason.toLoops_injective : forall {n : Nat}, Function.Injective Mason.toLoops := _
+
+theorem Mason.toLoops_surjective : forall {n : Nat}, Function.Surjective Mason.toLoops := _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

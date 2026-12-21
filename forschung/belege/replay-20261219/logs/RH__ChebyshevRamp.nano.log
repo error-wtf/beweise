@@ -1,0 +1,100 @@
+theorem RH.ChebyshevRamp.A_ramp_eq_integral_psi :
+  forall {X : Real},
+  LE.le (OfNat.ofNat 1) X → Eq (RH.ChebyshevRamp.A_ramp X)
+    (intervalIntegral (fun (t : Real) => HDiv.hDiv (RH.ChebyshevRamp.psi_nat t) (HPow.hPow t (OfNat.ofNat 2)))
+      (OfNat.ofNat 1) X MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem RH.ChebyshevRamp.A_ramp_eq_integral_psi._simp_1_1.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.ChebyshevRamp.A_ramp_eq_integral_psi._simp_1_2.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_A_ramp_of_not_nat :
+  forall {X : Real},
+  LT.lt (OfNat.ofNat 1) X → (forall (n : Nat), Ne X (Nat.cast n)) → HasDerivAt RH.ChebyshevRamp.A_ramp
+    (HDiv.hDiv (RH.ChebyshevRamp.psi_nat X) (HPow.hPow X (OfNat.ofNat 2))) X :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat (c₀ : Real) :
+  forall {X : Real},
+  LT.lt (OfNat.ofNat 1) X → (forall (n : Nat), Ne X (Nat.cast n)) → HasDerivAt (RH.ChebyshevRamp.R_cheb c₀)
+    (HDiv.hDiv (HSub.hSub (RH.ChebyshevRamp.psi_nat X) X) (HPow.hPow X (OfNat.ofNat 2))) X :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.ChebyshevRamp.hasDerivAt_R_cheb_of_not_nat._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.ChebyshevRamp.0.RH.ChebyshevRamp.integral_inv_sq_eq (a b : Real) (ha : LT.lt (OfNat.ofNat 0) a)
+  (hab : LE.le a b) :
+  Eq (intervalIntegral (fun (t : Real) => Inv.inv (HPow.hPow t (OfNat.ofNat 2))) a b MeasureTheory.MeasureSpace.volume)
+    (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) a) (HDiv.hDiv (OfNat.ofNat 1) b)) :=
+  _
+
+theorem _private.ChebyshevRamp.0.RH.ChebyshevRamp.intervalIntegrable_indicator_inv_sq (n : Nat)
+  (_hn : LE.le (OfNat.ofNat 1) n) :
+  forall {X : Real},
+  LE.le (OfNat.ofNat 1) X → IntervalIntegrable
+    (fun (t : Real) =>
+    Set.indicator (Set.Ici (Nat.cast n))
+      (fun (s : Real) => HDiv.hDiv (DFunLike.coe ArithmeticFunction.vonMangoldt n) (HPow.hPow s (OfNat.ofNat 2))) t)
+    MeasureTheory.MeasureSpace.volume (OfNat.ofNat 1) X :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

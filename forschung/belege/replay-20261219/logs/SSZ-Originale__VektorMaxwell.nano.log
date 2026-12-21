@@ -1,0 +1,321 @@
+theorem SSZ.D064.C1.smul :
+  forall {F : SSZ.D064.Field}, SSZ.D064.C1 F → (forall (c : Real), SSZ.D064.C1 (HSMul.hSMul c F)) :=
+  _
+
+theorem SSZ.D064.C2._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D064.C2.toC1 : forall {F : SSZ.D064.Field}, SSZ.D064.C2 F → SSZ.D064.C1 F := _
+
+theorem SSZ.D064.P.eq_1 (i : Fin (OfNat.ofNat 4)) (f : SSZ.D064.Scalar) (x : SSZ.D064.Point) :
+  Eq (SSZ.D064.P i f x) (DFunLike.coe (fderiv Real f x) (Pi.single i (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZ.D064.P_add (i : Fin (OfNat.ofNat 4)) :
+  forall {f g : SSZ.D064.Scalar},
+  Differentiable Real f → Differentiable Real g → Eq (SSZ.D064.P i (HAdd.hAdd f g))
+    (HAdd.hAdd (SSZ.D064.P i f) (SSZ.D064.P i g)) :=
+  _
+
+theorem SSZ.D064.P_comm (i j : Fin (OfNat.ofNat 4)) :
+  forall {f : SSZ.D064.Scalar},
+  ContDiff Real (OfNat.ofNat 2) f → Eq (SSZ.D064.P i (SSZ.D064.P j f)) (SSZ.D064.P j (SSZ.D064.P i f)) :=
+  _
+
+theorem SSZ.D064.P_const (i : Fin (OfNat.ofNat 4)) (c : Real) :
+  Eq (SSZ.D064.P i (fun (x._@.VektorMaxwell.3688325564._hygCtx._hyg.16 : SSZ.D064.Point) => c)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.D064.P_diff (i : Fin (OfNat.ofNat 4)) :
+  forall {f : SSZ.D064.Scalar}, ContDiff Real (OfNat.ofNat 2) f → Differentiable Real (SSZ.D064.P i f) :=
+  _
+
+theorem SSZ.D064.P_mul (i : Fin (OfNat.ofNat 4)) :
+  forall {f g : SSZ.D064.Scalar},
+  Differentiable Real f → Differentiable Real g → Eq (SSZ.D064.P i (HMul.hMul f g))
+    (HAdd.hAdd (HMul.hMul f (SSZ.D064.P i g)) (HMul.hMul g (SSZ.D064.P i f))) :=
+  _
+
+theorem SSZ.D064.P_neg (i : Fin (OfNat.ofNat 4)) (f : SSZ.D064.Scalar) :
+  Eq (SSZ.D064.P i (Neg.neg f)) (Neg.neg (SSZ.D064.P i f)) :=
+  _
+
+theorem SSZ.D064.P_second (i j : Fin (OfNat.ofNat 4)) :
+  forall {f : SSZ.D064.Scalar},
+  ContDiff Real (OfNat.ofNat 2) f → (forall (x : SSZ.D064.Point),
+  Eq (SSZ.D064.P i (SSZ.D064.P j f) x)
+    (DFunLike.coe (DFunLike.coe (fderiv Real (fderiv Real f) x) (Pi.single i (OfNat.ofNat 1)))
+      (Pi.single j (OfNat.ofNat 1)))) :=
+  _
+
+theorem SSZ.D064.P_smul (i : Fin (OfNat.ofNat 4)) (c : Real) :
+  forall {f : SSZ.D064.Scalar},
+  Differentiable Real f → Eq (SSZ.D064.P i (HSMul.hSMul c f)) (HSMul.hSMul c (SSZ.D064.P i f)) :=
+  _
+
+theorem SSZ.D064.P_sub (i : Fin (OfNat.ofNat 4)) :
+  forall {f g : SSZ.D064.Scalar},
+  Differentiable Real f → Differentiable Real g → Eq (SSZ.D064.P i (HSub.hSub f g))
+    (HSub.hSub (SSZ.D064.P i f) (SSZ.D064.P i g)) :=
+  _
+
+theorem SSZ.D064.P_zero (i : Fin (OfNat.ofNat 4)) : Eq (SSZ.D064.P i (OfNat.ofNat 0)) (OfNat.ofNat 0) := _
+
+theorem SSZ.D064.RotSystem.ampere :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → Eq (SSZ.D064.pd (OfNat.ofNat 0) E)
+    (HAdd.hAdd (HSMul.hSMul c (SSZ.D064.curl B)) (SSZ.D064.cross W E)) :=
+  _
+
+theorem SSZ.D064.RotSystem.divB :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → Eq (SSZ.D064.divergence B) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.D064.RotSystem.divE :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → Eq (SSZ.D064.divergence E) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.D064.RotSystem.elec :
+  forall {c : Real} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.C2 E :=
+  _
+
+theorem SSZ.D064.RotSystem.faraday :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → Eq (SSZ.D064.pd (OfNat.ofNat 0) B)
+    (HAdd.hAdd (HSMul.hSMul (Neg.neg c) (SSZ.D064.curl E)) (SSZ.D064.cross W B)) :=
+  _
+
+theorem SSZ.D064.RotSystem.magn :
+  forall {c : Real} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.C2 B :=
+  _
+
+theorem SSZ.D064.RotSystem.rot :
+  forall {c : Real} {W E B : SSZ.D064.Field}, SSZ.D064.RotSystem c W E B → SSZ.D064.C1 W :=
+  _
+
+theorem SSZ.D064.advect.eq_1 (w : Fin (OfNat.ofNat 3) → Real) (F : SSZ.D064.Field) :
+  Eq (SSZ.D064.advect w F)
+    (HAdd.hAdd
+      (HAdd.hAdd (HSMul.hSMul (w (OfNat.ofNat 0)) (SSZ.D064.pd (OfNat.ofNat 1) F))
+        (HSMul.hSMul (w (OfNat.ofNat 1)) (SSZ.D064.pd (OfNat.ofNat 2) F)))
+      (HSMul.hSMul (w (OfNat.ofNat 2)) (SSZ.D064.pd (OfNat.ofNat 3) F))) :=
+  _
+
+theorem SSZ.D064.constant_wave :
+  forall {c : Real} {w : Fin (OfNat.ofNat 3) → Real} {E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c (SSZ.D064.uniform w) E B → Eq
+    (HSub.hSub (SSZ.D064.pd (OfNat.ofNat 0) (SSZ.D064.pd (OfNat.ofNat 0) E))
+      (HSMul.hSMul (HPow.hPow c (OfNat.ofNat 2)) (SSZ.D064.lap E)))
+    (HSub.hSub (SSZ.D064.cross (SSZ.D064.uniform w) (SSZ.D064.pd (OfNat.ofNat 0) E))
+      (HSMul.hSMul c (SSZ.D064.advect w B))) :=
+  _
+
+theorem SSZ.D064.cross.eq_1 (F G : SSZ.D064.Field) :
+  Eq (SSZ.D064.cross F G)
+    (Matrix.vecCons
+      (HSub.hSub (HMul.hMul (F (OfNat.ofNat 1)) (G (OfNat.ofNat 2)))
+        (HMul.hMul (F (OfNat.ofNat 2)) (G (OfNat.ofNat 1))))
+      (Matrix.vecCons
+        (HSub.hSub (HMul.hMul (F (OfNat.ofNat 2)) (G (OfNat.ofNat 0)))
+          (HMul.hMul (F (OfNat.ofNat 0)) (G (OfNat.ofNat 2))))
+        (Matrix.vecCons
+          (HSub.hSub (HMul.hMul (F (OfNat.ofNat 0)) (G (OfNat.ofNat 1)))
+            (HMul.hMul (F (OfNat.ofNat 1)) (G (OfNat.ofNat 0)))) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.D064.cross_C1 :
+  forall {F G : SSZ.D064.Field}, SSZ.D064.C1 F → SSZ.D064.C1 G → SSZ.D064.C1 (SSZ.D064.cross F G) :=
+  _
+
+theorem SSZ.D064.curl._proof_1 : NeZero (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D064.curl._proof_2 : NeZero (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D064.curl.eq_1 (F : SSZ.D064.Field) :
+  Eq (SSZ.D064.curl F)
+    (Matrix.vecCons
+      (HSub.hSub (SSZ.D064.P (OfNat.ofNat 2) (F (OfNat.ofNat 2))) (SSZ.D064.P (OfNat.ofNat 3) (F (OfNat.ofNat 1))))
+      (Matrix.vecCons
+        (HSub.hSub (SSZ.D064.P (OfNat.ofNat 3) (F (OfNat.ofNat 0))) (SSZ.D064.P (OfNat.ofNat 1) (F (OfNat.ofNat 2))))
+        (Matrix.vecCons
+          (HSub.hSub (SSZ.D064.P (OfNat.ofNat 1) (F (OfNat.ofNat 1))) (SSZ.D064.P (OfNat.ofNat 2) (F (OfNat.ofNat 0))))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.D064.curl_C1 : forall {F : SSZ.D064.Field}, SSZ.D064.C2 F → SSZ.D064.C1 (SSZ.D064.curl F) := _
+
+theorem SSZ.D064.curl_add :
+  forall {F G : SSZ.D064.Field},
+  SSZ.D064.C1 F → SSZ.D064.C1 G → Eq (SSZ.D064.curl (HAdd.hAdd F G))
+    (HAdd.hAdd (SSZ.D064.curl F) (SSZ.D064.curl G)) :=
+  _
+
+theorem SSZ.D064.curl_curl :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C2 F → Eq (SSZ.D064.curl (SSZ.D064.curl F))
+    (HSub.hSub (SSZ.D064.grad (SSZ.D064.divergence F)) (SSZ.D064.lap F)) :=
+  _
+
+theorem SSZ.D064.curl_curl_zero :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C2 F → Eq (SSZ.D064.divergence F) (OfNat.ofNat 0) → Eq (SSZ.D064.curl (SSZ.D064.curl F))
+    (Neg.neg (SSZ.D064.lap F)) :=
+  _
+
+theorem SSZ.D064.curl_smul (c : Real) :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C1 F → Eq (SSZ.D064.curl (HSMul.hSMul c F)) (HSMul.hSMul c (SSZ.D064.curl F)) :=
+  _
+
+theorem SSZ.D064.curl_uniform_cross :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C1 F → (forall (w : Fin (OfNat.ofNat 3) → Real),
+  Eq (SSZ.D064.curl (SSZ.D064.cross (SSZ.D064.uniform w) F))
+    (HSub.hSub (fun (i : Fin (OfNat.ofNat 3)) => HSMul.hSMul (w i) (SSZ.D064.divergence F)) (SSZ.D064.advect w F))) :=
+  _
+
+theorem SSZ.D064.divergence.eq_1 (F : SSZ.D064.Field) :
+  Eq (SSZ.D064.divergence F)
+    (HAdd.hAdd
+      (HAdd.hAdd (SSZ.D064.P (OfNat.ofNat 1) (F (OfNat.ofNat 0))) (SSZ.D064.P (OfNat.ofNat 2) (F (OfNat.ofNat 1))))
+      (SSZ.D064.P (OfNat.ofNat 3) (F (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.D064.divergence_cross :
+  forall {F G : SSZ.D064.Field},
+  SSZ.D064.C1 F → SSZ.D064.C1 G → Eq (SSZ.D064.divergence (SSZ.D064.cross F G))
+    (HSub.hSub (SSZ.D064.dot G (SSZ.D064.curl F)) (SSZ.D064.dot F (SSZ.D064.curl G))) :=
+  _
+
+theorem SSZ.D064.divergence_curl :
+  forall {F : SSZ.D064.Field}, SSZ.D064.C2 F → Eq (SSZ.D064.divergence (SSZ.D064.curl F)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.D064.divergence_pd :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C2 F → (forall (i : Fin (OfNat.ofNat 4)),
+  Eq (SSZ.D064.P i (SSZ.D064.divergence F)) (SSZ.D064.divergence (SSZ.D064.pd i F))) :=
+  _
+
+theorem SSZ.D064.divergence_source :
+  forall {F G W : SSZ.D064.Field} {c : Real},
+  SSZ.D064.C2 F → SSZ.D064.C2 G → SSZ.D064.C1 W → Eq (SSZ.D064.divergence F) (OfNat.ofNat 0) → Eq
+      (SSZ.D064.pd (OfNat.ofNat 0) F) (HAdd.hAdd (HSMul.hSMul c (SSZ.D064.curl G)) (SSZ.D064.cross W F)) →
+  Eq (SSZ.D064.dot F (SSZ.D064.curl W)) (SSZ.D064.dot W (SSZ.D064.curl F)) :=
+  _
+
+theorem SSZ.D064.divergence_source._abel_1_1 :
+  forall {F G W : SSZ.D064.Field} {c : Real},
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HSMul.hSMul c (SSZ.D064.P (OfNat.ofNat 1) (SSZ.D064.curl G (OfNat.ofNat 0))))
+          (SSZ.D064.P (OfNat.ofNat 1) (SSZ.D064.cross W F (OfNat.ofNat 0))))
+        (HAdd.hAdd (HSMul.hSMul c (SSZ.D064.P (OfNat.ofNat 2) (SSZ.D064.curl G (OfNat.ofNat 1))))
+          (SSZ.D064.P (OfNat.ofNat 2) (SSZ.D064.cross W F (OfNat.ofNat 1)))))
+      (HAdd.hAdd (HSMul.hSMul c (SSZ.D064.P (OfNat.ofNat 3) (SSZ.D064.curl G (OfNat.ofNat 2))))
+        (SSZ.D064.P (OfNat.ofNat 3) (SSZ.D064.cross W F (OfNat.ofNat 2)))))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HSMul.hSMul c (SSZ.D064.P (OfNat.ofNat 1) (SSZ.D064.curl G (OfNat.ofNat 0))))
+          (HSMul.hSMul c (SSZ.D064.P (OfNat.ofNat 2) (SSZ.D064.curl G (OfNat.ofNat 1)))))
+        (HSMul.hSMul c (SSZ.D064.P (OfNat.ofNat 3) (SSZ.D064.curl G (OfNat.ofNat 2)))))
+      (HAdd.hAdd
+        (HAdd.hAdd (SSZ.D064.P (OfNat.ofNat 1) (SSZ.D064.cross W F (OfNat.ofNat 0)))
+          (SSZ.D064.P (OfNat.ofNat 2) (SSZ.D064.cross W F (OfNat.ofNat 1))))
+        (SSZ.D064.P (OfNat.ofNat 3) (SSZ.D064.cross W F (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.D064.dot.eq_1 (F G : SSZ.D064.Field) :
+  Eq (SSZ.D064.dot F G)
+    (HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul (F (OfNat.ofNat 0)) (G (OfNat.ofNat 0)))
+        (HMul.hMul (F (OfNat.ofNat 1)) (G (OfNat.ofNat 1)))) (HMul.hMul (F (OfNat.ofNat 2)) (G (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.D064.energy_flux :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → Eq (SSZ.D064.P (OfNat.ofNat 0) (HAdd.hAdd (SSZ.D064.dot E E) (SSZ.D064.dot B B)))
+    (HSMul.hSMul (HMul.hMul (Neg.neg (OfNat.ofNat 2)) c) (SSZ.D064.divergence (SSZ.D064.cross E B))) :=
+  _
+
+theorem SSZ.D064.grad.eq_1 (f : SSZ.D064.Scalar) :
+  Eq (SSZ.D064.grad f)
+    (Matrix.vecCons (SSZ.D064.P (OfNat.ofNat 1) f)
+      (Matrix.vecCons (SSZ.D064.P (OfNat.ofNat 2) f)
+        (Matrix.vecCons (SSZ.D064.P (OfNat.ofNat 3) f) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.D064.lap.eq_1 (F : SSZ.D064.Field) :
+  Eq (SSZ.D064.lap F)
+    (HAdd.hAdd
+      (HAdd.hAdd (SSZ.D064.pd (OfNat.ofNat 1) (SSZ.D064.pd (OfNat.ofNat 1) F))
+        (SSZ.D064.pd (OfNat.ofNat 2) (SSZ.D064.pd (OfNat.ofNat 2) F)))
+      (SSZ.D064.pd (OfNat.ofNat 3) (SSZ.D064.pd (OfNat.ofNat 3) F))) :=
+  _
+
+theorem SSZ.D064.magnetic_wave :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → Eq
+    (HSub.hSub (SSZ.D064.pd (OfNat.ofNat 0) (SSZ.D064.pd (OfNat.ofNat 0) B))
+      (HSMul.hSMul (HPow.hPow c (OfNat.ofNat 2)) (SSZ.D064.lap B)))
+    (HAdd.hAdd
+      (HAdd.hAdd (HSMul.hSMul (Neg.neg c) (SSZ.D064.curl (SSZ.D064.cross W E)))
+        (SSZ.D064.cross (SSZ.D064.pd (OfNat.ofNat 0) W) B)) (SSZ.D064.cross W (SSZ.D064.pd (OfNat.ofNat 0) B))) :=
+  _
+
+theorem SSZ.D064.pd.eq_1 (i : Fin (OfNat.ofNat 4)) (F : SSZ.D064.Field) (j : Fin (OfNat.ofNat 3)) :
+  Eq (SSZ.D064.pd i F j) (SSZ.D064.P i (F j)) :=
+  _
+
+theorem SSZ.D064.pd_add (i : Fin (OfNat.ofNat 4)) :
+  forall {F G : SSZ.D064.Field},
+  SSZ.D064.C1 F → SSZ.D064.C1 G → Eq (SSZ.D064.pd i (HAdd.hAdd F G))
+    (HAdd.hAdd (SSZ.D064.pd i F) (SSZ.D064.pd i G)) :=
+  _
+
+theorem SSZ.D064.pd_cross (i : Fin (OfNat.ofNat 4)) :
+  forall {F G : SSZ.D064.Field},
+  SSZ.D064.C1 F → SSZ.D064.C1 G → Eq (SSZ.D064.pd i (SSZ.D064.cross F G))
+    (HAdd.hAdd (SSZ.D064.cross (SSZ.D064.pd i F) G) (SSZ.D064.cross F (SSZ.D064.pd i G))) :=
+  _
+
+theorem SSZ.D064.pd_curl (i : Fin (OfNat.ofNat 4)) :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C2 F → Eq (SSZ.D064.pd i (SSZ.D064.curl F)) (SSZ.D064.curl (SSZ.D064.pd i F)) :=
+  _
+
+theorem SSZ.D064.pd_smul (i : Fin (OfNat.ofNat 4)) (c : Real) :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C1 F → Eq (SSZ.D064.pd i (HSMul.hSMul c F)) (HSMul.hSMul c (SSZ.D064.pd i F)) :=
+  _
+
+theorem SSZ.D064.rotation_constraints :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → And (Eq (SSZ.D064.dot E (SSZ.D064.curl W)) (SSZ.D064.dot W (SSZ.D064.curl E)))
+    (Eq (SSZ.D064.dot B (SSZ.D064.curl W)) (SSZ.D064.dot W (SSZ.D064.curl B))) :=
+  _
+
+theorem SSZ.D064.time_norm :
+  forall {F : SSZ.D064.Field},
+  SSZ.D064.C1 F → Eq (SSZ.D064.P (OfNat.ofNat 0) (SSZ.D064.dot F F))
+    (HMul.hMul (OfNat.ofNat 2) (SSZ.D064.dot F (SSZ.D064.pd (OfNat.ofNat 0) F))) :=
+  _
+
+theorem SSZ.D064.wave :
+  forall {c : Real} {W E B : SSZ.D064.Field},
+  SSZ.D064.RotSystem c W E B → Eq
+    (HSub.hSub (SSZ.D064.pd (OfNat.ofNat 0) (SSZ.D064.pd (OfNat.ofNat 0) E))
+      (HSMul.hSMul (HPow.hPow c (OfNat.ofNat 2)) (SSZ.D064.lap E)))
+    (HAdd.hAdd
+      (HAdd.hAdd (HSMul.hSMul c (SSZ.D064.curl (SSZ.D064.cross W B)))
+        (SSZ.D064.cross (SSZ.D064.pd (OfNat.ofNat 0) W) E)) (SSZ.D064.cross W (SSZ.D064.pd (OfNat.ofNat 0) E))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

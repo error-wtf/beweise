@@ -1,0 +1,79 @@
+theorem SSZ.Fusion.bindingEnergy.eq_1 (p : SSZPaper.Korrektur.Analytic.Parameters) (Q e : Real) :
+  Eq (SSZ.Fusion.bindingEnergy p Q e) (HSub.hSub (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q) e) :=
+  _
+
+theorem SSZ.Fusion.binding_finite_superadditive (p : SSZPaper.Korrektur.Analytic.Parameters) (n : Nat)
+  (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) n) :
+  forall (Q e : Fin n → Real) (v : Real),
+  (forall (i : Fin n), LT.lt (OfNat.ofNat 0) (Q i)) → (forall (i : Fin n),
+    SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p (Q i)) (e i)) →
+  SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p (Finset.sum Finset.univ (fun (i : Fin n) => Q i))) v →
+  LT.lt (Finset.sum Finset.univ (fun (i : Fin n) => SSZ.Fusion.bindingEnergy p (Q i) (e i)))
+    (SSZ.Fusion.bindingEnergy p (Finset.sum Finset.univ (fun (i : Fin n) => Q i)) v) :=
+  _
+
+theorem SSZ.Fusion.binding_finite_superadditive._proof_1_1 (hn : LE.le (OfNat.ofNat 2) (OfNat.ofNat 0)) : False := _
+
+theorem SSZ.Fusion.binding_finite_superadditive._proof_1_2 (k : Nat)
+  (hn : LE.le (OfNat.ofNat 2) (HAdd.hAdd k (OfNat.ofNat 1))) (hk : Not (Eq k (OfNat.ofNat 1)))
+  (a._@._internal.0.BindingEnergyAndMonotonicity.3985167427._hygCtx._hyg.390 : Not (LE.le (OfNat.ofNat 2) k)) :
+  False :=
+  _
+
+theorem SSZ.Fusion.binding_finite_superadditive._proof_1_3 (k : Nat) (hk2 : LE.le (OfNat.ofNat 2) k)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) k)) :
+  False :=
+  _
+
+theorem SSZ.Fusion.binding_per_charge_ne (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q P e v : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 0) P → Ne Q P → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p P) v → Ne
+    (HDiv.hDiv (SSZ.Fusion.bindingEnergy p Q e) Q) (HDiv.hDiv (SSZ.Fusion.bindingEnergy p P v) P) :=
+  _
+
+theorem SSZ.Fusion.binding_per_charge_strict_mono (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q P e v : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt Q P → SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q)
+      e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p P) v → LT.lt
+    (HDiv.hDiv (SSZ.Fusion.bindingEnergy p Q e) Q) (HDiv.hDiv (SSZ.Fusion.bindingEnergy p P v) P) :=
+  _
+
+theorem SSZ.Fusion.binding_positive (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q e : Real},
+  LT.lt (OfNat.ofNat 0) Q → SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e → LT.lt
+    (OfNat.ofNat 0) (SSZ.Fusion.bindingEnergy p Q e) :=
+  _
+
+theorem SSZ.Fusion.binding_scaling_gt (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q e t v : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 1) t → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p (HMul.hMul t Q)) v → LT.lt
+    (HMul.hMul t (SSZ.Fusion.bindingEnergy p Q e)) (SSZ.Fusion.bindingEnergy p (HMul.hMul t Q) v) :=
+  _
+
+theorem SSZ.Fusion.binding_superadditive (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q P e f v : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 0) P → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p P) f → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p (HAdd.hAdd Q P)) v →
+  LT.lt (HAdd.hAdd (SSZ.Fusion.bindingEnergy p Q e) (SSZ.Fusion.bindingEnergy p P f))
+    (SSZ.Fusion.bindingEnergy p (HAdd.hAdd Q P) v) :=
+  _
+
+theorem SSZ.Fusion.infimumWitness_unique.{u_1} :
+  forall {X : Type u_1} (E : X → Real) (e d : Real),
+  SSZPaper.InfimumWitness E e → SSZPaper.InfimumWitness E d → Eq e d :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

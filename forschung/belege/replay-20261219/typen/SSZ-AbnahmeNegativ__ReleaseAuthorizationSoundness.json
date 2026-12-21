@@ -1,0 +1,51 @@
+[
+ {
+  "axioms": [],
+  "name": "Audit.Inputs.mk.inj",
+  "type": "∀ {verdict : Audit.Verdict} {deps : List Name} {build : Bool} {refLock actualLock : Audit.Lock} {required : List Nat}\n  {received : Nat → Option Bool} {author : Bool} {verdict_1 : Audit.Verdict} {deps_1 : List Name} {build_1 : Bool}\n  {refLock_1 actualLock_1 : Audit.Lock} {required_1 : List Nat} {received_1 : Nat → Option Bool} {author_1 : Bool},\n  { verdict := verdict, deps := deps, build := build, refLock := refLock, actualLock := actualLock,\n        required := required, received := received, author := author } =\n      { verdict := verdict_1, deps := deps_1, build := build_1, refLock := refLock_1, actualLock := actualLock_1,\n        required := required_1, received := received_1, author := author_1 } →\n    verdict = verdict_1 ∧\n      deps = deps_1 ∧\n        build = build_1 ∧\n          refLock = refLock_1 ∧\n            actualLock = actualLock_1 ∧ required = required_1 ∧ received = received_1 ∧ author = author_1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Audit.Inputs.mk.injEq",
+  "type": "∀ (verdict : Audit.Verdict) (deps : List Name) (build : Bool) (refLock actualLock : Audit.Lock) (required : List Nat)\n  (received : Nat → Option Bool) (author : Bool) (verdict_1 : Audit.Verdict) (deps_1 : List Name) (build_1 : Bool)\n  (refLock_1 actualLock_1 : Audit.Lock) (required_1 : List Nat) (received_1 : Nat → Option Bool) (author_1 : Bool),\n  ({ verdict := verdict, deps := deps, build := build, refLock := refLock, actualLock := actualLock,\n        required := required, received := received, author := author } =\n      { verdict := verdict_1, deps := deps_1, build := build_1, refLock := refLock_1, actualLock := actualLock_1,\n        required := required_1, received := received_1, author := author_1 }) =\n    (verdict = verdict_1 ∧\n      deps = deps_1 ∧\n        build = build_1 ∧\n          refLock = refLock_1 ∧\n            actualLock = actualLock_1 ∧ required = required_1 ∧ received = received_1 ∧ author = author_1)"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.Inputs.mk.sizeOf_spec",
+  "type": "∀ (verdict : Audit.Verdict) (deps : List Name) (build : Bool) (refLock actualLock : Audit.Lock) (required : List Nat)\n  (received : Nat → Option Bool) (author : Bool),\n  sizeOf\n      { verdict := verdict, deps := deps, build := build, refLock := refLock, actualLock := actualLock,\n        required := required, received := received, author := author } =\n    1 + sizeOf verdict + sizeOf deps + sizeOf build + sizeOf refLock + sizeOf actualLock + sizeOf required +\n      sizeOf author"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.authorize.eq_1",
+  "type": "∀ (i : Audit.Inputs),\n  Audit.authorize i =\n    (i.author && Audit.replay i.verdict && decide (i.verdict.theoremState = Audit.Claim.proved) &&\n          Audit.policy i.build i.deps &&\n        Audit.bound i.refLock i.actualLock &&\n      Audit.checks i)"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.checks.eq_1",
+  "type": "∀ (i : Audit.Inputs), Audit.checks i = (!i.required.isEmpty && i.required.all fun n => i.received n == some true)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Audit.empty_never_passes",
+  "type": "∀ (i : Audit.Inputs), i.required = [] → Audit.authorize i = false"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "Audit.missing_blocks",
+  "type": "∀ (i : Audit.Inputs) {n : Nat}, n ∈ i.required → i.received n = none → Audit.authorize i = false"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Audit.release_implies_binding",
+  "type": "∀ {i : Audit.Inputs}, Audit.authorize i = true → i.refLock = i.actualLock"
+ }
+]

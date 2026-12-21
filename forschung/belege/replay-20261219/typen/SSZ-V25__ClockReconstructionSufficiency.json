@@ -1,0 +1,459 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "CarmenCore.V25.ClockRoute.clock_reconstruction",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (c : ℝ), c ≠ 0 → ∃ g, g.transpose = g ∧ ∀ (v : Fin 3 → ℝ), F v = CarmenCore.V25.ClockRoute.clockRateSq g c v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bVec.eq_1",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (i : Fin 3),\n  CarmenCore.V25.ClockRoute.bVec✝ F i = CarmenCore.V25.ClockRoute.dA✝ F 0 (Pi.single i 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bij_ident",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (z y : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.dQ✝ F z y = CarmenCore.V25.ClockRoute.qF✝ F y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil.eq_1",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (x y : Fin 3 → ℝ),\n  CarmenCore.V25.ClockRoute.bil✝ F x y = CarmenCore.V25.ClockRoute.dA✝ F x y - CarmenCore.V25.ClockRoute.dA✝ F 0 y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_add_left",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x1 x2 y : Fin 3 → ℝ),\n        CarmenCore.V25.ClockRoute.bil✝ F (x1 + x2) y =\n          CarmenCore.V25.ClockRoute.bil✝ F x1 y + CarmenCore.V25.ClockRoute.bil✝ F x2 y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_add_right",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    ∀ (x y1 y2 : Fin 3 → ℝ),\n      CarmenCore.V25.ClockRoute.bil✝ F x (y1 + y2) =\n        CarmenCore.V25.ClockRoute.bil✝ F x y1 + CarmenCore.V25.ClockRoute.bil✝ F x y2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_decomp",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (v w : Fin 3 → ℝ),\n        CarmenCore.V25.ClockRoute.bil✝ F v w =\n          ∑ i, ∑ j, v i * w j * CarmenCore.V25.ClockRoute.bil✝ F (Pi.single i 1) (Pi.single j 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_pol",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x y : Fin 3 → ℝ),\n        CarmenCore.V25.ClockRoute.bil✝ F x y =\n          (CarmenCore.V25.ClockRoute.qF✝ F (x + y) - CarmenCore.V25.ClockRoute.qF✝ F x -\n              CarmenCore.V25.ClockRoute.qF✝ F y) /\n            2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_smul_left",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x y : Fin 3 → ℝ) (t : ℝ), CarmenCore.V25.ClockRoute.bil✝ F (t • x) y = t * CarmenCore.V25.ClockRoute.bil✝ F x y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_smul_right",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    ∀ (x y : Fin 3 → ℝ) (t : ℝ), CarmenCore.V25.ClockRoute.bil✝ F x (t • y) = t * CarmenCore.V25.ClockRoute.bil✝ F x y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_smul_sum",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (v w : Fin 3 → ℝ),\n        CarmenCore.V25.ClockRoute.bil✝ F (∑ i, v i • Pi.single i 1) (∑ j, w j • Pi.single j 1) =\n          ∑ i, ∑ j, v i * w j * CarmenCore.V25.ClockRoute.bil✝ F (Pi.single i 1) (Pi.single j 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_sum_l",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (g : Fin 3 → Fin 3 → ℝ) (w : Fin 3 → ℝ) (s : Finset (Fin 3)),\n        CarmenCore.V25.ClockRoute.bil✝ F (∑ i ∈ s, g i) w = ∑ i ∈ s, CarmenCore.V25.ClockRoute.bil✝ F (g i) w"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_sum_r",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    ∀ (g : Fin 3 → Fin 3 → ℝ) (w : Fin 3 → ℝ) (s : Finset (Fin 3)),\n      CarmenCore.V25.ClockRoute.bil✝ F w (∑ i ∈ s, g i) = ∑ i ∈ s, CarmenCore.V25.ClockRoute.bil✝ F w (g i)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.bil_symm",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x y : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.bil✝ F x y = CarmenCore.V25.ClockRoute.bil✝ F y x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.clockRateSq_recon",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (c : ℝ),\n        c ≠ 0 →\n          ∀ (v : Fin 3 → ℝ),\n            CarmenCore.V25.ClockRoute.clockRateSq (CarmenCore.V25.ClockRoute.reconMetric✝ F c) c v = F v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.const_off_zero",
+  "type": "∀ (h : ℝ → ℝ) (K : ℝ), Continuous h → (∀ (r : ℝ), r ≠ 0 → h r = K) → h 0 = K"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.contDiff_curve",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ), ContDiff ℝ 3 F → ∀ (x y : Fin 3 → ℝ), ContDiff ℝ 3 fun s => F (x + s • y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_dQ_dir",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x y : Fin 3 → ℝ), Continuous fun r => CarmenCore.V25.ClockRoute.dQ✝ F (r • x) y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_smul",
+  "type": "∀ (x : Fin 3 → ℝ), Continuous fun r => r • x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_smul_add",
+  "type": "∀ (x y : Fin 3 → ℝ), Continuous fun r => r • x + y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.cont_smul_sub",
+  "type": "∀ (x y : Fin 3 → ℝ), Continuous fun r => r • x - y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA.eq_1",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (x y : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.dA✝ F x y = deriv (fun s => F (x + s • y)) 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_add",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    ∀ (x y z : Fin 3 → ℝ),\n      CarmenCore.V25.ClockRoute.dA✝ F x (y + z) =\n        CarmenCore.V25.ClockRoute.dA✝ F x y + CarmenCore.V25.ClockRoute.dA✝ F x z"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_eq_fderiv",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ), ContDiff ℝ 3 F → ∀ (x y : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.dA✝ F x y = (fderiv ℝ F x) y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_neg",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F → ∀ (x y : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.dA✝ F x (-y) = -CarmenCore.V25.ClockRoute.dA✝ F x y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_smul",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    ∀ (x y : Fin 3 → ℝ) (t : ℝ), CarmenCore.V25.ClockRoute.dA✝ F x (t • y) = t * CarmenCore.V25.ClockRoute.dA✝ F x y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_sum",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    ∀ (g : Fin 3 → Fin 3 → ℝ) (s : Finset (Fin 3)),\n      CarmenCore.V25.ClockRoute.dA✝ F 0 (∑ i ∈ s, g i) = ∑ i ∈ s, CarmenCore.V25.ClockRoute.dA✝ F 0 (g i)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dA_zero_dir",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ), ContDiff ℝ 3 F → ∀ (x : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.dA✝ F x 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.dQ_secondDiff",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (z y : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.dQ✝ F z y = F (z + y) + F (z - y) - 2 * F z"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.line_poly",
+  "type": "∀ (f : ℝ → ℝ),\n  ContDiff ℝ 3 f →\n    (∀ (t : ℝ), iteratedDeriv 3 f t = 0) → ∀ (t : ℝ), f t = f 0 + t * deriv f 0 + t ^ 2 / 2 * iteratedDeriv 2 f 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.master",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x y : Fin 3 → ℝ) (s : ℝ),\n        F (x + s • y) = F x + s * CarmenCore.V25.ClockRoute.dA✝ F x y + s ^ 2 / 2 * CarmenCore.V25.ClockRoute.dQ✝ F x y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.master2",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x y : Fin 3 → ℝ) (s : ℝ),\n        2 * F (x + s • y) =\n          2 * F x + s * (2 * CarmenCore.V25.ClockRoute.dA✝ F x y) + s ^ 2 * CarmenCore.V25.ClockRoute.dQ✝ F x y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.par_ident",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x y : Fin 3 → ℝ),\n        CarmenCore.V25.ClockRoute.qF✝ F (x + y) + CarmenCore.V25.ClockRoute.qF✝ F (x - y) =\n          2 * CarmenCore.V25.ClockRoute.qF✝ F x + 2 * CarmenCore.V25.ClockRoute.qF✝ F y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF.eq_1",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (v : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.qF✝ F v = CarmenCore.V25.ClockRoute.dQ✝ F 0 v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qF_eq_bil",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (v : Fin 3 → ℝ), CarmenCore.V25.ClockRoute.qF✝ F v = CarmenCore.V25.ClockRoute.bil✝ F v v"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat.eq_1",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (i j : Fin 3),\n  CarmenCore.V25.ClockRoute.qMat✝ F i j = CarmenCore.V25.ClockRoute.bil✝ F (Pi.single i 1) (Pi.single j 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.qMat_symm",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (i j : Fin 3), CarmenCore.V25.ClockRoute.qMat✝ F i j = CarmenCore.V25.ClockRoute.qMat✝ F j i"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric.eq_1",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (c : ℝ),\n  CarmenCore.V25.ClockRoute.reconMetric✝ F c =\n    Matrix.of fun a b =>\n      Fin.cases (Fin.cases (-F 0) (fun i => -(c / 2) * CarmenCore.V25.ClockRoute.bVec✝ F i) b)\n        (fun i =>\n          Fin.cases (-(c / 2) * CarmenCore.V25.ClockRoute.bVec✝ F i)\n            (fun j => -(c ^ 2 / 2) * CarmenCore.V25.ClockRoute.qMat✝ F i j) b)\n        a"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_00",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (c : ℝ), CarmenCore.V25.ClockRoute.reconMetric✝ F c 0 0 = -F 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_0s",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (c : ℝ) (i : Fin 3),\n  CarmenCore.V25.ClockRoute.reconMetric✝ F c 0 (CarmenCore.V25.ClockRoute.sIdx i) =\n    -(c / 2) * CarmenCore.V25.ClockRoute.bVec✝ F i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_s0",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (c : ℝ) (i : Fin 3),\n  CarmenCore.V25.ClockRoute.reconMetric✝ F c (CarmenCore.V25.ClockRoute.sIdx i) 0 =\n    -(c / 2) * CarmenCore.V25.ClockRoute.bVec✝ F i"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_ss",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ) (c : ℝ) (i j : Fin 3),\n  CarmenCore.V25.ClockRoute.reconMetric✝ F c (CarmenCore.V25.ClockRoute.sIdx i) (CarmenCore.V25.ClockRoute.sIdx j) =\n    -(c ^ 2 / 2) * CarmenCore.V25.ClockRoute.qMat✝ F i j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.reconMetric_symm",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (c : ℝ), (CarmenCore.V25.ClockRoute.reconMetric✝ F c).transpose = CarmenCore.V25.ClockRoute.reconMetric✝ F c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_K",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (r : ℝ),\n        r ≠ 0 →\n          ∀ (x y : Fin 3 → ℝ),\n            CarmenCore.V25.ClockRoute.dQ✝ F (r • x) y =\n              (CarmenCore.V25.ClockRoute.qF✝ F (x + y) + CarmenCore.V25.ClockRoute.qF✝ F (x - y) -\n                  2 * CarmenCore.V25.ClockRoute.qF✝ F x) /\n                2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_T1",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (r : ℝ) (x y : Fin 3 → ℝ),\n        2 * r * CarmenCore.V25.ClockRoute.dA✝ F 0 y +\n            r ^ 2 * (CarmenCore.V25.ClockRoute.qF✝ F (x + y) - CarmenCore.V25.ClockRoute.qF✝ F x) =\n          2 * r * CarmenCore.V25.ClockRoute.dA✝ F (r • x) y + r ^ 2 * CarmenCore.V25.ClockRoute.dQ✝ F (r • x) y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_T2",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (r : ℝ) (x y : Fin 3 → ℝ),\n        -2 * r * CarmenCore.V25.ClockRoute.dA✝ F 0 y +\n            r ^ 2 * (CarmenCore.V25.ClockRoute.qF✝ F (x - y) - CarmenCore.V25.ClockRoute.qF✝ F x) =\n          -2 * r * CarmenCore.V25.ClockRoute.dA✝ F (r • x) y + r ^ 2 * CarmenCore.V25.ClockRoute.dQ✝ F (r • x) y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.rel_lin",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (r : ℝ) (x y : Fin 3 → ℝ),\n        4 * r * CarmenCore.V25.ClockRoute.dA✝ F 0 y +\n            r ^ 2 * (CarmenCore.V25.ClockRoute.qF✝ F (x + y) - CarmenCore.V25.ClockRoute.qF✝ F (x - y)) =\n          4 * r * CarmenCore.V25.ClockRoute.dA✝ F (r • x) y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.step_ident",
+  "type": "∀ (F : (Fin 3 → ℝ) → ℝ),\n  ContDiff ℝ 3 F →\n    (∀ (v w : Fin 3 → ℝ) (t : ℝ), iteratedDeriv 3 (fun s => F (v + s • w)) t = 0) →\n      ∀ (x z y : Fin 3 → ℝ) (s : ℝ),\n        2 * CarmenCore.V25.ClockRoute.dA✝ F (x + s • z) y =\n          2 * CarmenCore.V25.ClockRoute.dA✝ F x y +\n            (CarmenCore.V25.ClockRoute.qF✝ F (s • z + y) - s ^ 2 * CarmenCore.V25.ClockRoute.qF✝ F z -\n              CarmenCore.V25.ClockRoute.qF✝ F y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.sum_apply_pi",
+  "type": "∀ (f : Fin 3 → Fin 3 → ℝ) (k : Fin 3), (∑ i, f i) k = ∑ i, f i k"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ClockReconstructionSufficiency.0.CarmenCore.V25.ClockRoute.vec_decomp",
+  "type": "∀ (v : Fin 3 → ℝ), ∑ i, v i • Pi.single i 1 = v"
+ }
+]

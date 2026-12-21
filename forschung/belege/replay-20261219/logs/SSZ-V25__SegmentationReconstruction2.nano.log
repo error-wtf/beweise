@@ -1,0 +1,672 @@
+theorem CarmenCore.V25.Reconstruction.arcChord_even (R k : Real) (hk : Ne k (OfNat.ofNat 0)) :
+  Eq (CarmenCore.V25.Reconstruction.arcChord R (Neg.neg k)) (CarmenCore.V25.Reconstruction.arcChord R k) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcChord_limit_pi :
+  Filter.Tendsto (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1))
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds Real.pi) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcChord_limit_two :
+  Filter.Tendsto (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)) Filter.atTop (nhds (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcChord_quadratic :
+  Filter.Tendsto
+    (fun (k : Real) =>
+    HDiv.hDiv
+      (HSub.hSub (HSub.hSub Real.pi (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1) k))
+        (HMul.hMul
+          (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12))
+            (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HPow.hPow k (OfNat.ofNat 2)))) (HPow.hPow k (OfNat.ofNat 4)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds
+      (Neg.neg
+        (HSub.hSub
+          (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 5)) (OfNat.ofNat 120))
+            (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 24))) (HDiv.hDiv Real.pi (OfNat.ofNat 8))))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcChord_scale (R c k : Real) (hc : Ne c (OfNat.ofNat 0)) :
+  Eq (CarmenCore.V25.Reconstruction.arcChord (HMul.hMul c R) k) (CarmenCore.V25.Reconstruction.arcChord R k) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcChord_second_order :
+  Filter.Tendsto
+    (fun (k : Real) =>
+    HDiv.hDiv (HSub.hSub Real.pi (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1) k))
+      (HPow.hPow k (OfNat.ofNat 2))) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds
+      (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12))
+        (HDiv.hDiv Real.pi (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral (R k : Real) (hk : Ne k (OfNat.ofNat 0)) :
+  Eq (CarmenCore.V25.Reconstruction.arcHalf R k)
+    (MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioc (OfNat.ofNat 0) Real.pi))
+      (fun (θ : Real) =>
+      HMul.hMul (HMul.hMul R (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))))
+        (Real.exp (HMul.hMul k θ)))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.arcHalf_eq_integral._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.chordHalf_eq_dist (R k : Real) (hR : LE.le (OfNat.ofNat 0) R) :
+  Eq (CarmenCore.V25.Reconstruction.chordHalf R k)
+    (Dist.dist (CarmenCore.V25.Reconstruction.spiral R k (OfNat.ofNat 0))
+      (CarmenCore.V25.Reconstruction.spiral R k Real.pi)) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.invSeg_above_paperSub (k0 lam : Real) (hk0 : LT.lt (OfNat.ofNat 0) k0)
+  (hk0' : LE.le k0 lam) (hl : LT.lt (OfNat.ofNat 0) lam) (N : Nat) (hN : LE.le (OfNat.ofNat 1) N) :
+  LT.lt (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1) (HMul.hMul lam (Nat.cast N)))
+    (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)
+      (HMul.hMul k0 (Real.exp (HMul.hMul (Neg.neg lam) (Nat.cast N))))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.invSeg_error_asymptotic (k0 lam : Real) (hk0 : Ne k0 (OfNat.ofNat 0))
+  (hl : LT.lt (OfNat.ofNat 0) lam) :
+  Filter.Tendsto
+    (fun (N : Nat) =>
+    HDiv.hDiv
+      (HSub.hSub Real.pi
+        (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)
+          (HMul.hMul k0 (Real.exp (HMul.hMul (Neg.neg lam) (Nat.cast N))))))
+      (Real.exp (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 2)) lam) (Nat.cast N)))) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12)) (HDiv.hDiv Real.pi (OfNat.ofNat 2)))
+        (HPow.hPow k0 (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.invSeg_tendsto_pi (k0 lam : Real) (hk0 : Ne k0 (OfNat.ofNat 0))
+  (hl : LT.lt (OfNat.ofNat 0) lam) :
+  Filter.Tendsto
+    (fun (N : Nat) =>
+    CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)
+      (HMul.hMul k0 (Real.exp (HMul.hMul (Neg.neg lam) (Nat.cast N))))) Filter.atTop (nhds Real.pi) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.logSpiral_deriv (R k θ : Real) (hR : LT.lt (OfNat.ofNat 0) R) :
+  Eq (deriv (fun (t : Real) => Real.log (HMul.hMul R (Real.exp (HMul.hMul k t)))) θ) k :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.paperSub_strictAnti (lam : Real) (hl : LT.lt (OfNat.ofNat 0) lam) :
+  StrictAnti (fun (N : Nat) => CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1) (HMul.hMul lam (Nat.cast N))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.paperSub_tendsto_two (lam : Real) (hl : LT.lt (OfNat.ofNat 0) lam) :
+  Filter.Tendsto (fun (N : Nat) => CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1) (HMul.hMul lam (Nat.cast N)))
+    Filter.atTop (nhds (OfNat.ofNat 2)) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.paperSub_value_zero (lam : Real) :
+  Eq (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1) (HMul.hMul lam (Nat.cast (OfNat.ofNat 0)))) Real.pi :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.phiSeg_eq (k0 : Real) (N : Nat) :
+  Eq (HMul.hMul k0 (HPow.hPow Real.goldenRatio (Neg.neg (Nat.cast N))))
+    (HMul.hMul k0 (Real.exp (HMul.hMul (Neg.neg (Real.log Real.goldenRatio)) (Nat.cast N)))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.phiSeg_tendsto_pi (k0 : Real) (hk0 : Ne k0 (OfNat.ofNat 0)) :
+  Filter.Tendsto
+    (fun (N : Nat) =>
+    CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)
+      (HMul.hMul k0 (HPow.hPow Real.goldenRatio (Neg.neg (Nat.cast N))))) Filter.atTop (nhds Real.pi) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.spiral.eq_1 (R k θ : Real) :
+  Eq (CarmenCore.V25.Reconstruction.spiral R k θ)
+    (Prod.mk (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ))) (Real.cos θ))
+      (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ))) (Real.sin θ))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.spiral_curvature (R k θ : Real) (hR : LT.lt (OfNat.ofNat 0) R) :
+  let r : Real := HMul.hMul R (Real.exp (HMul.hMul k θ));
+  let c : Real := Real.cos θ;
+  let s : Real := Real.sin θ;
+  let v1 : Real := HMul.hMul r (HSub.hSub (HMul.hMul k c) s);
+  let v2 : Real := HMul.hMul r (HAdd.hAdd (HMul.hMul k s) c);
+  let a1 : Real :=
+    HMul.hMul r
+      (HSub.hSub (HMul.hMul (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1)) c)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) k) s));
+  let a2 : Real :=
+    HMul.hMul r
+      (HAdd.hAdd (HMul.hMul (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1)) s)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) k) c));
+  Eq
+    (HDiv.hDiv (abs (HSub.hSub (HMul.hMul v1 a2) (HMul.hMul v2 a1)))
+      (HPow.hPow (Real.sqrt (HAdd.hAdd (HPow.hPow v1 (OfNat.ofNat 2)) (HPow.hPow v2 (OfNat.ofNat 2)))) (OfNat.ofNat 3)))
+    (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul r (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.spiral_deriv_deriv (R k θ : Real) :
+  HasDerivAt
+    (fun (t : Real) =>
+    Prod.mk (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k t))) (HSub.hSub (HMul.hMul k (Real.cos t)) (Real.sin t)))
+      (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k t))) (HAdd.hAdd (HMul.hMul k (Real.sin t)) (Real.cos t))))
+    (Prod.mk
+      (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ)))
+        (HSub.hSub (HMul.hMul (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1)) (Real.cos θ))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) k) (Real.sin θ))))
+      (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ)))
+        (HAdd.hAdd (HMul.hMul (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1)) (Real.sin θ))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) k) (Real.cos θ))))) θ :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.spiral_hasDerivAt (R k θ : Real) :
+  HasDerivAt (CarmenCore.V25.Reconstruction.spiral R k)
+    (Prod.mk (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ))) (HSub.hSub (HMul.hMul k (Real.cos θ)) (Real.sin θ)))
+      (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ))) (HAdd.hAdd (HMul.hMul k (Real.sin θ)) (Real.cos θ)))) θ :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.spiral_speed (R k θ : Real) (hR : LT.lt (OfNat.ofNat 0) R) :
+  Eq
+    (Real.sqrt
+      (HAdd.hAdd
+        (HPow.hPow
+          (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ))) (HSub.hSub (HMul.hMul k (Real.cos θ)) (Real.sin θ)))
+          (OfNat.ofNat 2))
+        (HPow.hPow
+          (HMul.hMul (HMul.hMul R (Real.exp (HMul.hMul k θ))) (HAdd.hAdd (HMul.hMul k (Real.sin θ)) (Real.cos θ)))
+          (OfNat.ofNat 2))))
+    (HMul.hMul (HMul.hMul R (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2)))))
+      (Real.exp (HMul.hMul k θ))) :=
+  _
+
+theorem CarmenCore.V25.Reconstruction.twoScale_arcChord (R0 k0 α : Real) (hR0 : LT.lt (OfNat.ofNat 0) R0)
+  (hk0 : Ne k0 (OfNat.ofNat 0)) :
+  Eq (CarmenCore.V25.Reconstruction.arcChord (HMul.hMul R0 (Real.exp (Neg.neg α))) k0)
+    (CarmenCore.V25.Reconstruction.arcChord R0 k0) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.HasDerivAt.add' :
+  forall {f g : Real → Real} {f' g' x : Real},
+  HasDerivAt f f' x → HasDerivAt g g' x → HasDerivAt (fun (y : Real) => HAdd.hAdd (f y) (g y)) (HAdd.hAdd f' g')
+    x :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.HasDerivAt.mul' :
+  forall {c d : Real → Real} {c' d' x : Real},
+  HasDerivAt c c' x → HasDerivAt d d' x → HasDerivAt (fun (y : Real) => HMul.hMul (c y) (d y))
+    (HAdd.hAdd (HMul.hMul c' (d x)) (HMul.hMul (c x) d')) x :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.HasDerivAt.sub' :
+  forall {f g : Real → Real} {f' g' x : Real},
+  HasDerivAt f f' x → HasDerivAt g g' x → HasDerivAt (fun (y : Real) => HSub.hSub (f y) (g y)) (HSub.hSub f' g')
+    x :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.arcChord_eq_formula :
+  forall {R k : Real},
+  Ne k (OfNat.ofNat 0) → Ne R (OfNat.ofNat 0) → Eq (CarmenCore.V25.Reconstruction.arcChord R k)
+    (CarmenCore.V25.Bounds.spiralPi k) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.arcChord_null :
+  forall {R k : Real},
+  Eq R (OfNat.ofNat 0) → Ne k (OfNat.ofNat 0) → Eq (CarmenCore.V25.Reconstruction.arcChord R k) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.arcChord_one_anti_Ici :
+  StrictAntiOn (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)) (Set.Ici (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.arcChord_zero (R : Real) :
+  Eq (CarmenCore.V25.Reconstruction.arcChord R (OfNat.ofNat 0)) Real.pi :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.asym_id_abstract :
+  forall {S S0 B0 T P k : Real},
+  Ne k (OfNat.ofNat 0) → Eq P (HMul.hMul B0 k) → Eq
+    (HSub.hSub (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) S) T) k) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) S0) B0))
+    (HMul.hMul (HPow.hPow k (OfNat.ofNat 4))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd
+          (HAdd.hAdd (HMul.hMul (HDiv.hDiv (HSub.hSub S S0) (HPow.hPow k (OfNat.ofNat 4))) B0)
+            (HDiv.hDiv (HMul.hMul S0 (HSub.hSub T P)) (HPow.hPow k (OfNat.ofNat 5))))
+          (HMul.hMul (HPow.hPow k (OfNat.ofNat 4))
+            (HMul.hMul (HDiv.hDiv (HSub.hSub S S0) (HPow.hPow k (OfNat.ofNat 4)))
+              (HDiv.hDiv (HSub.hSub T P) (HPow.hPow k (OfNat.ofNat 5)))))))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.contDiff_tanh :
+  ContDiff Real Top.top Real.tanh :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_T1 (t : Real) :
+  HasDerivAt (fun (t : Real) => HSub.hSub (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 2)))
+    (HMul.hMul (Neg.neg (OfNat.ofNat 2)) t) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_T2 (t : Real) :
+  HasDerivAt
+    (fun (t : Real) =>
+    HSub.hSub (HMul.hMul (OfNat.ofNat 2) (HPow.hPow t (OfNat.ofNat 3))) (HMul.hMul (OfNat.ofNat 2) t))
+    (HSub.hSub (HMul.hMul (OfNat.ofNat 6) (HPow.hPow t (OfNat.ofNat 2))) (OfNat.ofNat 2)) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_T3 (t : Real) :
+  HasDerivAt
+    (fun (t : Real) =>
+    HSub.hSub
+      (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 6)) (HPow.hPow t (OfNat.ofNat 4)))
+        (HMul.hMul (OfNat.ofNat 8) (HPow.hPow t (OfNat.ofNat 2)))) (OfNat.ofNat 2))
+    (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 24)) (HPow.hPow t (OfNat.ofNat 3))) (HMul.hMul (OfNat.ofNat 16) t)) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_T4 (t : Real) :
+  HasDerivAt
+    (fun (t : Real) =>
+    HAdd.hAdd
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 24) (HPow.hPow t (OfNat.ofNat 5)))
+        (HMul.hMul (OfNat.ofNat 40) (HPow.hPow t (OfNat.ofNat 3)))) (HMul.hMul (OfNat.ofNat 16) t))
+    (HAdd.hAdd
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 120) (HPow.hPow t (OfNat.ofNat 4)))
+        (HMul.hMul (OfNat.ofNat 120) (HPow.hPow t (OfNat.ofNat 2)))) (OfNat.ofNat 16)) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_cos' (t : Real) :
+  HasDerivAt (fun (i0 : Real) => Real.cos i0) (Neg.neg (Real.sin t)) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_exp_scale (k t : Real) :
+  HasDerivAt (fun (y : Real) => Real.exp (HMul.hMul k y)) (HMul.hMul (Real.exp (HMul.hMul k t)) k) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_id' (t : Real) :
+  HasDerivAt (fun (ε : Real) => ε) (OfNat.ofNat 1) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_mul_const (k t : Real) :
+  HasDerivAt (fun (y : Real) => HMul.hMul k y) k t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_pow' (n : Nat) (t : Real) :
+  HasDerivAt (fun (y : Real) => HPow.hPow y n) (HMul.hMul (Nat.cast n) (HPow.hPow t (HSub.hSub n (OfNat.ofNat 1)))) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_sin' (t : Real) :
+  HasDerivAt (fun (y : Real) => Real.sin y) (Real.cos t) t :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.hasDerivAt_tanh (x : Real) :
+  HasDerivAt Real.tanh (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Real.tanh x) (OfNat.ofNat 2))) x :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos (k0 lam : Real)
+  (hk0 : LT.lt (OfNat.ofNat 0) k0) (hl : LT.lt (OfNat.ofNat 0) lam) :
+  Filter.Tendsto
+    (fun (N : Nat) =>
+    HDiv.hDiv
+      (HSub.hSub Real.pi
+        (CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)
+          (HMul.hMul k0 (Real.exp (HMul.hMul (Neg.neg lam) (Nat.cast N))))))
+      (Real.exp (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 2)) lam) (Nat.cast N)))) Filter.atTop
+    (nhds
+      (HMul.hMul
+        (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12)) (HDiv.hDiv Real.pi (OfNat.ofNat 2)))
+        (HPow.hPow k0 (OfNat.ofNat 2)))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_err_pos._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.invSeg_tendsto_pi_pos (k0 lam : Real)
+  (hk0 : LT.lt (OfNat.ofNat 0) k0) (hl : LT.lt (OfNat.ofNat 0) lam) :
+  Filter.Tendsto
+    (fun (N : Nat) =>
+    CarmenCore.V25.Reconstruction.arcChord (OfNat.ofNat 1)
+      (HMul.hMul k0 (Real.exp (HMul.hMul (Neg.neg lam) (Nat.cast N))))) Filter.atTop (nhds Real.pi) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.iterDeriv_tanh_succ (n : Nat)
+  (Ti Ti' : Real → Real) (h : Eq (iteratedDeriv n Real.tanh) (fun (x : Real) => Ti (Real.tanh x)))
+  (hTi : (forall (t : Real), HasDerivAt Ti (Ti' t) t)) :
+  Eq (iteratedDeriv (HAdd.hAdd n (OfNat.ofNat 1)) Real.tanh)
+    (fun (x : Real) =>
+    HMul.hMul (Ti' (Real.tanh x)) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Real.tanh x) (OfNat.ofNat 2)))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.spiralPi_asym_id (k : Real)
+  (hk : Ne k (OfNat.ofNat 0)) :
+  Eq
+    (HSub.hSub (CarmenCore.V25.Bounds.spiralPi k)
+      (HAdd.hAdd
+        (HSub.hSub Real.pi
+          (HMul.hMul
+            (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12))
+              (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HPow.hPow k (OfNat.ofNat 2))))
+        (HMul.hMul
+          (HSub.hSub
+            (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 5)) (OfNat.ofNat 120))
+              (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 24))) (HDiv.hDiv Real.pi (OfNat.ofNat 8)))
+          (HPow.hPow k (OfNat.ofNat 4)))))
+    (HMul.hMul (HPow.hPow k (OfNat.ofNat 4))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HMul.hMul
+                (HDiv.hDiv
+                  (HSub.hSub (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2))))
+                    (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+                      (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 4)) (OfNat.ofNat 8)))) (HPow.hPow k (OfNat.ofNat 4)))
+                (HAdd.hAdd
+                  (HSub.hSub (HDiv.hDiv Real.pi (OfNat.ofNat 2))
+                    (HDiv.hDiv (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 3)) (HPow.hPow k (OfNat.ofNat 2)))
+                      (OfNat.ofNat 24)))
+                  (HDiv.hDiv (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 5)) (HPow.hPow k (OfNat.ofNat 4)))
+                    (OfNat.ofNat 240))))
+              (HMul.hMul
+                (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+                  (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 4)) (OfNat.ofNat 8)))
+                (HDiv.hDiv
+                  (HSub.hSub (Real.tanh (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)))
+                    (HAdd.hAdd
+                      (HSub.hSub (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2))
+                        (HDiv.hDiv (HPow.hPow (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)) (OfNat.ofNat 3))
+                          (OfNat.ofNat 3)))
+                      (HDiv.hDiv
+                        (HMul.hMul (OfNat.ofNat 2)
+                          (HPow.hPow (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)) (OfNat.ofNat 5)))
+                        (OfNat.ofNat 15)))) (HPow.hPow k (OfNat.ofNat 5)))))
+            (HMul.hMul (HPow.hPow k (OfNat.ofNat 4))
+              (HMul.hMul
+                (HDiv.hDiv
+                  (HSub.hSub (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2))))
+                    (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+                      (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 4)) (OfNat.ofNat 8)))) (HPow.hPow k (OfNat.ofNat 4)))
+                (HDiv.hDiv
+                  (HSub.hSub (Real.tanh (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)))
+                    (HAdd.hAdd
+                      (HSub.hSub (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2))
+                        (HDiv.hDiv (HPow.hPow (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)) (OfNat.ofNat 3))
+                          (OfNat.ofNat 3)))
+                      (HDiv.hDiv
+                        (HMul.hMul (OfNat.ofNat 2)
+                          (HPow.hPow (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)) (OfNat.ofNat 5)))
+                        (OfNat.ofNat 15)))) (HPow.hPow k (OfNat.ofNat 5))))))
+          (HSub.hSub
+            (HMul.hMul (HPow.hPow k (OfNat.ofNat 2))
+              (HAdd.hAdd (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 5)) (OfNat.ofNat 480))
+                (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 192))))
+            (HMul.hMul (HPow.hPow k (OfNat.ofNat 4))
+              (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 5)) (OfNat.ofNat 1920))))))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.spiralPi_quad_err :
+  Filter.Tendsto
+    (fun (k : Real) =>
+    HDiv.hDiv
+      (HSub.hSub (CarmenCore.V25.Bounds.spiralPi k)
+        (HAdd.hAdd
+          (HSub.hSub Real.pi
+            (HMul.hMul
+              (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12))
+                (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HPow.hPow k (OfNat.ofNat 2))))
+          (HMul.hMul
+            (HSub.hSub
+              (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 5)) (OfNat.ofNat 120))
+                (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 24))) (HDiv.hDiv Real.pi (OfNat.ofNat 8)))
+            (HPow.hPow k (OfNat.ofNat 4))))) (HPow.hPow k (OfNat.ofNat 4)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.spiralPi_second_order :
+  Filter.Tendsto
+    (fun (k : Real) => HDiv.hDiv (HSub.hSub Real.pi (CarmenCore.V25.Bounds.spiralPi k)) (HPow.hPow k (OfNat.ofNat 2)))
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds
+      (HSub.hSub (HDiv.hDiv (HPow.hPow Real.pi (OfNat.ofNat 3)) (OfNat.ofNat 12))
+        (HDiv.hDiv Real.pi (OfNat.ofNat 2)))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.sqrt_expansion :
+  Filter.Tendsto
+    (fun (k : Real) =>
+    HDiv.hDiv
+      (HSub.hSub (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow k (OfNat.ofNat 2))))
+        (HSub.hSub (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+          (HDiv.hDiv (HPow.hPow k (OfNat.ofNat 4)) (OfNat.ofNat 8)))) (HPow.hPow k (OfNat.ofNat 4)))
+    (nhds (OfNat.ofNat 0)) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tanh_d1 :
+  Eq (iteratedDeriv (OfNat.ofNat 1) Real.tanh)
+    (fun (x : Real) => HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Real.tanh x) (OfNat.ofNat 2))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tanh_d2 :
+  Eq (iteratedDeriv (OfNat.ofNat 2) Real.tanh)
+    (fun (x : Real) =>
+    HSub.hSub (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Real.tanh x) (OfNat.ofNat 3)))
+      (HMul.hMul (OfNat.ofNat 2) (Real.tanh x))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tanh_d3 :
+  Eq (iteratedDeriv (OfNat.ofNat 3) Real.tanh)
+    (fun (x : Real) =>
+    HSub.hSub
+      (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 6)) (HPow.hPow (Real.tanh x) (OfNat.ofNat 4)))
+        (HMul.hMul (OfNat.ofNat 8) (HPow.hPow (Real.tanh x) (OfNat.ofNat 2)))) (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tanh_d4 :
+  Eq (iteratedDeriv (OfNat.ofNat 4) Real.tanh)
+    (fun (x : Real) =>
+    HAdd.hAdd
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 24) (HPow.hPow (Real.tanh x) (OfNat.ofNat 5)))
+        (HMul.hMul (OfNat.ofNat 40) (HPow.hPow (Real.tanh x) (OfNat.ofNat 3))))
+      (HMul.hMul (OfNat.ofNat 16) (Real.tanh x))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tanh_d5 :
+  Eq (iteratedDeriv (OfNat.ofNat 5) Real.tanh)
+    (fun (x : Real) =>
+    HAdd.hAdd
+      (HSub.hSub
+        (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 120)) (HPow.hPow (Real.tanh x) (OfNat.ofNat 6)))
+          (HMul.hMul (OfNat.ofNat 240) (HPow.hPow (Real.tanh x) (OfNat.ofNat 4))))
+        (HMul.hMul (OfNat.ofNat 136) (HPow.hPow (Real.tanh x) (OfNat.ofNat 2)))) (OfNat.ofNat 16)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.taylor_tanh_5 (x : Real) :
+  Eq (taylorWithinEval Real.tanh (OfNat.ofNat 5) Set.univ (OfNat.ofNat 0) x)
+    (HAdd.hAdd (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow x (OfNat.ofNat 5))) (OfNat.ofNat 15))) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_nhds_eq.{u_1} :
+  forall {α : Type u_1} [inst._@.SegmentationReconstruction2.1934008313._hygCtx._hyg.3 : TopologicalSpace α]
+    {f : α → Real} {l : Filter α} {a b : Real},
+  Filter.Tendsto f l (nhds a) → Eq a b → Filter.Tendsto f l (nhds b) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_scale_zero (k0 lam : Real)
+  (hl : LT.lt (OfNat.ofNat 0) lam) :
+  Filter.Tendsto (fun (N : Nat) => HMul.hMul k0 (Real.exp (HMul.hMul (Neg.neg lam) (Nat.cast N)))) Filter.atTop
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled :
+  Filter.Tendsto
+    (fun (k : Real) =>
+    HDiv.hDiv
+      (HSub.hSub (Real.tanh (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)))
+        (HAdd.hAdd
+          (HSub.hSub (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2))
+            (HDiv.hDiv (HPow.hPow (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)) (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+          (HDiv.hDiv
+            (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HDiv.hDiv (HMul.hMul Real.pi k) (OfNat.ofNat 2)) (OfNat.ofNat 5)))
+            (OfNat.ofNat 15)))) (HPow.hPow k (OfNat.ofNat 5))) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_1 :
+  Eq (Eq Real.pi (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_4.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_6.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_7.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_tanh_scaled._simp_1_8.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_taylor_tanh :
+  Filter.Tendsto
+    (fun (x : Real) =>
+    HDiv.hDiv
+      (HSub.hSub (Real.tanh x)
+        (HAdd.hAdd (HSub.hSub x (HDiv.hDiv (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 3)))
+          (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow x (OfNat.ofNat 5))) (OfNat.ofNat 15))))
+      (HPow.hPow x (OfNat.ofNat 5))) (nhds (OfNat.ofNat 0)) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.SegmentationReconstruction2.0.CarmenCore.V25.Reconstruction.tendsto_zero_mul_continuous :
+  forall {x : Real} {l : Filter Real},
+  LE.le l (nhds x) → (forall {f g : Real → Real},
+  Filter.Tendsto f l (nhds (OfNat.ofNat 0)) → Continuous g → Filter.Tendsto
+    (fun (k : Real) => HMul.hMul (f k) (g k)) l (nhds (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

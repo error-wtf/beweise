@@ -1,0 +1,117 @@
+theorem CarmenCore.V25.FivePhaseTorusConjugacyErratum.torus_conjugacy_catM_original_false :
+  Not
+    (forall (x : Fin (OfNat.ofNat 4) → UnitAddCircle),
+    Eq (CarmenCore.V25.intAction CarmenCore.V25.catM4 (CarmenCore.V25.intAction CarmenCore.V25.conjU x))
+      (CarmenCore.V25.intAction CarmenCore.V25.conjU
+        (CarmenCore.V25.intAction CarmenCore.V25.goldBH (CarmenCore.V25.intAction CarmenCore.V25.goldBH x)))) :=
+  _
+
+theorem CarmenCore.V25.FivePhaseTorusConjugacyErratum.torus_conjugacy_fibQ_original_false :
+  Not
+    (forall (x : Fin (OfNat.ofNat 4) → UnitAddCircle),
+    Eq (CarmenCore.V25.intAction CarmenCore.V25.fibQ4 (CarmenCore.V25.intAction CarmenCore.V25.conjU x))
+      (CarmenCore.V25.intAction CarmenCore.V25.conjU (CarmenCore.V25.intAction CarmenCore.V25.goldBH x))) :=
+  _
+
+theorem CarmenCore.V25.catM4.eq_1 :
+  Eq CarmenCore.V25.catM4
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 2)
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 1)
+              (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.conjU.eq_1 :
+  Eq CarmenCore.V25.conjU
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem CarmenCore.V25.fibQ4.eq_1 :
+  Eq CarmenCore.V25.fibQ4
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (OfNat.ofNat 1)
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+        (Matrix.vecCons
+          (Matrix.vecCons (OfNat.ofNat 1)
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+          (Matrix.vecCons
+            (Matrix.vecCons (OfNat.ofNat 0)
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))))
+            (Matrix.vecCons
+              (Matrix.vecCons (OfNat.ofNat 0)
+                (Matrix.vecCons (OfNat.ofNat 0)
+                  (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+              Matrix.vecEmpty))))) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacyErratum.0.CarmenCore.V25.FivePhaseTorusConjugacyErratum.coe_sum_circle.{u_1} :
+  forall {ι : Type u_1} (s : Finset ι) (f : ι → Real),
+  Eq (QuotientAddGroup.mk (Finset.sum s (fun (zero : ι) => f zero)))
+    (Finset.sum s (fun (j : ι) => QuotientAddGroup.mk (f j))) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacyErratum.0.CarmenCore.V25.FivePhaseTorusConjugacyErratum.intAction_circle_real (A :
+    Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Int) (y : Fin (OfNat.ofNat 4) → Real) :
+  Eq (CarmenCore.V25.intAction A (fun (j : Fin (OfNat.ofNat 4)) => QuotientAddGroup.mk (y j)))
+    (fun (i : Fin (OfNat.ofNat 4)) =>
+    Finset.sum Finset.univ
+      (fun (j : Fin (OfNat.ofNat 4)) => QuotientAddGroup.mk (HMul.hMul (Int.cast (A i j)) (y j)))) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacyErratum.0.CarmenCore.V25.FivePhaseTorusConjugacyErratum.intAction_circle_real._simp_1_1.{u_1} :
+  forall {«𝕜» : Type u_1}
+    [inst._@.Mathlib.Topology.Instances.AddCircle.Defs.3350614691._hygCtx._hyg.4 : AddCommGroup «𝕜»] (p : «𝕜»)
+    {n : Int} {x : «𝕜»},
+  Eq (HSMul.hSMul n (QuotientAddGroup.mk x)) (QuotientAddGroup.mk (HSMul.hSMul n x)) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacyErratum.0.CarmenCore.V25.FivePhaseTorusConjugacyErratum.one_div_eight_ne_zero :
+  Ne (QuotientAddGroup.mk (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.FivePhaseTorusConjugacyErratum.0.CarmenCore.V25.FivePhaseTorusConjugacyErratum.one_div_eight_ne_zero._proof_1_1 (n :
+    Int) (h9 : Eq (HMul.hMul n (OfNat.ofNat 8)) (OfNat.ofNat 1)) :
+  False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

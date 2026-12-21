@@ -1,0 +1,51 @@
+[
+ {
+  "axioms": [],
+  "name": "Audit.Lock.mk.inj",
+  "type": "∀ {commit model operator artifact commit_1 model_1 operator_1 artifact_1 : String},\n  { commit := commit, model := model, operator := operator, artifact := artifact } =\n      { commit := commit_1, model := model_1, operator := operator_1, artifact := artifact_1 } →\n    commit = commit_1 ∧ model = model_1 ∧ operator = operator_1 ∧ artifact = artifact_1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Audit.Lock.mk.injEq",
+  "type": "∀ (commit model operator artifact commit_1 model_1 operator_1 artifact_1 : String),\n  ({ commit := commit, model := model, operator := operator, artifact := artifact } =\n      { commit := commit_1, model := model_1, operator := operator_1, artifact := artifact_1 }) =\n    (commit = commit_1 ∧ model = model_1 ∧ operator = operator_1 ∧ artifact = artifact_1)"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.Lock.mk.sizeOf_spec",
+  "type": "∀ (commit model operator artifact : String),\n  sizeOf { commit := commit, model := model, operator := operator, artifact := artifact } =\n    1 + sizeOf commit + sizeOf model + sizeOf operator + sizeOf artifact"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Audit.bound_same",
+  "type": "∀ {r a : Audit.Lock}, Audit.bound r a = true → r = a"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.instDecidableEqLock.decEq._proof_1",
+  "type": "∀ (a a_1 a_2 a_3 : String),\n  { commit := a, model := a_1, operator := a_2, artifact := a_3 } =\n    { commit := a, model := a_1, operator := a_2, artifact := a_3 }"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.instDecidableEqLock.decEq._proof_2",
+  "type": "∀ (a a_1 a_2 a_3 b : String),\n  ¬a_3 = b →\n    { commit := a, model := a_1, operator := a_2, artifact := a_3 } =\n        { commit := a, model := a_1, operator := a_2, artifact := b } →\n      False"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.instDecidableEqLock.decEq._proof_3",
+  "type": "∀ (a a_1 a_2 a_3 b b_1 : String),\n  ¬a_2 = b →\n    { commit := a, model := a_1, operator := a_2, artifact := a_3 } =\n        { commit := a, model := a_1, operator := b, artifact := b_1 } →\n      False"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.instDecidableEqLock.decEq._proof_4",
+  "type": "∀ (a a_1 a_2 a_3 b b_1 b_2 : String),\n  ¬a_1 = b →\n    { commit := a, model := a_1, operator := a_2, artifact := a_3 } =\n        { commit := a, model := b, operator := b_1, artifact := b_2 } →\n      False"
+ },
+ {
+  "axioms": [],
+  "name": "Audit.instDecidableEqLock.decEq._proof_5",
+  "type": "∀ (a a_1 a_2 a_3 b b_1 b_2 b_3 : String),\n  ¬a = b →\n    { commit := a, model := a_1, operator := a_2, artifact := a_3 } =\n        { commit := b, model := b_1, operator := b_2, artifact := b_3 } →\n      False"
+ }
+]

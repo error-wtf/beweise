@@ -1,0 +1,18 @@
+AUDIT_THM mason_two_kernel : ∀ (a b c d f₁ f₂ : ℝ),
+  (a * d - b * c) • !![f₁; f₂] = !![a, b; c, d] * !![d * f₁ - b * f₂; a * f₂ - c * f₁]
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_geom_sum : ∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (K : Matrix n n ℝ) (N : ℕ),
+  (1 - K) * ∑ k ∈ Finset.range (N + 1), K ^ k = 1 - K ^ (N + 1)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_instance_two_thirds : 15 • !![5; 1] = !![5, -5; 2, 1] * !![10; -5]
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_nilpotent_inverse : ∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (K : Matrix n n ℝ) (N : ℕ),
+  K ^ (N + 1) = 0 → (1 - K) * ∑ k ∈ Finset.range (N + 1), K ^ k = 1
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM ssz_block_kernel : ∀ (b v w R₁ R₂ : ℝ),
+  (4 * b * w - v * v) • !![R₁; R₂] = !![2 * b, v; v, 2 * w] * !![2 * w * R₁ - v * R₂; 2 * b * R₂ - v * R₁]
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_THM mason_geom_sum._abel_1_1 : ∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (K : Matrix n n ℝ)
+  (N : ℕ), 1 - K ^ (N + 1) + (K ^ (N + 1) - K ^ (N + 2)) = 1 - K ^ (N + 1 + 1)
+AUDIT_AXIOMS [propext, Classical.choice, Quot.sound]
+AUDIT_END 6

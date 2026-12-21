@@ -1,0 +1,35 @@
+theorem SSZProfileComparison.directProfile.eq_1 (a r : Real) :
+  Eq (SSZProfileComparison.directProfile a r) (HSub.hSub (OfNat.ofNat 1) (Real.exp (Neg.neg (HMul.hMul a r)))) :=
+  _
+
+theorem SSZProfileComparison.direct_deriv (a r : Real) :
+  HasDerivAt (SSZProfileComparison.directProfile a) (HMul.hMul a (Real.exp (Neg.neg (HMul.hMul a r)))) r :=
+  _
+
+theorem SSZProfileComparison.direct_increasing (a : Real) (ha : LT.lt (OfNat.ofNat 0) a) :
+  StrictMono (SSZProfileComparison.directProfile a) :=
+  _
+
+theorem SSZProfileComparison.inverseProfile.eq_1 (a r : Real) :
+  Eq (SSZProfileComparison.inverseProfile a r) (HSub.hSub (OfNat.ofNat 1) (Real.exp (Neg.neg (HDiv.hDiv a r)))) :=
+  _
+
+theorem SSZProfileComparison.inverse_decreasing (a : Real) (ha : LT.lt (OfNat.ofNat 0) a) :
+  StrictAntiOn (SSZProfileComparison.inverseProfile a) (Set.Ioi (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZProfileComparison.same_iff_unit (a x : Real) (ha : LT.lt (OfNat.ofNat 0) a) (hx : LT.lt (OfNat.ofNat 0) x) :
+  Iff (Eq (SSZProfileComparison.inverseProfile a x) (SSZProfileComparison.directProfile a x)) (Eq x (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZProfileComparison.wrong_gradient_positive (phi rs r : Real) (hp : LT.lt (OfNat.ofNat 0) phi)
+  (hs : LT.lt (OfNat.ofNat 0) rs) :
+  LT.lt (OfNat.ofNat 0) (HMul.hMul (HDiv.hDiv phi rs) (Real.exp (Neg.neg (HDiv.hDiv (HMul.hMul phi rs) r)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

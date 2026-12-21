@@ -1,0 +1,592 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Cmval",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Cm i j = Teil.D016_V17.E fun k => Teil.D016_V17.Y i k * Teil.D016_V17.Y j k"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C001",
+  "type": "Teil.D016_V17.Gm.rank = 3 ∧\n  (∀ (i j : Fin 4), i ≠ j → Teil.D016_V17.Gm i j = -1 / 3) ∧ ∀ (i : Fin 4), Teil.D016_V17.Gm i i = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C002",
+  "type": "(∀ (i j : Fin 4), Teil.D016_V17.X i j = if j = i then 1 else 0) ∧ ∀ (f : Fin 4 → ℝ), Teil.D016_V17.E f = (∑ j, f j) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C003",
+  "type": "(∀ (j : Fin 4), ∑ i, Teil.D016_V17.X i j = 1) ∧\n  (∀ (i j k : Fin 4), i ≠ j → Teil.D016_V17.X i k * Teil.D016_V17.X j k = 0) ∧\n    (∀ (i k : Fin 4), Teil.D016_V17.X i k * Teil.D016_V17.X i k = Teil.D016_V17.X i k) ∧\n      ∀ (i : Fin 4), Teil.D016_V17.E (Teil.D016_V17.X i) = 1 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C006",
+  "type": "(∀ (i j : Fin 4), Teil.D016_V17.Y i j = Teil.D016_V17.X i j - 1 / 4) ∧ ∀ (i : Fin 4), ∑ j, Teil.D016_V17.Y i j = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C007",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Cm i j = (if i = j then 1 / 4 else 0) - 1 / 16"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C008",
+  "type": "∀ (i j : Fin 4),\n  Teil.D016_V17.Gm i j = Teil.D016_V17.Cm i j / (3 / 16) ∧\n    Teil.D016_V17.Gm i i = 1 ∧ (i ≠ j → Teil.D016_V17.Gm i j = -1 / 3)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C009",
+  "type": "Teil.D016_V17.Gm = (4 / 3) • Teil.D016_V17.Pm ∧\n  (∀ (i j : Fin 4), Teil.D016_V17.Pm i j = Teil.D016_V17.Pm j i) ∧\n    Teil.D016_V17.Pm * Teil.D016_V17.Pm = Teil.D016_V17.Pm ∧\n      (∀ (v : Fin 4 → ℝ), Teil.D016_V17.Pm.mulVec v = fun i => v i - (∑ j, v j) / 4) ∧\n        (∀ (v : Fin 4 → ℝ), ∑ j, v j = 0 → Teil.D016_V17.Pm.mulVec v = v) ∧\n          ∀ (v : Fin 4 → ℝ), Teil.D016_V17.Pm.mulVec v = v → ∑ j, v j = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C010",
+  "type": "(Teil.D016_V17.Gm.mulVec fun x => 1) = 0 ∧\n  (fun x => 1) ≠ 0 ∧\n    Teil.D016_V17.Gm * Teil.D016_V17.Gm = (4 / 3) • Teil.D016_V17.Gm ∧\n      (∀ (lam : ℂ) (v : Fin 4 → ℂ),\n          (Teil.D016_V17.Gm.map Complex.ofReal).mulVec v = lam • v → v ≠ 0 → lam = 0 ∨ lam = ↑4 / 3) ∧\n        (∀ (v : Fin 4 → ℝ), Teil.D016_V17.Gm.mulVec v = 0 ↔ ∃ c, v = fun x => c) ∧\n          (∀ (v : Fin 4 → ℝ), Teil.D016_V17.Gm.mulVec v = (4 / 3) • v ↔ ∑ j, v j = 0) ∧\n            (∃ v, v ≠ 0 ∧ Teil.D016_V17.Gm.mulVec v = (4 / 3) • v) ∧ Module.finrank ℝ ↥Teil.D016_V17.Kontra = 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C011",
+  "type": "(∀ (i : Fin 4), Teil.D016_V17.Einnder (Teil.D016_V17.usimp i) (Teil.D016_V17.usimp i) = 1) ∧\n  ∀ (i j : Fin 4), i ≠ j → Teil.D016_V17.Einnder (Teil.D016_V17.usimp i) (Teil.D016_V17.usimp j) = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.D016_C042",
+  "type": "Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 ∧\n  (∀ (i : Fin 4), ‖Teil.D016_V17.u42 i‖ = 1) ∧\n    ∀ (i j : Fin 4), inner ℝ (Teil.D016_V17.u42 i) (Teil.D016_V17.u42 j) = Teil.D016_V17.Gm i j"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.E._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.EY",
+  "type": "∀ (i j : Fin 4),\n  (Teil.D016_V17.E fun k => Teil.D016_V17.Y i k * Teil.D016_V17.Y j k) = if i = j then 3 / 16 else -1 / 16"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Einnder_usimp",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Einnder (Teil.D016_V17.usimp i) (Teil.D016_V17.usimp j) = Teil.D016_V17.Gm i j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Eval",
+  "type": "∀ (f : Fin 4 → ℝ), Teil.D016_V17.E f = (∑ j, f j) / 4"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.Gm._proof_1",
+  "type": "(2 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.Gm._proof_2",
+  "type": "(15 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm.eq_1",
+  "type": "Teil.D016_V17.Gm = Matrix.of fun i j => Teil.D016_V17.Cm i j / (3 / 16)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_01",
+  "type": "Teil.D016_V17.Gm 0 1 = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_02",
+  "type": "Teil.D016_V17.Gm 0 2 = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_03",
+  "type": "Teil.D016_V17.Gm 0 3 = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_12",
+  "type": "Teil.D016_V17.Gm 1 2 = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_13",
+  "type": "Teil.D016_V17.Gm 1 3 = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_23",
+  "type": "Teil.D016_V17.Gm 2 3 = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_diag",
+  "type": "∀ (i : Fin 4), Teil.D016_V17.Gm i i = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_mulVec",
+  "type": "∀ (v : Fin 4 → ℝ) (i : Fin 4), Teil.D016_V17.Gm.mulVec v i = 4 / 3 * v i - 1 / 3 * ∑ j, v j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_mulVecLin",
+  "type": "∀ (v : Fin 4 → ℝ) (i : Fin 4), Teil.D016_V17.Gm.mulVecLin v i = 4 / 3 * v i - 1 / 3 * ∑ j, v j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gm_off",
+  "type": "∀ {i j : Fin 4}, i ≠ j → Teil.D016_V17.Gm i j = -1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Gmval",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Gm i j = (if i = j then 4 / 3 else 0) - 1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Pm_mulVec",
+  "type": "∀ (v : Fin 4 → ℝ) (i : Fin 4), Teil.D016_V17.Pm.mulVec v i = v i - (∑ j, v j) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Pmval",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Pm i j = if i = j then 3 / 4 else -1 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.X.eq_1",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.X i j = if j = i then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Xval",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.X i j = if j = i then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Y.eq_1",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Y i j = Teil.D016_V17.X i j - 1 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Y_app",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Y i j = Teil.D016_V17.X i j - 1 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.Yval",
+  "type": "∀ (i j : Fin 4), Teil.D016_V17.Y i j = if j = i then 3 / 4 else -1 / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.eucl_inner",
+  "type": "∀ (a b c d e f : ℝ), inner ℝ !₂[a, b, c] !₂[d, e, f] = a * d + b * e + c * f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.exp_div",
+  "type": "∀ (f g : Fin 4 → ℝ) (s : ℝ),\n  s ≠ 0 → (Teil.D016_V17.E fun k => f k / s * (g k / s)) = (Teil.D016_V17.E fun k => f k * g k) / s ^ 2"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.exp_div._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.exp_div._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.exp_div._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.exp_div._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.exp_div._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.exp_div._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.exp_div._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.finrank_Kontra",
+  "type": "Module.finrank ℝ ↥Teil.D016_V17.Kontra = 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.gram42",
+  "type": "∀ (i j : Fin 4), inner ℝ (Teil.D016_V17.u42 i) (Teil.D016_V17.u42 j) = Teil.D016_V17.Gm i j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.inner_real",
+  "type": "∀ (x y : ℝ), inner ℝ x y = x * y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.mem_Kontra",
+  "type": "∀ (v : Fin 4 → ℝ), v ∈ Teil.D016_V17.Kontra ↔ ∑ j, v j = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.mulM_app",
+  "type": "∀ (M N : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4), (M * N) i j = ∑ k, M i k * N k j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.smulM_app",
+  "type": "∀ (r : ℝ) (M : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4), (r • M) i j = r * M i j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.sqrt13",
+  "type": "√(1 / 3) * √(1 / 3) = 1 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.sqrt23",
+  "type": "√(2 / 3) * √(2 / 3) = 2 / 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.sumLm._proof_1",
+  "type": "∀ (v w : Fin 4 → ℝ), ∑ j, (v + w) j = ∑ x, v x + ∑ x, w x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.sumLm._proof_2",
+  "type": "∀ (c : ℝ) (v : Fin 4 → ℝ), ∑ j, (c • v) j = (RingHom.id ℝ) c • ∑ j, v j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.sumLm.eq_1",
+  "type": "Teil.D016_V17.sumLm =\n  { toFun := fun v => ∑ j, v j, map_add' := Teil.D016_V17.sumLm._proof_1, map_smul' := Teil.D016_V17.sumLm._proof_2 }"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.sum_ite_const",
+  "type": "∀ (i : Fin 4) (a b : ℝ), (∑ j, if j = i then a else b) = a + 3 * b"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.u42._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.u42.eq_1",
+  "type": "∀ (i : Fin 4),\n  Teil.D016_V17.u42 i =\n    if i = 0 then !₂[√(2 / 3), 0, √(1 / 3)]\n    else\n      if i = 1 then !₂[0, √(2 / 3), -√(1 / 3)]\n      else if i = 2 then !₂[-√(2 / 3), 0, √(1 / 3)] else !₂[0, -√(2 / 3), -√(1 / 3)]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.u42_0",
+  "type": "Teil.D016_V17.u42 0 = !₂[√(2 / 3), 0, √(1 / 3)]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.u42_1",
+  "type": "Teil.D016_V17.u42 1 = !₂[0, √(2 / 3), -√(1 / 3)]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.u42_2",
+  "type": "Teil.D016_V17.u42 2 = !₂[-√(2 / 3), 0, √(1 / 3)]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.u42_3",
+  "type": "Teil.D016_V17.u42 3 = !₂[0, -√(2 / 3), -√(1 / 3)]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.usimpval",
+  "type": "∀ (i k : Fin 4), Teil.D016_V17.usimp i k = Teil.D016_V17.Y i k / √(3 / 16)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D016_V17.w42._proof_1",
+  "type": "NeZero (3 + 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.w42.eq_1",
+  "type": "∀ (i : Fin 4), Teil.D016_V17.w42 i = if i = 0 then 1 else if i = 1 then -1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.w42_eig",
+  "type": "Teil.D016_V17.Gm.mulVec Teil.D016_V17.w42 = (4 / 3) • Teil.D016_V17.w42"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D016_V17.w42_neq0",
+  "type": "Teil.D016_V17.w42 ≠ 0"
+ }
+]

@@ -1,0 +1,338 @@
+theorem CarmenCore.V25.catM.eq_1 :
+  Eq CarmenCore.V25.catM
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.catMR.eq_1 :
+  Eq CarmenCore.V25.catMR (Matrix.map CarmenCore.V25.catM (DFunLike.coe (Algebra.algebraMap Int Real))) :=
+  _
+
+theorem CarmenCore.V25.catMR_charpoly (x : Real) :
+  Eq (Matrix.det (HSub.hSub (HSMul.hSMul x (OfNat.ofNat 1)) CarmenCore.V25.catMR))
+    (HAdd.hAdd (HSub.hSub (HPow.hPow x (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 3) x)) (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.catMR_det : Eq (Matrix.det CarmenCore.V25.catMR) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.catMR_eq :
+  Eq CarmenCore.V25.catMR
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.catMR_pow_fib (k : Nat) :
+  Eq (HPow.hPow CarmenCore.V25.catMR (HAdd.hAdd k (OfNat.ofNat 1)))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 3))))
+          (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 2))))
+            Matrix.vecEmpty))
+        (Matrix.vecCons
+          (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 2))))
+            (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1))))
+              Matrix.vecEmpty)) Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.catMR_pow_ne_one (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (HPow.hPow CarmenCore.V25.catMR k) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.catMR_pow_ne_one._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.GoldenPhaseCatMap.3293623041._hygCtx._hyg.49 :
+    Not (Eq k (HAdd.hAdd (HSub.hSub k (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catMR_pow_ne_one._proof_1_2 (n : Nat) (hk : LE.le (OfNat.ofNat 1) (HAdd.hAdd n (OfNat.ofNat 1)))
+  (a._@._internal.0.GoldenPhaseCatMap.3293623041._hygCtx._hyg.168 :
+    Not (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catM_det : Eq (Matrix.det CarmenCore.V25.catM) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.catM_eigvec_contracting :
+  Eq
+    (Matrix.mulVec CarmenCore.V25.catMR
+      (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg Real.goldenRatio) Matrix.vecEmpty)))
+    (HSMul.hSMul (HPow.hPow (Inv.inv Real.goldenRatio) (OfNat.ofNat 2))
+      (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg Real.goldenRatio) Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.catM_eigvec_expanding :
+  Eq
+    (Matrix.mulVec CarmenCore.V25.catMR
+      (Matrix.vecCons Real.goldenRatio (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))
+    (HSMul.hSMul (HPow.hPow Real.goldenRatio (OfNat.ofNat 2))
+      (Matrix.vecCons Real.goldenRatio (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.catM_eq_fibQ_sq : Eq CarmenCore.V25.catM (HMul.hMul CarmenCore.V25.fibQ CarmenCore.V25.fibQ) := _
+
+theorem CarmenCore.V25.catM_inv :
+  Eq (Inv.inv CarmenCore.V25.catM)
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 2) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.catM_pow (k : Nat) :
+  Eq (HPow.hPow CarmenCore.V25.catM (HAdd.hAdd k (OfNat.ofNat 1)))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 3))))
+          (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 2))))
+            Matrix.vecEmpty))
+        (Matrix.vecCons
+          (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 2))))
+            (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1))))
+              Matrix.vecEmpty)) Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.catM_pow._proof_1_1 (n : Nat)
+  (a._@._internal.0.GoldenPhaseCatMap.3595967058._hygCtx._hyg.71 :
+    Not
+      (Eq (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd n (OfNat.ofNat 1)))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catM_pow_ne_one (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (HPow.hPow CarmenCore.V25.catM k) (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.catM_pow_ne_one._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.GoldenPhaseCatMap.3293623041._hygCtx._hyg.49 :
+    Not (Eq k (HAdd.hAdd (HSub.hSub k (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catM_pow_ne_one._proof_1_2 (n : Nat) (hk : LE.le (OfNat.ofNat 1) (HAdd.hAdd n (OfNat.ofNat 1)))
+  (a._@._internal.0.GoldenPhaseCatMap.3293623041._hygCtx._hyg.168 :
+    Not (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catM_pow_sub_one_det (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Eq (Matrix.det (HSub.hSub (HPow.hPow CarmenCore.V25.catMR k) (OfNat.ofNat 1)))
+    (HSub.hSub (OfNat.ofNat 2) (Nat.cast (CarmenCore.V25.lucas (HMul.hMul (OfNat.ofNat 2) k)))) :=
+  _
+
+theorem CarmenCore.V25.catM_pow_sub_one_det._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.GoldenPhaseCatMap.3293623041._hygCtx._hyg.49 :
+    Not (Eq k (HAdd.hAdd (HSub.hSub k (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catM_pow_sub_one_det._proof_1_2 (n : Nat)
+  (a._@._internal.0.GoldenPhaseCatMap.3595967058._hygCtx._hyg.71 :
+    Not
+      (Eq (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd n (OfNat.ofNat 1)))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.catM_pow_sub_one_det_ne_zero (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Ne (Matrix.det (HSub.hSub (HPow.hPow CarmenCore.V25.catMR k) (OfNat.ofNat 1))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.catM_pow_sub_one_det_ne_zero._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.GoldenPhaseCatMap.1156002362._hygCtx._hyg.113 :
+    Not (LE.le (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) k))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.det_sub_one_2x2 (a b c : Real) :
+  Eq
+    (Matrix.det
+      (HSub.hSub
+        (DFunLike.coe Matrix.of
+          (Matrix.vecCons (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty))
+            (Matrix.vecCons (Matrix.vecCons b (Matrix.vecCons c Matrix.vecEmpty)) Matrix.vecEmpty))) (OfNat.ofNat 1)))
+    (HAdd.hAdd (HSub.hSub (HSub.hSub (HSub.hSub (HMul.hMul a c) (HMul.hMul b b)) a) c) (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.eigenvalue_product :
+  Eq (HMul.hMul (HPow.hPow Real.goldenRatio (OfNat.ofNat 2)) (HPow.hPow (Inv.inv Real.goldenRatio) (OfNat.ofNat 2)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.fibQ.eq_1 :
+  Eq CarmenCore.V25.fibQ
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.fibQ_pow (k : Nat) :
+  Eq (HPow.hPow CarmenCore.V25.fibQ (HAdd.hAdd k (OfNat.ofNat 1)))
+    (DFunLike.coe Matrix.of
+      (Matrix.vecCons
+        (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 2))))
+          (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 1)))) Matrix.vecEmpty))
+        (Matrix.vecCons
+          (Matrix.vecCons (Nat.cast (Nat.fib (HAdd.hAdd k (OfNat.ofNat 1))))
+            (Matrix.vecCons (Nat.cast (Nat.fib k)) Matrix.vecEmpty)) Matrix.vecEmpty))) :=
+  _
+
+theorem CarmenCore.V25.fibQ_sq :
+  Eq (HMul.hMul CarmenCore.V25.fibQ CarmenCore.V25.fibQ) (HAdd.hAdd CarmenCore.V25.fibQ (OfNat.ofNat 1)) :=
+  _
+
+theorem CarmenCore.V25.fibQ_sq_pow (n : Nat) :
+  Eq (HPow.hPow (HMul.hMul CarmenCore.V25.fibQ CarmenCore.V25.fibQ) n)
+    (HPow.hPow CarmenCore.V25.fibQ (HMul.hMul (OfNat.ofNat 2) n)) :=
+  _
+
+theorem CarmenCore.V25.fibQ_sq_pow._proof_1_1 (n : Nat)
+  (a._@._internal.0.GoldenPhaseCatMap.3595967058._hygCtx._hyg.71 :
+    Not
+      (Eq (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd n (OfNat.ofNat 1)))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.fib_cassini (n : Nat) :
+  Eq
+    (HSub.hSub (HMul.hMul (Nat.cast (Nat.fib n)) (Nat.cast (Nat.fib (HAdd.hAdd n (OfNat.ofNat 2)))))
+      (HPow.hPow (Nat.cast (Nat.fib (HAdd.hAdd n (OfNat.ofNat 1)))) (OfNat.ofNat 2)))
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (HAdd.hAdd n (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.fib_cassini_real (n : Nat) :
+  Eq
+    (HSub.hSub (HMul.hMul (Nat.cast (Nat.fib n)) (Nat.cast (Nat.fib (HAdd.hAdd n (OfNat.ofNat 2)))))
+      (HPow.hPow (Nat.cast (Nat.fib (HAdd.hAdd n (OfNat.ofNat 1)))) (OfNat.ofNat 2)))
+    (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (HAdd.hAdd n (OfNat.ofNat 1))) :=
+  _
+
+theorem CarmenCore.V25.fib_cassini_real_odd (n : Nat) :
+  Eq
+    (HSub.hSub
+      (HMul.hMul (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 1))))
+        (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 3)))))
+      (HPow.hPow (Nat.cast (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2)))) (OfNat.ofNat 2)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem CarmenCore.V25.fib_cassini_real_odd._proof_1_1 (n : Nat)
+  (a._@._internal.0.GoldenPhaseCatMap.2796017640._hygCtx._hyg.196 :
+    Not
+      (Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2))
+        (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd n (OfNat.ofNat 1))))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.fib_twelve : Eq (Nat.fib (OfNat.ofNat 12)) (OfNat.ofNat 144) := _
+
+theorem CarmenCore.V25.hyperbolic :
+  And (LT.lt (OfNat.ofNat 1) (HPow.hPow Real.goldenRatio (OfNat.ofNat 2)))
+    (And (LT.lt (HPow.hPow (Inv.inv Real.goldenRatio) (OfNat.ofNat 2)) (OfNat.ofNat 1))
+      (LT.lt (OfNat.ofNat 0) (HPow.hPow (Inv.inv Real.goldenRatio) (OfNat.ofNat 2)))) :=
+  _
+
+theorem CarmenCore.V25.lucas.eq_1 : Eq (CarmenCore.V25.lucas (OfNat.ofNat 0)) (OfNat.ofNat 2) := _
+
+theorem CarmenCore.V25.lucas.eq_2 : Eq (CarmenCore.V25.lucas (OfNat.ofNat 1)) (OfNat.ofNat 1) := _
+
+theorem CarmenCore.V25.lucas.eq_3 (n : Nat) :
+  Eq (CarmenCore.V25.lucas (Nat.succ (Nat.succ n)))
+    (HAdd.hAdd (CarmenCore.V25.lucas (HAdd.hAdd n (OfNat.ofNat 1))) (CarmenCore.V25.lucas n)) :=
+  _
+
+theorem CarmenCore.V25.lucas.eq_def (x._@.GoldenPhaseCatMap.2599053141._hygCtx._hyg.9 : Nat) :
+  Eq (CarmenCore.V25.lucas x._@.GoldenPhaseCatMap.2599053141._hygCtx._hyg.9)
+    (CarmenCore.V25.lucas.match_1 (fun (x._@.Init.Prelude.427477602._hygCtx._hyg.10 : Nat) => Nat)
+      x._@.GoldenPhaseCatMap.2599053141._hygCtx._hyg.9 (fun (_ : Unit) => OfNat.ofNat 2)
+      (fun (_ : Unit) => OfNat.ofNat 1)
+      (fun (n : Nat) => HAdd.hAdd (CarmenCore.V25.lucas (HAdd.hAdd n (OfNat.ofNat 1))) (CarmenCore.V25.lucas n))) :=
+  _
+
+theorem CarmenCore.V25.lucas_even (k : Nat) (hk : LE.le (OfNat.ofNat 1) k) :
+  Eq (CarmenCore.V25.lucas (HMul.hMul (OfNat.ofNat 2) k))
+    (HAdd.hAdd (Nat.fib (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)))
+      (Nat.fib (HSub.hSub (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)))) :=
+  _
+
+theorem CarmenCore.V25.lucas_even._proof_1_1 (k : Nat) (hk : LE.le (OfNat.ofNat 1) k)
+  (a._@._internal.0.GoldenPhaseCatMap.3293623041._hygCtx._hyg.49 :
+    Not (Eq k (HAdd.hAdd (HSub.hSub k (OfNat.ofNat 1)) (OfNat.ofNat 1)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.lucas_even._proof_1_2 (n : Nat)
+  (a._@._internal.0.GoldenPhaseCatMap.3595967058._hygCtx._hyg.71 :
+    Not
+      (Eq (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd n (OfNat.ofNat 1)))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.lucas_fib_pair (n : Nat) :
+  And
+    (Eq (CarmenCore.V25.lucas (HAdd.hAdd n (OfNat.ofNat 1)))
+      (HAdd.hAdd (Nat.fib (HAdd.hAdd n (OfNat.ofNat 2))) (Nat.fib n)))
+    (Eq (CarmenCore.V25.lucas (HAdd.hAdd n (OfNat.ofNat 2)))
+      (HAdd.hAdd (Nat.fib (HAdd.hAdd n (OfNat.ofNat 3))) (Nat.fib (HAdd.hAdd n (OfNat.ofNat 1))))) :=
+  _
+
+theorem CarmenCore.V25.lucas_lt (n : Nat) (hn : LE.le (OfNat.ofNat 2) n) :
+  LT.lt (OfNat.ofNat 2) (CarmenCore.V25.lucas n) :=
+  _
+
+theorem CarmenCore.V25.lucas_lt._proof_1_5 (n : Nat) (h : LT.lt (OfNat.ofNat 2) n)
+  (a._@._internal.0.GoldenPhaseCatMap.799087115._hygCtx._hyg.62 :
+    Not (Eq n (HAdd.hAdd (HSub.hSub n (OfNat.ofNat 3)) (OfNat.ofNat 3)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.lucas_lt._proof_1_6 (m : Nat)
+  (a._@._internal.0.GoldenPhaseCatMap.799087115._hygCtx._hyg.218 :
+    Not (LE.le (OfNat.ofNat 2) (HAdd.hAdd m (OfNat.ofNat 2)))) :
+  False :=
+  _
+
+theorem CarmenCore.V25.lucas_lt._unary :
+  forall (_x : PSigma (fun (n : Nat) => LE.le (OfNat.ofNat 2) n)), LT.lt (OfNat.ofNat 2) (CarmenCore.V25.lucas _x.1) :=
+  _
+
+theorem CarmenCore.V25.lyapunov_exponents :
+  And
+    (Eq (Real.log (HPow.hPow Real.goldenRatio (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) (Real.log Real.goldenRatio)))
+    (And
+      (Eq (Real.log (HPow.hPow (Inv.inv Real.goldenRatio) (OfNat.ofNat 2)))
+        (Neg.neg (HMul.hMul (OfNat.ofNat 2) (Real.log Real.goldenRatio))))
+      (LT.lt (OfNat.ofNat 0) (Real.log Real.goldenRatio))) :=
+  _
+
+theorem _private.GoldenPhaseCatMap.0.CarmenCore.V25.lucas.match_1.eq_1.{u_1} (motive : Nat → Sort u_1)
+  (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : (forall (n : Nat), motive (Nat.succ (Nat.succ n)))) :
+  Eq (CarmenCore.V25.lucas.match_1 motive (OfNat.ofNat 0) h_1 h_2 h_3) (h_1 Unit.unit) :=
+  _
+
+theorem _private.GoldenPhaseCatMap.0.CarmenCore.V25.lucas.match_1.eq_2.{u_1} (motive : Nat → Sort u_1)
+  (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : (forall (n : Nat), motive (Nat.succ (Nat.succ n)))) :
+  Eq (CarmenCore.V25.lucas.match_1 motive (OfNat.ofNat 1) h_1 h_2 h_3) (h_2 Unit.unit) :=
+  _
+
+theorem _private.GoldenPhaseCatMap.0.CarmenCore.V25.lucas.match_1.eq_3.{u_1} (motive : Nat → Sort u_1) (n : Nat)
+  (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : (forall (n : Nat), motive (Nat.succ (Nat.succ n)))) :
+  Eq (CarmenCore.V25.lucas.match_1 motive (Nat.succ (Nat.succ n)) h_1 h_2 h_3) (h_3 n) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

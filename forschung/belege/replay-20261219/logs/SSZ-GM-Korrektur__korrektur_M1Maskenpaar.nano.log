@@ -1,0 +1,130 @@
+theorem SSZ.M1.EmptySite.eq_1 :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (v : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq (SSZ.M1.EmptySite v x)
+    (And (Eq (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val v)) x) (OfNat.ofNat 0))
+      (And (Eq (SSZPaper.Korrektur.Analytic.matterGradientSq (Prod.fst (Subtype.val v)) x) (OfNat.ofNat 0))
+        (Eq (SSZPaper.Korrektur.Analytic.fieldGradientSq (Prod.snd (Subtype.val v)) x) (OfNat.ofNat 0)))) :=
+  _
+
+theorem SSZ.M1.MaskPair._proof_1 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)
+    SSZPaper.Korrektur.Analytic.Space :=
+  _
+
+theorem SSZ.M1.SameSite.eq_1 :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq (SSZ.M1.SameSite s u x)
+    (And
+      (Eq (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x)
+        (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val s)) x))
+      (And
+        (Eq (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)
+          (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val s)) x))
+        (And
+          (Eq (SSZPaper.Korrektur.Analytic.matterGradientSq (Prod.fst (Subtype.val u)) x)
+            (SSZPaper.Korrektur.Analytic.matterGradientSq (Prod.fst (Subtype.val s)) x))
+          (Eq (SSZPaper.Korrektur.Analytic.fieldGradientSq (Prod.snd (Subtype.val u)) x)
+            (SSZPaper.Korrektur.Analytic.fieldGradientSq (Prod.snd (Subtype.val s)) x))))) :=
+  _
+
+theorem SSZ.M1.localize._proof_1 :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask),
+  SSZ.M1.Ready s m → SSZPaper.Korrektur.Analytic.QuarticAdmissible p
+    (Prod.fst
+      (Prod.mk (SSZ.M1.maskedMatter m (Prod.fst (Subtype.val s))) (SSZ.M1.maskedField m (Prod.snd (Subtype.val s)))))
+    (Prod.snd
+      (Prod.mk (SSZ.M1.maskedMatter m (Prod.fst (Subtype.val s))) (SSZ.M1.maskedField m (Prod.snd (Subtype.val s))))) :=
+  _
+
+theorem SSZ.M1.localize.congr_simp :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s s : SSZPaper.Korrektur.Analytic.QuarticDomain p) (e_s : Eq s s)
+    (m m : SSZ.M1.Mask) (e_m : Eq m m) (h : SSZ.M1.Ready s m),
+  Eq (SSZ.M1.localize s m _) (SSZ.M1.localize s m _) :=
+  _
+
+theorem SSZ.M1.localize.eq_1 :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (h : SSZ.M1.Ready s m),
+  Eq (SSZ.M1.localize s m _)
+    (Subtype.mk
+      (Prod.mk (SSZ.M1.maskedMatter m (Prod.fst (Subtype.val s))) (SSZ.M1.maskedField m (Prod.snd (Subtype.val s))))
+      _) :=
+  _
+
+theorem SSZ.M1.localize_one :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (h : SSZ.M1.Ready s m) {x : SSZPaper.Korrektur.Analytic.Space},
+  SSZ.M1.FlatMask m x (OfNat.ofNat 1) → SSZ.M1.SameSite s (SSZ.M1.localize s m _) x :=
+  _
+
+theorem SSZ.M1.localize_pair :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m k : SSZ.M1.Mask) (h : SSZ.M1.Ready s m) (g : SSZ.M1.Ready s k) {S : Set SSZPaper.Korrektur.Analytic.Space}
+    {r : Real},
+  SSZ.M1.MaskPair m k S r → SSZ.M1.ShellCut p s (SSZ.M1.localize s m _) (SSZ.M1.localize s k _) S r :=
+  _
+
+theorem SSZ.M1.localize_product :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (h : SSZ.M1.Ready s m) {x : SSZPaper.Korrektur.Analytic.Space} {r : Real},
+  (forall (i : Fin (OfNat.ofNat 3)), LE.le (abs (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x)) r) → SSZ.M1.CutAt p s
+    (SSZ.M1.localize s m _) x r :=
+  _
+
+theorem SSZ.M1.localize_zero :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (h : SSZ.M1.Ready s m) {x : SSZPaper.Korrektur.Analytic.Space},
+  SSZ.M1.FlatMask m x (OfNat.ofNat 0) → SSZ.M1.EmptySite (SSZ.M1.localize s m _) x :=
+  _
+
+theorem SSZ.M1.maskedField.eq_1 (m : SSZ.M1.Mask) (f : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  Eq (SSZ.M1.maskedField m f)
+    (SSZPaper.Korrektur.Analytic.SegmentProfile.mk
+      (HMul.hMul (SSZ.M1.Mask.a m) (SSZPaper.Korrektur.Analytic.SegmentProfile.y f))
+      (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HAdd.hAdd (HMul.hMul (SSZ.M1.Mask.a m x) (SSZPaper.Korrektur.Analytic.SegmentProfile.grad f i x))
+        (HMul.hMul (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x) (SSZPaper.Korrektur.Analytic.SegmentProfile.y f x))) _ _
+      _) :=
+  _
+
+theorem SSZ.M1.no_mask_split (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Exists
+    (fun (Q₀ : Real) =>
+    And (GT.gt Q₀ (OfNat.ofNat 0))
+      (forall (Q : Real),
+      LT.lt (OfNat.ofNat 0) Q → LT.lt Q Q₀ → (forall (e : Real)
+        (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+      (forall (m k : Nat → SSZ.M1.Mask) (a b : Real),
+      LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → Filter.Tendsto (fun (n : Nat) => SSZ.M1.maskJ (m n) (s n))
+          Filter.atTop (nhds a) →
+      Filter.Tendsto (fun (n : Nat) => SSZ.M1.maskJ (k n) (s n)) Filter.atTop (nhds b) → (forall (S :
+          Nat → Set SSZPaper.Korrektur.Analytic.Space) (r : Nat → Real) (B : Real),
+      LT.lt (OfNat.ofNat 0) B → Filter.Tendsto
+          (fun (n : Nat) =>
+          MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (S n))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (s n) x)) Filter.atTop
+          (nhds (OfNat.ofNat 0)) →
+      Filter.Eventually
+          (fun (n : Nat) =>
+          And (MeasurableSet (S n))
+            (And (Ne (DFunLike.coe MeasureTheory.MeasureSpace.volume (S n)) Top.top)
+              (And (LE.le (OfNat.ofNat 0) (r n))
+                (And (LE.le (r n) (OfNat.ofNat 1))
+                  (And
+                    (LE.le
+                      (HMul.hMul (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume (S n))
+                        (HPow.hPow (r n) (OfNat.ofNat 3))) B) (SSZ.M1.MaskPair (m n) (k n) (S n) (r n)))))))
+          Filter.atTop →
+      False))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

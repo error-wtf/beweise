@@ -1,0 +1,64 @@
+theorem SSZ.M1.profile_fourth_integrable (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  forall {B : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 2))) B →
+  (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x) (OfNat.ofNat 2))) B) →
+  MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 4)) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.profile_fourth_small (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  forall {B K ε : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le B K → LT.lt (OfNat.ofNat 0) ε → LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 2))) B →
+  (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x) (OfNat.ofNat 2))) B) →
+  LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 2))) (HPow.hPow ε (OfNat.ofNat 2)) →
+  LE.le
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 4)))
+    (HMul.hMul (HMul.hMul ε (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul SSZ.M1.unitSobolev K))) B) :=
+  _
+
+theorem SSZ.M1.sixth_scale_bound (f : SSZPaper.Korrektur.Analytic.RealProfile) :
+  forall {B : Real},
+  LT.lt (OfNat.ofNat 0) B → LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 2))) B →
+  (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.grad f i x) (OfNat.ofNat 2))) B) →
+  LE.le
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f f x) (OfNat.ofNat 6)))
+    (HMul.hMul (HPow.hPow B (OfNat.ofNat 3)) SSZ.M1.unitSobolev) :=
+  _
+
+theorem SSZ.M1.unitSobolev_nonneg : LE.le (OfNat.ofNat 0) SSZ.M1.unitSobolev := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,232 @@
+theorem RH.NearFrequencyAndEulerGap.eulerProd.eq_1 (S : Finset Nat) (z : Nat → Complex) :
+  Eq (RH.NearFrequencyAndEulerGap.eulerProd S z)
+    (Finset.prod S
+      (fun (p : Nat) => HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (z p) (Complex.ofReal (Real.sqrt (Nat.cast p)))))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors (S : Finset Nat)
+  (hS : (forall (p : Nat), Membership.mem S p → Nat.Prime p)) (z : Nat → Complex) :
+  Eq (RH.NearFrequencyAndEulerGap.eulerProd S z)
+    (Finset.sum (Nat.divisors (Finset.prod S (fun (a : Nat) => a)))
+      (fun (n : Nat) =>
+      HMul.hMul
+        (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (Complex.ofReal (Real.sqrt (Nat.cast n))))
+        (Finset.prod (Nat.primeFactors n) (fun (a._@._internal._hyg.0 : Nat) => z a._@._internal._hyg.0)))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_2 :
+  forall {n m : Nat}, Eq (Membership.mem (Nat.divisors m) n) (And (Dvd.dvd n m) (Ne m (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Data.Finset.Lattice.Basic.1269343163._hygCtx._hyg.3 : DecidableEq α]
+    {s t : Finset α} {a : α},
+  Eq (Membership.mem (Union.union s t) a) (Or (Membership.mem s a) (Membership.mem t a)) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_4.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} [inst._@.Mathlib.Data.Finset.Image.4086493924._hygCtx._hyg.5 : DecidableEq β]
+    {f : α → β} {s : Finset α} {b : β},
+  Eq (Membership.mem (Finset.image f s) b) (Exists (fun (a : α) => And (Membership.mem s a) (Eq (f a) b))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Defs.1984644472._hygCtx._hyg.4 : MulZeroClass M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Defs.1984644472._hygCtx._hyg.7 : NoZeroDivisors M₀] {a b : M₀},
+  Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) (Or (Eq a (OfNat.ofNat 0)) (Eq b (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_eq_sum_divisors._simp_1_6 :
+  forall {p q : Prop}, Eq (Not (Or p q)) (And (Not p) (Not q)) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail (H : Nat) (θ : Nat → Real) :
+  Eq
+    (HSub.hSub
+      (RH.NearFrequencyAndEulerGap.eulerProd (Finset.filter Nat.Prime (Finset.Icc (OfNat.ofNat 1) H))
+        (fun (p : Nat) => Complex.exp (HMul.hMul Complex.I (Complex.ofReal (θ p)))))
+      (RH.DirectedCorrelationAndTorus.evalTorus H θ))
+    (Finset.sum
+      (Finset.filter (fun (_a : Nat) => LT.lt H _a)
+        (Nat.divisors (Finset.prod (Finset.filter Nat.Prime (Finset.Icc (OfNat.ofNat 1) H)) (fun (a : Nat) => a))))
+      (fun (n : Nat) =>
+      HMul.hMul
+        (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (Complex.ofReal (Real.sqrt (Nat.cast n))))
+        (Finset.prod (Nat.primeFactors n)
+          (fun (p : Nat) => Complex.exp (HMul.hMul Complex.I (Complex.ofReal (θ p))))))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_1 (H n p : Nat)
+  (hpos : LT.lt (OfNat.ofNat 0) (DFunLike.coe (Nat.factorization n) p))
+  (hle1 : LE.le (DFunLike.coe (Nat.factorization n) p) (OfNat.ofNat 1))
+  (a._@._internal.0.NearFrequencyAndEulerGap.4067040454._hygCtx._hyg.673 :
+    Not (Eq (DFunLike.coe (Nat.factorization n) p) (OfNat.ofNat 1))) :
+  False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_5 (H n : Nat)
+  (hn1 : LE.le (OfNat.ofNat 1) n)
+  (a._@._internal.0.Init.Grind.Ring.Basic.2988418992._hygCtx._hyg.148 : Not (LT.lt (OfNat.ofNat 0) n)) :
+  False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_6 (H n : Nat) (hnH : LE.le n H)
+  (a._@._internal._hyg.0 : LT.lt H n) :
+  False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._proof_1_7 (H n : Nat)
+  (hnle : Not (LT.lt H n)) (a._@._internal.0.NearFrequencyAndEulerGap.4067040454._hygCtx._hyg.1268 : Not (LE.le n H)) :
+  False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._simp_1_2.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._simp_1_3.{u_1} :
+  forall {α : Type u_1} [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.4 : Preorder α]
+    [inst._@.Mathlib.Order.Interval.Finset.Defs.2403729426._hygCtx._hyg.7 : LocallyFiniteOrder α] {a b x : α},
+  Eq (Membership.mem (Finset.Icc a b) x) (And (LE.le a x) (LE.le x b)) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.eulerProd_sub_evalTorus_eq_smooth_tail._simp_1_4 :
+  forall {n m : Nat}, Eq (Membership.mem (Nat.divisors m) n) (And (Dvd.dvd n m) (Ne m (OfNat.ofNat 0))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.fourier_B_abs_le_normSq (H : Nat) :
+  forall {X : Real},
+  LT.lt (OfNat.ofNat 0) X → (forall {khat : Real → Complex},
+  MeasureTheory.Integrable khat MeasureTheory.MeasureSpace.volume → LE.le
+    (Norm.norm
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (t : Real) =>
+        HMul.hMul
+          (HMul.hMul (khat t)
+            (Complex.exp (HMul.hMul (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal t)) (Complex.ofReal (Real.log X)))))
+          (HPow.hPow (RH.TorusMoebiusMellin.M_poly H t) (OfNat.ofNat 2)))))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (t : Real) =>
+      HMul.hMul (Norm.norm (khat t)) (HPow.hPow (Norm.norm (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds :
+  forall {m n : Real},
+  LT.lt (OfNat.ofNat 0) m → LE.le m n → And
+    (LE.le (HDiv.hDiv (HSub.hSub n m) n) (HSub.hSub (Real.log n) (Real.log m)))
+    (LE.le (HSub.hSub (Real.log n) (Real.log m)) (HDiv.hDiv (HSub.hSub n m) m)) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.log_diff_bounds._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.near_freq_step_bounds :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 1) n → And
+    (LE.le (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)))
+      (HSub.hSub (Real.log (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1))) (Real.log (Nat.cast n))))
+    (LE.le (HSub.hSub (Real.log (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1))) (Real.log (Nat.cast n)))
+      (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast n))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.windowed_normSq_decomp (H : Nat) :
+  forall {w what : Real → Complex},
+  MeasureTheory.Integrable what MeasureTheory.MeasureSpace.volume → (forall (v : Real),
+    Eq (w v)
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (t : Real) =>
+          HMul.hMul (what t)
+            (Complex.exp (HMul.hMul (HMul.hMul Complex.I (Complex.ofReal t)) (Complex.ofReal v))))))) →
+  Eq
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (t : Real) =>
+        HMul.hMul (what t)
+          (Complex.ofReal (HPow.hPow (Norm.norm (RH.TorusMoebiusMellin.M_poly H t)) (OfNat.ofNat 2))))))
+    (HAdd.hAdd
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+        (fun (a : Nat) =>
+        HMul.hMul
+          (Complex.ofReal
+            (HDiv.hDiv (HPow.hPow (Int.cast (DFunLike.coe ArithmeticFunction.moebius a)) (OfNat.ofNat 2)) (Nat.cast a)))
+          (w (OfNat.ofNat 0))))
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) H)
+        (fun (a : Nat) =>
+        Finset.sum (Finset.filter (fun (y : Nat) => Ne a y) (Finset.Icc (OfNat.ofNat 1) H))
+          (fun (b : Nat) =>
+          HMul.hMul
+            (HDiv.hDiv
+              (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius a))
+                (Int.cast (DFunLike.coe ArithmeticFunction.moebius b)))
+              (HMul.hMul (Complex.ofReal (Real.sqrt (Nat.cast a))) (Complex.ofReal (Real.sqrt (Nat.cast b)))))
+            (w (HSub.hSub (Real.log (Nat.cast a)) (Real.log (Nat.cast b)))))))) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.windowed_normSq_decomp._simp_1_1.{u_1} :
+  forall {α : Type u_1} {p : α → Prop}
+    [inst._@.Mathlib.Data.Finset.Filter.4129951353._hygCtx._hyg.10 : DecidablePred p] {s : Finset α} {a : α},
+  Eq (Membership.mem (Finset.filter p s) a) (And (Membership.mem s a) (p a)) :=
+  _
+
+theorem RH.NearFrequencyAndEulerGap.windowed_normSq_decomp._simp_1_2.{u_1} :
+  forall {α : Type u_1} {a b : α}, Eq (Membership.mem (Singleton.singleton a) b) (Eq b a) :=
+  _
+
+theorem _private.NearFrequencyAndEulerGap.0.RH.NearFrequencyAndEulerGap.squarefree_finset_prod (S : Finset Nat)
+  (hS : (forall (p : Nat), Membership.mem S p → Nat.Prime p)) :
+  Squarefree (Finset.prod S (fun (a : Nat) => a)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

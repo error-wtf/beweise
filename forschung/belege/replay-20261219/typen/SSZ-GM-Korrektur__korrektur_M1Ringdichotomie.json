@@ -1,0 +1,20 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.outer_jsite_vanishes",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (a : ℕ → SSZPaper.Korrektur.Analytic.Space) (R : ℕ → ℝ) (hp : ∀ (n : ℕ), 0 < R n),\n  (∀ᶠ (n : ℕ) in Filter.atTop,\n      SSZ.M1.SafeField (↑(s n)).2 ∧ MeasureTheory.Integrable (SSZ.M1.shellData (s n)) MeasureTheory.volume) →\n    Filter.Tendsto\n        (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.annulus (a n) (R n), SSZ.M1.shellData (s n) x)\n        Filter.atTop (nhds 0) →\n      Filter.Tendsto (fun n => SSZ.M1.maskJ (SSZ.M1.complementMask (SSZ.M1.radialMask (a n) (R n) ⋯)) (s n))\n          Filter.atTop (nhds 0) →\n        Filter.Tendsto\n          (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in (SSZ.M1.EuBall (a n) (R n))ᶜ, SSZ.M1.jSite (s n) x)\n          Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.radial_mask_subsequence",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (a : ℕ → SSZPaper.Korrektur.Analytic.Space) (R : ℕ → ℝ) (hp : ∀ (n : ℕ), 0 < R n),\n  Filter.Tendsto R Filter.atTop Filter.atTop →\n    ∀ {c K : ℝ},\n      0 < c →\n        (∀ᶠ (n : ℕ) in Filter.atTop,\n            c ≤\n              ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall (a n) 2,\n                SSZPaper.Korrektur.Analytic.density (↑(s n)).1 x) →\n          (∀ᶠ (n : ℕ) in Filter.atTop,\n              SSZ.M1.SafeField (↑(s n)).2 ∧\n                MeasureTheory.Integrable (SSZ.M1.shellData (s n)) MeasureTheory.volume ∧\n                  ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.shellData (s n) x ≤ K) →\n            ∃ α β,\n              0 < α ∧\n                0 ≤ β ∧\n                  ∃ φ,\n                    StrictMono φ ∧\n                      Filter.Tendsto (fun n => SSZ.M1.maskJ (SSZ.M1.radialMask (a (φ n)) (R (φ n)) ⋯) (s (φ n)))\n                          Filter.atTop (nhds α) ∧\n                        Filter.Tendsto\n                          (fun n =>\n                            SSZ.M1.maskJ (SSZ.M1.complementMask (SSZ.M1.radialMask (a (φ n)) (R (φ n)) ⋯)) (s (φ n)))\n                          Filter.atTop (nhds β)"
+ }
+]

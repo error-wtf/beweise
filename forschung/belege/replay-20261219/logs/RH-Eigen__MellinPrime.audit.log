@@ -1,0 +1,10 @@
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.primeMellin","type":"∀ {s : ℂ},\n  1 < s.re → ∫ (x : ℝ) in Set.Ioi 1, ∑' (n : ℕ), RHResearch.weightedRamp s n x = LSeries JumpLog.Λc s / (s * (s - 1))"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.weightedRamp_integral","type":"∀ {s : ℂ},\n  1 < s.re →\n    ∀ (n : ℕ),\n      have μ := MeasureTheory.volume.restrict (Set.Ioi 1);\n      MeasureTheory.Integrable (RHResearch.weightedRamp s n) μ ∧\n        ∫ (x : ℝ), RHResearch.weightedRamp s n x ∂μ = LSeries.term JumpLog.Λc s n / (s * (s - 1))"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.archLog.eq_1","type":"∀ (s : ℂ), RHResearch.archLog s = 1 / s + 1 / (s - 1) - ↑(Real.log Real.pi) / 2 + (s / 2).digamma / 2"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.primeMellin_eq_jumpLog","type":"∀ {s : ℂ},\n  1 < s.re →\n    JumpTransfer.J s ≠ 0 ∧\n      ∫ (x : ℝ) in Set.Ioi 1, ∑' (n : ℕ), RHResearch.weightedRamp s n x =\n        (RHResearch.archLog s - deriv JumpTransfer.J s / JumpTransfer.J s) / (s * (s - 1))"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.weightedRamp.eq_1","type":"∀ (s : ℂ) (n : ℕ) (x : ℝ), RHResearch.weightedRamp s n x = JumpLog.Λc n * RHResearch.ramp n x * ↑x ^ (-s - 1)"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.weightedRamp_norm_cast","type":"∀ (s : ℂ) (n : ℕ) (x : ℝ), ↑‖RHResearch.weightedRamp s n x‖ = RHResearch.weightedRamp (↑s.re) n x"}
+MV_ROW {"axioms":["propext"],"name":"RHResearch.archLog._proof_1","type":"(1 + 1).AtLeastTwo"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.weightedRamp_summable","type":"∀ {s : ℂ}, 1 < s.re → Summable fun n => ∫ (x : ℝ) in Set.Ioi 1, ‖RHResearch.weightedRamp s n x‖"}
+MV_ROW {"axioms":["propext","Classical.choice","Quot.sound"],"name":"RHResearch.ramp.eq_1","type":"∀ (n : ℕ) (x : ℝ), RHResearch.ramp n x = (Set.Ioi ↑n).indicator (fun y => ↑y / ↑n - 1) x"}
+MV_END 9

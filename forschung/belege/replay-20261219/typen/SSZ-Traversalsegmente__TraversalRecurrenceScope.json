@@ -1,0 +1,72 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalRecurrenceScope.conserved_form",
+  "type": "∀ (a x y : ℝ),\n  TraversalRecurrenceScope.form a (TraversalRecurrenceScope.step a (x, y)) = TraversalRecurrenceScope.form a (x, y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalRecurrenceScope.endpoint_growth",
+  "type": "∀ (n : ℕ), (TraversalRecurrenceScope.step 1)^[n] (1, 0) = (↑n + 1, ↑n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalRecurrenceScope.form.eq_1",
+  "type": "∀ (a : ℝ) (p : ℝ × ℝ), TraversalRecurrenceScope.form a p = TraversalRecurrenceScope.sqNorm p - 2 * a * p.1 * p.2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalRecurrenceScope.form_pos",
+  "type": "∀ {a x y : ℝ}, |a| < 1 → (x, y) ≠ (0, 0) → 0 < TraversalRecurrenceScope.form a (x, y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalRecurrenceScope.sqNorm.eq_1",
+  "type": "∀ (p : ℝ × ℝ), TraversalRecurrenceScope.sqNorm p = p.1 ^ 2 + p.2 ^ 2"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "TraversalRecurrenceScope.step._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalRecurrenceScope.step.eq_1",
+  "type": "∀ (a : ℝ) (p : ℝ × ℝ), TraversalRecurrenceScope.step a p = (2 * a * p.1 - p.2, p.1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalRecurrenceScope.step_is_euclidean_iff",
+  "type": "∀ (a : ℝ),\n  (∀ (x y : ℝ),\n      TraversalRecurrenceScope.sqNorm (TraversalRecurrenceScope.step a (x, y)) =\n        TraversalRecurrenceScope.sqNorm (x, y)) ↔\n    a = 0"
+ }
+]

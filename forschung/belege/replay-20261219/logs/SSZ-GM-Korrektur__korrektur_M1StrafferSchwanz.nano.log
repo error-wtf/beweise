@@ -1,0 +1,81 @@
+theorem SSZ.M1.exterior_tendsto_zero :
+  forall {f : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume → (forall (a : SSZPaper.Korrektur.Analytic.Space),
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Compl.compl (SSZ.M1.EuBall a (Nat.cast n))))
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => f x)) Filter.atTop (nhds (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.M1.minimizing_uniform_tight (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Exists
+    (fun (Q₀ : Real) =>
+    And (GT.gt Q₀ (OfNat.ofNat 0))
+      (forall (Q : Real),
+      LT.lt (OfNat.ofNat 0) Q → LT.lt Q Q₀ → Exists
+        (fun (c : Real) =>
+        And (LT.lt (OfNat.ofNat 0) c)
+          (forall (e : Real) (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+          SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+          Exists
+            (fun (φ : Nat → Nat) =>
+            Exists
+              (fun (a : Nat → SSZPaper.Korrektur.Analytic.Space) =>
+              And (StrictMono φ)
+                (And
+                  (forall (n : Nat),
+                  LE.le c
+                    (MeasureTheory.integral
+                      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+                        (SSZ.M1.EuBall (a n) (OfNat.ofNat 2)))
+                      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+                      SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val (s (φ n)))) x)))
+                  (And
+                    (forall (n : Nat),
+                    And (SSZ.M1.SafeField (Prod.snd (Subtype.val (s (φ n)))))
+                      (And
+                        (MeasureTheory.Integrable
+                          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+                          HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq (Prod.snd (Subtype.val (s (φ n)))) x)
+                            (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+                        (And (MeasureTheory.Integrable (SSZ.M1.shellData (s (φ n))) MeasureTheory.MeasureSpace.volume)
+                          (LE.le
+                            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                              (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (s (φ n)) x))
+                            (SSZ.M1.shellBudget p (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q))))))
+                    (forall (ε : Real),
+                    LT.lt (OfNat.ofNat 0) ε → Exists
+                      (fun (R : Real) =>
+                      And (LT.lt (OfNat.ofNat 0) R)
+                        (forall (n : Nat),
+                        LT.lt
+                          (MeasureTheory.integral
+                            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+                              (Compl.compl (SSZ.M1.EuBall (a n) R)))
+                            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (s (φ n)) x))
+                          ε))))))))))) :=
+  _
+
+theorem SSZ.M1.uniform_tight_of_joint :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (a : Nat → SSZPaper.Korrektur.Analytic.Space),
+  SSZ.M1.JointTight s a → (forall (n : Nat),
+    MeasureTheory.Integrable (SSZ.M1.shellData (s n)) MeasureTheory.MeasureSpace.volume) →
+  (forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (R : Real) =>
+    And (LT.lt (OfNat.ofNat 0) R)
+      (forall (n : Nat),
+      LT.lt
+        (MeasureTheory.integral
+          (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Compl.compl (SSZ.M1.EuBall (a n) R)))
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (s n) x)) ε))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

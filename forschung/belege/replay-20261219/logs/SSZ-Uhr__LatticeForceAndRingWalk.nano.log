@@ -1,0 +1,403 @@
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch :
+  forall {hbar c τ θ F q0 t : Real},
+  LT.lt (OfNat.ofNat 0) hbar → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) τ → LT.lt (OfNat.ofNat 0) θ →
+  LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → (let qOfT : Real → Real :=
+    fun (s : Real) => HAdd.hAdd q0 (HMul.hMul (HDiv.hDiv (HMul.hMul F (HMul.hMul c τ)) hbar) s);
+  And
+    (HasDerivAt (fun (s : Real) => HMul.hMul (HDiv.hDiv hbar τ) (InnerSegmentation.eps θ (qOfT s)))
+      (HMul.hMul (HMul.hMul c (InnerSegmentation.betaG θ (qOfT t))) F) t)
+    (And
+      (Ne (Real.cos (qOfT t)) (OfNat.ofNat 0) → HasDerivAt
+        (fun (s : Real) => HMul.hMul c (InnerSegmentation.betaG θ (qOfT s)))
+        (HDiv.hDiv F (InnerSegmentation.mCan hbar c τ θ (qOfT t))) t)
+      (And
+        (HasDerivAt
+          (fun (s : Real) => HMul.hMul (HMul.hMul (HDiv.hDiv hbar (HMul.hMul c τ)) (Real.cos θ)) (Real.sin (qOfT s)))
+          (HMul.hMul (HMul.hMul F (Real.cos θ)) (Real.cos (qOfT t))) t)
+        (HasDerivAt (fun (s : Real) => HMul.hMul (HDiv.hDiv hbar τ) (Real.sin (InnerSegmentation.eps θ (qOfT s))))
+          (HMul.hMul (HMul.hMul c (InnerSegmentation.betaG θ (qOfT t)))
+            (HMul.hMul (HMul.hMul F (Real.cos θ)) (Real.cos (qOfT t)))) t)))) :=
+  _
+
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.adiabatic_work_energy_and_effective_force_mismatch._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.inner_outer_ibp_separation :
+  forall {w w' S_in dS_in S_out dS_out : Real → Real} {t0 t1 : Real},
+  (forall (t : Real), Membership.mem (Set.uIcc t0 t1) t → HasDerivAt w (w' t) t) → (forall (t : Real),
+    Membership.mem (Set.uIcc t0 t1) t → LT.lt (OfNat.ofNat 0) (S_in t)) →
+  (forall (t : Real), Membership.mem (Set.uIcc t0 t1) t → LT.lt (OfNat.ofNat 0) (S_out t)) → (forall (t : Real),
+    Membership.mem (Set.uIcc t0 t1) t → HasDerivAt S_in (dS_in t) t) →
+  (forall (t : Real), Membership.mem (Set.uIcc t0 t1) t → HasDerivAt S_out (dS_out t) t) → IntervalIntegrable w'
+      MeasureTheory.MeasureSpace.volume t0 t1 →
+  IntervalIntegrable (fun (t : Real) => HDiv.hDiv (dS_in t) (S_in t)) MeasureTheory.MeasureSpace.volume t0 t1 →
+  IntervalIntegrable (fun (t : Real) => HDiv.hDiv (dS_out t) (S_out t)) MeasureTheory.MeasureSpace.volume t0 t1 → And
+    (Eq
+      (intervalIntegral
+        (fun (t : Real) => HMul.hMul (w t) (HAdd.hAdd (HDiv.hDiv (dS_in t) (S_in t)) (HDiv.hDiv (dS_out t) (S_out t))))
+        t0 t1 MeasureTheory.MeasureSpace.volume)
+      (HSub.hSub
+        (HSub.hSub
+          (HSub.hSub (HMul.hMul (w t1) (Real.log (HMul.hMul (S_in t1) (S_out t1))))
+            (HMul.hMul (w t0) (Real.log (HMul.hMul (S_in t0) (S_out t0)))))
+          (intervalIntegral (fun (t : Real) => HMul.hMul (w' t) (Real.log (S_in t))) t0 t1
+            MeasureTheory.MeasureSpace.volume))
+        (intervalIntegral (fun (t : Real) => HMul.hMul (w' t) (Real.log (S_out t))) t0 t1
+          MeasureTheory.MeasureSpace.volume)))
+    (Exists
+        (fun (S0 : Real) =>
+        And (LT.lt (OfNat.ofNat 0) S0)
+          (forall (t : Real),
+          Membership.mem (Set.uIcc t0 t1) t → And (Eq (S_out t) S0) (Eq (dS_out t) (OfNat.ofNat 0)))) →
+    Eq
+      (intervalIntegral
+        (fun (t : Real) => HMul.hMul (w t) (HAdd.hAdd (HDiv.hDiv (dS_in t) (S_in t)) (HDiv.hDiv (dS_out t) (S_out t))))
+        t0 t1 MeasureTheory.MeasureSpace.volume)
+      (HSub.hSub (HSub.hSub (HMul.hMul (w t1) (Real.log (S_in t1))) (HMul.hMul (w t0) (Real.log (S_in t0))))
+        (intervalIntegral (fun (t : Real) => HMul.hMul (w' t) (Real.log (S_in t))) t0 t1
+          MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem InnerSegmentation.latticeTranslate.eq_1 (ψ : ReferenceQuantumWalk.State Int) (n : Int) :
+  Eq (InnerSegmentation.latticeTranslate ψ n) (ψ (HSub.hSub n (OfNat.ofNat 1))) :=
+  _
+
+theorem InnerSegmentation.lineStep.eq_1 (θ : Real) :
+  Eq (InnerSegmentation.lineStep θ)
+    (ReferenceQuantumWalk.update (fun (n : Int) => HSub.hSub n (OfNat.ofNat 1))
+      (fun (a : Int) => HAdd.hAdd a (OfNat.ofNat 1))
+      (fun (x._@.LatticeForceAndRingWalk.337306543._hygCtx._hyg.47 : Int) => θ)) :=
+  _
+
+theorem InnerSegmentation.lineStep_planeWave_eq_U_phys (θ q : Real) (v : Fin (OfNat.ofNat 2) → Complex) :
+  Eq (InnerSegmentation.lineStep θ (InnerSegmentation.planeWave q v))
+    (InnerSegmentation.planeWave q (Matrix.mulVec (InnerSegmentation.U_phys θ q) v)) :=
+  _
+
+theorem InnerSegmentation.peierlsKick.eq_1 (δq : Real) (ψ : ReferenceQuantumWalk.State Int) (n : Int)
+  (j : Fin (OfNat.ofNat 2)) :
+  Eq (InnerSegmentation.peierlsKick δq ψ n j)
+    (HMul.hMul (Complex.exp (HMul.hMul Complex.I (Complex.ofReal (HMul.hMul δq (Int.cast n))))) (ψ n j)) :=
+  _
+
+theorem InnerSegmentation.peierlsKick_shifts_quasimomentum (θ q δq : Real) (h0 : LT.lt (OfNat.ofNat 0) θ)
+  (h1 : LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (ψ : ReferenceQuantumWalk.State Int)
+  (v : Fin (OfNat.ofNat 2) → Complex) :
+  And
+    (forall (n : Int),
+    Eq (ReferenceQuantumWalk.density (InnerSegmentation.peierlsKick δq ψ n)) (ReferenceQuantumWalk.density (ψ n)))
+    (And
+      (Eq (InnerSegmentation.peierlsKick δq (InnerSegmentation.planeWave q v))
+        (InnerSegmentation.planeWave (HAdd.hAdd q δq) v))
+      (Eq
+        (InnerSegmentation.peierlsKick δq
+          (InnerSegmentation.lineStep θ (InnerSegmentation.planeWave q (InnerSegmentation.vPlus θ q))))
+        (fun (n : Int) (j : Fin (OfNat.ofNat 2)) =>
+        HMul.hMul (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal (InnerSegmentation.eps θ q))))
+          (InnerSegmentation.planeWave (HAdd.hAdd q δq) (InnerSegmentation.vPlus θ q) n j)))) :=
+  _
+
+theorem InnerSegmentation.planeWave.eq_1 (q : Real) (v : Fin (OfNat.ofNat 2) → Complex) (n : Int)
+  (j : Fin (OfNat.ofNat 2)) :
+  Eq (InnerSegmentation.planeWave q v n j)
+    (HMul.hMul (Complex.exp (HMul.hMul Complex.I (Complex.ofReal (HMul.hMul q (Int.cast n))))) (v j)) :=
+  _
+
+theorem InnerSegmentation.ringMode._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem InnerSegmentation.ringMode.eq_1 (N : Nat) :
+  forall [inst._@.LatticeForceAndRingWalk.1715237137._hygCtx._hyg.5 : NeZero N] (m : Int)
+    (v : Fin (OfNat.ofNat 2) → Complex) (x : ZMod N) (j : Fin (OfNat.ofNat 2)),
+  Eq (InnerSegmentation.ringMode N m v x j)
+    (HMul.hMul
+      (Complex.exp
+        (HMul.hMul Complex.I
+          (Complex.ofReal
+            (HDiv.hDiv (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m)) (Nat.cast (ZMod.val x)))
+              (Nat.cast N))))) (v j)) :=
+  _
+
+theorem InnerSegmentation.ringStep.eq_1 (N : Nat) :
+  forall [inst._@.LatticeForceAndRingWalk.3141956350._hygCtx._hyg.5 : NeZero N] (θ : Real),
+  Eq (InnerSegmentation.ringStep N θ)
+    (ReferenceQuantumWalk.update (DFunLike.coe (Equiv.subRight (OfNat.ofNat 1)))
+      (DFunLike.coe (Equiv.addRight (OfNat.ofNat 1)))
+      (fun (x._@.LatticeForceAndRingWalk.3141956350._hygCtx._hyg.45 : ZMod N) => θ)) :=
+  _
+
+theorem InnerSegmentation.ringStep_quantized_bloch_eigenmode (N : Nat) :
+  forall [inst._@.LatticeForceAndRingWalk.560213701._hygCtx._hyg.5 : NeZero N] (m : Int) {θ : Real},
+  LT.lt (OfNat.ofNat 0) θ → LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → (let qm : Real :=
+    HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m)) (Nat.cast N);
+  And
+    (forall (v : Fin (OfNat.ofNat 2) → Complex),
+    Eq (InnerSegmentation.ringStep N θ (InnerSegmentation.ringMode N m v))
+      (InnerSegmentation.ringMode N m (Matrix.mulVec (InnerSegmentation.U_phys θ qm) v)))
+    (Eq (InnerSegmentation.ringStep N θ (InnerSegmentation.ringMode N m (InnerSegmentation.vPlus θ qm)))
+      (fun (x : ZMod N) (j : Fin (OfNat.ofNat 2)) =>
+      HMul.hMul (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal (InnerSegmentation.eps θ qm))))
+        (InnerSegmentation.ringMode N m (InnerSegmentation.vPlus θ qm) x j)))) :=
+  _
+
+theorem InnerSegmentation.ringStep_unitary_and_reversible (N : Nat) :
+  forall [inst._@.LatticeForceAndRingWalk.762302705._hygCtx._hyg.5 : NeZero N] (θ : Real)
+    (ψ : ReferenceQuantumWalk.State (ZMod N)),
+  And (Eq (ReferenceQuantumWalk.probability (InnerSegmentation.ringStep N θ ψ)) (ReferenceQuantumWalk.probability ψ))
+    (And
+      (Function.LeftInverse
+        (ReferenceQuantumWalk.undo (Equiv.subRight (OfNat.ofNat 1)) (Equiv.addRight (OfNat.ofNat 1))
+          (fun (x._@.LatticeForceAndRingWalk.762302705._hygCtx._hyg.58 : ZMod N) => θ))
+        (InnerSegmentation.ringStep N θ))
+      (Function.RightInverse
+        (ReferenceQuantumWalk.undo (Equiv.subRight (OfNat.ofNat 1)) (Equiv.addRight (OfNat.ofNat 1))
+          (fun (x._@.LatticeForceAndRingWalk.762302705._hygCtx._hyg.58 : ZMod N) => θ))
+        (InnerSegmentation.ringStep N θ))) :=
+  _
+
+theorem InnerSegmentation.ring_rotating_detector_sagnac_coupling (N : Nat) :
+  forall [inst._@.LatticeForceAndRingWalk.2079498860._hygCtx._hyg.5 : NeZero N] (m : Int) {θ βD : Real},
+  LT.lt (OfNat.ofNat 0) θ → LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → (let qm : Real :=
+    HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m)) (Nat.cast N);
+  let phiPlus : Real := HSub.hSub (InnerSegmentation.eps θ qm) (HMul.hMul qm βD);
+  let phiMinus : Real := HSub.hSub (InnerSegmentation.eps θ (Neg.neg qm)) (HMul.hMul (Neg.neg qm) βD);
+  And (Eq (InnerSegmentation.eps θ (Neg.neg qm)) (InnerSegmentation.eps θ qm))
+    (And (Eq (InnerSegmentation.betaG θ (Neg.neg qm)) (Neg.neg (InnerSegmentation.betaG θ qm)))
+      (And
+        (Eq (HSub.hSub phiMinus phiPlus)
+          (HMul.hMul (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Int.cast m)) (Nat.cast N)) βD))
+        (Eq (HDiv.hDiv (HAdd.hAdd phiPlus phiMinus) (OfNat.ofNat 2)) (InnerSegmentation.eps θ qm))))) :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge :
+  forall {hbar c τ θ q : Real},
+  LT.lt (OfNat.ofNat 0) hbar → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) τ → LT.lt (OfNat.ofNat 0) θ →
+  LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → LT.lt (OfNat.ofNat 0) (abs q) → LT.lt (abs q)
+      (HDiv.hDiv Real.pi (OfNat.ofNat 2)) →
+  (let XiStrom : Real := HSub.hSub (InnerSegmentation.segFactor θ q) (OfNat.ofNat 1);
+  let XiGap : Real := HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (InnerSegmentation.dGap θ q)) (OfNat.ofNat 1);
+  let NpStrom : Real := HMul.hMul (OfNat.ofNat 4) (HAdd.hAdd (OfNat.ofNat 1) XiStrom);
+  let NpGap : Real := HMul.hMul (OfNat.ofNat 4) (HAdd.hAdd (OfNat.ofNat 1) XiGap);
+  And (Eq (HDiv.hDiv (OfNat.ofNat 4) NpStrom) (InnerSegmentation.dSR θ q))
+    (And (Eq (HDiv.hDiv (OfNat.ofNat 4) NpGap) (InnerSegmentation.dGap θ q))
+      (And
+        (Eq (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) XiGap) (HAdd.hAdd (OfNat.ofNat 1) XiStrom))
+          (HDiv.hDiv (OfNat.ofNat 1) (Real.cos q)))
+        (And (LT.lt (HAdd.hAdd (OfNat.ofNat 1) XiStrom) (HAdd.hAdd (OfNat.ofNat 1) XiGap))
+          (Eq (HDiv.hDiv (InnerSegmentation.mCan hbar c τ θ q) (InnerSegmentation.mRestCan hbar c τ θ))
+            (HMul.hMul (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) XiStrom) (OfNat.ofNat 2))
+              (HAdd.hAdd (OfNat.ofNat 1) XiGap))))))) :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.ssz_original_N_prime_clock_bridge._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.translation_symmetry_and_effective_nonadditivity :
+  forall {hbar a θ : Real},
+  LT.lt (OfNat.ofNat 0) hbar → LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) θ → LT.lt θ
+      (HDiv.hDiv Real.pi (OfNat.ofNat 2)) →
+  And
+    (forall (ψ : ReferenceQuantumWalk.State Int),
+    Eq (InnerSegmentation.latticeTranslate (InnerSegmentation.lineStep θ ψ))
+      (InnerSegmentation.lineStep θ (InnerSegmentation.latticeTranslate ψ)))
+    (And
+      (forall (q : Real) (v : Fin (OfNat.ofNat 2) → Complex),
+      Eq (InnerSegmentation.latticeTranslate (InnerSegmentation.planeWave q v))
+        (fun (n : Int) (j : Fin (OfNat.ofNat 2)) =>
+        HMul.hMul (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal q)))
+          (InnerSegmentation.planeWave q v n j)))
+      (And
+        (forall (q1 q2 : Real),
+        Eq
+          (HMul.hMul (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal q1)))
+            (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal q2))))
+          (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal (HAdd.hAdd q1 q2)))))
+        (LT.lt
+          (HMul.hMul (HMul.hMul (HDiv.hDiv hbar a) (Real.cos θ))
+            (Real.sin (HAdd.hAdd (HDiv.hDiv Real.pi (OfNat.ofNat 4)) (HDiv.hDiv Real.pi (OfNat.ofNat 4)))))
+          (HAdd.hAdd
+            (HMul.hMul (HMul.hMul (HDiv.hDiv hbar a) (Real.cos θ)) (Real.sin (HDiv.hDiv Real.pi (OfNat.ofNat 4))))
+            (HMul.hMul (HMul.hMul (HDiv.hDiv hbar a) (Real.cos θ))
+              (Real.sin (HDiv.hDiv Real.pi (OfNat.ofNat 4)))))))) :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift (N : Nat) :
+  forall [inst._@.LatticeForceAndRingWalk.3167614620._hygCtx._hyg.5 : NeZero N] (m : Int) (x : ZMod N),
+  And
+    (Eq
+      (Complex.exp
+        (HMul.hMul Complex.I
+          (Complex.ofReal
+            (HDiv.hDiv
+              (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m))
+                (Nat.cast (ZMod.val (HSub.hSub x (OfNat.ofNat 1))))) (Nat.cast N)))))
+      (HMul.hMul
+        (Complex.exp
+          (HMul.hMul Complex.I
+            (Complex.ofReal
+              (HDiv.hDiv
+                (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m)) (Nat.cast (ZMod.val x)))
+                (Nat.cast N)))))
+        (Complex.exp
+          (HMul.hMul (Neg.neg Complex.I)
+            (Complex.ofReal (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m)) (Nat.cast N)))))))
+    (Eq
+      (Complex.exp
+        (HMul.hMul Complex.I
+          (Complex.ofReal
+            (HDiv.hDiv
+              (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m))
+                (Nat.cast (ZMod.val (HAdd.hAdd x (OfNat.ofNat 1))))) (Nat.cast N)))))
+      (HMul.hMul
+        (Complex.exp
+          (HMul.hMul Complex.I
+            (Complex.ofReal
+              (HDiv.hDiv
+                (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m)) (Nat.cast (ZMod.val x)))
+                (Nat.cast N)))))
+        (Complex.exp
+          (HMul.hMul Complex.I
+            (Complex.ofReal
+              (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Int.cast m)) (Nat.cast N))))))) :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.LatticeForceAndRingWalk.0.InnerSegmentation.ring_phase_shift._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

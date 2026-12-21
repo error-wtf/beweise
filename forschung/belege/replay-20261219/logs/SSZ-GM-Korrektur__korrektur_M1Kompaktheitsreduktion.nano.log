@@ -1,0 +1,39 @@
+theorem SSZ.M1.compactness_iff_norm (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Iff (SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p) (SSZ.M1.NormCompactness p) :=
+  _
+
+theorem SSZ.M1.field_distance_nonneg (y z : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (a : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Korrektur.Analytic.fieldDistanceSq y z a) :=
+  _
+
+theorem SSZ.M1.matter_distance_nonneg (f g : SSZPaper.Korrektur.Analytic.MatterProfile)
+  (a : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le (OfNat.ofNat 0) (SSZPaper.Korrektur.Analytic.matterDistanceSq f g a) :=
+  _
+
+theorem SSZ.M1.minimizing_uniform_of_gradient (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Exists
+    (fun (Q₀ : Real) =>
+    And (GT.gt Q₀ (OfNat.ofNat 0))
+      (forall (Q : Real),
+      LT.lt (OfNat.ofNat 0) Q → LT.lt Q Q₀ → (forall (e : Real)
+        (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+      (forall (z : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) z → (forall (a :
+          Nat → SSZPaper.Korrektur.Analytic.Space),
+      Filter.Tendsto
+          (fun (n : Nat) =>
+          SSZPaper.Korrektur.Analytic.fieldDistanceSq (Prod.snd (Subtype.val (s n))) (Prod.snd (Subtype.val z)) (a n))
+          Filter.atTop (nhds (OfNat.ofNat 0)) →
+      SSZPaper.Korrektur.Analytic.FieldUniformConvergence (fun (n : Nat) => Prod.snd (Subtype.val (s n)))
+        (Prod.snd (Subtype.val z)) a))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

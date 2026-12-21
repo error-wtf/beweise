@@ -1,0 +1,96 @@
+theorem SSZ.M1.CutAt.product :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} {u v : SSZPaper.Korrektur.Analytic.QuarticDomain p}
+    {x : SSZPaper.Korrektur.Analytic.Space} {r : Real},
+  SSZ.M1.CutAt p u v x r → Exists
+    (fun (a : Real) =>
+    Exists
+      (fun (g : Fin (OfNat.ofNat 3) → Real) =>
+      And (LE.le (OfNat.ofNat 0) a)
+        (And (LE.le a (OfNat.ofNat 1))
+          (And (forall (i : Fin (OfNat.ofNat 3)), LE.le (abs (g i)) r)
+            (And
+              (Eq (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val v)) x)
+                (HMul.hMul (HPow.hPow a (OfNat.ofNat 2))
+                  (SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x)))
+              (And
+                (Eq (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val v)) x)
+                  (HMul.hMul a (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+                (And
+                  (forall (i : Fin (OfNat.ofNat 3)),
+                  Eq
+                    (SSZPaper.Korrektur.Analytic.RealProfile.grad
+                      (SSZPaper.Korrektur.Analytic.MatterProfile.re (Prod.fst (Subtype.val v))) i x)
+                    (HAdd.hAdd
+                      (HMul.hMul a
+                        (SSZPaper.Korrektur.Analytic.RealProfile.grad
+                          (SSZPaper.Korrektur.Analytic.MatterProfile.re (Prod.fst (Subtype.val u))) i x))
+                      (HMul.hMul (g i)
+                        (SSZPaper.Korrektur.Analytic.RealProfile.f
+                          (SSZPaper.Korrektur.Analytic.MatterProfile.re (Prod.fst (Subtype.val u))) x))))
+                  (And
+                    (forall (i : Fin (OfNat.ofNat 3)),
+                    Eq
+                      (SSZPaper.Korrektur.Analytic.RealProfile.grad
+                        (SSZPaper.Korrektur.Analytic.MatterProfile.im (Prod.fst (Subtype.val v))) i x)
+                      (HAdd.hAdd
+                        (HMul.hMul a
+                          (SSZPaper.Korrektur.Analytic.RealProfile.grad
+                            (SSZPaper.Korrektur.Analytic.MatterProfile.im (Prod.fst (Subtype.val u))) i x))
+                        (HMul.hMul (g i)
+                          (SSZPaper.Korrektur.Analytic.RealProfile.f
+                            (SSZPaper.Korrektur.Analytic.MatterProfile.im (Prod.fst (Subtype.val u))) x))))
+                    (forall (i : Fin (OfNat.ofNat 3)),
+                    Eq (SSZPaper.Korrektur.Analytic.SegmentProfile.grad (Prod.snd (Subtype.val v)) i x)
+                      (HAdd.hAdd
+                        (HMul.hMul a (SSZPaper.Korrektur.Analytic.SegmentProfile.grad (Prod.snd (Subtype.val u)) i x))
+                        (HMul.hMul (g i)
+                          (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))))))))))) :=
+  _
+
+theorem SSZ.M1.cTwo._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 7) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.costFactor._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 5) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.costFactor._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 15) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.costFactor._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1151) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.cut_site_bound (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u v : SSZPaper.Korrektur.Analytic.QuarticDomain p) (x : SSZPaper.Korrektur.Analytic.Space) :
+  forall {r : Real},
+  LE.le r (OfNat.ofNat 1) → SSZ.M1.CutAt p u v x r → And
+      (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+      (LE.le (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)) (OfNat.ofNat 4)) →
+  LE.le (SSZ.M1.site p v x) (HMul.hMul (SSZ.M1.costFactor p) (SSZ.M1.transitionCost u r x)) :=
+  _
+
+theorem SSZ.M1.product_square :
+  forall {a g r : Real},
+  LE.le (OfNat.ofNat 0) a → LE.le a (OfNat.ofNat 1) → LE.le (abs g) r → (forall (z w : Real),
+  LE.le (HPow.hPow (HAdd.hAdd (HMul.hMul a z) (HMul.hMul g w)) (OfNat.ofNat 2))
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow z (OfNat.ofNat 2)))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow r (OfNat.ofNat 2))) (HPow.hPow w (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.M1.site._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.site_integral (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  And (MeasureTheory.Integrable (SSZ.M1.site p u) MeasureTheory.MeasureSpace.volume)
+    (Eq
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.site p u x)) (SSZ.M1.localPart p u)) :=
+  _
+
+theorem SSZ.M1.site_nn (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  LE.le (OfNat.ofNat 0) (SSZ.M1.site p u x) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

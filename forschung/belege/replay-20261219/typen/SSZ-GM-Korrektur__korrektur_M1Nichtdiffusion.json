@@ -1,0 +1,63 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.diffuse_estimate",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E a : ℝ},\n  0 < a →\n    ∀ (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      SSZPaper.Korrektur.Analytic.quarticFunctional p Q s ≤ E →\n        SSZ.M1.SafeField (↑s).2 →\n          MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (↑s).2 x ^ 2)\n              MeasureTheory.volume →\n            p.m * Q ≤\n              E + 512 * p.m ^ 2 * a * SSZ.M1.shellBudget p E +\n                (16 * p.lam * p.b + 512 * p.m ^ 2 * (1 / a ^ 5)) *\n                  ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 s x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.localPart.eq_1",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  SSZ.M1.localPart p u =\n    SSZPaper.Korrektur.Analytic.matterT (↑u).1 + SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2 +\n        SSZPaper.Korrektur.Analytic.W2 p (↑u).2 +\n      SSZPaper.Korrektur.Analytic.W4 p (↑u).2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.minimizing_rho2_gap",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q₀ > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q₀ →\n          ∃ δ > 0,\n            ∀ (e : ℝ) (s : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n              SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →\n                ∀ᶠ (n : ℕ) in Filter.atTop,\n                  MeasureTheory.Integrable (SSZ.M1.rho2 (s n)) MeasureTheory.volume ∧\n                    δ ≤ ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 (s n) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.norm_floors",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E : ℝ},\n  0 < E →\n    ∀ (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n      SSZPaper.Korrektur.Analytic.quarticFunctional p Q s ≤ E →\n        SSZ.M1.SafeField (↑s).2 →\n          SSZ.M1.chargeFloor Q E ≤ SSZ.M1.massJ s ∧\n            SSZ.M1.chargeFloor Q E / 256 ≤ SSZPaper.Korrektur.Analytic.normSq (↑s).1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.rho2_gap",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E : ℝ},\n  E < p.m * Q →\n    ∃ δ > 0,\n      ∀ (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n        SSZPaper.Korrektur.Analytic.quarticFunctional p Q s ≤ E →\n          SSZ.M1.SafeField (↑s).2 →\n            MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.fieldGradientSq (↑s).2 x ^ 2)\n                MeasureTheory.volume →\n              δ ≤ ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 s x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.rho2_integrable",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  SSZ.M1.SafeField (↑s).2 → MeasureTheory.Integrable (SSZ.M1.rho2 s) MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.shellBudget._proof_1",
+  "type": "(15 + 1).AtLeastTwo"
+ }
+]

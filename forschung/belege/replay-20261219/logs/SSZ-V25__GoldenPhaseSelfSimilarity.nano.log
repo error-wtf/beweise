@@ -1,0 +1,628 @@
+theorem CarmenCore.V25.H_decomposition (x : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq x
+    (HAdd.hAdd
+      (HSMul.hSMul (Inv.inv (HAdd.hAdd Real.goldenRatio (Inv.inv Real.goldenRatio)))
+        (HAdd.hAdd (HSMul.hSMul (Inv.inv Real.goldenRatio) x) (Matrix.mulVec CarmenCore.V25.goldBR x)))
+      (HSMul.hSMul (Inv.inv (HAdd.hAdd Real.goldenRatio (Inv.inv Real.goldenRatio)))
+        (HSub.hSub (HSMul.hSMul Real.goldenRatio x) (Matrix.mulVec CarmenCore.V25.goldBR x)))) :=
+  _
+
+theorem CarmenCore.V25.H_eigen_orthogonal (x y : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0))
+  (hy : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => y i)) (OfNat.ofNat 0)) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 5)) =>
+      HMul.hMul (HAdd.hAdd (HSMul.hSMul (Inv.inv Real.goldenRatio) x) (Matrix.mulVec CarmenCore.V25.goldBR x) i)
+        (HSub.hSub (HSMul.hSMul Real.goldenRatio y) (Matrix.mulVec CarmenCore.V25.goldBR y) i))) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.H_eigen_orthogonal._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem CarmenCore.V25.affine_eigen_residual (c : Fin (OfNat.ofNat 5) → Real) (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq
+    (HSub.hSub
+      (Matrix.mulVec CarmenCore.V25.goldBR
+        (fun (j : Fin (OfNat.ofNat 5)) => HAdd.hAdd (CarmenCore.V25.phaseMap x j) (c j)))
+      (HSMul.hSMul Real.goldenRatio (fun (j : Fin (OfNat.ofNat 5)) => HAdd.hAdd (CarmenCore.V25.phaseMap x j) (c j))))
+    (HSub.hSub (Matrix.mulVec CarmenCore.V25.goldBR c) (HSMul.hSMul Real.goldenRatio c)) :=
+  _
+
+theorem CarmenCore.V25.affine_phase_offsets (c : Fin (OfNat.ofNat 5) → Real) (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (fun (j : Fin (OfNat.ofNat 5)) => HAdd.hAdd (CarmenCore.V25.phaseMap (HSMul.hSMul Real.goldenRatio x) j) (c j))
+    (HAdd.hAdd
+      (HSMul.hSMul Real.goldenRatio (fun (j : Fin (OfNat.ofNat 5)) => HAdd.hAdd (CarmenCore.V25.phaseMap x j) (c j)))
+      (HSMul.hSMul (HSub.hSub (OfNat.ofNat 1) Real.goldenRatio) c)) :=
+  _
+
+theorem CarmenCore.V25.goldB_eigen_minus (x : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq
+    (Matrix.mulVec CarmenCore.V25.goldBR
+      (HSub.hSub (HSMul.hSMul Real.goldenRatio x) (Matrix.mulVec CarmenCore.V25.goldBR x)))
+    (HSMul.hSMul (Neg.neg (Inv.inv Real.goldenRatio))
+      (HSub.hSub (HSMul.hSMul Real.goldenRatio x) (Matrix.mulVec CarmenCore.V25.goldBR x))) :=
+  _
+
+theorem CarmenCore.V25.goldB_eigen_plus (x : Fin (OfNat.ofNat 5) → Real)
+  (hx : Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 5)) => x i)) (OfNat.ofNat 0)) :
+  Eq
+    (Matrix.mulVec CarmenCore.V25.goldBR
+      (HAdd.hAdd (HSMul.hSMul (Inv.inv Real.goldenRatio) x) (Matrix.mulVec CarmenCore.V25.goldBR x)))
+    (HSMul.hSMul Real.goldenRatio
+      (HAdd.hAdd (HSMul.hSMul (Inv.inv Real.goldenRatio) x) (Matrix.mulVec CarmenCore.V25.goldBR x))) :=
+  _
+
+theorem CarmenCore.V25.goldB_iterate_phaseMap (n : Nat) (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (Matrix.mulVec (HPow.hPow CarmenCore.V25.goldBR n) (CarmenCore.V25.phaseMap x))
+    (CarmenCore.V25.phaseMap (HSMul.hSMul (HPow.hPow Real.goldenRatio n) x)) :=
+  _
+
+theorem CarmenCore.V25.goldB_phaseMap (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR (CarmenCore.V25.phaseMap x))
+    (HSMul.hSMul Real.goldenRatio (CarmenCore.V25.phaseMap x)) :=
+  _
+
+theorem CarmenCore.V25.goldB_phaseMap2 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR (CarmenCore.V25.phaseMap2 x))
+    (HSMul.hSMul (Neg.neg (Inv.inv Real.goldenRatio)) (CarmenCore.V25.phaseMap2 x)) :=
+  _
+
+theorem CarmenCore.V25.goldB_sq_phaseMap (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR (Matrix.mulVec CarmenCore.V25.goldBR (CarmenCore.V25.phaseMap x)))
+    (CarmenCore.V25.phaseMap (HSMul.hSMul (HPow.hPow Real.goldenRatio (OfNat.ofNat 2)) x)) :=
+  _
+
+theorem CarmenCore.V25.phaseMap.eq_1 (x : Fin (OfNat.ofNat 2) → Real) (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.phaseMap x j) (dotProduct (CarmenCore.V25.waveDir j) x) :=
+  _
+
+theorem CarmenCore.V25.phaseMap2.eq_1 (x : Fin (OfNat.ofNat 2) → Real) (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.phaseMap2 x j) (dotProduct (CarmenCore.V25.waveDir2 j) x) :=
+  _
+
+theorem CarmenCore.V25.phaseMap2_injective : Function.Injective CarmenCore.V25.phaseMap2 := _
+
+theorem CarmenCore.V25.phaseMap2_sum (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 5)) => CarmenCore.V25.phaseMap2 x j)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.phaseMap_injective : Function.Injective CarmenCore.V25.phaseMap := _
+
+theorem CarmenCore.V25.phaseMap_linear (a : Real) (x y : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap (HAdd.hAdd (HSMul.hSMul a x) y))
+    (HAdd.hAdd (HSMul.hSMul a (CarmenCore.V25.phaseMap x)) (CarmenCore.V25.phaseMap y)) :=
+  _
+
+theorem CarmenCore.V25.phaseMap_mem_H (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 5)) => CarmenCore.V25.phaseMap x j)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.phaseMap_sum (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 5)) => CarmenCore.V25.phaseMap x j)) (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.phaseMaps_orthogonal (x y : Fin (OfNat.ofNat 2) → Real) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (j : Fin (OfNat.ofNat 5)) => HMul.hMul (CarmenCore.V25.phaseMap x j) (CarmenCore.V25.phaseMap2 y j)))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem CarmenCore.V25.two_cos_four_pi_div_five :
+  Eq (HMul.hMul (OfNat.ofNat 2) (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5))))
+    (Neg.neg Real.goldenRatio) :=
+  _
+
+theorem CarmenCore.V25.two_cos_two_pi_div_five :
+  Eq (HMul.hMul (OfNat.ofNat 2) (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))))
+    (Inv.inv Real.goldenRatio) :=
+  _
+
+theorem CarmenCore.V25.waveDir._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.waveDir._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.waveDir.eq_1 (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.waveDir j)
+    (Matrix.vecCons
+      (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+      (Matrix.vecCons
+        (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+        Matrix.vecEmpty)) :=
+  _
+
+theorem CarmenCore.V25.waveDir2._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem CarmenCore.V25.waveDir2.eq_1 (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.waveDir2 j)
+    (Matrix.vecCons
+      (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+      (Matrix.vecCons
+        (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+        Matrix.vecEmpty)) :=
+  _
+
+theorem CarmenCore.V25.waveDir2_recurrence (j : Fin (OfNat.ofNat 5)) :
+  Eq
+    (HAdd.hAdd (CarmenCore.V25.waveDir2 (HSub.hSub j (OfNat.ofNat 1)))
+      (CarmenCore.V25.waveDir2 (HAdd.hAdd j (OfNat.ofNat 1))))
+    (HSMul.hSMul (Neg.neg Real.goldenRatio) (CarmenCore.V25.waveDir2 j)) :=
+  _
+
+theorem CarmenCore.V25.waveDir_recurrence (j : Fin (OfNat.ofNat 5)) :
+  Eq
+    (HAdd.hAdd (CarmenCore.V25.waveDir (HSub.hSub j (OfNat.ofNat 1)))
+      (CarmenCore.V25.waveDir (HAdd.hAdd j (OfNat.ofNat 1))))
+    (HSMul.hSMul (Inv.inv Real.goldenRatio) (CarmenCore.V25.waveDir j)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_12pi_5_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 3)) (OfNat.ofNat 5)))
+    (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_16pi_5_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 4)) (OfNat.ofNat 5)))
+    (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_2pi_5_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5)))
+    (HDiv.hDiv (HSub.hSub (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 1)) (OfNat.ofNat 4)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_2pi_5_k1_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 1)) (OfNat.ofNat 5)))
+    (HDiv.hDiv (HSub.hSub (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 1)) (OfNat.ofNat 4)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_4pi_5_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5)))
+    (Neg.neg (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 4))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_4pi_5_k2_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 2)) (OfNat.ofNat 5)))
+    (Neg.neg (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 4))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_4pi_5_value_k3_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 3)) (OfNat.ofNat 5)))
+    (Neg.neg (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 4))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_8pi_5_aux :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 4)) (OfNat.ofNat 5)))
+    (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cos_8pi_5_k2 :
+  Eq (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 2)) (OfNat.ofNat 5)))
+    (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cval0 :
+  Eq (Nat.cast (Fin.val (OfNat.ofNat 0))) (OfNat.ofNat 0) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cval1 :
+  Eq (Nat.cast (Fin.val (OfNat.ofNat 1))) (OfNat.ofNat 1) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cval2 :
+  Eq (Nat.cast (Fin.val (OfNat.ofNat 2))) (OfNat.ofNat 2) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cval3 :
+  Eq (Nat.cast (Fin.val (OfNat.ofNat 3))) (OfNat.ofNat 3) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.cval4 :
+  Eq (Nat.cast (Fin.val (OfNat.ofNat 4))) (OfNat.ofNat 4) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_adjoint_aux (v w : Fin (OfNat.ofNat 5) → Real) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 5)) => HMul.hMul (Matrix.mulVec CarmenCore.V25.goldBR v i) (w i)))
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 5)) => HMul.hMul (v i) (Matrix.mulVec CarmenCore.V25.goldBR w i))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_apply_eq (m j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.goldBR m j)
+    (ite (Or (Eq j (HSub.hSub m (OfNat.ofNat 1))) (Or (Eq j m) (Eq j (HAdd.hAdd m (OfNat.ofNat 1))))) (OfNat.ofNat 1)
+      (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_mulVec_aux (y : Fin (OfNat.ofNat 5) → Real)
+  (i : Fin (OfNat.ofNat 5)) :
+  Eq (Matrix.mulVec CarmenCore.V25.goldBR y i)
+    (HAdd.hAdd (HAdd.hAdd (y i) (y (HAdd.hAdd i (OfNat.ofNat 1)))) (y (HSub.hSub i (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_mulVec_aux._abel_1_4 (y :
+    Fin (OfNat.ofNat 5) → Real) (i : Fin (OfNat.ofNat 5)) :
+  Eq (HAdd.hAdd (HAdd.hAdd (y (HSub.hSub i (OfNat.ofNat 1))) (y i)) (y (HAdd.hAdd i (OfNat.ofNat 1))))
+    (HAdd.hAdd (HAdd.hAdd (y i) (y (HAdd.hAdd i (OfNat.ofNat 1)))) (y (HSub.hSub i (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_mulVec_aux._proof_1_1 (i : Fin (OfNat.ofNat 5))
+  (h : Eq (HSub.hSub i (OfNat.ofNat 1)) i) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_mulVec_aux._proof_1_2 (i : Fin (OfNat.ofNat 5))
+  (h : Eq i (HAdd.hAdd i (OfNat.ofNat 1))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_mulVec_aux._proof_1_3 (i : Fin (OfNat.ofNat 5))
+  (h : Eq (HSub.hSub i (OfNat.ofNat 1)) (HAdd.hAdd i (OfNat.ofNat 1))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.goldBR_symm_aux :
+  Eq (Matrix.transpose CarmenCore.V25.goldBR) CarmenCore.V25.goldBR :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.inv_golden_ratio_aux :
+  Eq (Inv.inv Real.goldenRatio) (HSub.hSub Real.goldenRatio (OfNat.ofNat 1)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap2_comp0 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap2 x (OfNat.ofNat 0)) (x (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap2_comp1 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap2 x (OfNat.ofNat 1))
+    (HAdd.hAdd
+      (HMul.hMul (Neg.neg (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 4)))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap2_comp2 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap2 x (OfNat.ofNat 2))
+    (HSub.hSub
+      (HMul.hMul (HDiv.hDiv (HSub.hSub (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 1)) (OfNat.ofNat 4))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap2_comp3 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap2 x (OfNat.ofNat 3))
+    (HAdd.hAdd
+      (HMul.hMul (HDiv.hDiv (HSub.hSub (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 1)) (OfNat.ofNat 4))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap2_comp4 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap2 x (OfNat.ofNat 4))
+    (HSub.hSub
+      (HMul.hMul (Neg.neg (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 4)))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap2_component_aux (x : Fin (OfNat.ofNat 2) → Real)
+  (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.phaseMap2 x j)
+    (HAdd.hAdd
+      (HMul.hMul
+        (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul
+        (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+        (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap_comp0 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap x (OfNat.ofNat 0)) (x (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap_comp1 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap x (OfNat.ofNat 1))
+    (HAdd.hAdd
+      (HMul.hMul (HDiv.hDiv (HSub.hSub (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 1)) (OfNat.ofNat 4))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap_comp2 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap x (OfNat.ofNat 2))
+    (HAdd.hAdd
+      (HMul.hMul (Neg.neg (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 4)))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap_comp3 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap x (OfNat.ofNat 3))
+    (HSub.hSub
+      (HMul.hMul (Neg.neg (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 4)))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap_comp4 (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap x (OfNat.ofNat 4))
+    (HSub.hSub
+      (HMul.hMul (HDiv.hDiv (HSub.hSub (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 1)) (OfNat.ofNat 4))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap_component_aux (x : Fin (OfNat.ofNat 2) → Real)
+  (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.phaseMap x j)
+    (HAdd.hAdd
+      (HMul.hMul
+        (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+        (x (OfNat.ofNat 0)))
+      (HMul.hMul
+        (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))
+        (x (OfNat.ofNat 1)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phaseMap_smul_aux (a : Real)
+  (x : Fin (OfNat.ofNat 2) → Real) :
+  Eq (CarmenCore.V25.phaseMap (HSMul.hSMul a x)) (HSMul.hSMul a (CarmenCore.V25.phaseMap x)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phi_eq :
+  Eq Real.goldenRatio (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 5))) (OfNat.ofNat 2)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.phi_inv_mul :
+  Eq (HMul.hMul (Inv.inv Real.goldenRatio) (Inv.inv Real.goldenRatio))
+    (HSub.hSub (OfNat.ofNat 1) (Inv.inv Real.goldenRatio)) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_12pi_5_aux :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 3)) (OfNat.ofNat 5)))
+    (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_16pi_5_aux :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 4)) (OfNat.ofNat 5)))
+    (Neg.neg (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_4pi_5_double_aux :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5)))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5))))
+      (Real.cos (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_4pi_5_invphi_aux :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5)))
+    (HMul.hMul (Inv.inv Real.goldenRatio) (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_4pi_5_k2_aux :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 2)) (OfNat.ofNat 5)))
+    (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_6pi_5_aux :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 3)) (OfNat.ofNat 5)))
+    (Neg.neg (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_8pi_5_aux :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 4)) (OfNat.ofNat 5)))
+    (Neg.neg (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sin_8pi_5_k2 :
+  Eq (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (OfNat.ofNat 2)) (OfNat.ofNat 5)))
+    (Neg.neg (Real.sin (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.sq5 :
+  Eq (HPow.hPow (Real.sqrt (OfNat.ofNat 5)) (OfNat.ofNat 2)) (OfNat.ofNat 5) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_cos_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.waveDir2 j (OfNat.ofNat 0))
+    (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_cos_recurrence_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq
+    (HAdd.hAdd
+      (Real.cos
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val (HSub.hSub j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5)))
+      (Real.cos
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5))))
+    (HMul.hMul (Neg.neg Real.goldenRatio)
+      (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_cos_recurrence_aux._proof_1_1 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.140 :
+    Not
+      (Eq (Fin.val (HSub.hSub j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 4)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_cos_recurrence_aux._proof_1_2 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.189 :
+    Not
+      (Eq (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 1)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_cos_recurrence_aux._proof_1_3 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.296 :
+    Not
+      (Or (Eq (Fin.val j) (OfNat.ofNat 0))
+        (Or (Eq (Fin.val j) (OfNat.ofNat 1))
+          (Or (Eq (Fin.val j) (OfNat.ofNat 2))
+            (Or (Eq (Fin.val j) (OfNat.ofNat 3)) (Eq (Fin.val j) (OfNat.ofNat 4))))))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_sin_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.waveDir2 j (OfNat.ofNat 1))
+    (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_sin_recurrence_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq
+    (HAdd.hAdd
+      (Real.sin
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val (HSub.hSub j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5)))
+      (Real.sin
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5))))
+    (HMul.hMul (Neg.neg Real.goldenRatio)
+      (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 4) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_sin_recurrence_aux._proof_1_1 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.140 :
+    Not
+      (Eq (Fin.val (HSub.hSub j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 4)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_sin_recurrence_aux._proof_1_2 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.189 :
+    Not
+      (Eq (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 1)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir2_sin_recurrence_aux._proof_1_3 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.296 :
+    Not
+      (Or (Eq (Fin.val j) (OfNat.ofNat 0))
+        (Or (Eq (Fin.val j) (OfNat.ofNat 1))
+          (Or (Eq (Fin.val j) (OfNat.ofNat 2))
+            (Or (Eq (Fin.val j) (OfNat.ofNat 3)) (Eq (Fin.val j) (OfNat.ofNat 4))))))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_cos_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.waveDir j (OfNat.ofNat 0))
+    (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_cos_recurrence_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq
+    (HAdd.hAdd
+      (Real.cos
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val (HSub.hSub j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5)))
+      (Real.cos
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5))))
+    (HMul.hMul (Inv.inv Real.goldenRatio)
+      (Real.cos (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_cos_recurrence_aux._proof_1_1 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.140 :
+    Not
+      (Eq (Fin.val (HSub.hSub j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 4)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_cos_recurrence_aux._proof_1_2 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.189 :
+    Not
+      (Eq (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 1)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_cos_recurrence_aux._proof_1_3 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.296 :
+    Not
+      (Or (Eq (Fin.val j) (OfNat.ofNat 0))
+        (Or (Eq (Fin.val j) (OfNat.ofNat 1))
+          (Or (Eq (Fin.val j) (OfNat.ofNat 2))
+            (Or (Eq (Fin.val j) (OfNat.ofNat 3)) (Eq (Fin.val j) (OfNat.ofNat 4))))))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_sin_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq (CarmenCore.V25.waveDir j (OfNat.ofNat 1))
+    (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_sin_recurrence_aux (j : Fin (OfNat.ofNat 5)) :
+  Eq
+    (HAdd.hAdd
+      (Real.sin
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val (HSub.hSub j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5)))
+      (Real.sin
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))))
+          (OfNat.ofNat 5))))
+    (HMul.hMul (Inv.inv Real.goldenRatio)
+      (Real.sin (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast (Fin.val j))) (OfNat.ofNat 5)))) :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_sin_recurrence_aux._proof_1_1 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.140 :
+    Not
+      (Eq (Fin.val (HSub.hSub j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 4)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_sin_recurrence_aux._proof_1_2 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.189 :
+    Not
+      (Eq (Fin.val (HAdd.hAdd j (OfNat.ofNat 1)))
+        (HMod.hMod (HAdd.hAdd (Fin.val j) (OfNat.ofNat 1)) (OfNat.ofNat 5)))) :
+  False :=
+  _
+
+theorem _private.GoldenPhaseSelfSimilarity.0.CarmenCore.V25.waveDir_sin_recurrence_aux._proof_1_3 (j :
+    Fin (OfNat.ofNat 5))
+  (a._@._internal.0.GoldenPhaseSelfSimilarity.172839037._hygCtx._hyg.296 :
+    Not
+      (Or (Eq (Fin.val j) (OfNat.ofNat 0))
+        (Or (Eq (Fin.val j) (OfNat.ofNat 1))
+          (Or (Eq (Fin.val j) (OfNat.ofNat 2))
+            (Or (Eq (Fin.val j) (OfNat.ofNat 3)) (Eq (Fin.val j) (OfNat.ofNat 4))))))) :
+  False :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

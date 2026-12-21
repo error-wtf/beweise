@@ -27,25 +27,190 @@ class StatementCompareTests(unittest.TestCase):
         self.assertEqual(cs.AUSGABE.read_text(encoding='utf-8'), json.dumps(bericht, ensure_ascii=False, indent=1) + '\n')
         z = bericht['zahlen']
         self.assertGreater(z['nur_beweisintern'], 30)
-        self.assertEqual(z['entfernt'], 1)
-        # 13.12.2026: Die p=3-Eindeutigkeit (deriv_inv_sq_of_solution, sol_p3_unique) ergänzt zwei
-        # Deklarationen in SszItem9Unterbestimmung; der Vergleich zählt jetzt 5 hinzugefügte.
-        self.assertEqual(z['hinzugefuegt'], 5)
-        # Hinzugefügte, entfernte und abweichende Deklarationen stehen namentlich fest: Eine neue muss berichtet und hier
+        # Jeweils zwei Module teilen sich das ursprüngliche Skelett. Die jeweils andere
+        # Hälfte zählt im Einzelvergleich als entfernt. Der Test unten prüft die Vereinigung.
+        self.assertEqual(z['dateien'], 116)
+        self.assertEqual(z['entfernt'], 55)
+        self.assertEqual(z['hinzugefuegt'], 183)
+        # Hinzugefügte, entfernte und abweichende Deklarationen stehen namentlich fest (Reihenfolge gleichgültig): Eine neue muss berichtet und hier
         # eingetragen werden, statt still vorbeizulaufen. Die drei Abweichungen in SSZ-Einzelbezug/RadialCoverCertificate und die
         # zwei in SSZ-Operatoren/E067A2KonformBedingt sind dokumentierte Aussagekorrekturen vom 11.12.2026 (die Originale waren
         # nicht kompilierbar bzw. hatten falsche Aussagen; Originale, Grund und Gegenbeispiel stehen im Kopf der Fassungen);
         # SSZ-Traversalsegmente/DiscreteLaplacianExact ändert nur die Taktik im Rumpf von `dirichletRow`, nicht seinen Wert.
         dateien = bericht['dateien']
         self.assertEqual(sorted((d['modul'], n) for d in dateien for n in d['hinzugefuegt']),
-                         [('Mathverify/Mathverify.SszItem9Unterbestimmung', 'deriv_inv_sq_of_solution'),
+                         sorted([('Mathverify/Mathverify.SszItem9Unterbestimmung', 'deriv_inv_sq_of_solution'),
                           ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_original_claim_is_false'),
                           ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies_quarter_mass'),
                           ('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_unique'),
-                          ('SSZ-Einzelbezug/RadialCoverCertificate', 'grid_first_le_aux')])
+                          ('SSZ-Einzelbezug/RadialCoverCertificate', 'grid_first_le_aux')] +
+                         # 19.12.2026
+                         [
+            ('RH-PTATG/MoebiusProducerReduction', 'afOf'),
+            ('RH-PTATG/MoebiusProducerReduction', 'afOf_apply_ne'),
+            ('RH-PTATG/MoebiusProducerReduction', 'afOf_apply_zero'),
+            ('RH-PTATG/MoebiusProducerReduction', 'afOf_dconv'),
+            ('RH-PTATG/MoebiusProducerReduction', 'afSub_apply'),
+            ('RH-PTATG/MoebiusProducerReduction', 'dconv_apply_ne'),
+            ('RH-PTATG/MoebiusProducerReduction', 'dconv_apply_zero'),
+            ('RH-PTATG/MoebiusProducerReduction', 'dconv_done_expand'),
+            ('RH-PTATG/MoebiusProducerReduction', 'dconv_eq_af_mul'),
+            ('RH-PTATG/MoebiusProducerReduction', 'muLe_add_muGt'),
+            ('RH-PTATG/MoebiusProducerReduction', 'mu_zero'),
+            ('RH-PTATG/MoebiusProducerReduction', 'reindex_triple'),
+            ('RH-PTATG/MoebiusProducerReduction', "vaughanK_eq_sum_Icc'"),
+            ('SSZ-V25/CatMapDynamics', 'catM_pow_entries'),
+            ('SSZ-V25/CatMapDynamics', 'fourier_sum_index'),
+            ('SSZ-V25/CatMapDynamics', 'fourier_sum_smul_coord'),
+            ('SSZ-V25/CatMapDynamics', 'toCircle_sum'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'basisVR_entry'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'basisVR_mulVec_coe'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUR_entry'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUR_mulVec_coe'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUR_mulVec_invR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUR_mul_invR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjU_catM'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjU_fibQ'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjU_mulVec_inv'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUinvR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUinvR_entry'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUinvR_mulVec_coe'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUinvR_mulVec_conjUR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUinvR_mul_conjUR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'conjUinv_mulVec_conjU'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'goldBHR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'goldBHR_sq_conjU'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'goldBHR_sq_eq'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'goldBHR_sq_mul_conjUR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'goldBH_pow_fib_aux'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'goldBR_basisVR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'intertwineR'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'mapMatR'),
+            # Namenslisten der Hilfsdeklarationen in den drei nachträglich bewiesenen Modulen
+            *[('SSZ-V25/CatMapErgodicity', name) for name in """
+                Continuous.memLp_torusHaar ContinuousMap.integrable_comp_iterate
+                ContinuousMap.integrable_torusHaar catM4_hyp catM4_pow_sub_one_det_ne_zero catM_hyp
+                catM_pow_sub_one_int_det_ne_zero cmulMap compOp compOp_coeFn compOp_toLp_coeFn
+                continuous_comp_iterate det_pow_sub_one_conj det_transpose_pow_sub_one
+                ergodic_of_integral_indicator eventually_integral_mFourier_mul
+                eventually_transpose_pow_mulVec_ne exists_trigPoly_approx four_errors_le
+                goldBH_det_factor goldBH_det_smul_add goldBH_hyp goldBH_pow_sub_one_det_ne_zero
+                goldBH_pow_sub_one_real goldBH_sq_hyp goldBH_sq_pow hyp_of_det
+                indicator_const_preimage int_cast_real integrableLp integrable_mul_continuous
+                integralMul integralMul_add_left integralMul_add_right integralMul_apply
+                integralMul_one integral_comp_mul integral_comp_mul_cont integral_comp_mul_indicator
+                integral_cont_indicator integral_fourier_ne_zero' integral_mFourier
+                integral_mFourier_mul integral_prod_torusHaar integral_subLp integral_toLp
+                isUnit_catM4_det isUnit_catM_det isUnit_goldBH_det isUnit_goldBH_sq_det
+                mFourier_torusMap_iterate mixing_trigPoly norm_integralMul_le norm_integralMul_sub_le
+                norm_integral_le norm_integral_sub_le norm_meanProduct_sub_le norm_oneLp_le oneLp
+                oneLp_coeFn pow_conj tendsto_integralMul_of_dense tendsto_integral_comp_mul
+                tendsto_integral_mFourier_mul trigPoly trigPolyLp trigPoly_eq_sum
+            """.split()],
+            *[('SSZ-V25/SegmentationReconstruction2', name) for name in """
+                HasDerivAt.add' HasDerivAt.mul' HasDerivAt.sub' arcChord_eq_formula arcChord_null
+                arcChord_one_anti_Ici arcChord_zero asym_id_abstract contDiff_tanh hasDerivAt_T1
+                hasDerivAt_T2 hasDerivAt_T3 hasDerivAt_T4 hasDerivAt_cos' hasDerivAt_exp_scale
+                hasDerivAt_id' hasDerivAt_mul_const hasDerivAt_pow' hasDerivAt_sin' hasDerivAt_tanh
+                invSeg_err_pos invSeg_tendsto_pi_pos iterDeriv_tanh_succ spiralPi_asym_id
+                spiralPi_quad_err spiralPi_second_order sqrt_expansion tanh_d1 tanh_d2 tanh_d3 tanh_d4
+                tanh_d5 taylor_tanh_5 tendsto_nhds_eq tendsto_scale_zero tendsto_tanh_scaled
+                tendsto_taylor_tanh tendsto_zero_mul_continuous
+            """.split()],
+            ('SSZ-V25/SpiralScalingBounds', 'cos_ge_one_sub_sq_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'cosh_ge_one_add_sq_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_iff_real'),
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_lt_real'),
+            ('SSZ-V25/SpiralScalingBounds', 'ge_of_hasDerivAt_nonneg_Icc'),
+            ('SSZ-V25/SpiralScalingBounds', 'ge_of_hasDerivAt_nonneg_Ici'),
+            ('SSZ-V25/SpiralScalingBounds', 'half_le_sqrt_three'),
+            ('SSZ-V25/SpiralScalingBounds', 'hasDerivAt_tanh'),
+            ('SSZ-V25/SpiralScalingBounds', 'kGolden_le_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'log_phi_lt_half'),
+            ('SSZ-V25/SpiralScalingBounds', 'log_phi_lt_one'),
+            ('SSZ-V25/SpiralScalingBounds', 'pi_lt_two_phi'),
+            ('SSZ-V25/SpiralScalingBounds', 'sin_ge_cubic'),
+            ('SSZ-V25/SpiralScalingBounds', 'sin_le_id'),
+            ('SSZ-V25/SpiralScalingBounds', 'sinh_ge_cubic'),
+            ('SSZ-V25/SpiralScalingBounds', 'sinh_ge_id'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_pos'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_strictAnti_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_tendsto_pi_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_five_gt'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_five_lt'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_five_lt_nine_quarters'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_one_add_sq_ge'),
+            ('SSZ-V25/SpiralScalingBounds', 'sqrt_one_add_sq_le'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_ge_div_sqrt'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_le_id'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_lower5'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_lower_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_nonneg'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_upper_aux'),
+            ('SSZ-V25/SpiralScalingBounds', 'tendsto_sin_div_id_zero_right'),
+            ('SSZ-V25/SpiralScalingBounds', 'tendsto_tanh_div_id_zero_right'),
+            ('SSZ-V25/SpiralScalingBounds', 'upper_bound_poly'),
+]))
         self.assertEqual(sorted((d['modul'], n) for d in dateien for n in d['entfernt']),
-                         [('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies')])
-        self.assertEqual(sorted((d['modul'], a['name'], a['art']) for d in dateien for a in d['abweichungen']), [
+                         sorted([('Mathverify/Mathverify.SszItem9Unterbestimmung', 'sol_p3_satisfies')] +
+                         # Jeweils in das andere Modul verlagerte Deklarationen der geteilten Vorlagen
+                         [
+            ('SSZ-V25/CatMapDynamics', 'catM4_ergodic'),
+            ('SSZ-V25/CatMapDynamics', 'catM4_mixing'),
+            ('SSZ-V25/CatMapDynamics', 'catMap_ergodic'),
+            ('SSZ-V25/CatMapDynamics', 'catMap_mixing'),
+            ('SSZ-V25/CatMapDynamics', 'goldBH_ergodic'),
+            ('SSZ-V25/CatMapDynamics', 'goldBH_mixing'),
+            ('SSZ-V25/CatMapDynamics', 'goldBH_sq_ergodic'),
+            ('SSZ-V25/CatMapDynamics', 'goldBH_sq_mixing'),
+            ('SSZ-V25/CatMapDynamics', 'torusMap_ergodic'),
+            ('SSZ-V25/CatMapDynamics', 'torusMap_mixing'),
+            ('SSZ-V25/CatMapErgodicity', 'catM4_measurePreserving'),
+            ('SSZ-V25/CatMapErgodicity', 'catM_transpose_pow_ne_one'),
+            ('SSZ-V25/CatMapErgodicity', 'catMap_measurePreserving'),
+            ('SSZ-V25/CatMapErgodicity', 'goldBH_measurePreserving'),
+            ('SSZ-V25/CatMapErgodicity', 'goldBH_pow_fib_real'),
+            ('SSZ-V25/CatMapErgodicity', 'goldBH_sq_measurePreserving'),
+            ('SSZ-V25/CatMapErgodicity', 'mFourier_torusMap'),
+            ('SSZ-V25/CatMapErgodicity', 'relative_torus_lyapunov'),
+            ('SSZ-V25/CatMapErgodicity', 'torusHaar'),
+            ('SSZ-V25/CatMapErgodicity', 'torusHaar_isAddHaarMeasure'),
+            ('SSZ-V25/CatMapErgodicity', 'torusHaar_isProbabilityMeasure'),
+            ('SSZ-V25/CatMapErgodicity', 'torusMap'),
+            ('SSZ-V25/CatMapErgodicity', 'torusMap_add'),
+            ('SSZ-V25/CatMapErgodicity', 'torusMap_bijective'),
+            ('SSZ-V25/CatMapErgodicity', 'torusMap_continuous'),
+            ('SSZ-V25/CatMapErgodicity', 'torusMap_measurePreserving'),
+            ('SSZ-V25/CatMapErgodicity', 'torus_iterate_conjugacy'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcChord_even'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcChord_limit_pi'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcChord_limit_two'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcChord_quadratic'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcChord_scale'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcChord_second_order'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcHalf_eq_integral'),
+            ('SSZ-V25/SegmentationReconstruction', 'chordHalf_eq_dist'),
+            ('SSZ-V25/SegmentationReconstruction', 'invSeg_above_paperSub'),
+            ('SSZ-V25/SegmentationReconstruction', 'invSeg_error_asymptotic'),
+            ('SSZ-V25/SegmentationReconstruction', 'invSeg_tendsto_pi'),
+            ('SSZ-V25/SegmentationReconstruction', 'logSpiral_deriv'),
+            ('SSZ-V25/SegmentationReconstruction', 'paperSub_strictAnti'),
+            ('SSZ-V25/SegmentationReconstruction', 'paperSub_tendsto_two'),
+            ('SSZ-V25/SegmentationReconstruction', 'paperSub_value_zero'),
+            ('SSZ-V25/SegmentationReconstruction', 'phiSeg_eq'),
+            ('SSZ-V25/SegmentationReconstruction', 'phiSeg_tendsto_pi'),
+            ('SSZ-V25/SegmentationReconstruction', 'spiral_curvature'),
+            ('SSZ-V25/SegmentationReconstruction', 'spiral_deriv_deriv'),
+            ('SSZ-V25/SegmentationReconstruction', 'spiral_hasDerivAt'),
+            ('SSZ-V25/SegmentationReconstruction', 'spiral_speed'),
+            ('SSZ-V25/SegmentationReconstruction', 'twoScale_arcChord'),
+            ('SSZ-V25/SegmentationReconstruction2', 'arcChord'),
+            ('SSZ-V25/SegmentationReconstruction2', 'arcChord_eq'),
+            ('SSZ-V25/SegmentationReconstruction2', 'arcHalf'),
+            ('SSZ-V25/SegmentationReconstruction2', 'chordHalf'),
+            ('SSZ-V25/SegmentationReconstruction2', 'spiral'),
+]))
+        self.assertEqual(sorted((d['modul'], a['name'], a['art']) for d in dateien for a in d['abweichungen']), sorted([
             ('Mathverify/Mathverify.E067RH_Volterra', 'uMinus', 'Definition'),
             ('Mathverify/Mathverify.E067RH_Volterra', 'uPlus', 'Definition'),
             ('Mathverify/Mathverify.SpectralDiagnostics', 'neff_two_mode_bound', 'Aussage'),
@@ -68,8 +233,49 @@ class StatementCompareTests(unittest.TestCase):
             ('SSZ-Operatoren/E067A2KonformBedingt', 'example 1', 'Aussage'),
             ('SSZ-Operatoren/E067A2KonformBedingt', 'example 2', 'Aussage'),
             ('SSZ-Traversalsegmente/DiscreteLaplacianExact', 'dirichletRow', 'Definition'),
-            ('SSZ-V21/PhaseMass', 'massSq', 'Definition')])
-        self.assertEqual((z['mit_abweichung'], z['abweichungen']), (12, 20))
+            ('SSZ-V21/PhaseMass', 'massSq', 'Definition'),
+            # 19.12.2026: berichtigte Aussagen (Änderungsprotokoll Nr. 13, 14, 15, 19, 20) und `radius_from_sigma`
+            # (nur Beweisform: Term statt Taktikblock; Aussage wortgleich).
+            ('RH-PTATG/MoebiusProducerReduction', 'vaughanK_eq_sum_Icc', 'Aussage'),
+            ('SSZ-V25/CatMapDynamics', 'torus_iterate_conjugacy', 'Aussage'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'torus_conjugacy_catM', 'Aussage'),
+            ('SSZ-V25/FivePhaseTorusConjugacy', 'torus_conjugacy_fibQ', 'Aussage'),
+            ('SSZ-V25/CatMapErgodicity', 'torusMap_ergodic', 'Aussage'),
+            ('SSZ-V25/CatMapErgodicity', 'torusMap_mixing', 'Aussage'),
+            ('SSZ-V25/SegmentationReconstruction', 'arcChord_eq', 'Aussage'),
+            ('SSZ-V25/SpiralScalingCorrections', 'radius_from_sigma', 'Aussage'),
+            ('SSZ-V25/SpiralScalingCorrections', 'scaling_threshold_shifts', 'Aussage'),
+            # 19.12.2026, Nachmittag, SpiralScalingBounds: neun nur Beweisform (`:= by` im Skelett, Term statt
+            # Taktikblock in der Fassung; Aussage wortgleich) und eine Korrektur: `paper_cutoff_insoluble` mit der
+            # ergänzten Voraussetzung `0 < s₀` (Korrektureintrag in module.json, SpiralScalingBoundsErratum).
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_iff', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'cutoff_max', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'log_goldenRatio_pos', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'paper_cutoff_insoluble', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_ne_two_phi', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_strictAnti', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'spiralPi_tendsto_pi', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_lower', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'tanh_upper', 'Aussage'),
+            ('SSZ-V25/SpiralScalingBounds', 'two_phi_ne_pi', 'Aussage')]))
+        self.assertEqual((z['mit_abweichung'], z['abweichungen']), (19, 39))
+
+    def test_v25_vorlagen_vollstaendig_aufgeteilt(self):
+        # Jedes Element der Vorlage steht in genau einem der beiden Zielmodule.
+        for basis, folge, anzahl in [('CatMapDynamics', 'CatMapErgodicity', 10),
+                                     ('SegmentationReconstruction', 'SegmentationReconstruction2', 22)]:
+            with self.subTest(basis=basis):
+                v25 = ROOT / 'forschung/ssz/phasemodelle/v25'
+                vorlage = ROOT / 'quellen/ssz-vorlagen/SSZ_V25/skelett' / (basis + '.lean')
+                namen = {n for _, n, _ in cs.zerlegen(vorlage.read_text(encoding='utf-8'))}
+                def anteil(modul):
+                    quelle = (v25 / (modul + '.lean')).read_text(encoding='utf-8')
+                    return namen & {n for _, n, _ in cs.zerlegen(quelle)}
+                a, b = anteil(basis), anteil(folge)
+                self.assertEqual(len(b), anzahl)
+                self.assertEqual(a | b, namen)
+                self.assertFalse(a & b)
+
 
     def test_only_proof_changes_are_silent(self):
         a = 'theorem foo (x : ℕ) : x + 0 = x := by\n  simp\n'

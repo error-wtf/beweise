@@ -1,0 +1,32 @@
+theorem SSZ.M1.select_annuli (a : Nat → SSZPaper.Korrektur.Analytic.Space)
+  (g : Nat → SSZPaper.Korrektur.Analytic.Space → Real) :
+  forall {B : Real},
+  (forall (n : Nat), MeasureTheory.Integrable (g n) MeasureTheory.MeasureSpace.volume) → (forall (n : Nat)
+      (x : SSZPaper.Korrektur.Analytic.Space),
+    LE.le (OfNat.ofNat 0) (g n x)) →
+  (forall (n : Nat),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : SSZPaper.Korrektur.Analytic.Space) => g n x))
+      B) →
+  (forall (R : Nat → Real),
+  (forall (n : Nat), LT.lt (OfNat.ofNat 0) (R n)) → Filter.Tendsto R Filter.atTop Filter.atTop → Exists
+    (fun (r : Nat → Real) =>
+    And (Filter.Tendsto r Filter.atTop Filter.atTop)
+      (And
+        (forall (n : Nat),
+        And (LE.le (R n) (r n))
+          (LE.le (HMul.hMul (OfNat.ofNat 2) (r n))
+            (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd n (OfNat.ofNat 1))) (R n))))
+        (Filter.Tendsto
+          (fun (n : Nat) =>
+          MeasureTheory.integral
+            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.annulus (a n) (r n)))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => g n x)) Filter.atTop (nhds (OfNat.ofNat 0)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

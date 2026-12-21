@@ -1,0 +1,65 @@
+theorem SSZV21.contrast_mass (a b c d : Real) :
+  Eq (SSZV21.massSq a b c d)
+    (HSub.hSub (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 2))
+      (HSub.hSub
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3))
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul a a) (HMul.hMul b b)) (HMul.hMul c c)) (HMul.hMul d d)))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))
+          (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZV21.equal_mass (a : Real) :
+  Eq (SSZV21.massSq a a a a) (HMul.hMul (OfNat.ofNat 16) (HPow.hPow a (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZV21.massSq._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 7) (OfNat.ofNat 1)) := _
+
+theorem SSZV21.massSq._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZV21.mass_max_identity (a b c d : Real) :
+  Eq (HSub.hSub (HPow.hPow (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 2)) (SSZV21.massSq a b c d))
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3))
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HPow.hPow (HSub.hSub a (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4)))
+              (OfNat.ofNat 2))
+            (HPow.hPow (HSub.hSub b (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4)))
+              (OfNat.ofNat 2)))
+          (HPow.hPow (HSub.hSub c (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4)))
+            (OfNat.ofNat 2)))
+        (HPow.hPow (HSub.hSub d (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4)))
+          (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZV21.mass_nonneg (a b c d : Real) (ha : LE.le (OfNat.ofNat 0) a) (hb : LE.le (OfNat.ofNat 0) b)
+  (hc : LE.le (OfNat.ofNat 0) c) (hd : LE.le (OfNat.ofNat 0) d) :
+  LE.le (OfNat.ofNat 0) (SSZV21.massSq a b c d) :=
+  _
+
+theorem SSZV21.mode_mass (m a b d : Real) :
+  Eq
+    (SSZV21.massSq (HAdd.hAdd (HAdd.hAdd m a) d) (HSub.hSub (HAdd.hAdd m b) d) (HAdd.hAdd (HSub.hSub m a) d)
+      (HSub.hSub (HSub.hSub m b) d))
+    (HSub.hSub
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 16) (HPow.hPow m (OfNat.ofNat 2)))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 8) (OfNat.ofNat 3))
+          (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 16) (OfNat.ofNat 3)) (HPow.hPow d (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZV21.pure_mass (a : Real) :
+  Eq (SSZV21.massSq a (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZV21.scale_mass (r a b c d : Real) :
+  Eq (SSZV21.massSq (HMul.hMul r a) (HMul.hMul r b) (HMul.hMul r c) (HMul.hMul r d))
+    (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (SSZV21.massSq a b c d)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
