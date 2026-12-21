@@ -1,0 +1,42 @@
+theorem RHPhaseParity.K.eq_1 (w : Complex) : Eq (RHPhaseParity.K w) (RHPhaseParity.X (Complex.sqrt w)) := _
+
+theorem RHPhaseParity.K_branch (w : Complex) :
+  Eq (RHPhaseParity.K w) (RHPhaseParity.X (HMul.hMul Complex.I (Complex.sqrt (Neg.neg w)))) :=
+  _
+
+theorem RHPhaseParity.K_conj (w : Complex) :
+  Eq (RHPhaseParity.K (DFunLike.coe (starRingEnd Complex) w))
+    (DFunLike.coe (starRingEnd Complex) (RHPhaseParity.K w)) :=
+  _
+
+theorem RHPhaseParity.K_diff_away :
+  forall {w : Complex}, Ne w (OfNat.ofNat 0) → DifferentiableAt Complex RHPhaseParity.K w :=
+  _
+
+theorem RHPhaseParity.K_entire : Differentiable Complex RHPhaseParity.K := _
+
+theorem RHPhaseParity.K_order :
+  forall {z : Complex},
+  Ne z (OfNat.ofNat 0) → Eq (analyticOrderAt RHPhaseParity.X z)
+    (analyticOrderAt RHPhaseParity.K (HPow.hPow z (OfNat.ofNat 2))) :=
+  _
+
+theorem RHPhaseParity.K_sq (z : Complex) : Eq (RHPhaseParity.K (HPow.hPow z (OfNat.ofNat 2))) (RHPhaseParity.X z) := _
+
+theorem RHPhaseParity.K_zero_ne : Ne (RHPhaseParity.K (OfNat.ofNat 0)) (OfNat.ofNat 0) := _
+
+theorem RHPhaseParity.rh_iff_K :
+  Iff RiemannHypothesis
+    (forall (w : Complex),
+    Eq (RHPhaseParity.K w) (OfNat.ofNat 0) → And (Eq (Complex.im w) (OfNat.ofNat 0))
+      (LT.lt (Complex.re w) (OfNat.ofNat 0))) :=
+  _
+
+theorem RHPhaseParity.sqrt_square (w : Complex) : Eq (HPow.hPow (Complex.sqrt w) (OfNat.ofNat 2)) w := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

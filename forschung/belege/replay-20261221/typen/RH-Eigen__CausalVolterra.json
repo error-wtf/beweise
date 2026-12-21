@@ -1,0 +1,230 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.CausalVolterra.b.eq_1",
+  "type": "∀ (v : ℝ), RHResearch.CausalVolterra.b v = if 0 ≤ v then Real.exp v else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.CausalVolterra.causal_pair",
+  "type": "∀ (t a d c : ℝ),\n  0 ≤ t →\n    0 ≤ a →\n      0 ≤ d →\n        ∫ (u : ℝ) in 0..t, RHResearch.CausalVolterra.g (u - a) * (c * RHResearch.CausalVolterra.b (t - u - d)) =\n          c * max 0 (t - a - d)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.CausalVolterra.factorial_moebius_convolution",
+  "type": "∀ (t : ℝ),\n  0 ≤ t → ∫ (u : ℝ) in 0..t, RHResearch.FactorialKernel.kernel u * RHResearch.LocalArithmetic.hKernel (t - u) = t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.CausalVolterra.g.eq_1",
+  "type": "∀ (v : ℝ), RHResearch.CausalVolterra.g v = if 0 ≤ v then 1 - v else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.CausalVolterra.h_expansion",
+  "type": "∀ {u t : ℝ},\n  u ≤ t →\n    RHResearch.LocalArithmetic.hKernel u =\n      ∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, ↑(ArithmeticFunction.moebius n) * RHResearch.CausalVolterra.b (u - Real.log ↑n)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.CausalVolterra.h_expansion._simp_1_2",
+  "type": "∀ {α : Type u} [inst : AddGroup α] [inst_1 : LE α] [AddRightMono α] {a b : α}, (0 ≤ a - b) = (b ≤ a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.CausalVolterra.kernel_expansion",
+  "type": "∀ {u t : ℝ},\n  u ≤ t →\n    RHResearch.FactorialKernel.kernel u =\n      ∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, RHResearch.CausalVolterra.g (u - Real.log ↑n)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.CausalVolterra.kernel_expansion._simp_1_2",
+  "type": "∀ {α : Type u} [inst : AddGroup α] [inst_1 : LE α] [AddRightMono α] {a b : α}, (0 ≤ a - b) = (b ≤ a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.CausalVolterra.pair_integrable",
+  "type": "∀ (t a d c : ℝ),\n  IntervalIntegrable (fun u => RHResearch.CausalVolterra.g (u - a) * (c * RHResearch.CausalVolterra.b (t - u - d)))\n    MeasureTheory.volume 0 t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.collapse_rectangle",
+  "type": "∀ (t : ℝ),\n  0 ≤ t →\n    ∑ p ∈ Finset.Icc 1 ⌊Real.exp t⌋₊ ×ˢ Finset.Icc 1 ⌊Real.exp t⌋₊,\n        ↑(ArithmeticFunction.moebius p.2) * max 0 (t - Real.log ↑(p.1 * p.2)) =\n      t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.collapse_rectangle._proof_1_3",
+  "type": "∀ (t : ℝ) (k n : ℕ), ¬(1 ≤ n ∧ n ≤ ⌊Real.exp t⌋₊ ↔ 0 < n ∧ n ≤ ⌊Real.exp t⌋₊) → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.collapse_rectangle._simp_1_1",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.collapse_rectangle._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Ioc a b) = (a < x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.floor_mono_exp",
+  "type": "∀ {x t : ℝ}, x ≤ t → ⌊Real.exp x⌋₊ ≤ ⌊Real.exp t⌋₊"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.integrate_rectangle",
+  "type": "∀ (t : ℝ),\n  0 ≤ t →\n    ∀ (K : ℕ),\n      ∫ (u : ℝ) in 0..t,\n          ∑ p ∈ Finset.Icc 1 K ×ˢ Finset.Icc 1 K,\n            RHResearch.CausalVolterra.g (u - Real.log ↑p.1) *\n              (↑(ArithmeticFunction.moebius p.2) * RHResearch.CausalVolterra.b (t - u - Real.log ↑p.2)) =\n        ∑ p ∈ Finset.Icc 1 K ×ˢ Finset.Icc 1 K, ↑(ArithmeticFunction.moebius p.2) * max 0 (t - Real.log ↑(p.1 * p.2))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.log_le_iff_floor",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (x : ℝ), Real.log ↑n ≤ x ↔ n ≤ ⌊Real.exp x⌋₊"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.pair_indicator",
+  "type": "∀ (t a d c : ℝ),\n  (fun u => RHResearch.CausalVolterra.g (u - a) * (c * RHResearch.CausalVolterra.b (t - u - d))) =\n    (Set.Icc a (t - d)).indicator fun u => (1 - (u - a)) * (c * Real.exp (t - u - d))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.pair_indicator._simp_1_3",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] {a b x : α}, (x ∈ Set.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.prefix_sum",
+  "type": "∀ {K : ℕ} {x : ℝ},\n  ⌊Real.exp x⌋₊ ≤ K →\n    ∀ (F : ℕ → ℝ), (∑ n ∈ Finset.Icc 1 K, if Real.log ↑n ≤ x then F n else 0) = ∑ n ∈ Finset.Icc 1 ⌊Real.exp x⌋₊, F n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.prefix_sum._simp_1_1",
+  "type": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.prefix_sum._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.prod_log",
+  "type": "∀ (m n : ℕ), 0 < m → 0 < n → Real.log ↑(m * n) = Real.log ↑m + Real.log ↑n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.sum_range_shift",
+  "type": "∀ (F : ℕ → ℝ) (K : ℕ), ∑ j ∈ Finset.range K, F (j + 1) = ∑ n ∈ Finset.Icc 1 K, F n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.sum_range_shift._proof_1_3",
+  "type": "∀ (k n : ℕ), ¬(n = k + 1 ∨ 1 ≤ n ∧ n ≤ k ↔ 1 ≤ n ∧ n ≤ k + 1) → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.sum_range_shift._simp_1_1",
+  "type": "∀ {α : Type u_1} [inst : DecidableEq α] {s : Finset α} {a b : α}, (a ∈ insert b s) = (a = b ∨ a ∈ s)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.CausalVolterra.0.RHResearch.CausalVolterra.sum_range_shift._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ }
+]

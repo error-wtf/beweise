@@ -1,0 +1,535 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.M_poly_mul_neg_eq_normSq",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  RH.TorusMoebiusMellin.M_poly H t * RH.TorusMoebiusMellin.M_poly H (-t) = ↑(‖RH.TorusMoebiusMellin.M_poly H t‖ ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.M_poly_mul_neg_eq_quotient_sum",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  RH.TorusMoebiusMellin.M_poly H t * RH.TorusMoebiusMellin.M_poly H (-t) =\n    ∑ a ∈ Finset.Icc 1 H,\n      ∑ b ∈ Finset.Icc 1 H,\n        ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / (↑√↑a * ↑√↑b) *\n          Complex.exp (Complex.I * ↑t * (↑(Real.log ↑a) - ↑(Real.log ↑b)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.M_poly_neg_eq_star",
+  "type": "∀ (H : ℕ) (t : ℝ), star (RH.TorusMoebiusMellin.M_poly H t) = RH.TorusMoebiusMellin.M_poly H (-t)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.M_poly_sq_eq_product_sum",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  RH.TorusMoebiusMellin.M_poly H t ^ 2 =\n    ∑ a ∈ Finset.Icc 1 H,\n      ∑ b ∈ Finset.Icc 1 H,\n        ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / (↑√↑a * ↑√↑b) *\n          Complex.exp (Complex.I * ↑t * (↑(Real.log ↑a) + ↑(Real.log ↑b)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.M_poly_sq_eq_sum_cH",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  RH.TorusMoebiusMellin.M_poly H t ^ 2 =\n    ∑ n ∈ Finset.Icc 1 (H * H),\n      ↑(RH.DirectedCorrelationAndTorus.cH H n) / ↑√↑n * Complex.exp (Complex.I * ↑t * ↑(Real.log ↑n))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.M_poly_sq_even_part",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  RH.TorusMoebiusMellin.M_poly H t ^ 2 + RH.TorusMoebiusMellin.M_poly H (-t) ^ 2 =\n    2 * ↑(RH.TorusMoebiusMellin.M_poly H t ^ 2).re"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.M_poly_sq_odd_part",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  RH.TorusMoebiusMellin.M_poly H t ^ 2 - RH.TorusMoebiusMellin.M_poly H (-t) ^ 2 =\n    2 * ↑(RH.TorusMoebiusMellin.M_poly H t ^ 2).im * Complex.I"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH.eq_1",
+  "type": "∀ (H n : ℕ),\n  RH.DirectedCorrelationAndTorus.cH H n =\n    ∑ a ∈ Finset.Icc 1 H,\n      ∑ b ∈ Finset.Icc 1 H, if a * b = n then ArithmeticFunction.moebius a * ArithmeticFunction.moebius b else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le",
+  "type": "∀ {H n : ℕ},\n  1 ≤ n → n ≤ H → RH.DirectedCorrelationAndTorus.cH H n = (ArithmeticFunction.moebius * ArithmeticFunction.moebius) n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._proof_1_5",
+  "type": "∀ {H : ℕ} {n : ℕ}, 1 ≤ n → ∀ (x : ℕ × ℕ), x.1 * x.2 = n → n = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._proof_1_6",
+  "type": "∀ {H : ℕ} {n : ℕ}, 1 ≤ n → ∀ (x : ℕ × ℕ), x.1 * x.2 = n → ¬0 < n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_1",
+  "type": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_2",
+  "type": "∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} {p : α × β}, (p ∈ s ×ˢ t) = (p.1 ∈ s ∧ p.2 ∈ t)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_3",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_mumu_of_le._simp_1_4",
+  "type": "∀ {n : ℕ} {x : ℕ × ℕ}, (x ∈ n.divisorsAntidiagonal) = (x.1 * x.2 = n ∧ n ≠ 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd",
+  "type": "∀ {H n p : ℕ}, Nat.Prime p → p ^ 3 ∣ n → RH.DirectedCorrelationAndTorus.cH H n = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_1",
+  "type": "∀ {H : ℕ} {p : ℕ} (a : ℕ), 1 ≤ a ∧ a ≤ H → ∀ (b : ℕ), a = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_2",
+  "type": "∀ {H : ℕ} {p : ℕ} (a b : ℕ), 1 ≤ b ∧ b ≤ H → b = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_3",
+  "type": "∀ {H : ℕ} {p : ℕ} (a b : ℕ),\n  a.factorization p ≤ 1 → b.factorization p ≤ 1 → ¬a.factorization p + b.factorization p ≤ 2 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cH_eq_zero_of_prime_cube_dvd._proof_1_4",
+  "type": "∀ {H : ℕ} {p : ℕ} (a b : ℕ), (a * b).factorization p ≤ 2 → 3 ≤ (a * b).factorization p → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral",
+  "type": "∀ (k : ℤ), 1 / (2 * ↑Real.pi) * ∫ (θ : ℝ) in 0..2 * Real.pi, Complex.exp (Complex.I * ↑k * ↑θ) = if k = 0 then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_1",
+  "type": "(Real.pi = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.circle_phase_integral._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.cos_complex_split",
+  "type": "∀ (η β x : ℝ),\n  Complex.cos ((↑η + Complex.I * ↑β) * ↑x) =\n    ↑(Real.cos (η * x) * Real.cosh (β * x)) - Complex.I * ↑(Real.sin (η * x) * Real.sinh (β * x))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.evalTorus.eq_1",
+  "type": "∀ (H : ℕ) (θ : ℕ → ℝ),\n  RH.DirectedCorrelationAndTorus.evalTorus H θ =\n    ∑ n ∈ Finset.Icc 1 H,\n      ↑(ArithmeticFunction.moebius n) / ↑√↑n *\n        ∏ p ∈ n.primeFactors, Complex.exp (Complex.I * ↑(n.factorization p) * ↑(θ p))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.normSq_add_re_sq",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  ‖RH.TorusMoebiusMellin.M_poly H t‖ ^ 2 + (RH.TorusMoebiusMellin.M_poly H t ^ 2).re =\n    2 * (RH.TorusMoebiusMellin.M_poly H t).re ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.normSq_sub_re_sq",
+  "type": "∀ (H : ℕ) (t : ℝ),\n  ‖RH.TorusMoebiusMellin.M_poly H t‖ ^ 2 - (RH.TorusMoebiusMellin.M_poly H t ^ 2).re =\n    2 * (RH.TorusMoebiusMellin.M_poly H t).im ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.offAxisEnergy_exp_lower",
+  "type": "∀ {δ γ U : ℝ},\n  0 < δ →\n    0 < γ →\n      0 ≤ U →\n        (1 / δ - 1 / √(δ ^ 2 + γ ^ 2)) * Real.exp (2 * δ * U) - (1 / δ + δ / (δ ^ 2 + γ ^ 2)) ≤\n          RH.LandauMellinBridge.offAxisEnergy δ γ U"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.offAxisEnergy_off_axis_closed",
+  "type": "∀ {δ γ U : ℝ},\n  δ ≠ 0 →\n    γ ≠ 0 →\n      2 * ∫ (u : ℝ) in 0..U, Real.exp (2 * δ * u) * (1 + Real.cos (2 * γ * u)) =\n        (Real.exp (2 * δ * U) - 1) / δ +\n          (Real.exp (2 * δ * U) * (δ * Real.cos (2 * γ * U) + γ * Real.sin (2 * γ * U)) - δ) / (δ ^ 2 + γ ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg.eq_1",
+  "type": "∀ (x : (ℕ → ℝ) → ℂ), RH.DirectedCorrelationAndTorus.torusAvg [] x = x fun x => 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg.eq_2",
+  "type": "∀ (x : (ℕ → ℝ) → ℂ) (p : ℕ) (ps : List ℕ),\n  RH.DirectedCorrelationAndTorus.torusAvg (p :: ps) x =\n    1 / (2 * ↑Real.pi) *\n      ∫ (θp : ℝ) in 0..2 * Real.pi, RH.DirectedCorrelationAndTorus.torusAvg ps fun θ => x (Function.update θ p θp)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg.eq_def",
+  "type": "∀ (x : List ℕ) (x_1 : (ℕ → ℝ) → ℂ),\n  RH.DirectedCorrelationAndTorus.torusAvg x x_1 =\n    match x, x_1 with\n    | [], f => f fun x => 0\n    | p :: ps, f =>\n      1 / (2 * ↑Real.pi) *\n        ∫ (θp : ℝ) in 0..2 * Real.pi, RH.DirectedCorrelationAndTorus.torusAvg ps fun θ => f (Function.update θ p θp)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq",
+  "type": "∀ (H : ℕ) (ps : List ℕ),\n  ps.Nodup →\n    (∀ n ∈ Finset.Icc 1 H, n.primeFactors ⊆ ps.toFinset) →\n      (RH.DirectedCorrelationAndTorus.torusAvg ps fun θ => ↑(‖RH.DirectedCorrelationAndTorus.evalTorus H θ‖ ^ 2)) =\n        ∑ n ∈ Finset.Icc 1 H, ↑(↑(ArithmeticFunction.moebius n) ^ 2 / ↑n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq._proof_1_2",
+  "type": "∀ (H a b : ℕ), 1 ≤ b ∧ b ≤ H → b = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq._proof_1_3",
+  "type": "∀ (H a : ℕ), 1 ≤ a ∧ a ≤ H → ∀ (b : ℕ), a = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_normSq_eq._proof_1_4",
+  "type": "∀ (H a b p : ℕ), ↑(a.factorization p) - ↑(b.factorization p) = 0 → ¬b.factorization p = a.factorization p → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one",
+  "type": "∀ {H : ℕ},\n  1 ≤ H →\n    ∀ (ps : List ℕ),\n      ps.Nodup →\n        (∀ n ∈ Finset.Icc 1 H, n.primeFactors ⊆ ps.toFinset) →\n          (RH.DirectedCorrelationAndTorus.torusAvg ps fun θ => RH.DirectedCorrelationAndTorus.evalTorus H θ ^ 2) = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_2",
+  "type": "∀ {H : ℕ} (x : ℕ × ℕ), (1 ≤ x.1 ∧ x.1 ≤ H) ∧ 1 ≤ x.2 ∧ x.2 ≤ H → ∀ (p : ℕ), x.1 = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_3",
+  "type": "∀ {H : ℕ} (x : ℕ × ℕ) (p : ℕ), ↑(x.1.factorization p) + ↑(x.2.factorization p) = 0 → 0 < x.1.factorization p → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_4",
+  "type": "∀ {H : ℕ} (x : ℕ × ℕ), (1 ≤ x.1 ∧ x.1 ≤ H) ∧ 1 ≤ x.2 ∧ x.2 ≤ H → ∀ (p : ℕ), x.2 = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.torusAvg_sq_eq_one._proof_1_5",
+  "type": "∀ {H : ℕ} (x : ℕ × ℕ) (p : ℕ), ↑(x.1.factorization p) + ↑(x.2.factorization p) = 0 → 0 < x.2.factorization p → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.DirectedCorrelationAndTorus.volterra_off_axis_re_im",
+  "type": "∀ (K : ℝ → ℝ) (η β : ℝ),\n  MeasureTheory.IntegrableOn (fun x => K x * Real.cos (η * x) * Real.cosh (β * x)) (Set.Ioi 0) MeasureTheory.volume →\n    MeasureTheory.IntegrableOn (fun x => K x * Real.sin (η * x) * Real.sinh (β * x)) (Set.Ioi 0) MeasureTheory.volume →\n      ∫ (x : ℝ) in Set.Ioi 0, ↑(K x) * Complex.cos ((↑η + Complex.I * ↑β) * ↑x) =\n        ↑(∫ (x : ℝ) in Set.Ioi 0, K x * Real.cos (η * x) * Real.cosh (β * x)) -\n          Complex.I * ↑(∫ (x : ℝ) in Set.Ioi 0, K x * Real.sin (η * x) * Real.sinh (β * x))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.factorization_eq_zero_of_not_mem_pf",
+  "type": "∀ {n p : ℕ}, p ∉ n.primeFactors → n.factorization p = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg.match_1.eq_1",
+  "type": "∀ (motive : List ℕ → ((ℕ → ℝ) → ℂ) → Sort u_1) (f : (ℕ → ℝ) → ℂ) (h_1 : (f : (ℕ → ℝ) → ℂ) → motive [] f)\n  (h_2 : (p : ℕ) → (ps : List ℕ) → (f : (ℕ → ℝ) → ℂ) → motive (p :: ps) f),\n  (match [], f with\n    | [], f => h_1 f\n    | p :: ps, f => h_2 p ps f) =\n    h_1 f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg.match_1.eq_2",
+  "type": "∀ (motive : List ℕ → ((ℕ → ℝ) → ℂ) → Sort u_1) (p : ℕ) (ps : List ℕ) (f : (ℕ → ℝ) → ℂ)\n  (h_1 : (f : (ℕ → ℝ) → ℂ) → motive [] f) (h_2 : (p : ℕ) → (ps : List ℕ) → (f : (ℕ → ℝ) → ℂ) → motive (p :: ps) f),\n  (match p :: ps, f with\n    | [], f => h_1 f\n    | p :: ps, f => h_2 p ps f) =\n    h_2 p ps f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom",
+  "type": "∀ {α : Type u_1} (ps : List ℕ),\n  ps.Nodup →\n    ∀ (s : Finset α) (c : α → ℂ) (k : α → ℕ → ℤ) (F : α → Finset ℕ),\n      (∀ a ∈ s, F a ⊆ ps.toFinset) →\n        (RH.DirectedCorrelationAndTorus.torusAvg ps fun θ =>\n            ∑ a ∈ s, RH.DirectedCorrelationAndTorus.torusMonom✝ (c a) (k a) (F a) θ) =\n          ∑ a ∈ s, c a * if ∀ q ∈ F a, k a q = 0 then 1 else 0"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_10",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_11",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_12",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_4",
+  "type": "∀ {α : Type u_1} {s : Finset α}, (s ⊆ ∅) = (s = ∅)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_6",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_7",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_8",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusAvg_sum_monom._simp_1_9",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom.eq_1",
+  "type": "∀ (c : ℂ) (k : ℕ → ℤ) (F : Finset ℕ) (θ : ℕ → ℝ),\n  RH.DirectedCorrelationAndTorus.torusMonom✝ c k F θ = c * ∏ q ∈ F, Complex.exp (Complex.I * ↑(k q) * ↑(θ q))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DirectedCorrelationAndTorus.0.RH.DirectedCorrelationAndTorus.torusMonom_update_eq",
+  "type": "∀ (c : ℂ) (k : ℕ → ℤ) (F : Finset ℕ) (p : ℕ) (θp : ℝ) (θ : ℕ → ℝ),\n  RH.DirectedCorrelationAndTorus.torusMonom✝ c k F (Function.update θ p θp) =\n    RH.DirectedCorrelationAndTorus.torusMonom✝ (c * if p ∈ F then Complex.exp (Complex.I * ↑(k p) * ↑θp) else 1) k\n      (F.erase p) θ"
+ }
+]

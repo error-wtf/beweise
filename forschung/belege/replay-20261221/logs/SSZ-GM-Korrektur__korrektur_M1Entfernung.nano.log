@@ -1,0 +1,74 @@
+theorem SSZ.M1.Erase._proof_1 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)
+    SSZPaper.Korrektur.Analytic.Space :=
+  _
+
+theorem SSZ.M1.erased_local_cost :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask) (h : SSZ.M1.Ready s m) {D S : Set SSZPaper.Korrektur.Analytic.Space} {r : Real},
+  MeasurableSet D → LE.le r (OfNat.ofNat 1) → SSZ.M1.Erase m D S r → MeasureTheory.Integrable
+      (SSZ.M1.shellError s S r) MeasureTheory.MeasureSpace.volume →
+  LE.le
+    (HAdd.hAdd (SSZ.M1.localPart p (SSZ.M1.localize s m _))
+      (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume D)
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.site s x)))
+    (HAdd.hAdd (SSZ.M1.localPart p s)
+      (HMul.hMul (SSZ.M1.costFactor p)
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellError s S r x)))) :=
+  _
+
+theorem SSZ.M1.no_energy_only_piece (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Exists
+    (fun (Q₀ : Real) =>
+    And (GT.gt Q₀ (OfNat.ofNat 0))
+      (forall (Q : Real),
+      LT.lt (OfNat.ofNat 0) Q → LT.lt Q Q₀ → (forall (e : Real)
+        (s : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e s →
+      (forall (m : Nat → SSZ.M1.Mask) (D S : Nat → Set SSZPaper.Korrektur.Analytic.Space) (r : Nat → Real)
+        (B : Real),
+      LT.lt (OfNat.ofNat 0) B → Filter.Tendsto
+          (fun (n : Nat) =>
+          MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (D n))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.jSite (s n) x)) Filter.atTop
+          (nhds (OfNat.ofNat 0)) →
+      Filter.Tendsto
+          (fun (n : Nat) =>
+          MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (S n))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (s n) x)) Filter.atTop
+          (nhds (OfNat.ofNat 0)) →
+      Filter.Eventually
+          (fun (n : Nat) =>
+          And (MeasurableSet (D n))
+            (And (MeasurableSet (S n))
+              (And (Ne (DFunLike.coe MeasureTheory.MeasureSpace.volume (S n)) Top.top)
+                (And (LE.le (OfNat.ofNat 0) (r n))
+                  (And (LE.le (r n) (OfNat.ofNat 1))
+                    (And
+                      (LE.le
+                        (HMul.hMul (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume (S n))
+                          (HPow.hPow (r n) (OfNat.ofNat 3))) B) (SSZ.M1.Erase (m n) (D n) (S n) (r n))))))))
+          Filter.atTop →
+      Filter.Tendsto
+        (fun (n : Nat) =>
+        MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (D n))
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.site (s n) x)) Filter.atTop
+        (nhds (OfNat.ofNat 0)))))) :=
+  _
+
+theorem SSZ.M1.retained_mass :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (m : SSZ.M1.Mask),
+  SSZ.M1.SafeField (Prod.snd (Subtype.val s)) → (forall {D S : Set SSZPaper.Korrektur.Analytic.Space} {r : Real},
+  MeasurableSet D → SSZ.M1.Erase m D S r → LE.le (HSub.hSub (SSZ.M1.massJ p s) (SSZ.M1.maskJ m s))
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume D)
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.jSite s x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

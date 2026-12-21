@@ -1,0 +1,47 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cutoffRamp.eq_1",
+  "type": "∀ (n : ℕ) (b t : ℝ), SSZ.M1.cutoffRamp n b t = min 1 (max 0 (↑n * (b - t)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cutoffRamp_bounds",
+  "type": "∀ (n : ℕ) (b t : ℝ), 0 ≤ SSZ.M1.cutoffRamp n b t ∧ SSZ.M1.cutoffRamp n b t ≤ 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cutoffRamp_lip",
+  "type": "∀ (n : ℕ) (b s t : ℝ), |SSZ.M1.cutoffRamp n b s - SSZ.M1.cutoffRamp n b t| ≤ ↑n * |s - t|"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cutoffRamp_tendsto",
+  "type": "∀ (b t : ℝ), Filter.Tendsto (fun n => SSZ.M1.cutoffRamp n b t) Filter.atTop (nhds (if t < b then 1 else 0))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.weak_gradient_cut_primitive",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (b : ℝ) {B : ℝ → ℝ} {C K : NNReal},\n  LipschitzWith K B →\n    (∀ (t : ℝ), |B t| ≤ ↑C) →\n      SSZPaper.Korrektur.Analytic.WeakGradient (fun x => ∫ (s : ℝ) in 0..y.y x, if s < b then B s else 0) fun i x =>\n        (if y.y x < b then B (y.y x) else 0) * y.grad i x"
+ }
+]

@@ -1,0 +1,15 @@
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"Ref.step_sound._simp_1_6","type":"∀ {α : Type u_1} {p : α → Bool} {l : List α}, (l.all p = true) = ∀ (x : α), x ∈ l → p x = true"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"Ref.step_sound._simp_1_5","type":"∀ {m n : Nat}, (m ∈ List.range n) = (m < n)"}
+MV_ROW {"axioms":["propext"],"name":"Ref.steps.eq_1","type":"∀ (rs : List Ref.Row), Ref.steps rs 0 = []"}
+MV_ROW {"axioms":["propext"],"name":"Ref.steps.eq_2","type":"∀ (rs : List Ref.Row) (n : Nat),\n  Ref.steps rs n.succ =\n    List.filter\n      (fun i =>\n        have row := rs[i]!;\n        row.fst && row.snd.all fun j => (Ref.steps rs n).contains j)\n      (List.range rs.length)"}
+MV_ROW {"axioms":[],"name":"_private.ClosureReference.0.Ref.steps.match_1.eq_2","type":"∀ (motive : Nat → Sort u_1) (n : Nat) (h_1 : Unit → motive 0) (h_2 : (n : Nat) → motive n.succ),\n  (match n.succ with\n    | 0 => h_1 ()\n    | n.succ => h_2 n) =\n    h_2 n"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"Ref.step_sound","type":"∀ (rs : List Ref.Row) (n i : Nat), i ∈ Ref.steps rs n → Ref.Genuine rs i"}
+MV_ROW {"axioms":["propext"],"name":"Ref.missing_blocks","type":"Ref.blocked [(true, [1]), (true, [2])] = [0, 1]"}
+MV_ROW {"axioms":["propext"],"name":"Ref.self_cycle_blocks","type":"Ref.blocked [(true, [0])] = [0]"}
+MV_ROW {"axioms":["propext"],"name":"Ref.empty_blocks","type":"Ref.pass [] = false"}
+MV_ROW {"axioms":[],"name":"_private.ClosureReference.0.Ref.steps.match_1.eq_1","type":"∀ (motive : Nat → Sort u_1) (h_1 : Unit → motive 0) (h_2 : (n : Nat) → motive n.succ),\n  (match 0 with\n    | 0 => h_1 ()\n    | n.succ => h_2 n) =\n    h_1 ()"}
+MV_ROW {"axioms":["propext"],"name":"Ref.step_sound._simp_1_4","type":"∀ {α : Type u_1} {p : α → Bool} {as : List α} {x : α}, (x ∈ List.filter p as) = (x ∈ as ∧ p x = true)"}
+MV_ROW {"axioms":["propext"],"name":"Ref.step_sound._simp_1_7","type":"∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a : α} {as : List α}, (as.contains a = true) = (a ∈ as)"}
+MV_ROW {"axioms":["propext"],"name":"Ref.Genuine.brecOn","type":"∀ {rs : List Ref.Row} {motive : (a : Nat) → Ref.Genuine rs a → Prop} {a : Nat} (t : Ref.Genuine rs a),\n  (∀ (a : Nat) (t : Ref.Genuine rs a), Ref.Genuine.below t → motive a t) → motive a t"}
+MV_ROW {"axioms":["propext"],"name":"Ref.steps.eq_def","type":"∀ (rs : List Ref.Row) (x : Nat),\n  Ref.steps rs x =\n    match x with\n    | 0 => []\n    | n.succ =>\n      have prev := Ref.steps rs n;\n      List.filter\n        (fun i =>\n          have row := rs[i]!;\n          row.fst && row.snd.all fun j => prev.contains j)\n        (List.range rs.length)"}
+MV_END 14

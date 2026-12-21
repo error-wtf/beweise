@@ -1,0 +1,144 @@
+[
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.State.mk.inj",
+  "type": "∀ {Graph : Type} {graph : Graph} {vertex : ℕ} {phase sigma : ℤ} {graph_1 : Graph} {vertex_1 : ℕ} {phase_1 sigma_1 : ℤ},\n  { graph := graph, vertex := vertex, phase := phase, sigma := sigma } =\n      { graph := graph_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 } →\n    graph = graph_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DynamicTraversal.State.mk.injEq",
+  "type": "∀ {Graph : Type} (graph : Graph) (vertex : ℕ) (phase sigma : ℤ) (graph_1 : Graph) (vertex_1 : ℕ) (phase_1 sigma_1 : ℤ),\n  ({ graph := graph, vertex := vertex, phase := phase, sigma := sigma } =\n      { graph := graph_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 }) =\n    (graph = graph_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1)"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.State.mk.sizeOf_spec",
+  "type": "∀ {Graph : Type} [inst : SizeOf Graph] (graph : Graph) (vertex : ℕ) (phase sigma : ℤ),\n  sizeOf { graph := graph, vertex := vertex, phase := phase, sigma := sigma } =\n    1 + sizeOf graph + sizeOf vertex + sizeOf phase + sizeOf sigma"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.TwoSite.mk.inj",
+  "type": "∀ {edge vertex : Bool} {phase sigma : ℤ} {edge_1 vertex_1 : Bool} {phase_1 sigma_1 : ℤ},\n  { edge := edge, vertex := vertex, phase := phase, sigma := sigma } =\n      { edge := edge_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 } →\n    edge = edge_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DynamicTraversal.TwoSite.mk.injEq",
+  "type": "∀ (edge vertex : Bool) (phase sigma : ℤ) (edge_1 vertex_1 : Bool) (phase_1 sigma_1 : ℤ),\n  ({ edge := edge, vertex := vertex, phase := phase, sigma := sigma } =\n      { edge := edge_1, vertex := vertex_1, phase := phase_1, sigma := sigma_1 }) =\n    (edge = edge_1 ∧ vertex = vertex_1 ∧ phase = phase_1 ∧ sigma = sigma_1)"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.TwoSite.mk.sizeOf_spec",
+  "type": "∀ (edge vertex : Bool) (phase sigma : ℤ),\n  sizeOf { edge := edge, vertex := vertex, phase := phase, sigma := sigma } =\n    1 + sizeOf edge + sizeOf vertex + sizeOf phase + sizeOf sigma"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.cardinality_along_valid_history",
+  "type": "∀ {Graph : Type} (size : Graph → ℕ) (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop),\n  (∀ (s t : DynamicTraversal.State Graph), step s t → size t.graph = size s.graph + 1) →\n    ∀ (history : ℕ → DynamicTraversal.State Graph) (n : ℕ),\n      (∀ i < n, step (history i) (history (i + 1))) → size (history n).graph = size (history 0).graph + n"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_1",
+  "type": "∀ (n i : ℕ), i < n → ¬i < n + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_2",
+  "type": "∀ (n : ℕ), ¬n < n + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.cardinality_along_valid_history._proof_1_3",
+  "type": "∀ {Graph : Type} (size : Graph → ℕ) (history : ℕ → DynamicTraversal.State Graph) (n : ℕ),\n  size (history (n + 1)).graph = size (history n).graph + 1 →\n    size (history n).graph = size (history 0).graph + n →\n      ¬size (history (n + 1)).graph = size (history 0).graph + (n + 1) → False"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_1",
+  "type": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ),\n  { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := a_2, sigma := a_3 }"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_2",
+  "type": "∀ (a a_1 : Bool) (a_2 a_3 b : ℤ),\n  ¬a_3 = b →\n    { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := a_2, sigma := b } →\n      False"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_3",
+  "type": "∀ (a a_1 : Bool) (a_2 a_3 b b_1 : ℤ),\n  ¬a_2 = b →\n    { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := a_1, phase := b, sigma := b_1 } →\n      False"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_4",
+  "type": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ) (b : Bool) (b_1 b_2 : ℤ),\n  ¬a_1 = b →\n    { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } = { edge := a, vertex := b, phase := b_1, sigma := b_2 } →\n      False"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.instDecidableEqTwoSite.decEq._proof_5",
+  "type": "∀ (a a_1 : Bool) (a_2 a_3 : ℤ) (b b_1 : Bool) (b_2 b_3 : ℤ),\n  ¬a = b →\n    { edge := a, vertex := a_1, phase := a_2, sigma := a_3 } =\n        { edge := b, vertex := b_1, phase := b_2, sigma := b_3 } →\n      False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.persistent_no_structure_cycle",
+  "type": "∀ {Graph : Type} (size : Graph → ℕ) (step : DynamicTraversal.State Graph → DynamicTraversal.State Graph → Prop),\n  (∀ (s t : DynamicTraversal.State Graph), step s t → size t.graph = size s.graph + 1) →\n    ∀ (Equivalent : Graph → Graph → Prop),\n      (∀ (g h : Graph), Equivalent g h → size g = size h) →\n        ∀ (history : ℕ → DynamicTraversal.State Graph) (n : ℕ),\n          0 < n → (∀ i < n, step (history i) (history (i + 1))) → ¬Equivalent (history n).graph (history 0).graph"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.persistent_no_structure_cycle._proof_1_1",
+  "type": "∀ {Graph : Type} (size : Graph → ℕ) (history : ℕ → DynamicTraversal.State Graph) (n : ℕ),\n  0 < n → size (history n).graph = size (history 0).graph + n → size (history n).graph = size (history 0).graph → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.phase_residue_future_congruence",
+  "type": "∀ (p q sigma : ℤ), p % 4 = q % 4 → (p + sigma) % 4 = (q + sigma) % 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "DynamicTraversal.phase_residue_future_congruence._proof_1_1",
+  "type": "∀ (p q sigma : ℤ), p % 4 = q % 4 → ¬(p + sigma) % 4 = (q + sigma) % 4 → False"
+ },
+ {
+  "axioms": [],
+  "name": "DynamicTraversal.reversibleUpdate.eq_1",
+  "type": "∀ (s : DynamicTraversal.TwoSite),\n  DynamicTraversal.reversibleUpdate s =\n    { edge := !s.edge, vertex := !s.vertex, phase := s.phase + s.sigma, sigma := -s.sigma }"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DynamicTraversal.reversible_full_state_involution",
+  "type": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate (DynamicTraversal.reversibleUpdate s) = s"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DynamicTraversal.reversible_has_no_fixed_state",
+  "type": "∀ (s : DynamicTraversal.TwoSite), DynamicTraversal.reversibleUpdate s ≠ s"
+ }
+]

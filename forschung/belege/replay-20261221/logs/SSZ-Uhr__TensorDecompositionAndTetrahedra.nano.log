@@ -1,0 +1,279 @@
+theorem SSZ.TensorSegmentation.anisoPart._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.TensorSegmentation.anisoPart.eq_1 (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (SSZ.TensorSegmentation.anisoPart T)
+    (HSub.hSub (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HAdd.hAdd T (Matrix.transpose T)))
+      (SSZ.TensorSegmentation.isoPart T)) :=
+  _
+
+theorem SSZ.TensorSegmentation.anisoPart_transpose (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (Matrix.transpose (SSZ.TensorSegmentation.anisoPart T)) (SSZ.TensorSegmentation.anisoPart T) :=
+  _
+
+theorem SSZ.TensorSegmentation.antiPart.eq_1 (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (SSZ.TensorSegmentation.antiPart T)
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HSub.hSub T (Matrix.transpose T))) :=
+  _
+
+theorem SSZ.TensorSegmentation.antiPart_transpose (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (Matrix.transpose (SSZ.TensorSegmentation.antiPart T)) (Neg.neg (SSZ.TensorSegmentation.antiPart T)) :=
+  _
+
+theorem SSZ.TensorSegmentation.axial_weightedTetTensor_eigenvalues (n :
+    Fin (OfNat.ofNat 4) → SSZ.TensorSegmentation.Vec3) (w0 delta : Real)
+  (hnorm : (forall (a : Fin (OfNat.ofNat 4)), Eq (SSZ.TensorSegmentation.dot3 (n a) (n a)) (OfNat.ofNat 1)))
+  (hdot :
+    (forall (a b : Fin (OfNat.ofNat 4)),
+    Ne a b → Eq (SSZ.TensorSegmentation.dot3 (n a) (n b)) (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))))) :
+  let w : Fin (OfNat.ofNat 4) → Real :=
+    fun (a : Fin (OfNat.ofNat 4)) => ite (Eq a (OfNat.ofNat 0)) (HAdd.hAdd w0 delta) w0;
+  And
+    (Eq (Matrix.mulVec (SSZ.TensorSegmentation.weightedTetTensor n w) (n (OfNat.ofNat 0)))
+      (HSMul.hSMul (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) w0) delta) (n (OfNat.ofNat 0))))
+    (forall (u : SSZ.TensorSegmentation.Vec3),
+    Eq (SSZ.TensorSegmentation.dot3 (n (OfNat.ofNat 0)) u) (OfNat.ofNat 0) → Eq
+      (Matrix.mulVec (SSZ.TensorSegmentation.weightedTetTensor n w) u)
+      (HSMul.hSMul (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) w0) u)) :=
+  _
+
+theorem SSZ.TensorSegmentation.directedTransitionTensor.eq_1 (n : Fin (OfNat.ofNat 4) → SSZ.TensorSegmentation.Vec3)
+  (J : Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real) :
+  Eq (SSZ.TensorSegmentation.directedTransitionTensor n J)
+    (Finset.sum Finset.univ
+      (fun (a : Fin (OfNat.ofNat 4)) =>
+      Finset.sum Finset.univ
+        (fun (b : Fin (OfNat.ofNat 4)) => HSMul.hSMul (J a b) (SSZ.TensorSegmentation.outer3 (n a) (n b))))) :=
+  _
+
+theorem SSZ.TensorSegmentation.directedTransitionTensor_antiPart (n :
+    Fin (OfNat.ofNat 4) → SSZ.TensorSegmentation.Vec3) (J : Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real) :
+  And
+    (Eq (SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.directedTransitionTensor n J))
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) =>
+        Finset.sum Finset.univ
+          (fun (b : Fin (OfNat.ofNat 4)) =>
+          HSMul.hSMul (HDiv.hDiv (HSub.hSub (J a b) (J b a)) (OfNat.ofNat 2))
+            (SSZ.TensorSegmentation.outer3 (n a) (n b))))))
+    ((forall (a b : Fin (OfNat.ofNat 4)), Eq (J a b) (J b a)) → Eq
+      (SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.directedTransitionTensor n J)) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.TensorSegmentation.dot3.eq_1 (u v : SSZ.TensorSegmentation.Vec3) :
+  Eq (SSZ.TensorSegmentation.dot3 u v)
+    (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HMul.hMul (u i) (v i))) :=
+  _
+
+theorem SSZ.TensorSegmentation.frobInner.eq_1 (A B : SSZ.TensorSegmentation.Mat3) :
+  Eq (SSZ.TensorSegmentation.frobInner A B)
+    (Finset.sum Finset.univ
+      (fun (i : Fin (OfNat.ofNat 3)) =>
+      Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 3)) => HMul.hMul (A i j) (B i j)))) :=
+  _
+
+theorem SSZ.TensorSegmentation.isoPart._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZ.TensorSegmentation.isoPart.eq_1 (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (SSZ.TensorSegmentation.isoPart T) (HSMul.hSMul (HDiv.hDiv (Matrix.trace T) (OfNat.ofNat 3)) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.TensorSegmentation.isoPart_transpose (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (Matrix.transpose (SSZ.TensorSegmentation.isoPart T)) (SSZ.TensorSegmentation.isoPart T) :=
+  _
+
+theorem SSZ.TensorSegmentation.outer3.eq_1 (u v : SSZ.TensorSegmentation.Vec3) :
+  Eq (SSZ.TensorSegmentation.outer3 u v)
+    (DFunLike.coe Matrix.of (fun (i j : Fin (OfNat.ofNat 3)) => HMul.hMul (u i) (v j))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tensor_decomposition_unique_and_orthogonal (T : SSZ.TensorSegmentation.Mat3) :
+  And
+    (Eq T
+      (HAdd.hAdd (HAdd.hAdd (SSZ.TensorSegmentation.isoPart T) (SSZ.TensorSegmentation.anisoPart T))
+        (SSZ.TensorSegmentation.antiPart T)))
+    (And (Eq (Matrix.trace (SSZ.TensorSegmentation.anisoPart T)) (OfNat.ofNat 0))
+      (And (Eq (Matrix.transpose (SSZ.TensorSegmentation.anisoPart T)) (SSZ.TensorSegmentation.anisoPart T))
+        (And (Eq (Matrix.transpose (SSZ.TensorSegmentation.antiPart T)) (Neg.neg (SSZ.TensorSegmentation.antiPart T)))
+          (And
+            (Eq
+              (SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T) (SSZ.TensorSegmentation.anisoPart T))
+              (OfNat.ofNat 0))
+            (And
+              (Eq
+                (SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T)
+                  (SSZ.TensorSegmentation.antiPart T)) (OfNat.ofNat 0))
+              (And
+                (Eq
+                  (SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.anisoPart T)
+                    (SSZ.TensorSegmentation.antiPart T)) (OfNat.ofNat 0))
+                (And
+                  (Eq (SSZ.TensorSegmentation.frobInner T T)
+                    (HAdd.hAdd
+                      (HAdd.hAdd
+                        (SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.isoPart T)
+                          (SSZ.TensorSegmentation.isoPart T))
+                        (SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.anisoPart T)
+                          (SSZ.TensorSegmentation.anisoPart T)))
+                      (SSZ.TensorSegmentation.frobInner (SSZ.TensorSegmentation.antiPart T)
+                        (SSZ.TensorSegmentation.antiPart T))))
+                  (forall (I A W : SSZ.TensorSegmentation.Mat3),
+                  Eq T (HAdd.hAdd (HAdd.hAdd I A) W) → Exists
+                      (fun (lam : Real) => Eq I (HSMul.hSMul lam (OfNat.ofNat 1))) →
+                  And (Eq (Matrix.transpose A) A) (Eq (Matrix.trace A) (OfNat.ofNat 0)) → Eq (Matrix.transpose W)
+                      (Neg.neg W) →
+                  And (Eq I (SSZ.TensorSegmentation.isoPart T))
+                    (And (Eq A (SSZ.TensorSegmentation.anisoPart T))
+                      (Eq W (SSZ.TensorSegmentation.antiPart T))))))))))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tensor_decomposition_unique_and_orthogonal._abel_1_9 (I A W :
+    SSZ.TensorSegmentation.Mat3) :
+  Eq (HAdd.hAdd (HAdd.hAdd I A) (Neg.neg W)) (HSub.hSub (HAdd.hAdd I A) W) :=
+  _
+
+theorem SSZ.TensorSegmentation.tensor_orthogonal_covariance (Q T : SSZ.TensorSegmentation.Mat3)
+  (hQ1 : Eq (HMul.hMul (Matrix.transpose Q) Q) (OfNat.ofNat 1))
+  (hQ2 : Eq (HMul.hMul Q (Matrix.transpose Q)) (OfNat.ofNat 1)) :
+  And
+    (Eq (SSZ.TensorSegmentation.isoPart (HMul.hMul (HMul.hMul Q T) (Matrix.transpose Q)))
+      (HMul.hMul (HMul.hMul Q (SSZ.TensorSegmentation.isoPart T)) (Matrix.transpose Q)))
+    (And
+      (Eq (SSZ.TensorSegmentation.anisoPart (HMul.hMul (HMul.hMul Q T) (Matrix.transpose Q)))
+        (HMul.hMul (HMul.hMul Q (SSZ.TensorSegmentation.anisoPart T)) (Matrix.transpose Q)))
+      (And
+        (Eq (SSZ.TensorSegmentation.antiPart (HMul.hMul (HMul.hMul Q T) (Matrix.transpose Q)))
+          (HMul.hMul (HMul.hMul Q (SSZ.TensorSegmentation.antiPart T)) (Matrix.transpose Q)))
+        (forall (lam : Real),
+        Eq (HMul.hMul (HMul.hMul Q (HSMul.hSMul lam (OfNat.ofNat 1))) (Matrix.transpose Q))
+          (HSMul.hSMul lam (OfNat.ofNat 1))))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tetVec.eq_1 :
+  Eq (SSZ.TensorSegmentation.tetVec (OfNat.ofNat 0))
+    (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+      (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+        (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tetVec.eq_2 :
+  Eq (SSZ.TensorSegmentation.tetVec (OfNat.ofNat 1))
+    (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+      (Matrix.vecCons (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))))
+        (Matrix.vecCons (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tetVec.eq_3 :
+  Eq (SSZ.TensorSegmentation.tetVec (OfNat.ofNat 2))
+    (Matrix.vecCons (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))))
+      (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+        (Matrix.vecCons (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tetVec.eq_4 :
+  Eq (SSZ.TensorSegmentation.tetVec (OfNat.ofNat 3))
+    (Matrix.vecCons (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))))
+      (Matrix.vecCons (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))))
+        (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tetVec_orthonormal_gram (a b : Fin (OfNat.ofNat 4)) :
+  Eq (SSZ.TensorSegmentation.dot3 (SSZ.TensorSegmentation.tetVec a) (SSZ.TensorSegmentation.tetVec b))
+    (ite (Eq a b) (OfNat.ofNat 1) (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)))) :=
+  _
+
+theorem SSZ.TensorSegmentation.tetrahedral_isotropy (n : Fin (OfNat.ofNat 4) → SSZ.TensorSegmentation.Vec3)
+  (hnorm : (forall (a : Fin (OfNat.ofNat 4)), Eq (SSZ.TensorSegmentation.dot3 (n a) (n a)) (OfNat.ofNat 1)))
+  (hdot :
+    (forall (a b : Fin (OfNat.ofNat 4)),
+    Ne a b → Eq (SSZ.TensorSegmentation.dot3 (n a) (n b)) (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))))) :
+  And
+    (Eq (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => SSZ.TensorSegmentation.outer3 (n a) (n a)))
+      (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) (OfNat.ofNat 1)))
+    (And
+      (Eq
+        (SSZ.TensorSegmentation.anisoPart
+          (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => SSZ.TensorSegmentation.outer3 (n a) (n a))))
+        (OfNat.ofNat 0))
+      (Eq
+        (SSZ.TensorSegmentation.antiPart
+          (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => SSZ.TensorSegmentation.outer3 (n a) (n a))))
+        (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.TensorSegmentation.trace_anisoPart (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (Matrix.trace (SSZ.TensorSegmentation.anisoPart T)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.TensorSegmentation.trace_antiPart (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (Matrix.trace (SSZ.TensorSegmentation.antiPart T)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.TensorSegmentation.trace_isoPart (T : SSZ.TensorSegmentation.Mat3) :
+  Eq (Matrix.trace (SSZ.TensorSegmentation.isoPart T)) (Matrix.trace T) :=
+  _
+
+theorem SSZ.TensorSegmentation.trace_one_3 : Eq (Matrix.trace (OfNat.ofNat 1)) (OfNat.ofNat 3) := _
+
+theorem SSZ.TensorSegmentation.weightedTetTensor.eq_1 (n : Fin (OfNat.ofNat 4) → SSZ.TensorSegmentation.Vec3)
+  (w : Fin (OfNat.ofNat 4) → Real) :
+  Eq (SSZ.TensorSegmentation.weightedTetTensor n w)
+    (Finset.sum Finset.univ
+      (fun (a : Fin (OfNat.ofNat 4)) => HSMul.hSMul (w a) (SSZ.TensorSegmentation.outer3 (n a) (n a)))) :=
+  _
+
+theorem SSZ.TensorSegmentation.weightedTetTensor_decomposition_and_anisotropy_iff (n :
+    Fin (OfNat.ofNat 4) → SSZ.TensorSegmentation.Vec3) (w : Fin (OfNat.ofNat 4) → Real)
+  (hnorm : (forall (a : Fin (OfNat.ofNat 4)), Eq (SSZ.TensorSegmentation.dot3 (n a) (n a)) (OfNat.ofNat 1)))
+  (hdot :
+    (forall (a b : Fin (OfNat.ofNat 4)),
+    Ne a b → Eq (SSZ.TensorSegmentation.dot3 (n a) (n b)) (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))))) :
+  And
+    (Eq (Matrix.transpose (SSZ.TensorSegmentation.weightedTetTensor n w))
+      (SSZ.TensorSegmentation.weightedTetTensor n w))
+    (And (Eq (SSZ.TensorSegmentation.antiPart (SSZ.TensorSegmentation.weightedTetTensor n w)) (OfNat.ofNat 0))
+      (And
+        (Eq (SSZ.TensorSegmentation.isoPart (SSZ.TensorSegmentation.weightedTetTensor n w))
+          (HSMul.hSMul (HDiv.hDiv (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => w a)) (OfNat.ofNat 3))
+            (OfNat.ofNat 1)))
+        (And
+          (Eq (SSZ.TensorSegmentation.anisoPart (SSZ.TensorSegmentation.weightedTetTensor n w))
+            (Finset.sum Finset.univ
+              (fun (a : Fin (OfNat.ofNat 4)) =>
+              HSMul.hSMul
+                (HSub.hSub (w a)
+                  (HDiv.hDiv (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => w a)) (OfNat.ofNat 4)))
+                (SSZ.TensorSegmentation.outer3 (n a) (n a)))))
+          (Iff (Eq (SSZ.TensorSegmentation.anisoPart (SSZ.TensorSegmentation.weightedTetTensor n w)) (OfNat.ofNat 0))
+            (forall (a b : Fin (OfNat.ofNat 4)), Eq (w a) (w b)))))) :=
+  _
+
+theorem _private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_1.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.TensorSegmentation.tetVec.match_1 motive (OfNat.ofNat 0) h_1 h_2 h_3 h_4) (h_1 Unit.unit) :=
+  _
+
+theorem _private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_2.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.TensorSegmentation.tetVec.match_1 motive (OfNat.ofNat 1) h_1 h_2 h_3 h_4) (h_2 Unit.unit) :=
+  _
+
+theorem _private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_3.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.TensorSegmentation.tetVec.match_1 motive (OfNat.ofNat 2) h_1 h_2 h_3 h_4) (h_3 Unit.unit) :=
+  _
+
+theorem _private.TensorDecompositionAndTetrahedra.0.SSZ.TensorSegmentation.tetVec.match_1.eq_4.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.TensorSegmentation.tetVec.match_1 motive (OfNat.ofNat 3) h_1 h_2 h_3 h_4) (h_4 Unit.unit) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

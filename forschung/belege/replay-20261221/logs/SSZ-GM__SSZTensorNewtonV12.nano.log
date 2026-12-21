@@ -1,0 +1,278 @@
+theorem SSZPaper.V12.angular_charge_drift (x y px py l : Real) :
+  Eq (HSub.hSub (HMul.hMul (HAdd.hAdd x (HMul.hMul l px)) py) (HMul.hMul (HAdd.hAdd y (HMul.hMul l py)) px))
+    (HSub.hSub (HMul.hMul x py) (HMul.hMul y px)) :=
+  _
+
+theorem SSZPaper.V12.angular_charge_radial_kick (x y px py l : Real) :
+  Eq (HSub.hSub (HMul.hMul x (HSub.hSub py (HMul.hMul l y))) (HMul.hMul y (HSub.hSub px (HMul.hMul l x))))
+    (HSub.hSub (HMul.hMul x py) (HMul.hMul y px)) :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power (A a D W p : Real) (ha : Ne a (OfNat.ofNat 0)) (hw : Ne W (OfNat.ofNat 0))
+  (hD : Eq D (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) p) W)) (hA : Eq (HPow.hPow A (OfNat.ofNat 4)) (HDiv.hDiv D a)) :
+  Eq (HMul.hMul (HPow.hPow A (OfNat.ofNat 4)) (HMul.hMul a W)) (HMul.hMul (OfNat.ofNat 4) p) :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.clock_fourth_power._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.complex_source_balance (K T V Jq Js : Real)
+  (hq : Eq Jq (HSub.hSub K (HDiv.hDiv V (OfNat.ofNat 2))))
+  (hs : Eq Js (HSub.hSub (Neg.neg T) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 3) V) (OfNat.ofNat 2)))) :
+  Eq (HAdd.hAdd Jq Js) (HSub.hSub (HSub.hSub K T) (HMul.hMul (OfNat.ofNat 2) V)) :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity (Z a b : Real) (hZ : Ne Z (OfNat.ofNat 0)) (ha : Ne a (OfNat.ofNat 0)) :
+  Eq (HDiv.hDiv (HMul.hMul Z b) (HMul.hMul Z a)) (HDiv.hDiv b a) :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.cone_norm_ambiguity._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.V12.detSym._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.V12.edge_charge_kick (x y X Y px py PX PY l : Real) :
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd
+        (HSub.hSub (HMul.hMul x (HSub.hSub py (HMul.hMul l (HSub.hSub y Y))))
+          (HMul.hMul y (HSub.hSub px (HMul.hMul l (HSub.hSub x X)))))
+        (HMul.hMul X (HAdd.hAdd PY (HMul.hMul l (HSub.hSub y Y)))))
+      (HMul.hMul Y (HAdd.hAdd PX (HMul.hMul l (HSub.hSub x X)))))
+    (HSub.hSub (HAdd.hAdd (HSub.hSub (HMul.hMul x py) (HMul.hMul y px)) (HMul.hMul X PY)) (HMul.hMul Y PX)) :=
+  _
+
+theorem SSZPaper.V12.four_weight_right_inverse (t p q r : Real) :
+  let a : Real := HAdd.hAdd (HAdd.hAdd (HAdd.hAdd t p) q) r;
+  let b : Real := HAdd.hAdd (HSub.hSub (HSub.hSub t p) q) r;
+  let c : Real := HSub.hSub (HAdd.hAdd (HSub.hSub t p) q) r;
+  let d : Real := HSub.hSub (HSub.hSub (HAdd.hAdd t p) q) r;
+  And (Eq (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4)) t)
+    (And (Eq (HDiv.hDiv (HAdd.hAdd (HSub.hSub (HSub.hSub a b) c) d) (OfNat.ofNat 4)) p)
+      (And (Eq (HDiv.hDiv (HSub.hSub (HAdd.hAdd (HSub.hSub a b) c) d) (OfNat.ofNat 4)) q)
+        (Eq (HDiv.hDiv (HSub.hSub (HSub.hSub (HAdd.hAdd a b) c) d) (OfNat.ofNat 4)) r))) :=
+  _
+
+theorem SSZPaper.V12.frame_right_inverse_diag (x y z : Real) :
+  let t : Real := HDiv.hDiv (HAdd.hAdd (HAdd.hAdd x y) z) (OfNat.ofNat 3);
+  let u : Real :=
+    HMul.hMul (Neg.neg (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 80)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 40) (HSub.hSub x t)) (HMul.hMul (OfNat.ofNat 44) (HSub.hSub y t)));
+  let v : Real :=
+    HMul.hMul (Neg.neg (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 80)))
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 20) (HSub.hSub x t)) (HMul.hMul (OfNat.ofNat 8) (HSub.hSub y t)));
+  And
+    (Eq
+      (HSub.hSub (HSub.hSub t (HDiv.hDiv (HMul.hMul (OfNat.ofNat 8) u) (OfNat.ofNat 45)))
+        (HDiv.hDiv (HMul.hMul (OfNat.ofNat 44) v) (OfNat.ofNat 45))) x)
+    (And
+      (Eq
+        (HAdd.hAdd (HSub.hSub t (HDiv.hDiv (HMul.hMul (OfNat.ofNat 20) u) (OfNat.ofNat 45)))
+          (HDiv.hDiv (HMul.hMul (OfNat.ofNat 40) v) (OfNat.ofNat 45))) y)
+      (Eq
+        (HAdd.hAdd (HAdd.hAdd t (HDiv.hDiv (HMul.hMul (OfNat.ofNat 28) u) (OfNat.ofNat 45)))
+          (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) v) (OfNat.ofNat 45))) z)) :=
+  _
+
+theorem SSZPaper.V12.lapse_log_relation (q s : Real) :
+  Eq
+    (HAdd.hAdd (HDiv.hDiv (HSub.hSub (HMul.hMul (OfNat.ofNat 3) s) q) (OfNat.ofNat 4))
+      (HDiv.hDiv (HAdd.hAdd q s) (OfNat.ofNat 4))) s :=
+  _
+
+theorem SSZPaper.V12.mass_term_preserves_difference (a b m2 : Real) :
+  Eq (HSub.hSub (HAdd.hAdd a m2) (HAdd.hAdd b m2)) (HSub.hSub a b) :=
+  _
+
+theorem SSZPaper.V12.maxwell_coefficient_product (A B : Real) (hA : Ne A (OfNat.ofNat 0)) (hB : Ne B (OfNat.ofNat 0)) :
+  Eq (HMul.hMul (HDiv.hDiv B A) (HDiv.hDiv A B)) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZPaper.V12.newton_linear_matching (q s U : Real)
+  (h1 : Eq (HSub.hSub q (HMul.hMul (OfNat.ofNat 3) s)) (HMul.hMul (OfNat.ofNat 4) U))
+  (h2 : Eq (HAdd.hAdd q s) (HMul.hMul (OfNat.ofNat 4) U)) :
+  And (Eq q (HMul.hMul (OfNat.ofNat 4) U)) (Eq s (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZPaper.V12.optical_curvature_opposite (c2 k2 gap : Real) (hc : LT.lt (OfNat.ofNat 0) c2)
+  (hk : LT.lt (OfNat.ofNat 0) k2) :
+  LT.lt (HSub.hSub gap (HMul.hMul c2 k2)) (HAdd.hAdd gap (HMul.hMul c2 k2)) :=
+  _
+
+theorem SSZPaper.V12.optical_haar_correction :
+  Eq
+    (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 840))
+      (HDiv.hDiv (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 315)) (OfNat.ofNat 12)))
+    (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 7560)) :=
+  _
+
+theorem SSZPaper.V12.poisson_normalization (G rho lap : Real) (hg : Ne G (OfNat.ofNat 0))
+  (h :
+    Eq (HDiv.hDiv lap (HMul.hMul (HMul.hMul (OfNat.ofNat 64) Real.pi) G)) (HDiv.hDiv (Neg.neg rho) (OfNat.ofNat 4))) :
+  Eq lap (HMul.hMul (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 16)) Real.pi) G) rho) :=
+  _
+
+theorem SSZPaper.V12.reciprocal_equal_diagonal (a b c d : Real) :
+  And
+    (Eq (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4))
+      (HDiv.hDiv
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HMul.hMul a (HPow.hPow (OfNat.ofNat 1) (OfNat.ofNat 2)))
+              (HMul.hMul b (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))))
+            (HMul.hMul c (HPow.hPow (OfNat.ofNat 1) (OfNat.ofNat 2))))
+          (HMul.hMul d (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2)))) (OfNat.ofNat 4)))
+    (Eq (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) (OfNat.ofNat 4))
+      (HDiv.hDiv
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HMul.hMul a (HPow.hPow (OfNat.ofNat 1) (OfNat.ofNat 2)))
+              (HMul.hMul b (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))))
+            (HMul.hMul c (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2))))
+          (HMul.hMul d (HPow.hPow (OfNat.ofNat 1) (OfNat.ofNat 2)))) (OfNat.ofNat 4))) :=
+  _
+
+theorem SSZPaper.V12.rest_source_quarter (K V T rho Jq Js : Real) (hk : Eq K V) (ht : Eq T (OfNat.ofNat 0))
+  (hr : Eq rho (HAdd.hAdd (HAdd.hAdd K T) V)) (hq : Eq Jq (HSub.hSub K (HDiv.hDiv V (OfNat.ofNat 2))))
+  (hs : Eq Js (HSub.hSub (Neg.neg T) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 3) V) (OfNat.ofNat 2)))) :
+  And (Eq Jq (HDiv.hDiv rho (OfNat.ofNat 4)))
+    (Eq Js (HDiv.hDiv (HMul.hMul (Neg.neg (OfNat.ofNat 3)) rho) (OfNat.ofNat 4))) :=
+  _
+
+theorem SSZPaper.V12.rotated_frame_diag_rank :
+  Eq
+    (HSub.hSub
+      (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 8)) (OfNat.ofNat 45)) (HDiv.hDiv (OfNat.ofNat 40) (OfNat.ofNat 45)))
+      (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 44)) (OfNat.ofNat 45))
+        (HDiv.hDiv (Neg.neg (OfNat.ofNat 20)) (OfNat.ofNat 45))))
+    (HDiv.hDiv (Neg.neg (OfNat.ofNat 16)) (OfNat.ofNat 27)) :=
+  _
+
+theorem SSZPaper.V12.stiffness_det_from_scaled (D W a b c d : Real) (hw : Ne W (OfNat.ofNat 0))
+  (h :
+    Eq (HMul.hMul (HPow.hPow (HMul.hMul (OfNat.ofNat 4) W) (OfNat.ofNat 3)) D)
+      (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 256) (HPow.hPow W (OfNat.ofNat 2))) a) b) c)
+        d)) :
+  Eq D (HDiv.hDiv (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 4) a) b) c) d) W) :=
+  _
+
+theorem SSZPaper.V12.tetra_scaled_det (a b c d : Real) :
+  let W : Real := HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d;
+  let x : Real := HSub.hSub (HSub.hSub (HAdd.hAdd a b) c) d;
+  let y : Real := HSub.hSub (HAdd.hAdd (HSub.hSub a b) c) d;
+  let z : Real := HAdd.hAdd (HSub.hSub (HSub.hSub a b) c) d;
+  Eq
+    (SSZPaper.V12.detSym (HSub.hSub (HPow.hPow W (OfNat.ofNat 2)) (HPow.hPow x (OfNat.ofNat 2)))
+      (HSub.hSub (HPow.hPow W (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+      (HSub.hSub (HPow.hPow W (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 2)))
+      (HSub.hSub (HMul.hMul W z) (HMul.hMul x y)) (HSub.hSub (HMul.hMul W y) (HMul.hMul x z))
+      (HSub.hSub (HMul.hMul W x) (HMul.hMul y z)))
+    (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 256) (HPow.hPow W (OfNat.ofNat 2))) a) b) c)
+      d) :=
+  _
+
+theorem SSZPaper.V12.tt_diagonal_trace (p q : Real) :
+  And (Eq (HAdd.hAdd (HAdd.hAdd p (Neg.neg p)) (OfNat.ofNat 0)) (OfNat.ofNat 0)) (Eq (HSub.hSub q q) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZPaper.V12.volume_exponent (q s : Real) :
+  Eq
+    (HAdd.hAdd (HDiv.hDiv (HSub.hSub (HMul.hMul (OfNat.ofNat 3) s) q) (OfNat.ofNat 4))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd q s)) (OfNat.ofNat 4)))
+    (HDiv.hDiv (HAdd.hAdd q (HMul.hMul (OfNat.ofNat 3) s)) (OfNat.ofNat 2)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

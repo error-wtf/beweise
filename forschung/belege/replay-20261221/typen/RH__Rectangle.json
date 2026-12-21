@@ -1,0 +1,46 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Rectangle.floorScale",
+  "type": "∀ (A : ℝ) (p : ℕ), ⌊A / ↑p⌋₊ = ⌊A⌋₊ / p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Rectangle.shift",
+  "type": "∀ (p d A B : ℕ),\n  Nat.Prime p →\n    ¬p ∣ d →\n      ∀ (w : ℕ → ℕ → ℝ),\n        Rectangle.box d A B w =\n          (Rectangle.box (d * p) A B w - Rectangle.box (d * p) (A / p) B fun r s => w (p * r) s) -\n            Rectangle.box (d * p) A (B / p) fun r s => w r (p * s)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.Rectangle.0.Rectangle.extract",
+  "type": "∀ (p A : ℕ),\n  0 < p → ∀ (f : ℕ → ℝ), (∑ r ∈ Finset.Icc 1 A, if p ∣ r then f r else 0) = ∑ n ∈ Finset.Icc 1 (A / p), f (p * n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "_private.Rectangle.0.Rectangle.extract._proof_1_2",
+  "type": "∀ (p A k : ℕ), ¬1 ≤ k + 1 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.Rectangle.0.Rectangle.extract._simp_1_1",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] [inst_1 : LocallyFiniteOrder α] {a b x : α}, (x ∈ Finset.Icc a b) = (a ≤ x ∧ x ≤ b)"
+ }
+]

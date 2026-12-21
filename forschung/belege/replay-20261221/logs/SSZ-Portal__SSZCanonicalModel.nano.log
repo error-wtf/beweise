@@ -1,0 +1,65 @@
+theorem SSZCanonicalModel.branch_exhaustive (x : Real) :
+  Or (LT.lt x SSZCanonicalModel.x0)
+    (Or (And (LE.le SSZCanonicalModel.x0 x) (LE.le x SSZCanonicalModel.x1)) (LT.lt SSZCanonicalModel.x1 x)) :=
+  _
+
+theorem SSZCanonicalModel.impact.eq_1 (x : Real) :
+  Eq (SSZCanonicalModel.impact x) (HMul.hMul x (HAdd.hAdd (OfNat.ofNat 1) (SSZCanonicalModel.xi x))) :=
+  _
+
+theorem SSZCanonicalModel.only_bridge :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → Eq (deriv SSZCanonicalModel.impact x) (OfNat.ofNat 0) → And
+    (LE.le SSZCanonicalModel.x0 x) (LE.le x SSZCanonicalModel.x1) :=
+  _
+
+theorem SSZCanonicalModel.phi._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem SSZCanonicalModel.phi._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZCanonicalModel.strong.eq_1 (x : Real) :
+  Eq (SSZCanonicalModel.strong x)
+    (HSub.hSub (OfNat.ofNat 1) (Real.exp (HDiv.hDiv (Neg.neg SSZCanonicalModel.phi) x))) :=
+  _
+
+theorem SSZCanonicalModel.strongImpact.eq_1 (x : Real) :
+  Eq (SSZCanonicalModel.strongImpact x)
+    (HMul.hMul x (HSub.hSub (OfNat.ofNat 2) (Real.exp (HDiv.hDiv (Neg.neg SSZCanonicalModel.phi) x)))) :=
+  _
+
+theorem SSZCanonicalModel.strong_factor_ge_one (y : Real) :
+  LE.le (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 2) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) y) (Real.exp (Neg.neg y)))) :=
+  _
+
+theorem SSZCanonicalModel.strong_impact_derivative :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → HasDerivAt SSZCanonicalModel.strongImpact
+    (HSub.hSub (OfNat.ofNat 2)
+      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv SSZCanonicalModel.phi x))
+        (Real.exp (HDiv.hDiv (Neg.neg SSZCanonicalModel.phi) x)))) x :=
+  _
+
+theorem SSZCanonicalModel.strong_positive :
+  forall {x : Real}, LT.lt (OfNat.ofNat 0) x → LT.lt (OfNat.ofNat 0) (SSZCanonicalModel.strong x) :=
+  _
+
+theorem SSZCanonicalModel.weak.eq_1 (x : Real) :
+  Eq (SSZCanonicalModel.weak x) (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)) :=
+  _
+
+theorem SSZCanonicalModel.x0._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 8) (OfNat.ofNat 1)) := _
+
+theorem SSZCanonicalModel.x1._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 10) (OfNat.ofNat 1)) := _
+
+theorem SSZCanonicalModel.xi.eq_1 (x : Real) :
+  Eq (SSZCanonicalModel.xi x)
+    (ite (LT.lt x SSZCanonicalModel.x0) (SSZCanonicalModel.strong x)
+      (ite (LT.lt SSZCanonicalModel.x1 x) (SSZCanonicalModel.weak x) (SSZCanonicalModel.bridge x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

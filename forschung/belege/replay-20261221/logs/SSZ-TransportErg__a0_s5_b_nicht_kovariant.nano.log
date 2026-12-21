@@ -1,0 +1,56 @@
+theorem anti_mono_contradiction (x0 x2 : Real) (hx0 : LT.lt (OfNat.ofNat 0) x0) (hxx2 : LT.lt x0 x2)
+  (heq :
+    Eq (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) x0))))
+      (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) x2))))) :
+  False :=
+  _
+
+theorem const_c_gt_one_false (h : Real → Real) (c L x : Real) (hc : LT.lt (OfNat.ofNat 1) c)
+  (hL : LT.lt (OfNat.ofNat 1) L) (hx : LT.lt (OfNat.ofNat 0) x)
+  (hstep : (forall (t : Real), LT.lt (OfNat.ofNat 0) t → Eq (h t) (HMul.hMul c (h (HMul.hMul L t)))))
+  (hlower : (forall (t : Real), LT.lt (OfNat.ofNat 0) t → LE.le (OfNat.ofNat 1) (h t)))
+  (hbound : LT.lt (h x) (OfNat.ofNat 2)) :
+  False :=
+  _
+
+theorem hF_anti_on_pos :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt
+    (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) b))))
+    (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) a)))) :=
+  _
+
+theorem iteration_lemma (h : Real → Real) (c L x : Real)
+  (hstep : (forall (t : Real), LT.lt (OfNat.ofNat 0) t → Eq (h t) (HMul.hMul c (h (HMul.hMul L t)))))
+  (hc : LT.lt (OfNat.ofNat 0) c) (hL : LT.lt (OfNat.ofNat 0) L) (hx : LT.lt (OfNat.ofNat 0) x) (n : Nat) :
+  Eq (h x) (HMul.hMul (HPow.hPow c n) (h (HMul.hMul (HPow.hPow L n) x))) :=
+  _
+
+theorem one_div_sub_pos (a b : Real) (ha : LT.lt (OfNat.ofNat 0) a) (hb : LT.lt (OfNat.ofNat 0) b) (hab : LT.lt a b) :
+  LT.lt (OfNat.ofNat 0) (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) a) (HDiv.hDiv (OfNat.ofNat 1) b)) :=
+  _
+
+theorem pow_pos_of_one_lt :
+  forall {L : Real}, LT.lt (OfNat.ofNat 1) L → (forall (n : Nat), LT.lt (OfNat.ofNat 0) (HPow.hPow L n)) :=
+  _
+
+theorem qF_mono_on_pos :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) a)))
+    (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) b))) :=
+  _
+
+theorem ratio_gt_one (x x2 : Real) (hx : LT.lt (OfNat.ofNat 0) x) (hxx2 : LT.lt x x2)
+  (hq1 : LT.lt (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) x))) (OfNat.ofNat 1))
+  (hq2 : LT.lt (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) x2))) (OfNat.ofNat 1)) :
+  GT.gt
+    (HDiv.hDiv (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) x))))
+      (HSub.hSub (OfNat.ofNat 2) (Real.exp (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) x2))))) (OfNat.ofNat 1) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

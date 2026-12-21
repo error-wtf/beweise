@@ -1,0 +1,81 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.component_gradient_le",
+  "type": "∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile) (i : Fin 3) (x : SSZPaper.Korrektur.Analytic.Space),\n  f.re.grad i x ^ 2 ≤ SSZPaper.Korrektur.Analytic.matterGradientSq f x ∧\n    f.im.grad i x ^ 2 ≤ SSZPaper.Korrektur.Analytic.matterGradientSq f x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.integral_le_local_of_zero",
+  "type": "∀ {f g : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  MeasureTheory.Integrable f MeasureTheory.volume →\n    MeasureTheory.Integrable g MeasureTheory.volume →\n      ∀ {A : Set SSZPaper.Korrektur.Analytic.Space},\n        MeasurableSet A →\n          (∀ (x : SSZPaper.Korrektur.Analytic.Space), f x ≤ g x) →\n            (∀ x ∉ A, f x = 0) →\n              ∫ (x : SSZPaper.Korrektur.Analytic.Space), f x ≤ ∫ (x : SSZPaper.Korrektur.Analytic.Space) in A, g x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.local_density_fourth",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  MeasureTheory.Integrable (SSZ.M1.shellData s) MeasureTheory.volume →\n    MeasureTheory.Integrable (SSZ.M1.rho2 s) MeasureTheory.volume →\n      ∀ {K : ℝ},\n        ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.shellData s x ≤ K →\n          ∀ {ε : ℝ},\n            0 < ε →\n              ∀ (a : SSZPaper.Korrektur.Analytic.Space),\n                ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall a 2,\n                      SSZPaper.Korrektur.Analytic.density (↑s).1 x ≤\n                    ε ^ 2 →\n                  ∀ {C : ℝ},\n                    (∀ (i : Fin 3) (x : SSZPaper.Korrektur.Analytic.Space),\n                        |SSZ.M1.partialD SSZ.M1.radialWindow i x| ≤ C) →\n                      ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall a 1, SSZ.M1.rho2 s x ≤\n                        4 * ε * (1 + SSZ.M1.unitSobolev * (SSZ.M1.maskBudgetFactor C * K)) * SSZ.M1.maskBudgetFactor C *\n                          ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall a 2, SSZ.M1.shellData s x"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.maskBudgetFactor._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.maskBudgetFactor.eq_1",
+  "type": "∀ (C : ℝ), SSZ.M1.maskBudgetFactor C = 2 + 2 * C ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.maskBudgetFactor_ge_one",
+  "type": "∀ (C : ℝ), 1 ≤ SSZ.M1.maskBudgetFactor C"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.mask_component_bounds",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n  MeasureTheory.Integrable (SSZ.M1.shellData s) MeasureTheory.volume →\n    ∀ (f : SSZPaper.Korrektur.Analytic.RealProfile),\n      (∀ (x : SSZPaper.Korrektur.Analytic.Space), f.f x ^ 2 ≤ SSZPaper.Korrektur.Analytic.density (↑s).1 x) →\n        (∀ (i : Fin 3) (x : SSZPaper.Korrektur.Analytic.Space),\n            f.grad i x ^ 2 ≤ SSZPaper.Korrektur.Analytic.matterGradientSq (↑s).1 x) →\n          ∀ (m : SSZ.M1.Mask) {C : ℝ},\n            (∀ (i : Fin 3) (x : SSZPaper.Korrektur.Analytic.Space), |SSZ.M1.partialD m.a i x| ≤ C) →\n              ∀ {A : Set SSZPaper.Korrektur.Analytic.Space},\n                MeasurableSet A →\n                  (∀ x ∉ A, SSZ.M1.FlatMask m x 0) →\n                    ∫ (x : SSZPaper.Korrektur.Analytic.Space), (SSZ.M1.maskedReal m f).f x ^ 2 ≤\n                        ∫ (x : SSZPaper.Korrektur.Analytic.Space) in A, SSZPaper.Korrektur.Analytic.density (↑s).1 x ∧\n                      ∫ (x : SSZPaper.Korrektur.Analytic.Space), (SSZ.M1.maskedReal m f).f x ^ 2 ≤\n                          SSZ.M1.maskBudgetFactor C *\n                            ∫ (x : SSZPaper.Korrektur.Analytic.Space) in A, SSZ.M1.shellData s x ∧\n                        ∀ (i : Fin 3),\n                          ∫ (x : SSZPaper.Korrektur.Analytic.Space), (SSZ.M1.maskedReal m f).grad i x ^ 2 ≤\n                            SSZ.M1.maskBudgetFactor C *\n                              ∫ (x : SSZPaper.Korrektur.Analytic.Space) in A, SSZ.M1.shellData s x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.matter_le_shell",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (x : SSZPaper.Korrektur.Analytic.Space),\n  SSZPaper.Korrektur.Analytic.density (↑s).1 x ≤ SSZ.M1.shellData s x ∧\n    SSZPaper.Korrektur.Analytic.matterGradientSq (↑s).1 x ≤ SSZ.M1.shellData s x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.rho2.eq_1",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)\n  (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 s x = SSZPaper.Korrektur.Analytic.density (↑s).1 x ^ 2"
+ }
+]

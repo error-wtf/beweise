@@ -1,0 +1,84 @@
+theorem SSZ.D049.abstract_duality :
+  forall {c rs r v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt (OfNat.ofNat 0) v → Eq
+      (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HDiv.hDiv c v) (OfNat.ofNat 2))))
+      (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv rs r))) →
+  Eq (HMul.hMul (SSZ.D049.escape c rs r) v) (HPow.hPow c (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.D049.duality_of_matching :
+  forall {c rs r v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt (OfNat.ofNat 0) v → Eq
+      (SSZ.D049.gammaS c v) (SSZ.D049.gammaGR rs r) →
+  And (Eq (HMul.hMul (HDiv.hDiv (SSZ.D049.escape c rs r) c) (HDiv.hDiv v c)) (OfNat.ofNat 1))
+    (Eq (HMul.hMul (SSZ.D049.escape c rs r) v) (HPow.hPow c (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.D049.fall_gt :
+  forall {c rs r : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt c (SSZ.D049.fall c rs r) :=
+  _
+
+theorem SSZ.D049.fall_ratio_of_matching :
+  forall {c rs r v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt (OfNat.ofNat 0) v → Eq
+      (SSZ.D049.gammaS c v) (SSZ.D049.gammaGR rs r) →
+  And (Eq (HDiv.hDiv v c) (Real.sqrt (HDiv.hDiv r rs))) (LT.lt c v) :=
+  _
+
+theorem SSZ.D049.matched_duality :
+  forall {c rs r v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt (OfNat.ofNat 0) v → Eq
+      (SSZ.D049.gammaS c v) (SSZ.D049.gammaGR rs r) →
+  And (Eq (HDiv.hDiv v c) (Real.sqrt (HDiv.hDiv r rs)))
+    (And (LT.lt c v)
+      (And (Eq (HMul.hMul (HDiv.hDiv (SSZ.D049.escape c rs r) c) (HDiv.hDiv v c)) (OfNat.ofNat 1))
+        (Eq (HMul.hMul (SSZ.D049.escape c rs r) v) (HPow.hPow c (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.D049.matching_iff :
+  forall {c rs r v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt (OfNat.ofNat 0) v → Iff
+    (Eq (SSZ.D049.gammaS c v) (SSZ.D049.gammaGR rs r)) (Eq v (SSZ.D049.fall c rs r)) :=
+  _
+
+theorem SSZ.D049.newton_escape :
+  forall {c r G M : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) G → LT.lt (OfNat.ofNat 0) M → LT.lt (OfNat.ofNat 0) r → Eq
+    (Real.sqrt (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) r))
+    (SSZ.D049.escape c (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HPow.hPow c (OfNat.ofNat 2))) r) :=
+  _
+
+theorem SSZ.D049.of_roots :
+  forall {c rs r v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt (OfNat.ofNat 0) v → Eq
+      (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HDiv.hDiv c v) (OfNat.ofNat 2))))
+      (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv rs r))) →
+  Eq v (SSZ.D049.fall c rs r) :=
+  _
+
+theorem SSZ.D049.product :
+  forall {rs r : Real},
+  LT.lt (OfNat.ofNat 0) rs → LT.lt (OfNat.ofNat 0) r → (forall (c : Real),
+  Eq (HMul.hMul (SSZ.D049.escape c rs r) (SSZ.D049.fall c rs r)) (HPow.hPow c (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.D049.product_of_matching :
+  forall {c rs r v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → LT.lt (OfNat.ofNat 0) v → Eq
+      (SSZ.D049.gammaS c v) (SSZ.D049.gammaGR rs r) →
+  Eq (HMul.hMul (SSZ.D049.escape c rs r) v) (HPow.hPow c (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.D049.unique_match :
+  forall {c rs r : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) rs → LT.lt rs r → ExistsUnique
+    (fun (v : Real) => And (LT.lt c v) (Eq (SSZ.D049.gammaS c v) (SSZ.D049.gammaGR rs r))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

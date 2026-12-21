@@ -1,0 +1,136 @@
+theorem SSZPaper.Korrektur.Critical.all_energy_ge_iff_upper_bound.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (C s : Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → LE.le (OfNat.ofNat 0) s → Iff
+    (forall (x : X), LE.le C (SSZPaper.Korrektur.Plateau.energy J H s x))
+    (forall (x : X), LE.le (SSZPaper.Korrektur.Critical.score J H C x) s) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_product_bound (a b W : Real) (ha : LE.le (OfNat.ofNat 0) a)
+  (hb : LE.le (OfNat.ofNat 0) b) (hW : LE.le (HAdd.hAdd a b) W) :
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) a) b) (HPow.hPow W (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum (W a : Real) (hW : LE.le (OfNat.ofNat 0) W)
+  (ha : LT.lt (OfNat.ofNat 0) a) :
+  LE.le (HMul.hMul (OfNat.ofNat 2) W) (HAdd.hAdd (HMul.hMul a W) (HDiv.hDiv W a)) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_scale_minimum._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.capacity_virial (W2 W4 : Real) (h : Eq (HSub.hSub W2 W4) (OfNat.ofNat 0)) :
+  And (Eq W2 W4) (Eq W2 (HDiv.hDiv (HAdd.hAdd W2 W4) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.concrete_endpoint_attainment (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (C Q : Real) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (hQ : LT.lt (OfNat.ofNat 0) Q) :
+  Iff (Eq (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) C)
+    (Eq (SSZPaper.Korrektur.Critical.quarticScore p C u) (HPow.hPow Q (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.concrete_threshold_iff (p : SSZPaper.Korrektur.Analytic.Parameters) (C Q : Real)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  Iff (LE.le C (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u))
+    (LE.le (SSZPaper.Korrektur.Critical.quarticScore p C u) (HPow.hPow Q (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.endpoint_attainment_iff_score.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (C sStar : Real) (x : X),
+  LT.lt (OfNat.ofNat 0) (J x) → LT.lt (OfNat.ofNat 0) sStar → Iff
+    (Eq (SSZPaper.Korrektur.Plateau.energy J H sStar x) C) (Eq (SSZPaper.Korrektur.Critical.score J H C x) sStar) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.endpoint_minimum_iff_supremum.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (C sStar : Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → LT.lt (OfNat.ofNat 0) sStar → SSZPaper.InfimumWitness
+      (SSZPaper.Korrektur.Plateau.energy J H sStar) C →
+  Iff (Exists (fun (x : X) => SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Plateau.energy J H sStar) x))
+    (Exists (fun (x : X) => Eq (SSZPaper.Korrektur.Critical.score J H C x) sStar)) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.endpoint_secant_lower.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (C s t e : Real) (x : X),
+  LT.lt (OfNat.ofNat 0) (J x) → LT.lt t s → Eq (SSZPaper.Korrektur.Plateau.energy J H s x) C →
+  SSZPaper.InfimumWitness (SSZPaper.Korrektur.Plateau.energy J H t) e → LE.le
+    (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 4) (J x))) (HDiv.hDiv (HSub.hSub C e) (HSub.hSub s t)) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.energy_ge_iff_score_le.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (C s : Real) (x : X),
+  LT.lt (OfNat.ofNat 0) (J x) → LE.le (OfNat.ofNat 0) s → Iff (LE.le C (SSZPaper.Korrektur.Plateau.energy J H s x))
+    (LE.le (SSZPaper.Korrektur.Critical.score J H C x) s) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.exact_threshold_supremum.{u_1} :
+  forall {X : Type u_1} (J H : X → Real) (C sStar : Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → LT.lt (OfNat.ofNat 0) sStar → (forall (x : X),
+    LE.le C (SSZPaper.Korrektur.Plateau.energy J H sStar x)) →
+  (forall (t : Real),
+    LE.le (OfNat.ofNat 0) t → LT.lt t sStar → Exists
+      (fun (x : X) => LT.lt (SSZPaper.Korrektur.Plateau.energy J H t x) C)) →
+  SSZPaper.Korrektur.Critical.SupWitness (SSZPaper.Korrektur.Critical.score J H C) sStar :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.positive_slope_bounds_norm (J L : Real) (hJ : LT.lt (OfNat.ofNat 0) J)
+  (hL : LT.lt (OfNat.ofNat 0) L) (hp : LE.le L (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 4) J))) :
+  LE.le J (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 4) L)) :=
+  _
+
+theorem SSZPaper.Korrektur.Critical.score._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Korrektur.Critical.slope_implies_capacity_gap (s L J K H W E : Real) (hs : LE.le (OfNat.ofNat 0) s)
+  (h : LE.le L (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 4) J)))
+  (hK : Eq K (HDiv.hDiv s (HMul.hMul (OfNat.ofNat 4) J))) (hH : LE.le W H) (hE : Eq E (HAdd.hAdd K H)) :
+  LE.le W (HSub.hSub E (HMul.hMul s L)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

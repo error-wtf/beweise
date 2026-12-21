@@ -1,0 +1,48 @@
+theorem SSZNonlinearDecoupling.coupling.eq_1 (b x : Real) :
+  Eq (SSZNonlinearDecoupling.coupling b x) (Real.exp (HMul.hMul b (HPow.hPow x (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZNonlinearDecoupling.extrema_by_sign (b x : Real) (hx : Ne x (OfNat.ofNat 0)) :
+  And
+    (LT.lt (OfNat.ofNat 0) b → LT.lt (SSZNonlinearDecoupling.coupling b (OfNat.ofNat 0))
+      (SSZNonlinearDecoupling.coupling b x))
+    (LT.lt b (OfNat.ofNat 0) → LT.lt (SSZNonlinearDecoupling.coupling b x)
+      (SSZNonlinearDecoupling.coupling b (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZNonlinearDecoupling.extrema_by_sign._simp_1_1 :
+  forall {x y : Real}, Eq (LT.lt (Real.exp x) (Real.exp y)) (LT.lt x y) :=
+  _
+
+theorem SSZNonlinearDecoupling.first_order_not_exact :
+  And (Eq (deriv (SSZNonlinearDecoupling.coupling (OfNat.ofNat 1)) (OfNat.ofNat 0)) (OfNat.ofNat 0))
+    (Ne (SSZNonlinearDecoupling.coupling (OfNat.ofNat 1) (OfNat.ofNat 1))
+      (SSZNonlinearDecoupling.coupling (OfNat.ofNat 1) (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZNonlinearDecoupling.first_zero (b : Real) :
+  Eq (deriv (SSZNonlinearDecoupling.coupling b) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZNonlinearDecoupling.hasDerivAt_coupling (b x : Real) :
+  HasDerivAt (SSZNonlinearDecoupling.coupling b)
+    (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) x) (SSZNonlinearDecoupling.coupling b x)) x :=
+  _
+
+theorem SSZNonlinearDecoupling.second_at_zero (b : Real) :
+  Eq (deriv (deriv (SSZNonlinearDecoupling.coupling b)) (OfNat.ofNat 0)) (HMul.hMul (OfNat.ofNat 2) b) :=
+  _
+
+theorem SSZNonlinearDecoupling.zero_neighborhood_iff (b ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Iff
+    (forall (x : Real),
+    LT.lt (abs x) ε → Eq (SSZNonlinearDecoupling.coupling b x) (SSZNonlinearDecoupling.coupling b (OfNat.ofNat 0)))
+    (Eq b (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

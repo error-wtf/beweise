@@ -1,0 +1,66 @@
+theorem PlateauCriterion.finite.{u_1} :
+  forall {X : Type u_1} (J H : X → Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → (forall (E : Real) (e : Real → Real),
+  (forall (Q : Real),
+    GT.gt Q (OfNat.ofNat 0) → (forall (b : Real),
+    Iff (LE.le b (e Q))
+      (forall (x : X),
+      LE.le b (HAdd.hAdd (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (J x))) (H x))))) →
+  (forall (Q : Real), GT.gt Q (OfNat.ofNat 0) → LE.le (e Q) E) → Iff
+    (Exists (fun (Q : Real) => And (GT.gt Q (OfNat.ofNat 0)) (Eq (e Q) E)))
+    (Exists
+      (fun (B : Real) => forall (x : X), LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (J x)) (HSub.hSub E (H x))) B))) :=
+  _
+
+theorem PlateauCriterion.threshold.{u_1} :
+  forall {X : Type u_1} (J H : X → Real),
+  (forall (x : X), LT.lt (OfNat.ofNat 0) (J x)) → (forall (E Q e : Real),
+  (forall (b : Real),
+    Iff (LE.le b e)
+      (forall (x : X),
+      LE.le b (HAdd.hAdd (HDiv.hDiv (HPow.hPow Q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (J x))) (H x)))) →
+  LE.le e E → Iff (Eq e E)
+    (forall (x : X),
+    LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (J x)) (HSub.hSub E (H x))) (HPow.hPow Q (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.M1.deficit_of_weighted_bound :
+  forall {J T d B : Real},
+  LT.lt (OfNat.ofNat 0) J → LT.lt (OfNat.ofNat 0) T → LE.le (HMul.hMul J (HPow.hPow d (OfNat.ofNat 2)))
+      (HMul.hMul B T) →
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) J) (HSub.hSub d T)) B :=
+  _
+
+theorem SSZ.M1.finitePlateauTarget_iff (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Iff (SSZPaper.Korrektur.Plateau.FinitePlateauTarget p)
+    (And
+      (Exists
+        (fun (B : Real) =>
+        forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+        LE.le
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (SSZPaper.Korrektur.Plateau.J4 p u))
+            (HSub.hSub (SSZ.M1.asymptoticPlateau p) (SSZPaper.Korrektur.Plateau.H4 p u))) B))
+      (forall (Q : Real),
+      GT.gt Q (OfNat.ofNat 0) → LT.lt (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p) → Exists
+        (fun (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) =>
+        SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u))) :=
+  _
+
+theorem SSZ.M1.saturation_iff_deficit (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Iff
+    (Exists
+      (fun (Q : Real) => And (GT.gt Q (OfNat.ofNat 0)) (Eq (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p))))
+    (Exists
+      (fun (B : Real) =>
+      forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LE.le
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (SSZPaper.Korrektur.Plateau.J4 p u))
+          (HSub.hSub (SSZ.M1.asymptoticPlateau p) (SSZPaper.Korrektur.Plateau.H4 p u))) B)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

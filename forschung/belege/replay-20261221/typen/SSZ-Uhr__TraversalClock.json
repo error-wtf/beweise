@@ -1,0 +1,38 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalClock.clockDerivative",
+  "type": "∀ {θ : ℝ → ℝ} {a : ℝ}, HasDerivAt θ a 0 → HasDerivAt (fun s => Real.exp s * θ s) (θ 0 + a) 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalClock.continuumRatio",
+  "type": "Filter.Tendsto (fun x => x * Real.cos x / Real.sin x) (nhdsWithin 0 {0}ᶜ) (nhds 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalClock.requiredSlope",
+  "type": "∀ (θ a b : ℝ), b ≠ 0 → (b * (θ + a) = b * Real.tan θ ↔ a = Real.tan θ - θ)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "TraversalClock.virial",
+  "type": "∀ (T V : ℝ), deriv (fun l => l ^ 2 * T + l * V) 1 = 0 → 2 * T + V = 0 ∧ T + V = -T"
+ }
+]

@@ -1,0 +1,9 @@
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"reversible_cycle_exists._proof_1_2","type":"1 + 1 = 1 → False"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"reversible_cycle_exists._proof_1_1","type":"1 = 2 → False"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"closure_forbidden._proof_1_1","type":"∀ {S : Type} (card : S → Nat) (step : S → S) (s0 : S) (N : Nat),\n  card (iterateStep step N s0) > card s0 → card (iterateStep step N s0) = card s0 → False"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"mono_iterate","type":"∀ {S : Type} (card : S → Nat) (step : S → S),\n  (∀ (s : S), card (step s) ≥ card s) → ∀ (t : Nat) (s : S), card (iterateStep step t s) ≥ card s"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"reversible_cycle_exists","type":"∃ a b, a ≠ b ∧ removeEdge (addEdge a) = a ∧ addEdge a ≠ a"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"mono_iterate._proof_1_1","type":"∀ {S : Type} (card : S → Nat) (step : S → S) (n : Nat) (s : S),\n  card (iterateStep step (n + 1) s) ≥ card (iterateStep step n s) →\n    card (iterateStep step n s) ≥ card s → ¬card (iterateStep step (n + 1) s) ≥ card s → False"}
+MV_ROW {"axioms":[],"name":"reversible_return","type":"removeEdge (addEdge 1) = 1"}
+MV_ROW {"axioms":["propext","Quot.sound"],"name":"closure_forbidden","type":"∀ {S : Type} (Iso : S → S → Prop) (card : S → Nat),\n  (∀ (a b : S), Iso a b → card a = card b) →\n    ∀ (step : S → S),\n      (∀ (s : S), card (step s) ≥ card s) →\n        ∀ (s0 : S) (N : Nat), card (iterateStep step N s0) > card s0 → ¬Iso (iterateStep step N s0) s0"}
+MV_END 8

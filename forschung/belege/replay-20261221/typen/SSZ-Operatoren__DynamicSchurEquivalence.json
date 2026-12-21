@@ -1,0 +1,178 @@
+[
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DynamicSchurEquivalence.G._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.G.eq_1",
+  "type": "DynamicSchurEquivalence.G = !![2, 1; 1, 2]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.K.eq_1",
+  "type": "DynamicSchurEquivalence.K = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.hiddenPencil.eq_1",
+  "type": "∀ (t : ℝ), DynamicSchurEquivalence.hiddenPencil t = !![t - 1, 0; 0, t - 2]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.matrix_pencil_schur",
+  "type": "∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype m] [inst_1 : DecidableEq m] [inst_2 : Fintype n]\n  [inst_3 : DecidableEq n] [inst_4 : Field 𝕜] (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜)\n  (D : Matrix n n 𝕜),\n  D.det ≠ 0 → (Matrix.fromBlocks A B C D).det = D.det * (DynamicSchurEquivalence.reduced A B C D).det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.pencil.eq_1",
+  "type": "∀ (t : ℝ), DynamicSchurEquivalence.pencil t = t • DynamicSchurEquivalence.K - DynamicSchurEquivalence.G"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.pencil_det",
+  "type": "∀ (t : ℝ), (DynamicSchurEquivalence.pencil t).det = (t - 1) * (t - 3)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.pivot.eq_1",
+  "type": "∀ (t : ℝ), DynamicSchurEquivalence.pivot t = DynamicSchurEquivalence.pencil t 1 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.reconstruct_iff",
+  "type": "∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  [inst_3 : Field 𝕜] (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜) (D : Matrix n n 𝕜),\n  D.det ≠ 0 →\n    ∀ (x : m → 𝕜) (y : n → 𝕜),\n      A.mulVec x + B.mulVec y = 0 ∧ C.mulVec x + D.mulVec y = 0 ↔\n        (DynamicSchurEquivalence.reduced A B C D).mulVec x = 0 ∧ y = -D⁻¹.mulVec (C.mulVec x)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.reconstruct_iff._abel_1_1",
+  "type": "∀ {m : Type u_3} {n : Type u_1} {𝕜 : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  [inst_3 : Field 𝕜] (C : Matrix n m 𝕜) (D : Matrix n n 𝕜) (x : m → 𝕜) (y : n → 𝕜),\n  y = (D⁻¹ * C).mulVec x + y - (D⁻¹ * C).mulVec x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.reduced.congr_simp",
+  "type": "∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype n] {inst_1 : DecidableEq n} [inst_2 : DecidableEq n]\n  [inst_3 : Field 𝕜] (A A_1 : Matrix m m 𝕜),\n  A = A_1 →\n    ∀ (B B_1 : Matrix m n 𝕜),\n      B = B_1 →\n        ∀ (C C_1 : Matrix n m 𝕜),\n          C = C_1 →\n            ∀ (D D_1 : Matrix n n 𝕜),\n              D = D_1 →\n                ∀ (a a_1 : m),\n                  a = a_1 →\n                    ∀ (a_2 a_3 : m),\n                      a_2 = a_3 →\n                        DynamicSchurEquivalence.reduced A B C D a a_2 =\n                          DynamicSchurEquivalence.reduced A_1 B_1 C_1 D_1 a_1 a_3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.reduced.eq_1",
+  "type": "∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : Field 𝕜]\n  (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜) (D : Matrix n n 𝕜),\n  DynamicSchurEquivalence.reduced A B C D = A - B * D⁻¹ * C"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "DynamicSchurEquivalence.scalarSchur._proof_1",
+  "type": "NeZero (1 + 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.scalarSchur.eq_1",
+  "type": "∀ (P : Matrix (Fin 2) (Fin 2) ℝ), DynamicSchurEquivalence.scalarSchur P = P 0 0 - P 0 1 * (P 1 1)⁻¹ * P 1 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.scalar_rational_at_regular_pivot",
+  "type": "∀ (t : ℝ),\n  t ≠ 2 →\n    DynamicSchurEquivalence.scalarSchur (DynamicSchurEquivalence.pencil t) = t - 2 - 1 / (t - 2) ∧\n      (t - 2) * DynamicSchurEquivalence.scalarSchur (DynamicSchurEquivalence.pencil t) =\n        (DynamicSchurEquivalence.pencil t).det"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.separateRoot.eq_1",
+  "type": "DynamicSchurEquivalence.separateRoot =\n  DynamicSchurEquivalence.scalarSchur DynamicSchurEquivalence.G /\n    DynamicSchurEquivalence.scalarSchur DynamicSchurEquivalence.K"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.singular_hidden_mode",
+  "type": "(DynamicSchurEquivalence.hiddenPencil 2).det = 0 ∧ (DynamicSchurEquivalence.hiddenPencil 2).mulVec ![0, 1] = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.singular_not_root",
+  "type": "DynamicSchurEquivalence.pivot 2 = 0 ∧ (DynamicSchurEquivalence.pencil 2).det ≠ 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.spectral_equivalence_at_regular_pivot",
+  "type": "∀ {m : Type u_1} {n : Type u_2} {𝕜 : Type u_3} [inst : Fintype m] [inst_1 : DecidableEq m] [inst_2 : Fintype n]\n  [inst_3 : DecidableEq n] [inst_4 : Field 𝕜] (A : Matrix m m 𝕜) (B : Matrix m n 𝕜) (C : Matrix n m 𝕜)\n  (D : Matrix n n 𝕜),\n  D.det ≠ 0 → ((Matrix.fromBlocks A B C D).det = 0 ↔ (DynamicSchurEquivalence.reduced A B C D).det = 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "DynamicSchurEquivalence.static_schur_not_spectral_equiv",
+  "type": "DynamicSchurEquivalence.separateRoot = 3 / 2 ∧\n  (DynamicSchurEquivalence.pencil DynamicSchurEquivalence.separateRoot).det ≠ 0"
+ }
+]

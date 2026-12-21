@@ -1,0 +1,209 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.aligned_mode_norm",
+  "type": "∀ (δ : ℝ), 0 < δ → δ < 1 → ‖RHResearch.FrequencySelective.mode δ 0‖ = (1 + δ) / (1 - δ)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.aligned_w",
+  "type": "∀ (δ : ℝ), RHResearch.LaguerrePringsheim.toW (1 / 2 + ↑δ) = ↑((δ - 1) / (δ + 1))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.laguerreDifference",
+  "type": "∀ (k j : ℕ),\n  RHResearch.FrequencySelective.minusOneLaguerreCoeff (k + 1) j =\n    RHResearch.FrequencySelective.ordinaryLaguerreCoeff (k + 1) j -\n      RHResearch.FrequencySelective.ordinaryLaguerreCoeff k j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.mellinPoleInterpolation",
+  "type": "∀ (s z : ℂ),\n  s ≠ 0 →\n    s ≠ 1 →\n      z ≠ 0 →\n        z ≠ 1 →\n          s ≠ z → (1 / (s - z) - ((1 - s) * (1 / -z) + s * (1 / (1 - z)))) / (s * (s - 1)) = 1 / (z * (z - 1) * (s - z))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_1",
+  "type": "RHResearch.FrequencySelective.minusOneLaguerreCoeff 0 0 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_2",
+  "type": "∀ (n : ℕ), RHResearch.FrequencySelective.minusOneLaguerreCoeff 0 n.succ = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_3",
+  "type": "∀ (n : ℕ), RHResearch.FrequencySelective.minusOneLaguerreCoeff n.succ 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.minusOneLaguerreCoeff.eq_4",
+  "type": "∀ (k j : ℕ),\n  RHResearch.FrequencySelective.minusOneLaguerreCoeff k.succ j.succ =\n    (-1) ^ (j + 1) * ↑(k.choose j) / ↑(j + 1).factorial"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.mode.eq_1",
+  "type": "∀ (δ T : ℝ), RHResearch.FrequencySelective.mode δ T = { re := 1 + δ, im := T } / { re := δ - 1, im := T }"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.mode_detuning",
+  "type": "∀ (δ T τ : ℝ),\n  Complex.normSq (RHResearch.FrequencySelective.mode δ (T - τ)) = 1 + 4 * δ / ((1 - δ) ^ 2 + (T - τ) ^ 2) ∨\n    δ = 1 ∧ T = τ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.mode_normSq",
+  "type": "∀ (δ T : ℝ), Complex.normSq (RHResearch.FrequencySelective.mode δ T) = ((1 + δ) ^ 2 + T ^ 2) / ((1 - δ) ^ 2 + T ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.mode_trichotomy",
+  "type": "∀ (δ T : ℝ),\n  δ < 1 →\n    (‖RHResearch.FrequencySelective.mode δ T‖ < 1 ↔ δ < 0) ∧\n      (‖RHResearch.FrequencySelective.mode δ T‖ = 1 ↔ δ = 0) ∧ (1 < ‖RHResearch.FrequencySelective.mode δ T‖ ↔ 0 < δ)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.ordinaryLaguerreCoeff.eq_1",
+  "type": "∀ (k j : ℕ), RHResearch.FrequencySelective.ordinaryLaguerreCoeff k j = (-1) ^ j * ↑(k.choose j) / ↑j.factorial"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.rhOfShiftedDiskExtension",
+  "type": "∀ (τ : ℝ) {F : ℂ → ℂ},\n  AnalyticOnNhd ℂ F (Metric.ball 0 1) → F =ᶠ[nhds 0] RHResearch.FrequencySelective.shiftedH τ → RiemannHypothesis"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.rhOfShiftedDiskExtension._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.ball x ε) = (dist y x < ε)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.rhOfShiftedTaylorRadius",
+  "type": "∀ (τ : ℝ) {p : FormalMultilinearSeries ℂ ℂ ℂ},\n  HasFPowerSeriesAt (RHResearch.FrequencySelective.shiftedH τ) p 0 → 1 ≤ p.radius → RiemannHypothesis"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.rhOfShiftedTaylorRadius._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.ball x ε) = (dist y x < ε)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FrequencySelective.shiftedH._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FrequencySelective.shiftedH_eq_logDeriv",
+  "type": "∀ (τ : ℝ) (w : ℂ),\n  RHResearch.FrequencySelective.shiftedProduct τ (RHResearch.LaguerrePringsheim.toS w) ≠ 0 →\n    RHResearch.FrequencySelective.shiftedH τ w =\n      logDeriv (RHResearch.FrequencySelective.shiftedProduct τ) (RHResearch.LaguerrePringsheim.toS w) / 2"
+ },
+ {
+  "axioms": [],
+  "name": "_private.FrequencySelective.0.RHResearch.FrequencySelective.minusOneLaguerreCoeff.match_1.eq_1",
+  "type": "∀ (motive : ℕ → ℕ → Sort u_1) (h_1 : Unit → motive 0 0) (h_2 : (n : ℕ) → motive 0 n.succ)\n  (h_3 : (n : ℕ) → motive n.succ 0) (h_4 : (k j : ℕ) → motive k.succ j.succ),\n  (match 0, 0 with\n    | 0, 0 => h_1 ()\n    | 0, n.succ => h_2 n\n    | n.succ, 0 => h_3 n\n    | k.succ, j.succ => h_4 k j) =\n    h_1 ()"
+ },
+ {
+  "axioms": [],
+  "name": "_private.FrequencySelective.0.RHResearch.FrequencySelective.minusOneLaguerreCoeff.match_1.eq_2",
+  "type": "∀ (motive : ℕ → ℕ → Sort u_1) (n : ℕ) (h_1 : Unit → motive 0 0) (h_2 : (n : ℕ) → motive 0 n.succ)\n  (h_3 : (n : ℕ) → motive n.succ 0) (h_4 : (k j : ℕ) → motive k.succ j.succ),\n  (match 0, n.succ with\n    | 0, 0 => h_1 ()\n    | 0, n.succ => h_2 n\n    | n.succ, 0 => h_3 n\n    | k.succ, j.succ => h_4 k j) =\n    h_2 n"
+ },
+ {
+  "axioms": [],
+  "name": "_private.FrequencySelective.0.RHResearch.FrequencySelective.minusOneLaguerreCoeff.match_1.eq_3",
+  "type": "∀ (motive : ℕ → ℕ → Sort u_1) (n : ℕ) (h_1 : Unit → motive 0 0) (h_2 : (n : ℕ) → motive 0 n.succ)\n  (h_3 : (n : ℕ) → motive n.succ 0) (h_4 : (k j : ℕ) → motive k.succ j.succ),\n  (match n.succ, 0 with\n    | 0, 0 => h_1 ()\n    | 0, n.succ => h_2 n\n    | n.succ, 0 => h_3 n\n    | k.succ, j.succ => h_4 k j) =\n    h_3 n"
+ },
+ {
+  "axioms": [],
+  "name": "_private.FrequencySelective.0.RHResearch.FrequencySelective.minusOneLaguerreCoeff.match_1.eq_4",
+  "type": "∀ (motive : ℕ → ℕ → Sort u_1) (k j : ℕ) (h_1 : Unit → motive 0 0) (h_2 : (n : ℕ) → motive 0 n.succ)\n  (h_3 : (n : ℕ) → motive n.succ 0) (h_4 : (k j : ℕ) → motive k.succ j.succ),\n  (match k.succ, j.succ with\n    | 0, 0 => h_1 ()\n    | 0, n.succ => h_2 n\n    | n.succ, 0 => h_3 n\n    | k.succ, j.succ => h_4 k j) =\n    h_4 k j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.FrequencySelective.0.RHResearch.FrequencySelective.shiftedProduct_analytic",
+  "type": "∀ (τ : ℝ) (s : ℂ), AnalyticAt ℂ (RHResearch.FrequencySelective.shiftedProduct τ) s"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.FrequencySelective.0.RHResearch.FrequencySelective.shiftedProduct_euler",
+  "type": "∀ (τ : ℝ) (s : ℂ), 1 < s.re → RHResearch.FrequencySelective.shiftedProduct τ s ≠ 0"
+ }
+]

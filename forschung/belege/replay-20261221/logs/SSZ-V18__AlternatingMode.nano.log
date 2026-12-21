@@ -1,0 +1,55 @@
+theorem SSZ.V18.alternating_cancel (a b : Real) :
+  Eq (HAdd.hAdd (HAdd.hAdd a b) (HSub.hSub a b)) (HMul.hMul (OfNat.ofNat 2) a) :=
+  _
+
+theorem SSZ.V18.detector_inverse (m a b c : Real) :
+  Eq
+    (HDiv.hDiv
+      (HSub.hSub
+        (HAdd.hAdd (HSub.hSub (HAdd.hAdd (HAdd.hAdd m a) c) (HSub.hSub (HAdd.hAdd m b) c))
+          (HAdd.hAdd (HSub.hSub m a) c)) (HSub.hSub (HSub.hSub m b) c)) (OfNat.ofNat 4)) c :=
+  _
+
+theorem SSZ.V18.first_quadrature (m a c : Real) :
+  Eq (HDiv.hDiv (HSub.hSub (HAdd.hAdd (HAdd.hAdd m a) c) (HAdd.hAdd (HSub.hSub m a) c)) (OfNat.ofNat 2)) a :=
+  _
+
+theorem SSZ.V18.latency_sum (m c : Real) :
+  Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd m c) (HSub.hSub m c)) (HAdd.hAdd m c)) (HSub.hSub m c))
+    (HMul.hMul (OfNat.ofNat 4) m) :=
+  _
+
+theorem SSZ.V18.mean_inverse (m a b c : Real) :
+  Eq
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd m a) c) (HSub.hSub (HAdd.hAdd m b) c))
+          (HAdd.hAdd (HSub.hSub m a) c)) (HSub.hSub (HSub.hSub m b) c)) (OfNat.ofNat 4)) m :=
+  _
+
+theorem SSZ.V18.nonlinear_detector (m a b : Real) :
+  Eq
+    (HDiv.hDiv
+      (HSub.hSub
+        (HAdd.hAdd (HSub.hSub (HPow.hPow (HAdd.hAdd m a) (OfNat.ofNat 2)) (HPow.hPow (HAdd.hAdd m b) (OfNat.ofNat 2)))
+          (HPow.hPow (HSub.hSub m a) (OfNat.ofNat 2))) (HPow.hPow (HSub.hSub m b) (OfNat.ofNat 2))) (OfNat.ofNat 4))
+    (HDiv.hDiv (HSub.hSub (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2))) (OfNat.ofNat 2)) :=
+  _
+
+theorem SSZ.V18.quadrature_identity (x y : Real)
+  (hx : Eq (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  Eq
+    (HAdd.hAdd (HPow.hPow (HSub.hSub (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      (HPow.hPow (HMul.hMul (HMul.hMul (OfNat.ofNat 2) x) y) (OfNat.ofNat 2))) (OfNat.ofNat 1) :=
+  _
+
+theorem SSZ.V18.second_quadrature (m b c : Real) :
+  Eq (HDiv.hDiv (HSub.hSub (HSub.hSub (HAdd.hAdd m b) c) (HSub.hSub (HSub.hSub m b) c)) (OfNat.ofNat 2)) b :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

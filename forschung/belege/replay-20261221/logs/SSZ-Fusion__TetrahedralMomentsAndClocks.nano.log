@@ -1,0 +1,304 @@
+theorem SSZ.Fusion.antipodal_odd_moments_zero :
+  forall {p q r : Nat},
+  Odd (HAdd.hAdd (HAdd.hAdd p q) r) → Eq
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))
+      (Finset.sum Finset.univ
+        (fun (s : Bool) =>
+        Finset.sum Finset.univ
+          (fun (a : Fin (OfNat.ofNat 4)) =>
+          HMul.hMul
+            (HMul.hMul
+              (HPow.hPow
+                (ite (Eq s Bool.true) (SSZ.Fusion.tetVec a (OfNat.ofNat 0))
+                  (Neg.neg (SSZ.Fusion.tetVec a (OfNat.ofNat 0)))) p)
+              (HPow.hPow
+                (ite (Eq s Bool.true) (SSZ.Fusion.tetVec a (OfNat.ofNat 1))
+                  (Neg.neg (SSZ.Fusion.tetVec a (OfNat.ofNat 1)))) q))
+            (HPow.hPow
+              (ite (Eq s Bool.true) (SSZ.Fusion.tetVec a (OfNat.ofNat 2))
+                (Neg.neg (SSZ.Fusion.tetVec a (OfNat.ofNat 2)))) r))))) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.Fusion.axialVec.eq_1 (s : Bool) (k i : Fin (OfNat.ofNat 3)) :
+  Eq (SSZ.Fusion.axialVec s k i)
+    (ite (Eq i k) (ite (Eq s Bool.true) (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1))) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.Fusion.clock_constant_mean_invariant.{u_1} :
+  forall {ι : Type u_1} (s : Finset ι) (μ A : ι → Real) {c : Real},
+  Ne c (OfNat.ofNat 0) → Eq (Finset.sum s (fun (a : ι) => μ a)) (OfNat.ofNat 1) → Eq
+    (HDiv.hDiv (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (HMul.hMul (A x) c)))
+      (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) c))) (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (A x))) :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity.{u_1} :
+  forall {ι : Type u_1} (s : Finset ι) (μ A W : ι → Real),
+  Eq (Finset.sum s (fun (a : ι) => μ a)) (OfNat.ofNat 1) → Ne
+      (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (W x))) (OfNat.ofNat 0) →
+  Eq
+    (HSub.hSub
+      (HDiv.hDiv (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (HMul.hMul (A x) (W x))))
+        (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (W x))))
+      (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (A x))))
+    (HDiv.hDiv
+      (HSub.hSub (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (HMul.hMul (A x) (W x))))
+        (HMul.hMul (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (A x)))
+          (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (W x)))))
+      (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (W x)))) :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Fusion.clock_covariance_identity._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.Fusion.inner_outer_covariance_split.{u_1} :
+  forall {ι : Type u_1} (s : Finset ι) (μ A ξ_in ξ_out : ι → Real),
+  Eq (Finset.sum s (fun (a : ι) => μ a)) (OfNat.ofNat 1) → (let W : ι → Real :=
+    fun (x : ι) => HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (ξ_in x)) (HAdd.hAdd (OfNat.ofNat 1) (ξ_out x));
+  let cov : (ι → Real) → (ι → Real) → Real :=
+    fun (F G : ι → Real) =>
+    HSub.hSub (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (HMul.hMul (F x) (G x))))
+      (HMul.hMul (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (F x)))
+        (Finset.sum s (fun (x : ι) => HMul.hMul (μ x) (G x))));
+  Eq (cov A W)
+    (HAdd.hAdd (HAdd.hAdd (cov A ξ_in) (cov A ξ_out)) (cov A (fun (x : ι) => HMul.hMul (ξ_in x) (ξ_out x))))) :=
+  _
+
+theorem SSZ.Fusion.lebedev14_fourth_moments (i j : Fin (OfNat.ofNat 3)) (hij : Ne i j) :
+  let m_ax4 : Real :=
+    HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6))
+      (Finset.sum Finset.univ
+        (fun (s : Bool) =>
+        Finset.sum Finset.univ
+          (fun (k : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.Fusion.axialVec s k i) (OfNat.ofNat 4))));
+  let m_cub4 : Real :=
+    HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+      (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => HPow.hPow (SSZ.Fusion.tetVec a i) (OfNat.ofNat 4)));
+  let m_ax22 : Real :=
+    HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6))
+      (Finset.sum Finset.univ
+        (fun (s : Bool) =>
+        Finset.sum Finset.univ
+          (fun (k : Fin (OfNat.ofNat 3)) =>
+          HMul.hMul (HPow.hPow (SSZ.Fusion.axialVec s k i) (OfNat.ofNat 2))
+            (HPow.hPow (SSZ.Fusion.axialVec s k j) (OfNat.ofNat 2)))));
+  let m_cub22 : Real :=
+    HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) =>
+        HMul.hMul (HPow.hPow (SSZ.Fusion.tetVec a i) (OfNat.ofNat 2))
+          (HPow.hPow (SSZ.Fusion.tetVec a j) (OfNat.ofNat 2))));
+  And
+    (Eq
+      (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 5)) m_ax4)
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 5)) m_cub4)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)))
+    (Eq
+      (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 5)) m_ax22)
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 5)) m_cub22))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 15))) :=
+  _
+
+theorem SSZ.Fusion.lebedev14_sixth_moment_defect (i : Fin (OfNat.ofNat 3)) :
+  let m_ax6 : Real :=
+    HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6))
+      (Finset.sum Finset.univ
+        (fun (s : Bool) =>
+        Finset.sum Finset.univ
+          (fun (k : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.Fusion.axialVec s k i) (OfNat.ofNat 6))));
+  let m_cub6 : Real :=
+    HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+      (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => HPow.hPow (SSZ.Fusion.tetVec a i) (OfNat.ofNat 6)));
+  And
+    (Eq
+      (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 5)) m_ax6)
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 5)) m_cub6)) (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 45)))
+    (Eq
+      (HSub.hSub
+        (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 5)) m_ax6)
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 5)) m_cub6)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 7)))
+      (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 315))) :=
+  _
+
+theorem SSZ.Fusion.purity_energy_independence :
+  forall {E₀ E₁ : Real},
+  Ne E₀ E₁ → (let ρ₀ : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real :=
+    DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+          Matrix.vecEmpty));
+  let ρ₁ : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real :=
+    DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))
+          Matrix.vecEmpty));
+  let H : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Real :=
+    DFunLike.coe Matrix.of
+      (Matrix.vecCons (Matrix.vecCons E₀ (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons E₁ Matrix.vecEmpty)) Matrix.vecEmpty));
+  And (Eq (Matrix.trace (HMul.hMul ρ₀ ρ₀)) (OfNat.ofNat 1))
+    (And (Eq (Matrix.trace (HMul.hMul ρ₁ ρ₁)) (OfNat.ofNat 1))
+      (Ne (Matrix.trace (HMul.hMul ρ₀ H)) (Matrix.trace (HMul.hMul ρ₁ H))))) :=
+  _
+
+theorem SSZ.Fusion.segmentation_log_additive :
+  forall {ξ_in ξ_out : Real},
+  LT.lt (Neg.neg (OfNat.ofNat 1)) ξ_in → LT.lt (Neg.neg (OfNat.ofNat 1)) ξ_out → Eq
+    (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) ξ_in) (HAdd.hAdd (OfNat.ofNat 1) ξ_out)))
+    (Real.exp
+      (Neg.neg
+        (HAdd.hAdd (Real.log (HAdd.hAdd (OfNat.ofNat 1) ξ_in)) (Real.log (HAdd.hAdd (OfNat.ofNat 1) ξ_out))))) :=
+  _
+
+theorem SSZ.Fusion.tetRaw.eq_1 :
+  Eq (SSZ.Fusion.tetRaw (OfNat.ofNat 0))
+    (Matrix.vecCons (OfNat.ofNat 1)
+      (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.Fusion.tetRaw.eq_2 :
+  Eq (SSZ.Fusion.tetRaw (OfNat.ofNat 1))
+    (Matrix.vecCons (OfNat.ofNat 1)
+      (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.Fusion.tetRaw.eq_3 :
+  Eq (SSZ.Fusion.tetRaw (OfNat.ofNat 2))
+    (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+      (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.Fusion.tetRaw.eq_4 :
+  Eq (SSZ.Fusion.tetRaw (OfNat.ofNat 3))
+    (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+      (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty))) :=
+  _
+
+theorem SSZ.Fusion.tetVec._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZ.Fusion.tetVec.eq_1 (a : Fin (OfNat.ofNat 4)) (i : Fin (OfNat.ofNat 3)) :
+  Eq (SSZ.Fusion.tetVec a i)
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))) (SSZ.Fusion.tetRaw a i)) :=
+  _
+
+theorem SSZ.Fusion.tet_first_moment_zero (i : Fin (OfNat.ofNat 3)) :
+  Eq (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => SSZ.Fusion.tetVec a i)) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZ.Fusion.tet_fourth_moment_defect (i : Fin (OfNat.ofNat 3)) :
+  And
+    (Eq
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (Finset.sum Finset.univ (fun (a : Fin (OfNat.ofNat 4)) => HPow.hPow (SSZ.Fusion.tetVec a i) (OfNat.ofNat 4))))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 9)))
+    (Eq
+      (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5))
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+          (Finset.sum Finset.univ
+            (fun (a : Fin (OfNat.ofNat 4)) => HPow.hPow (SSZ.Fusion.tetVec a i) (OfNat.ofNat 4)))))
+      (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 45))) :=
+  _
+
+theorem SSZ.Fusion.tet_second_moment_iso (i j : Fin (OfNat.ofNat 3)) :
+  Eq
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+      (Finset.sum Finset.univ
+        (fun (a : Fin (OfNat.ofNat 4)) => HMul.hMul (SSZ.Fusion.tetVec a i) (SSZ.Fusion.tetVec a j))))
+    (ite (Eq i j) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.Fusion.tet_third_moment_nonzero :
+  And
+    (Eq
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (Finset.sum Finset.univ
+          (fun (a : Fin (OfNat.ofNat 4)) =>
+          HMul.hMul (HMul.hMul (SSZ.Fusion.tetVec a (OfNat.ofNat 0)) (SSZ.Fusion.tetVec a (OfNat.ofNat 1)))
+            (SSZ.Fusion.tetVec a (OfNat.ofNat 2)))))
+      (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) (Real.sqrt (OfNat.ofNat 3)))))
+    (Ne
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (Finset.sum Finset.univ
+          (fun (a : Fin (OfNat.ofNat 4)) =>
+          HMul.hMul (HMul.hMul (SSZ.Fusion.tetVec a (OfNat.ofNat 0)) (SSZ.Fusion.tetVec a (OfNat.ofNat 1)))
+            (SSZ.Fusion.tetVec a (OfNat.ofNat 2))))) (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.Fusion.torus_winding_clock_invariant :
+  forall {D «ω₁» «ω₂» : Real},
+  Ne D (OfNat.ofNat 0) → Eq (HDiv.hDiv (HMul.hMul D «ω₁») (HMul.hMul D «ω₂»))
+    (HDiv.hDiv «ω₁» «ω₂») :=
+  _
+
+theorem _private.TetrahedralMomentsAndClocks.0.SSZ.Fusion.tetRaw.match_1.eq_1.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.Fusion.tetRaw.match_1 motive (OfNat.ofNat 0) h_1 h_2 h_3 h_4) (h_1 Unit.unit) :=
+  _
+
+theorem _private.TetrahedralMomentsAndClocks.0.SSZ.Fusion.tetRaw.match_1.eq_2.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.Fusion.tetRaw.match_1 motive (OfNat.ofNat 1) h_1 h_2 h_3 h_4) (h_2 Unit.unit) :=
+  _
+
+theorem _private.TetrahedralMomentsAndClocks.0.SSZ.Fusion.tetRaw.match_1.eq_3.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.Fusion.tetRaw.match_1 motive (OfNat.ofNat 2) h_1 h_2 h_3 h_4) (h_3 Unit.unit) :=
+  _
+
+theorem _private.TetrahedralMomentsAndClocks.0.SSZ.Fusion.tetRaw.match_1.eq_4.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.Fusion.tetRaw.match_1 motive (OfNat.ofNat 3) h_1 h_2 h_3 h_4) (h_4 Unit.unit) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

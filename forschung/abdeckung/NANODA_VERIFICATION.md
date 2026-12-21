@@ -1,8 +1,8 @@
 # Nanoda-Verifikation je Deklaration
 
-Stand des strikten Replays: 2026-12-15T05:04:24Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
+Stand des strikten Replays: 2026-12-21T10:58:12Z, Beleg `belege/replay-20261221`. Erzeugt von `tools/build_verification.py`; Maschinenfassung [NANODA_VERIFICATION.json](NANODA_VERIFICATION.json).
 
-**6180 Deklarationen: 6180 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 6180 mit Nanoda nachgerechnete und 362 private Sätze.
+**6788 Deklarationen: 6788 NANODA_OK, 0 in Modulen mit privaten Deklarationen (je Name nicht unterscheidbar), 0 nicht geprüft (Basismodule).** Die Quittung zählt 6788 mit Nanoda nachgerechnete und 462 private Sätze.
 
 | Gruppe | Typprotokoll | NANODA_OK | Modul teilgeprüft | nicht geprüft | privat (Quittung) |
 |---|---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@ Stand des strikten Replays: 2026-12-15T05:04:24Z, Beleg `belege/replay-20261211`
 | SSZ-Fassungen | 0 | 0 | 0 | 0 | 0 |
 | SSZ-Fusion | 54 | 54 | 0 | 0 | 4 |
 | SSZ-GM | 594 | 594 | 0 | 0 | 0 |
-| SSZ-GM-Korrektur | 1269 | 1269 | 0 | 0 | 67 |
+| SSZ-GM-Korrektur | 1877 | 1877 | 0 | 0 | 167 |
 | SSZ-Identifizierbarkeit | 92 | 92 | 0 | 0 | 0 |
 | SSZ-NachtragMason | 114 | 114 | 0 | 0 | 31 |
 | SSZ-NachtragSagnac | 11 | 11 | 0 | 0 | 0 |

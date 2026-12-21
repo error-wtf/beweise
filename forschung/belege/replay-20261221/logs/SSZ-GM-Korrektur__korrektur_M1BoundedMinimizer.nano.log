@@ -1,0 +1,223 @@
+theorem SSZ.M1.bounded_potential_L1_tendsto (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {ρ : Nat → SSZPaper.Korrektur.Analytic.Space → Real} {ρLim : SSZPaper.Korrektur.Analytic.Space → Real},
+  (forall (n : Nat) (x : SSZPaper.Korrektur.Analytic.Space), LE.le (OfNat.ofNat 0) (ρ n x)) → (forall (x :
+        SSZPaper.Korrektur.Analytic.Space),
+    LE.le (OfNat.ofNat 0) (ρLim x)) →
+  (forall (n : Nat), MeasureTheory.Integrable (ρ n) MeasureTheory.MeasureSpace.volume) → MeasureTheory.Integrable
+      ρLim MeasureTheory.MeasureSpace.volume →
+  Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => abs (HSub.hSub (ρ n x) (ρLim x)))) Filter.atTop
+      (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      abs
+        (HSub.hSub (SSZPaper.Korrektur.Analytic.potential p (ρ n x))
+          (SSZPaper.Korrektur.Analytic.potential p (ρLim x))))) Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q e d M G_bd : Real},
+  LT.lt (OfNat.ofNat 0) d → LE.le d M → SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q)
+      e →
+  (forall (un : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e un →
+  (forall (n : Nat), SSZ.M1.BoundedField d M (Prod.snd (Subtype.val (un n)))) → (forall (fLim :
+      SSZPaper.Korrektur.Analytic.MatterProfile) (yLim : SSZPaper.Korrektur.Analytic.SegmentProfile),
+  LT.lt (OfNat.ofNat 0) (SSZPaper.Korrektur.Analytic.normSq fLim) → Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow
+          (HSub.hSub
+            (SSZPaper.Korrektur.Analytic.RealProfile.f
+              (SSZPaper.Korrektur.Analytic.MatterProfile.re (Prod.fst (Subtype.val (un n)))) x)
+            (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.re fLim) x))
+          (OfNat.ofNat 2))) Filter.atTop (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow
+          (HSub.hSub
+            (SSZPaper.Korrektur.Analytic.RealProfile.f
+              (SSZPaper.Korrektur.Analytic.MatterProfile.im (Prod.fst (Subtype.val (un n)))) x)
+            (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.im fLim) x))
+          (OfNat.ofNat 2))) Filter.atTop (nhds (OfNat.ofNat 0)) →
+  Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val (un n))) x)
+        Filter.atTop (nhds (SSZPaper.Korrektur.Analytic.SegmentProfile.y yLim x)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  (forall (n : Nat) (i : Fin (OfNat.ofNat 3)),
+    LE.le
+      (Norm.norm
+        (MeasureTheory.MemLp.toLp (SSZPaper.Korrektur.Analytic.SegmentProfile.grad (Prod.snd (Subtype.val (un n))) i)
+          _)) G_bd) →
+  (forall (i : Fin (OfNat.ofNat 3))
+      (v :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)),
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      Inner.inner Real
+        (MeasureTheory.MemLp.toLp
+          (SSZPaper.Korrektur.Analytic.RealProfile.grad
+            (SSZPaper.Korrektur.Analytic.MatterProfile.re (Prod.fst (Subtype.val (un n)))) i) _) v) Filter.atTop
+      (nhds
+        (Inner.inner Real
+          (MeasureTheory.MemLp.toLp
+            (SSZPaper.Korrektur.Analytic.RealProfile.grad (SSZPaper.Korrektur.Analytic.MatterProfile.re fLim) i) _)
+          v))) →
+  (forall (i : Fin (OfNat.ofNat 3))
+      (v :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)),
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      Inner.inner Real
+        (MeasureTheory.MemLp.toLp
+          (SSZPaper.Korrektur.Analytic.RealProfile.grad
+            (SSZPaper.Korrektur.Analytic.MatterProfile.im (Prod.fst (Subtype.val (un n)))) i) _) v) Filter.atTop
+      (nhds
+        (Inner.inner Real
+          (MeasureTheory.MemLp.toLp
+            (SSZPaper.Korrektur.Analytic.RealProfile.grad (SSZPaper.Korrektur.Analytic.MatterProfile.im fLim) i) _)
+          v))) →
+  (forall (i : Fin (OfNat.ofNat 3))
+      (v :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)),
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      Inner.inner Real
+        (MeasureTheory.MemLp.toLp (SSZPaper.Korrektur.Analytic.SegmentProfile.grad (Prod.snd (Subtype.val (un n))) i) _)
+        v) Filter.atTop
+      (nhds
+        (Inner.inner Real (MeasureTheory.MemLp.toLp (SSZPaper.Korrektur.Analytic.SegmentProfile.grad yLim i) _) v))) →
+  Exists
+    (fun (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) =>
+    SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u))) :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.bounded_weighted_integral_tendsto :
+  forall {M : Real},
+  LE.le (OfNat.ofNat 0) M → (forall {w : Nat → SSZPaper.Korrektur.Analytic.Space → Real}
+    {wLim : SSZPaper.Korrektur.Analytic.Space → Real} {g : Nat → SSZPaper.Korrektur.Analytic.Space → Real}
+    {gLim : SSZPaper.Korrektur.Analytic.Space → Real},
+  (forall (n : Nat), MeasureTheory.AEStronglyMeasurable (w n) MeasureTheory.MeasureSpace.volume) → (forall (n : Nat),
+    Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => And (LE.le (OfNat.ofNat 0) (w n x)) (LE.le (w n x) M))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) →
+  Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => And (LE.le (OfNat.ofNat 0) (wLim x)) (LE.le (wLim x) M))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => w n x) Filter.atTop (nhds (wLim x)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  (forall (n : Nat), MeasureTheory.Integrable (g n) MeasureTheory.MeasureSpace.volume) → MeasureTheory.Integrable gLim
+      MeasureTheory.MeasureSpace.volume →
+  (forall (n : Nat) (x : SSZPaper.Korrektur.Analytic.Space), LE.le (OfNat.ofNat 0) (g n x)) → (forall (x :
+        SSZPaper.Korrektur.Analytic.Space),
+    LE.le (OfNat.ofNat 0) (gLim x)) →
+  Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => abs (HSub.hSub (g n x) (gLim x)))) Filter.atTop
+      (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul (w n x) (g n x))) Filter.atTop
+    (nhds
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => HMul.hMul (wLim x) (gLim x))))) :=
+  _
+
+theorem SSZ.M1.grad_energy_lsc_of_weak_L2 :
+  forall {g : Nat → Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real}
+    {gLim : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real}
+    (hg :
+      (forall (n : Nat) (i : Fin (OfNat.ofNat 3)),
+      MeasureTheory.MemLp (g n i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+    (hgLim :
+      (forall (i : Fin (OfNat.ofNat 3)),
+      MeasureTheory.MemLp (gLim i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)) {C : Real},
+  (forall (n : Nat),
+    LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (g n i x) (OfNat.ofNat 2)))) C) →
+  (forall (i : Fin (OfNat.ofNat 3))
+      (v :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)),
+    Filter.Tendsto (fun (n : Nat) => Inner.inner Real (MeasureTheory.MemLp.toLp (g n i) _) v) Filter.atTop
+      (nhds (Inner.inner Real (MeasureTheory.MemLp.toLp (gLim i) _) v))) →
+  LE.le
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 3)) => HPow.hPow (gLim j x) (OfNat.ofNat 2)))) C :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

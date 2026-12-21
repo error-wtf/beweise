@@ -1,0 +1,70 @@
+theorem RHPhaseParity.P_continuous :
+  Continuous (fun (p : Prod Real Real) => RHPhaseParity.P (Prod.fst p) (Prod.snd p)) :=
+  _
+
+theorem RHPhaseParity.P_near_real :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → Filter.Eventually
+    (fun (p : Prod Real Real) => LT.lt (OfNat.ofNat 0) (RHPhaseParity.P (Prod.fst p) (Prod.snd p)))
+    (nhds (Prod.mk x (OfNat.ofNat 0))) :=
+  _
+
+theorem RHPhaseParity.P_real_pos :
+  forall {x : Real}, LT.lt (OfNat.ofNat 0) x → LT.lt (OfNat.ofNat 0) (RHPhaseParity.P x (OfNat.ofNat 0)) :=
+  _
+
+theorem RHPhaseParity.X_cosh (z : Complex) :
+  And
+    (MeasureTheory.IntegrableOn
+      (fun (v : Real) =>
+      HMul.hMul (Complex.ofReal (RHPhaseParity.thetaWeight v)) (Complex.cosh (HMul.hMul z (Complex.ofReal v))))
+      (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume)
+    (Eq (RHPhaseParity.X z)
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+        (fun (v : Real) =>
+        HMul.hMul (Complex.ofReal (RHPhaseParity.thetaWeight v)) (Complex.cosh (HMul.hMul z (Complex.ofReal v)))))) :=
+  _
+
+theorem RHPhaseParity.X_deriv_real_pos :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → LT.lt (OfNat.ofNat 0) (Complex.re (deriv RHPhaseParity.X (Complex.ofReal x))) :=
+  _
+
+theorem RHPhaseParity.X_sinh (z : Complex) :
+  And
+    (MeasureTheory.IntegrableOn
+      (fun (v : Real) =>
+      HMul.hMul (HMul.hMul (Complex.ofReal (RHPhaseParity.thetaWeight v)) (Complex.ofReal v))
+        (Complex.sinh (HMul.hMul z (Complex.ofReal v)))) (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume)
+    (Eq (deriv RHPhaseParity.X z)
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+        (fun (v : Real) =>
+        HMul.hMul (HMul.hMul (Complex.ofReal (RHPhaseParity.thetaWeight v)) (Complex.ofReal v))
+          (Complex.sinh (HMul.hMul z (Complex.ofReal v)))))) :=
+  _
+
+theorem RHPhaseParity.half_line (n : Nat) (z : Complex) :
+  And
+    (MeasureTheory.IntegrableOn
+      (fun (v : Real) =>
+      HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (RHPhaseParity.moment n z v) (RHPhaseParity.moment n z (Neg.neg v))))
+      (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume)
+    (Eq (iteratedDeriv n RHPhaseParity.X z)
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+        (fun (v : Real) =>
+        HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (RHPhaseParity.moment n z v) (RHPhaseParity.moment n z (Neg.neg v)))))) :=
+  _
+
+theorem RHPhaseParity.thetaWeight._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem RHPhaseParity.thetaWeight_pos (v : Real) : LT.lt (OfNat.ofNat 0) (RHPhaseParity.thetaWeight v) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

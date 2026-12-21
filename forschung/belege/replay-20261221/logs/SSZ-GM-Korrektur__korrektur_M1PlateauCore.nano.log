@@ -1,0 +1,136 @@
+theorem SSZ.M1.BoundedField._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.BoundedField._proof_2 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)
+    SSZPaper.Korrektur.Analytic.Space :=
+  _
+
+theorem SSZ.M1.boundedField_weight_bounds :
+  forall {d M : Real} {y : SSZPaper.Korrektur.Analytic.SegmentProfile},
+  SSZ.M1.BoundedField d M y → Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    And
+      (LE.le (HPow.hPow M (Neg.neg (OfNat.ofNat 8)))
+        (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))))
+      (And
+        (LE.le (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)))
+          (HPow.hPow d (Neg.neg (OfNat.ofNat 8))))
+        (And
+          (LE.le (HPow.hPow M (Neg.neg (OfNat.ofNat 4)))
+            (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))))
+          (And
+            (LE.le (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)))
+              (HPow.hPow d (Neg.neg (OfNat.ofNat 4))))
+            (And
+              (LE.le (HPow.hPow d (OfNat.ofNat 4))
+                (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))))
+              (And
+                (LE.le (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x)))
+                  (HPow.hPow M (OfNat.ofNat 4)))
+                (LE.le (abs (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))
+                  (HMul.hMul (OfNat.ofNat 2) (Max.max (abs (Real.log d)) (abs (Real.log M)))))))))))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.finite_plateau_target_of_analytic (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {EStar : Real},
+  LT.lt (OfNat.ofNat 0) EStar → (forall (Q : Real),
+    GT.gt Q (OfNat.ofNat 0) → LE.le (SSZ.M1.quarticInfimum p Q) EStar) →
+  (forall (Q : Real), LE.le (SSZ.M1.plateauQbar p) Q → LE.le EStar (SSZ.M1.quarticInfimum p Q)) → (forall (Q :
+        Real),
+    GT.gt Q (OfNat.ofNat 0) → LT.lt (SSZ.M1.quarticInfimum p Q) EStar → Exists
+      (fun (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) =>
+      SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u)) →
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {q : Real}, LT.lt (OfNat.ofNat 0) q → ContinuousAt (SSZ.M1.quarticInfimum p) q :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.quarticInfimum_continuousAt._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.M1.quarticInfimum_eq_of_witness (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q e : Real},
+  LT.lt (OfNat.ofNat 0) Q → SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e → Eq
+    (SSZ.M1.quarticInfimum p Q) e :=
+  _
+
+theorem SSZ.M1.quarticInfimum_lt_mQ (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q : Real},
+  LT.lt (OfNat.ofNat 0) Q → LT.lt (SSZ.M1.quarticInfimum p Q)
+    (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q) :=
+  _
+
+theorem SSZ.M1.quarticInfimum_mono (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {q Q : Real},
+  LT.lt (OfNat.ofNat 0) q → LE.le q Q → LE.le (SSZ.M1.quarticInfimum p q) (SSZ.M1.quarticInfimum p Q) :=
+  _
+
+theorem SSZ.M1.quarticInfimum_pos (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q : Real}, LT.lt (OfNat.ofNat 0) Q → LT.lt (OfNat.ofNat 0) (SSZ.M1.quarticInfimum p Q) :=
+  _
+
+theorem SSZ.M1.quarticInfimum_scale_sq_le (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q t : Real},
+  LT.lt (OfNat.ofNat 0) Q → LE.le (OfNat.ofNat 1) t → LE.le (SSZ.M1.quarticInfimum p (HMul.hMul t Q))
+    (HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (SSZ.M1.quarticInfimum p Q)) :=
+  _
+
+theorem SSZ.M1.quarticInfimum_witness (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q : Real},
+  LT.lt (OfNat.ofNat 0) Q → SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q)
+    (SSZ.M1.quarticInfimum p Q) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,110 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.exact_threshold",
+  "type": "∀ {g : ℝ → ℝ} {C p R B : ℝ},\n  0 < C →\n    0 < R →\n      MeasureTheory.AEStronglyMeasurable g (MeasureTheory.volume.restrict (Set.Ioc 0 R)) →\n        (∀ x ∈ Set.Ioc 0 R, C * x ^ p ≤ 1 - g x ∧ 1 - g x ≤ B * x ^ p) →\n          (IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume 0 R ↔ 1 < p)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.finite_core",
+  "type": "∀ {g : ℝ → ℝ} {C p R : ℝ},\n  0 < R →\n    1 < p →\n      MeasureTheory.AEStronglyMeasurable g (MeasureTheory.volume.restrict (Set.Ioc 0 R)) →\n        (∀ x ∈ Set.Ioc 0 R, 0 ≤ 1 - g x ∧ 1 - g x ≤ C * x ^ p) →\n          IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume 0 R"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.infinite_core",
+  "type": "∀ {g : ℝ → ℝ} {C p R : ℝ},\n  0 < C →\n    0 < R →\n      p ≤ 1 →\n        (∀ x ∈ Set.Ioc 0 R, C * x ^ p ≤ 1 - g x) → ¬IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume 0 R"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.kernel.eq_1",
+  "type": "∀ (g : ℝ → ℝ) (x : ℝ), SSZ.D053.kernel g x = (1 - g x) / x ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.log_divergence",
+  "type": "∀ {g : ℝ → ℝ} {C R : ℝ},\n  0 < C →\n    0 < R →\n      (∀ t ∈ Set.Ioc 0 R, IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume t R) →\n        (∀ x ∈ Set.Ioc 0 R, C * x ≤ 1 - g x) →\n          Filter.Tendsto (fun t => ∫ (x : ℝ) in t..R, SSZ.D053.kernel g x) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.log_lower",
+  "type": "∀ {g : ℝ → ℝ} {C t R : ℝ},\n  0 < t →\n    t ≤ R →\n      IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume t R →\n        (∀ x ∈ Set.Ioc 0 R, C * x ≤ 1 - g x) → C * (Real.log R - Real.log t) ≤ ∫ (x : ℝ) in t..R, SSZ.D053.kernel g x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.original_finite_iff",
+  "type": "∀ {C t R : ℝ},\n  0 ≤ C → 0 < t → 0 < R → (IntervalIntegrable (SSZ.D053.kernel (SSZ.D053.profile C t)) MeasureTheory.volume 0 R ↔ C = 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.original_not_integrable",
+  "type": "∀ {C t R : ℝ},\n  0 < C → 0 < t → 0 < R → ¬IntervalIntegrable (SSZ.D053.kernel (SSZ.D053.profile C t)) MeasureTheory.volume 0 R"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.power_compare",
+  "type": "∀ {g : ℝ → ℝ} {C p t R : ℝ},\n  0 < t →\n    t ≤ R →\n      IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume t R →\n        (∀ x ∈ Set.Ioc 0 R, C * x ^ p ≤ 1 - g x) →\n          C * ∫ (x : ℝ) in t..R, x ^ (p - 2) ≤ ∫ (x : ℝ) in t..R, SSZ.D053.kernel g x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.power_divergence",
+  "type": "∀ {g : ℝ → ℝ} {C p R : ℝ},\n  0 < C →\n    0 < R →\n      p < 1 →\n        (∀ t ∈ Set.Ioc 0 R, IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume t R) →\n          (∀ x ∈ Set.Ioc 0 R, C * x ^ p ≤ 1 - g x) →\n            Filter.Tendsto (fun t => ∫ (x : ℝ) in t..R, SSZ.D053.kernel g x) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.power_lower",
+  "type": "∀ {g : ℝ → ℝ} {C p t R : ℝ},\n  0 < t →\n    t ≤ R →\n      p < 1 →\n        IntervalIntegrable (SSZ.D053.kernel g) MeasureTheory.volume t R →\n          (∀ x ∈ Set.Ioc 0 R, C * x ^ p ≤ 1 - g x) →\n            C * ((t ^ (p - 1) - R ^ (p - 1)) / (1 - p)) ≤ ∫ (x : ℝ) in t..R, SSZ.D053.kernel g x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.D053.profile.eq_1",
+  "type": "∀ (a rc r : ℝ), SSZ.D053.profile a rc r = 1 - a * Real.exp (-(r / rc) ^ 2)"
+ }
+]

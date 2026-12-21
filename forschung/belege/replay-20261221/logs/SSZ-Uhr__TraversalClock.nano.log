@@ -1,0 +1,28 @@
+theorem TraversalClock.clockDerivative :
+  forall {θ : Real → Real} {a : Real},
+  HasDerivAt θ a (OfNat.ofNat 0) → HasDerivAt (fun (s : Real) => HMul.hMul (Real.exp s) (θ s))
+    (HAdd.hAdd (θ (OfNat.ofNat 0)) a) (OfNat.ofNat 0) :=
+  _
+
+theorem TraversalClock.continuumRatio :
+  Filter.Tendsto (fun (x : Real) => HDiv.hDiv (HMul.hMul x (Real.cos x)) (Real.sin x))
+    (nhdsWithin (OfNat.ofNat 0) (Compl.compl (Singleton.singleton (OfNat.ofNat 0)))) (nhds (OfNat.ofNat 1)) :=
+  _
+
+theorem TraversalClock.requiredSlope (θ a b : Real) (hb : Ne b (OfNat.ofNat 0)) :
+  Iff (Eq (HMul.hMul b (HAdd.hAdd θ a)) (HMul.hMul b (Real.tan θ))) (Eq a (HSub.hSub (Real.tan θ) θ)) :=
+  _
+
+theorem TraversalClock.virial (T V : Real)
+  (h :
+    Eq (deriv (fun (l : Real) => HAdd.hAdd (HMul.hMul (HPow.hPow l (OfNat.ofNat 2)) T) (HMul.hMul l V)) (OfNat.ofNat 1))
+      (OfNat.ofNat 0)) :
+  And (Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) T) V) (OfNat.ofNat 0)) (Eq (HAdd.hAdd T V) (Neg.neg T)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

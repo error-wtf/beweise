@@ -1,0 +1,160 @@
+theorem ResearchClaimRegistry.Claim.mk.inj :
+  forall {lock : ResearchClaimRegistry.Lock} {domain : Set Real} {holds : Real → Prop}
+    {lock : ResearchClaimRegistry.Lock} {domain : Set Real} {holds : Real → Prop},
+  Eq (ResearchClaimRegistry.Claim.mk lock domain holds) (ResearchClaimRegistry.Claim.mk lock domain holds) → And
+    (Eq lock lock) (And (Eq domain domain) (Eq holds holds)) :=
+  _
+
+theorem ResearchClaimRegistry.Claim.mk.injEq (lock : ResearchClaimRegistry.Lock) (domain : Set Real)
+  (holds : Real → Prop) (lock : ResearchClaimRegistry.Lock) (domain : Set Real) (holds : Real → Prop) :
+  Eq (Eq (ResearchClaimRegistry.Claim.mk lock domain holds) (ResearchClaimRegistry.Claim.mk lock domain holds))
+    (And (Eq lock lock) (And (Eq domain domain) (Eq holds holds))) :=
+  _
+
+theorem ResearchClaimRegistry.Claim.mk.sizeOf_spec (lock : ResearchClaimRegistry.Lock) (domain : Set Real)
+  (holds : Real → Prop) :
+  Eq (SizeOf.sizeOf (ResearchClaimRegistry.Claim.mk lock domain holds))
+    (HAdd.hAdd (OfNat.ofNat 1) (SizeOf.sizeOf lock)) :=
+  _
+
+theorem ResearchClaimRegistry.Lock.canonicalP0.sizeOf_spec :
+  Eq (SizeOf.sizeOf ResearchClaimRegistry.Lock.canonicalP0) (OfNat.ofNat 1) :=
+  _
+
+theorem ResearchClaimRegistry.Lock.grPPN.sizeOf_spec :
+  Eq (SizeOf.sizeOf ResearchClaimRegistry.Lock.grPPN) (OfNat.ofNat 1) :=
+  _
+
+theorem ResearchClaimRegistry.Lock.hermiteJets.sizeOf_spec :
+  Eq (SizeOf.sizeOf ResearchClaimRegistry.Lock.hermiteJets) (OfNat.ofNat 1) :=
+  _
+
+theorem ResearchClaimRegistry.Lock.ofNat_ctorIdx (x : ResearchClaimRegistry.Lock) :
+  Eq (ResearchClaimRegistry.Lock.ofNat (ResearchClaimRegistry.Lock.ctorIdx x)) x :=
+  _
+
+theorem ResearchClaimRegistry.Lock.rationalGlobal.sizeOf_spec :
+  Eq (SizeOf.sizeOf ResearchClaimRegistry.Lock.rationalGlobal) (OfNat.ofNat 1) :=
+  _
+
+theorem ResearchClaimRegistry.Lock.reciprocalAreal.sizeOf_spec :
+  Eq (SizeOf.sizeOf ResearchClaimRegistry.Lock.reciprocalAreal) (OfNat.ofNat 1) :=
+  _
+
+theorem ResearchClaimRegistry.Lock.weightedSmoothstep.sizeOf_spec :
+  Eq (SizeOf.sizeOf ResearchClaimRegistry.Lock.weightedSmoothstep) (OfNat.ofNat 1) :=
+  _
+
+theorem ResearchClaimRegistry.Registry.lock_preserved :
+  forall {ι : Type 0} (self : ResearchClaimRegistry.Registry ι) (a b : ι),
+  ResearchClaimRegistry.Registry.direct self a b → Eq
+    (ResearchClaimRegistry.Claim.lock (ResearchClaimRegistry.Registry.claim self a))
+    (ResearchClaimRegistry.Claim.lock (ResearchClaimRegistry.Registry.claim self b)) :=
+  _
+
+theorem ResearchClaimRegistry.Registry.mk.inj :
+  forall {ι : Type 0} {claim : ι → ResearchClaimRegistry.Claim} {rank : ι → Nat} {direct : ι → ι → Prop}
+    {rank_decreases : (forall (a b : ι), direct a b → LT.lt (rank b) (rank a))}
+    {lock_preserved :
+      (forall (a b : ι),
+      direct a b → Eq (ResearchClaimRegistry.Claim.lock (claim a)) (ResearchClaimRegistry.Claim.lock (claim b)))}
+    {claim : ι → ResearchClaimRegistry.Claim} {rank : ι → Nat} {direct : ι → ι → Prop}
+    {rank_decreases : (forall (a b : ι), direct a b → LT.lt (rank b) (rank a))}
+    {lock_preserved :
+      (forall (a b : ι),
+      direct a b → Eq (ResearchClaimRegistry.Claim.lock (claim a)) (ResearchClaimRegistry.Claim.lock (claim b)))},
+  Eq (ResearchClaimRegistry.Registry.mk claim rank direct _ _)
+      (ResearchClaimRegistry.Registry.mk claim rank direct _ _) →
+  And (Eq claim claim) (And (Eq rank rank) (Eq direct direct)) :=
+  _
+
+theorem ResearchClaimRegistry.Registry.mk.injEq :
+  forall {ι : Type 0} (claim : ι → ResearchClaimRegistry.Claim) (rank : ι → Nat) (direct : ι → ι → Prop)
+    (rank_decreases : (forall (a b : ι), direct a b → LT.lt (rank b) (rank a)))
+    (lock_preserved :
+      (forall (a b : ι),
+      direct a b → Eq (ResearchClaimRegistry.Claim.lock (claim a)) (ResearchClaimRegistry.Claim.lock (claim b))))
+    (claim : ι → ResearchClaimRegistry.Claim) (rank : ι → Nat) (direct : ι → ι → Prop)
+    (rank_decreases : (forall (a b : ι), direct a b → LT.lt (rank b) (rank a)))
+    (lock_preserved :
+      (forall (a b : ι),
+      direct a b → Eq (ResearchClaimRegistry.Claim.lock (claim a)) (ResearchClaimRegistry.Claim.lock (claim b)))),
+  Eq
+    (Eq (ResearchClaimRegistry.Registry.mk claim rank direct _ _)
+      (ResearchClaimRegistry.Registry.mk claim rank direct _ _))
+    (And (Eq claim claim) (And (Eq rank rank) (Eq direct direct))) :=
+  _
+
+theorem ResearchClaimRegistry.Registry.mk.sizeOf_spec :
+  forall {ι : Type 0} [inst._@.ResearchClaimRegistry.3260062484._hygCtx._hyg.57 : SizeOf ι]
+    (claim : ι → ResearchClaimRegistry.Claim) (rank : ι → Nat) (direct : ι → ι → Prop)
+    (rank_decreases : (forall (a b : ι), direct a b → LT.lt (rank b) (rank a)))
+    (lock_preserved :
+      (forall (a b : ι),
+      direct a b → Eq (ResearchClaimRegistry.Claim.lock (claim a)) (ResearchClaimRegistry.Claim.lock (claim b)))),
+  Eq (SizeOf.sizeOf (ResearchClaimRegistry.Registry.mk claim rank direct _ _)) (OfNat.ofNat 1) :=
+  _
+
+theorem ResearchClaimRegistry.Registry.rank_decreases :
+  forall {ι : Type 0} (self : ResearchClaimRegistry.Registry ι) (a b : ι),
+  ResearchClaimRegistry.Registry.direct self a b → LT.lt (ResearchClaimRegistry.Registry.rank self b)
+    (ResearchClaimRegistry.Registry.rank self a) :=
+  _
+
+theorem ResearchClaimRegistry.ScopeTransport.convert :
+  forall {source target : ResearchClaimRegistry.Claim},
+  ResearchClaimRegistry.ScopeTransport source target → (forall (x : Real),
+  Membership.mem (ResearchClaimRegistry.Claim.domain target) x → ResearchClaimRegistry.Claim.holds source x →
+  ResearchClaimRegistry.Claim.holds target x) :=
+  _
+
+theorem ResearchClaimRegistry.ScopeTransport.subset :
+  forall {source target : ResearchClaimRegistry.Claim},
+  ResearchClaimRegistry.ScopeTransport source target → LE.le (ResearchClaimRegistry.Claim.domain target)
+    (ResearchClaimRegistry.Claim.domain source) :=
+  _
+
+theorem ResearchClaimRegistry.dependency_graph_acyclic :
+  forall {ι : Type 0} (r : ResearchClaimRegistry.Registry ι) (a : ι),
+  Not (Relation.TransGen (ResearchClaimRegistry.Registry.direct r) a a) :=
+  _
+
+theorem ResearchClaimRegistry.instDecidableEqLock._proof_1 (x._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1
+    y._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 :
+    ResearchClaimRegistry.Lock)
+  (h._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 :
+    Eq (ResearchClaimRegistry.Lock.ctorIdx x._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1)
+      (ResearchClaimRegistry.Lock.ctorIdx y._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1)) :
+  Eq x._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 y._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 :=
+  _
+
+theorem ResearchClaimRegistry.instDecidableEqLock._proof_2 (x._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1
+    y._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 :
+    ResearchClaimRegistry.Lock)
+  (h._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 :
+    Not
+      (Eq (ResearchClaimRegistry.Lock.ctorIdx x._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1)
+        (ResearchClaimRegistry.Lock.ctorIdx y._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1)))
+  (h._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 :
+    Eq x._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1 y._@.ResearchClaimRegistry.719962615._hygCtx._hyg.1) :
+  False :=
+  _
+
+theorem ResearchClaimRegistry.no_implicit_model_transfer :
+  forall {ι : Type 0} (r : ResearchClaimRegistry.Registry ι) {a b : ι},
+  Ne (ResearchClaimRegistry.Claim.lock (ResearchClaimRegistry.Registry.claim r a))
+      (ResearchClaimRegistry.Claim.lock (ResearchClaimRegistry.Registry.claim r b)) →
+  Not (Relation.TransGen (ResearchClaimRegistry.Registry.direct r) a b) :=
+  _
+
+theorem ResearchClaimRegistry.transport_verified :
+  forall {s t : ResearchClaimRegistry.Claim},
+  ResearchClaimRegistry.ScopeTransport s t → ResearchClaimRegistry.Verified s → ResearchClaimRegistry.Verified t :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,40 @@
+theorem SszItem9.betaOf._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 4) (OfNat.ofNat 1)) := _
+
+theorem SszItem9.betaOf._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SszItem9.betaOf.eq_1 (p : Real) :
+  Eq (SszItem9.betaOf p) (HSub.hSub (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2)) (HDiv.hDiv p (OfNat.ofNat 2))) :=
+  _
+
+theorem SszItem9.beta_p0_eq_5_half :
+  Eq (SszItem9.betaOf (OfNat.ofNat 0)) (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2)) :=
+  _
+
+theorem SszItem9.beta_p3_eq_1 : Eq (SszItem9.betaOf (OfNat.ofNat 3)) (OfNat.ofNat 1) := _
+
+theorem SszItem9.counterexample_nonzero (a : Real) (ha : Ne a (OfNat.ofNat 0)) :
+  Ne (deriv (fun (x : Real) => HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) x)) (OfNat.ofNat 0))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem SszItem9.decoupling_slope (b : Real) :
+  Eq (deriv (fun (x : Real) => Real.exp (HMul.hMul b (HPow.hPow x (OfNat.ofNat 2)))) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem SszItem9.deriv_A2_quadratic_at_zero (b : Real) :
+  Eq (deriv (fun (x : Real) => Real.exp (HMul.hMul b (HPow.hPow x (OfNat.ofNat 2)))) (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem SszItem9.deriv_linear_coupling_at_zero (a : Real) :
+  Eq (deriv (fun (x : Real) => HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) x)) (OfNat.ofNat 0))
+    (HMul.hMul (OfNat.ofNat 2) a) :=
+  _
+
+theorem SszItem9.endpoints_differ : Ne (SszItem9.betaOf (OfNat.ofNat 0)) (SszItem9.betaOf (OfNat.ofNat 3)) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

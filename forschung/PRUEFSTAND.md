@@ -1,8 +1,18 @@
 # Beweise und Grenzen dieses Forschungsstands
 
-<!-- research-register: gruppen=39 module=409 deklarationen=2292 theoreme=5833 -->
+<!-- research-register: gruppen=39 module=427 deklarationen=2330 theoreme=6441 -->
 
 Das maschinell erzeugte Modulregister (Quittung, Modulliste, Quellhashes, Korrekturen) steht in [REGISTER.md](REGISTER.md), das Satzregister (jeder Satz mit elaboriertem Typ und Axiombasis) in [SATZREGISTER.md](SATZREGISTER.md); `tools/build_research_register.py --check` ist Teil des Release-Tors. Die Nachträge vom 10. Dezember 2026 stehen unten: der erste strikte Replay (Forschungsdateien) und der zweite, der zusätzlich die eigenen Quellsätze unter `eigen/` führt. Die folgenden drei Absätze geben den Stand bis zum 8. Dezember 2026 wieder.
+
+## Voll-Replay vom 21. Dezember 2026
+
+[Quittung](belege/quittung.json) · [Analytische Ziele](abdeckung/ANALYTIC_TARGETS_STATUS.md) · [T09](fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_PlateauDeficit.md)
+
+427 gezählte Module in 39 Gruppen, 6.441 von 6.441 Theoremen mit Nanoda geprüft. Alle drei Negativkontrollen bestanden. 14 historische Tore zeigen den erwarteten Fehler. Die 6.788 Einträge der erweiterten Verifikationsdatenbank umfassen weitere Rollen und dürfen nicht zu den 6.441 addiert werden.
+
+T01 bis T08 sind in M1 belegt. Für T09 ist die Äquivalenz mit einer einheitlichen Defizitschranke und der Existenz von Minimierern unterhalb des Plateaus bewiesen. Diese beiden Bedingungen sind offen. Die M0-Tore bleiben unabhängig davon bestehen.
+
+## Historische Läufe
 
 Bis zum 8. Dezember 2026 waren sechsundzwanzig Lean-Module des Forschungszweigs geprüft (13 RH unter `riemann/prim-inversion/`, 13 SSZ unter `ssz/traversal-uhr/`, 144 exportierte Deklarationen), mit Lean 4.35.0-rc4, kompilierten Mathlib-Abhängigkeiten, leanexport und nanoda_bin; Quittung damals `belege/nanoda.json` (im Git-Verlauf, seit dem Nachtrag durch [belege/quittung.json](belege/quittung.json) ersetzt). Reproduktion: [docs/REPRODUZIEREN.md](../docs/REPRODUZIEREN.md). Keine Behauptung über einen vollständigen Neubau der Mathlib. Die Ausgaben der gesonderten endlichen und symbolischen Tests stehen in [kontrollen.txt](belege/kontrollen.txt).
 

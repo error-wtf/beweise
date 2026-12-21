@@ -1,0 +1,106 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaMellinExchange.modeParameter.eq_1",
+  "type": "∀ (n : ℕ), ThetaMellinExchange.modeParameter n = Real.pi * ↑(n + 1) ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaMellinExchange.thetaModeAbsoluteMoment.eq_1",
+  "type": "∀ (s : ℂ) (c : ℝ),\n  ThetaMellinExchange.thetaModeAbsoluteMoment s c =\n    ∫ (t : ℝ) in Set.Ioi 0, ‖↑t ^ (s - 1) * ThetaModeMellin.thetaMode c t‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaMellinExchange.thetaMode_absoluteMoment_scale",
+  "type": "∀ (s : ℂ) (c : ℝ) {b : ℝ},\n  0 < b →\n    ThetaMellinExchange.thetaModeAbsoluteMoment s (c * b ^ 2) =\n      b ^ (-s.re) * ThetaMellinExchange.thetaModeAbsoluteMoment s c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaMellinExchange.thetaMode_absoluteMoments_summable",
+  "type": "∀ (s : ℂ),\n  1 < s.re → Summable fun n => ThetaMellinExchange.thetaModeAbsoluteMoment s (ThetaMellinExchange.modeParameter n)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaMellinExchange.thetaSeries.eq_1",
+  "type": "∀ (t : ℝ),\n  ThetaMellinExchange.thetaSeries t = ∑' (n : ℕ), ThetaModeMellin.thetaMode (ThetaMellinExchange.modeParameter n) t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaMellinExchange.thetaSeries_hasMellin",
+  "type": "∀ (s : ℂ),\n  1 < s.re →\n    HasMellin ThetaMellinExchange.thetaSeries s\n      (s * (s - 1) / 4 * ↑Real.pi ^ (-(s / 2)) * Complex.Gamma (s / 2) * riemannZeta s)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaMellinExchange.thetaSeries_hasMellin_two",
+  "type": "HasMellin ThetaMellinExchange.thetaSeries 2 (↑Real.pi / 12)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaModeMellin.gaussian.eq_1",
+  "type": "∀ (c t : ℝ), ThetaModeMellin.gaussian c t = ThetaModeMellin.negExp (c * t ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaModeMellin.thetaMode.eq_1",
+  "type": "∀ (c t : ℝ),\n  ThetaModeMellin.thetaMode c t =\n    (2 * ↑c ^ 2) • ThetaModeMellin.weightedGaussian c 4 t - (3 * ↑c) • ThetaModeMellin.weightedGaussian c 2 t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "ThetaModeMellin.weightedGaussian.eq_1",
+  "type": "∀ (c : ℝ) (a : ℂ) (t : ℝ), ThetaModeMellin.weightedGaussian c a t = ↑t ^ a • ThetaModeMellin.gaussian c t"
+ },
+ {
+  "axioms": [],
+  "name": "_private.ThetaMellinExchange.0.ThetaMellinExchange.thetaMode_absoluteMoment_scale._simp_1_1",
+  "type": "∀ {G : Type u_1} [inst : Semigroup G] (a b c : G), a * (b * c) = a * b * c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.ThetaMellinExchange.0.ThetaMellinExchange.thetaMode_scale",
+  "type": "∀ (c b t : ℝ), ThetaModeMellin.thetaMode (c * b ^ 2) t = ThetaModeMellin.thetaMode c (b * t)"
+ }
+]

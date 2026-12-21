@@ -1,0 +1,89 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.bounded_potential_L1_tendsto",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {ρ : ℕ → SSZPaper.Korrektur.Analytic.Space → ℝ}\n  {ρLim : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  (∀ (n : ℕ) (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ ρ n x) →\n    (∀ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ ρLim x) →\n      (∀ (n : ℕ), MeasureTheory.Integrable (ρ n) MeasureTheory.volume) →\n        MeasureTheory.Integrable ρLim MeasureTheory.volume →\n          Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), |ρ n x - ρLim x|) Filter.atTop (nhds 0) →\n            Filter.Tendsto\n              (fun n =>\n                ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                  |SSZPaper.Korrektur.Analytic.potential p (ρ n x) - SSZPaper.Korrektur.Analytic.potential p (ρLim x)|)\n              Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q e d M G_bd : ℝ},\n  0 < d →\n    d ≤ M →\n      SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e →\n        ∀ (un : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p),\n          SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e un →\n            (∀ (n : ℕ), SSZ.M1.BoundedField d M (↑(un n)).2) →\n              ∀ (fLim : SSZPaper.Korrektur.Analytic.MatterProfile) (yLim : SSZPaper.Korrektur.Analytic.SegmentProfile),\n                0 < SSZPaper.Korrektur.Analytic.normSq fLim →\n                  Filter.Tendsto\n                      (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), ((↑(un n)).1.re.f x - fLim.re.f x) ^ 2)\n                      Filter.atTop (nhds 0) →\n                    Filter.Tendsto\n                        (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), ((↑(un n)).1.im.f x - fLim.im.f x) ^ 2)\n                        Filter.atTop (nhds 0) →\n                      (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space),\n                          Filter.Tendsto (fun n => (↑(un n)).2.y x) Filter.atTop (nhds (yLim.y x))) →\n                        (∀ (n : ℕ) (i : Fin 3), ‖MeasureTheory.MemLp.toLp ((↑(un n)).2.grad i) ⋯‖ ≤ G_bd) →\n                          (∀ (i : Fin 3) (v : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n                              Filter.Tendsto (fun n => inner ℝ (MeasureTheory.MemLp.toLp ((↑(un n)).1.re.grad i) ⋯) v)\n                                Filter.atTop (nhds (inner ℝ (MeasureTheory.MemLp.toLp (fLim.re.grad i) ⋯) v))) →\n                            (∀ (i : Fin 3) (v : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n                                Filter.Tendsto (fun n => inner ℝ (MeasureTheory.MemLp.toLp ((↑(un n)).1.im.grad i) ⋯) v)\n                                  Filter.atTop (nhds (inner ℝ (MeasureTheory.MemLp.toLp (fLim.im.grad i) ⋯) v))) →\n                              (∀ (i : Fin 3) (v : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n                                  Filter.Tendsto (fun n => inner ℝ (MeasureTheory.MemLp.toLp ((↑(un n)).2.grad i) ⋯) v)\n                                    Filter.atTop (nhds (inner ℝ (MeasureTheory.MemLp.toLp (yLim.grad i) ⋯) v))) →\n                                ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.bounded_quartic_global_min_of_limits._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.bounded_weighted_integral_tendsto",
+  "type": "∀ {M : ℝ},\n  0 ≤ M →\n    ∀ {w : ℕ → SSZPaper.Korrektur.Analytic.Space → ℝ} {wLim : SSZPaper.Korrektur.Analytic.Space → ℝ}\n      {g : ℕ → SSZPaper.Korrektur.Analytic.Space → ℝ} {gLim : SSZPaper.Korrektur.Analytic.Space → ℝ},\n      (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (w n) MeasureTheory.volume) →\n        (∀ (n : ℕ), ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ w n x ∧ w n x ≤ M) →\n          (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ wLim x ∧ wLim x ≤ M) →\n            (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), Filter.Tendsto (fun n => w n x) Filter.atTop (nhds (wLim x))) →\n              (∀ (n : ℕ), MeasureTheory.Integrable (g n) MeasureTheory.volume) →\n                MeasureTheory.Integrable gLim MeasureTheory.volume →\n                  (∀ (n : ℕ) (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ g n x) →\n                    (∀ (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ gLim x) →\n                      Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), |g n x - gLim x|) Filter.atTop\n                          (nhds 0) →\n                        Filter.Tendsto (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space), w n x * g n x) Filter.atTop\n                          (nhds (∫ (x : SSZPaper.Korrektur.Analytic.Space), wLim x * gLim x))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.grad_energy_lsc_of_weak_L2",
+  "type": "∀ {g : ℕ → Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ} {gLim : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ}\n  (hg : ∀ (n : ℕ) (i : Fin 3), MeasureTheory.MemLp (g n i) 2 MeasureTheory.volume)\n  (hgLim : ∀ (i : Fin 3), MeasureTheory.MemLp (gLim i) 2 MeasureTheory.volume) {C : ℝ},\n  (∀ (n : ℕ), ∫ (x : SSZPaper.Korrektur.Analytic.Space), ∑ i, g n i x ^ 2 ≤ C) →\n    (∀ (i : Fin 3) (v : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n        Filter.Tendsto (fun n => inner ℝ (MeasureTheory.MemLp.toLp (g n i) ⋯) v) Filter.atTop\n          (nhds (inner ℝ (MeasureTheory.MemLp.toLp (gLim i) ⋯) v))) →\n      ∫ (x : SSZPaper.Korrektur.Analytic.Space), ∑ i, gLim i x ^ 2 ≤ C"
+ }
+]

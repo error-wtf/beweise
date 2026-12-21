@@ -1,6 +1,7 @@
 """Prüfung von tools/build_verification.py: die gespeicherten Verifikationsberichte müssen dem Stand der Quittung und der
 Typprotokolle entsprechen, und die berichteten Zahlen müssen sich aus den Belegen rechnen."""
 import json
+import runpy
 import subprocess
 import unittest
 from collections import Counter
@@ -53,6 +54,22 @@ class VerificationReportTests(unittest.TestCase):
         self.assertEqual(sum(r['nanoda'] for r in nano), sum(r['theoreme'] for r in nano))
         self.assertEqual(set(a), {'NANODA_OK'})
 
+    def test_m1_rejects_wrong_evidence(self):
+        verify = runpy.run_path(str(ROOT / 'tools/build_verification.py'))['korrekturfassung']
+        q = json.loads((ROOT / 'forschung/belege/quittung.json').read_bytes())
+        mods = {m['id']: m for m in q['module']}
+        z = next(z for z in json.loads((ROOT / 'forschung/abdeckung/ANALYTIC_TARGETS_STATUS.json')
+                 .read_bytes())['ziele'] if z['id'] == 'T01')
+        key = 'SSZ-GM-Korrektur/' + z['korrekturfassung_m1']['modul']
+        def status(modules):
+            return verify(z, q, modules, z['zieltyp_quelltext'])['status']
+        self.assertEqual(status(mods), 'BEWIESEN')
+        for field in ('source_sha256', 'typen_sha256', 'nanoda_log_sha256', 'nanoda', 'status'):
+            with self.subTest(field=field):
+                self.assertEqual(status({**mods, key: {**mods[key], field: None}}), 'UNBELEGT')
+        z['korrekturfassung_m1']['satz'] = 'SSZ.M1.flat_endpoint_minimum'
+        self.assertEqual(status(mods), 'UNBELEGT')
+
     def test_corrected_implementation_is_separate(self):
         # Der historische Stand (M0) und die Korrekturfassung (M1) werden getrennt geführt: Jedes in ANALYTISCHE_ZIELE.json mit
         # `korrekturfassung_m1` geführte Ziel ist im Replay belegt (Zieltyp wortgleich, STRENG_NANODA, Standardaxiome), jedes andere
@@ -61,7 +78,7 @@ class VerificationReportTests(unittest.TestCase):
         q = json.loads((ROOT / 'forschung/belege/quittung.json').read_text(encoding='utf-8'))
         erlaubt = {'propext', 'Classical.choice', 'Quot.sound'}
         m1 = [z for z in ziele if z['korrekturfassung_m1']]
-        self.assertEqual(sorted(z['id'] for z in m1), ['T02', 'T06'])
+        self.assertEqual(sorted(z['id'] for z in m1), [f'T{i:02d}' for i in range(1, 9)])
         for z in ziele:
             k = z['korrekturfassung_m1']
             if k is None:

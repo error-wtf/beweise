@@ -1,0 +1,58 @@
+theorem SSZ.M1.asymptoticPlateau_le_recoveryUpper (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  LE.le (SSZ.M1.asymptoticPlateau p) (SSZ.M1.recoveryUpperConst p) :=
+  _
+
+theorem SSZ.M1.asymptoticPlateau_pos (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZ.M1.asymptoticPlateau p) :=
+  _
+
+theorem SSZ.M1.finite_plateau_target_of_Qbar_and_submin (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Qbar : Real},
+  LT.lt (OfNat.ofNat 0) Qbar → LE.le (SSZ.M1.asymptoticPlateau p) (SSZ.M1.quarticInfimum p Qbar) → (forall (Q :
+        Real),
+    GT.gt Q (OfNat.ofNat 0) → LT.lt (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p) → Exists
+      (fun (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) =>
+      SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u)) →
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p :=
+  _
+
+theorem SSZ.M1.quarticInfimum_le_asymptoticPlateau (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q : Real}, LT.lt (OfNat.ofNat 0) Q → LE.le (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p) :=
+  _
+
+theorem SSZ.M1.quarticInfimum_tendsto_asymptoticPlateau (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Filter.Tendsto (SSZ.M1.quarticInfimum p) Filter.atTop (nhds (SSZ.M1.asymptoticPlateau p)) :=
+  _
+
+theorem SSZ.M1.recoveryUpperConst._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 71) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.recoveryUpperConst._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.recoveryUpperConst._proof_3 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.recoveryUpperConst_pos (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  LT.lt (OfNat.ofNat 0) (SSZ.M1.recoveryUpperConst p) :=
+  _
+
+theorem _private.korrektur.M1PlateauAsymptotic.0.SSZ.M1.asymptoticPlateau_bddAbove (p :
+    SSZPaper.Korrektur.Analytic.Parameters) :
+  BddAbove
+    (Set.ofPred
+      (fun (r : Real) =>
+      Exists (fun (Q : Real) => And (GT.gt Q (OfNat.ofNat 0)) (Eq r (SSZ.M1.quarticInfimum p Q))))) :=
+  _
+
+theorem _private.korrektur.M1PlateauAsymptotic.0.SSZ.M1.asymptoticPlateau_nonempty (p :
+    SSZPaper.Korrektur.Analytic.Parameters) :
+  Set.Nonempty
+    (Set.ofPred
+      (fun (r : Real) =>
+      Exists (fun (Q : Real) => And (GT.gt Q (OfNat.ofNat 0)) (Eq r (SSZ.M1.quarticInfimum p Q))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

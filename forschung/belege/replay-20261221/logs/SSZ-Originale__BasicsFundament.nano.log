@@ -1,0 +1,280 @@
+theorem SSZ.BasicsFundament.antiTransitionMat.eq_1 (q : Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real) :
+  Eq (SSZ.BasicsFundament.antiTransitionMat q)
+    (Finset.sum Finset.univ
+      (fun (a : Fin (OfNat.ofNat 4)) =>
+      Finset.sum Finset.univ
+        (fun (b : Fin (OfNat.ofNat 4)) =>
+        ite (LT.lt a b)
+          (HSMul.hSMul (q a b)
+            (HSub.hSub (SSZ.BasicsFundament.outer3 (SSZ.BasicsFundament.tetN a) (SSZ.BasicsFundament.tetN b))
+              (SSZ.BasicsFundament.outer3 (SSZ.BasicsFundament.tetN b) (SSZ.BasicsFundament.tetN a))))
+          (OfNat.ofNat 0)))) :=
+  _
+
+theorem SSZ.BasicsFundament.antiTransitionMat_antisym_and_nonunique :
+  And
+    (forall (q : Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real),
+    And
+      (Eq (Matrix.transpose (SSZ.BasicsFundament.antiTransitionMat q))
+        (Neg.neg (SSZ.BasicsFundament.antiTransitionMat q)))
+      (Eq (Matrix.trace (SSZ.BasicsFundament.antiTransitionMat q)) (OfNat.ofNat 0)))
+    (Exists
+      (fun (q₁ : Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real) =>
+      Exists
+        (fun (q₂ : Fin (OfNat.ofNat 4) → Fin (OfNat.ofNat 4) → Real) =>
+        And (Ne q₁ q₂)
+          (Eq (SSZ.BasicsFundament.antiTransitionMat q₁) (SSZ.BasicsFundament.antiTransitionMat q₂))))) :=
+  _
+
+theorem SSZ.BasicsFundament.clockRateInOut_eq_one_iff :
+  forall {Xi_in Xi_out : Real},
+  LE.le (OfNat.ofNat 0) Xi_in → LE.le (OfNat.ofNat 0) Xi_out → Iff
+    (Eq (SSZ.BasicsFundament.clockRateInOut Xi_in Xi_out) (OfNat.ofNat 1))
+    (And (Eq Xi_in (OfNat.ofNat 0)) (Eq Xi_out (OfNat.ofNat 0))) :=
+  _
+
+theorem SSZ.BasicsFundament.clockRateInOut_pos_le_one :
+  forall {Xi_in Xi_out : Real},
+  LE.le (OfNat.ofNat 0) Xi_in → LE.le (OfNat.ofNat 0) Xi_out → And
+    (LT.lt (OfNat.ofNat 0) (SSZ.BasicsFundament.clockRateInOut Xi_in Xi_out))
+    (LE.le (SSZ.BasicsFundament.clockRateInOut Xi_in Xi_out) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.BasicsFundament.coherent_eq_incoherent_of_zero_cross (n : Nat) (f : Fin n → Real)
+  (hcross :
+    Eq
+      (Finset.sum Finset.univ
+        (fun (i : Fin n) =>
+        Finset.sum Finset.univ (fun (j : Fin n) => ite (LT.lt i j) (HMul.hMul (f i) (f j)) (OfNat.ofNat 0))))
+      (OfNat.ofNat 0)) :
+  Eq (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin n) => f i)) (OfNat.ofNat 2))
+    (Finset.sum Finset.univ (fun (i : Fin n) => HPow.hPow (f i) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.BasicsFundament.coherent_vs_incoherent_real (n : Nat) (f : Fin n → Real) :
+  Eq (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin n) => f i)) (OfNat.ofNat 2))
+    (HAdd.hAdd (Finset.sum Finset.univ (fun (i : Fin n) => HPow.hPow (f i) (OfNat.ofNat 2)))
+      (HMul.hMul (OfNat.ofNat 2)
+        (Finset.sum Finset.univ
+          (fun (i : Fin n) =>
+          Finset.sum Finset.univ (fun (j : Fin n) => ite (LT.lt i j) (HMul.hMul (f i) (f j)) (OfNat.ofNat 0)))))) :=
+  _
+
+theorem SSZ.BasicsFundament.coherent_vs_incoherent_real._simp_1_1.{u_1 u_4} :
+  forall {ι : Type u_1} {M : Type u_4} {s : Finset ι}
+    [inst._@.Mathlib.Algebra.BigOperators.Group.Finset.Basic.4139734505._hygCtx._hyg.13 : AddCommMonoid M]
+    {f g : ι → M},
+  Eq
+    (HAdd.hAdd (Finset.sum s (fun (h : ι) => f h))
+      (Finset.sum s
+        (fun (a._@.Init.Core.2325902595._hygCtx._hyg.44 : ι) => g a._@.Init.Core.2325902595._hygCtx._hyg.44)))
+    (Finset.sum s (fun (x : ι) => HAdd.hAdd (f x) (g x))) :=
+  _
+
+theorem SSZ.BasicsFundament.energy_frequency_no_double_correction (h f₀ N : Real) (hh : Ne h (OfNat.ofNat 0))
+  (hf : Ne f₀ (OfNat.ofNat 0)) (hN_pos : LT.lt (OfNat.ofNat 0) N) (hN_ne : Ne N (OfNat.ofNat 4)) :
+  let f_seg : Real := HMul.hMul (HDiv.hDiv N (OfNat.ofNat 4)) f₀;
+  And (Eq (HMul.hMul h f_seg) (HMul.hMul (HMul.hMul h f₀) (HDiv.hDiv N (OfNat.ofNat 4))))
+    (Ne (HMul.hMul (HMul.hMul h f_seg) (HDiv.hDiv N (OfNat.ofNat 4)))
+      (HMul.hMul (HMul.hMul h f₀) (HDiv.hDiv N (OfNat.ofNat 4)))) :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness (s_in s_out h : Real) (hh : LT.lt (OfNat.ofNat 0) h) :
+  Eq (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (HMul.hMul h s_in) (HDiv.hDiv s_out h)))
+    (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul s_in s_out)) :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.BasicsFundament.inner_outer_gauge_non_uniqueness._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem SSZ.BasicsFundament.interference_counterexamples :
+  let f_dest : Fin (OfNat.ofNat 2) → Real :=
+    Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty);
+  let f_const : Fin (OfNat.ofNat 2) → Real :=
+    Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty);
+  And
+    (And
+      (Eq (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 2)) => f_dest i)) (OfNat.ofNat 2))
+        (OfNat.ofNat 0))
+      (Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 2)) => HPow.hPow (f_dest i) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)))
+    (And
+      (Eq (HPow.hPow (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 2)) => f_const i)) (OfNat.ofNat 2))
+        (OfNat.ofNat 4))
+      (Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 2)) => HPow.hPow (f_const i) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.BasicsFundament.outer3.eq_1 (u v : Fin (OfNat.ofNat 3) → Real) :
+  Eq (SSZ.BasicsFundament.outer3 u v)
+    (DFunLike.coe Matrix.of (fun (i j : Fin (OfNat.ofNat 3)) => HMul.hMul (u i) (v j))) :=
+  _
+
+theorem SSZ.BasicsFundament.quarter_turn_reference_four (N₀ : Real) :
+  Iff (Eq (HMul.hMul N₀ (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) Real.pi))
+    (Eq N₀ (OfNat.ofNat 4)) :=
+  _
+
+theorem SSZ.BasicsFundament.tetN._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem SSZ.BasicsFundament.tetN.eq_1 :
+  Eq (SSZ.BasicsFundament.tetN (OfNat.ofNat 0))
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+      (Matrix.vecCons (OfNat.ofNat 1)
+        (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))) :=
+  _
+
+theorem SSZ.BasicsFundament.tetN.eq_2 :
+  Eq (SSZ.BasicsFundament.tetN (OfNat.ofNat 1))
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+      (Matrix.vecCons (OfNat.ofNat 1)
+        (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty)))) :=
+  _
+
+theorem SSZ.BasicsFundament.tetN.eq_3 :
+  Eq (SSZ.BasicsFundament.tetN (OfNat.ofNat 2))
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+      (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+        (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) Matrix.vecEmpty)))) :=
+  _
+
+theorem SSZ.BasicsFundament.tetN.eq_4 :
+  Eq (SSZ.BasicsFundament.tetN (OfNat.ofNat 3))
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))
+      (Matrix.vecCons (Neg.neg (OfNat.ofNat 1))
+        (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 1) Matrix.vecEmpty)))) :=
+  _
+
+theorem SSZ.BasicsFundament.weightedTetMat.eq_1 (w : Fin (OfNat.ofNat 4) → Real) :
+  Eq (SSZ.BasicsFundament.weightedTetMat w)
+    (Finset.sum Finset.univ
+      (fun (a : Fin (OfNat.ofNat 4)) =>
+      HSMul.hSMul (w a) (SSZ.BasicsFundament.outer3 (SSZ.BasicsFundament.tetN a) (SSZ.BasicsFundament.tetN a)))) :=
+  _
+
+theorem SSZ.BasicsFundament.weightedTetMat_diag_equal_and_gap :
+  And
+    (forall (w : Fin (OfNat.ofNat 4) → Real),
+    And
+      (Eq (SSZ.BasicsFundament.weightedTetMat w (OfNat.ofNat 0) (OfNat.ofNat 0))
+        (SSZ.BasicsFundament.weightedTetMat w (OfNat.ofNat 1) (OfNat.ofNat 1)))
+      (Eq (SSZ.BasicsFundament.weightedTetMat w (OfNat.ofNat 1) (OfNat.ofNat 1))
+        (SSZ.BasicsFundament.weightedTetMat w (OfNat.ofNat 2) (OfNat.ofNat 2))))
+    (Not
+      (Exists
+        (fun (w : Fin (OfNat.ofNat 4) → Real) =>
+        Eq (SSZ.BasicsFundament.weightedTetMat w)
+          (Matrix.diagonal
+            (Matrix.vecCons (OfNat.ofNat 1)
+              (Matrix.vecCons (OfNat.ofNat 2) (Matrix.vecCons (OfNat.ofNat 3) Matrix.vecEmpty))))))) :=
+  _
+
+theorem SSZ.BasicsFundament.weightedTetMat_explicit_SABC (w : Fin (OfNat.ofNat 4) → Real) :
+  let S : Real :=
+    HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (w (OfNat.ofNat 0)) (w (OfNat.ofNat 1))) (w (OfNat.ofNat 2))) (w (OfNat.ofNat 3));
+  let A : Real :=
+    HAdd.hAdd (HSub.hSub (HSub.hSub (w (OfNat.ofNat 0)) (w (OfNat.ofNat 1))) (w (OfNat.ofNat 2))) (w (OfNat.ofNat 3));
+  let B : Real :=
+    HSub.hSub (HAdd.hAdd (HSub.hSub (w (OfNat.ofNat 0)) (w (OfNat.ofNat 1))) (w (OfNat.ofNat 2))) (w (OfNat.ofNat 3));
+  let C : Real :=
+    HSub.hSub (HSub.hSub (HAdd.hAdd (w (OfNat.ofNat 0)) (w (OfNat.ofNat 1))) (w (OfNat.ofNat 2))) (w (OfNat.ofNat 3));
+  Eq (SSZ.BasicsFundament.weightedTetMat w)
+    (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))
+      (Matrix.vecCons (Matrix.vecCons S (Matrix.vecCons A (Matrix.vecCons B Matrix.vecEmpty)))
+        (Matrix.vecCons (Matrix.vecCons A (Matrix.vecCons S (Matrix.vecCons C Matrix.vecEmpty)))
+          (Matrix.vecCons (Matrix.vecCons B (Matrix.vecCons C (Matrix.vecCons S Matrix.vecEmpty)))
+            Matrix.vecEmpty)))) :=
+  _
+
+theorem SSZ.BasicsFundament.weightedTetMat_isotropic_iff (w : Fin (OfNat.ofNat 4) → Real) :
+  Iff (Exists (fun (c : Real) => Eq (SSZ.BasicsFundament.weightedTetMat w) (HSMul.hSMul c (OfNat.ofNat 1))))
+    (And (Eq (w (OfNat.ofNat 0)) (w (OfNat.ofNat 1)))
+      (And (Eq (w (OfNat.ofNat 1)) (w (OfNat.ofNat 2))) (Eq (w (OfNat.ofNat 2)) (w (OfNat.ofNat 3))))) :=
+  _
+
+theorem SSZ.BasicsFundament.weightedTetMat_posDef (w : Fin (OfNat.ofNat 4) → Real)
+  (hw : (forall (a : Fin (OfNat.ofNat 4)), LT.lt (OfNat.ofNat 0) (w a))) :
+  forall {v : Fin (OfNat.ofNat 3) → Real},
+  Ne v (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0)
+    (dotProduct v (Matrix.mulVec (SSZ.BasicsFundament.weightedTetMat w) v)) :=
+  _
+
+theorem SSZ.BasicsFundament.weightedTetMat_posSemidef (w : Fin (OfNat.ofNat 4) → Real)
+  (hw : (forall (a : Fin (OfNat.ofNat 4)), LE.le (OfNat.ofNat 0) (w a))) (v : Fin (OfNat.ofNat 3) → Real) :
+  LE.le (OfNat.ofNat 0) (dotProduct v (Matrix.mulVec (SSZ.BasicsFundament.weightedTetMat w) v)) :=
+  _
+
+theorem _private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_1.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.BasicsFundament.tetN.match_1 motive (OfNat.ofNat 0) h_1 h_2 h_3 h_4) (h_1 Unit.unit) :=
+  _
+
+theorem _private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_2.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.BasicsFundament.tetN.match_1 motive (OfNat.ofNat 1) h_1 h_2 h_3 h_4) (h_2 Unit.unit) :=
+  _
+
+theorem _private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_3.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.BasicsFundament.tetN.match_1 motive (OfNat.ofNat 2) h_1 h_2 h_3 h_4) (h_3 Unit.unit) :=
+  _
+
+theorem _private.BasicsFundament.0.SSZ.BasicsFundament.tetN.match_1.eq_4.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1) (h_1 : Unit → motive (OfNat.ofNat 0)) (h_2 : Unit → motive (OfNat.ofNat 1))
+  (h_3 : Unit → motive (OfNat.ofNat 2)) (h_4 : Unit → motive (OfNat.ofNat 3)) :
+  Eq (SSZ.BasicsFundament.tetN.match_1 motive (OfNat.ofNat 3) h_1 h_2 h_3 h_4) (h_4 Unit.unit) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

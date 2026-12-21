@@ -1,0 +1,71 @@
+theorem SSZPaper.Korrektur.Analytic.UpperTruncatedMorreyCubeBound._proof_1 :
+  Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.UpperTruncatedMorreyCubeBound._proof_2 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)
+    SSZPaper.Korrektur.Analytic.Space :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.arbitrary_budget_upper_lapse (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (Q C E0 : Real) (hC : LT.lt (OfNat.ofNat 0) C) (hE0 : LE.le (OfNat.ofNat 0) E0)
+  (hM : SSZPaper.Korrektur.Analytic.UpperTruncatedMorreyCubeBound p Q C)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hE : LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E0) :
+  Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    LT.lt (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+      (HPow.hPow (HAdd.hAdd (OfNat.ofNat 2) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) C) E0)) (OfNat.ofNat 2)))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.general_budget_lower_lapse (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (Q C E0 : Real) (hC : LT.lt (OfNat.ofNat 0) C) (hE0 : LE.le (OfNat.ofNat 0) E0)
+  (hsmall : LT.lt (HMul.hMul C E0) (OfNat.ofNat 1)) (hM : SSZPaper.Korrektur.Analytic.MorreyCubeBound p Q C)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hE : LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E0) :
+  Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    LE.le (HDiv.hDiv (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (HMul.hMul C E0)) (OfNat.ofNat 2)) (OfNat.ofNat 9))
+      (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x)))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZPaper.Korrektur.binding_below_energy_threshold (m Q C e : Real) (hm : LT.lt (OfNat.ofNat 0) m)
+  (hC : LT.lt (OfNat.ofNat 0) C) (hQ : LE.le Q (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul m C)))
+  (hb : LT.lt e (HMul.hMul m Q)) :
+  LT.lt e (HDiv.hDiv (OfNat.ofNat 1) C) :=
+  _
+
+theorem SSZPaper.Korrektur.explicit_clipping_radius (x : Real) (hx : LE.le (OfNat.ofNat 0) x) :
+  And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)))
+    (LT.lt (HMul.hMul (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)) (OfNat.ofNat 1)) x)
+      (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)) (OfNat.ofNat 3))) :=
+  _
+
+theorem SSZPaper.Korrektur.lower_lapse_general_budget (y x : Real) (hx : LE.le (OfNat.ofNat 0) x)
+  (hx1 : LT.lt x (OfNat.ofNat 1))
+  (h :
+    LE.le
+      (HPow.hPow (Max.max (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 1) (Real.exp (HDiv.hDiv y (OfNat.ofNat 2)))))
+        (OfNat.ofNat 3)) x) :
+  LE.le (HDiv.hDiv (HPow.hPow (HSub.hSub (OfNat.ofNat 1) x) (OfNat.ofNat 2)) (OfNat.ofNat 9)) (Real.exp y) :=
+  _
+
+theorem SSZPaper.Korrektur.upper_lapse_from_truncation (y R x : Real) (hR : LT.lt (OfNat.ofNat 0) R)
+  (hx : LE.le (OfNat.ofNat 0) x)
+  (h :
+    LE.le
+      (HPow.hPow
+        (Min.min R (Max.max (OfNat.ofNat 0) (HSub.hSub (Real.exp (HDiv.hDiv y (OfNat.ofNat 2))) (OfNat.ofNat 1))))
+        (OfNat.ofNat 3)) (HMul.hMul (HAdd.hAdd R (OfNat.ofNat 1)) x))
+  (hstrict : LT.lt (HMul.hMul (HAdd.hAdd R (OfNat.ofNat 1)) x) (HPow.hPow R (OfNat.ofNat 3))) :
+  LT.lt (Real.exp y) (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) R) (OfNat.ofNat 2)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

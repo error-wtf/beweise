@@ -1,0 +1,25 @@
+theorem SSZMultiFieldSpectral.generalized_mode_bounds.{u_1} :
+  forall {ι : Type u_1} [inst._@.SSZMultiFieldSpectral.3467902769._hygCtx._hyg.3 : Fintype ι]
+    (T S : Matrix ι ι Real) (x : ι → Real) (t : Real),
+  LT.lt (OfNat.ofNat 0) (dotProduct x (Matrix.mulVec S x)) → LE.le (dotProduct x (Matrix.mulVec S x))
+      (dotProduct x (Matrix.mulVec T x)) →
+  Eq (Matrix.mulVec S x) (HSMul.hSMul t (Matrix.mulVec T x)) → And
+    (Eq t (HDiv.hDiv (dotProduct x (Matrix.mulVec S x)) (dotProduct x (Matrix.mulVec T x))))
+    (And (LT.lt (OfNat.ofNat 0) t) (LE.le t (OfNat.ofNat 1))) :=
+  _
+
+theorem SSZMultiFieldSpectral.generalized_rayleigh_quotient.{u_1} :
+  forall {ι : Type u_1} [inst._@.SSZMultiFieldSpectral.971811891._hygCtx._hyg.3 : Fintype ι] (T S : Matrix ι ι Real)
+    (x : ι → Real),
+  LT.lt (OfNat.ofNat 0) (dotProduct x (Matrix.mulVec S x)) → LE.le (dotProduct x (Matrix.mulVec S x))
+      (dotProduct x (Matrix.mulVec T x)) →
+  And (LT.lt (OfNat.ofNat 0) (HDiv.hDiv (dotProduct x (Matrix.mulVec S x)) (dotProduct x (Matrix.mulVec T x))))
+    (LE.le (HDiv.hDiv (dotProduct x (Matrix.mulVec S x)) (dotProduct x (Matrix.mulVec T x))) (OfNat.ofNat 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

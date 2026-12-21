@@ -1,0 +1,38 @@
+theorem ZFactor._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 2) (OfNat.ofNat 1)) := _
+
+theorem ZFactor._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem ZFactor_pos_of_pos (F : Real) (hF : LT.lt (OfNat.ofNat 0) F) : LT.lt (OfNat.ofNat 0) (ZFactor F) := _
+
+theorem Z_mutante_differenz (F : Real) (hF : Ne F (OfNat.ofNat 0)) :
+  Eq
+    (HSub.hSub (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) F) (HDiv.hDiv (OfNat.ofNat 3) (HPow.hPow F (OfNat.ofNat 2))))
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) F)
+        (HDiv.hDiv (OfNat.ofNat 3) (HMul.hMul (OfNat.ofNat 2) (HPow.hPow F (OfNat.ofNat 2))))))
+    (HDiv.hDiv (OfNat.ofNat 3) (HMul.hMul (OfNat.ofNat 2) (HPow.hPow F (OfNat.ofNat 2)))) :=
+  _
+
+theorem Z_mutante_nicht_gleich (F : Real) (hF : Ne F (OfNat.ofNat 0)) :
+  Ne (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) F) (HDiv.hDiv (OfNat.ofNat 3) (HPow.hPow F (OfNat.ofNat 2))))
+    (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) F)
+      (HDiv.hDiv (OfNat.ofNat 3) (HMul.hMul (OfNat.ofNat 2) (HPow.hPow F (OfNat.ofNat 2))))) :=
+  _
+
+theorem alte_formel_falsch_konstantF (R Rt F : Real) (hF : LT.lt (OfNat.ofNat 0) F) (hF1 : Ne F (OfNat.ofNat 1))
+  (hR : Ne R (OfNat.ofNat 0)) (hAlt : Eq R (HDiv.hDiv Rt F)) (hWahr : Eq Rt (HDiv.hDiv R F)) :
+  False :=
+  _
+
+theorem kinetikkoeffizient_bedingt (F : Real) (hF : Ne F (OfNat.ofNat 0)) :
+  Eq
+    (HSub.hSub (HDiv.hDiv (Neg.neg (OfNat.ofNat 3)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow F (OfNat.ofNat 2))))
+      (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) F)))
+    (HMul.hMul (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (ZFactor F)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

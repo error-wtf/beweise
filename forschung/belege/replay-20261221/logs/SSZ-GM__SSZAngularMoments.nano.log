@@ -1,0 +1,117 @@
+theorem SSZPaper.Angular.closed_system_stress_cancellation (rho p wall : Real) (h : Eq wall (Neg.neg p)) :
+  Eq (HAdd.hAdd (HAdd.hAdd rho p) wall) rho :=
+  _
+
+theorem SSZPaper.Angular.equal_weight_from_row_norm (w : Real) (h : Eq (HMul.hMul (OfNat.ofNat 4) w) (OfNat.ofNat 1)) :
+  Eq w (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) :=
+  _
+
+theorem SSZPaper.Angular.fourth_axis :
+  Eq
+    (HDiv.hDiv (SSZPaper.Angular.rawMoment (OfNat.ofNat 4) (OfNat.ofNat 1) (OfNat.ofNat 0) (OfNat.ofNat 0))
+      (OfNat.ofNat 9)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 9)) :=
+  _
+
+theorem SSZPaper.Angular.fourth_vertex (t : Real)
+  (h : Eq (HMul.hMul (OfNat.ofNat 3) (HPow.hPow t (OfNat.ofNat 2))) (OfNat.ofNat 1)) :
+  Eq (HDiv.hDiv (SSZPaper.Angular.rawMoment (OfNat.ofNat 4) t t t) (OfNat.ofNat 9))
+    (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 27)) :=
+  _
+
+theorem SSZPaper.Angular.interception_fourth_average (M2 M4 : Real)
+  (h : Eq M2 (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) :
+  Eq (HDiv.hDiv (HSub.hSub (HAdd.hAdd (OfNat.ofNat 3) (HMul.hMul (OfNat.ofNat 6) M2)) M4) (OfNat.ofNat 8))
+    (HDiv.hDiv (HSub.hSub (OfNat.ofNat 5) M4) (OfNat.ofNat 8)) :=
+  _
+
+theorem SSZPaper.Angular.interception_quadratic (b mu t : Real)
+  (h :
+    Eq
+      (HSub.hSub
+        (HSub.hSub (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HPow.hPow b (OfNat.ofNat 2))) (HPow.hPow t (OfNat.ofNat 2)))
+          (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) mu) t)) (OfNat.ofNat 1)) (OfNat.ofNat 0)) :
+  Eq (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HPow.hPow b (OfNat.ofNat 2))) (HPow.hPow t (OfNat.ofNat 2)))
+    (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) mu) t)) :=
+  _
+
+theorem SSZPaper.Angular.interception_second_average (M2 : Real)
+  (h : Eq M2 (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) :
+  Eq (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) M2) (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZPaper.Angular.projection_series_fourth_difference :
+  Eq (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 9)))
+    (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 45)) :=
+  _
+
+theorem SSZPaper.Angular.radiation_boost (rho p gamma beta : Real) (h : Eq p (HDiv.hDiv rho (OfNat.ofNat 3))) :
+  Eq (HMul.hMul (HMul.hMul (HPow.hPow gamma (OfNat.ofNat 2)) beta) (HAdd.hAdd rho p))
+    (HMul.hMul
+      (HMul.hMul (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)) (HPow.hPow gamma (OfNat.ofNat 2))) beta) rho) :=
+  _
+
+theorem SSZPaper.Angular.radiation_enthalpy (rho p : Real) (h : Eq p (HDiv.hDiv rho (OfNat.ofNat 3))) :
+  Eq (HAdd.hAdd rho p) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) rho) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZPaper.Angular.rawMoment._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZPaper.Angular.rawMoment.eq_1 (k : Nat) (x y z : Real) :
+  Eq (SSZPaper.Angular.rawMoment k x y z)
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow (HAdd.hAdd (HAdd.hAdd x y) z) k) (HPow.hPow (HSub.hSub (HSub.hSub x y) z) k))
+          (HPow.hPow (HSub.hSub (HAdd.hAdd (Neg.neg x) y) z) k)) (HPow.hPow (HAdd.hAdd (HSub.hSub (Neg.neg x) y) z) k))
+      (OfNat.ofNat 4)) :=
+  _
+
+theorem SSZPaper.Angular.raw_moment_four (x y z : Real) :
+  Eq (SSZPaper.Angular.rawMoment (OfNat.ofNat 4) x y z)
+    (HSub.hSub
+      (HMul.hMul (OfNat.ofNat 3)
+        (HPow.hPow
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+            (HPow.hPow z (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 4)) (HPow.hPow y (OfNat.ofNat 4)))
+          (HPow.hPow z (OfNat.ofNat 4))))) :=
+  _
+
+theorem SSZPaper.Angular.raw_moment_four_lower (x y z : Real)
+  (h :
+    Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2)))
+      (OfNat.ofNat 1)) :
+  LE.le (OfNat.ofNat 1) (SSZPaper.Angular.rawMoment (OfNat.ofNat 4) x y z) :=
+  _
+
+theorem SSZPaper.Angular.raw_moment_four_upper (x y z : Real)
+  (h :
+    Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2)))
+      (OfNat.ofNat 1)) :
+  LE.le (SSZPaper.Angular.rawMoment (OfNat.ofNat 4) x y z) (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 3)) :=
+  _
+
+theorem SSZPaper.Angular.raw_moment_one (x y z : Real) :
+  Eq (SSZPaper.Angular.rawMoment (OfNat.ofNat 1) x y z) (OfNat.ofNat 0) :=
+  _
+
+theorem SSZPaper.Angular.raw_moment_three (x y z : Real) :
+  Eq (SSZPaper.Angular.rawMoment (OfNat.ofNat 3) x y z) (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) x) y) z) :=
+  _
+
+theorem SSZPaper.Angular.raw_moment_two (x y z : Real) :
+  Eq (SSZPaper.Angular.rawMoment (OfNat.ofNat 2) x y z)
+    (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZPaper.Angular.tetra_angle_from_row_orthogonality (d : Real)
+  (h : Eq (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) d)) (OfNat.ofNat 0)) :
+  Eq d (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 3)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

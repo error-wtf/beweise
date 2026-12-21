@@ -1,0 +1,157 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.coeff.eq_1",
+  "type": "∀ (k : ℕ) (τ : ℝ),\n  RHResearch.FourierLaguerreEnergy.coeff k τ =\n    RHResearch.FourierLaguerreEnergy.radian (RHResearch.FourierLaguerreEnergy.signal k) τ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.coeffIntegral",
+  "type": "∀ (k : ℕ) (τ : ℝ),\n  RHResearch.FourierLaguerreEnergy.coeff k τ =\n    ∫ (t : ℝ) in Set.Ici 0,\n      Complex.exp (↑(-τ * t) * Complex.I) *\n        (RHResearch.smoothedP (Real.exp t) *\n          ↑(Real.exp (-(3 / 2) * t) * RHResearch.FourierLaguerreEnergy.laguerreMinusOne k (2 * t)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.coeffPlancherel",
+  "type": "∀ (k : ℕ),\n  MeasureTheory.Integrable (RHResearch.FourierLaguerreEnergy.signal k) MeasureTheory.volume →\n    MeasureTheory.MemLp (RHResearch.FourierLaguerreEnergy.signal k) 2 MeasureTheory.volume →\n      ∫ (τ : ℝ), ‖RHResearch.FourierLaguerreEnergy.coeff k τ‖ ^ 2 =\n        2 * Real.pi * ∫ (t : ℝ), ‖RHResearch.FourierLaguerreEnergy.signal k t‖ ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.fourier_ae",
+  "type": "∀ (f : ℝ → ℂ),\n  MeasureTheory.Integrable f MeasureTheory.volume →\n    ∀ (h2 : MeasureTheory.MemLp f 2 MeasureTheory.volume),\n      FourierTransform.fourier f =ᵐ[MeasureTheory.volume] ↑↑(FourierTransform.fourier (MeasureTheory.MemLp.toLp f h2))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radianPlancherel",
+  "type": "∀ (f : ℝ → ℂ),\n  MeasureTheory.Integrable f MeasureTheory.volume →\n    MeasureTheory.MemLp f 2 MeasureTheory.volume →\n      ∫ (τ : ℝ), ‖RHResearch.FourierLaguerreEnergy.radian f τ‖ ^ 2 = 2 * Real.pi * ∫ (t : ℝ), ‖f t‖ ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral",
+  "type": "∀ (f : ℝ → ℂ) (τ : ℝ),\n  RHResearch.FourierLaguerreEnergy.radian f τ = ∫ (t : ℝ), Complex.exp (↑(-τ * t) * Complex.I) * f t"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_1",
+  "type": "(Real.pi = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.radian_integral._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.signal._proof_1",
+  "type": "(2 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RHResearch.FourierLaguerreEnergy.signal.eq_1",
+  "type": "∀ (k : ℕ),\n  RHResearch.FourierLaguerreEnergy.signal k =\n    (Set.Ici 0).indicator fun t =>\n      RHResearch.smoothedP (Real.exp t) *\n        ↑(Real.exp (-(3 / 2) * t) * RHResearch.FourierLaguerreEnergy.laguerreMinusOne k (2 * t))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.FourierLaguerreEnergy.0.RHResearch.FourierLaguerreEnergy.energy_Lp",
+  "type": "∀ (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)), ∫ (x : ℝ), ‖↑↑f x‖ ^ 2 = ‖f‖ ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.FourierLaguerreEnergy.0.RHResearch.FourierLaguerreEnergy.fourier_pair",
+  "type": "∀ (f : ℝ → ℂ),\n  MeasureTheory.Integrable f MeasureTheory.volume →\n    ∀ (g : SchwartzMap ℝ ℂ),\n      ∫ (x : ℝ), g x * FourierTransform.fourier f x = ∫ (x : ℝ), (FourierTransform.fourier g) x * f x"
+ }
+]

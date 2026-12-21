@@ -1,0 +1,11 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.select_annuli",
+  "type": "∀ (a : ℕ → SSZPaper.Korrektur.Analytic.Space) (g : ℕ → SSZPaper.Korrektur.Analytic.Space → ℝ) {B : ℝ},\n  (∀ (n : ℕ), MeasureTheory.Integrable (g n) MeasureTheory.volume) →\n    (∀ (n : ℕ) (x : SSZPaper.Korrektur.Analytic.Space), 0 ≤ g n x) →\n      (∀ (n : ℕ), ∫ (x : SSZPaper.Korrektur.Analytic.Space), g n x ≤ B) →\n        ∀ (R : ℕ → ℝ),\n          (∀ (n : ℕ), 0 < R n) →\n            Filter.Tendsto R Filter.atTop Filter.atTop →\n              ∃ r,\n                Filter.Tendsto r Filter.atTop Filter.atTop ∧\n                  (∀ (n : ℕ), R n ≤ r n ∧ 2 * r n ≤ 2 ^ (n + 1) * R n) ∧\n                    Filter.Tendsto\n                      (fun n => ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.annulus (a n) (r n), g n x)\n                      Filter.atTop (nhds 0)"
+ }
+]

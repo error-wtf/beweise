@@ -1,10 +1,10 @@
 {
- "stand_vom": "2026-12-15T05:04:24Z",
- "replay": "belege/replay-20261211",
+ "stand_vom": "2026-12-21T10:58:12Z",
+ "replay": "belege/replay-20261221",
  "zahlen": {
   "ziele": 9,
   "formal_geschlossen": 0,
-  "m1_bewiesen": 4
+  "m1_bewiesen": 8
  },
  "ziele": [
   {
@@ -26,7 +26,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
-   "korrekturfassung_m1": null,
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1FlatThreshold",
+    "satz": "SSZ.M1.flat_threshold_target",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.FlatThresholdTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FlatThreshold.lean",
+    "quelle_sha256": "3a6e5818114de3585c43ebff59b1bed13739052d48234c7c975fb8c98ea4f5b3",
+    "nanoda": 42,
+    "theoreme": 42
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 143,
    "zieltyp_quelltext": "def FlatThresholdTarget (p : Parameters) : Prop :=\n  ∃ Qc > 0, ∃ e : ℝ → ℝ,\n    (∀ Q > 0, SSZPaper.InfimumWitness (flatFunctional p Q) (e Q)) ∧\n    (∀ Q, 0 < Q → Q ≤ Qc → e Q=p.m*Q) ∧\n    (∀ Q, Qc < Q → e Q<p.m*Q) ∧\n    (∀ Q, 0 < Q → Q < Qc →\n      ¬ ∃ f, SSZPaper.GlobalMinimum (flatFunctional p Q) f) ∧\n    (∀ Q, Qc ≤ Q → ∃ f, SSZPaper.GlobalMinimum (flatFunctional p Q) f)",
@@ -104,7 +120,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
-   "korrekturfassung_m1": null,
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1CapClosure",
+    "satz": "SSZ.M1.capped_gravity_existence_target",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.CappedGravityExistenceTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapClosure.lean",
+    "quelle_sha256": "b4104a7b8a7b96c2e131cf1c55f9dc5eb501ea0cc6b912ef63edc1c169e661e7",
+    "nanoda": 23,
+    "theoreme": 23
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 157,
    "zieltyp_quelltext": "def CappedGravityExistenceTarget (p : Parameters) : Prop :=\n  ∀ cap > 0, ∀ Q > 0, ∃ e : ℝ,\n    SSZPaper.InfimumWitness (capFunctional p cap Q) e ∧\n    mstar p*Real.exp (-cap)*Q ≤ e ∧ e < p.m*Q ∧\n    ∃ u, SSZPaper.GlobalMinimum (capFunctional p cap Q) u",
@@ -135,7 +167,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
-   "korrekturfassung_m1": null,
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1FlatClosure",
+    "satz": "SSZ.M1.flat_compactness_target",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.FlatCompactnessTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FlatClosure.lean",
+    "quelle_sha256": "3bd4207f8df7788cf4171cfa62b8d5c2b5924fa392d99b52333fd6e8738947ed",
+    "nanoda": 27,
+    "theoreme": 27
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 197,
    "zieltyp_quelltext": "def FlatCompactnessTarget (p : Parameters) : Prop :=\n  ∀ Q > 0, ∀ e < p.m*Q, ∀ seq : ℕ → FlatDomain p,\n    MinimizingSequence (flatFunctional p Q) e seq →\n    ∃ (f : FlatDomain p) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (flatFunctional p Q) f ∧\n      Filter.Tendsto\n        (fun n => matterDistanceSq (seq (index n)).1 f.1 (shift n))\n        Filter.atTop (nhds 0)",
@@ -166,7 +214,23 @@
    "abdeckung": "NOT_FORMALIZED",
    "status_physik": "UNTESTED",
    "bemerkung": "",
-   "korrekturfassung_m1": null,
+   "korrekturfassung_m1": {
+    "modul": "korrektur.M1CapClosure",
+    "satz": "SSZ.M1.cap_compactness_target",
+    "status": "BEWIESEN",
+    "zieltyp_wortgleich": true,
+    "modul_status": "STRENG_NANODA",
+    "typ": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.CapCompactnessTarget p",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "datei": "forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapClosure.lean",
+    "quelle_sha256": "b4104a7b8a7b96c2e131cf1c55f9dc5eb501ea0cc6b912ef63edc1c169e661e7",
+    "nanoda": 23,
+    "theoreme": 23
+   },
    "datei": "forschung/ssz/gesamtmanuskript/SSZAnalyticTargets.lean",
    "zeile": 206,
    "zieltyp_quelltext": "def CapCompactnessTarget (p : Parameters) : Prop :=\n  ∀ cap > 0, ∀ Q > 0, ∀ e : ℝ, ∀ seq : ℕ → CapDomain p cap,\n    MinimizingSequence (capFunctional p cap Q) e seq →\n    ∃ (u : CapDomain p cap) (index : ℕ → ℕ) (shift : ℕ → Space),\n      StrictMono index ∧ SSZPaper.GlobalMinimum (capFunctional p cap Q) u ∧\n      Filter.Tendsto (fun n =>\n        matterDistanceSq (seq (index n)).1.1 u.1.1 (shift n) +\n        fieldDistanceSq (seq (index n)).1.2 u.1.2 (shift n))\n        Filter.atTop (nhds 0)",

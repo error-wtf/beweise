@@ -1,0 +1,401 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.D069_C002",
+  "type": "(∀ (j : Fin 4), Teil.D069_V18.f j = Real.cos (↑↑j * Real.pi / 2)) ∧\n  (∀ (j : Fin 4), Teil.D069_V18.g j = Real.sin (↑↑j * Real.pi / 2)) ∧\n    (∀ (j : Fin 4), Teil.D069_V18.h j = (-1) ^ ↑j) ∧\n      Teil.D069_V18.f = ![1, 0, -1, 0] ∧ Teil.D069_V18.g = ![0, 1, 0, -1] ∧ Teil.D069_V18.h = ![1, -1, 1, -1]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.D069_C003",
+  "type": "∀ (j : Fin 4),\n  Teil.D069_V18.h j = Teil.D069_V18.f j ^ 2 - Teil.D069_V18.g j ^ 2 ∧\n    Teil.D069_V18.f j * Teil.D069_V18.g j = 0 ∧ Teil.D069_V18.f j ^ 2 + Teil.D069_V18.g j ^ 2 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.D069_C004",
+  "type": "∀ (x y : Fin 4 → ℝ), Teil.D069_V18.skalar x y = (x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.D069_C005",
+  "type": "Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.f = 0 ∧\n  Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.g = 0 ∧\n    Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.h = 0 ∧\n      Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.g = 0 ∧\n        Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.h = 0 ∧\n          Teil.D069_V18.skalar Teil.D069_V18.g Teil.D069_V18.h = 0 ∧\n            Teil.D069_V18.skalar Teil.D069_V18.eins Teil.D069_V18.eins = 1 ∧\n              Teil.D069_V18.skalar Teil.D069_V18.f Teil.D069_V18.f = 1 / 2 ∧\n                Teil.D069_V18.skalar Teil.D069_V18.g Teil.D069_V18.g = 1 / 2 ∧\n                  Teil.D069_V18.skalar Teil.D069_V18.h Teil.D069_V18.h = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.D069_C006",
+  "type": "LinearIndependent ℝ Teil.D069_V18.basisFamilie ∧ Submodule.span ℝ (Set.range Teil.D069_V18.basisFamilie) = ⊤"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.D069_C009",
+  "type": "∀ (y : Fin 4 → ℝ),\n  (y = fun j =>\n      Teil.D069_V18.mVon y + Teil.D069_V18.aVon y * Teil.D069_V18.f j + Teil.D069_V18.bVon y * Teil.D069_V18.g j +\n        Teil.D069_V18.cVon y * Teil.D069_V18.h j) ∧\n    ∀ (m a b c : ℝ),\n      (y = fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) →\n        m = Teil.D069_V18.mVon y ∧ a = Teil.D069_V18.aVon y ∧ b = Teil.D069_V18.bVon y ∧ c = Teil.D069_V18.cVon y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.D069_C010",
+  "type": "∀ (y : Fin 4 → ℝ), Teil.D069_V18.cVon y = 0 ↔ ∃ m a b, y = fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.aVon.eq_1",
+  "type": "∀ (y : Fin 4 → ℝ), Teil.D069_V18.aVon y = (y 0 - y 2) / 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.aVonSchar",
+  "type": "∀ (m a b c : ℝ),\n  (Teil.D069_V18.aVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = a"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.aVon_add",
+  "type": "∀ (x y : Fin 4 → ℝ), Teil.D069_V18.aVon (x + y) = Teil.D069_V18.aVon x + Teil.D069_V18.aVon y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.aVon_smul",
+  "type": "∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.aVon (s • x) = s * Teil.D069_V18.aVon x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.bVon.eq_1",
+  "type": "∀ (y : Fin 4 → ℝ), Teil.D069_V18.bVon y = (y 1 - y 3) / 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.bVonSchar",
+  "type": "∀ (m a b c : ℝ),\n  (Teil.D069_V18.bVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = b"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.bVon_add",
+  "type": "∀ (x y : Fin 4 → ℝ), Teil.D069_V18.bVon (x + y) = Teil.D069_V18.bVon x + Teil.D069_V18.bVon y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.bVon_smul",
+  "type": "∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.bVon (s • x) = s * Teil.D069_V18.bVon x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.basisFamilie.eq_1",
+  "type": "Teil.D069_V18.basisFamilie = ![Teil.D069_V18.eins, Teil.D069_V18.f, Teil.D069_V18.g, Teil.D069_V18.h]"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.cVon.eq_1",
+  "type": "∀ (y : Fin 4 → ℝ), Teil.D069_V18.cVon y = (y 0 - y 1 + y 2 - y 3) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.cVonSchar",
+  "type": "∀ (m a b c : ℝ),\n  (Teil.D069_V18.cVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.cVon_add",
+  "type": "∀ (x y : Fin 4 → ℝ), Teil.D069_V18.cVon (x + y) = Teil.D069_V18.cVon x + Teil.D069_V18.cVon y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.cVon_smul",
+  "type": "∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.cVon (s • x) = s * Teil.D069_V18.cVon x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.eins.eq_1",
+  "type": "∀ (x : Fin 4), Teil.D069_V18.eins x = 1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D069_V18.f._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.f.eq_1",
+  "type": "∀ (j : Fin 4), Teil.D069_V18.f j = Real.cos (↑↑j * Real.pi / 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.f_wert_0",
+  "type": "Teil.D069_V18.f 0 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.f_wert_1",
+  "type": "Teil.D069_V18.f 1 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.f_wert_2",
+  "type": "Teil.D069_V18.f 2 = -1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.f_wert_3",
+  "type": "Teil.D069_V18.f 3 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.g.eq_1",
+  "type": "∀ (j : Fin 4), Teil.D069_V18.g j = Real.sin (↑↑j * Real.pi / 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.g_wert_0",
+  "type": "Teil.D069_V18.g 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.g_wert_1",
+  "type": "Teil.D069_V18.g 1 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.g_wert_2",
+  "type": "Teil.D069_V18.g 2 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.g_wert_3",
+  "type": "Teil.D069_V18.g 3 = -1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.h.eq_1",
+  "type": "∀ (j : Fin 4), Teil.D069_V18.h j = (-1) ^ ↑j"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.h_wert_0",
+  "type": "Teil.D069_V18.h 0 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.h_wert_1",
+  "type": "Teil.D069_V18.h 1 = -1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.h_wert_2",
+  "type": "Teil.D069_V18.h 2 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.h_wert_3",
+  "type": "Teil.D069_V18.h 3 = -1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D069_V18.mVon._proof_1",
+  "type": "NeZero (3 + 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.mVon.eq_1",
+  "type": "∀ (y : Fin 4 → ℝ), Teil.D069_V18.mVon y = (y 0 + y 1 + y 2 + y 3) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.mVonSchar",
+  "type": "∀ (m a b c : ℝ),\n  (Teil.D069_V18.mVon fun j => m + a * Teil.D069_V18.f j + b * Teil.D069_V18.g j + c * Teil.D069_V18.h j) = m"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.mVon_add",
+  "type": "∀ (x y : Fin 4 → ℝ), Teil.D069_V18.mVon (x + y) = Teil.D069_V18.mVon x + Teil.D069_V18.mVon y"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.mVon_smul",
+  "type": "∀ (s : ℝ) (x : Fin 4 → ℝ), Teil.D069_V18.mVon (s • x) = s * Teil.D069_V18.mVon x"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "Teil.D069_V18.skalar._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.skalar.eq_1",
+  "type": "∀ (x y : Fin 4 → ℝ), Teil.D069_V18.skalar x y = (∑ j, x j * y j) / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "Teil.D069_V18.zerlegungLabel",
+  "type": "∀ (y : Fin 4 → ℝ) (j : Fin 4),\n  y j =\n    Teil.D069_V18.mVon y + Teil.D069_V18.aVon y * Teil.D069_V18.f j + Teil.D069_V18.bVon y * Teil.D069_V18.g j +\n      Teil.D069_V18.cVon y * Teil.D069_V18.h j"
+ }
+]

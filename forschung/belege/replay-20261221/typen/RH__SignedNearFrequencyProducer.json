@@ -1,0 +1,193 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.AdmissibleLogKernel.fourier_inv",
+  "type": "∀ {K k khat : ℝ → ℂ},\n  RH.SignedNearFrequencyProducer.AdmissibleLogKernel K k khat →\n    ∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.AdmissibleLogKernel.integrable_khat",
+  "type": "∀ {K k khat : ℝ → ℂ},\n  RH.SignedNearFrequencyProducer.AdmissibleLogKernel K k khat → MeasureTheory.Integrable khat MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.AdmissibleLogKernel.kernel_eq",
+  "type": "∀ {K k khat : ℝ → ℂ}, RH.SignedNearFrequencyProducer.AdmissibleLogKernel K k khat → ∀ y > 0, K y = ↑√y * k (Real.log y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.B_signed.eq_1",
+  "type": "∀ (H : ℕ) (X : ℝ) (K : ℝ → ℂ),\n  RH.SignedNearFrequencyProducer.B_signed H X K = -RH.SignedNearFrequencyProducer.S_signed H X K"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.I_fourier._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.M_poly_sq_ne_normSq_counterexample",
+  "type": "have t := Real.pi / (2 * Real.log 2);\n(RH.TorusMoebiusMellin.M_poly 2 t ^ 2).re = 1 / 2 ∧ ‖RH.TorusMoebiusMellin.M_poly 2 t‖ ^ 2 = 3 / 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.S_signed_eq_c_H_sum",
+  "type": "∀ (H : ℕ) (X : ℝ) (K : ℝ → ℂ),\n  RH.SignedNearFrequencyProducer.S_signed H X K =\n    ∑ n ∈ Finset.Icc 1 (H ^ 2), ↑(RH.SignedNearFrequencyProducer.c_H H n) / ↑n * K (↑n / X)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_eq_zero_of_gt_sq",
+  "type": "∀ {H n : ℕ}, H ^ 2 < n → RH.SignedNearFrequencyProducer.c_H H n = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_eq_zero_of_gt_sq._proof_1_1",
+  "type": "∀ {H n : ℕ}, H ^ 2 < n → ∀ (a b : ℕ), a * b ≤ H ^ 2 → a * b = n → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_one",
+  "type": "∀ {H : ℕ}, 1 ≤ H → RH.SignedNearFrequencyProducer.c_H H 1 = 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_prime_gt",
+  "type": "∀ {H p : ℕ}, Nat.Prime p → H < p → RH.SignedNearFrequencyProducer.c_H H p = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_prime_gt._proof_1_1",
+  "type": "∀ {H p : ℕ}, H < p → ∀ b ≤ H, 1 ∣ p → b = p → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_prime_gt._proof_1_2",
+  "type": "∀ {H : ℕ} (a b : ℕ), a ≤ H → H < a → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_prime_le",
+  "type": "∀ {H p : ℕ}, Nat.Prime p → p ≤ H → RH.SignedNearFrequencyProducer.c_H H p = -2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_zero",
+  "type": "∀ (H : ℕ), RH.SignedNearFrequencyProducer.c_H H 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_zero._proof_1_1",
+  "type": "∀ (a b : ℕ), 1 ≤ a → a = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.c_H_zero._proof_1_2",
+  "type": "∀ (a b : ℕ), 1 ≤ b → b = 0 → False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.directed_integrand_single_frequencies",
+  "type": "∀ (H : ℕ) {X : ℝ},\n  0 < X →\n    ∀ (t : ℝ),\n      Complex.exp (-Complex.I * ↑t * ↑(Real.log X)) * RH.TorusMoebiusMellin.M_poly H t ^ 2 =\n        ∑ a ∈ Finset.Icc 1 H,\n          ∑ b ∈ Finset.Icc 1 H,\n            ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius b) / ↑√↑(a * b) *\n              Complex.exp (Complex.I * ↑t * ↑(Real.log (↑a * ↑b / X)))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.neg_B_eq_S_eq_I",
+  "type": "∀ (H : ℕ) {X : ℝ},\n  0 < X →\n    ∀ (k khat : ℝ → ℂ),\n      MeasureTheory.Integrable khat MeasureTheory.volume →\n        (∀ (v : ℝ), k v = 1 / (2 * ↑Real.pi) * ∫ (t : ℝ), khat t * Complex.exp (Complex.I * ↑t * ↑v)) →\n          ((-RH.SignedNearFrequencyProducer.B_signed H X fun y => ↑√y * k (Real.log y)) =\n              RH.SignedNearFrequencyProducer.S_signed H X fun y => ↑√y * k (Real.log y)) ∧\n            (RH.SignedNearFrequencyProducer.S_signed H X fun y => ↑√y * k (Real.log y)) =\n              RH.SignedNearFrequencyProducer.I_fourier H X khat"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.neg_B_signed_eq_S_signed",
+  "type": "∀ (H : ℕ) (X : ℝ) (K : ℝ → ℂ),\n  -RH.SignedNearFrequencyProducer.B_signed H X K = RH.SignedNearFrequencyProducer.S_signed H X K"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.signed_phaseIII_producer_implies_fourier_bound",
+  "type": "∀ {R ε : ℝ} {K k khat : ℝ → ℂ},\n  RH.SignedNearFrequencyProducer.SignedPhaseIIIProducerTarget R ε K k khat →\n    ∃ C > 0,\n      ∀ (H : ℕ) (X : ℝ),\n        1 ≤ X →\n          ↑H ^ 2 ≤ R * X →\n            (-RH.SignedNearFrequencyProducer.B_signed H X K).re ≤ C * X ^ (-(1 / 2) + ε) ∧\n              (RH.SignedNearFrequencyProducer.I_fourier H X khat).re ≤ C * X ^ (-(1 / 2) + ε)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "RH.SignedNearFrequencyProducer.single_freq_resonance_iff",
+  "type": "∀ {a b : ℕ},\n  1 ≤ a → 1 ≤ b → ∀ {X : ℝ}, 0 < X → (Real.log (↑a * ↑b / X) = 0 ↔ ↑a * ↑b = X) ∧ (Real.log (↑a / ↑b) = 0 ↔ a = b)"
+ }
+]

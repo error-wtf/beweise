@@ -1,0 +1,98 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cubicField_weakGradient",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile),\n  SSZ.M1.SafeField y →\n    SSZPaper.Korrektur.Analytic.WeakGradient (fun x => y.y x ^ 3) fun i x => 3 * y.y x ^ 2 * y.grad i x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.smooth_ibp",
+  "type": "∀ {ψ test : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  ContDiff ℝ (↑⊤) ψ →\n    ContDiff ℝ (↑⊤) test →\n      HasCompactSupport test →\n        ∀ (i : Fin 3),\n          ∫ (x : SSZPaper.Korrektur.Analytic.Space), ψ x * (fderiv ℝ test x) (Pi.single i 1) =\n            -∫ (x : SSZPaper.Korrektur.Analytic.Space), (fderiv ℝ ψ x) (Pi.single i 1) * test x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.mollify_smooth_grad_eq",
+  "type": "∀ (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (bump : ContDiffBump 0) (i : Fin 3)\n  (x : SSZPaper.Korrektur.Analytic.Space),\n  (fderiv ℝ\n        (MeasureTheory.convolution (bump.normed MeasureTheory.volume) y.y (ContinuousLinearMap.lsmul ℝ ℝ)\n          MeasureTheory.volume)\n        x)\n      (Pi.single i 1) =\n    SSZ.M1.mollify (bump.normed MeasureTheory.volume) (y.grad i) x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero",
+  "type": "∀ {F : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  ContDiff ℝ (↑⊤) F →\n    HasCompactSupport F → ∀ (i : Fin 3), ∫ (x : SSZPaper.Korrektur.Analytic.Space), (fderiv ℝ F x) (Pi.single i 1) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._abel_1_2",
+  "type": "∀ (i : Fin 3) (n : ℕ) (x : SSZPaper.Korrektur.Analytic.Space),\n  x + (↑n + 1)⁻¹ • Pi.single i 1 - x = (↑n + 1)⁻¹ • Pi.single i 1"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1CubicWeakChainRule.0.SSZ.M1.smooth_compact_integral_partial_eq_zero._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ }
+]

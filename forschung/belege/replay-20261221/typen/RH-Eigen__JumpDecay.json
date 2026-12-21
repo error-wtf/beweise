@@ -1,0 +1,121 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.asFourier",
+  "type": "∀ (b u : ℝ), JumpTransfer.D (↑u + Complex.I * ↑b) = FourierTransform.fourier (JumpDecay.tilt b) (-u / (2 * Real.pi))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_10",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_11",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [],
+  "name": "JumpDecay.asFourier._simp_1_2",
+  "type": "∀ {G : Type u_1} [inst : Semigroup G] (a b c : G), a * (b * c) = a * b * c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_3",
+  "type": "∀ (x y : ℂ), Complex.exp x * Complex.exp y = Complex.exp (x + y)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_4",
+  "type": "(Real.pi = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_6",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_7",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_8",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "JumpDecay.asFourier._simp_1_9",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.limit",
+  "type": "∀ (b : ℝ), Filter.Tendsto (fun u => JumpTransfer.D (↑u + Complex.I * ↑b)) Filter.atTop (nhds 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.noFloor",
+  "type": "∀ (b : ℝ), ¬∃ c, 0 < c ∧ ∀ᶠ (u : ℝ) in Filter.atTop, c ≤ ‖JumpTransfer.D (↑u + Complex.I * ↑b)‖"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.tilt.eq_1",
+  "type": "∀ (b x : ℝ), JumpDecay.tilt b x = Complex.exp (Complex.I * (Complex.I * ↑b) * ↑x) * RiemannXiKernel.kernel x"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "JumpDecay.tilt_L1",
+  "type": "∀ (b : ℝ), MeasureTheory.Integrable (JumpDecay.tilt b) MeasureTheory.volume"
+ }
+]

@@ -1,0 +1,28 @@
+theorem RegularArealCenterNoGo.angular_lower (r a da dda : Real) :
+  LE.le
+    (HMul.hMul (OfNat.ofNat 4)
+      (HPow.hPow (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) a) (HPow.hPow r (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+    (RegularArealCenterNoGo.kretschmann r a da dda) :=
+  _
+
+theorem RegularArealCenterNoGo.canonical_gap_lower :
+  forall {r a da dda : Real},
+  LT.lt (OfNat.ofNat 0) r → LE.le a (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LE.le
+    (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow r (OfNat.ofNat 4))) (RegularArealCenterNoGo.kretschmann r a da dda) :=
+  _
+
+theorem RegularArealCenterNoGo.kretschmann._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem RegularArealCenterNoGo.quadratic_rate :
+  forall {r a da dda C : Real},
+  LT.lt (OfNat.ofNat 0) r → LE.le (OfNat.ofNat 0) C → LE.le (RegularArealCenterNoGo.kretschmann r a da dda)
+      (HMul.hMul (OfNat.ofNat 4) (HPow.hPow C (OfNat.ofNat 2))) →
+  LE.le (abs (HSub.hSub a (OfNat.ofNat 1))) (HMul.hMul C (HPow.hPow r (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

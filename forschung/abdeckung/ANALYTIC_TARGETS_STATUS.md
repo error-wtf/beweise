@@ -1,20 +1,20 @@
 # Status der analytischen Hauptziele
 
-Stand des strikten Replays: 2026-12-15T05:04:24Z, Beleg `belege/replay-20261211`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
+Stand des strikten Replays: 2026-12-21T10:58:12Z, Beleg `belege/replay-20261221`. Erzeugt von `tools/build_verification.py` aus [ANALYTISCHE_ZIELE.json](ANALYTISCHE_ZIELE.json) und den Belegen; Maschinenfassung [ANALYTIC_TARGETS_STATUS.json](ANALYTIC_TARGETS_STATUS.json).
 
-**9 Ziele.** Die Spalten M0 geben den historischen Stand wieder (Gruppe SSZ-GM): dort ist kein Ziel formal geschlossen (0); jedes Tor ist bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen, das Torprotokoll zeigt, dass die Konstante nicht existiert. **In der Korrekturfassung M1 (Testklasse C^∞, Gruppe SSZ-GM-Korrektur) sind 8 von 9 Zielen bewiesen: T02, T06, T07, T08 (im zentralen Nanoda-Replay vom 15.12.2026 `STRENG_NANODA`) sowie T01, T03, T04, T05 (Stand 21.12.2026: lokal unter Lean 4 v4.35.0-rc4 mit `-DwarningAsError=true`, 0 `sorry`, nur Standardaxiome; Replay-Registrierung in `forschung/module.json` folgt nach T09).** T09 (`FinitePlateauTarget`) befindet sich in Arbeit (4 geprüfte Vorbereitungsmodule). Der Zieltyp ist jeweils wortgleich übernommen; M0-Ergebnisse werden nicht auf M1 übertragen.
+**9 Ziele.** Die Spalten M0 geben den historischen Stand wieder (Gruppe SSZ-GM): dort ist kein Ziel formal geschlossen (0); jedes Tor ist bewusst rot und verlangt ein Zertifikat ohne zusätzliche Prämissen, das Torprotokoll zeigt, dass die Konstante nicht existiert. **In der Korrekturfassung M1 (Testklasse C^∞, Gruppe SSZ-GM-Korrektur) sind 8 von 9 Zielen bewiesen: T01, T02, T03, T04, T05, T06, T07, T08.** Der Zieltyp ist wortgleich übernommen, der Satz im Replay STRENG_NANODA. Die übrigen Ziele sind in M1 offen; M0-Ergebnisse werden nicht auf M1 übertragen.
 
 | ID | Ziel | Mathematik (M0) | Abdeckung (M0) | Verifikation (M0) | Zertifikat fehlt (Torprotokoll, M0) | Korrekturfassung M1 | Dossier |
 |---|---|---|---|---|---|---|---|
-| T01 | `FlatThresholdTarget` (143. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:13:8: error` | **BEWIESEN** (lokal, Lean 4 v4.35.0-rc4, 0 `sorry`) – `SSZ.M1.flat_threshold_target` in `korrektur.M1FlatThreshold` ([Doku](../fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_FlatThreshold.md)) | Abschnitte 1, 2, 4, 5, 6, 7 |
+| T01 | `FlatThresholdTarget` (143. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:13:8: error` | **BEWIESEN** – `SSZ.M1.flat_threshold_target` in `korrektur.M1FlatThreshold` (STRENG_NANODA, 42/42 Nanoda) | Abschnitte 1, 2, 4, 5, 6, 7 |
 | T02 | `UnboundedGravityCollapseTarget` (152. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:15:8: error` | **BEWIESEN** – `SSZ.M1.unbounded_gravity_collapse` in `korrektur.M1T02` (STRENG_NANODA, 48/48 Nanoda) | Abschnitte 1, 3 |
-| T03 | `CappedGravityExistenceTarget` (157. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:16:8: error` | **BEWIESEN** (lokal, Lean 4 v4.35.0-rc4, 0 `sorry`) – `SSZ.M1.capped_gravity_existence_target` in `korrektur.M1CapClosure` ([Doku](../fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_CapClosure.md)) | Abschnitte 1, 2, 4, 5, 6 |
-| T04 | `FlatCompactnessTarget` (197. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:14:8: error` | **BEWIESEN** (lokal, Lean 4 v4.35.0-rc4, 0 `sorry`) – `SSZ.M1.flat_compactness_target` in `korrektur.M1FlatClosure` ([Doku](../fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_FlatClosure.md)) | Abschnitte 1, 4, 5, 6 |
-| T05 | `CapCompactnessTarget` (206. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:17:8: error` | **BEWIESEN** (lokal, Lean 4 v4.35.0-rc4, 0 `sorry`) – `SSZ.M1.cap_compactness_target` in `korrektur.M1CapClosure` ([Doku](../fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/M1_CapClosure.md)) | Abschnitte 4, 5, 6 |
+| T03 | `CappedGravityExistenceTarget` (157. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:16:8: error` | **BEWIESEN** – `SSZ.M1.capped_gravity_existence_target` in `korrektur.M1CapClosure` (STRENG_NANODA, 23/23 Nanoda) | Abschnitte 1, 2, 4, 5, 6 |
+| T04 | `FlatCompactnessTarget` (197. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:14:8: error` | **BEWIESEN** – `SSZ.M1.flat_compactness_target` in `korrektur.M1FlatClosure` (STRENG_NANODA, 27/27 Nanoda) | Abschnitte 1, 4, 5, 6 |
+| T05 | `CapCompactnessTarget` (206. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:17:8: error` | **BEWIESEN** – `SSZ.M1.cap_compactness_target` in `korrektur.M1CapClosure` (STRENG_NANODA, 23/23 Nanoda) | Abschnitte 4, 5, 6 |
 | T06 | `QuarticPositiveInfimumTarget` (163. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:18:8: error` | **BEWIESEN** – `SSZ.M1.quartic_positive_infimum` in `korrektur.M1MorreyMixed` (STRENG_NANODA, 160/160 Nanoda) | Abschnitte 1, 8 |
 | T07 | `QuarticSmallChargeTarget` (167. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:19:8: error` | **BEWIESEN** – `SSZ.M1.quartic_small_charge_target` in `korrektur.M1T08Closure` (STRENG_NANODA, 32/32 Nanoda) | Abschnitte 1, 2, 4, 5, 6, 8 |
 | T08 | `QuarticCompactnessTarget` (216. Zeile in `SSZAnalyticTargets.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZExactClosureGate.lean:20:8: error` | **BEWIESEN** – `SSZ.M1.quartic_compactness_target` in `korrektur.M1T08Closure` (STRENG_NANODA, 32/32 Nanoda) | Abschnitte 4, 5, 6, 8 |
-| T09 | `FinitePlateauTarget` (210. Zeile in `SSZQuarticPlateau.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZPlateauGate.lean:17:8: error` | **in Arbeit** (7 lokal geprüfte Module: `M1RadialHardy`, `M1PlateauCore`, `M1PointCapacity`, `M1PlateauRecovery`, `M1PlateauAsymptotic`, `M1BoundedT08`, `M1BoundedMinimizer`; offen: `hQbar` & Extraktion/`BoundedField` für `hsub_min`) | kein Dossier |
+| T09 | `FinitePlateauTarget` (210. Zeile in `SSZQuarticPlateau.lean`) | OPEN | NOT_FORMALIZED | NONE | `SSZPlateauGate.lean:17:8: error` | offen | kein Dossier |
 
 Ohne formalen Zieltyp (laut Formalisierungsregister „zusätzlich offen“): **kritischer Endpunkttyp**, **fundamentale Traversal**, **kovariante Gravitation**.
 
@@ -163,10 +163,34 @@ Inhalt: Es gibt eine Plateauenergie E* > 0 und eine Ladung Q* > E*/m sowie einen
 
 Beleg: Kein Beweisdossier. Die Quelldatei selbst sagt: „Additional target, not a proof or an axiom. Does not replace the original eight analytic targets.“ Tor `SSZ-GM/SSZPlateauGate`, Status `OFFEN_ERWARTET_ROT.
 
+Korrekturfassung M1: `SSZ.M1.flat_threshold_target` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FlatThreshold.lean` (3a6e5818114de358…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:
+
+```lean
+∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.FlatThresholdTarget p
+```
+
 Korrekturfassung M1: `SSZ.M1.unbounded_gravity_collapse` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1T02.lean` (2be5c831342f7ff8…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:
 
 ```lean
 ∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p
+```
+
+Korrekturfassung M1: `SSZ.M1.capped_gravity_existence_target` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapClosure.lean` (b4104a7b8a7b96c2…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:
+
+```lean
+∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.CappedGravityExistenceTarget p
+```
+
+Korrekturfassung M1: `SSZ.M1.flat_compactness_target` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1FlatClosure.lean` (3bd4207f8df7788c…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:
+
+```lean
+∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.FlatCompactnessTarget p
+```
+
+Korrekturfassung M1: `SSZ.M1.cap_compactness_target` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1CapClosure.lean` (b4104a7b8a7b96c2…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:
+
+```lean
+∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.CapCompactnessTarget p
 ```
 
 Korrekturfassung M1: `SSZ.M1.quartic_positive_infimum` in `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/M1MorreyMixed.lean` (867d21d6040d7d17…), Modulstatus `STRENG_NANODA`, Zieltyp wortgleich: True. Axiombasis: propext, Classical.choice, Quot.sound. Typ:

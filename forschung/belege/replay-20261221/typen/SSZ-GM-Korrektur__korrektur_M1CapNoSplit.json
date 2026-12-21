@@ -1,0 +1,89 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cap_minimizing_tight_bounds",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {cap Q e : ℝ},\n  0 < cap →\n    0 < Q →\n      e < p.m * Q →\n        ∀ (seq : ℕ → SSZPaper.Korrektur.Analytic.CapDomain p cap),\n          SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.capFunctional p cap Q) e seq →\n            ∃ φ a u,\n              StrictMono φ ∧\n                (∀ (n : ℕ), u n = SSZ.M1.shiftCap (seq (φ n)) (a n)) ∧\n                  SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.capFunctional p cap Q) e\n                      u ∧\n                    (∃ c > 0,\n                        ∀ (n : ℕ),\n                          c ≤\n                            ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall 0 2,\n                              SSZPaper.Korrektur.Analytic.density (↑(u n)).1 x) ∧\n                      ∀ ε > 0,\n                        ∃ R > 0,\n                          ∀ (n : ℕ),\n                            ∫ (x : SSZPaper.Korrektur.Analytic.Space) in (SSZ.M1.EuBall 0 R)ᶜ,\n                                SSZPaper.Korrektur.Analytic.density (↑(u n)).1 x <\n                              ε"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {cap Q e : ℝ},\n  0 < cap →\n    0 < Q →\n      e < p.m * Q →\n        ∀ (seq : ℕ → SSZPaper.Korrektur.Analytic.CapDomain p cap),\n          SSZPaper.Korrektur.Analytic.MinimizingSequence (SSZPaper.Korrektur.Analytic.capFunctional p cap Q) e seq →\n            ∀ (a : ℕ → SSZPaper.Korrektur.Analytic.Space) (R : ℕ → ℝ) (hR : ∀ (n : ℕ), 0 < R n),\n              Filter.Tendsto R Filter.atTop Filter.atTop →\n                ∀ {α β : ℝ},\n                  0 < α →\n                    0 < β →\n                      Filter.Tendsto\n                          (fun n =>\n                            ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                              Real.exp (-4 * (SSZ.M1.radialMask (a n) (R n) ⋯).a x * (↑(seq n)).2.y x) *\n                                ((SSZ.M1.radialMask (a n) (R n) ⋯).a x ^ 2 *\n                                  SSZPaper.Korrektur.Analytic.density (↑(seq n)).1 x))\n                          Filter.atTop (nhds α) →\n                        Filter.Tendsto\n                            (fun n =>\n                              ∫ (x : SSZPaper.Korrektur.Analytic.Space),\n                                Real.exp (-4 * (1 - (SSZ.M1.radialMask (a n) (R n) ⋯).a x) * (↑(seq n)).2.y x) *\n                                  ((1 - (SSZ.M1.radialMask (a n) (R n) ⋯).a x) ^ 2 *\n                                    SSZPaper.Korrektur.Analytic.density (↑(seq n)).1 x))\n                            Filter.atTop (nhds β) →\n                          Filter.Tendsto\n                              (fun n =>\n                                ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.annulus (a n) (R n),\n                                  SSZ.M1.capShell (seq n) x)\n                              Filter.atTop (nhds 0) →\n                            False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.cap_no_mask_split._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.maskedCap.congr_simp",
+  "type": "∀ {p : SSZPaper.Korrektur.Analytic.Parameters} {cap : ℝ} (u u_1 : SSZPaper.Korrektur.Analytic.CapDomain p cap)\n  (e_u : u = u_1) (m m_1 : SSZ.M1.Mask) (e_m : m = m_1)\n  (hN : 0 < SSZPaper.Korrektur.Analytic.normSq (SSZ.M1.maskedMatter m (↑u).1)),\n  SSZ.M1.maskedCap u m hN = SSZ.M1.maskedCap u_1 m_1 ⋯"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1CapNoSplit.0.SSZ.M1.measurableSet_euBall",
+  "type": "∀ (a : SSZPaper.Korrektur.Analytic.Space) (R : ℝ), MeasurableSet (SSZ.M1.EuBall a R)"
+ }
+]

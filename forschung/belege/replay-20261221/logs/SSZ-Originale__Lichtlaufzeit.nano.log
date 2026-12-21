@@ -1,0 +1,134 @@
+theorem SSZ.D045.above_threshold_iff :
+  forall {G M m E r : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) E → LT.lt (OfNat.ofNat 0) r → Iff
+    (LT.lt (SSZ.D045.gravityEnergy G M m r) E) (LT.lt (SSZ.D045.radius G M m E) r) :=
+  _
+
+theorem SSZ.D045.balance_independent :
+  forall {G M m r c v γGR γSR L : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) r → LT.lt
+      (OfNat.ofNat 0) c →
+  LT.lt (OfNat.ofNat 0) v → LT.lt (OfNat.ofNat 0) γGR → LT.lt (OfNat.ofNat 0) γSR → LT.lt (OfNat.ofNat 0) L →
+  (forall (greater balanced : Prop),
+  Exists
+    (fun (E : Real) =>
+    Exists
+      (fun (τ : Real) =>
+      Exists
+        (fun (t : Real) =>
+        And (LT.lt (OfNat.ofNat 0) E)
+          (And (LT.lt (OfNat.ofNat 0) τ)
+            (And (LT.lt (OfNat.ofNat 0) t)
+              (And (Eq (HMul.hMul c t) (HAdd.hAdd (HMul.hMul γGR L) (HMul.hMul (HMul.hMul γSR v) τ)))
+                (And (Iff (GT.gt E (SSZ.D045.gravityEnergy G M m r)) greater)
+                  (Iff (Eq (HMul.hMul (HMul.hMul γSR v) τ) (HMul.hMul γGR L)) balanced))))))))) :=
+  _
+
+theorem SSZ.D045.common_conversion :
+  forall {Egr Esr k γGR γSR L v τ : Real},
+  LT.lt (OfNat.ofNat 0) k → Eq Egr (HMul.hMul k (HMul.hMul γGR L)) → Eq Esr
+      (HMul.hMul k (HMul.hMul (HMul.hMul γSR v) τ)) →
+  And (Iff (Eq Esr Egr) (Eq (HMul.hMul (HMul.hMul γSR v) τ) (HMul.hMul γGR L)))
+    (Iff (GT.gt Esr Egr) (GT.gt (HMul.hMul (HMul.hMul γSR v) τ) (HMul.hMul γGR L))) :=
+  _
+
+theorem SSZ.D045.fallSpeed._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 1) (OfNat.ofNat 1)) := _
+
+theorem SSZ.D045.fall_speed_decreases :
+  forall {G M a b : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt (SSZ.D045.fallSpeed G M b)
+    (SSZ.D045.fallSpeed G M a) :=
+  _
+
+theorem SSZ.D045.gravity_energy_eq :
+  forall {G M m r : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) r → Eq (SSZ.D045.gravityEnergy G M m r)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) m) r) :=
+  _
+
+theorem SSZ.D045.radius.eq_1 (G M m E : Real) :
+  Eq (SSZ.D045.radius G M m E) (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HDiv.hDiv E m)) :=
+  _
+
+theorem SSZ.D045.radius_energy_decreases :
+  forall {G M m a b : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt
+    (SSZ.D045.radius G M m b) (SSZ.D045.radius G M m a) :=
+  _
+
+theorem SSZ.D045.radius_eq :
+  forall {G M m E : Real},
+  Eq (SSZ.D045.radius G M m E) (HDiv.hDiv (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) m) E) :=
+  _
+
+theorem SSZ.D045.radius_scale :
+  forall {G M m E v k : Real},
+  LT.lt (OfNat.ofNat 0) m → Eq E (HMul.hMul (HMul.hMul k m) (HPow.hPow v (OfNat.ofNat 2))) → Eq
+    (SSZ.D045.radius G M m E)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HMul.hMul k (HPow.hPow v (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.D045.radius_scale_exact :
+  forall {G M m E v : Real},
+  LT.lt (OfNat.ofNat 0) m → Eq E (HMul.hMul m (HPow.hPow v (OfNat.ofNat 2))) → Eq (SSZ.D045.radius G M m E)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HPow.hPow v (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.D045.radius_speed_decreases :
+  forall {G M a b : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HPow.hPow b (OfNat.ofNat 2)))
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HPow.hPow a (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.D045.radius_unbounded_at_zero :
+  forall {G M m : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) m → (forall (R : Real),
+  Exists
+    (fun (δ : Real) =>
+    And (GT.gt δ (OfNat.ofNat 0))
+      (forall (E : Real), LT.lt (OfNat.ofNat 0) E → LT.lt E δ → LT.lt R (SSZ.D045.radius G M m E)))) :=
+  _
+
+theorem SSZ.D045.scale_coefficient_iff :
+  forall {G M m E v k : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) v → LT.lt
+      (OfNat.ofNat 0) k →
+  Eq E (HMul.hMul (HMul.hMul k m) (HPow.hPow v (OfNat.ofNat 2))) → Iff
+    (Eq (SSZ.D045.radius G M m E) (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HPow.hPow v (OfNat.ofNat 2))))
+    (Eq k (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.D045.threshold.eq_1 (G M m E r : Real) :
+  Eq (SSZ.D045.threshold G M m E r) (Eq E (SSZ.D045.gravityEnergy G M m r)) :=
+  _
+
+theorem SSZ.D045.threshold_formula :
+  forall {G M m E r : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) r → SSZ.D045.threshold G
+      M m E r →
+  And (LT.lt (OfNat.ofNat 0) E)
+    (And (Eq r (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HDiv.hDiv E m)))
+      (Eq r (HDiv.hDiv (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) m) E))) :=
+  _
+
+theorem SSZ.D045.threshold_radius :
+  forall {G M m E r : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) r → SSZ.D045.threshold G
+      M m E r →
+  And (Eq r (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) (HDiv.hDiv E m)))
+    (Eq r (HDiv.hDiv (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) G) M) m) E)) :=
+  _
+
+theorem SSZ.D045.threshold_unique :
+  forall {G M m E : Real},
+  LT.lt (OfNat.ofNat 0) (HMul.hMul G M) → LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) E → ExistsUnique
+    (fun (r : Real) => And (LT.lt (OfNat.ofNat 0) r) (SSZ.D045.threshold G M m E r)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

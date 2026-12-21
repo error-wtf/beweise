@@ -1,0 +1,8 @@
+@hasDerivAt_inv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜},
+  x ≠ 0 → HasDerivAt (fun y => y⁻¹) (-(x ^ 2)⁻¹) x
+@HasDerivAt.inv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_2}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {c : 𝕜 → 𝕜'} {c' : 𝕜'},
+  HasDerivAt c c' x → c x ≠ 0 → HasDerivAt c⁻¹ (-c' / c x ^ 2) x
+Real.deriv_exp : deriv Real.exp = Real.exp
+Real.exp_pos : ∀ (x : ℝ), 0 < Real.exp x
+Real.exp_ne_zero : ∀ (x : ℝ), Real.exp x ≠ 0

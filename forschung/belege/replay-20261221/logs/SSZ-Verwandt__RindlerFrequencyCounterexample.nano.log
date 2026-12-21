@@ -1,0 +1,28 @@
+theorem RindlerFrequencyCounterexample.minkowski_pullback_coefficients (u c N dt dx : Real) :
+  Eq
+    (HAdd.hAdd
+      (Neg.neg
+        (HPow.hPow (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul c N) (Real.cosh u)) dt) (HMul.hMul (Real.sinh u) dx))
+          (OfNat.ofNat 2)))
+      (HPow.hPow (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul c N) (Real.sinh u)) dt) (HMul.hMul (Real.cosh u) dx))
+        (OfNat.ofNat 2)))
+    (HAdd.hAdd (HMul.hMul (Neg.neg (HPow.hPow (HMul.hMul c N) (OfNat.ofNat 2))) (HPow.hPow dt (OfNat.ofNat 2)))
+      (HPow.hPow dx (OfNat.ofNat 2))) :=
+  _
+
+theorem RindlerFrequencyCounterexample.redshift_nontrivial (a c x y : Real) (ha : LT.lt (OfNat.ofNat 0) a)
+  (hc : LT.lt (OfNat.ofNat 0) c) (hx : LT.lt (OfNat.ofNat 0) (RindlerFrequencyCounterexample.lapse a c x))
+  (hxy : LT.lt x y) :
+  And
+    (LT.lt (OfNat.ofNat 0)
+      (HDiv.hDiv (RindlerFrequencyCounterexample.lapse a c x) (RindlerFrequencyCounterexample.lapse a c y)))
+    (LT.lt (HDiv.hDiv (RindlerFrequencyCounterexample.lapse a c x) (RindlerFrequencyCounterexample.lapse a c y))
+      (OfNat.ofNat 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

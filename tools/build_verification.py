@@ -12,6 +12,7 @@ entsprechen.
 import argparse
 import hashlib
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -102,10 +103,24 @@ def korrekturfassung(z, q, module, zieltyp):
     while e < len(zeilen) and zeilen[e].startswith(' '):
         e += 1
     wortgleich = '\n'.join(zeilen[a:e]) == zieltyp
-    typen = load(ROOT / 'forschung' / q['belegverzeichnis'] / 'typen' / (zeile['id'].replace('/', '__').replace('.', '_') + '.json'))
+    # "deklarationen" erfasst nur explizite #print-axioms-Abfragen. Für jedes Ziel
+    # verlangen wir den exakten Satz im vollständigen Typ- und Nanoda-Protokoll.
+    base = ROOT / 'forschung' / q['belegverzeichnis']
+    key = zeile['id'].replace('/', '__').replace('.', '_')
+    typdatei = base / 'typen' / (key + '.json')
+    log = base / 'logs' / (key + '.nano.log')
+    typen = load(typdatei)
     satz = next((x for x in typen if x['name'] == k['satz']), None)
-    ok = (wortgleich and zeile['status'] == 'STRENG_NANODA' and k['satz'] in zeile['deklarationen'] and satz is not None
-          and satz['type'].rstrip().endswith(z['name'] + ' p'))
+    erwartet = '∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.' + z['name'] + ' p'
+    gedruckt = re.findall(r'^(?:theorem|lemma)\s+([^\s:{]+?)(?:\.\{[^}]*\})?(?=\s|:)',
+                           log.read_text(encoding='utf-8'), re.M)
+    ok = (wortgleich and zeile['status'] == 'STRENG_NANODA' and satz is not None
+          and sha(typdatei) == zeile['typen_sha256'] and sha(log) == zeile['nanoda_log_sha256']
+          and sha(ROOT / zeile['pfad']) == zeile['source_sha256']
+          and zeile['theoreme'] == zeile['nanoda'] == len(typen)
+          and sorted(gedruckt) == sorted(t['name'] for t in typen)
+          and gedruckt.count(k['satz']) == 1 and set(satz['axioms']) <= STANDARD
+          and satz['type'].strip() == erwartet)
     return {'modul': k['modul'], 'satz': k['satz'], 'status': 'BEWIESEN' if ok else 'UNBELEGT', 'zieltyp_wortgleich': wortgleich,
             'modul_status': zeile['status'], 'typ': satz['type'] if satz else None, 'axioms': satz['axioms'] if satz else None,
             'datei': zeile['pfad'], 'quelle_sha256': zeile['source_sha256'], 'nanoda': zeile.get('nanoda'),

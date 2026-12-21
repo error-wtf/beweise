@@ -1,0 +1,47 @@
+theorem SSZ.M1.restK._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 255) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.restK._proof_2 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 15) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.rest_gradient (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (s : SSZPaper.Korrektur.Analytic.QuarticDomain p) (m : SSZ.M1.Mask) :
+  forall {D S : Set SSZPaper.Korrektur.Analytic.Space} {r : Real},
+  Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      And (Not (Membership.mem D x) → SSZ.M1.FlatMask m x (OfNat.ofNat 0))
+        (And (Membership.mem D x → Not (Membership.mem S x) → SSZ.M1.FlatMask m x (OfNat.ofNat 1))
+          (Membership.mem S x → (forall (i : Fin (OfNat.ofNat 3)),
+          LE.le (abs (SSZ.M1.partialD (SSZ.M1.Mask.a m) i x)) r))))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  Filter.Eventually
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    And
+      (LE.le (SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.M1.maskedField m (Prod.snd (Subtype.val s))) x)
+        (HAdd.hAdd (Set.indicator D (SSZPaper.Korrektur.Analytic.fieldGradientSq (Prod.snd (Subtype.val s))) x)
+          (HMul.hMul (OfNat.ofNat 6) (SSZ.M1.shellError s S r x))))
+      (LE.le
+        (Set.indicator D
+          (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val s)) z) (OfNat.ofNat 6)) x)
+        (HAdd.hAdd
+          (HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (SSZ.M1.maskedField m (Prod.snd (Subtype.val s))) x)
+            (OfNat.ofNat 6)) (SSZ.M1.shellError s S r x)))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.M1.site_dominates (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (s : SSZPaper.Korrektur.Analytic.QuarticDomain p) (x : SSZPaper.Korrektur.Analytic.Space)
+  (hy :
+    And
+      (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))
+        (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val s)) x)))
+      (LE.le (Real.exp (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val s)) x)) (OfNat.ofNat 4))) :
+  LE.le (SSZ.M1.shellData s x)
+    (HAdd.hAdd (HMul.hMul (SSZ.M1.restK p) (HAdd.hAdd (SSZ.M1.site s x) (SSZ.M1.jSite s x)))
+      (HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val s)) x) (OfNat.ofNat 6))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

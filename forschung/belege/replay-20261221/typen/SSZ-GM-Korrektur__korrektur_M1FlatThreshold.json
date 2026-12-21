@@ -1,0 +1,343 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.annulus.eq_1",
+  "type": "∀ (a : SSZPaper.Korrektur.Analytic.Space) (R : ℝ), SSZ.M1.annulus a R = SSZ.M1.EuBall a (2 * R) \\ SSZ.M1.EuBall a R"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flatInfimum_eq_mQ_of_le_Qc",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ}, 0 < Q → Q ≤ SSZ.M1.flatQc p → SSZ.M1.flatInfimum p Q = p.m * Q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flatInfimum_lt_mQ_of_Qc_lt",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ}, SSZ.M1.flatQc p < Q → SSZ.M1.flatInfimum p Q < p.m * Q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flatQc_pos",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), 0 < SSZ.M1.flatQc p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ f, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.flatFunctional p (SSZ.M1.flatQc p)) f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._proof_1_3",
+  "type": "∀ (M k j : ℕ), j < M + 1 → ¬j + M ≤ 2 * M → False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._simp_1_1",
+  "type": "∀ {α : Type u} (s : Set α) (x : α), (x ∈ sᶜ) = (x ∉ s)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._simp_1_10",
+  "type": "∀ {a b : Prop}, (¬(a ∧ b)) = (a → ¬b)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._simp_1_11",
+  "type": "∀ {a : Prop}, (¬¬a) = a"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, (¬a < b) = (b ≤ a)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._simp_1_5",
+  "type": "∀ {a b : Prop}, (a ∧ b) = (b ∧ a)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._simp_1_8",
+  "type": "∀ {α : Type u} (x : α) (a b : Set α), (x ∈ a ∪ b) = (x ∈ a ∨ x ∈ b)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.flat_endpoint_minimum._simp_1_9",
+  "type": "∀ {α : Type u} {s t : Set α} (x : α), (x ∈ s \\ t) = (x ∈ s ∧ x ∉ t)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flat_minimum_above_Qc",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ},\n  SSZ.M1.flatQc p < Q → ∃ f, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.flatFunctional p Q) f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flat_no_minimum_below_Qc",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ},\n  0 < Q → Q < SSZ.M1.flatQc p → ¬∃ f, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.flatFunctional p Q) f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.flat_threshold_target",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.FlatThresholdTarget p"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.kollapsMatter.congr_simp",
+  "type": "∀ (D D_1 : SSZ.M1.KollapsDaten),\n  D = D_1 → ∀ (R R_1 : ℝ) (e_R : R = R_1) (hR : 0 < R), SSZ.M1.kollapsMatter D R hR = SSZ.M1.kollapsMatter D_1 R_1 ⋯"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.flat_endpoint_minimum.match_1_12.eq_1",
+  "type": "∀ (motive : Fin 2 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1),\n  (match 0 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()) =\n    h_1 ()"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.flat_endpoint_minimum.match_1_12.eq_2",
+  "type": "∀ (motive : Fin 2 → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1),\n  (match 1 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()) =\n    h_2 ()"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.flat_gn_sq_bound",
+  "type": "∃ C_gn > 0,\n  ∀ (f : SSZPaper.Korrektur.Analytic.MatterProfile),\n    MeasureTheory.Integrable (fun x => SSZPaper.Korrektur.Analytic.density f x ^ 2) MeasureTheory.volume ∧\n      (∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZPaper.Korrektur.Analytic.density f x ^ 2) ^ 2 ≤\n        C_gn ^ 2 * SSZPaper.Korrektur.Analytic.normSq f * SSZPaper.Korrektur.Analytic.matterT f ^ 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.flat_large_charge_binding",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), ∃ Q_hi > 0, ∀ (Q : ℝ), Q_hi ≤ Q → SSZ.M1.flatInfimum p Q < p.m * Q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.flat_masked_ball_density_tendsto",
+  "type": "∀ (v : ℕ → SSZPaper.Korrektur.Analytic.MatterProfile) (fLim : SSZPaper.Korrektur.Analytic.MatterProfile) {K : ℝ},\n  0 ≤ K →\n    (∀ (k : ℕ), ∫ (x : SSZPaper.Korrektur.Analytic.Space), (v k).re.f x ^ 2 ≤ K) →\n      (∀ (k : ℕ), ∫ (x : SSZPaper.Korrektur.Analytic.Space), (v k).im.f x ^ 2 ≤ K) →\n        (∀ (k : ℕ) (i : Fin 3), ∫ (x : SSZPaper.Korrektur.Analytic.Space), (v k).re.grad i x ^ 2 ≤ K) →\n          (∀ (k : ℕ) (i : Fin 3), ∫ (x : SSZPaper.Korrektur.Analytic.Space), (v k).im.grad i x ^ 2 ≤ K) →\n            (∀ (w : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n                Filter.Tendsto (fun k => inner ℝ (MeasureTheory.MemLp.toLp (v k).re.f ⋯) w) Filter.atTop\n                  (nhds (inner ℝ (MeasureTheory.MemLp.toLp fLim.re.f ⋯) w))) →\n              (∀ (w : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n                  Filter.Tendsto (fun k => inner ℝ (MeasureTheory.MemLp.toLp (v k).im.f ⋯) w) Filter.atTop\n                    (nhds (inner ℝ (MeasureTheory.MemLp.toLp fLim.im.f ⋯) w))) →\n                ∀ {R : ℝ},\n                  0 < R →\n                    Filter.Tendsto\n                      (fun k =>\n                        ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall 0 R,\n                          SSZPaper.Korrektur.Analytic.density (v k) x)\n                      Filter.atTop\n                      (nhds\n                        (∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall 0 R,\n                          SSZPaper.Korrektur.Analytic.density fLim x))"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.flat_small_charge_no_bound",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ∃ Q_low > 0,\n    ∀ (Q : ℝ),\n      0 < Q →\n        Q < Q_low →\n          ∀ (f : SSZPaper.Korrektur.Analytic.FlatDomain p), p.m * Q < SSZPaper.Korrektur.Analytic.flatFunctional p Q f"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.memLp_comp_inv_smul",
+  "type": "∀ {g : SSZPaper.Korrektur.Analytic.Space → ℝ},\n  MeasureTheory.MemLp g 2 MeasureTheory.volume →\n    ∀ {R : ℝ}, 0 < R → MeasureTheory.MemLp (fun x => g (R⁻¹ • x)) 2 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.realProfile_fourth_le_sqrt_two_six",
+  "type": "∀ (u : SSZPaper.Korrektur.Analytic.RealProfile),\n  MeasureTheory.Integrable (fun x => u.f x ^ 6) MeasureTheory.volume →\n    MeasureTheory.Integrable (fun x => u.f x ^ 4) MeasureTheory.volume ∧\n      (∫ (x : SSZPaper.Korrektur.Analytic.Space), u.f x ^ 4) ^ 2 ≤\n        (∫ (x : SSZPaper.Korrektur.Analytic.Space), u.f x ^ 2) * ∫ (x : SSZPaper.Korrektur.Analytic.Space), u.f x ^ 6"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.realProfile_gn_fourth",
+  "type": "∀ (u : SSZPaper.Korrektur.Analytic.RealProfile),\n  MeasureTheory.Integrable (fun x => u.f x ^ 4) MeasureTheory.volume ∧\n    (∫ (x : SSZPaper.Korrektur.Analytic.Space), u.f x ^ 4) ^ 2 ≤\n      ((SSZ.M1.sobBound 1 ^ 6).toReal * ∫ (x : SSZPaper.Korrektur.Analytic.Space), u.f x ^ 2) *\n        (∑ i, ∫ (x : SSZPaper.Korrektur.Analytic.Space), u.grad i x ^ 2) ^ 3"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.realProfile_norm_zero_of_grad_zero",
+  "type": "∀ (u : SSZPaper.Korrektur.Analytic.RealProfile),\n  (∀ (i : Fin 3), ∫ (x : SSZPaper.Korrektur.Analytic.Space), u.grad i x ^ 2 = 0) →\n    ∫ (x : SSZPaper.Korrektur.Analytic.Space), u.f x ^ 2 = 0"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.realProfile_norm_zero_of_grad_zero._simp_1_1",
+  "type": "∀ {α : Type u} (s : Set α) (x : α), (x ∈ sᶜ) = (x ∉ s)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.realProfile_norm_zero_of_grad_zero._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, (¬a < b) = (b ≤ a)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.realProfile_norm_zero_of_grad_zero._simp_1_3",
+  "type": "∀ {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α}, (a ∈ f ⁻¹' s) = (f a ∈ s)"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._proof_2",
+  "type": "∀ (α R : ℝ),\n  0 < R →\n    ∀ (u : SSZPaper.Korrektur.Analytic.RealProfile),\n      MeasureTheory.MemLp (fun x => α * u.f (R⁻¹ • x)) 2 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._proof_3",
+  "type": "∀ (α R : ℝ),\n  0 < R →\n    ∀ (u : SSZPaper.Korrektur.Analytic.RealProfile) (i : Fin 3),\n      MeasureTheory.MemLp (fun x => α * R⁻¹ * u.grad i (R⁻¹ • x)) 2 MeasureTheory.volume"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._proof_4",
+  "type": "∀ (α R : ℝ),\n  0 < R →\n    ∀ (u : SSZPaper.Korrektur.Analytic.RealProfile) (i : Fin 3) (test : SSZPaper.Korrektur.Analytic.Space → ℝ),\n      ContDiff ℝ (↑⊤) test →\n        HasCompactSupport test →\n          ∫ (x : SSZPaper.Korrektur.Analytic.Space), α * u.f (R⁻¹ • x) * (fderiv ℝ test x) (Pi.single i 1) =\n            -∫ (x : SSZPaper.Korrektur.Analytic.Space), α * R⁻¹ * u.grad i (R⁻¹ • x) * test x"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._simp_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._simp_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._simp_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._simp_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._simp_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._simp_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal._simp_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.korrektur.M1FlatThreshold.0.SSZ.M1.scaleAmpSpatialReal.eq_1",
+  "type": "∀ (α R : ℝ) (hR : 0 < R) (u : SSZPaper.Korrektur.Analytic.RealProfile),\n  SSZ.M1.scaleAmpSpatialReal✝ α R hR u =\n    { f := fun x => α * u.f (R⁻¹ • x), grad := fun i x => α * R⁻¹ * u.grad i (R⁻¹ • x), fL2 := ⋯, gradL2 := ⋯,\n      weak := ⋯ }"
+ }
+]

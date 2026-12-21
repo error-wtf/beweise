@@ -1,0 +1,469 @@
+theorem InnerSegmentation.branch_symmetry_and_velocity_nogo :
+  forall {hbar c τ θ : Real},
+  LT.lt (OfNat.ofNat 0) hbar → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) τ → LT.lt (OfNat.ofNat 0) θ →
+  LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → And
+    (forall (q : Real),
+    And (Eq (InnerSegmentation.eps θ (HSub.hSub Real.pi q)) (HSub.hSub Real.pi (InnerSegmentation.eps θ q)))
+      (And (Eq (InnerSegmentation.betaG θ (HSub.hSub Real.pi q)) (InnerSegmentation.betaG θ q))
+        (And (Eq (InnerSegmentation.segFactor θ (HSub.hSub Real.pi q)) (InnerSegmentation.segFactor θ q))
+          (And (Eq (InnerSegmentation.dGap θ (HSub.hSub Real.pi q)) (Neg.neg (InnerSegmentation.dGap θ q)))
+            (Eq (InnerSegmentation.mCan hbar c τ θ (HSub.hSub Real.pi q))
+              (Neg.neg (InnerSegmentation.mCan hbar c τ θ q)))))))
+    (And
+      (Not
+        (Exists
+          (fun (f : Real → Real) =>
+          forall (q : Real),
+          Membership.mem (Set.Icc (OfNat.ofNat 0) Real.pi) q → Eq (InnerSegmentation.dGap θ q)
+            (f (InnerSegmentation.betaG θ q)))))
+      (Not
+        (Exists
+          (fun (g : Real → Real) =>
+          forall (q : Real),
+          Membership.mem (Set.Icc (OfNat.ofNat 0) Real.pi) q → Ne (Real.cos q) (OfNat.ofNat 0) → Eq
+            (InnerSegmentation.mCan hbar c τ θ q) (g (InnerSegmentation.betaG θ q)))))) :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities :
+  forall {hbar c τ θ q : Real},
+  LT.lt (OfNat.ofNat 0) hbar → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) τ → LT.lt (OfNat.ofNat 0) θ →
+  LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → Ne (Real.cos q) (OfNat.ofNat 0) → And
+    (Eq
+      (HDiv.hDiv (HDiv.hDiv hbar (HMul.hMul c τ))
+        (HMul.hMul c
+          (HDiv.hDiv (HMul.hMul (HMul.hMul (Real.cos θ) (HPow.hPow (Real.sin θ) (OfNat.ofNat 2))) (Real.cos q))
+            (HPow.hPow (Real.sin (InnerSegmentation.eps θ q)) (OfNat.ofNat 3)))))
+      (InnerSegmentation.mCan hbar c τ θ q))
+    (And
+      (Eq (InnerSegmentation.mRestCan hbar c τ θ) (HDiv.hDiv (InnerSegmentation.mEffRest hbar c τ θ) (Real.cos θ)))
+      (And (Eq (InnerSegmentation.mCan hbar c τ θ (OfNat.ofNat 0)) (InnerSegmentation.mRestCan hbar c τ θ))
+        (And
+          (Eq (HDiv.hDiv (InnerSegmentation.mCan hbar c τ θ q) (InnerSegmentation.mRestCan hbar c τ θ))
+            (HDiv.hDiv (HPow.hPow (InnerSegmentation.segFactor θ q) (OfNat.ofNat 3)) (Real.cos q)))
+          (Eq
+            (HDiv.hDiv (HMul.hMul (HMul.hMul (HDiv.hDiv hbar (HMul.hMul c τ)) (Real.cos θ)) (Real.cos q))
+              (HMul.hMul c
+                (HDiv.hDiv (HMul.hMul (HMul.hMul (Real.cos θ) (HPow.hPow (Real.sin θ) (OfNat.ofNat 2))) (Real.cos q))
+                  (HPow.hPow (Real.sin (InnerSegmentation.eps θ q)) (OfNat.ofNat 3)))))
+            (InnerSegmentation.mEffDyn hbar c τ θ q))))) :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.clock_inertia_identity :
+  forall {hbar c τ θ q : Real},
+  LT.lt (OfNat.ofNat 0) hbar → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) τ → LT.lt (OfNat.ofNat 0) θ →
+  LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → Ne (Real.cos q) (OfNat.ofNat 0) → And
+    (Eq
+      (HMul.hMul (HDiv.hDiv (InnerSegmentation.mCan hbar c τ θ q) (InnerSegmentation.mRestCan hbar c τ θ))
+        (InnerSegmentation.dGap θ q)) (HPow.hPow (InnerSegmentation.segFactor θ q) (OfNat.ofNat 2)))
+    (And
+      (Eq (InnerSegmentation.mCan hbar c τ θ q)
+        (HMul.hMul (InnerSegmentation.mRestCan hbar c τ θ)
+          (HDiv.hDiv (HPow.hPow (InnerSegmentation.segFactor θ q) (OfNat.ofNat 2)) (InnerSegmentation.dGap θ q))))
+      (And (Eq (InnerSegmentation.segFactor θ q) (HDiv.hDiv (OfNat.ofNat 1) (InnerSegmentation.dSR θ q)))
+        (Eq (InnerSegmentation.dGap θ q) (HDiv.hDiv (Real.cos q) (InnerSegmentation.segFactor θ q))))) :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering :
+  forall {θ β : Real},
+  LT.lt (OfNat.ofNat 0) θ → LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → LT.lt (abs β) (Real.cos θ) → And
+    (And (LT.lt (OfNat.ofNat 0) (InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β)))
+      (And
+        (LE.le (InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β))
+          (HDiv.hDiv (InnerSegmentation.comovingPhase θ β) θ))
+        (LE.le (HDiv.hDiv (InnerSegmentation.comovingPhase θ β) θ)
+          (InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β)))))
+    (And
+      (Eq β (OfNat.ofNat 0) → And (Eq (InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β)) (OfNat.ofNat 1))
+        (And (Eq (HDiv.hDiv (InnerSegmentation.comovingPhase θ β) θ) (OfNat.ofNat 1))
+          (Eq (InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β)) (OfNat.ofNat 1))))
+      (Ne β (OfNat.ofNat 0) → And
+        (LT.lt (InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β))
+          (HDiv.hDiv (InnerSegmentation.comovingPhase θ β) θ))
+        (And
+          (LT.lt (HDiv.hDiv (InnerSegmentation.comovingPhase θ β) θ)
+            (InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β)))
+          (LT.lt
+            (HSub.hSub (OfNat.ofNat 1)
+              (HDiv.hDiv (HDiv.hDiv (InnerSegmentation.comovingPhase θ β) θ)
+                (InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β))))
+            (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))
+              (HSub.hSub (OfNat.ofNat 1)
+                (HDiv.hDiv (InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β))
+                  (InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β))))))))) :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.exact_three_clock_ordering._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q :
+  forall {θ : Real},
+  LT.lt (OfNat.ofNat 0) θ → LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → (forall (q : Real),
+  HasDerivAt (fun (x : Real) => InnerSegmentation.betaG θ x)
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (Real.cos θ) (HPow.hPow (Real.sin θ) (OfNat.ofNat 2))) (Real.cos q))
+      (HPow.hPow (Real.sin (InnerSegmentation.eps θ q)) (OfNat.ofNat 3))) q) :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_betaG_q._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v :
+  forall {hbar c τ θ v : Real},
+  LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) τ → LT.lt (OfNat.ofNat 0) θ → LT.lt θ
+      (HDiv.hDiv Real.pi (OfNat.ofNat 2)) →
+  LT.lt (abs v) (HMul.hMul c (Real.cos θ)) → And
+    (HasDerivAt (fun (w : Real) => InnerSegmentation.pCanOfV hbar c τ θ w)
+      (InnerSegmentation.mCan hbar c τ θ (InnerSegmentation.qStar θ (HDiv.hDiv v c))) v)
+    (HasDerivAt (fun (w : Real) => InnerSegmentation.pEffOfV hbar c τ θ w)
+      (InnerSegmentation.mEffDyn hbar c τ θ (InnerSegmentation.qStar θ (HDiv.hDiv v c))) v) :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence :
+  forall {hbar c τ θ : Real},
+  LT.lt (OfNat.ofNat 0) hbar → LT.lt (OfNat.ofNat 0) c → LT.lt (OfNat.ofNat 0) τ → LT.lt (OfNat.ofNat 0) θ →
+  LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → And
+    (And (Eq (InnerSegmentation.eps θ (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HDiv.hDiv Real.pi (OfNat.ofNat 2)))
+      (And (Eq (InnerSegmentation.betaG θ (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (Real.cos θ))
+        (And
+          (Eq (InnerSegmentation.segFactor θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)))
+            (HDiv.hDiv (OfNat.ofNat 1) (Real.sin θ)))
+          (And (Eq (InnerSegmentation.dSR θ (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (Real.sin θ))
+            (And (Eq (InnerSegmentation.dGap θ (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (OfNat.ofNat 0))
+              (And
+                (Eq
+                  (HDiv.hDiv
+                    (HMul.hMul (HMul.hMul (Real.cos θ) (HPow.hPow (Real.sin θ) (OfNat.ofNat 2)))
+                      (Real.cos (HDiv.hDiv Real.pi (OfNat.ofNat 2))))
+                    (HPow.hPow (Real.sin (InnerSegmentation.eps θ (HDiv.hDiv Real.pi (OfNat.ofNat 2))))
+                      (OfNat.ofNat 3))) (OfNat.ofNat 0))
+                (Eq (InnerSegmentation.mEffDyn hbar c τ θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)))
+                  (HDiv.hDiv (InnerSegmentation.mEffRest hbar c τ θ) (HPow.hPow (Real.sin θ) (OfNat.ofNat 3))))))))))
+    (And
+      (Filter.Tendsto (fun (q : Real) => InnerSegmentation.mCan hbar c τ θ q)
+        (nhdsWithin (HDiv.hDiv Real.pi (OfNat.ofNat 2)) (Set.Iio (HDiv.hDiv Real.pi (OfNat.ofNat 2)))) Filter.atTop)
+      (Filter.Tendsto (fun (q : Real) => InnerSegmentation.mCan hbar c τ θ q)
+        (nhdsWithin (HDiv.hDiv Real.pi (OfNat.ofNat 2)) (Set.Ioi (HDiv.hDiv Real.pi (OfNat.ofNat 2)))) Filter.atBot)) :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v :
+  forall {θ : Real},
+  LT.lt (OfNat.ofNat 0) θ → LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → And
+    (forall (q : Real),
+    And (LE.le (abs (InnerSegmentation.betaG θ q)) (Real.cos θ))
+      (Eq (InnerSegmentation.segFactor θ q)
+        (HDiv.hDiv (OfNat.ofNat 1)
+          (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (InnerSegmentation.betaG θ q) (OfNat.ofNat 2)))))))
+    (And
+      (StrictMonoOn (InnerSegmentation.betaG θ)
+        (Set.Ioo (Neg.neg (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HDiv.hDiv Real.pi (OfNat.ofNat 2))))
+      (forall (q : Real),
+      Membership.mem (Set.Ioo (Neg.neg (HDiv.hDiv Real.pi (OfNat.ofNat 2))) (HDiv.hDiv Real.pi (OfNat.ofNat 2))) q →
+      And (LT.lt (abs (InnerSegmentation.betaG θ q)) (Real.cos θ))
+        (Eq (InnerSegmentation.qStar θ (InnerSegmentation.betaG θ q)) q))) :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.DynamicalInertiaAndBranches.0.InnerSegmentation.integral_tan_sq :
+  forall {θ : Real},
+  LT.lt (OfNat.ofNat 0) θ → LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → Eq
+    (intervalIntegral (fun (s : Real) => HPow.hPow (Real.tan s) (OfNat.ofNat 2)) (OfNat.ofNat 0) θ
+      MeasureTheory.MeasureSpace.volume) (HSub.hSub (Real.tan θ) θ) :=
+  _
+
+theorem _private.DynamicalInertiaAndBranches.0.InnerSegmentation.rad_diff_le (u ts tt : Real)
+  (hts0 : LE.le (OfNat.ofNat 0) ts) (hts : LE.le ts tt)
+  (h1mu : LT.lt (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HMul.hMul u tt) (OfNat.ofNat 2)))) :
+  LE.le (HSub.hSub (OfNat.ofNat 1) (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HMul.hMul u ts) (OfNat.ofNat 2)))))
+    (HMul.hMul
+      (HDiv.hDiv (HPow.hPow u (OfNat.ofNat 2))
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (Real.sqrt (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HMul.hMul u tt) (OfNat.ofNat 2))))))
+      (HPow.hPow ts (OfNat.ofNat 2))) :=
+  _
+
+theorem _private.DynamicalInertiaAndBranches.0.InnerSegmentation.tan_sub_self_lt_third_mul_tan_sq :
+  forall {θ : Real},
+  LT.lt (OfNat.ofNat 0) θ → LT.lt θ (HDiv.hDiv Real.pi (OfNat.ofNat 2)) → LT.lt (HSub.hSub (Real.tan θ) θ)
+    (HMul.hMul (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) θ) (HPow.hPow (Real.tan θ) (OfNat.ofNat 2))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,82 @@
+theorem SSZ.M1.shellError.eq_1 :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (S : Set SSZPaper.Korrektur.Analytic.Space) (r : Real),
+  Eq (SSZ.M1.shellError u S r)
+    (Set.indicator S
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HAdd.hAdd (SSZ.M1.shellData u x)
+        (HAdd.hAdd
+          (HPow.hPow (HMul.hMul r (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+            (OfNat.ofNat 2))
+          (HPow.hPow (HMul.hMul r (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+            (OfNat.ofNat 4))))) :=
+  _
+
+theorem SSZ.M1.shell_control :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    {S : Set SSZPaper.Korrektur.Analytic.Space},
+  MeasurableSet S → Ne (DFunLike.coe MeasureTheory.MeasureSpace.volume S) Top.top → MeasureTheory.IntegrableOn
+      (SSZ.M1.shellData u) S MeasureTheory.MeasureSpace.volume →
+  (forall {r t : Real},
+  LE.le (OfNat.ofNat 0) r → LE.le r (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) t → And
+    (MeasureTheory.Integrable (SSZ.M1.shellError u S r) MeasureTheory.MeasureSpace.volume)
+    (LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellError u S r x))
+      (HAdd.hAdd
+        (HMul.hMul (HAdd.hAdd (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 2) (HPow.hPow t (OfNat.ofNat 2))))
+          (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume S)
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData u x)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) t)
+          (HMul.hMul (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume S)
+            (HPow.hPow r (OfNat.ofNat 3))))))) :=
+  _
+
+theorem SSZ.M1.shell_positive :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (s : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  And (LE.le (OfNat.ofNat 0) (SSZ.M1.shellData s x))
+    (LE.le (HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val s)) x) (OfNat.ofNat 6))
+      (SSZ.M1.shellData s x)) :=
+  _
+
+theorem SSZ.M1.shell_vanishes :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (u : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (S : Nat → Set SSZPaper.Korrektur.Analytic.Space) (r : Nat → Real) {B : Real},
+  LT.lt (OfNat.ofNat 0) B → Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (S n))
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData (u n) x)) Filter.atTop
+      (nhds (OfNat.ofNat 0)) →
+  Filter.Eventually
+      (fun (n : Nat) =>
+      And (MeasurableSet (S n))
+        (And (Ne (DFunLike.coe MeasureTheory.MeasureSpace.volume (S n)) Top.top)
+          (And (MeasureTheory.IntegrableOn (SSZ.M1.shellData (u n)) (S n) MeasureTheory.MeasureSpace.volume)
+            (And (LE.le (OfNat.ofNat 0) (r n))
+              (And (LE.le (r n) (OfNat.ofNat 1))
+                (LE.le
+                  (HMul.hMul (MeasureTheory.Measure.real MeasureTheory.MeasureSpace.volume (S n))
+                    (HPow.hPow (r n) (OfNat.ofNat 3))) B)))))) Filter.atTop →
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellError (u n) (S n) (r n) x)) Filter.atTop
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.M1.shell_young :
+  forall {r t : Real},
+  LE.le (OfNat.ofNat 0) r → LE.le r (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) t → (forall (y : Real),
+  LE.le (HAdd.hAdd (HPow.hPow (HMul.hMul r y) (OfNat.ofNat 2)) (HPow.hPow (HMul.hMul r y) (OfNat.ofNat 4)))
+    (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) t) (HPow.hPow r (OfNat.ofNat 3)))
+      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 2) (HPow.hPow t (OfNat.ofNat 2))))
+        (HPow.hPow y (OfNat.ofNat 6))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

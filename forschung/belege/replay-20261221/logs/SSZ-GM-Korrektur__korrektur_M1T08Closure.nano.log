@@ -1,0 +1,479 @@
+theorem SSZ.M1.quartic_compactness_target (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p :=
+  _
+
+theorem SSZ.M1.quartic_norm_compactness (p : SSZPaper.Korrektur.Analytic.Parameters) : SSZ.M1.NormCompactness p := _
+
+theorem SSZ.M1.quartic_norm_compactness._simp_1_3.{u_1 u_4} :
+  forall {ι : Type u_1} {R : Type u_4}
+    [inst._@.Mathlib.Algebra.BigOperators.Ring.Finset.2242051860._hygCtx._hyg.13 : NonUnitalNonAssocSemiring R]
+    (s : Finset ι) (f : ι → R) (a : R),
+  Eq (Finset.sum s (fun (i : ι) => HMul.hMul a (f i))) (HMul.hMul a (Finset.sum s (fun (h : ι) => f h))) :=
+  _
+
+theorem SSZ.M1.quartic_small_charge_target (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.fieldDistanceSq.eq_1 (y z : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (a : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZPaper.Korrektur.Analytic.fieldDistanceSq y z a)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Finset.sum Finset.univ
+        (fun (i : Fin (OfNat.ofNat 3)) =>
+        HPow.hPow
+          (HSub.hSub (SSZPaper.Korrektur.Analytic.SegmentProfile.grad y i (HAdd.hAdd x a))
+            (SSZPaper.Korrektur.Analytic.SegmentProfile.grad z i x)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.matterDistanceSq.eq_1 (f g : SSZPaper.Korrektur.Analytic.MatterProfile)
+  (a : SSZPaper.Korrektur.Analytic.Space) :
+  Eq (SSZPaper.Korrektur.Analytic.matterDistanceSq f g a)
+    (HAdd.hAdd
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HAdd.hAdd
+          (HPow.hPow
+            (HSub.hSub
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.re f)
+                (HAdd.hAdd x a))
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.re g) x))
+            (OfNat.ofNat 2))
+          (HPow.hPow
+            (HSub.hSub
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.im f)
+                (HAdd.hAdd x a))
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.im g) x))
+            (OfNat.ofNat 2))))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) =>
+          HAdd.hAdd
+            (HPow.hPow
+              (HSub.hSub
+                (SSZPaper.Korrektur.Analytic.RealProfile.grad (SSZPaper.Korrektur.Analytic.MatterProfile.re f) i
+                  (HAdd.hAdd x a))
+                (SSZPaper.Korrektur.Analytic.RealProfile.grad (SSZPaper.Korrektur.Analytic.MatterProfile.re g) i x))
+              (OfNat.ofNat 2))
+            (HPow.hPow
+              (HSub.hSub
+                (SSZPaper.Korrektur.Analytic.RealProfile.grad (SSZPaper.Korrektur.Analytic.MatterProfile.im f) i
+                  (HAdd.hAdd x a))
+                (SSZPaper.Korrektur.Analytic.RealProfile.grad (SSZPaper.Korrektur.Analytic.MatterProfile.im g) i x))
+              (OfNat.ofNat 2)))))) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.component_sq_le_shellData :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  And
+    (LE.le
+      (HPow.hPow
+        (SSZPaper.Korrektur.Analytic.RealProfile.f
+          (SSZPaper.Korrektur.Analytic.MatterProfile.re (Prod.fst (Subtype.val u))) x) (OfNat.ofNat 2))
+      (SSZ.M1.shellData u x))
+    (And
+      (LE.le
+        (HPow.hPow
+          (SSZPaper.Korrektur.Analytic.RealProfile.f
+            (SSZPaper.Korrektur.Analytic.MatterProfile.im (Prod.fst (Subtype.val u))) x) (OfNat.ofNat 2))
+        (SSZ.M1.shellData u x))
+      (And
+        (forall (i : Fin (OfNat.ofNat 3)),
+        LE.le
+          (HPow.hPow
+            (SSZPaper.Korrektur.Analytic.RealProfile.grad
+              (SSZPaper.Korrektur.Analytic.MatterProfile.re (Prod.fst (Subtype.val u))) i x) (OfNat.ofNat 2))
+          (SSZ.M1.shellData u x))
+        (And
+          (forall (i : Fin (OfNat.ofNat 3)),
+          LE.le
+            (HPow.hPow
+              (SSZPaper.Korrektur.Analytic.RealProfile.grad
+                (SSZPaper.Korrektur.Analytic.MatterProfile.im (Prod.fst (Subtype.val u))) i x) (OfNat.ofNat 2))
+            (SSZ.M1.shellData u x))
+          (And
+            (LE.le
+              (HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x) (OfNat.ofNat 6))
+              (SSZ.M1.shellData u x))
+            (And
+              (forall (i : Fin (OfNat.ofNat 3)),
+              LE.le
+                (HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.grad (Prod.snd (Subtype.val u)) i x)
+                  (OfNat.ofNat 2)) (SSZ.M1.shellData u x))
+              (LE.le
+                (HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq (Prod.snd (Subtype.val u)) x) (OfNat.ofNat 2))
+                (SSZ.M1.shellData u x))))))) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.density_L1_tendsto_of_L2 (fn :
+    Nat → SSZPaper.Korrektur.Analytic.MatterProfile) (f : SSZPaper.Korrektur.Analytic.MatterProfile)
+  (hre :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HAdd.hAdd
+          (HSub.hSub
+            (HPow.hPow
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.re (fn n)) x)
+              (OfNat.ofNat 2))
+            (HMul.hMul
+              (HMul.hMul (OfNat.ofNat 2)
+                (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.re (fn n)) x))
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.re f) x)))
+          (HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.re f) x)
+            (OfNat.ofNat 2)))) Filter.atTop (nhds (OfNat.ofNat 0)))
+  (him :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HAdd.hAdd
+          (HSub.hSub
+            (HPow.hPow
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.im (fn n)) x)
+              (OfNat.ofNat 2))
+            (HMul.hMul
+              (HMul.hMul (OfNat.ofNat 2)
+                (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.im (fn n)) x))
+              (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.im f) x)))
+          (HPow.hPow (SSZPaper.Korrektur.Analytic.RealProfile.f (SSZPaper.Korrektur.Analytic.MatterProfile.im f) x)
+            (OfNat.ofNat 2)))) Filter.atTop (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      abs (HSub.hSub (SSZPaper.Korrektur.Analytic.density (fn n) x) (SSZPaper.Korrektur.Analytic.density f x))))
+    Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.exists_subseq_ae_of_pow_integral_tendsto (g :
+    Nat → SSZPaper.Korrektur.Analytic.Space → Real) (p : Nat) (hp : LT.lt (OfNat.ofNat 0) p)
+  (hg_meas : (forall (n : Nat), MeasureTheory.AEStronglyMeasurable (g n) MeasureTheory.MeasureSpace.volume))
+  (hg_int :
+    (forall (n : Nat),
+    MeasureTheory.Integrable (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (abs (g n x)) p)
+      MeasureTheory.MeasureSpace.volume))
+  (htend :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (abs (g n x)) p)) Filter.atTop
+      (nhds (OfNat.ofNat 0))) :
+  Exists
+    (fun (χ : Nat → Nat) =>
+    And (StrictMono χ)
+      (Filter.Eventually
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        Filter.Tendsto (fun (k : Nat) => g (χ k) x) Filter.atTop (nhds (OfNat.ofNat 0)))
+        (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.fieldDistanceFourth_tendsto_zero_of_weighted (yn :
+    Nat → SSZPaper.Korrektur.Analytic.SegmentProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (hSafe : (forall (n : Nat), SSZ.M1.SafeField (yn n))) (hSafe_lim : SSZ.M1.SafeField y)
+  (hy_ae :
+    Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x) Filter.atTop
+        (nhds (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+  (hgn4 :
+    (forall (n : Nat),
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.M1.weightedGrad (yn n) i x) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume))
+  (hz4 :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow
+        (Finset.sum Finset.univ
+          (fun (i : Fin (OfNat.ofNat 3)) => HPow.hPow (SSZ.M1.weightedGrad y i x) (OfNat.ofNat 2))) (OfNat.ofNat 2))
+      MeasureTheory.MeasureSpace.volume)
+  (hz_tend :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : Fin (OfNat.ofNat 3)) =>
+            HPow.hPow (HSub.hSub (SSZ.M1.weightedGrad (yn n) i x) (SSZ.M1.weightedGrad y i x)) (OfNat.ofNat 2)))
+          (OfNat.ofNat 2))) Filter.atTop (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.fieldDistanceFourth (yn n) y (OfNat.ofNat 0))
+    Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.integral_le_shellData :
+  forall {p : SSZPaper.Korrektur.Analytic.Parameters} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+    {g : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.MemLp g (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume → MeasureTheory.Integrable
+      (SSZ.M1.shellData u) MeasureTheory.MeasureSpace.volume →
+  (forall (x : SSZPaper.Korrektur.Analytic.Space), LE.le (HPow.hPow (g x) (OfNat.ofNat 2)) (SSZ.M1.shellData u x)) →
+  (forall {B : Real},
+  LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.shellData u x)) B →
+  LE.le
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (g x) (OfNat.ofNat 2))) B) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.l2_norm_tendsto_of_weak_and_liminf (xn :
+    Nat → Subtype
+      (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x))
+  (x₀ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x))
+  (hweak :
+    (forall (v :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)),
+    Filter.Tendsto (fun (n : Nat) => Inner.inner Real (xn n) v) Filter.atTop (nhds (Inner.inner Real x₀ v))))
+  (_hbd : Exists (fun (M : Real) => forall (n : Nat), LE.le (Norm.norm (xn n)) M)) (ε : Real)
+  (a._@._internal._hyg.0 : GT.gt ε (OfNat.ofNat 0)) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    LE.le (HSub.hSub (HPow.hPow (Norm.norm x₀) (OfNat.ofNat 2)) ε) (HPow.hPow (Norm.norm (xn n)) (OfNat.ofNat 2)))
+    Filter.atTop :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.l2_sq_tendsto_of_weak_and_norm (gn :
+    Nat → SSZPaper.Korrektur.Analytic.Space → Real) (g : SSZPaper.Korrektur.Analytic.Space → Real)
+  (hgn : (forall (m : Nat), MeasureTheory.MemLp (gn m) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (hg : MeasureTheory.MemLp g (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume)
+  (hweak :
+    (forall (v :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)),
+    Filter.Tendsto (fun (m : Nat) => Inner.inner Real (MeasureTheory.MemLp.toLp (gn m) _) v) Filter.atTop
+      (nhds (Inner.inner Real (MeasureTheory.MemLp.toLp g _) v))))
+  (hnorm :
+    Filter.Tendsto (fun (m : Nat) => Norm.norm (MeasureTheory.MemLp.toLp (gn m) _)) Filter.atTop
+      (nhds (Norm.norm (MeasureTheory.MemLp.toLp g _)))) :
+  Filter.Tendsto
+    (fun (m : Nat) =>
+    MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) => HPow.hPow (HSub.hSub (gn m x) (g x)) (OfNat.ofNat 2)))
+    Filter.atTop (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.log_one_add_sub_le (b u₁ u₂ : Real) (hb : LT.lt (OfNat.ofNat 0) b)
+  (hu₁ : LE.le (OfNat.ofNat 0) u₁) (hu₂ : LE.le (OfNat.ofNat 0) u₂) :
+  LE.le
+    (abs
+      (HSub.hSub (Real.log (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b u₁)))
+        (Real.log (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b u₂))))) (HMul.hMul b (abs (HSub.hSub u₁ u₂))) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {u₁ u₂ : Real},
+  LE.le (OfNat.ofNat 0) u₁ → LE.le (OfNat.ofNat 0) u₂ → LE.le
+    (abs (HSub.hSub (SSZPaper.Korrektur.Analytic.potential p u₁) (SSZPaper.Korrektur.Analytic.potential p u₂)))
+    (HMul.hMul
+      (HAdd.hAdd
+        (abs
+          (HSub.hSub (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))
+            (SSZPaper.Korrektur.Analytic.Parameters.lam p))) (SSZPaper.Korrektur.Analytic.Parameters.lam p))
+      (abs (HSub.hSub u₁ u₂))) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_1.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 2)]
+    [inst._@.Mathlib.Algebra.NeZero.2030121524._hygCtx._hyg.14 : NeZero (OfNat.ofNat 2)],
+  Eq (Eq (OfNat.ofNat 2) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_2.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 3)]
+    [inst._@.Mathlib.Algebra.NeZero.289478065._hygCtx._hyg.14 : NeZero (OfNat.ofNat 3)],
+  Eq (Eq (OfNat.ofNat 3) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_3.{u_2} :
+  forall {α : Type u_2} [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.7 : Zero α]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.10 : OfNat α (OfNat.ofNat 4)]
+    [inst._@.Mathlib.Algebra.NeZero.1405315497._hygCtx._hyg.14 : NeZero (OfNat.ofNat 4)],
+  Eq (Eq (OfNat.ofNat 4) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_4.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.4 : Mul M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.7 : Zero M₀]
+    [inst._@.Mathlib.Algebra.GroupWithZero.Basic.430946186._hygCtx._hyg.10 : NoZeroDivisors M₀] {a b : M₀},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Eq (Eq (HMul.hMul a b) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_5.{u_1} :
+  forall {M₀ : Type u_1} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.4 : MonoidWithZero M₀]
+    {a : M₀} [inst._@.Mathlib.Algebra.GroupWithZero.Basic.301975504._hygCtx._hyg.11 : IsReduced M₀] (n : Nat),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_6.{u_3} :
+  forall {G₀ : Type u_3}
+    [inst._@.Mathlib.Algebra.GroupWithZero.Units.Basic.2998152944._hygCtx._hyg.8 : GroupWithZero G₀] {a : G₀}
+    (n : Int),
+  Ne a (OfNat.ofNat 0) → Eq (Eq (HPow.hPow a n) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.potential_lipschitz._simp_1_7.{u_1} :
+  forall {R : Type u_1} [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.3 : AddMonoidWithOne R]
+    [inst._@.Mathlib.Algebra.CharZero.Defs.1325129559._hygCtx._hyg.6 : CharZero R] (n : Nat),
+  Eq (Eq (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) (OfNat.ofNat 0)) False :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_1.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1)
+  (isLt._@.korrektur.M1T08Closure.1837283933._hygCtx._hyg.16429 : LT.lt (OfNat.ofNat 0) (OfNat.ofNat 4))
+  (h_1 : LT.lt (OfNat.ofNat 0) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 0) _))
+  (h_2 : LT.lt (OfNat.ofNat 1) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 1) _))
+  (h_3 : LT.lt (OfNat.ofNat 2) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 2) _))
+  (h_4 : LT.lt (OfNat.ofNat 3) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 3) _)) :
+  Eq (SSZ.M1.quartic_norm_compactness.match_1_4 motive (Fin.mk (OfNat.ofNat 0) _) h_1 h_2 h_3 h_4) (h_1 _) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_2.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1)
+  (isLt._@.korrektur.M1T08Closure.1837283933._hygCtx._hyg.16468 : LT.lt (OfNat.ofNat 1) (OfNat.ofNat 4))
+  (h_1 : LT.lt (OfNat.ofNat 0) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 0) _))
+  (h_2 : LT.lt (OfNat.ofNat 1) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 1) _))
+  (h_3 : LT.lt (OfNat.ofNat 2) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 2) _))
+  (h_4 : LT.lt (OfNat.ofNat 3) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 3) _)) :
+  Eq (SSZ.M1.quartic_norm_compactness.match_1_4 motive (Fin.mk (OfNat.ofNat 1) _) h_1 h_2 h_3 h_4) (h_2 _) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_3.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1)
+  (isLt._@.korrektur.M1T08Closure.1837283933._hygCtx._hyg.16507 : LT.lt (OfNat.ofNat 2) (OfNat.ofNat 4))
+  (h_1 : LT.lt (OfNat.ofNat 0) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 0) _))
+  (h_2 : LT.lt (OfNat.ofNat 1) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 1) _))
+  (h_3 : LT.lt (OfNat.ofNat 2) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 2) _))
+  (h_4 : LT.lt (OfNat.ofNat 3) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 3) _)) :
+  Eq (SSZ.M1.quartic_norm_compactness.match_1_4 motive (Fin.mk (OfNat.ofNat 2) _) h_1 h_2 h_3 h_4) (h_3 _) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.quartic_norm_compactness.match_1_4.eq_4.{u_1} (motive :
+    Fin (OfNat.ofNat 4) → Sort u_1)
+  (isLt._@.korrektur.M1T08Closure.1837283933._hygCtx._hyg.16548 : LT.lt (OfNat.ofNat 3) (OfNat.ofNat 4))
+  (h_1 : LT.lt (OfNat.ofNat 0) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 0) _))
+  (h_2 : LT.lt (OfNat.ofNat 1) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 1) _))
+  (h_3 : LT.lt (OfNat.ofNat 2) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 2) _))
+  (h_4 : LT.lt (OfNat.ofNat 3) (OfNat.ofNat 4) → motive (Fin.mk (OfNat.ofNat 3) _)) :
+  Eq (SSZ.M1.quartic_norm_compactness.match_1_4 motive (Fin.mk (OfNat.ofNat 3) _) h_1 h_2 h_3 h_4) (h_4 _) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.tendsto_of_sum_and_lsc :
+  forall {N : Nat},
+  LT.lt (OfNat.ofNat 0) N → (forall (f : Fin N → Nat → Real) (L : Fin N → Real),
+  Filter.Tendsto (fun (m : Nat) => Finset.sum Finset.univ (fun (k : Fin N) => f k m)) Filter.atTop
+      (nhds (Finset.sum Finset.univ (fun (i : Fin N) => L i))) →
+  (forall (k : Fin N) (ε : Real),
+    GT.gt ε (OfNat.ofNat 0) → Filter.Eventually (fun (m : Nat) => LE.le (HSub.hSub (L k) ε) (f k m))
+      Filter.atTop) →
+  (forall (k : Fin N),
+  Filter.Tendsto (f k) Filter.atTop (nhds (L k)))) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.toLp_coeFn_eq (f :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)) :
+  Eq (MeasureTheory.MemLp.toLp (MeasureTheory.AEEqFun.cast (Subtype.val f)) _) f :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.weakGradient_of_ae_safeField_limit (yn :
+    Nat → SSZPaper.Korrektur.Analytic.SegmentProfile) (y : SSZPaper.Korrektur.Analytic.Space → Real)
+  (gy : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real)
+  (hSafe : (forall (n : Nat), SSZ.M1.SafeField (yn n)))
+  (hae :
+    Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x) Filter.atTop (nhds (y x)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+  (hgy :
+    (forall (i : Fin (OfNat.ofNat 3)), MeasureTheory.MemLp (gy i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume))
+  (hweak_g :
+    (forall (i : Fin (OfNat.ofNat 3))
+      (v :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun SSZPaper.Korrektur.Analytic.Space Real MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (MeasureTheory.Lp Real (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) x)),
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      Inner.inner Real (MeasureTheory.MemLp.toLp (SSZPaper.Korrektur.Analytic.SegmentProfile.grad (yn n) i) _) v)
+      Filter.atTop (nhds (Inner.inner Real (MeasureTheory.MemLp.toLp (gy i) _) v)))) :
+  SSZPaper.Korrektur.Analytic.WeakGradient y gy :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.weightedGrad_memLp2 :
+  forall {y : SSZPaper.Korrektur.Analytic.SegmentProfile},
+  SSZ.M1.SafeField y → (forall (i : Fin (OfNat.ofNat 3)),
+  MeasureTheory.MemLp (SSZ.M1.weightedGrad y i) (OfNat.ofNat 2) MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.weightedNorm_tendsto (fn :
+    Nat → SSZPaper.Korrektur.Analytic.MatterProfile) (yn : Nat → SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (f : SSZPaper.Korrektur.Analytic.MatterProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (hSafe : (forall (n : Nat), SSZ.M1.SafeField (yn n))) (hSafe_lim : SSZ.M1.SafeField y)
+  (hy_ae :
+    Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x) Filter.atTop
+        (nhds (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+  (hdens_int :
+    (forall (n : Nat),
+    MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density (fn n)) MeasureTheory.MeasureSpace.volume))
+  (hdens_lim : MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density f) MeasureTheory.MeasureSpace.volume)
+  (hdens_tend :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        abs (HSub.hSub (SSZPaper.Korrektur.Analytic.density (fn n) x) (SSZPaper.Korrektur.Analytic.density f x))))
+      Filter.atTop (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.weightedNorm (fn n) (yn n)) Filter.atTop
+    (nhds (SSZPaper.Korrektur.Analytic.weightedNorm f y)) :=
+  _
+
+theorem _private.korrektur.M1T08Closure.0.SSZ.M1.weightedV_tendsto (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (fn : Nat → SSZPaper.Korrektur.Analytic.MatterProfile) (yn : Nat → SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (f : SSZPaper.Korrektur.Analytic.MatterProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (hSafe : (forall (n : Nat), SSZ.M1.SafeField (yn n))) (hSafe_lim : SSZ.M1.SafeField y)
+  (hy_ae :
+    Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.SegmentProfile.y (yn n) x) Filter.atTop
+        (nhds (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+  (hdens_int :
+    (forall (n : Nat),
+    MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density (fn n)) MeasureTheory.MeasureSpace.volume))
+  (hdens_lim : MeasureTheory.Integrable (SSZPaper.Korrektur.Analytic.density f) MeasureTheory.MeasureSpace.volume)
+  (hdens_tend :
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        abs (HSub.hSub (SSZPaper.Korrektur.Analytic.density (fn n) x) (SSZPaper.Korrektur.Analytic.density f x))))
+      Filter.atTop (nhds (OfNat.ofNat 0))) :
+  Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.weightedV p (fn n) (yn n)) Filter.atTop
+    (nhds (SSZPaper.Korrektur.Analytic.weightedV p f y)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

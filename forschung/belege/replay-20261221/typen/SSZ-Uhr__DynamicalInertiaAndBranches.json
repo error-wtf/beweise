@@ -1,0 +1,407 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.branch_symmetry_and_velocity_nogo",
+  "type": "∀ {hbar c τ θ : ℝ},\n  0 < hbar →\n    0 < c →\n      0 < τ →\n        0 < θ →\n          θ < Real.pi / 2 →\n            (∀ (q : ℝ),\n                InnerSegmentation.eps θ (Real.pi - q) = Real.pi - InnerSegmentation.eps θ q ∧\n                  InnerSegmentation.betaG θ (Real.pi - q) = InnerSegmentation.betaG θ q ∧\n                    InnerSegmentation.segFactor θ (Real.pi - q) = InnerSegmentation.segFactor θ q ∧\n                      InnerSegmentation.dGap θ (Real.pi - q) = -InnerSegmentation.dGap θ q ∧\n                        InnerSegmentation.mCan hbar c τ θ (Real.pi - q) = -InnerSegmentation.mCan hbar c τ θ q) ∧\n              (¬∃ f, ∀ q ∈ Set.Icc 0 Real.pi, InnerSegmentation.dGap θ q = f (InnerSegmentation.betaG θ q)) ∧\n                ¬∃ g,\n                    ∀ q ∈ Set.Icc 0 Real.pi,\n                      Real.cos q ≠ 0 → InnerSegmentation.mCan hbar c τ θ q = g (InnerSegmentation.betaG θ q)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities",
+  "type": "∀ {hbar c τ θ q : ℝ},\n  0 < hbar →\n    0 < c →\n      0 < τ →\n        0 < θ →\n          θ < Real.pi / 2 →\n            Real.cos q ≠ 0 →\n              hbar / (c * τ) /\n                    (c * (Real.cos θ * Real.sin θ ^ 2 * Real.cos q / Real.sin (InnerSegmentation.eps θ q) ^ 3)) =\n                  InnerSegmentation.mCan hbar c τ θ q ∧\n                InnerSegmentation.mRestCan hbar c τ θ = InnerSegmentation.mEffRest hbar c τ θ / Real.cos θ ∧\n                  InnerSegmentation.mCan hbar c τ θ 0 = InnerSegmentation.mRestCan hbar c τ θ ∧\n                    InnerSegmentation.mCan hbar c τ θ q / InnerSegmentation.mRestCan hbar c τ θ =\n                        InnerSegmentation.segFactor θ q ^ 3 / Real.cos q ∧\n                      hbar / (c * τ) * Real.cos θ * Real.cos q /\n                          (c * (Real.cos θ * Real.sin θ ^ 2 * Real.cos q / Real.sin (InnerSegmentation.eps θ q) ^ 3)) =\n                        InnerSegmentation.mEffDyn hbar c τ θ q"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.canonical_and_effective_inertia_identities._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.clock_inertia_identity",
+  "type": "∀ {hbar c τ θ q : ℝ},\n  0 < hbar →\n    0 < c →\n      0 < τ →\n        0 < θ →\n          θ < Real.pi / 2 →\n            Real.cos q ≠ 0 →\n              InnerSegmentation.mCan hbar c τ θ q / InnerSegmentation.mRestCan hbar c τ θ * InnerSegmentation.dGap θ q =\n                  InnerSegmentation.segFactor θ q ^ 2 ∧\n                InnerSegmentation.mCan hbar c τ θ q =\n                    InnerSegmentation.mRestCan hbar c τ θ *\n                      (InnerSegmentation.segFactor θ q ^ 2 / InnerSegmentation.dGap θ q) ∧\n                  InnerSegmentation.segFactor θ q = 1 / InnerSegmentation.dSR θ q ∧\n                    InnerSegmentation.dGap θ q = Real.cos q / InnerSegmentation.segFactor θ q"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering",
+  "type": "∀ {θ β : ℝ},\n  0 < θ →\n    θ < Real.pi / 2 →\n      |β| < Real.cos θ →\n        (0 < InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β) ∧\n            InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β) ≤ InnerSegmentation.comovingPhase θ β / θ ∧\n              InnerSegmentation.comovingPhase θ β / θ ≤ InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β)) ∧\n          (β = 0 →\n              InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β) = 1 ∧\n                InnerSegmentation.comovingPhase θ β / θ = 1 ∧\n                  InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β) = 1) ∧\n            (β ≠ 0 →\n              InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β) < InnerSegmentation.comovingPhase θ β / θ ∧\n                InnerSegmentation.comovingPhase θ β / θ < InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β) ∧\n                  1 - InnerSegmentation.comovingPhase θ β / θ / InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β) <\n                    1 / 3 *\n                      (1 -\n                        InnerSegmentation.dGap θ (InnerSegmentation.qStar θ β) /\n                          InnerSegmentation.dSR θ (InnerSegmentation.qStar θ β)))"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.exact_three_clock_ordering._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q",
+  "type": "∀ {θ : ℝ},\n  0 < θ →\n    θ < Real.pi / 2 →\n      ∀ (q : ℝ),\n        HasDerivAt (fun x => InnerSegmentation.betaG θ x)\n          (Real.cos θ * Real.sin θ ^ 2 * Real.cos q / Real.sin (InnerSegmentation.eps θ q) ^ 3) q"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_betaG_q._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v",
+  "type": "∀ {hbar c τ θ v : ℝ},\n  0 < c →\n    0 < τ →\n      0 < θ →\n        θ < Real.pi / 2 →\n          |v| < c * Real.cos θ →\n            HasDerivAt (fun w => InnerSegmentation.pCanOfV hbar c τ θ w)\n                (InnerSegmentation.mCan hbar c τ θ (InnerSegmentation.qStar θ (v / c))) v ∧\n              HasDerivAt (fun w => InnerSegmentation.pEffOfV hbar c τ θ w)\n                (InnerSegmentation.mEffDyn hbar c τ θ (InnerSegmentation.qStar θ (v / c))) v"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.hasDerivAt_canonical_and_effective_momentum_vs_v._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence",
+  "type": "∀ {hbar c τ θ : ℝ},\n  0 < hbar →\n    0 < c →\n      0 < τ →\n        0 < θ →\n          θ < Real.pi / 2 →\n            (InnerSegmentation.eps θ (Real.pi / 2) = Real.pi / 2 ∧\n                InnerSegmentation.betaG θ (Real.pi / 2) = Real.cos θ ∧\n                  InnerSegmentation.segFactor θ (Real.pi / 2) = 1 / Real.sin θ ∧\n                    InnerSegmentation.dSR θ (Real.pi / 2) = Real.sin θ ∧\n                      InnerSegmentation.dGap θ (Real.pi / 2) = 0 ∧\n                        Real.cos θ * Real.sin θ ^ 2 * Real.cos (Real.pi / 2) /\n                              Real.sin (InnerSegmentation.eps θ (Real.pi / 2)) ^ 3 =\n                            0 ∧\n                          InnerSegmentation.mEffDyn hbar c τ θ (Real.pi / 2) =\n                            InnerSegmentation.mEffRest hbar c τ θ / Real.sin θ ^ 3) ∧\n              Filter.Tendsto (fun q => InnerSegmentation.mCan hbar c τ θ q)\n                  (nhdsWithin (Real.pi / 2) (Set.Iio (Real.pi / 2))) Filter.atTop ∧\n                Filter.Tendsto (fun q => InnerSegmentation.mCan hbar c τ θ q)\n                  (nhdsWithin (Real.pi / 2) (Set.Ioi (Real.pi / 2))) Filter.atBot"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.limit_point_half_pi_and_divergence._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v",
+  "type": "∀ {θ : ℝ},\n  0 < θ →\n    θ < Real.pi / 2 →\n      (∀ (q : ℝ),\n          |InnerSegmentation.betaG θ q| ≤ Real.cos θ ∧\n            InnerSegmentation.segFactor θ q = 1 / √(1 - InnerSegmentation.betaG θ q ^ 2)) ∧\n        StrictMonoOn (InnerSegmentation.betaG θ) (Set.Ioo (-(Real.pi / 2)) (Real.pi / 2)) ∧\n          ∀ q ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2),\n            |InnerSegmentation.betaG θ q| < Real.cos θ ∧ InnerSegmentation.qStar θ (InnerSegmentation.betaG θ q) = q"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "InnerSegmentation.low_energy_branch_bijection_and_S_of_v._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DynamicalInertiaAndBranches.0.InnerSegmentation.integral_tan_sq",
+  "type": "∀ {θ : ℝ}, 0 < θ → θ < Real.pi / 2 → ∫ (s : ℝ) in 0..θ, Real.tan s ^ 2 = Real.tan θ - θ"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DynamicalInertiaAndBranches.0.InnerSegmentation.rad_diff_le",
+  "type": "∀ (u ts tt : ℝ),\n  0 ≤ ts → ts ≤ tt → 0 < 1 - (u * tt) ^ 2 → 1 - √(1 - (u * ts) ^ 2) ≤ u ^ 2 / (1 + √(1 - (u * tt) ^ 2)) * ts ^ 2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "_private.DynamicalInertiaAndBranches.0.InnerSegmentation.tan_sub_self_lt_third_mul_tan_sq",
+  "type": "∀ {θ : ℝ}, 0 < θ → θ < Real.pi / 2 → Real.tan θ - θ < 1 / 3 * θ * Real.tan θ ^ 2"
+ }
+]

@@ -1,0 +1,50 @@
+theorem VolterraBlock.subtraction_identity (θ Iminus Iplus : Real → Complex) (α x : Real) (Ξ : Complex)
+  (hΞ : Eq (HAdd.hAdd (Iminus x) (Iplus x)) Ξ) :
+  Eq (HSub.hSub (VolterraBlock.uMinus θ Iminus α x) (VolterraBlock.uPlus θ Iplus α x))
+    (HMul.hMul (Complex.exp (HMul.hMul (Neg.neg (HMul.hMul (Complex.ofReal α) (Complex.ofReal x))) Complex.I)) Ξ) :=
+  _
+
+theorem VolterraBlock.uMinus.eq_1 (_θ Iminus : Real → Complex) (α x : Real) :
+  Eq (VolterraBlock.uMinus _θ Iminus α x)
+    (HMul.hMul (Complex.exp (HMul.hMul (Neg.neg (HMul.hMul (Complex.ofReal α) (Complex.ofReal x))) Complex.I))
+      (Iminus x)) :=
+  _
+
+theorem VolterraBlock.uPlus.eq_1 (_θ Iplus : Real → Complex) (α x : Real) :
+  Eq (VolterraBlock.uPlus _θ Iplus α x)
+    (Neg.neg
+      (HMul.hMul (Complex.exp (HMul.hMul (Neg.neg (HMul.hMul (Complex.ofReal α) (Complex.ofReal x))) Complex.I))
+        (Iplus x))) :=
+  _
+
+theorem VolterraBlock.volterra_ode_minus (θ Iminus : Real → Complex) (α x : Real)
+  (hPhase :
+    HasDerivAt (fun (y : Complex) => Complex.exp (HMul.hMul (Neg.neg (HMul.hMul (Complex.ofReal α) y)) Complex.I))
+      (HMul.hMul (Complex.exp (HMul.hMul (Neg.neg (HMul.hMul (Complex.ofReal α) (Complex.ofReal x))) Complex.I))
+        (Neg.neg (HMul.hMul (Complex.ofReal α) Complex.I))) (Complex.ofReal x))
+  (hI :
+    HasDerivAt Iminus
+      (HMul.hMul (θ x) (Complex.exp (HMul.hMul (HMul.hMul (Complex.ofReal α) (Complex.ofReal x)) Complex.I))) x) :
+  HasDerivAt (VolterraBlock.uMinus θ Iminus α)
+    (HSub.hSub (θ x) (HMul.hMul (HMul.hMul (Complex.ofReal α) Complex.I) (VolterraBlock.uMinus θ Iminus α x))) x :=
+  _
+
+theorem VolterraBlock.volterra_ode_plus (θ Iplus : Real → Complex) (α x : Real)
+  (hPhase :
+    HasDerivAt (fun (y : Complex) => Complex.exp (HMul.hMul (Neg.neg (HMul.hMul (Complex.ofReal α) y)) Complex.I))
+      (HMul.hMul (Complex.exp (HMul.hMul (Neg.neg (HMul.hMul (Complex.ofReal α) (Complex.ofReal x))) Complex.I))
+        (Neg.neg (HMul.hMul (Complex.ofReal α) Complex.I))) (Complex.ofReal x))
+  (hI :
+    HasDerivAt Iplus
+      (Neg.neg
+        (HMul.hMul (θ x) (Complex.exp (HMul.hMul (HMul.hMul (Complex.ofReal α) (Complex.ofReal x)) Complex.I)))) x) :
+  HasDerivAt (VolterraBlock.uPlus θ Iplus α)
+    (HSub.hSub (θ x) (HMul.hMul (HMul.hMul (Complex.ofReal α) Complex.I) (VolterraBlock.uPlus θ Iplus α x))) x :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

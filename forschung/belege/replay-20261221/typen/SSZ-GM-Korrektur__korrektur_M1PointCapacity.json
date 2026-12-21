@@ -1,0 +1,391 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.D2_nonneg",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D), 0 ≤ self.D2"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.D4_nonneg",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D), 0 ≤ self.D4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.cont_pos",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D), ContinuousOn self.w (Set.Ici 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.dw_nonneg",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D) (r : ℝ), 0 < r → 0 ≤ self.dw r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.inner_morrey",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D) (R : ℝ), 0 < R → self.w R ^ 4 ≤ 27 * self.D4 * R"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.le_one",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D) (r : ℝ), 0 < r → self.w r ≤ 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.mk.inj",
+  "type": "∀ {w dw : ℝ → ℝ} {D2 D4 : ℝ} {D2_nonneg : 0 ≤ D2} {D4_nonneg : 0 ≤ D4} {zero_at_origin : w 0 = 0}\n  {pos_on_pos : ∀ (r : ℝ), 0 < r → 0 < w r} {le_one : ∀ (r : ℝ), 0 < r → w r ≤ 1}\n  {cont_pos : ContinuousOn w (Set.Ici 0)} {tendsto_one : Filter.Tendsto w Filter.atTop (nhds 1)}\n  {dw_nonneg : ∀ (r : ℝ), 0 < r → 0 ≤ dw r} {inner_morrey : ∀ (R : ℝ), 0 < R → w R ^ 4 ≤ 27 * D4 * R}\n  {outer_cauchy : ∀ (R : ℝ), 0 < R → (1 - w R) ^ 2 ≤ D2 / R} {w_1 dw_1 : ℝ → ℝ} {D2_1 D4_1 : ℝ} {D2_nonneg_1 : 0 ≤ D2_1}\n  {D4_nonneg_1 : 0 ≤ D4_1} {zero_at_origin_1 : w_1 0 = 0} {pos_on_pos_1 : ∀ (r : ℝ), 0 < r → 0 < w_1 r}\n  {le_one_1 : ∀ (r : ℝ), 0 < r → w_1 r ≤ 1} {cont_pos_1 : ContinuousOn w_1 (Set.Ici 0)}\n  {tendsto_one_1 : Filter.Tendsto w_1 Filter.atTop (nhds 1)} {dw_nonneg_1 : ∀ (r : ℝ), 0 < r → 0 ≤ dw_1 r}\n  {inner_morrey_1 : ∀ (R : ℝ), 0 < R → w_1 R ^ 4 ≤ 27 * D4_1 * R}\n  {outer_cauchy_1 : ∀ (R : ℝ), 0 < R → (1 - w_1 R) ^ 2 ≤ D2_1 / R},\n  { w := w, dw := dw, D2 := D2, D4 := D4, D2_nonneg := D2_nonneg, D4_nonneg := D4_nonneg,\n        zero_at_origin := zero_at_origin, pos_on_pos := pos_on_pos, le_one := le_one, cont_pos := cont_pos,\n        tendsto_one := tendsto_one, dw_nonneg := dw_nonneg, inner_morrey := inner_morrey,\n        outer_cauchy := outer_cauchy } =\n      { w := w_1, dw := dw_1, D2 := D2_1, D4 := D4_1, D2_nonneg := D2_nonneg_1, D4_nonneg := D4_nonneg_1,\n        zero_at_origin := zero_at_origin_1, pos_on_pos := pos_on_pos_1, le_one := le_one_1, cont_pos := cont_pos_1,\n        tendsto_one := tendsto_one_1, dw_nonneg := dw_nonneg_1, inner_morrey := inner_morrey_1,\n        outer_cauchy := outer_cauchy_1 } →\n    w = w_1 ∧ dw = dw_1 ∧ D2 = D2_1 ∧ D4 = D4_1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.mk.injEq",
+  "type": "∀ (w dw : ℝ → ℝ) (D2 D4 : ℝ) (D2_nonneg : 0 ≤ D2) (D4_nonneg : 0 ≤ D4) (zero_at_origin : w 0 = 0)\n  (pos_on_pos : ∀ (r : ℝ), 0 < r → 0 < w r) (le_one : ∀ (r : ℝ), 0 < r → w r ≤ 1)\n  (cont_pos : ContinuousOn w (Set.Ici 0)) (tendsto_one : Filter.Tendsto w Filter.atTop (nhds 1))\n  (dw_nonneg : ∀ (r : ℝ), 0 < r → 0 ≤ dw r) (inner_morrey : ∀ (R : ℝ), 0 < R → w R ^ 4 ≤ 27 * D4 * R)\n  (outer_cauchy : ∀ (R : ℝ), 0 < R → (1 - w R) ^ 2 ≤ D2 / R) (w_1 dw_1 : ℝ → ℝ) (D2_1 D4_1 : ℝ) (D2_nonneg_1 : 0 ≤ D2_1)\n  (D4_nonneg_1 : 0 ≤ D4_1) (zero_at_origin_1 : w_1 0 = 0) (pos_on_pos_1 : ∀ (r : ℝ), 0 < r → 0 < w_1 r)\n  (le_one_1 : ∀ (r : ℝ), 0 < r → w_1 r ≤ 1) (cont_pos_1 : ContinuousOn w_1 (Set.Ici 0))\n  (tendsto_one_1 : Filter.Tendsto w_1 Filter.atTop (nhds 1)) (dw_nonneg_1 : ∀ (r : ℝ), 0 < r → 0 ≤ dw_1 r)\n  (inner_morrey_1 : ∀ (R : ℝ), 0 < R → w_1 R ^ 4 ≤ 27 * D4_1 * R)\n  (outer_cauchy_1 : ∀ (R : ℝ), 0 < R → (1 - w_1 R) ^ 2 ≤ D2_1 / R),\n  ({ w := w, dw := dw, D2 := D2, D4 := D4, D2_nonneg := D2_nonneg, D4_nonneg := D4_nonneg,\n        zero_at_origin := zero_at_origin, pos_on_pos := pos_on_pos, le_one := le_one, cont_pos := cont_pos,\n        tendsto_one := tendsto_one, dw_nonneg := dw_nonneg, inner_morrey := inner_morrey,\n        outer_cauchy := outer_cauchy } =\n      { w := w_1, dw := dw_1, D2 := D2_1, D4 := D4_1, D2_nonneg := D2_nonneg_1, D4_nonneg := D4_nonneg_1,\n        zero_at_origin := zero_at_origin_1, pos_on_pos := pos_on_pos_1, le_one := le_one_1, cont_pos := cont_pos_1,\n        tendsto_one := tendsto_one_1, dw_nonneg := dw_nonneg_1, inner_morrey := inner_morrey_1,\n        outer_cauchy := outer_cauchy_1 }) =\n    (w = w_1 ∧ dw = dw_1 ∧ D2 = D2_1 ∧ D4 = D4_1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.mk.sizeOf_spec",
+  "type": "∀ (w dw : ℝ → ℝ) (D2 D4 : ℝ) (D2_nonneg : 0 ≤ D2) (D4_nonneg : 0 ≤ D4) (zero_at_origin : w 0 = 0)\n  (pos_on_pos : ∀ (r : ℝ), 0 < r → 0 < w r) (le_one : ∀ (r : ℝ), 0 < r → w r ≤ 1)\n  (cont_pos : ContinuousOn w (Set.Ici 0)) (tendsto_one : Filter.Tendsto w Filter.atTop (nhds 1))\n  (dw_nonneg : ∀ (r : ℝ), 0 < r → 0 ≤ dw r) (inner_morrey : ∀ (R : ℝ), 0 < R → w R ^ 4 ≤ 27 * D4 * R)\n  (outer_cauchy : ∀ (R : ℝ), 0 < R → (1 - w R) ^ 2 ≤ D2 / R),\n  sizeOf\n      { w := w, dw := dw, D2 := D2, D4 := D4, D2_nonneg := D2_nonneg, D4_nonneg := D4_nonneg,\n        zero_at_origin := zero_at_origin, pos_on_pos := pos_on_pos, le_one := le_one, cont_pos := cont_pos,\n        tendsto_one := tendsto_one, dw_nonneg := dw_nonneg, inner_morrey := inner_morrey,\n        outer_cauchy := outer_cauchy } =\n    1 + sizeOf D2 + sizeOf D4 + sizeOf D2_nonneg + sizeOf D4_nonneg + sizeOf zero_at_origin"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.outer_cauchy",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D) (R : ℝ), 0 < R → (1 - self.w R) ^ 2 ≤ self.D2 / R"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.pos_on_pos",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D) (r : ℝ), 0 < r → 0 < self.w r"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.tendsto_one",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D), Filter.Tendsto self.w Filter.atTop (nhds 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.CapacityProfile1D.zero_at_origin",
+  "type": "∀ (self : SSZ.M1.CapacityProfile1D), self.w 0 = 0"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_1",
+  "type": "(3 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_10",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (r : ℝ),\n  0 < r → 0 ≤ if 0 < r ∧ r < p.ell then 1 / (2 * √(r * p.ell)) else 0"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_11",
+  "type": "(26 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_12",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (R : ℝ), 0 < R → min 1 √(R / p.ell) ^ 4 ≤ 27 * (1 / (16 * p.ell)) * R"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_13",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (R : ℝ), 0 < R → (1 - min 1 √(R / p.ell)) ^ 2 ≤ p.ell / 4 / R"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_2",
+  "type": "(15 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_3",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), 0 ≤ p.ell / 4"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_4",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), 0 ≤ 1 / (16 * p.ell)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_5",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), min 1 √(0 / p.ell) = 0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_6",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (r : ℝ), 0 < r → 0 < min 1 √(r / p.ell)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_7",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (x : ℝ), 0 < x → min 1 √(x / p.ell) ≤ 1"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_8",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  ContinuousOn (fun b => min 1 (((fun x => √x) ∘ fun x => id x / p.ell) b)) (Set.Ici 0)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile._proof_9",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), Filter.Tendsto (fun r => min 1 √(r / p.ell)) Filter.atTop (nhds 1)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZ.M1.pointCapEnergy p (SSZ.M1.halfPowerCapProfile p) = p.ell / p.G"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.halfPowerCapProfile_energy._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCapEnergy._proof_1",
+  "type": "(1 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCapEnergy._proof_2",
+  "type": "(7 + 1).AtLeastTwo"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.pointCapEnergy_nonneg",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (c : SSZ.M1.CapacityProfile1D), 0 ≤ SSZ.M1.pointCapEnergy p c"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters) (c : SSZ.M1.CapacityProfile1D),\n  p.ell / (3 * √3 * p.G) ≤ SSZ.M1.pointCapEnergy p c"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "name": "SSZ.M1.pointCap_morrey_lower._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.pointCapacity_bounds",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  p.ell / (3 * √3 * p.G) ≤ SSZ.M1.pointCapacity p ∧ SSZ.M1.pointCapacity p ≤ p.ell / p.G"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.pointCapacity_pos",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters), 0 < SSZ.M1.pointCapacity p"
+ }
+]

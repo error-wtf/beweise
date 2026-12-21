@@ -1,0 +1,59 @@
+theorem SSZ.M1.SafeField._proof_1 : Nat.AtLeastTwo (HAdd.hAdd (OfNat.ofNat 3) (OfNat.ofNat 1)) := _
+
+theorem SSZ.M1.SafeField._proof_2 :
+  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure SSZPaper.Korrektur.Analytic.Space)
+    SSZPaper.Korrektur.Analytic.Space :=
+  _
+
+theorem SSZ.M1.mask_fourth (m : SSZ.M1.Mask) (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (hy : SSZ.M1.SafeField y)
+  (hi :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y x) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume) :
+  MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.M1.maskedField m y) x) (OfNat.ofNat 2))
+    MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.M1.mask_safe (m : SSZ.M1.Mask) (y : SSZPaper.Korrektur.Analytic.SegmentProfile) (hy : SSZ.M1.SafeField y) :
+  SSZ.M1.SafeField (SSZ.M1.maskedField m y) :=
+  _
+
+theorem SSZ.M1.safe_admissible (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (f : SSZPaper.Korrektur.Analytic.MatterProfile) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (hy : SSZ.M1.SafeField y)
+  (hi :
+    MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y x) (OfNat.ofNat 2)) MeasureTheory.MeasureSpace.volume)
+  (hj : LT.lt (OfNat.ofNat 0) (SSZPaper.Korrektur.Analytic.weightedNorm f y)) :
+  SSZPaper.Korrektur.Analytic.QuarticAdmissible p f y :=
+  _
+
+theorem SSZ.M1.safe_weight :
+  forall {y : SSZPaper.Korrektur.Analytic.SegmentProfile},
+  SSZ.M1.SafeField y → (forall {f : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume → (forall (x : SSZPaper.Korrektur.Analytic.Space),
+    LE.le (OfNat.ofNat 0) (f x)) →
+  (forall {a : Real},
+  LE.le (Neg.neg (OfNat.ofNat 4)) a → LE.le a (OfNat.ofNat 4) → And
+    (MeasureTheory.Integrable
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      HMul.hMul (Real.exp (HMul.hMul a (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))) (f x))
+      MeasureTheory.MeasureSpace.volume)
+    (LE.le
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+        HMul.hMul (Real.exp (HMul.hMul a (SSZPaper.Korrektur.Analytic.SegmentProfile.y y x))) (f x)))
+      (HMul.hMul (OfNat.ofNat 256)
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => f x)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

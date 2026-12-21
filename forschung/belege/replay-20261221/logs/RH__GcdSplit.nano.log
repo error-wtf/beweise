@@ -1,0 +1,31 @@
+theorem gcd_split_reconstruct :
+  forall {d r s : Nat}, Eq (Nat.gcd r s) (OfNat.ofNat 1) → Eq (Nat.gcd (HMul.hMul d r) (HMul.hMul d s)) d :=
+  _
+
+theorem gcd_split_squarefree :
+  forall {m n : Nat}, Iff (Squarefree (HMul.hMul m n)) (And (Nat.Coprime m n) (And (Squarefree m) (Squarefree n))) :=
+  _
+
+theorem gcd_split_structure :
+  forall {a b : Nat},
+  Squarefree a → Squarefree b → And (Nat.Coprime (HDiv.hDiv a (Nat.gcd a b)) (HDiv.hDiv b (Nat.gcd a b)))
+    (And (Nat.Coprime (Nat.gcd a b) (HDiv.hDiv a (Nat.gcd a b)))
+      (Nat.Coprime (Nat.gcd a b) (HDiv.hDiv b (Nat.gcd a b)))) :=
+  _
+
+theorem moebius_gcd_split :
+  forall {a b : Nat},
+  Squarefree a → Squarefree b → Eq
+    (HMul.hMul
+      (HMul.hMul (HPow.hPow (DFunLike.coe ArithmeticFunction.moebius (Nat.gcd a b)) (OfNat.ofNat 2))
+        (DFunLike.coe ArithmeticFunction.moebius (HDiv.hDiv a (Nat.gcd a b))))
+      (DFunLike.coe ArithmeticFunction.moebius (HDiv.hDiv b (Nat.gcd a b))))
+    (HMul.hMul (DFunLike.coe ArithmeticFunction.moebius a) (DFunLike.coe ArithmeticFunction.moebius b)) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

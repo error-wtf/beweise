@@ -1,0 +1,47 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "PlateauCriterion.finite",
+  "type": "∀ {X : Type u_1} (J H : X → ℝ),\n  (∀ (x : X), 0 < J x) →\n    ∀ (E : ℝ) (e : ℝ → ℝ),\n      (∀ Q > 0, ∀ (b : ℝ), b ≤ e Q ↔ ∀ (x : X), b ≤ Q ^ 2 / (4 * J x) + H x) →\n        (∀ Q > 0, e Q ≤ E) → ((∃ Q > 0, e Q = E) ↔ ∃ B, ∀ (x : X), 4 * J x * (E - H x) ≤ B)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "PlateauCriterion.threshold",
+  "type": "∀ {X : Type u_1} (J H : X → ℝ),\n  (∀ (x : X), 0 < J x) →\n    ∀ (E Q e : ℝ),\n      (∀ (b : ℝ), b ≤ e ↔ ∀ (x : X), b ≤ Q ^ 2 / (4 * J x) + H x) →\n        e ≤ E → (e = E ↔ ∀ (x : X), 4 * J x * (E - H x) ≤ Q ^ 2)"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.deficit_of_weighted_bound",
+  "type": "∀ {J T d B : ℝ}, 0 < J → 0 < T → J * d ^ 2 ≤ B * T → 4 * J * (d - T) ≤ B"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.finitePlateauTarget_iff",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p ↔\n    (∃ B,\n        ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n          4 * SSZPaper.Korrektur.Plateau.J4 p u * (SSZ.M1.asymptoticPlateau p - SSZPaper.Korrektur.Plateau.H4 p u) ≤\n            B) ∧\n      ∀ Q > 0,\n        SSZ.M1.quarticInfimum p Q < SSZ.M1.asymptoticPlateau p →\n          ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "name": "SSZ.M1.saturation_iff_deficit",
+  "type": "∀ (p : SSZPaper.Korrektur.Analytic.Parameters),\n  (∃ Q > 0, SSZ.M1.quarticInfimum p Q = SSZ.M1.asymptoticPlateau p) ↔\n    ∃ B,\n      ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),\n        4 * SSZPaper.Korrektur.Plateau.J4 p u * (SSZ.M1.asymptoticPlateau p - SSZPaper.Korrektur.Plateau.H4 p u) ≤ B"
+ }
+]
