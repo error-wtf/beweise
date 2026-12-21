@@ -1,5 +1,11 @@
 # Änderungen am Archiv
 
+## 21.12.2026 (A11-DIRECT & V26-No-Go) – Direkte Taylor–Laplace-Reihe & Nicht-Eindeutigkeit von `sech η`
+
+- **Neu (`beweisversuche/RH_A11/`, 19/19 `#print axioms`, 0 `sorry`):** [LandauTaylorDirect.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/LandauTaylorDirect.lean) ([Doku](forschung/riemann/prim-inversion/A11_LandauTaylorDirect.md)) — **3/3**: `pow_div_factorial_le_exp_div_pow`, `moment_integrableOn_of_laplace_shift` und `laplace_hasSum_taylor_moments` (direkter Reihen-Integral-Austausch ohne wiederholte Differentiation unter dem Integral).
+- **Neu (`beweisversuche/V26_SagnacClosure/`, 96/96 `#print axioms`, 0 `sorry`):** [ClockSelectionNoGo.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/ClockSelectionNoGo.lean) ([Doku](forschung/ssz/phasemodelle/v25/V26_ClockSelectionNoGo.md)) — **8/8**: Gegenfamilie $D_\lambda(\eta) = \operatorname{sech}\eta \exp(-\lambda\tanh^4\eta)$ ($\lambda > 0 \implies D_\lambda \neq \operatorname{sech}$, erfüllt Ruhenormierung, Positivität, Geradheit und $D_\lambda(\eta) \to 0$).
+- **Offen:** A11-Zeta-Anbindung & Konvergenzabszissen-Widerspruch, Poisson–Fourier-Inversion, unbedingter arithmetischer Producer (`RiemannHypothesis`), T09 (`CAP-DEFICIT`, obere Schranke, Straffheit), unabhängige V26-Selektion und gemeinsame dynamische Metrik.
+
 ## 21.12.2026 (RH / A11) – Nichtverschwindung des kanonischen dyadischen Mellin-Zählers
 
 - **Neu unter `forschung/abdeckung/dossiers/beweisversuche/RH_A11/`** (außerhalb des Voll-Replays, sodass `quittung.json` und `Release`-CI grün bleiben): [CanonicalMellinNonvanishing.lean](forschung/abdeckung/dossiers/beweisversuche/RH_A11/CanonicalMellinNonvanishing.lean) ([Doku](forschung/riemann/prim-inversion/A11_CanonicalMellinNonvanishing.md)) — **11/11 Sätze** mit Lean 4 `v4.35.0-rc4`, `-DwarningAsError=true`, **0 `sorry`**, ausschließlich Standardaxiomen (`propext`, `Classical.choice`, `Quot.sound`):
