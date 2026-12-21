@@ -2,12 +2,12 @@
 
 ## 21.12.2026 – M1: Abschluss von T04, T01, T05, T03 (8 / 9 Hauptziele) & T09-Vorarbeiten + je eine erklärende `.md` pro neuem Modul
 
-14 neue Lean-4-Module unter `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/` (alle lokal mit Lean 4 v4.35.0-rc4, `-DwarningAsError=true`, **0 `sorry`**, 0 eigene `axiom`-Deklarationen kompiliert) sowie **14 zugehörige erklärende Herleitungs-`.md`-Dateien** unter [`HERLEITUNGEN/`](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/README.md):
+17 neue Lean-4-Module unter `forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/korrektur/` (alle lokal mit Lean 4 v4.35.0-rc4, `-DwarningAsError=true`, **0 `sorry`**, 0 eigene `axiom`-Deklarationen kompiliert) sowie **17 zugehörige erklärende Herleitungs-`.md`-Dateien** unter [`HERLEITUNGEN/`](forschung/fassungen-korrigiert/2026-12-11/SSZ-GM-Korrektur/HERLEITUNGEN/README.md):
 - **T04 (`FlatCompactnessTarget`):** `M1FlatTightness.lean`, `M1FlatClosure.lean` (`SSZ.M1.flat_compactness_target`).
 - **T01 (`FlatThresholdTarget`):** `M1FlatThreshold.lean` (`SSZ.M1.flat_threshold_target`).
 - **T05 (`CapCompactnessTarget`) & T03 (`CappedGravityExistenceTarget`):** `M1CapCore.lean`, `M1CapSplit.lean`, `M1CapBinding.lean`, `M1CapTightness.lean`, `M1CapDichotomy.lean`, `M1CapNoSplit.lean`, `M1CapClosure.lean` (`SSZ.M1.cap_compactness_target`, `SSZ.M1.capped_gravity_existence_target`).
-- **T09 (`FinitePlateauTarget`, in Arbeit):** `M1RadialHardy.lean`, `M1PlateauCore.lean`, `M1PointCapacity.lean`, `M1PlateauRecovery.lean` (unbedingte gleichmäßige obere Schranke `quarticInfimum_uniform_upper`).
-- Aktualisiert: `README.md`, `forschung/abdeckung/ANALYTIC_TARGETS_STATUS.md`, `HERLEITUNGEN/README.md`. *(Hinweis: Die Registrierung dieser 14 Module in `forschung/module.json` inkl. zentralem Nanoda-Voll-Replay folgt nach Abschluss von T09.)*
+- **T09 (`FinitePlateauTarget`, in Arbeit):** `M1RadialHardy.lean`, `M1PlateauCore.lean`, `M1PointCapacity.lean`, `M1PlateauRecovery.lean`, `M1PlateauAsymptotic.lean`, `M1BoundedT08.lean`, `M1BoundedMinimizer.lean` (asymptotische Plateauenergie `E*`, gleichmäßige obere Schranke, gewichtete `W₄`-Unterhalbstetigkeit und Minimiererexistenz aus konvergenten `BoundedField`-Folgen).
+- Aktualisiert: `README.md`, `forschung/abdeckung/ANALYTIC_TARGETS_STATUS.md`, `HERLEITUNGEN/README.md`. *(Hinweis: Die Registrierung dieser 17 Module in `forschung/module.json` inkl. zentralem Nanoda-Voll-Replay folgt nach Abschluss von T09.)*
 
 ## 15.12.2026 – Abschluss von T08 (`QuarticCompactnessTarget`) und T07 (`QuarticSmallChargeTarget`) in M1 & Gesamtreplay (409 Module, 5.833 Theoreme)
 

@@ -32,7 +32,7 @@ Quittungen und Manifest liegen unter `../PRUEFUNG/`.
 
 ## Ergänzung vom 21. Dezember 2026 (T04, T01, T05, T03 sowie T09-Vorarbeiten)
 
-Alle nachfolgenden 14 Module sind unter Lean 4 v4.35.0-rc4 mit `-DwarningAsError=true`, **0 `sorry`** und 0 eigenen `axiom`-Deklarationen lokal kompiliert (`OLEAN_OK`). Die Einbindung in das zentrale Voll-Replay (`forschung/module.json` / Nanoda) steht als nächster Schritt nach Abschluss von T09 aus.
+Alle nachfolgenden 17 Module sind unter Lean 4 v4.35.0-rc4 mit `-DwarningAsError=true`, **0 `sorry`** und 0 eigenen `axiom`-Deklarationen lokal kompiliert (`OLEAN_OK`). Die Einbindung in das zentrale Voll-Replay (`forschung/module.json` / Nanoda) steht als nächster Schritt nach Abschluss von T09 aus.
 
 | Dokument | Lean-Modul | Ziel | Stand |
 |---|---|---|---|
@@ -50,4 +50,7 @@ Alle nachfolgenden 14 Module sind unter Lean 4 v4.35.0-rc4 mit `-DwarningAsError
 | [M1_PlateauCore.md](M1_PlateauCore.md) | `M1PlateauCore.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
 | [M1_PointCapacity.md](M1_PointCapacity.md) | `M1PointCapacity.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
 | [M1_PlateauRecovery.md](M1_PlateauRecovery.md) | `M1PlateauRecovery.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
+| [M1_PlateauAsymptotic.md](M1_PlateauAsymptotic.md) | `M1PlateauAsymptotic.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
+| [M1_BoundedT08.md](M1_BoundedT08.md) | `M1BoundedT08.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
+| [M1_BoundedMinimizer.md](M1_BoundedMinimizer.md) | `M1BoundedMinimizer.lean` | T09 (`FinitePlateauTarget`, in Arbeit) | lokal geprüft (`OLEAN_OK`, 0 `sorry`, Standardaxiome) |
 
