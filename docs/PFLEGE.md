@@ -21,6 +21,7 @@ python3 -IB tools/build_rh_roadmap.py
 python3 -IB tools/build_ssz_index.py
 python3 -IB tools/build_ssz_related_index.py
 python3 -IB tools/build_research_register.py
+python3 -IB tools/check_scientific_integrity.py
 python3 -IB tools/compare_statements.py
 python3 -IB tools/verify_versions.py   # nur vor Ort: braucht die Ordner ausserhalb des Repos
 python3 -IB tools/verify_mathverify.py --require-replay   # Prüfer: schreiben nichts
@@ -44,7 +45,7 @@ VERZEICHNIS` wird nur vor Ort geschrieben (und braucht die Bestände außerhalb 
 `python3 -IB tools/build_source_inventory.py --check`.
 
 Nur prüfen und nichts schreiben die Prüfer: `tools/verify_mathverify.py --require-replay`, `tools/verify_ssz.py`,
-`tools/verify_ssz_related.py` und `tools/verify_archive.py` (Quittungen, Rohbelege, Importmengen, Axiomzeilen, Register
+`tools/verify_ssz_related.py`, `tools/check_scientific_integrity.py` und `tools/verify_archive.py` (Quittungen, Rohbelege, Importmengen, Axiomzeilen, Register
 und Links gegen die festgehaltenen Hashes) und `tools/check_release.py` als Ganzes (Manifest, Prüfer, alle `--check`,
 auf diesem Rechner zusätzlich die Berechtigungs-Vorprüfung). Was das Tor auf einem Rechner ohne örtliche Bestände nicht
 prüfen kann, sagt seine Schlusszeile ([REPRODUCTION.md](../forschung/abdeckung/REPRODUCTION.md)).

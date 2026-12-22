@@ -15,6 +15,10 @@ Beweis; keine Umbenennung offener Probleme in bewiesene Resultate; keine künstl
 widerlegte Aussagen bleiben als solche registriert; Carmens ursprüngliche SSZ, ihre Urheberschaft und ihre
 wissenschaftliche Intuition sind zu bewahren.
 
+## Verbindliches Integritätsgate
+
+Jede neue oder geänderte Audit-Einheit wird zusätzlich gegen das [achtteilige Integritätsregelwerk](../../docs/SCIENTIFIC_INTEGRITY.md) geprüft. Das Review-Dokument und das maschinenlesbare Goldset enthalten für jedes Prinzip Status, Severity P0–P2, Evidenzstufe L0/L1/L2, konkrete Fundstelle und Maßnahme. Offene P0/P1-Befunde blockieren `verified`; begründete Nichtanwendbarkeit wird als solche dokumentiert und nicht als empirischer Erfolg gezählt.
+
 ## Rollen
 
 | Rolle | Wer | Aufgabe | Schreibt |

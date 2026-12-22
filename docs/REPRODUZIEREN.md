@@ -1,5 +1,7 @@
 # Reproduktion und Nachweise
 
+Vor jedem Prüflauf gelten die [verbindlichen Integritätsprinzipien](SCIENTIFIC_INTEGRITY.md). Eingaben und Akzeptanzkriterien werden vorab eingefroren; die Regeneration erfolgt aus versionierten Quellen in einem frischen Ausgabeverzeichnis. Koordinatoren-Läufe, Subagenten und externe Drittprüfungen werden nicht gleichgesetzt.
+
 ## Archiv- und Dokumentationsprüfungen
 
 Aus dem Repo-Wurzelverzeichnis mit Python ≥3.11:

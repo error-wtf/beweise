@@ -1,5 +1,7 @@
 # Beweise und Grenzen lesen
 
+Verbindlich ist das [Integritäts- und Review-Regelwerk](SCIENTIFIC_INTEGRITY.md) mit den acht Prinzipien Zero Fitting, Anti-Circularity, Independent Derivation, Fixed-Input Validation, Predictive Validation, No Post-hoc Adjustment, Independent Verification und Falsification First. „Fitness“ bezeichnet hier ausschließlich mathematische und methodische Tragfähigkeit.
+
 ## Eigene Riemann-Linie
 
 Bei der eigenen Volterra-Forschung ist die offene Aussage die analytische Kontrolle des konkreten Xi- bzw. Jump-Produzenten im ganzen relevanten Gebiet. Eine Lean-Implikation `P → RiemannHypothesis` beweist RH nicht ohne `P`. Eine Äquivalenz kann sogar zeigen, warum `P` ebenso schwer ist; `rightLocalFloor_iff_RH` ist ein solcher Wegweiser. Das `LogPole`-Argument schließt eine lokale Untergrenze am Nullstellen-Pol aus, setzt die Untergrenze für den echten Produzenten aber nicht selbst durch. Dieser Befund ist logisch unabhängig davon, dass die externe Alpöge-Linie andere Methoden erfolgreich formalisiert hat.
