@@ -1,5 +1,10 @@
 # Änderungen am Archiv
 
+## 22.12.2026 (V26: Dynamik-Erweiterung der frequenzbasierten Rekonstruktion)
+
+- **Erweitert (`beweisversuche/V26_SagnacClosure/`, jetzt 41/41 `#print axioms`, Whitelist-geprüft, 0 `sorry`):**
+  - [DynamicReciprocalFrequencyReconstruction.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean) ([Doku](forschung/ssz/phasemodelle/v25/V26_DynamicReciprocalFrequencyReconstruction.md)) — **+13 Theoreme (28 → 41)**: zeitabhängiges Doppler-Paar `DynRecipDoppler` (punktweise `RecipDoppler`), Koordinatenbeschleunigung aus der Quotientenregel **`dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²`** und **`a = c·dβ/dt`** (HasDerivAt-Hypothesen), Rapiditätsänderungsrate **`η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)`**, `sech = 1/cosh` mit **`sech² = 1 − tanh²`** und Kettenregel, Rapiditätsform **`dβ/dt = sech²η·η̇`** bzw. **`a = c·sech²η·η̇`**, Eigenzeitintegrand **`= 2f₀/(f₊+f₋) = 1/γ(t)`** und **Eigenzeitintegral `τ = ∫ dRec dt = ∫ 2f₀/(f₊+f₋) dt`** (Integranden-Gleichheit via `intervalIntegral.integral_congr`, kein Grenzwert-Verdrehen). Scope unverändert: Differenzierbarkeit als Hypothese, keine Uhrenselektion; **weiter offen: Konvergenz der diskreten Approximation**. Alle 12 Dossier-Module frisch kompiliert (Exit 0), compile.log neu erzeugt, MITMODUL-Zeilen in allen 11 Geschwister-Logs aktualisiert (**193/193** `#print axioms` im Dossier).
+
 ## 22.12.2026 (V26: frequenzbasierte Euler–Sagnac-Rekonstruktion, algebraischer Kern)
 
 - **Neu (`beweisversuche/V26_SagnacClosure/`, 28/28 `#print axioms`, Whitelist-geprüft, 0 `sorry`):**

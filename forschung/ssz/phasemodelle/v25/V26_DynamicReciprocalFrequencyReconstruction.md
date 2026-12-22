@@ -3,7 +3,7 @@
 **Lean-Modul:** [`DynamicReciprocalFrequencyReconstruction.lean`](../../../abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean)  
 **Compile-Log:** [`DynamicReciprocalFrequencyReconstruction.compile.log`](../../../abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.compile.log)  
 **Namensraum:** `SSZ.V26.Freq`  
-**Status:** `28/28` `#print axioms` streng geprüft (`-DwarningAsError=true`, `0 sorry`, ausschließlich `propext`, `Classical.choice`, `Quot.sound`); alle 12 Dossier-Module frisch mitkompiliert (Exit 0).
+**Status:** `41/41` `#print axioms` streng geprüft (`-DwarningAsError=true`, `0 sorry`, ausschließlich `propext`, `Classical.choice`, `Quot.sound`); alle 12 Dossier-Module frisch mitkompiliert (Exit 0).
 
 ## Inhalt
 
@@ -31,6 +31,19 @@ einem reziproken Doppler-Paar f₊, f₋ mit Referenzfrequenz f₀ rekonstruiert
 Zahlenbeispiel (als `example`-Blöcke im Modul): n₊ = 16, n₋ = 4, f₀ = 10 Hz ergibt
 β = 3/5, γ = 5/4, t̃ = 1 s, τ̃ = 4/5 s, J̃ = 8.
 
+## Dynamik-Erweiterung (zeitabhängige Frequenzen)
+
+| Theorem | Aussage |
+| :--- | :--- |
+| `DynRecipDoppler`, `atTime`, `betaDyn`/`gammaDyn`/`dDyn`/`rapidityDyn` | Zeitabhängiges Doppler-Paar; punktweise gelten alle Kern-Identitäten (`β(t) = tanh η(t)`, `γ(t) = cosh η(t)`, `D(t) = 1/γ(t)`). |
+| `hasDerivAt_betaDyn` | Quotientenregel: `dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²` (HasDerivAt-Hypothesen). |
+| `hasDerivAt_coordAccel` | Koordinatenbeschleunigung `a = c·dβ/dt`. |
+| `hasDerivAt_rapidityDyn` | `η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)`. |
+| `sech`, `sech_sq_eq_one_sub_tanh_sq`, `hasDerivAt_tanh_chain` | `sech = 1/cosh`, `sech² = 1 − tanh²`, Kettenregel `d/dt tanh(f(t)) = sech²·f'`. |
+| `hasDerivAt_betaDyn_sech`, `hasDerivAt_coordAccel_sech` | Rapiditätsform: `dβ/dt = sech²η·η̇`, `a = c·sech²η·η̇`. |
+| `properTimeIntegrand_eq`, `properTimeIntegrand_eq_inv_gammaDyn` | Eigenzeitintegrand `= 2f₀/(f₊+f₋) = 1/γ(t)`. |
+| `integral_properTime_eq` | `τ = ∫_a^b dRec dt = ∫_a^b 2f₀/(f₊+f₋) dt` (Integranden-Gleichheit, kein Grenzwert-Verdrehen). |
+
 ## Methodische Einordnung (verbindlich)
 
 - Die reziproke Doppler-Beziehung `f₊ · f₋ = f₀²` ist eine **Hypothese** der Struktur
@@ -40,6 +53,7 @@ Zahlenbeispiel (als `example`-Blöcke im Modul): n₊ = 16, n₋ = 4, f₀ = 10 
 - Die Messanordnung (Synchronisation, Signalrichtung, Signallaufzeit) und die Frage,
   ob gemessene Doppler-Frequenzen mit gezählten Traversal-Zeiten gleichgesetzt werden
   dürfen, bleiben außerhalb dieses Moduls.
-- **Nicht enthalten** (spätere Einheiten): Beschleunigungsrekonstruktion aus
-  Frequenzänderungen (`HasDerivAt`), das Eigenzeitintegral und die Konvergenz der
-  diskreten Approximation.
+- Differenzierbarkeit wird in der Dynamik-Erweiterung als `HasDerivAt`-Hypothese
+  getragen; die physikalische Interpretation (Messanordnung, Uhrenselektion,
+  Signallaufzeit) bleibt außerhalb.
+- **Weiter offen:** die Konvergenz der diskreten Approximation.

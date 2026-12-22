@@ -329,4 +329,160 @@ example : tickPhase 16 4 = 8 := by
   unfold tickPhase
   norm_num
 
+/-! ## Dynamik-Erweiterung: zeitabhängige Frequenzen, Beschleunigung, Eigenzeitintegral
+
+Erweiterung um die zeitabhängige Perspektive:
+- Zeitabhängiges Doppler-Paar `DynRecipDoppler` (zu jedem Zeitpunkt t ein `RecipDoppler`).
+- Koordinatenbeschleunigung (1D) aus der Quotientenregel:
+  `dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²`, mit Lichtgeschwindigkeit `a = c·dβ/dt`.
+- Rapiditätsform: `η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)` und `dβ/dt = sech²η·η̇` mit `sech = 1/cosh`.
+- Eigenzeitintegrand: `dRec = 2√(f₊·f₋)/(f₊+f₋) = 2f₀/(f₊+f₋) = 1/γ`, damit
+  `τ = ∫ dRec dt = ∫ 2f₀/(f₊+f₋) dt` (Integranden-Gleichheit auf dem Intervall).
+
+Scope (verbindlich): Differenzierbarkeit wird als `HasDerivAt`-Hypothese getragen;
+die physikalische Interpretation (Messanordnung, Uhrenselektion, Signallaufzeit)
+bleibt außerhalb. Die Konvergenz der diskreten Approximation ist weiterhin offen.
+-/
+
+open scoped intervalIntegral
+
+/-- Zeitabhängiges reziprokes Doppler-Paar: zu jedem Zeitpunkt t ein `RecipDoppler`
+(Produktidentität und Positivität gelten punktweise). -/
+structure DynRecipDoppler where
+  fPlus : ℝ → ℝ
+  fMinus : ℝ → ℝ
+  f0 : ℝ
+  hf0 : 0 < f0
+  hfPlus : ∀ t, 0 < fPlus t
+  hfMinus : ∀ t, 0 < fMinus t
+  hprod : ∀ t, fPlus t * fMinus t = f0 ^ 2
+
+variable (D : DynRecipDoppler)
+
+/-- Punktweise Instanz: zu jedem Zeitpunkt t ein `RecipDoppler`. -/
+def atTime (t : ℝ) : RecipDoppler where
+  fPlus := D.fPlus t
+  fMinus := D.fMinus t
+  f0 := D.f0
+  hfPlus := D.hfPlus t
+  hfMinus := D.hfMinus t
+  hf0 := D.hf0
+  hprod := D.hprod t
+
+/-- Zeitabhängiger Geschwindigkeitsparameter β(t). -/
+noncomputable def betaDyn : ℝ → ℝ := fun t => betaRec (atTime D t)
+
+/-- Zeitabhängiger Lorentzfaktor γ(t). -/
+noncomputable def gammaDyn : ℝ → ℝ := fun t => gammaRec (atTime D t)
+
+/-- Zeitabhängiger Einheitskreisfaktor D(t) = 1/γ(t). -/
+noncomputable def dDyn : ℝ → ℝ := fun t => dRec (atTime D t)
+
+/-- Zeitabhängige Rapidität η(t). -/
+noncomputable def rapidityDyn : ℝ → ℝ := fun t => rapidityRec (atTime D t)
+
+theorem betaDyn_eq_tanh_rapidityDyn (t : ℝ) : betaDyn D t = Real.tanh (rapidityDyn D t) :=
+  betaRec_eq_tanh_rapidity (atTime D t)
+
+theorem gammaDyn_eq_cosh_rapidityDyn (t : ℝ) : gammaDyn D t = Real.cosh (rapidityDyn D t) :=
+  gammaRec_eq_cosh_rapidity (atTime D t)
+
+theorem dDyn_eq_inv_gammaDyn (t : ℝ) : dDyn D t = 1 / gammaDyn D t :=
+  dRec_eq_inv_gammaRec (atTime D t)
+
+/-- Koordinatenbeschleunigung (1D) aus der Quotientenregel:
+`dβ/dt = 2·(f₋·ḟ₊ − f₊·ḟ₋)/(f₊+f₋)²`. -/
+theorem hasDerivAt_betaDyn (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (betaDyn D)
+      (2 * (D.fMinus t * dp - D.fPlus t * dm) / (D.fPlus t + D.fMinus t) ^ 2) t := by
+  unfold betaDyn betaRec atTime
+  have hsum : D.fPlus t + D.fMinus t ≠ 0 := ne_of_gt (add_pos (D.hfPlus t) (D.hfMinus t))
+  convert (hp.sub hm).div (hp.add hm) hsum using 1
+  simp only [Pi.sub_apply, Pi.add_apply]
+  ring
+
+/-- Koordinatenbeschleunigung mit Lichtgeschwindigkeit c: `a = c·dβ/dt`. -/
+theorem hasDerivAt_coordAccel (c t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (fun t => c * betaDyn D t)
+      (c * (2 * (D.fMinus t * dp - D.fPlus t * dm) / (D.fPlus t + D.fMinus t) ^ 2)) t :=
+  (hasDerivAt_betaDyn D t dp dm hp hm).const_mul c
+
+/-- Rapiditätsänderungsrate: `η̇ = ½·(ḟ₊/f₊ − ḟ₋/f₋)`. -/
+theorem hasDerivAt_rapidityDyn (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (rapidityDyn D)
+      ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t)) t := by
+  unfold rapidityDyn rapidityRec atTime
+  have hm0 : D.fMinus t ≠ 0 := ne_of_gt (D.hfMinus t)
+  have hp0 : D.fPlus t ≠ 0 := ne_of_gt (D.hfPlus t)
+  have hlog := (hp.div hm hm0).log (div_ne_zero hp0 hm0)
+  convert hlog.const_mul (1 / 2 : ℝ) using 1
+  simp only [Pi.div_apply]
+  field_simp [hp0, hm0]
+
+/-- Sekans hyperbolicus: `sech x = 1/cosh x`. -/
+noncomputable def sech (x : ℝ) : ℝ := 1 / Real.cosh x
+
+theorem sech_sq_eq_one_sub_tanh_sq (x : ℝ) : sech x ^ 2 = 1 - Real.tanh x ^ 2 := by
+  rw [Real.tanh_eq_sinh_div_cosh]
+  unfold sech
+  rw [div_pow, div_pow]
+  field_simp [ne_of_gt (Real.cosh_pos x)]
+  nlinarith [Real.cosh_sq_sub_sinh_sq x]
+
+/-- Kettenregel für tanh: `d/dt tanh(f(t)) = sech²(f(t))·f'(t)`. -/
+theorem hasDerivAt_tanh_chain {f : ℝ → ℝ} {f' t : ℝ} (hf : HasDerivAt f f' t) :
+    HasDerivAt (fun t => Real.tanh (f t)) (sech (f t) ^ 2 * f') t := by
+  have h := hf.sinh.div hf.cosh (ne_of_gt (Real.cosh_pos (f t)))
+  have hfun : (fun t => Real.tanh (f t)) = (fun t => Real.sinh (f t) / Real.cosh (f t)) := by
+    funext s
+    rw [Real.tanh_eq_sinh_div_cosh]
+  rw [hfun]
+  convert h using 1
+  unfold sech
+  have hcs' : f' * (Real.cosh (f t) ^ 2 - Real.sinh (f t) ^ 2) = f' := by
+    rw [Real.cosh_sq_sub_sinh_sq (f t), mul_one]
+  field_simp [ne_of_gt (Real.cosh_pos (f t))]
+  nlinarith
+
+/-- Beschleunigung in Rapiditätsform: `dβ/dt = sech²η·η̇`. -/
+theorem hasDerivAt_betaDyn_sech (t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (betaDyn D)
+      (sech (rapidityDyn D t) ^ 2 * ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t))) t := by
+  have hfun : betaDyn D = fun t => Real.tanh (rapidityDyn D t) := by
+    funext s
+    exact betaDyn_eq_tanh_rapidityDyn D s
+  rw [hfun]
+  exact hasDerivAt_tanh_chain (hasDerivAt_rapidityDyn D t dp dm hp hm)
+
+/-- Koordinatenbeschleunigung in Rapiditätsform: `a = c·sech²η·η̇`. -/
+theorem hasDerivAt_coordAccel_sech (c t dp dm : ℝ) (hp : HasDerivAt D.fPlus dp t)
+    (hm : HasDerivAt D.fMinus dm t) :
+    HasDerivAt (fun t => c * betaDyn D t)
+      (c * (sech (rapidityDyn D t) ^ 2 *
+        ((1 / 2 : ℝ) * (dp / D.fPlus t - dm / D.fMinus t)))) t :=
+  (hasDerivAt_betaDyn_sech D t dp dm hp hm).const_mul c
+
+/-- Eigenzeitintegrand: `dRec(t) = 2√(f₊f₋)/(f₊+f₋) = 1/γ(t)`. -/
+noncomputable def properTimeIntegrand : ℝ → ℝ := dDyn D
+
+theorem properTimeIntegrand_eq (t : ℝ) :
+    properTimeIntegrand D t = 2 * D.f0 / (D.fPlus t + D.fMinus t) :=
+  dRec_eq_div (atTime D t)
+
+theorem properTimeIntegrand_eq_inv_gammaDyn (t : ℝ) :
+    properTimeIntegrand D t = 1 / gammaDyn D t :=
+  dRec_eq_inv_gammaRec (atTime D t)
+
+/-- Eigenzeitintegral: `τ = ∫_a^b dRec dt = ∫_a^b 2f₀/(f₊+f₋) dt`
+(Integranden sind auf dem Intervall gleich; es werden keine Grenzwerte vertauscht). -/
+theorem integral_properTime_eq (a b : ℝ) :
+    (∫ t in a..b, properTimeIntegrand D t) = ∫ t in a..b, 2 * D.f0 / (D.fPlus t + D.fMinus t) := by
+  apply intervalIntegral.integral_congr
+  intro t ht
+  exact properTimeIntegrand_eq D t
+
 end SSZ.V26.Freq
