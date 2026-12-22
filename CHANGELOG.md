@@ -1,5 +1,10 @@
 # Änderungen am Archiv
 
+## 22.12.2026 (V26: frequenzbasierte Euler–Sagnac-Rekonstruktion, algebraischer Kern)
+
+- **Neu (`beweisversuche/V26_SagnacClosure/`, 28/28 `#print axioms`, Whitelist-geprüft, 0 `sorry`):**
+  - [DynamicReciprocalFrequencyReconstruction.lean](forschung/abdeckung/dossiers/beweisversuche/V26_SagnacClosure/DynamicReciprocalFrequencyReconstruction.lean) ([Doku](forschung/ssz/phasemodelle/v25/V26_DynamicReciprocalFrequencyReconstruction.md)) — **28/28**: Struktur `RecipDoppler` (reziproke Doppler-Beziehung `f₊·f₋ = f₀²` als **Annahme**, analog `TotDeriv`), Rekonstruktion `β = (f₊−f₋)/(f₊+f₋)`, `γ = (f₊+f₋)/(2√(f₊f₋))`, `D = 1/γ`, Einheitskreis `β²+D² = 1`, `γ ≥ 1` (AM-GM), Rapidität `η = ½·log(f₊/f₋)` mit **`β = tanh η`** und **`γ = cosh η`**, konstruktive Instanz `f₊ = f₀·u, f₋ = f₀/u` (`β = (u²−1)/(u²+1)`, `η = log u`), **Brücke zur diskreten Rekonstruktion** (`betaRec_ofTicks = SSZ.V27.tickBeta`, `dRec_ofTicks = tickD`, `gammaRec_ofTicks = tickGamma` für `u = √(n₊/n₋)`), Eigenzeit `τ̃ = √(n₊·n₋)/f₀ = t̃/γ`, Phase `J̃ = f₀·τ̃`, Zahlenbeispiel n₊=16, n₋=4, f₀=10 Hz → β=3/5, γ=5/4, t̃=1 s, τ̃=4/5 s, J̃=8. **Scope:** keine physikalische Uhrenselektion; Messanordnung, Beschleunigungsrekonstruktion (`HasDerivAt`), Eigenzeitintegral und Konvergenz der diskreten Approximation bleiben offen. Alle 12 Dossier-Module frisch mitkompiliert (Exit 0, `-DwarningAsError=true`), alle 12 `compile.log` synchronisiert (**180/180** `#print axioms` im Dossier, nur Standardaxiome).
+
 ## 21.12.2026 (Closure: A11-DIRECT/ALT & V27-Kanonisches Budget)
 
 - **Neu (`beweisversuche/RH_A11/`, gesamt 138/138 `#print axioms`, Whitelist-geprüft, 0 `sorry`):**
