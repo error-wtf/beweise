@@ -1,0 +1,644 @@
+GreenV8.SmoothMellin.deltaM_pos {m : ℕ} (hm : 1 ≤ m) : 0 < GreenV8.SmoothMellin.deltaM m
+'GreenV8.SmoothMellin.deltaM_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.phiSmoothC_eq_zero_of_le_zero {v : ℝ} (hv : v ≤ 0) : GreenV8.SmoothMellin.phiSmoothC v = 0
+'GreenV8.SmoothMellin.phiSmoothC_eq_zero_of_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.phiSmoothC_eq_phiSmooth_of_pos {v : ℝ} (hv : 0 < v) :
+  GreenV8.SmoothMellin.phiSmoothC v = GreenV7.SmoothProducer.phiSmooth v
+'GreenV8.SmoothMellin.phiSmoothC_eq_phiSmooth_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.phiSmoothC_nonneg (v : ℝ) : 0 ≤ GreenV8.SmoothMellin.phiSmoothC v
+'GreenV8.SmoothMellin.phiSmoothC_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support {v : ℝ}
+  (hv :
+    v < GreenV7.A11Seam.eB * Real.exp (-(4 * GreenV7.SmoothProducer.delta)) ∨
+      GreenV7.A11Seam.eB * Real.exp (4 * GreenV7.SmoothProducer.delta) < v) :
+  GreenV8.SmoothMellin.phiSmoothC v = 0
+'GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11 {v : ℝ} (hv : v ≤ GreenV7.A11Seam.eA ∨ GreenV7.A11Seam.eC ≤ v) :
+  GreenV8.SmoothMellin.phiSmoothC v = 0
+'GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.phiSmoothC_continuous : Continuous GreenV8.SmoothMellin.phiSmoothC
+'GreenV8.SmoothMellin.phiSmoothC_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.sinhFactor_zero : GreenV8.SmoothMellin.sinhFactor 0 = 1
+'GreenV8.SmoothMellin.sinhFactor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero {w : ℂ} (hw : w.re ≠ 0) : GreenV8.SmoothMellin.sinhFactor w ≠ 0
+'GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.sinhFactor_differentiable : Differentiable ℂ GreenV8.SmoothMellin.sinhFactor
+'GreenV8.SmoothMellin.sinhFactor_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.mellinFactorM_zero (m : ℕ) : GreenV8.SmoothMellin.mellinFactorM m 0 = 0
+'GreenV8.SmoothMellin.mellinFactorM_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.mellinFactorM_ne_zero {m : ℕ} (hm : 1 ≤ m) {z : ℂ} (hz : z.re ≠ 0) :
+  GreenV8.SmoothMellin.mellinFactorM m z ≠ 0
+'GreenV8.SmoothMellin.mellinFactorM_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.mellinFactorM_differentiable (m : ℕ) : Differentiable ℂ (GreenV8.SmoothMellin.mellinFactorM m)
+'GreenV8.SmoothMellin.mellinFactorM_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh {a : ℝ} (ha : 0 < a) (z : ℂ) :
+  ∫ (y : ℝ) in -a..a, ↑(1 / (2 * a)) * Complex.exp (z * ↑y) = GreenV8.SmoothMellin.sinhFactor (↑a * z)
+'GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.mellin_y_deriv_eq {φ : ℝ → ℝ} (hc1 : Differentiable ℝ φ) (hderiv_cont : Continuous (deriv φ))
+  (hsuppA : φ GreenV7.A11Seam.eA = 0) (hsuppC : φ GreenV7.A11Seam.eC = 0) (z : ℂ) :
+  ∫ (y : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, ↑(y * deriv φ y) * ↑y ^ (z - 1) =
+    -z * ∫ (y : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, ↑(φ y) * ↑y ^ (z - 1)
+'GreenV8.SmoothMellin.mellin_y_deriv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.mellin_term_change_of_vars {W : ℝ → ℝ} (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0) (z : ℂ) {n : ℕ}
+  (hn : 1 ≤ n) :
+  ∫ (X : ℝ) in Set.Ioi 1, ↑(W (↑n / X)) * ↑X ^ (-z - 1) =
+    if n = 1 then 0 else ↑n ^ (-z) * ∫ (y : ℝ) in 1..2, ↑(W y) * ↑y ^ (z - 1)
+'GreenV8.SmoothMellin.mellin_term_change_of_vars' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.mellin_TW_product_identity {W : ℝ → ℝ} (hcont : Continuous W)
+  (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0) {z : ℂ} (hz : 0 < z.re) :
+  ∫ (X : ℝ) in Set.Ioi 1, ↑(GreenV8.SmoothMellin.prodTW W X) * ↑X ^ (-z - 1) =
+    (∫ (y : ℝ) in 1..2, ↑(W y) * ↑y ^ (z - 1)) * (1 / riemannZeta (1 + z) - 1)
+'GreenV8.SmoothMellin.mellin_TW_product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothMellin.landau_product_eq {W : ℝ → ℝ} (hcont : Continuous W) (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0)
+  {z : ℂ} (hz : 0 < z.re) :
+  have J := z * riemannZeta (1 + z);
+  J * ∫ (X : ℝ) in Set.Ioi 1, ↑(GreenV8.SmoothMellin.prodTW W X) * ↑X ^ (-z - 1) =
+    (z - J) * ∫ (y : ℝ) in 1..2, ↑(W y) * ↑y ^ (z - 1)
+'GreenV8.SmoothMellin.landau_product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmallDiv.channel_integral_eq_neg_sum {φ1 φ2 : ℝ → ℝ} (hder : ∀ (v : ℝ), HasDerivAt φ1 (φ2 v) v)
+  (hc2 : Continuous φ2) (hsuppA : φ1 GreenV7.A11Seam.eA = 0) (hsuppC : φ1 GreenV7.A11Seam.eC = 0)
+  (hφ1_int0 : ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ1 v = 0) {X : ℝ} (hX : 0 < X) {d : ℕ} (hd : 1 ≤ d) :
+  ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v * GreenV7.Curvature.kDeriv (v * X / ↑d) =
+    -∑ j ∈ Finset.Ico ⌈GreenV7.A11Seam.eA * X / ↑d⌉₊ ⌈GreenV7.A11Seam.eC * X / ↑d⌉₊, φ1 (↑j * ↑d / X)
+'GreenV8.SmallDiv.channel_integral_eq_neg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmallDiv.abs_channel_integral_le_sq {φ2 φ3 : ℝ → ℝ} (_hder2 : ∀ (v : ℝ), HasDerivAt φ2 (φ3 v) v)
+  (hc3 : Continuous φ3) (_hsuppA : φ2 GreenV7.A11Seam.eA = 0) (_hsuppC : φ2 GreenV7.A11Seam.eC = 0)
+  (_hsuppA' : φ3 GreenV7.A11Seam.eA = 0) (_hsuppC' : φ3 GreenV7.A11Seam.eC = 0)
+  (_hder1 : ∀ (v : ℝ), HasDerivAt φ2 (φ3 v) v)
+  (_hφ2_int0 : ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v = 0) {X : ℝ} (_hX : 0 < X) {d : ℕ} (hd : 1 ≤ d)
+  (hIBP :
+    ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v * GreenV7.Curvature.kDeriv (v * X / ↑d) =
+      (↑d / X) ^ 2 *
+        ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ3 v * GreenV7.CenteredRem.primP (v * X / ↑d)) :
+  |∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v * GreenV7.Curvature.kDeriv (v * X / ↑d)| ≤
+    (∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, |φ3 v|) / 48 * (↑d / X) ^ 2
+'GreenV8.SmallDiv.abs_channel_integral_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmallDiv.sum_small_divisors_sq_le {I : ℕ → ℝ} {X Cw : ℝ} (hX : 0 < X) (hCw : 0 ≤ Cw) (Y : ℕ)
+  (hI : ∀ d ∈ Finset.Icc 1 Y, |I d| ≤ Cw * (↑d / X) ^ 2) :
+  |∑ d ∈ Finset.Icc 1 Y, ↑(ArithmeticFunction.moebius d) * I d| ≤ Cw * (↑Y ^ 3 / X ^ 2)
+'GreenV8.SmallDiv.sum_small_divisors_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmallDiv.small_divisor_closure_5_6 {I : ℕ → ℝ} {X Cw : ℝ} (hX : 1 ≤ X) (hCw : 0 ≤ Cw)
+  (hI : ∀ d ∈ Finset.Icc 1 ⌊X ^ (5 / 6)⌋₊, |I d| ≤ Cw * (↑d / X) ^ 2) :
+  |∑ d ∈ Finset.Icc 1 ⌊X ^ (5 / 6)⌋₊, ↑(ArithmeticFunction.moebius d) * I d| ≤ Cw * √X
+'GreenV8.SmallDiv.small_divisor_closure_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmallDiv.small_divisor_closure_general_m {m : ℕ} (hm : 4 ≤ m) {I : ℕ → ℝ} {X Cm : ℝ} (hX : 1 ≤ X) (hCm : 0 ≤ Cm)
+  (hI : ∀ d ∈ Finset.Icc 1 ⌊X ^ (1 - 1 / (2 * ↑(m - 1)))⌋₊, |I d| ≤ Cm * (↑d / X) ^ (m - 2)) :
+  |∑ d ∈ Finset.Icc 1 ⌊X ^ (1 - 1 / (2 * ↑(m - 1)))⌋₊, ↑(ArithmeticFunction.moebius d) * I d| ≤ Cm * √X
+'GreenV8.SmallDiv.small_divisor_closure_general_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta {η : ℝ} (hη : 0 < η) : ∃ m, 4 ≤ m ∧ 1 - η < 1 - 1 / (2 * ↑(m - 1))
+'GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmallDiv.remaining_j_range_5_6 {X : ℝ} (hX : 1 ≤ X) {d j : ℕ} (hd_lo : X ^ (5 / 6) < ↑d) (hd_hi : ↑d ≤ X)
+  (hj_lo : 1 < ↑j * ↑d / X) (hj_hi : ↑j * ↑d / X < GreenV7.A11Seam.eC) : 2 ≤ j ∧ ↑j < GreenV7.A11Seam.eC * X ^ (1 / 6)
+'GreenV8.SmallDiv.remaining_j_range_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeq_pos (j : ℕ) : 0 < GreenV8.InfConv.aSeq j
+'GreenV8.InfConv.aSeq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeq_partial_sum (N : ℕ) :
+  ∑ j ∈ Finset.range N, GreenV8.InfConv.aSeq j = GreenV7.SmoothProducer.ell / 2 * (1 - 1 / ↑(N + 1))
+'GreenV8.InfConv.aSeq_partial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeq_hasSum : HasSum GreenV8.InfConv.aSeq (GreenV7.SmoothProducer.ell / 2)
+'GreenV8.InfConv.aSeq_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeq_summable : Summable GreenV8.InfConv.aSeq
+'GreenV8.InfConv.aSeq_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeq_tsum_eq : ∑' (j : ℕ), GreenV8.InfConv.aSeq j = GreenV7.SmoothProducer.ell / 2
+'GreenV8.InfConv.aSeq_tsum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeq_le_div_sq (j : ℕ) : GreenV8.InfConv.aSeq j ≤ GreenV7.SmoothProducer.ell / 2 / ↑(j + 1) ^ 2
+'GreenV8.InfConv.aSeq_le_div_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeq_sq_summable : Summable fun j => GreenV8.InfConv.aSeq j ^ 2
+'GreenV8.InfConv.aSeq_sq_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.zetaReal_summable {p : ℝ} (hp : 1 < p) : Summable fun j => (↑(j + 1) ^ p)⁻¹
+'GreenV8.InfConv.zetaReal_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.zetaReal_pos {p : ℝ} (hp : 1 < p) : 0 < GreenV8.InfConv.zetaReal p
+'GreenV8.InfConv.zetaReal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeqP_pos {p : ℝ} (hp : 1 < p) (j : ℕ) : 0 < GreenV8.InfConv.aSeqP p j
+'GreenV8.InfConv.aSeqP_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeqP_tsum_eq {p : ℝ} (hp : 1 < p) :
+  ∑' (j : ℕ), GreenV8.InfConv.aSeqP p j = GreenV7.SmoothProducer.ell / 2
+'GreenV8.InfConv.aSeqP_tsum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.aSeqP_sq_summable {p : ℝ} (hp : 1 < p) : Summable fun j => GreenV8.InfConv.aSeqP p j ^ 2
+'GreenV8.InfConv.aSeqP_sq_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.harmonic_not_summable : ¬Summable fun j => 1 / ↑(j + 1)
+'GreenV8.InfConv.harmonic_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.prod_inv_aSeq (r : ℕ) :
+  ∏ j ∈ Finset.range r, (GreenV8.InfConv.aSeq j)⁻¹ =
+    (2 / GreenV7.SmoothProducer.ell) ^ r * ↑r.factorial * ↑(r + 1).factorial
+'GreenV8.InfConv.prod_inv_aSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.gevrey2_deriv_majorant (r : ℕ) :
+  1 / (2 * GreenV8.InfConv.aSeq r) * ∏ j ∈ Finset.range r, (GreenV8.InfConv.aSeq j)⁻¹ ≤
+    2 / GreenV7.SmoothProducer.ell * (16 / GreenV7.SmoothProducer.ell) ^ r * ↑r.factorial ^ 2
+'GreenV8.InfConv.gevrey2_deriv_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.prod_inv_aSeqP {p : ℝ} (_hp : 1 < p) (r : ℕ) :
+  ∏ j ∈ Finset.range r, (GreenV8.InfConv.aSeqP p j)⁻¹ =
+    (2 * GreenV8.InfConv.zetaReal p / GreenV7.SmoothProducer.ell) ^ r * ↑r.factorial ^ p
+'GreenV8.InfConv.prod_inv_aSeqP' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.phiInf_support_endpoints :
+  GreenV7.A11Seam.eB * Real.exp (-(GreenV7.SmoothProducer.ell / 2)) = 3 / √5 ∧
+    GreenV7.A11Seam.eB * Real.exp (GreenV7.SmoothProducer.ell / 2) = 3 * √5 / 4 ∧
+      GreenV7.A11Seam.eA < 3 / √5 ∧ 3 / √5 < 3 * √5 / 4 ∧ 3 * √5 / 4 < GreenV7.A11Seam.eC
+'GreenV8.InfConv.phiInf_support_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.stretched_exp_of_gevrey2 {F : ℝ → ℝ} {C4 C5 : ℝ} (hC4 : 0 ≤ C4) (hC5 : 0 < C5)
+  (hbd : ∀ (ξ : ℝ) (r : ℕ), ξ ≠ 0 → |F ξ| ≤ C4 * (C5 ^ r * ↑r.factorial ^ 2) / (2 * Real.pi * |ξ|) ^ r) {ξ : ℝ}
+  (hξ : ξ ≠ 0) : |F ξ| ≤ 2 * C4 * Real.exp (-Real.log 2 * √(Real.pi * |ξ| / C5))
+'GreenV8.InfConv.stretched_exp_of_gevrey2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConv.stretched_exp_of_gevrey_p {F : ℝ → ℝ} {p C D : ℝ} (hp : 1 < p) (hC : 0 ≤ C) (hD : 0 < D)
+  (hbd : ∀ (ξ : ℝ) (r : ℕ), ξ ≠ 0 → |F ξ| ≤ C * (D ^ r * ↑r.factorial ^ p) / (2 * Real.pi * |ξ|) ^ r) {ξ : ℝ}
+  (hξ : ξ ≠ 0) : |F ξ| ≤ 2 * C * Real.exp (-Real.log 2 * (Real.pi * |ξ| / D) ^ (1 / p))
+'GreenV8.InfConv.stretched_exp_of_gevrey_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.norm_sinhFactor_sub_one_le {w : ℂ} (hw : ‖w‖ ≤ 1) : ‖GreenV8.SmoothMellin.sinhFactor w - 1‖ ≤ ‖w‖ ^ 2
+'GreenV8.InfMellin.norm_sinhFactor_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.norm_sinhFactor_aSeq_sub_one_le {a : ℕ → ℝ} (ha_nn : ∀ (j : ℕ), 0 ≤ a j) (ha_sum : Summable a) {R : ℝ}
+  (hR : 0 ≤ R) :
+  ∃ N, ∀ (j : ℕ), N ≤ j → ∀ (z : ℂ), ‖z‖ ≤ R → ‖GreenV8.SmoothMellin.sinhFactor (↑(a j) * z) - 1‖ ≤ (R * a j) ^ 2
+'GreenV8.InfMellin.norm_sinhFactor_aSeq_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.summable_norm_sinhFactor_sub_one {a : ℕ → ℝ} (ha_nn : ∀ (j : ℕ), 0 ≤ a j) (ha_sum : Summable a)
+  (ha_sq : Summable fun j => a j ^ 2) (z : ℂ) : Summable fun j => ‖GreenV8.SmoothMellin.sinhFactor (↑(a j) * z) - 1‖
+'GreenV8.InfMellin.summable_norm_sinhFactor_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.GInf_zero : GreenV8.InfMellin.GInf 0 = 1
+'GreenV8.InfMellin.GInf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.mellinWInf_zero : GreenV8.InfMellin.mellinWInf 0 = 0
+'GreenV8.InfMellin.mellinWInf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.GInf_multipliable (z : ℂ) :
+  Multipliable fun j => GreenV8.SmoothMellin.sinhFactor (↑(GreenV8.InfConv.aSeq j) * z)
+'GreenV8.InfMellin.GInf_multipliable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.GInf_ne_zero {z : ℂ} (hz : z.re ≠ 0) : GreenV8.InfMellin.GInf z ≠ 0
+'GreenV8.InfMellin.GInf_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.mellinWInf_ne_zero {z : ℂ} (hz : z.re ≠ 0) : GreenV8.InfMellin.mellinWInf z ≠ 0
+'GreenV8.InfMellin.mellinWInf_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.GInf_differentiable : Differentiable ℂ GreenV8.InfMellin.GInf
+'GreenV8.InfMellin.GInf_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.mellinWInf_differentiable : Differentiable ℂ GreenV8.InfMellin.mellinWInf
+'GreenV8.InfMellin.mellinWInf_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfMellin.GInfP_ne_zero {p : ℝ} (hp : 1 < p) {z : ℂ} (hz : z.re ≠ 0) : GreenV8.InfMellin.GInfP p z ≠ 0
+'GreenV8.InfMellin.GInfP_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.sqrt_mul_ge_avg {m q : ℝ} (hm : 1 ≤ m) (hq : 1 ≤ q) : (√m + √q) / 2 ≤ √(m * q)
+'GreenV8.LogClosure.sqrt_mul_ge_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.summable_exp_neg_sqrt {α : ℝ} (hα : 0 < α) : Summable fun m => Real.exp (-α * √↑(m + 1))
+'GreenV8.LogClosure.summable_exp_neg_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.channel_stretched_exp_bound {F : ℝ → ℝ} {C6 c6 : ℝ} (hC6 : 0 ≤ C6) (hc6 : 0 < c6) (h0 : F 0 = 0)
+  (hbd : ∀ (ξ : ℝ), ξ ≠ 0 → |F ξ| ≤ C6 * Real.exp (-c6 * √|ξ|)) {q : ℝ} (hq : 1 ≤ q) :
+  q * ∑' (m : ℤ), |F (↑m * q)| ≤
+    (2 * C6 * ∑' (m : ℕ), Real.exp (-(c6 / 2) * √↑(m + 1))) * (64 / c6 ^ 2) * Real.exp (-(c6 / 4) * √q)
+'GreenV8.LogClosure.channel_stretched_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.log_small_divisor_closure {I : ℕ → ℝ} {X C c D : ℝ} (hX : 1 ≤ X) (hC : 0 ≤ C) (hc : 0 < c)
+  (hD : 2 ≤ D) (hcD : 1 / 2 ≤ c * D)
+  (hI : ∀ d ∈ Finset.Icc 1 ⌊X / (D ^ 2 * Real.log (2 * X) ^ 2)⌋₊, |I d| ≤ C * Real.exp (-c * √(X / ↑d))) :
+  |∑ d ∈ Finset.Icc 1 ⌊X / (D ^ 2 * Real.log (2 * X) ^ 2)⌋₊, ↑(ArithmeticFunction.moebius d) * I d| ≤ C * √X
+'GreenV8.LogClosure.log_small_divisor_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.log_cutoff_beats_power_cutoff {η D : ℝ} (hη : 0 < η) (hD : 0 < D) :
+  Filter.Tendsto (fun X => X / (D ^ 2 * Real.log (2 * X) ^ 2) / X ^ (1 - η)) Filter.atTop Filter.atTop
+'GreenV8.LogClosure.log_cutoff_beats_power_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.gevrey_p_log_cutoff_closure {I : ℕ → ℝ} {X p Cp cp Dp : ℝ} (hX : 1 ≤ X) (hp : 1 < p) (hCp : 0 ≤ Cp)
+  (hcp : 0 < cp) (hDp : 1 ≤ Dp) (_hcpD : 1 ≤ cp * Dp)
+  (hI : ∀ d ∈ Finset.Icc 1 ⌊X / (Dp * Real.log (2 * X)) ^ p⌋₊, |I d| ≤ Cp * Real.exp (-cp * (X / ↑d) ^ (1 / p))) :
+  |∑ d ∈ Finset.Icc 1 ⌊X / (Dp * Real.log (2 * X)) ^ p⌋₊, ↑(ArithmeticFunction.moebius d) * I d| ≤
+    Cp * (X / (Dp * Real.log (2 * X)) ^ p * (2 * X) ^ (-(cp * Dp)))
+'GreenV8.LogClosure.gevrey_p_log_cutoff_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.combinedWeightQ_eq_zero_of_gt {f : ℝ → ℝ} (hsupp : ∀ (y : ℝ), 3 * √5 / 4 < y → f y = 0) {v : ℝ}
+  (hv : 3 * √5 / 8 < v) : GreenV8.LogClosure.combinedWeightQ f v = 0
+'GreenV8.LogClosure.combinedWeightQ_eq_zero_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LogClosure.remaining_j_range_log {X D : ℝ} (hX : 1 ≤ X) (hD : 0 < D) {d j : ℕ}
+  (hd_lo : X / (D ^ 2 * Real.log (2 * X) ^ 2) < ↑d) (hd_hi : ↑d ≤ X) (hj_lo : 1 < ↑j * ↑d / X)
+  (hj_hi : ↑j * ↑d / X < 3 * √5 / 4) : 2 ≤ j ∧ ↑j < 3 * √5 / 4 * D ^ 2 * Real.log (2 * X) ^ 2
+'GreenV8.LogClosure.remaining_j_range_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LargeDivNoGo.ratio_lt_three_halves : 3 * √5 / 4 / (3 / √5) = 5 / 4 ∧ 5 / 4 < 3 / 2
+'GreenV8.LargeDivNoGo.ratio_lt_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LargeDivNoGo.channel_two_isolated {f : ℝ → ℝ} (hsupp : ∀ (y : ℝ), y < 3 / √5 ∨ 3 * √5 / 4 < y → f y = 0) {r : ℝ}
+  (hr_lo : 3 / (2 * √5) < r) (hr_hi : r < 3 * √5 / 8) : (∑' (j : ℕ), if 1 ≤ j then f (↑j * r) else 0) = f (2 * r)
+'GreenV8.LargeDivNoGo.channel_two_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower {f : ℝ → ℝ}
+  (hsupp : ∀ (y : ℝ), y < 3 / √5 ∨ 3 * √5 / 4 < y → f y = 0) {u v c0 X : ℝ} (hc0 : 0 ≤ c0) (hu : 3 / √5 ≤ u)
+  (hv : v ≤ 3 * √5 / 4) (huv : u < v) (hX : 0 < X) (hlow : ∀ (y : ℝ), u < y → y < v → c0 ≤ |f y|) :
+  have S := Finset.Ioo ⌊u * X / 2⌋₊ ⌈v * X / 2⌉₊;
+  c0 * ((v - u) / 2 * X - 1) ≤ ∑ d ∈ S, |(-∑' (j : ℕ), if 1 ≤ j then f (↑j * (↑d / X)) else 0)|
+'GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LargeDivNoGo.producer_T_lower_of_large_divisor_rest {B R E : ℝ → ℝ} {CR CE ε X : ℝ} (hX : 1 ≤ X) (hCE : 0 ≤ CE)
+  (hε : 0 ≤ ε) (hdecomp : B X = -R X + E X) (hE : |E X| ≤ CE * √X) (hR : R X ≤ CR * X ^ (1 / 2 + ε)) :
+  -(CR + CE) * X ^ (-(1 / 2) + ε) ≤ B X / X
+'GreenV8.LargeDivNoGo.producer_T_lower_of_large_divisor_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_generalized_product {W F : ℂ → ℂ} {ε : ℝ} (_hε0 : 0 < ε) (_hε1 : ε < 1 / 2)
+  (hW_ne : ∀ (z : ℂ), z.re ≠ 0 → W z ≠ 0)
+  (hprod : ∀ (z : ℂ), -1 / 2 + ε < z.re → z * riemannZeta (1 + z) * F z = (z - z * riemannZeta (1 + z)) * W z) {s : ℂ}
+  (hs_lo : 1 / 2 + ε < s.re) (hs_hi : s.re < 1) : riemannZeta s ≠ 0
+'GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_generalized_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_inf_product {F : ℂ → ℂ} {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1 / 2)
+  (hprod :
+    ∀ (z : ℂ),
+      -1 / 2 + ε < z.re →
+        z * riemannZeta (1 + z) * F z = (z - z * riemannZeta (1 + z)) * GreenV8.InfMellin.mellinWInf z)
+  {s : ℂ} (hs_lo : 1 / 2 + ε < s.re) (hs_hi : s.re < 1) : riemannZeta s ≠ 0
+'GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_inf_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV8.InfConv.zetaReal_summable []
+DEPS GreenV8.InfConv.aSeq_hasSum [GreenV8.InfConv.aSeq,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConv.aSeq_partial_sum]
+DEPS GreenV8.InfConv.aSeq._proof_1 []
+DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_3 []
+DEPS GreenV8.SmoothMellin.phiSmoothC_continuous [GreenV8.SmoothMellin.phiSmoothC,
+ GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV7.SmoothProducer.bspline3_continuous,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support]
+DEPS GreenV8.InfMellin.GInf [GreenV8.SmoothMellin.sinhFactor, GreenV8.InfConv.aSeq]
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_7 []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_5 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_14 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_16 []
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_3 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_10 []
+DEPS GreenV8.InfMellin.mellinWInf_differentiable [GreenV8.InfMellin.mellinWInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.InfMellin.GInf,
+ GreenV8.InfMellin.GInf_differentiable]
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_9 []
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_1 []
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_10 []
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_1 []
+DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_4 []
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV8.SmoothMellin.deltaM [GreenV7.SmoothProducer.ell, GreenV8.SmoothMellin.deltaM._proof_1]
+DEPS GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_2 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_11 []
+DEPS GreenV8.SmoothMellin.deltaM._proof_1 []
+DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_3 []
+DEPS GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_3 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_6 []
+DEPS GreenV8.InfConv.stretched_exp_of_gevrey_p []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_8 []
+DEPS GreenV8.InfMellin.GInf_zero [GreenV8.InfMellin.GInf,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConv.aSeq,
+ GreenV8.SmoothMellin.sinhFactor_zero]
+DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_7 []
+DEPS GreenV8.SmoothMellin.mellinFactorM_ne_zero [GreenV8.SmoothMellin.mellinFactorM,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.SmoothMellin.deltaM,
+ GreenV8.SmoothMellin.deltaM_pos,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero]
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_6 []
+DEPS GreenV8.SmoothMellin.mellinFactorM [GreenV7.A11Seam.eB,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.SmoothMellin.deltaM]
+DEPS GreenV8.SmoothMellin.deltaM_pos [GreenV8.SmoothMellin.deltaM,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.SmoothMellin.deltaM._proof_1,
+ GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV8.InfConv.prod_inv_aSeqP [GreenV8.InfConv.aSeqP,
+ GreenV8.InfConv.zetaReal,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq._proof_1]
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.CenteredRem.primP,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV7.CenteredRem.primP_continuous,
+ GreenV7.CenteredRem.abs_primP_le_1_48]
+DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_4 []
+DEPS GreenV8.SmoothMellin.sinhFactor_zero [GreenV8.SmoothMellin.sinhFactor]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_13 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_4 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_9 []
+DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_5 []
+DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11.match_1_1 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eC]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_10 []
+DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_5 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_17 []
+DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_7 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_2 []
+DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_5 []
+DEPS GreenV8.InfConv.gevrey2_deriv_majorant._proof_1_1 []
+DEPS GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero [GreenV8.SmoothMellin.sinhFactor]
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_4 []
+DEPS GreenV8.SmoothMellin.sinhFactor.eq_1 [GreenV8.SmoothMellin.sinhFactor]
+DEPS GreenV8.LogClosure.combinedWeightQ_eq_zero_of_gt [GreenV8.LogClosure.combinedWeightQ]
+DEPS GreenV8.InfConv.aSeq_tsum_eq [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq_hasSum]
+DEPS GreenV8.LogClosure.channel_stretched_exp_bound [GreenV8.LogClosure.summable_exp_neg_sqrt,
+ GreenV8.LogClosure.sqrt_mul_ge_avg]
+DEPS GreenV8.SmallDiv.small_divisor_closure_5_6 [GreenV8.SmallDiv.sum_small_divisors_sq_le]
+DEPS GreenV8.InfConv.aSeq [GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1]
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._proof_1_1 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_24 [GreenV7.A11Seam.eC, GreenV7.A11Seam.eA]
+DEPS GreenV8.SmoothMellin.phiSmoothC [GreenV7.SmoothProducer.psiDelta, GreenV7.SmoothProducer.delta, GreenV7.A11Seam.eB]
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_9 []
+DEPS GreenV8.InfConv.aSeq_summable [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq_hasSum]
+DEPS GreenV8.InfMellin.GInf_ne_zero [GreenV8.InfMellin.GInf,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfMellin.summable_norm_sinhFactor_sub_one,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConv.aSeq_summable,
+ GreenV8.InfConv.aSeq_sq_summable,
+ GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero]
+DEPS GreenV8.InfMellin.GInf_differentiable [GreenV8.InfMellin.GInf,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConv.aSeq]
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_8 []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars [GreenV8.SmoothMellin.mellin_term_change_of_vars._proof_1_1,
+ GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_2,
+ GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_3,
+ GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_4]
+DEPS GreenV8.LogClosure.summable_exp_neg_sqrt []
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_2 []
+DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support [GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.SmoothMellin.phiSmoothC,
+ GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.psiDelta_support,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_of_le_zero]
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_2 []
+DEPS GreenV8.LogClosure.combinedWeightQ []
+DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_6 []
+DEPS GreenV8.InfMellin.mellinWInf_zero [GreenV8.InfMellin.mellinWInf, GreenV7.A11Seam.eB, GreenV8.InfMellin.GInf]
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh [GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.SmoothMellin.sinhFactor_zero]
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le [GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_8,
+ GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_9,
+ GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_10]
+DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_7 []
+DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_1 []
+DEPS GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_generalized_product []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_11 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_5 []
+DEPS GreenV8.InfConv.aSeq_le_div_sq._proof_1_1 []
+DEPS GreenV8.InfConv.phiInf_support_endpoints [GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.ell,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.SmoothProducer.ell._proof_1,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower.match_1_1 []
+DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.SmoothMellin.phiSmoothC,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11.match_1_1,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support]
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_4 []
+DEPS GreenV8.InfConv.aSeq_le_div_sq [GreenV8.InfConv.aSeq,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq_le_div_sq._proof_1_1,
+ GreenV8.InfConv.aSeq._proof_1,
+ GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV8.InfMellin.summable_norm_sinhFactor_sub_one [GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfMellin.norm_sinhFactor_aSeq_sub_one_le]
+DEPS GreenV8.LogClosure.remaining_j_range_log [GreenV8.LogClosure.remaining_j_range_log._proof_1_1]
+DEPS GreenV8.InfConv.aSeq_pos [GreenV8.InfConv.aSeq,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq._proof_1,
+ GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity [GreenV8.SmoothMellin.prodTW,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_1,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_2,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_3,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_4,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_5,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_6,
+ GreenV8.SmoothMellin.mellin_term_change_of_vars,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_8,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_9,
+ GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_10]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_8 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_15 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_26 [GreenV7.A11Seam.eC, GreenV7.A11Seam.eA]
+DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_7 []
+DEPS GreenV8.LogClosure.sqrt_mul_ge_avg []
+DEPS GreenV8.LogClosure.log_cutoff_beats_power_cutoff []
+DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_5 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_3 []
+DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_5 []
+DEPS GreenV8.InfMellin.GInfP_ne_zero [GreenV8.InfMellin.GInfP,
+ GreenV8.InfConv.aSeqP,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq._proof_1,
+ GreenV8.InfConv.zetaReal,
+ GreenV8.InfConv.zetaReal_summable,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfMellin.summable_norm_sinhFactor_sub_one,
+ GreenV8.InfConv.aSeqP_pos,
+ GreenV8.InfConv.aSeqP_sq_summable,
+ GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero]
+DEPS GreenV8.SmoothMellin.mellinFactorM_zero [GreenV8.SmoothMellin.mellinFactorM,
+ GreenV7.A11Seam.eB,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.SmoothMellin.deltaM]
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_4 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_6 []
+DEPS GreenV8.InfConv.harmonic_not_summable []
+DEPS GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta._proof_1_1 []
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_6 []
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_7 []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_10 []
+DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_6 []
+DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_2 []
+DEPS GreenV8.LargeDivNoGo.producer_T_lower_of_large_divisor_rest []
+DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_2 []
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_2 []
+DEPS GreenV8.SmoothMellin.phiSmoothC_eq_phiSmooth_of_pos [GreenV8.SmoothMellin.phiSmoothC,
+ GreenV7.SmoothProducer.phiSmooth,
+ GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB]
+DEPS GreenV8.SmoothMellin.sinhFactor []
+DEPS GreenV8.SmoothMellin.landau_product_eq [GreenV8.SmoothMellin.prodTW,
+ GreenV8.SmoothMellin.mellin_TW_product_identity]
+DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_6 []
+DEPS GreenV8.InfConv.gevrey2_deriv_majorant [GreenV8.InfConv.aSeq,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.prod_inv_aSeq,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV8.InfConv.aSeq._proof_1,
+ GreenV8.InfConv.gevrey2_deriv_majorant._proof_1_1]
+DEPS GreenV8.InfConv.zetaReal_pos [GreenV8.InfConv.zetaReal, GreenV8.InfConv.zetaReal_summable]
+DEPS GreenV8.InfConv.stretched_exp_of_gevrey2 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_7 []
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_8 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_aSeq_sub_one_le [GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfMellin.norm_sinhFactor_sub_one_le]
+DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_of_le_zero [GreenV8.SmoothMellin.phiSmoothC,
+ GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_25 [GreenV7.A11Seam.eA, GreenV7.A11Seam.eC]
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_6 []
+DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_2 []
+DEPS GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_inf_product [GreenV8.InfMellin.mellinWInf,
+ GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_generalized_product,
+ GreenV8.InfMellin.mellinWInf_ne_zero]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_4 []
+DEPS GreenV8.LargeDivNoGo.ratio_lt_three_halves []
+DEPS GreenV8.InfConv.aSeqP_pos [GreenV8.InfConv.aSeqP,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq._proof_1,
+ GreenV8.InfConv.zetaReal,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV8.InfConv.zetaReal_pos]
+DEPS GreenV8.SmoothMellin.mellinFactorM.eq_1 [GreenV8.SmoothMellin.mellinFactorM,
+ GreenV7.A11Seam.eB,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.SmoothMellin.deltaM]
+DEPS GreenV8.SmoothMellin.prodTW []
+DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_4 []
+DEPS GreenV8.SmallDiv.small_divisor_closure_general_m [GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_1,
+ GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_2,
+ GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_3]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_12 []
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_5 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_8,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_9,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_10,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_11,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_12,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_13,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_14,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_15,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_16,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_17,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_18,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum.match_1_19,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_21,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum.match_1_22,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_24,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_25,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_26]
+DEPS GreenV8.InfConv.aSeqP_tsum_eq [GreenV8.InfConv.aSeqP,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq._proof_1,
+ GreenV8.InfConv.zetaReal,
+ GreenV8.InfConv.zetaReal_pos]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_7 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_1 []
+DEPS GreenV8.InfMellin.mellinWInf_ne_zero [GreenV8.InfMellin.mellinWInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.InfMellin.GInf,
+ GreenV8.InfMellin.GInf_ne_zero]
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_3 []
+DEPS GreenV8.InfMellin.mellinWInf [GreenV7.A11Seam.eB, GreenV8.InfMellin.GInf]
+DEPS GreenV8.InfConv.aSeq_sq_summable [GreenV8.InfConv.aSeq,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.aSeq_le_div_sq,
+ GreenV8.InfConv.aSeq_pos]
+DEPS GreenV8.InfConv.zetaReal []
+DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_2 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_2 []
+DEPS GreenV8.SmallDiv.sum_small_divisors_sq_le []
+DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_3 []
+DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_3 []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_2 []
+DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_5 []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_4 []
+DEPS GreenV8.InfConv.aSeq_partial_sum [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum.match_1_19 []
+DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_6 []
+DEPS GreenV8.LargeDivNoGo.channel_two_isolated [GreenV8.LargeDivNoGo.channel_two_isolated._simp_1_1,
+ GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_2,
+ GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_3,
+ GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_4,
+ GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_5]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_21 [GreenV7.A11Seam.eC, GreenV7.A11Seam.eA]
+DEPS GreenV8.InfMellin.mellinWInf.eq_1 [GreenV8.InfMellin.mellinWInf, GreenV7.A11Seam.eB, GreenV8.InfMellin.GInf]
+DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_3 []
+DEPS GreenV8.LogClosure.log_small_divisor_closure []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_6 []
+DEPS GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_1 []
+DEPS GreenV8.SmallDiv.remaining_j_range_5_6._proof_1_1 []
+DEPS GreenV8.InfMellin.GInf_multipliable [GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfMellin.summable_norm_sinhFactor_sub_one,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConv.aSeq_summable,
+ GreenV8.InfConv.aSeq_sq_summable]
+DEPS GreenV8.SmallDiv.remaining_j_range_5_6 [GreenV7.A11Seam.eC, GreenV8.SmallDiv.remaining_j_range_5_6._proof_1_1]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum.match_1_22 []
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_5 []
+DEPS GreenV8.InfMellin.GInfP [GreenV8.SmoothMellin.sinhFactor, GreenV8.InfConv.aSeqP]
+DEPS GreenV8.LogClosure.remaining_j_range_log._proof_1_1 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_5 []
+DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_1 []
+DEPS GreenV8.InfConv.aSeqP_sq_summable [GreenV8.InfConv.aSeqP,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConv.zetaReal,
+ GreenV8.InfConv.zetaReal_summable,
+ GreenV8.InfConv.aSeq._proof_1]
+DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_1 []
+DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_4 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_18 []
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_3 []
+DEPS GreenV8.LargeDivNoGo.channel_two_isolated._simp_1_1 []
+DEPS GreenV8.SmoothMellin.sinhFactor_differentiable [GreenV8.SmoothMellin.sinhFactor]
+DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_3 []
+DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_9 []
+DEPS GreenV8.SmoothMellin.phiSmoothC_nonneg [GreenV8.SmoothMellin.phiSmoothC,
+ GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.psiDelta_nonneg,
+ GreenV7.SmoothProducer.delta_pos]
+DEPS GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta [GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta._proof_1_1]
+DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower [GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower.match_1_1,
+ GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_3,
+ GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_4,
+ GreenV8.LargeDivNoGo.channel_two_isolated,
+ GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_5,
+ GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_6,
+ GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_7]
+DEPS GreenV8.SmoothMellin.mellinFactorM_differentiable [GreenV8.SmoothMellin.mellinFactorM,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.SmoothMellin.deltaM,
+ GreenV8.SmoothMellin.sinhFactor_differentiable]
+DEPS GreenV8.InfConv.aSeqP [GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1, GreenV8.InfConv.zetaReal]
+DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_4 []
+DEPS GreenV8.LogClosure.gevrey_p_log_cutoff_closure []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_3 []
+DEPS GreenV8.InfMellin.GInf.eq_1 [GreenV8.InfMellin.GInf, GreenV8.SmoothMellin.sinhFactor, GreenV8.InfConv.aSeq]
+DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_1 []
+DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_7 []
+DEPS GreenV8.InfConv.prod_inv_aSeq [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1]
+DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_1 []
