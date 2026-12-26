@@ -1,0 +1,1562 @@
+GreenV6.MoebiusNoGo.re_mul_div_norm_le {M Z : ℂ} (hM : M ≠ 0) : (M * Z).re / ‖M‖ ≤ ‖Z‖
+'GreenV6.MoebiusNoGo.re_mul_div_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.MoebiusNoGo.re_mul_div_norm_eq_unit_re {M Z : ℂ} (hM : M ≠ 0) : (M * Z).re / ‖M‖ = (M / ↑‖M‖ * Z).re
+'GreenV6.MoebiusNoGo.re_mul_div_norm_eq_unit_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.MoebiusNoGo.moebius_re_implies_modulus {M Z : ℂ} {D : ℝ} (hD : 0 ≤ D) (hpos : ‖M‖ * D < (M * Z).re) :
+  M ≠ 0 ∧ D < ‖Z‖
+'GreenV6.MoebiusNoGo.moebius_re_implies_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.MoebiusNoGo.exists_phase_achieving_modulus {Z : ℂ} (hZ : Z ≠ 0) : ∃ u, ‖u‖ = 1 ∧ (u * Z).re = ‖Z‖
+'GreenV6.MoebiusNoGo.exists_phase_achieving_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.MoebiusNoGo.zeta_ne_zero_of_modulus_trapezoid {N : ℕ} {s : ℂ}
+  (hrem : ‖riemannZeta s - GreenV5.Arithmetic.Z_N N s‖ ≤ GreenV5.Arithmetic.D_N N s)
+  (hmod : GreenV5.Arithmetic.D_N N s < ‖GreenV5.Arithmetic.Z_N N s‖) : riemannZeta s ≠ 0
+'GreenV6.MoebiusNoGo.zeta_ne_zero_of_modulus_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.MoebiusNoGo.exists_moebius_re_iff_modulus {Z : ℂ} {D : ℝ} (hD : 0 ≤ D) : (∃ M, ‖M‖ * D < (M * Z).re) ↔ D < ‖Z‖
+'GreenV6.MoebiusNoGo.exists_moebius_re_iff_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.MoebiusNoGo.moebius_trapezoid_implies_modulus_pass {H N : ℕ} {s : ℂ} (hD : 0 ≤ GreenV5.Arithmetic.D_N N s)
+  (hpos :
+    ‖GreenV5.Arithmetic.moebiusPoly H s‖ * GreenV5.Arithmetic.D_N N s <
+      (GreenV5.Arithmetic.moebiusPoly H s * GreenV5.Arithmetic.Z_N N s).re) :
+  GreenV5.Arithmetic.D_N N s < ‖GreenV5.Arithmetic.Z_N N s‖
+'GreenV6.MoebiusNoGo.moebius_trapezoid_implies_modulus_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.cH_one {H : ℕ} (hH : 1 ≤ H) : GreenV6.CoupledTrap.cH H 1 = 1
+'GreenV6.CoupledTrap.cH_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.cH_eq_zero {H n : ℕ} (hn1 : 1 < n) (hnH : n ≤ H) : GreenV6.CoupledTrap.cH H n = 0
+'GreenV6.CoupledTrap.cH_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.coupledMain_eq_dirichlet_add_boundary (X H : ℕ) (s : ℂ) :
+  GreenV6.CoupledTrap.coupledMain X H s =
+    GreenV6.CoupledTrap.coupledDirichlet X H s + GreenV6.CoupledTrap.coupledBoundary X H s
+'GreenV6.CoupledTrap.coupledMain_eq_dirichlet_add_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH (X H : ℕ) (s : ℂ) :
+  GreenV6.CoupledTrap.coupledDirichlet X H s = ∑ n ∈ Finset.Icc 1 X, ↑(GreenV6.CoupledTrap.cH H n) * ↑n ^ (-s)
+'GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.coupledDirichlet_cancelled {X H : ℕ} (hH : 1 ≤ H) (hHX : H ≤ X) (s : ℂ) :
+  GreenV6.CoupledTrap.coupledDirichlet X H s = 1 + ∑ n ∈ Finset.Ioc H X, ↑(GreenV6.CoupledTrap.cH H n) * ↑n ^ (-s)
+'GreenV6.CoupledTrap.coupledDirichlet_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled {X H : ℕ} (hH : 1 ≤ H) (hHX : H ≤ X) {s : ℂ} (hs : 0 < s.re)
+  (hs1 : s ≠ 1) :
+  GreenV5.Arithmetic.moebiusPoly H s * riemannZeta s =
+    GreenV6.CoupledTrap.coupledMain X H s + GreenV6.CoupledTrap.coupledRem X H s
+'GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.moebius_mul_zeta_cancelled {X H : ℕ} (hH : 1 ≤ H) (hHX : H ≤ X) {s : ℂ} (hs : 0 < s.re)
+  (hs1 : s ≠ 1) :
+  GreenV5.Arithmetic.moebiusPoly H s * riemannZeta s =
+    1 + ∑ n ∈ Finset.Ioc H X, ↑(GreenV6.CoupledTrap.cH H n) * ↑n ^ (-s) + GreenV6.CoupledTrap.coupledBoundary X H s +
+      GreenV6.CoupledTrap.coupledRem X H s
+'GreenV6.CoupledTrap.moebius_mul_zeta_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.CoupledTrap.norm_coupledRem_le {X H : ℕ} (hHX : H ≤ X) {s : ℂ} (hs : 0 < s.re) :
+  ‖GreenV6.CoupledTrap.coupledRem X H s‖ ≤
+    ‖s * (s + 1)‖ / (8 * (s.re + 1)) *
+      ∑ d ∈ Finset.Icc 1 H, |↑(ArithmeticFunction.moebius d)| * ↑d ^ (-s.re) * ↑(X / d) ^ (-s.re - 1)
+'GreenV6.CoupledTrap.norm_coupledRem_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.bernoulli2Frac_bounds (y : ℝ) :
+  0 ≤ GreenV6.DirectedRem.bernoulli2Frac y ∧ GreenV6.DirectedRem.bernoulli2Frac y ≤ 1 / 8
+'GreenV6.DirectedRem.bernoulli2Frac_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.bernoulli2Frac_eq_trapKern {n : ℕ} {x : ℝ} (h1 : ↑n ≤ x) (h2 : x < ↑n + 1) :
+  GreenV6.DirectedRem.bernoulli2Frac x = GreenV5.Arithmetic.trapKern n x
+'GreenV6.DirectedRem.bernoulli2Frac_eq_trapKern' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.bernoulli2Frac_measurable : Measurable GreenV6.DirectedRem.bernoulli2Frac
+'GreenV6.DirectedRem.bernoulli2Frac_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.bernoulli2Frac_cpow_integrableOn {a d : ℝ} (ha : 0 < a) (hd : 0 < d) {s : ℂ} (hs : 0 < s.re) :
+  MeasureTheory.IntegrableOn (fun u => ↑(GreenV6.DirectedRem.bernoulli2Frac (u / d)) * ↑u ^ (-s - 2)) (Set.Ioi a)
+    MeasureTheory.volume
+'GreenV6.DirectedRem.bernoulli2Frac_cpow_integrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.trapRem_eq_integral_Ioi {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : 0 < s.re) :
+  GreenV5.Arithmetic.trapRem N s =
+    s * (s + 1) * ∫ (x : ℝ) in Set.Ioi ↑N, ↑(GreenV6.DirectedRem.bernoulli2Frac x) * ↑x ^ (-s - 2)
+'GreenV6.DirectedRem.trapRem_eq_integral_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled {d N : ℕ} (hd : 1 ≤ d) (hN : 1 ≤ N) {s : ℂ} (hs : 0 < s.re) :
+  ↑d ^ (-s) * GreenV5.Arithmetic.trapRem N s =
+    s * (s + 1) * ↑d * ∫ (u : ℝ) in Set.Ioi ↑(d * N), ↑(GreenV6.DirectedRem.bernoulli2Frac (u / ↑d)) * ↑u ^ (-s - 2)
+'GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary {X H : ℕ} (hHX : H ≤ X) (hX : 1 ≤ X) {s : ℂ}
+  (hs : 0 < s.re) :
+  GreenV6.CoupledTrap.coupledRem X H s =
+    (s * (s + 1) * ∫ (u : ℝ) in Set.Ioi ↑X, ↑(GreenV6.DirectedRem.coupledKernel H u) * ↑u ^ (-s - 2)) +
+      GreenV6.DirectedRem.shortBoundary X H s
+'GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV6.DirectedRem.moebius_two_mul_of_odd {d : ℕ} (hodd : Odd d) :
+  ArithmeticFunction.moebius (2 * d) = -ArithmeticFunction.moebius d
+'GreenV6.DirectedRem.moebius_two_mul_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.pair_boundary_cancel_even {X d : ℕ} (hd : 1 ≤ d) (hodd : Odd d)
+  (heven_q : X / d = 2 * (X / (2 * d))) (hq_pos : 1 ≤ X / (2 * d)) (s : ℂ) :
+  ↑(ArithmeticFunction.moebius d) * ↑d ^ (-s) * (-↑(X / d) ^ (-s) / 2) +
+      ↑(ArithmeticFunction.moebius (2 * d)) * ↑(2 * d) ^ (-s) * (-↑(X / (2 * d)) ^ (-s) / 2) =
+    0
+'GreenV6.DirectedRem.pair_boundary_cancel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.DirectedRem.pair_rem_signed_kernel {X d : ℕ} (hd : 1 ≤ d) (hodd : Odd d) (hq_pos : 1 ≤ X / (2 * d)) {s : ℂ}
+  (hs : 0 < s.re) :
+  ↑(ArithmeticFunction.moebius d) * ↑d ^ (-s) * GreenV5.Arithmetic.trapRem (X / d) s +
+      ↑(ArithmeticFunction.moebius (2 * d)) * ↑(2 * d) ^ (-s) * GreenV5.Arithmetic.trapRem (X / (2 * d)) s =
+    s * (s + 1) * ↑(ArithmeticFunction.moebius d) * ↑d *
+      ((∫ (u : ℝ) in Set.Ioi ↑(d * (X / d)), ↑(GreenV6.DirectedRem.bernoulli2Frac (u / ↑d)) * ↑u ^ (-s - 2)) -
+        2 *
+          ∫ (u : ℝ) in Set.Ioi ↑(2 * d * (X / (2 * d))),
+            ↑(GreenV6.DirectedRem.bernoulli2Frac (u / ↑(2 * d))) * ↑u ^ (-s - 2))
+'GreenV6.DirectedRem.pair_rem_signed_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.p0_eq (b t : ℝ) : GreenV6.ThetaTail.p0 b t = 20 * t - GreenV5.DoubleExp.logTerm1 b t
+'GreenV6.ThetaTail.p0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.p0_bounds {b t : ℝ} (ht : 0 ≤ t) :
+  19 * t ≤ GreenV6.ThetaTail.p0 b t ∧ GreenV6.ThetaTail.p0 b t ≤ 20 * t
+'GreenV6.ThetaTail.p0_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.p0_pos {b t : ℝ} (ht : 0 < t) : 0 < GreenV6.ThetaTail.p0 b t
+'GreenV6.ThetaTail.p0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_p0 (b t : ℝ) : HasDerivAt (GreenV6.ThetaTail.p0 b) (20 - GreenV5.DoubleExp.logTerm2 b t) t
+'GreenV6.ThetaTail.hasDerivAt_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.deriv_p0_eq (b t : ℝ) : deriv (GreenV6.ThetaTail.p0 b) t = 20 - GreenV5.DoubleExp.logTerm2 b t
+'GreenV6.ThetaTail.deriv_p0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.deriv_p0_bounds (b t : ℝ) :
+  19 ≤ deriv (GreenV6.ThetaTail.p0 b) t ∧ deriv (GreenV6.ThetaTail.p0 b) t ≤ 20
+'GreenV6.ThetaTail.deriv_p0_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_deriv_p0 (b t : ℝ) :
+  HasDerivAt (deriv (GreenV6.ThetaTail.p0 b)) (-GreenV5.DoubleExp.logTerm3 b t) t
+'GreenV6.ThetaTail.hasDerivAt_deriv_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.logTerm3_abs_le_six (b t : ℝ) : |GreenV5.DoubleExp.logTerm3 b t| ≤ 6
+'GreenV6.ThetaTail.logTerm3_abs_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.p0_deriv2_abs_le_six (b t : ℝ) : |deriv (deriv (GreenV6.ThetaTail.p0 b)) t| ≤ 6
+'GreenV6.ThetaTail.p0_deriv2_abs_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.p0_contDiff (b : ℝ) : ContDiff ℝ ⊤ (GreenV6.ThetaTail.p0 b)
+'GreenV6.ThetaTail.p0_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTailTerm_nonneg {t : ℝ} (ht : 0 ≤ t) (k : ℕ) : 0 ≤ GreenV6.ThetaTail.hTailTerm t k
+'GreenV6.ThetaTail.hTailTerm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.pow_mul_exp_neg_le_factorial (p : ℕ) {u : ℝ} (hu : 0 ≤ u) : u ^ p * Real.exp (-u) ≤ ↑p.factorial
+'GreenV6.ThetaTail.pow_mul_exp_neg_le_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.tail_geom_bound {t : ℝ} (ht : 0 ≤ t) (k : ℕ) :
+  have m := ↑(k + 2);
+  have E := Real.exp (2 * t);
+  m ^ 10 * E ^ 4 * Real.exp (-Real.pi * (m ^ 2 - 1) * E) ≤ 40320 * Real.exp (-2 * t) * Real.exp (-↑k)
+'GreenV6.ThetaTail.tail_geom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.pow_le_m10_E4 {m E : ℝ} (hm : 2 ≤ m) (hE : 1 ≤ E) {p q : ℕ} (hp : p ≤ 10) (hq : q ≤ 4) :
+  m ^ p * E ^ q ≤ m ^ 10 * E ^ 4
+'GreenV6.ThetaTail.pow_le_m10_E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTailTerm_le {t : ℝ} (ht : 0 ≤ t) (k : ℕ) :
+  GreenV6.ThetaTail.hTailTerm t k ≤ 322560 * Real.exp (-2 * t) * Real.exp (-↑k)
+'GreenV6.ThetaTail.hTailTerm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTail_summable {t : ℝ} (ht : 0 ≤ t) : Summable (GreenV6.ThetaTail.hTailTerm t)
+'GreenV6.ThetaTail.hTail_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTail_sum_le {t : ℝ} (ht : 0 ≤ t) :
+  ∑' (k : ℕ), GreenV6.ThetaTail.hTailTerm t k ≤ 645120 * Real.exp (-2 * t)
+'GreenV6.ThetaTail.hTail_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.thetaR_eq_factor {t : ℝ} (ht : 0 ≤ t) :
+  GreenV5.Arithmetic.thetaR t = Real.pi * Real.exp (9 * t / 2 - Real.pi * Real.exp (2 * t)) * GreenV6.ThetaTail.hTheta t
+'GreenV6.ThetaTail.thetaR_eq_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTheta_ge_three {t : ℝ} (ht : 0 ≤ t) : 3 ≤ GreenV6.ThetaTail.hTheta t
+'GreenV6.ThetaTail.hTheta_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.thetaR_pos {t : ℝ} (ht : 0 ≤ t) : 0 < GreenV5.Arithmetic.thetaR t
+'GreenV6.ThetaTail.thetaR_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTail_analyticOnNhd_strip :
+  AnalyticOnNhd ℂ (fun z => ∑' (k : ℕ), GreenV6.ThetaTail.hTailTermC z k) {z | |z.im| < 1 / 4}
+'GreenV6.ThetaTail.hTail_analyticOnNhd_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTail_real_analytic (t : ℝ) : AnalyticAt ℝ (fun u => ∑' (k : ℕ), GreenV6.ThetaTail.hTailTerm u k) t
+'GreenV6.ThetaTail.hTail_real_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTheta_analyticAt (t : ℝ) : AnalyticAt ℝ GreenV6.ThetaTail.hTheta t
+'GreenV6.ThetaTail.hTheta_analyticAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTheta_contDiff : ContDiff ℝ ⊤ GreenV6.ThetaTail.hTheta
+'GreenV6.ThetaTail.hTheta_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.thetaR_contDiffOn_Ioi : ContDiffOn ℝ ⊤ GreenV5.Arithmetic.thetaR (Set.Ioi 0)
+'GreenV6.ThetaTail.thetaR_contDiffOn_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.thetaR_contDiffAt {t : ℝ} (ht : 0 < t) : ContDiffAt ℝ ⊤ GreenV5.Arithmetic.thetaR t
+'GreenV6.ThetaTail.thetaR_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_hTailTerm (t : ℝ) (k : ℕ) :
+  HasDerivAt (fun u => GreenV6.ThetaTail.hTailTerm u k) (GreenV6.ThetaTail.hTailTerm1 t k) t
+'GreenV6.ThetaTail.hasDerivAt_hTailTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_hTailTerm1 (t : ℝ) (k : ℕ) :
+  HasDerivAt (fun u => GreenV6.ThetaTail.hTailTerm1 u k) (GreenV6.ThetaTail.hTailTerm2 t k) t
+'GreenV6.ThetaTail.hasDerivAt_hTailTerm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_hTailTerm2 (t : ℝ) (k : ℕ) :
+  HasDerivAt (fun u => GreenV6.ThetaTail.hTailTerm2 u k) (GreenV6.ThetaTail.hTailTerm3 t k) t
+'GreenV6.ThetaTail.hasDerivAt_hTailTerm2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTailTerm_derivs_abs_le {t : ℝ} (ht : 0 ≤ t) (k : ℕ) :
+  |GreenV6.ThetaTail.hTailTerm1 t k| ≤ 10000 * 40320 * Real.exp (-2 * t) * Real.exp (-↑k) ∧
+    |GreenV6.ThetaTail.hTailTerm2 t k| ≤ 10000 * 40320 * Real.exp (-2 * t) * Real.exp (-↑k) ∧
+      |GreenV6.ThetaTail.hTailTerm3 t k| ≤ 10000 * 40320 * Real.exp (-2 * t) * Real.exp (-↑k)
+'GreenV6.ThetaTail.hTailTerm_derivs_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_hTheta {t : ℝ} (ht : 0 < t) :
+  HasDerivAt GreenV6.ThetaTail.hTheta (GreenV6.ThetaTail.hTheta1 t) t
+'GreenV6.ThetaTail.hasDerivAt_hTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_hTheta1 {t : ℝ} (ht : 0 < t) :
+  HasDerivAt GreenV6.ThetaTail.hTheta1 (GreenV6.ThetaTail.hTheta2 t) t
+'GreenV6.ThetaTail.hasDerivAt_hTheta1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_hTheta2 {t : ℝ} (ht : 0 < t) :
+  HasDerivAt GreenV6.ThetaTail.hTheta2 (GreenV6.ThetaTail.hTheta3 t) t
+'GreenV6.ThetaTail.hasDerivAt_hTheta2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hTheta_derivs_abs_le {t : ℝ} (ht : 0 ≤ t) :
+  |GreenV6.ThetaTail.hTheta1 t| ≤ 10 ^ 9 * Real.exp (-2 * t) ∧
+    |GreenV6.ThetaTail.hTheta2 t| ≤ 10 ^ 9 * Real.exp (-2 * t) ∧
+      |GreenV6.ThetaTail.hTheta3 t| ≤ 10 ^ 9 * Real.exp (-2 * t)
+'GreenV6.ThetaTail.hTheta_derivs_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.pR_true_eq {t : ℝ} (ht : 0 < t) :
+  GreenV6.ThetaTail.pR_true t =
+    2 * Real.pi * Real.exp (2 * t) - 9 / 2 - GreenV6.ThetaTail.hTheta1 t / GreenV6.ThetaTail.hTheta t
+'GreenV6.ThetaTail.pR_true_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_pR_true {t : ℝ} (ht : 0 < t) :
+  HasDerivAt GreenV6.ThetaTail.pR_true
+    (4 * Real.pi * Real.exp (2 * t) -
+      (GreenV6.ThetaTail.hTheta2 t * GreenV6.ThetaTail.hTheta t - GreenV6.ThetaTail.hTheta1 t ^ 2) /
+        GreenV6.ThetaTail.hTheta t ^ 2)
+    t
+'GreenV6.ThetaTail.hasDerivAt_pR_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.hasDerivAt_deriv_pR_true {t : ℝ} (ht : 0 < t) :
+  HasDerivAt (deriv GreenV6.ThetaTail.pR_true)
+    (8 * Real.pi * Real.exp (2 * t) -
+      (GreenV6.ThetaTail.hTheta3 t * GreenV6.ThetaTail.hTheta t ^ 2 -
+            3 * GreenV6.ThetaTail.hTheta2 t * GreenV6.ThetaTail.hTheta1 t * GreenV6.ThetaTail.hTheta t +
+          2 * GreenV6.ThetaTail.hTheta1 t ^ 3) /
+        GreenV6.ThetaTail.hTheta t ^ 3)
+    t
+'GreenV6.ThetaTail.hasDerivAt_deriv_pR_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.pR_true_asymp {t : ℝ} (ht : 0 < t) :
+  |GreenV6.ThetaTail.pR_true t - (2 * Real.pi * Real.exp (2 * t) - 9 / 2)| ≤ 10 ^ 9 * Real.exp (-2 * t) ∧
+    |deriv GreenV6.ThetaTail.pR_true t - 4 * Real.pi * Real.exp (2 * t)| ≤ 10 ^ 18 * Real.exp (-2 * t) ∧
+      |deriv (deriv GreenV6.ThetaTail.pR_true) t - 8 * Real.pi * Real.exp (2 * t)| ≤ 10 ^ 27 * Real.exp (-2 * t)
+'GreenV6.ThetaTail.pR_true_asymp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ThetaTail.pR_true_contDiffAt {t : ℝ} (ht : 0 < t) : ContDiffAt ℝ ⊤ GreenV6.ThetaTail.pR_true t
+'GreenV6.ThetaTail.pR_true_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.chiR_contDiff (R : ℝ) : ContDiff ℝ (↑⊤) (GreenV6.LogSlope.chiR R)
+'GreenV6.LogSlope.chiR_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.chiR_nonneg (R t : ℝ) : 0 ≤ GreenV6.LogSlope.chiR R t
+'GreenV6.LogSlope.chiR_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.chiR_le_one (R t : ℝ) : GreenV6.LogSlope.chiR R t ≤ 1
+'GreenV6.LogSlope.chiR_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.chiR_zero_of_le {R t : ℝ} (hR : 0 < R) (ht : t ≤ R) : GreenV6.LogSlope.chiR R t = 0
+'GreenV6.LogSlope.chiR_zero_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.chiR_one_of_ge {R t : ℝ} (hR : 0 < R) (ht : 2 * R ≤ t) : GreenV6.LogSlope.chiR R t = 1
+'GreenV6.LogSlope.chiR_one_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.chiR_monotone {R : ℝ} (hR : 0 < R) : Monotone (GreenV6.LogSlope.chiR R)
+'GreenV6.LogSlope.chiR_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.hasDerivAt_chiR {R : ℝ} (t : ℝ) :
+  HasDerivAt (GreenV6.LogSlope.chiR R) (deriv Real.smoothTransition ((t - R) / R) / R) t
+'GreenV6.LogSlope.hasDerivAt_chiR' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.deriv_chiR_nonneg {R : ℝ} (hR : 0 < R) (t : ℝ) : 0 ≤ deriv (GreenV6.LogSlope.chiR R) t
+'GreenV6.LogSlope.deriv_chiR_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.deriv_chiR_zero_of_lt {R t : ℝ} (hR : 0 < R) (ht : t < R) : deriv (GreenV6.LogSlope.chiR R) t = 0
+'GreenV6.LogSlope.deriv_chiR_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.deriv_chiR_zero_of_gt {R t : ℝ} (hR : 0 < R) (ht : 2 * R < t) : deriv (GreenV6.LogSlope.chiR R) t = 0
+'GreenV6.LogSlope.deriv_chiR_zero_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.hasDerivAt_deriv_chiR (R t : ℝ) :
+  HasDerivAt (deriv (GreenV6.LogSlope.chiR R)) (deriv (deriv Real.smoothTransition) ((t - R) / R) / R ^ 2) t
+'GreenV6.LogSlope.hasDerivAt_deriv_chiR' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.deriv_chi_bound {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  |deriv Real.smoothTransition x| ≤ max GreenV6.LogSlope.M1_chi 0
+'GreenV6.LogSlope.deriv_chi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.deriv2_chi_bound {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  |deriv (deriv Real.smoothTransition) x| ≤ max GreenV6.LogSlope.M2_chi 0
+'GreenV6.LogSlope.deriv2_chi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.deriv_chiR_le {R t : ℝ} (hR : 0 < R) :
+  deriv (GreenV6.LogSlope.chiR R) t ≤ max GreenV6.LogSlope.M1_chi 0 / R
+'GreenV6.LogSlope.deriv_chiR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.deriv2_chiR_abs_le {R t : ℝ} (hR : 0 < R) :
+  |deriv (deriv (GreenV6.LogSlope.chiR R)) t| ≤ max GreenV6.LogSlope.M2_chi 0 / R ^ 2
+'GreenV6.LogSlope.deriv2_chiR_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.exp_neg_two_mul_10_27 {t : ℝ} (ht : 50 ≤ t) : 10 ^ 27 * Real.exp (-2 * t) ≤ 1
+'GreenV6.LogSlope.exp_neg_two_mul_10_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_true_tight_bounds {t : ℝ} (ht : 50 ≤ t) :
+  5 * Real.exp (2 * t) ≤ GreenV6.ThetaTail.pR_true t ∧
+    GreenV6.ThetaTail.pR_true t ≤ 7 * Real.exp (2 * t) ∧
+      11 * Real.exp (2 * t) ≤ deriv GreenV6.ThetaTail.pR_true t ∧
+        deriv GreenV6.ThetaTail.pR_true t ≤ 14 * Real.exp (2 * t) ∧
+          24 * Real.exp (2 * t) ≤ deriv (deriv GreenV6.ThetaTail.pR_true) t ∧
+            deriv (deriv GreenV6.ThetaTail.pR_true) t ≤ 27 * Real.exp (2 * t)
+'GreenV6.LogSlope.pR_true_tight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_true_pos_ge50 {t : ℝ} (ht : 50 ≤ t) : 0 < GreenV6.ThetaTail.pR_true t
+'GreenV6.LogSlope.pR_true_pos_ge50' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_true_gt_p0 {b t : ℝ} (ht : 50 ≤ t) : GreenV6.ThetaTail.p0 b t < GreenV6.ThetaTail.pR_true t
+'GreenV6.LogSlope.pR_true_gt_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.log_pR_div_p0_bounds {b t : ℝ} (ht : 50 ≤ t) :
+  0 ≤ Real.log (GreenV6.ThetaTail.pR_true t / GreenV6.ThetaTail.p0 b t) ∧
+    Real.log (GreenV6.ThetaTail.pR_true t / GreenV6.ThetaTail.p0 b t) ≤ 2 * t + 3
+'GreenV6.LogSlope.log_pR_div_p0_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_ratio_bounds {t : ℝ} (ht : 50 ≤ t) :
+  1 ≤ deriv GreenV6.ThetaTail.pR_true t / GreenV6.ThetaTail.pR_true t ∧
+    deriv GreenV6.ThetaTail.pR_true t / GreenV6.ThetaTail.pR_true t ≤ 3
+'GreenV6.LogSlope.pR_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_ratio_deriv_abs_le {t : ℝ} (ht : 50 ≤ t) :
+  |deriv (fun u => deriv GreenV6.ThetaTail.pR_true u / GreenV6.ThetaTail.pR_true u) t| ≤ 9 / Real.exp (2 * t)
+'GreenV6.LogSlope.pR_ratio_deriv_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_glue_eq_p0 {b R t : ℝ} (ht : t ≤ R) : GreenV6.LogSlope.pR_glue b R t = GreenV6.ThetaTail.p0 b t
+'GreenV6.LogSlope.pR_glue_eq_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_glue_eq_exp {b R t : ℝ} (hR : 100 ≤ R) (ht : R / 2 < t) :
+  GreenV6.LogSlope.pR_glue b R t =
+    Real.exp
+      ((1 - GreenV6.LogSlope.chiR R t) * Real.log (GreenV6.ThetaTail.p0 b t) +
+        GreenV6.LogSlope.chiR R t * Real.log (GreenV6.ThetaTail.pR_true t))
+'GreenV6.LogSlope.pR_glue_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_glue_eq_pR_true {b R t : ℝ} (hR : 100 ≤ R) (ht : 2 * R ≤ t) :
+  GreenV6.LogSlope.pR_glue b R t = GreenV6.ThetaTail.pR_true t
+'GreenV6.LogSlope.pR_glue_eq_pR_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_glue_eq_rpow {b R t : ℝ} (hR : 100 ≤ R) (ht : R / 2 < t) :
+  GreenV6.LogSlope.pR_glue b R t =
+    GreenV6.ThetaTail.p0 b t ^ (1 - GreenV6.LogSlope.chiR R t) * GreenV6.ThetaTail.pR_true t ^ GreenV6.LogSlope.chiR R t
+'GreenV6.LogSlope.pR_glue_eq_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_glue_pos {b R t : ℝ} (ht : 0 < t) : 0 < GreenV6.LogSlope.pR_glue b R t
+'GreenV6.LogSlope.pR_glue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_glue_ge_p0 {b R t : ℝ} (hR : 100 ≤ R) (ht : 0 < t) :
+  GreenV6.ThetaTail.p0 b t ≤ GreenV6.LogSlope.pR_glue b R t
+'GreenV6.LogSlope.pR_glue_ge_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.pR_glue_contDiff {b R : ℝ} (hR : 100 ≤ R) : ContDiff ℝ (↑⊤) (GreenV6.LogSlope.pR_glue b R)
+'GreenV6.LogSlope.pR_glue_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.qR_glue_eq {b R t : ℝ} (hR : 100 ≤ R) (ht : R / 2 < t) :
+  GreenV6.LogSlope.qR_glue b R t =
+    (1 - GreenV6.LogSlope.chiR R t) * (deriv (GreenV6.ThetaTail.p0 b) t / GreenV6.ThetaTail.p0 b t) +
+        GreenV6.LogSlope.chiR R t * (deriv GreenV6.ThetaTail.pR_true t / GreenV6.ThetaTail.pR_true t) +
+      deriv (GreenV6.LogSlope.chiR R) t * Real.log (GreenV6.ThetaTail.pR_true t / GreenV6.ThetaTail.p0 b t)
+'GreenV6.LogSlope.qR_glue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.c_consts_pos :
+  0 < GreenV6.LogSlope.c1_const ∧ 0 < GreenV6.LogSlope.c2_const ∧ 0 < GreenV6.LogSlope.c3_const
+'GreenV6.LogSlope.c_consts_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.LogSlope.qR_glue_bounds {b R t : ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+  GreenV6.LogSlope.c1_const / R ≤ GreenV6.LogSlope.qR_glue b R t ∧
+    GreenV6.LogSlope.qR_glue b R t ≤ GreenV6.LogSlope.c2_const ∧
+      |deriv (GreenV6.LogSlope.qR_glue b R) t| ≤ GreenV6.LogSlope.c3_const / R
+'GreenV6.LogSlope.qR_glue_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.R0_green_ge_100 : 100 ≤ GreenV6.GluedPos.R0_green
+'GreenV6.GluedPos.R0_green_ge_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.R0_green_gt_margin :
+  GreenV6.LogSlope.c2_const + GreenV6.LogSlope.c3_const / GreenV6.LogSlope.c1_const < GreenV6.GluedPos.R0_green
+'GreenV6.GluedPos.R0_green_gt_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.P_glue_eq_P0 {b R t : ℝ} (ht : t < R) : GreenV6.GluedPos.P_glue b R t = GreenV5.DoubleExp.P_fn b 0 t
+'GreenV6.GluedPos.P_glue_eq_P0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.T_glue_eq_T0 {b R t : ℝ} (ht : t < R) : GreenV6.GluedPos.T_glue b R t = GreenV5.DoubleExp.T_fn b 0 t
+'GreenV6.GluedPos.T_glue_eq_T0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.P_glue_eq_p_mul_q {b R t : ℝ} (ht : 0 < t) :
+  GreenV6.GluedPos.P_glue b R t = GreenV6.LogSlope.pR_glue b R t * GreenV6.LogSlope.qR_glue b R t
+'GreenV6.GluedPos.P_glue_eq_p_mul_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.P_glue_pos {b R t : ℝ} (hR : 100 ≤ R) (ht : 0 < t) : 0 < GreenV6.GluedPos.P_glue b R t
+'GreenV6.GluedPos.P_glue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.P_glue_lt_22 {b R t : ℝ} (hR : 100 ≤ R) (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 2) :
+  GreenV6.GluedPos.P_glue b R t < 22
+'GreenV6.GluedPos.P_glue_lt_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.T_glue_eq {b R t : ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+  GreenV6.GluedPos.T_glue b R t =
+    2 * GreenV6.LogSlope.pR_glue b R t - GreenV6.LogSlope.qR_glue b R t -
+      deriv (GreenV6.LogSlope.qR_glue b R) t / GreenV6.LogSlope.qR_glue b R t
+'GreenV6.GluedPos.T_glue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.T_glue_ge_38t {b R t : ℝ} (hR : 100 ≤ R) (ht : R ≤ t) :
+  38 * t - GreenV6.LogSlope.c2_const - GreenV6.LogSlope.c3_const / GreenV6.LogSlope.c1_const ≤
+    GreenV6.GluedPos.T_glue b R t
+'GreenV6.GluedPos.T_glue_ge_38t' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.T_glue_gt_27t {b R t : ℝ} (hR : GreenV6.GluedPos.R0_green ≤ R) (ht : 0 < t) :
+  27 * t < GreenV6.GluedPos.T_glue b R t
+'GreenV6.GluedPos.T_glue_gt_27t' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.G_beta_glue_pos_all {b R β t : ℝ} (hR : GreenV6.GluedPos.R0_green ≤ R) (hβ0 : 0 < β) (hβ1 : β ≤ 1 / 2)
+  (ht : 0 < t) : 0 < GreenV6.GluedPos.G_beta_glue b R β t
+'GreenV6.GluedPos.G_beta_glue_pos_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.GluedPos.H_plus_and_H_minus_glue_posDef {b R β t C : ℝ} (Phi_val : ℝ) (hR : GreenV6.GluedPos.R0_green ≤ R)
+  (hβ0 : 0 < β) (hβ1 : β ≤ 1 / 2) (ht : 0 < t) :
+  have q := Real.exp (2 * (Phi_val + C) - 2 * β * t);
+  have P := GreenV6.GluedPos.P_glue b R t;
+  have T := GreenV6.GluedPos.T_glue b R t;
+  have k := GreenV5.Schur.corrK β t;
+  have k' := GreenV5.Schur.corrK' β t;
+  (∀ (v₁ v₂ : ℂ), v₁ ≠ 0 ∨ v₂ ≠ 0 → 0 < GreenV5.Orientation.hermForm (q * (2 * β)) (q * (T / P)) 0 v₁ v₂) ∧
+    ∀ (v₁ v₂ : ℂ),
+      v₁ ≠ 0 ∨ v₂ ≠ 0 →
+        0 <
+          GreenV5.Orientation.hermForm (q * (2 * β)) (q * (((1 + k) * (T - 4 * β) + k') / P)) (Complex.I * ↑(q * k)) v₁
+            v₂
+'GreenV6.GluedPos.H_plus_and_H_minus_glue_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Phi_glue_even (b R t : ℝ) : GreenV6.ExactTail.Phi_glue b R (-t) = GreenV6.ExactTail.Phi_glue b R t
+'GreenV6.ExactTail.Phi_glue_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Theta_glue_even (b R t : ℝ) :
+  GreenV6.ExactTail.Theta_glue b R (-t) = GreenV6.ExactTail.Theta_glue b R t
+'GreenV6.ExactTail.Theta_glue_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.thetaTilde_even (b R t : ℝ) :
+  GreenV6.ExactTail.thetaTilde b R (-t) = GreenV6.ExactTail.thetaTilde b R t
+'GreenV6.ExactTail.thetaTilde_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Theta_glue_pos (b R t : ℝ) : 0 < GreenV6.ExactTail.Theta_glue b R t
+'GreenV6.ExactTail.Theta_glue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.thetaTilde_pos (b R t : ℝ) : 0 < GreenV6.ExactTail.thetaTilde b R t
+'GreenV6.ExactTail.thetaTilde_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Phi0_even (b t : ℝ) : GreenV5.DoubleExp.Phi b 0 (-t) = GreenV5.DoubleExp.Phi b 0 t
+'GreenV6.ExactTail.Phi0_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Phi_glue_eq_Phi0 {b R t : ℝ} (ht : |t| ≤ R) :
+  GreenV6.ExactTail.Phi_glue b R t = GreenV5.DoubleExp.Phi b 0 t
+'GreenV6.ExactTail.Phi_glue_eq_Phi0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Theta_glue_eq_profile0 {b R t : ℝ} (ht : |t| ≤ R) :
+  GreenV6.ExactTail.Theta_glue b R t = GreenV5.DoubleExp.profile b 0 t
+'GreenV6.ExactTail.Theta_glue_eq_profile0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.hasDerivAt_Phi_glue_pos {b R t : ℝ} (hR : 100 ≤ R) (ht : 0 < t) :
+  HasDerivAt (GreenV6.ExactTail.Phi_glue b R) (GreenV6.LogSlope.pR_glue b R t) t
+'GreenV6.ExactTail.hasDerivAt_Phi_glue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Phi_glue_contDiff {b R : ℝ} (hR : 100 ≤ R) : ContDiff ℝ (↑⊤) (GreenV6.ExactTail.Phi_glue b R)
+'GreenV6.ExactTail.Phi_glue_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Theta_glue_contDiff {b R : ℝ} (hR : 100 ≤ R) : ContDiff ℝ (↑⊤) (GreenV6.ExactTail.Theta_glue b R)
+'GreenV6.ExactTail.Theta_glue_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.thetaTilde_contDiff {b R : ℝ} (hR : 100 ≤ R) : ContDiff ℝ (↑⊤) (GreenV6.ExactTail.thetaTilde b R)
+'GreenV6.ExactTail.thetaTilde_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.neg_log_thetaTilde (b R t : ℝ) :
+  -Real.log (GreenV6.ExactTail.thetaTilde b R t) = GreenV6.ExactTail.Phi_glue b R t - GreenV6.ExactTail.C_R b R
+'GreenV6.ExactTail.neg_log_thetaTilde' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.deriv_neg_log_thetaTilde_pos {b R t : ℝ} (hR : 100 ≤ R) (ht : 0 < t) :
+  deriv (fun u => -Real.log (GreenV6.ExactTail.thetaTilde b R u)) t = GreenV6.LogSlope.pR_glue b R t
+'GreenV6.ExactTail.deriv_neg_log_thetaTilde_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.deriv2_neg_log_thetaTilde_pos {b R t : ℝ} (hR : 100 ≤ R) (ht : 0 < t) :
+  deriv (deriv fun u => -Real.log (GreenV6.ExactTail.thetaTilde b R u)) t = GreenV6.GluedPos.P_glue b R t
+'GreenV6.ExactTail.deriv2_neg_log_thetaTilde_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Phi_glue_strictConvexOn {b R : ℝ} (hR : 100 ≤ R) :
+  StrictConvexOn ℝ Set.univ (GreenV6.ExactTail.Phi_glue b R)
+'GreenV6.ExactTail.Phi_glue_strictConvexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Phi_glue_eq_neg_log_thetaR_add_CR {b R t : ℝ} (hR : 100 ≤ R) (ht : 2 * R ≤ |t|) :
+  GreenV6.ExactTail.Phi_glue b R t = -Real.log (GreenV5.Arithmetic.thetaR |t|) + GreenV6.ExactTail.C_R b R
+'GreenV6.ExactTail.Phi_glue_eq_neg_log_thetaR_add_CR' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.thetaTilde_eq_thetaR_abs_tail {b R t : ℝ} (hR : 100 ≤ R) (ht : 2 * R ≤ |t|) :
+  GreenV6.ExactTail.thetaTilde b R t = GreenV5.Arithmetic.thetaR |t|
+'GreenV6.ExactTail.thetaTilde_eq_thetaR_abs_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.thetaTilde_eq_thetaR_pos_tail {b R t : ℝ} (hR : 100 ≤ R) (ht : 2 * R ≤ t) :
+  GreenV6.ExactTail.thetaTilde b R t = GreenV5.Arithmetic.thetaR t
+'GreenV6.ExactTail.thetaTilde_eq_thetaR_pos_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.Theta_glue_le_profile0 {b R t : ℝ} (hR : 100 ≤ R) :
+  GreenV6.ExactTail.Theta_glue b R t ≤ GreenV5.DoubleExp.profile b 0 t
+'GreenV6.ExactTail.Theta_glue_le_profile0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.fourierThetaTilde_eq_mul (b R : ℝ) (α : ℂ) :
+  GreenV6.ExactTail.fourierThetaTilde b R α =
+    ↑(Real.exp (GreenV6.ExactTail.C_R b R)) * GreenV6.ExactTail.fourierThetaGlue b R α
+'GreenV6.ExactTail.fourierThetaTilde_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.thetaGlue_fourier_integrable {b R : ℝ} (hR : 100 ≤ R) (α : ℂ) :
+  MeasureTheory.Integrable (fun t => ↑(GreenV6.ExactTail.Theta_glue b R t) * Complex.exp (Complex.I * α * ↑t))
+    MeasureTheory.volume
+'GreenV6.ExactTail.thetaGlue_fourier_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.fourierThetaGlue_differentiable {b R : ℝ} (hR : 100 ≤ R) :
+  Differentiable ℂ (GreenV6.ExactTail.fourierThetaGlue b R)
+'GreenV6.ExactTail.fourierThetaGlue_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.fourierThetaTilde_differentiable {b R : ℝ} (hR : 100 ≤ R) :
+  Differentiable ℂ (GreenV6.ExactTail.fourierThetaTilde b R)
+'GreenV6.ExactTail.fourierThetaTilde_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.profile0_exp_integrable (b B : ℝ) :
+  MeasureTheory.Integrable (fun t => GreenV5.DoubleExp.profile b 0 t * Real.exp (B * |t|)) MeasureTheory.volume
+'GreenV6.ExactTail.profile0_exp_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.fourierThetaGlue_sub_bound {b R B : ℝ} {α : ℂ} (hR : 100 ≤ R) (hα : |α.im| ≤ B) :
+  ‖GreenV6.ExactTail.fourierThetaGlue b R α - GreenV5.GaussianCosh.fourierProfile b 0 α‖ ≤
+    GreenV6.ExactTail.tailIntegral b B R
+'GreenV6.ExactTail.fourierThetaGlue_sub_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.tailIntegral_tendsto_zero (b B : ℝ) :
+  Filter.Tendsto (GreenV6.ExactTail.tailIntegral b B) Filter.atTop (nhds 0)
+'GreenV6.ExactTail.tailIntegral_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTail.fourierThetaTilde_unique_simple_zero {b : ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) :
+  ∃ R₁,
+    GreenV6.GluedPos.R0_green ≤ R₁ ∧
+      ∀ (R : ℝ),
+        R₁ ≤ R →
+          ∃! z,
+            z ∈ Metric.ball (GreenV5.GaussianCosh.alpha0 b) (GreenV5.GaussianCosh.radius b) ∧
+              GreenV6.ExactTail.fourierThetaTilde b R z = 0 ∧
+                deriv (GreenV6.ExactTail.fourierThetaTilde b R) z ≠ 0 ∧ 0 < z.im ∧ z.im < 1 / 2
+'GreenV6.ExactTail.fourierThetaTilde_unique_simple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.thetaTilde_boundary_flux_tendsto_zero {b R β : ℝ} (hR : 100 ≤ R) (hβ : β ≤ 1 / 2) :
+  Filter.Tendsto (fun t => GreenV6.ExactTail.thetaTilde b R t * Real.exp (2 * β * t)) Filter.atTop (nhds 0)
+'GreenV6.ExactTailNoGo.thetaTilde_boundary_flux_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.exact_theta_tail_nogo_theorem {b : ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) :
+  ∃ R₁,
+    GreenV6.GluedPos.R0_green ≤ R₁ ∧
+      ∀ (R : ℝ),
+        R₁ ≤ R →
+          have θ := GreenV6.ExactTail.thetaTilde b R;
+          (∀ (t : ℝ), θ (-t) = θ t) ∧
+            (∀ (t : ℝ), 0 < θ t) ∧
+              ContDiff ℝ (↑⊤) θ ∧
+                (StrictConvexOn ℝ Set.univ fun t => -Real.log (θ t)) ∧
+                  (∀ (t : ℝ), 0 < t → 0 < GreenV6.GluedPos.P_glue b R t ∧ 27 * t < GreenV6.GluedPos.T_glue b R t) ∧
+                    (∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → GreenV6.GluedPos.P_glue b R t < 22) ∧
+                      (∀ (β t : ℝ),
+                          0 < β →
+                            β ≤ 1 / 2 →
+                              0 < t →
+                                have q := Real.exp (2 * -Real.log (θ t) - 2 * β * t);
+                                have P := GreenV6.GluedPos.P_glue b R t;
+                                have T := GreenV6.GluedPos.T_glue b R t;
+                                have k := GreenV5.Schur.corrK β t;
+                                have k' := GreenV5.Schur.corrK' β t;
+                                (∀ (v₁ v₂ : ℂ),
+                                    v₁ ≠ 0 ∨ v₂ ≠ 0 →
+                                      0 < GreenV5.Orientation.hermForm (q * (2 * β)) (q * (T / P)) 0 v₁ v₂) ∧
+                                  ∀ (v₁ v₂ : ℂ),
+                                    v₁ ≠ 0 ∨ v₂ ≠ 0 →
+                                      0 <
+                                        GreenV5.Orientation.hermForm (q * (2 * β))
+                                          (q * (((1 + k) * (T - 4 * β) + k') / P)) (Complex.I * ↑(q * k)) v₁ v₂) ∧
+                        (∀ (t : ℝ), 2 * R ≤ |t| → θ t = GreenV5.Arithmetic.thetaR |t|) ∧
+                          (∀ β ≤ 1 / 2, Filter.Tendsto (fun t => θ t * Real.exp (2 * β * t)) Filter.atTop (nhds 0)) ∧
+                            ∃! z,
+                              z ∈ Metric.ball (GreenV5.GaussianCosh.alpha0 b) (GreenV5.GaussianCosh.radius b) ∧
+                                GreenV6.ExactTail.fourierThetaTilde b R z = 0 ∧
+                                  deriv (GreenV6.ExactTail.fourierThetaTilde b R) z ≠ 0 ∧ 0 < z.im ∧ z.im < 1 / 2
+'GreenV6.ExactTailNoGo.exact_theta_tail_nogo_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.real_analytic_tail_rigidity {f g : ℝ → ℝ} {R : ℝ} (hf : AnalyticOnNhd ℝ f Set.univ)
+  (hg : AnalyticOnNhd ℝ g Set.univ) (htail : ∀ (t : ℝ), 2 * R < t → f t = g t) (t : ℝ) : f t = g t
+'GreenV6.ExactTailNoGo.real_analytic_tail_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.thetaTilde_not_real_analytic {b R : ℝ} (hR : 100 ≤ R) :
+  ¬AnalyticOnNhd ℝ (GreenV6.ExactTail.thetaTilde b R) Set.univ
+'GreenV6.ExactTailNoGo.thetaTilde_not_real_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.thetaR_ext_eq_thetaR {t : ℝ} (ht : 0 ≤ t) :
+  GreenV6.ExactTailNoGo.thetaR_ext t = GreenV5.Arithmetic.thetaR t
+'GreenV6.ExactTailNoGo.thetaR_ext_eq_thetaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.thetaR_ext_analyticAt (t : ℝ) : AnalyticAt ℝ GreenV6.ExactTailNoGo.thetaR_ext t
+'GreenV6.ExactTailNoGo.thetaR_ext_analyticAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.realAnalyticAsympVar_analyticAt (ε t : ℝ) :
+  AnalyticAt ℝ (GreenV6.ExactTailNoGo.realAnalyticAsympVar ε) t
+'GreenV6.ExactTailNoGo.realAnalyticAsympVar_analyticAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV6.ExactTailNoGo.realAnalyticAsympVar_ratio_tendsto_one (ε : ℝ) :
+  Filter.Tendsto (fun t => GreenV6.ExactTailNoGo.realAnalyticAsympVar ε t / GreenV5.Arithmetic.thetaR t) Filter.atTop
+    (nhds 1)
+'GreenV6.ExactTailNoGo.realAnalyticAsympVar_ratio_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DEPS GreenV6.ThetaTail.thetaR_contDiffOn_Ioi [GreenV5.Arithmetic.thetaR,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta_contDiff,
+ GreenV6.ThetaTail.thetaR_eq_factor]
+DEPS GreenV6.LogSlope.qR_glue_bounds._simp_1_4 []
+DEPS GreenV6.ThetaTail.hTailTerm._proof_2 []
+DEPS GreenV6.ExactTail.Theta_glue_eq_profile0 [GreenV6.ExactTail.Theta_glue,
+ GreenV5.DoubleExp.profile,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV5.DoubleExp.Phi,
+ GreenV6.ExactTail.Phi_glue_eq_Phi0,
+ GreenV5.DoubleExp.profile_eq_exp_neg_Phi]
+DEPS GreenV6.ThetaTail.hTailTerm1._proof_1 []
+DEPS GreenV6.ThetaTail.hasDerivAt_p0 [GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV6.ThetaTail.p0_eq,
+ GreenV5.DoubleExp.hasDerivAt_logTerm1]
+DEPS GreenV6.ThetaTail.hTail_analyticOnNhd_strip._proof_1_1 []
+DEPS GreenV6.ThetaTail.hTheta [GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm]
+DEPS GreenV6.GluedPos.P_glue [GreenV6.LogSlope.pR_glue]
+DEPS GreenV6.LogSlope.pR_glue_eq_rpow [GreenV6.LogSlope.pR_glue,
+ GreenV6.ThetaTail.p0,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.LogSlope.pR_glue_eq_exp,
+ GreenV6.ThetaTail.p0_pos,
+ GreenV6.LogSlope.pR_true_pos_ge50]
+DEPS GreenV6.ExactTailNoGo.realAnalyticAsympVar_ratio_tendsto_one [GreenV6.ExactTailNoGo.realAnalyticAsympVar,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ExactTailNoGo.thetaR_ext,
+ GreenV6.ExactTailNoGo.realAnalyticAsympVar._proof_1,
+ GreenV6.ExactTailNoGo.thetaR_ext_eq_thetaR,
+ GreenV6.ThetaTail.thetaR_pos]
+DEPS GreenV6.ExactTail.Theta_glue_contDiff [GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV6.ExactTail.Phi_glue_contDiff]
+DEPS GreenV6.ExactTailNoGo.exact_theta_tail_nogo_theorem [GreenV6.GluedPos.R0_green,
+ GreenV6.ExactTail.thetaTilde,
+ GreenV6.GluedPos.P_glue,
+ GreenV6.GluedPos.T_glue,
+ GreenV5.Schur.corrK,
+ GreenV5.Schur.corrK',
+ GreenV5.Orientation.hermForm,
+ GreenV5.Arithmetic.thetaR,
+ GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.radius,
+ GreenV6.ExactTail.fourierThetaTilde,
+ GreenV6.ExactTail.fourierThetaTilde_unique_simple_zero,
+ GreenV6.GluedPos.R0_green_ge_100,
+ GreenV6.ExactTail.thetaTilde_even,
+ GreenV6.ExactTail.thetaTilde_pos,
+ GreenV6.ExactTail.thetaTilde_contDiff,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.neg_log_thetaTilde,
+ GreenV6.ExactTail.Phi_glue_strictConvexOn,
+ GreenV6.GluedPos.P_glue_pos,
+ GreenV6.GluedPos.T_glue_gt_27t,
+ GreenV6.GluedPos.P_glue_lt_22,
+ GreenV6.GluedPos.H_plus_and_H_minus_glue_posDef,
+ GreenV6.ExactTail.thetaTilde_eq_thetaR_abs_tail,
+ GreenV6.ExactTailNoGo.thetaTilde_boundary_flux_tendsto_zero]
+DEPS GreenV6.LogSlope.pR_glue_pos [GreenV6.LogSlope.pR_glue,
+ GreenV6.ThetaTail.p0,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.p0_pos]
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._simp_1_4 []
+DEPS GreenV6.ThetaTail.hTailTerm2._proof_2 []
+DEPS GreenV6.DirectedRem.pair_rem_signed_kernel._proof_1_1 []
+DEPS GreenV6.ExactTail.thetaGlue_fourier_integrable [GreenV6.ExactTail.Theta_glue,
+ GreenV5.DoubleExp.profile,
+ GreenV5.Perturbation.profile_fourier_integrable,
+ GreenV6.ExactTail.Theta_glue_contDiff,
+ GreenV6.ExactTail.Theta_glue_pos,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV6.ExactTail.Theta_glue_le_profile0]
+DEPS GreenV6.LogSlope.chiR_one_of_ge [GreenV6.LogSlope.chiR]
+DEPS GreenV6.LogSlope.pR_ratio_deriv_abs_le [GreenV6.ThetaTail.pR_true,
+ GreenV6.LogSlope.pR_true_pos_ge50,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hasDerivAt_pR_true,
+ GreenV6.ThetaTail.hTheta3,
+ GreenV6.ThetaTail.hasDerivAt_deriv_pR_true,
+ GreenV6.ThetaTail.pR_true_asymp,
+ GreenV6.LogSlope.exp_neg_two_mul_10_27,
+ GreenV6.LogSlope.pR_true_tight_bounds]
+DEPS GreenV6.ExactTail.tailIntegral_tendsto_zero [GreenV6.ExactTail.tailIntegral,
+ GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV6.ExactTail.tailIntegral_tendsto_zero._simp_1_1,
+ GreenV6.ExactTail.profile0_exp_integrable]
+DEPS GreenV6.CoupledTrap.cH_eq_zero._simp_1_2 []
+DEPS GreenV6.GluedPos.R0_green_ge_100 [GreenV6.GluedPos.R0_green,
+ GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.c1_const]
+DEPS GreenV6.CoupledTrap.cH_eq_zero._proof_1_6 []
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi [GreenV5.Arithmetic.trapRem,
+ GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_1,
+ GreenV6.DirectedRem.bernoulli2Frac_cpow_integrableOn,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_2,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_3,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._simp_1_4,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._simp_1_5,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._simp_1_6,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_7,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_8,
+ GreenV5.Arithmetic.trapRemTerm,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.trapKern,
+ GreenV5.Arithmetic.trapezoid_step_identity,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_10,
+ GreenV6.DirectedRem.bernoulli2Frac_eq_trapKern]
+DEPS GreenV6.CoupledTrap.coupledBoundary [GreenV6.CoupledTrap.coupledBoundary._proof_1]
+DEPS GreenV6.DirectedRem.coupledKernel [GreenV6.DirectedRem.bernoulli2Frac]
+DEPS GreenV6.ThetaTail.pR_true_eq [GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hTheta,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ThetaTail.thetaR_eq_factor,
+ GreenV6.ThetaTail.hasDerivAt_hTheta,
+ GreenV6.ThetaTail.hTheta_ge_three]
+DEPS GreenV6.DirectedRem.shortBoundary [GreenV6.DirectedRem.bernoulli2Frac, GreenV6.DirectedRem.bernoulli2Frac._proof_1]
+DEPS GreenV6.ExactTail.neg_log_thetaTilde [GreenV6.ExactTail.thetaTilde,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.Theta_glue]
+DEPS GreenV6.ExactTail.deriv2_neg_log_thetaTilde_pos [GreenV6.ExactTail.thetaTilde,
+ GreenV6.GluedPos.P_glue,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.ExactTail.deriv_neg_log_thetaTilde_pos]
+DEPS GreenV6.ExactTail.deriv_neg_log_thetaTilde_pos [GreenV6.ExactTail.thetaTilde,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.neg_log_thetaTilde,
+ GreenV6.ExactTail.hasDerivAt_Phi_glue_pos]
+DEPS GreenV6.GluedPos.T_glue_eq_T0 [GreenV6.GluedPos.T_glue,
+ GreenV5.DoubleExp.T_fn,
+ GreenV6.LogSlope.pR_glue,
+ GreenV5.DoubleExp.Phi,
+ GreenV6.LogSlope.pR_glue_eq_p0,
+ GreenV6.GluedPos.P_glue,
+ GreenV5.DoubleExp.P_fn,
+ GreenV6.GluedPos.P_glue_eq_P0,
+ GreenV6.GluedPos.T_glue._proof_1,
+ GreenV5.DoubleExp.profile._proof_2]
+DEPS GreenV6.DirectedRem.pair_rem_signed_kernel [GreenV5.Arithmetic.trapRem,
+ GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV6.DirectedRem.pair_rem_signed_kernel._proof_1_1,
+ GreenV6.DirectedRem.pair_rem_signed_kernel._proof_1_2,
+ GreenV6.DirectedRem.moebius_two_mul_of_odd,
+ GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled,
+ GreenV6.DirectedRem.pair_rem_signed_kernel._proof_1_3]
+DEPS GreenV6.LogSlope.chiR_monotone [GreenV6.LogSlope.chiR]
+DEPS GreenV6.LogSlope.pR_true_tight_bounds [GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.pR_true_asymp,
+ GreenV6.LogSlope.exp_neg_two_mul_10_27]
+DEPS GreenV6.ThetaTail.thetaR_eq_factor [GreenV5.Arithmetic.thetaR,
+ GreenV6.ThetaTail.hTheta,
+ GreenV5.Arithmetic.thetaR._proof_1,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.thetaR._proof_2,
+ GreenV5.Arithmetic.thetaR_summable,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm]
+DEPS GreenV6.CoupledTrap.cH_eq_zero._simp_1_1 []
+DEPS GreenV6.ThetaTail.hTailTerm2 [GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_1,
+ GreenV6.ThetaTail.hTailTerm2._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_3]
+DEPS GreenV6.MoebiusNoGo.re_mul_div_norm_le []
+DEPS GreenV6.ExactTailNoGo.thetaR_ext._proof_1 []
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_2 []
+DEPS GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._simp_1_4 []
+DEPS GreenV6.ExactTailNoGo.realAnalyticAsympVar._proof_1 []
+DEPS GreenV6.ExactTail.Phi_glue_eq_Phi0 [GreenV6.ExactTail.Phi_glue,
+ GreenV5.DoubleExp.Phi,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.pR_glue_eq_p0,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.hasDerivAt_Phi,
+ GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.p0_contDiff,
+ GreenV6.ExactTail.Phi0_even]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_cancelled._proof_1_5 []
+DEPS GreenV6.LogSlope.qR_glue_bounds._simp_1_5 []
+DEPS GreenV6.LogSlope.chiR_contDiff [GreenV6.LogSlope.chiR]
+DEPS GreenV6.LogSlope.chiR []
+DEPS GreenV6.GluedPos.T_glue_ge_38t._simp_1_6 []
+DEPS GreenV6.ThetaTail.hasDerivAt_hTailTerm1 [GreenV6.ThetaTail.hTailTerm1,
+ GreenV6.ThetaTail.hTailTerm2,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm1._proof_1,
+ GreenV6.ThetaTail.hTailTerm2._proof_1,
+ GreenV6.ThetaTail.hTailTerm2._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_3]
+DEPS GreenV6.GluedPos.T_glue_ge_38t._simp_1_3 []
+DEPS GreenV6.ThetaTail.p0 [GreenV5.DoubleExp.Phi]
+DEPS GreenV6.ExactTail.Phi_glue.eq_1 [GreenV6.ExactTail.Phi_glue, GreenV5.DoubleExp.Phi, GreenV6.LogSlope.pR_glue]
+DEPS GreenV6.LogSlope.deriv_chiR_nonneg [GreenV6.LogSlope.chiR, GreenV6.LogSlope.chiR_monotone]
+DEPS GreenV6.GluedPos.T_glue_ge_38t._simp_1_1 []
+DEPS GreenV6.ExactTail.Theta_glue_even [GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV6.ExactTail.Phi_glue_even]
+DEPS GreenV6.ExactTailNoGo.thetaR_ext._proof_2 []
+DEPS GreenV6.ThetaTail.hTailTermC [GreenV6.ThetaTail.hTailTerm._proof_1, GreenV6.ThetaTail.hTailTerm._proof_2]
+DEPS GreenV6.ThetaTail.hTheta1 [GreenV6.ThetaTail.hTailTerm1._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm1]
+DEPS GreenV6.ThetaTail.hTailTerm_nonneg._proof_1_1 []
+DEPS GreenV6.LogSlope.pR_glue_ge_p0 [GreenV6.ThetaTail.p0,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.p0_pos,
+ GreenV6.LogSlope.pR_true_gt_p0,
+ GreenV6.LogSlope.chiR_nonneg]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._simp_1_1 []
+DEPS GreenV6.LogSlope.pR_ratio_bounds [GreenV6.ThetaTail.pR_true, GreenV6.LogSlope.pR_true_tight_bounds]
+DEPS GreenV6.ThetaTail.pR_true_asymp [GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta_ge_three,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta3,
+ GreenV6.ThetaTail.hTheta_derivs_abs_le,
+ GreenV6.ThetaTail.pR_true_eq,
+ GreenV6.ThetaTail.hasDerivAt_pR_true,
+ GreenV6.ThetaTail.hasDerivAt_deriv_pR_true]
+DEPS GreenV6.LogSlope.deriv2_chi_bound [GreenV6.LogSlope.M2_chi]
+DEPS GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary._proof_1_3 []
+DEPS GreenV6.CoupledTrap.cH.eq_1 [GreenV6.CoupledTrap.cH]
+DEPS GreenV6.ThetaTail.hTailTerm._proof_1 []
+DEPS GreenV6.LogSlope.c3_const._proof_1 []
+DEPS GreenV6.ThetaTail.hTailTerm [GreenV6.ThetaTail.hTailTerm._proof_1, GreenV6.ThetaTail.hTailTerm._proof_2]
+DEPS GreenV6.DirectedRem.moebius_two_mul_of_odd._proof_1_1 []
+DEPS GreenV6.LogSlope.hasDerivAt_deriv_chiR [GreenV6.LogSlope.chiR, GreenV6.LogSlope.hasDerivAt_chiR]
+DEPS GreenV6.ThetaTail.hasDerivAt_hTailTerm2 [GreenV6.ThetaTail.hTailTerm2,
+ GreenV6.ThetaTail.hTailTerm3,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_1,
+ GreenV6.ThetaTail.hTailTerm2._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_3,
+ GreenV6.ThetaTail.hTailTerm3._proof_1,
+ GreenV6.ThetaTail.hTailTerm3._proof_2,
+ GreenV6.ThetaTail.hTailTerm3._proof_3]
+DEPS GreenV6.LogSlope.c1_const._proof_2 []
+DEPS GreenV6.CoupledTrap.cH_eq_zero [GreenV6.CoupledTrap.cH,
+ GreenV6.CoupledTrap.cH_eq_zero._simp_1_1,
+ GreenV6.CoupledTrap.cH_eq_zero._simp_1_2,
+ GreenV6.CoupledTrap.cH_eq_zero._simp_1_3,
+ GreenV6.CoupledTrap.cH_eq_zero._proof_1_4,
+ GreenV6.CoupledTrap.cH_eq_zero._proof_1_5,
+ GreenV6.CoupledTrap.cH_eq_zero._proof_1_6,
+ GreenV6.CoupledTrap.cH_eq_zero._proof_1_7]
+DEPS GreenV6.CoupledTrap.moebius_mul_zeta_cancelled [GreenV5.Arithmetic.moebiusPoly,
+ GreenV6.CoupledTrap.cH,
+ GreenV6.CoupledTrap.coupledBoundary,
+ GreenV6.CoupledTrap.coupledRem,
+ GreenV6.CoupledTrap.coupledMain,
+ GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled,
+ GreenV6.CoupledTrap.coupledDirichlet,
+ GreenV6.CoupledTrap.coupledMain_eq_dirichlet_add_boundary,
+ GreenV6.CoupledTrap.coupledDirichlet_cancelled]
+DEPS GreenV6.LogSlope.M2_chi [GreenV6.LogSlope.M2_chi._proof_1]
+DEPS GreenV6.ExactTail.fourierThetaTilde_differentiable [GreenV6.ExactTail.fourierThetaTilde,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.fourierThetaGlue,
+ GreenV6.ExactTail.fourierThetaTilde_eq_mul,
+ GreenV6.ExactTail.fourierThetaGlue_differentiable]
+DEPS GreenV6.ExactTailNoGo.realAnalyticAsympVar [GreenV6.ExactTailNoGo.thetaR_ext,
+ GreenV6.ExactTailNoGo.realAnalyticAsympVar._proof_1]
+DEPS GreenV6.ThetaTail.hTailTerm_derivs_abs_le._proof_1_1 []
+DEPS GreenV6.CoupledTrap.coupledDirichlet_cancelled._simp_1_2 []
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_7 []
+DEPS GreenV6.GluedPos.G_beta_glue_pos_all._simp_1_1 []
+DEPS GreenV6.LogSlope.chiR_zero_of_le [GreenV6.LogSlope.chiR]
+DEPS GreenV6.LogSlope.pR_glue_eq_p0 [GreenV6.LogSlope.pR_glue,
+ GreenV6.ThetaTail.p0,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.pR_true]
+DEPS GreenV6.ThetaTail.hTheta3 [GreenV6.ThetaTail.hTailTerm2._proof_2,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm3]
+DEPS GreenV6.ThetaTail.hTailTerm_le [GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm_le._proof_1_1,
+ GreenV6.ThetaTail.pow_le_m10_E4,
+ GreenV6.ThetaTail.tail_geom_bound]
+DEPS GreenV6.LogSlope.pR_true_pos_ge50 [GreenV6.ThetaTail.pR_true, GreenV6.LogSlope.pR_true_tight_bounds]
+DEPS GreenV6.ThetaTail.hTailTerm_derivs_abs_le [GreenV6.ThetaTail.hTailTerm1,
+ GreenV6.ThetaTail.hTailTerm2,
+ GreenV6.ThetaTail.hTailTerm3,
+ GreenV6.ThetaTail.hTailTerm_derivs_abs_le._proof_1_1,
+ GreenV6.ThetaTail.tail_geom_bound,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm1._proof_1,
+ GreenV6.ThetaTail.hTailTerm2._proof_1,
+ GreenV6.ThetaTail.hTailTerm2._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_3,
+ GreenV6.ThetaTail.hTailTerm3._proof_1,
+ GreenV6.ThetaTail.hTailTerm3._proof_2,
+ GreenV6.ThetaTail.hTailTerm3._proof_3]
+DEPS GreenV6.ExactTailNoGo.thetaTilde_boundary_flux_tendsto_zero [GreenV6.ExactTail.thetaTilde,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ExactTail.thetaTilde_eq_thetaR_pos_tail,
+ GreenV6.ThetaTail.thetaR_pos,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.thetaR_eq_factor,
+ GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTail_sum_le,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2]
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_3 []
+DEPS GreenV6.ThetaTail.deriv_p0_eq [GreenV6.ThetaTail.p0, GreenV5.DoubleExp.logTerm2, GreenV6.ThetaTail.hasDerivAt_p0]
+DEPS GreenV6.ThetaTail.hTailTerm_le._proof_1_1 []
+DEPS GreenV6.LogSlope.deriv_chiR_zero_of_gt [GreenV6.LogSlope.chiR, GreenV6.LogSlope.chiR_one_of_ge]
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_1 []
+DEPS GreenV6.CoupledTrap.cH_eq_zero._proof_1_4 []
+DEPS GreenV6.LogSlope.log_pR_div_p0_bounds [GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.p0_bounds,
+ GreenV6.LogSlope.pR_true_gt_p0,
+ GreenV6.LogSlope.pR_true_tight_bounds,
+ GreenV6.LogSlope.pR_true_pos_ge50]
+DEPS GreenV6.ThetaTail.tail_geom_bound [GreenV6.ThetaTail.tail_geom_bound._proof_1_1,
+ GreenV6.ThetaTail.pow_mul_exp_neg_le_factorial]
+DEPS GreenV6.LogSlope.exp_neg_two_mul_10_27 []
+DEPS GreenV6.GluedPos.R0_green_gt_margin [GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.c1_const,
+ GreenV6.GluedPos.R0_green,
+ GreenV6.GluedPos.R0_green._proof_1]
+DEPS GreenV6.ThetaTail.p0.eq_1 [GreenV6.ThetaTail.p0, GreenV5.DoubleExp.Phi]
+DEPS GreenV6.ExactTail.tailIntegral_tendsto_zero._simp_1_1 []
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_10 []
+DEPS GreenV6.GluedPos.T_glue_eq [GreenV6.GluedPos.T_glue,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.qR_glue,
+ GreenV6.LogSlope.pR_glue_pos,
+ GreenV6.LogSlope.c1_const,
+ GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.qR_glue_bounds,
+ GreenV6.LogSlope.c_consts_pos,
+ GreenV6.GluedPos.P_glue,
+ GreenV6.GluedPos.P_glue_eq_p_mul_q,
+ GreenV6.LogSlope.pR_glue_contDiff,
+ GreenV6.GluedPos.T_glue._proof_1]
+DEPS GreenV6.ExactTail.Theta_glue_le_profile0 [GreenV6.ExactTail.Theta_glue,
+ GreenV5.DoubleExp.profile,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.profile_eq_exp_neg_Phi,
+ GreenV6.ExactTail.Phi0_even,
+ GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.hasDerivAt_Phi,
+ GreenV6.ThetaTail.p0_contDiff,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.pR_glue_contDiff,
+ GreenV6.LogSlope.pR_glue_eq_p0,
+ GreenV6.LogSlope.pR_glue_ge_p0]
+DEPS GreenV6.ThetaTail.pow_le_m10_E4 []
+DEPS GreenV6.ExactTail.C_R [GreenV6.ExactTail.Phi_glue, GreenV6.ExactTail.C_R._proof_1, GreenV5.Arithmetic.thetaR]
+DEPS GreenV6.ThetaTail.pow_mul_exp_neg_le_factorial []
+DEPS GreenV6.MoebiusNoGo.moebius_re_implies_modulus [GreenV6.MoebiusNoGo.re_mul_div_norm_le]
+DEPS GreenV6.GluedPos.T_glue_ge_38t [GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.c1_const,
+ GreenV6.GluedPos.T_glue,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.p0_bounds,
+ GreenV6.LogSlope.pR_glue_ge_p0,
+ GreenV6.LogSlope.qR_glue,
+ GreenV6.LogSlope.qR_glue_bounds,
+ GreenV6.LogSlope.c_consts_pos,
+ GreenV6.GluedPos.T_glue_eq]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_cancelled [GreenV6.CoupledTrap.coupledDirichlet,
+ GreenV6.CoupledTrap.cH,
+ GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH,
+ GreenV6.CoupledTrap.coupledDirichlet_cancelled._simp_1_1,
+ GreenV6.CoupledTrap.coupledDirichlet_cancelled._simp_1_2,
+ GreenV6.CoupledTrap.coupledDirichlet_cancelled._simp_1_3,
+ GreenV6.CoupledTrap.coupledDirichlet_cancelled._proof_1_4,
+ GreenV6.CoupledTrap.coupledDirichlet_cancelled._proof_1_5,
+ GreenV6.CoupledTrap.cH_eq_zero,
+ GreenV6.CoupledTrap.coupledDirichlet_cancelled._proof_1_6,
+ GreenV6.CoupledTrap.cH_one]
+DEPS GreenV6.LogSlope.pR_glue [GreenV6.ThetaTail.p0, GreenV6.LogSlope.chiR, GreenV6.ThetaTail.pR_true]
+DEPS GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary._proof_1_1 []
+DEPS GreenV6.ThetaTail.hTheta2 [GreenV6.ThetaTail.hTailTerm2._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm2]
+DEPS GreenV6.ThetaTail.hasDerivAt_hTheta2 [GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta3,
+ GreenV6.ThetaTail.hTailTerm2._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm2,
+ GreenV6.ThetaTail.hTailTerm3,
+ GreenV6.ThetaTail.hTailTerm1,
+ GreenV6.ThetaTail.hTailTerm_derivs_abs_le,
+ GreenV6.ThetaTail.hasDerivAt_hTailTerm2]
+DEPS GreenV6.LogSlope.c1_const [GreenV6.LogSlope.c1_const._proof_1, GreenV6.LogSlope.c1_const._proof_2]
+DEPS GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled._proof_1_1 []
+DEPS GreenV6.ExactTail.thetaTilde.eq_1 [GreenV6.ExactTail.thetaTilde,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.Theta_glue]
+DEPS GreenV6.ThetaTail.hTail_summable [GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTerm_nonneg,
+ GreenV6.ThetaTail.hTailTerm_le]
+DEPS GreenV6.ThetaTail.p0_deriv2_abs_le_six [GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.logTerm3,
+ GreenV6.ThetaTail.hasDerivAt_deriv_p0,
+ GreenV6.ThetaTail.logTerm3_abs_le_six]
+DEPS GreenV6.ThetaTail.pR_true [GreenV5.Arithmetic.thetaR]
+DEPS GreenV6.ThetaTail.thetaR_contDiffAt [GreenV5.Arithmetic.thetaR, GreenV6.ThetaTail.thetaR_contDiffOn_Ioi]
+DEPS GreenV6.MoebiusNoGo.moebius_trapezoid_implies_modulus_pass [GreenV5.Arithmetic.D_N,
+ GreenV5.Arithmetic.moebiusPoly,
+ GreenV5.Arithmetic.Z_N,
+ GreenV6.MoebiusNoGo.moebius_re_implies_modulus]
+DEPS GreenV6.LogSlope.M2_chi._proof_1 []
+DEPS GreenV6.ThetaTail.deriv_p0_bounds [GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV6.ThetaTail.deriv_p0_eq,
+ GreenV5.DoubleExp.logTerm2_bounds]
+DEPS GreenV6.LogSlope.pR_glue_eq_pR_true [GreenV6.LogSlope.pR_glue,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.p0,
+ GreenV6.LogSlope.pR_glue_eq_exp,
+ GreenV6.LogSlope.chiR_one_of_ge,
+ GreenV6.LogSlope.pR_true_pos_ge50]
+DEPS GreenV6.LogSlope.qR_glue [GreenV6.LogSlope.pR_glue]
+DEPS GreenV6.ExactTail.thetaTilde_even [GreenV6.ExactTail.thetaTilde,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.Theta_glue_even]
+DEPS GreenV6.GluedPos.G_beta_glue_pos_all [GreenV6.GluedPos.R0_green,
+ GreenV6.GluedPos.G_beta_glue,
+ GreenV6.GluedPos.R0_green_ge_100,
+ GreenV5.Schur.corrK,
+ GreenV6.GluedPos.T_glue,
+ GreenV6.GluedPos.G_beta_glue._proof_1,
+ GreenV5.Schur.corrK',
+ GreenV6.GluedPos.P_glue,
+ GreenV6.GluedPos.T_glue._proof_1,
+ GreenV5.DoubleExp.T_fn,
+ GreenV6.GluedPos.T_glue_eq_T0,
+ GreenV5.DoubleExp.P_fn,
+ GreenV6.GluedPos.P_glue_eq_P0,
+ GreenV5.Schur.G_beta_pos_all,
+ GreenV5.Schur.corrF,
+ GreenV5.Schur.corrF',
+ GreenV6.GluedPos.T_glue_gt_27t,
+ GreenV6.GluedPos.G_beta_glue_pos_all._simp_1_1]
+DEPS GreenV6.GluedPos.H_plus_and_H_minus_glue_posDef [GreenV6.GluedPos.R0_green,
+ GreenV6.GluedPos.P_glue,
+ GreenV6.GluedPos.T_glue,
+ GreenV5.Schur.corrK,
+ GreenV5.Schur.corrK',
+ GreenV5.Orientation.hermForm,
+ GreenV6.GluedPos.P_glue_pos,
+ GreenV6.GluedPos.R0_green_ge_100,
+ GreenV6.GluedPos.T_glue_gt_27t,
+ GreenV6.GluedPos.G_beta_glue,
+ GreenV6.GluedPos.G_beta_glue_pos_all,
+ GreenV5.Orientation.right_matrix_posDef,
+ GreenV5.Orientation.left_matrix_posDef]
+DEPS GreenV6.GluedPos.P_glue_eq_p_mul_q [GreenV6.GluedPos.P_glue,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.qR_glue,
+ GreenV6.LogSlope.pR_glue_pos]
+DEPS GreenV6.GluedPos.G_beta_glue [GreenV5.Schur.corrK,
+ GreenV6.GluedPos.T_glue,
+ GreenV6.GluedPos.G_beta_glue._proof_1,
+ GreenV5.Schur.corrK',
+ GreenV6.GluedPos.P_glue,
+ GreenV6.GluedPos.T_glue._proof_1]
+DEPS GreenV6.DirectedRem.pair_rem_signed_kernel._proof_1_3 []
+DEPS GreenV6.LogSlope.qR_glue_bounds._simp_1_6 []
+DEPS GreenV6.ExactTail.thetaTilde_eq_thetaR_abs_tail [GreenV6.ExactTail.thetaTilde,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.Phi_glue,
+ GreenV6.ExactTail.Phi_glue_eq_neg_log_thetaR_add_CR,
+ GreenV6.ThetaTail.thetaR_pos]
+DEPS GreenV6.MoebiusNoGo.re_mul_div_norm_eq_unit_re []
+DEPS GreenV6.CoupledTrap.coupledDirichlet_cancelled._proof_1_4 []
+DEPS GreenV6.LogSlope.c3_const._proof_2 []
+DEPS GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary._simp_1_2 []
+DEPS GreenV6.ExactTail.tailIntegral [GreenV6.ExactTail.C_R._proof_1, GreenV5.DoubleExp.profile]
+DEPS GreenV6.GluedPos.T_glue_ge_38t._simp_1_5 []
+DEPS GreenV6.ThetaTail.hasDerivAt_deriv_pR_true [GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.hTheta3,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hasDerivAt_pR_true,
+ GreenV6.ThetaTail.hTheta_ge_three,
+ GreenV6.ThetaTail.hasDerivAt_hTheta2,
+ GreenV6.ThetaTail.hasDerivAt_hTheta,
+ GreenV6.ThetaTail.hasDerivAt_hTheta1]
+DEPS GreenV6.ThetaTail.hTailTerm_nonneg [GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm_nonneg._proof_1_1]
+DEPS GreenV6.ExactTail.thetaTilde_eq_thetaR_pos_tail [GreenV6.ExactTail.thetaTilde,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ExactTail.thetaTilde_eq_thetaR_abs_tail]
+DEPS GreenV6.LogSlope.pR_glue_contDiff [GreenV6.LogSlope.pR_glue,
+ GreenV6.ThetaTail.p0,
+ GreenV6.LogSlope.pR_glue_eq_p0,
+ GreenV6.ThetaTail.p0_contDiff,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.LogSlope.pR_glue_eq_exp,
+ GreenV6.ThetaTail.p0_pos,
+ GreenV6.LogSlope.pR_true_pos_ge50,
+ GreenV6.LogSlope.chiR_contDiff,
+ GreenV6.ThetaTail.pR_true_contDiffAt]
+DEPS GreenV6.MoebiusNoGo.exists_phase_achieving_modulus []
+DEPS GreenV6.ExactTail.Phi0_even [GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.logTerm]
+DEPS GreenV6.LogSlope.pR_glue.eq_1 [GreenV6.LogSlope.pR_glue,
+ GreenV6.ThetaTail.p0,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.pR_true]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_cancelled._simp_1_3 []
+DEPS GreenV6.ThetaTail.hasDerivAt_deriv_p0 [GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV6.ThetaTail.deriv_p0_eq,
+ GreenV5.DoubleExp.hasDerivAt_logTerm2]
+DEPS GreenV6.ExactTail.profile0_exp_integrable [GreenV5.DoubleExp.profile,
+ GreenV5.Perturbation.KB_integrable,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos]
+DEPS GreenV6.ThetaTail.hTheta_contDiff [GreenV6.ThetaTail.hTheta, GreenV6.ThetaTail.hTheta_analyticAt]
+DEPS GreenV6.ThetaTail.p0_bounds [GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV6.ThetaTail.p0_eq,
+ GreenV5.DoubleExp.logTerm1_bounds]
+DEPS GreenV6.CoupledTrap.cH_eq_zero._proof_1_5 []
+DEPS GreenV6.ExactTail.Theta_glue [GreenV6.ExactTail.Phi_glue]
+DEPS GreenV6.ThetaTail.hTailTerm2._proof_3 []
+DEPS GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled [GreenV5.Arithmetic.trapRem,
+ GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled._proof_1_1,
+ GreenV6.DirectedRem.trapRem_eq_integral_Ioi,
+ GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled._proof_1_2,
+ GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled._proof_1_3]
+DEPS GreenV6.ExactTail.hasDerivAt_Phi_glue_pos [GreenV6.ExactTail.Phi_glue,
+ GreenV6.LogSlope.pR_glue,
+ GreenV5.DoubleExp.Phi,
+ GreenV6.LogSlope.pR_glue_contDiff]
+DEPS GreenV6.ThetaTail.tail_geom_bound._proof_1_1 []
+DEPS GreenV6.ExactTailNoGo.realAnalyticAsympVar_analyticAt [GreenV6.ExactTailNoGo.realAnalyticAsympVar,
+ GreenV6.ExactTailNoGo.thetaR_ext,
+ GreenV6.ExactTailNoGo.realAnalyticAsympVar._proof_1,
+ GreenV6.ExactTailNoGo.thetaR_ext_analyticAt]
+DEPS GreenV6.CoupledTrap.coupledRem [GreenV5.Arithmetic.trapRem]
+DEPS GreenV6.CoupledTrap.cH_one [GreenV6.CoupledTrap.cH]
+DEPS GreenV6.GluedPos.T_glue [GreenV6.GluedPos.T_glue._proof_1, GreenV6.LogSlope.pR_glue, GreenV6.GluedPos.P_glue]
+DEPS GreenV6.ExactTail.Theta_glue.eq_1 [GreenV6.ExactTail.Theta_glue, GreenV6.ExactTail.Phi_glue]
+DEPS GreenV6.ExactTail.fourierThetaTilde_unique_simple_zero [GreenV6.GluedPos.R0_green,
+ GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.radius,
+ GreenV6.ExactTail.fourierThetaTilde,
+ GreenV5.GaussianCosh.margin,
+ GreenV5.GaussianCosh.margin_pos,
+ GreenV6.ExactTail.tailIntegral,
+ GreenV6.ExactTail.tailIntegral_tendsto_zero,
+ GreenV5.GaussianCosh.radius_strip,
+ GreenV5.GaussianCosh.F0_closed._proof_3,
+ GreenV6.GluedPos.R0_green_ge_100,
+ GreenV6.ExactTail.fourierThetaGlue,
+ GreenV5.GaussianCosh.fourierProfile,
+ GreenV6.ExactTail.fourierThetaGlue_sub_bound,
+ GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff,
+ GreenV5.GaussianCosh.radius_lt_b,
+ GreenV5.Perturbation.rouche_unique_simple_zero,
+ GreenV5.GaussianCosh.radius_pos,
+ GreenV5.GaussianCosh.fourierProfile_zero_differentiable,
+ GreenV6.ExactTail.fourierThetaGlue_differentiable,
+ GreenV5.GaussianCosh.fourierProfile_zero_root,
+ GreenV5.GaussianCosh.fourierProfile_zero_simple,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.fourierThetaTilde_eq_mul]
+DEPS GreenV6.GluedPos.R0_green._proof_1 []
+DEPS GreenV6.GluedPos.T_glue_ge_38t._simp_1_2 []
+DEPS GreenV6.DirectedRem.moebius_two_mul_of_odd [GreenV6.DirectedRem.moebius_two_mul_of_odd._proof_1_1]
+DEPS GreenV6.ExactTail.thetaTilde [GreenV6.ExactTail.C_R, GreenV6.ExactTail.Theta_glue]
+DEPS GreenV6.LogSlope.c_consts_pos [GreenV6.LogSlope.c1_const,
+ GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.c1_const._proof_1,
+ GreenV6.LogSlope.c1_const._proof_2,
+ GreenV6.LogSlope.c2_const._proof_1,
+ GreenV6.LogSlope.c2_const._proof_2,
+ GreenV6.LogSlope.M1_chi,
+ GreenV6.LogSlope.M2_chi,
+ GreenV6.LogSlope.c3_const._proof_1,
+ GreenV6.LogSlope.c3_const._proof_2]
+DEPS GreenV6.LogSlope.deriv_chiR_zero_of_lt [GreenV6.LogSlope.chiR, GreenV6.LogSlope.chiR_zero_of_le]
+DEPS GreenV6.ExactTailNoGo.thetaTilde_not_real_analytic [GreenV6.ExactTail.thetaTilde,
+ GreenV6.ExactTail.C_R,
+ GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.Theta_glue_eq_profile0,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ThetaTail.thetaR_pos,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.thetaR_eq_factor,
+ GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTail_sum_le,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV5.DoubleExp.cParam_pos,
+ GreenV6.ExactTail.thetaTilde_eq_thetaR_pos_tail]
+DEPS GreenV6.DirectedRem.pair_rem_signed_kernel._proof_1_2 []
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._simp_1_5 []
+DEPS GreenV6.GluedPos.R0_green [GreenV6.GluedPos.R0_green._proof_1,
+ GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.c1_const]
+DEPS GreenV6.GluedPos.T_glue_ge_38t._simp_1_7 []
+DEPS GreenV6.DirectedRem.bernoulli2Frac_cpow_integrableOn [GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV6.DirectedRem.bernoulli2Frac_measurable,
+ GreenV5.Arithmetic.hasDerivAt_ofReal_cpow,
+ GreenV6.DirectedRem.bernoulli2Frac_bounds]
+DEPS GreenV6.ExactTail.Phi_glue_strictConvexOn [GreenV6.ExactTail.Phi_glue,
+ GreenV6.ExactTail.Phi_glue_contDiff,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.ExactTail.hasDerivAt_Phi_glue_pos,
+ GreenV6.GluedPos.P_glue_pos,
+ GreenV5.DoubleExp.Phi,
+ GreenV6.ExactTail.Phi_glue_eq_Phi0,
+ GreenV5.DoubleExp.P_fn_ge_19,
+ GreenV6.ExactTail.Phi_glue_even]
+DEPS GreenV6.ExactTailNoGo.thetaR_ext_analyticAt [GreenV6.ExactTailNoGo.thetaR_ext,
+ GreenV6.ExactTailNoGo.thetaR_ext._proof_1,
+ GreenV6.ExactTailNoGo.thetaR_ext._proof_2,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta_analyticAt]
+DEPS GreenV6.ThetaTail.p0_pos [GreenV6.ThetaTail.p0, GreenV6.ThetaTail.p0_bounds]
+DEPS GreenV6.ThetaTail.pR_true_contDiffAt [GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.pR_true_eq,
+ GreenV6.ThetaTail.hasDerivAt_hTheta,
+ GreenV6.ThetaTail.hTheta_analyticAt,
+ GreenV6.ThetaTail.hTheta_ge_three,
+ GreenV6.ThetaTail.hTheta_contDiff]
+DEPS GreenV6.LogSlope.qR_glue_bounds._simp_1_2 []
+DEPS GreenV6.LogSlope.c1_const._proof_1 []
+DEPS GreenV6.ThetaTail.hTailTerm3._proof_3 []
+DEPS GreenV6.GluedPos.G_beta_glue._proof_1 []
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._simp_1_6 []
+DEPS GreenV6.GluedPos.T_glue_ge_38t._simp_1_4 []
+DEPS GreenV6.ThetaTail.hTheta_analyticAt [GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTail_real_analytic]
+DEPS GreenV6.GluedPos.P_glue_lt_22 [GreenV6.GluedPos.P_glue,
+ GreenV5.DoubleExp.P_fn,
+ GreenV6.GluedPos.P_glue_eq_P0,
+ GreenV5.DoubleExp.P_fn_lt_22]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH [GreenV6.CoupledTrap.coupledDirichlet,
+ GreenV6.CoupledTrap.cH,
+ GreenV5.Arithmetic.nat_cpow_neg_mul,
+ GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._simp_1_2,
+ GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._simp_1_1,
+ GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._proof_1_3,
+ GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._simp_1_4,
+ GreenV6.CoupledTrap.cH.eq_1]
+DEPS GreenV6.ThetaTail.hTailTerm3._proof_2 []
+DEPS GreenV6.LogSlope.pR_glue_eq_exp [GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.LogSlope.chiR_zero_of_le,
+ GreenV6.ThetaTail.p0_pos]
+DEPS GreenV6.CoupledTrap.cH_eq_zero._simp_1_3 []
+DEPS GreenV6.LogSlope.M1_chi._proof_1 []
+DEPS GreenV6.DirectedRem.pair_boundary_cancel_even [GreenV6.DirectedRem.moebius_two_mul_of_odd,
+ GreenV5.Arithmetic.nat_cpow_neg_mul,
+ GreenV6.DirectedRem.pair_boundary_cancel_even._proof_1_1,
+ GreenV6.DirectedRem.pair_boundary_cancel_even._proof_1_2]
+DEPS GreenV6.ExactTail.Phi_glue_even [GreenV6.ExactTail.Phi_glue, GreenV5.DoubleExp.Phi, GreenV6.LogSlope.pR_glue]
+DEPS GreenV6.LogSlope.c2_const [GreenV6.LogSlope.c2_const._proof_1,
+ GreenV6.LogSlope.c2_const._proof_2,
+ GreenV6.LogSlope.M1_chi]
+DEPS GreenV6.CoupledTrap.norm_coupledRem_le [GreenV6.CoupledTrap.coupledRem,
+ GreenV5.Arithmetic.trapRem,
+ GreenV5.Arithmetic.D_N,
+ GreenV5.Arithmetic.norm_trapRem_le]
+DEPS GreenV6.ExactTail.fourierThetaTilde [GreenV6.ExactTail.thetaTilde]
+DEPS GreenV6.ExactTail.fourierThetaTilde_eq_mul [GreenV6.ExactTail.fourierThetaTilde,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.fourierThetaGlue,
+ GreenV6.ExactTail.thetaTilde,
+ GreenV6.ExactTail.Theta_glue]
+DEPS GreenV6.GluedPos.T_glue._proof_1 []
+DEPS GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._simp_1_2 []
+DEPS GreenV6.ExactTail.Phi_glue_contDiff [GreenV6.ExactTail.Phi_glue,
+ GreenV5.DoubleExp.Phi,
+ GreenV6.ExactTail.Phi_glue_eq_Phi0,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.hasDerivAt_Phi,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.ExactTail.hasDerivAt_Phi_glue_pos,
+ GreenV6.ExactTail.Phi_glue_even,
+ GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.p0_contDiff,
+ GreenV6.LogSlope.pR_glue_contDiff]
+DEPS GreenV6.LogSlope.chiR_nonneg [GreenV6.LogSlope.chiR]
+DEPS GreenV6.ThetaTail.hTailTerm2._proof_1 []
+DEPS GreenV6.GluedPos.P_glue_pos [GreenV6.GluedPos.P_glue,
+ GreenV5.DoubleExp.P_fn,
+ GreenV6.GluedPos.P_glue_eq_P0,
+ GreenV5.DoubleExp.P_fn_ge_19,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.qR_glue,
+ GreenV6.GluedPos.P_glue_eq_p_mul_q,
+ GreenV6.LogSlope.c1_const,
+ GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.qR_glue_bounds,
+ GreenV6.LogSlope.c_consts_pos,
+ GreenV6.LogSlope.pR_glue_pos]
+DEPS GreenV6.ThetaTail.logTerm3_abs_le_six [GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.cParam_pos,
+ GreenV5.DoubleExp.denom_pos,
+ GreenV5.DoubleExp.profile._proof_2]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_eq_sum_cH._proof_1_3 []
+DEPS GreenV6.ExactTail.fourierThetaGlue_sub_bound [GreenV6.ExactTail.fourierThetaGlue,
+ GreenV5.GaussianCosh.fourierProfile,
+ GreenV6.ExactTail.tailIntegral,
+ GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.thetaGlue_fourier_integrable,
+ GreenV5.DoubleExp.profile,
+ GreenV5.Perturbation.profile_fourier_integrable,
+ GreenV6.ExactTail.profile0_exp_integrable,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV6.ExactTail.Theta_glue_pos,
+ GreenV6.ExactTail.Theta_glue_le_profile0,
+ GreenV6.ExactTail.Theta_glue_eq_profile0,
+ GreenV6.ExactTail.C_R._proof_1]
+DEPS GreenV6.LogSlope.c3_const [GreenV6.LogSlope.c3_const._proof_1,
+ GreenV6.LogSlope.M1_chi,
+ GreenV6.LogSlope.c2_const._proof_2,
+ GreenV6.LogSlope.M2_chi,
+ GreenV6.LogSlope.c3_const._proof_2]
+DEPS GreenV6.ThetaTail.hasDerivAt_hTailTerm [GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTerm1,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm1._proof_1]
+DEPS GreenV6.ThetaTail.hasDerivAt_hTheta [GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTerm1,
+ GreenV6.ThetaTail.hasDerivAt_hTailTerm,
+ GreenV6.ThetaTail.hTail_summable,
+ GreenV6.ThetaTail.hTailTerm2,
+ GreenV6.ThetaTail.hTailTerm3,
+ GreenV6.ThetaTail.hTailTerm_derivs_abs_le]
+DEPS GreenV6.LogSlope.qR_glue_bounds._simp_1_1 []
+DEPS GreenV6.ThetaTail.hTailTerm3 [GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_2,
+ GreenV6.ThetaTail.hTailTerm3._proof_1,
+ GreenV6.ThetaTail.hTailTerm3._proof_2,
+ GreenV6.ThetaTail.hTailTerm2._proof_3,
+ GreenV6.ThetaTail.hTailTerm3._proof_3]
+DEPS GreenV6.MoebiusNoGo.zeta_ne_zero_of_modulus_trapezoid [GreenV5.Arithmetic.Z_N, GreenV5.Arithmetic.D_N]
+DEPS GreenV6.ThetaTail.hTheta_ge_three [GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTerm_nonneg,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2]
+DEPS GreenV6.ThetaTail.hTail_analyticOnNhd_strip [GreenV6.ThetaTail.hTailTermC,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTail_analyticOnNhd_strip._proof_1_1,
+ GreenV6.ThetaTail.pow_mul_exp_neg_le_factorial]
+DEPS GreenV6.LogSlope.qR_glue_bounds._simp_1_3 []
+DEPS GreenV6.ExactTail.fourierThetaGlue [GreenV6.ExactTail.Theta_glue]
+DEPS GreenV6.LogSlope.c2_const._proof_2 []
+DEPS GreenV6.ExactTailNoGo.real_analytic_tail_rigidity []
+DEPS GreenV6.ThetaTail.hTailTerm3._proof_1 []
+DEPS GreenV6.CoupledTrap.cH_eq_zero._proof_1_7 []
+DEPS GreenV6.ThetaTail.hasDerivAt_pR_true [GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.pR_true_eq,
+ GreenV6.ThetaTail.hTheta_ge_three,
+ GreenV6.ThetaTail.hasDerivAt_hTheta1,
+ GreenV6.ThetaTail.hasDerivAt_hTheta]
+DEPS GreenV6.GluedPos.T_glue_gt_27t [GreenV6.GluedPos.R0_green,
+ GreenV6.GluedPos.T_glue,
+ GreenV5.DoubleExp.T_fn,
+ GreenV6.GluedPos.T_glue_eq_T0,
+ GreenV5.DoubleExp.T_fn_gt_27,
+ GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.c1_const,
+ GreenV6.GluedPos.T_glue_ge_38t,
+ GreenV6.GluedPos.R0_green_ge_100,
+ GreenV6.GluedPos.R0_green_gt_margin]
+DEPS GreenV6.DirectedRem.pair_boundary_cancel_even._proof_1_2 []
+DEPS GreenV6.LogSlope.hasDerivAt_chiR [GreenV6.LogSlope.chiR]
+DEPS GreenV6.ThetaTail.p0_eq [GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.deriv_Phi_eq]
+DEPS GreenV6.ThetaTail.thetaR_pos [GreenV5.Arithmetic.thetaR,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.thetaR_eq_factor,
+ GreenV6.ThetaTail.hTheta_ge_three]
+DEPS GreenV6.LogSlope.qR_glue_bounds._simp_1_7 []
+DEPS GreenV6.LogSlope.chiR_le_one [GreenV6.LogSlope.chiR]
+DEPS GreenV6.DirectedRem.trapRem_eq_integral_Ioi._proof_1_8 []
+DEPS GreenV6.LogSlope.deriv_chiR_le [GreenV6.LogSlope.chiR,
+ GreenV6.LogSlope.M1_chi,
+ GreenV6.LogSlope.deriv_chiR_zero_of_lt,
+ GreenV6.LogSlope.deriv_chiR_zero_of_gt,
+ GreenV6.LogSlope.hasDerivAt_chiR,
+ GreenV6.LogSlope.deriv_chi_bound]
+DEPS GreenV6.ExactTail.fourierThetaGlue_differentiable [GreenV6.ExactTail.fourierThetaGlue,
+ GreenV6.ExactTail.Theta_glue,
+ GreenV5.DoubleExp.profile,
+ GreenV5.Perturbation.KB_integrable,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV6.ExactTail.Theta_glue_pos,
+ GreenV6.ExactTail.Theta_glue_le_profile0,
+ GreenV6.ExactTail.Theta_glue_contDiff,
+ GreenV6.ExactTail.thetaGlue_fourier_integrable]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_cancelled._proof_1_6 []
+DEPS GreenV6.MoebiusNoGo.exists_moebius_re_iff_modulus [GreenV6.MoebiusNoGo.moebius_re_implies_modulus,
+ GreenV6.MoebiusNoGo.exists_phase_achieving_modulus]
+DEPS GreenV6.ThetaTail.hasDerivAt_hTheta1 [GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTailTerm1._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm1,
+ GreenV6.ThetaTail.hTailTerm2,
+ GreenV6.ThetaTail.hTailTerm3,
+ GreenV6.ThetaTail.hTailTerm_derivs_abs_le,
+ GreenV6.ThetaTail.hasDerivAt_hTailTerm1]
+DEPS GreenV6.ExactTailNoGo.thetaR_ext [GreenV6.ExactTailNoGo.thetaR_ext._proof_1,
+ GreenV6.ExactTailNoGo.thetaR_ext._proof_2,
+ GreenV6.ThetaTail.hTheta]
+DEPS GreenV6.CoupledTrap.coupledMain_eq_dirichlet_add_boundary [GreenV6.CoupledTrap.coupledMain,
+ GreenV6.CoupledTrap.coupledDirichlet,
+ GreenV6.CoupledTrap.coupledBoundary,
+ GreenV5.Arithmetic.Z_N,
+ GreenV6.CoupledTrap.coupledBoundary._proof_1,
+ GreenV5.Arithmetic.Z_N._proof_1]
+DEPS GreenV6.ExactTail.Theta_glue_pos [GreenV6.ExactTail.Theta_glue, GreenV6.ExactTail.Phi_glue]
+DEPS GreenV6.CoupledTrap.moebius_mul_zeta_eq_coupled [GreenV5.Arithmetic.moebiusPoly,
+ GreenV6.CoupledTrap.coupledMain,
+ GreenV6.CoupledTrap.coupledRem,
+ GreenV5.Arithmetic.Z_N,
+ GreenV5.Arithmetic.trapRem,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem]
+DEPS GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled._proof_1_3 []
+DEPS GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled._proof_1_2 []
+DEPS GreenV6.ExactTail.C_R._proof_1 []
+DEPS GreenV6.GluedPos.P_glue_eq_P0 [GreenV6.GluedPos.P_glue,
+ GreenV5.DoubleExp.P_fn,
+ GreenV6.LogSlope.pR_glue,
+ GreenV5.DoubleExp.Phi,
+ GreenV6.LogSlope.pR_glue_eq_p0]
+DEPS GreenV6.DirectedRem.pair_boundary_cancel_even._proof_1_1 []
+DEPS GreenV6.LogSlope.c2_const._proof_1 []
+DEPS GreenV6.DirectedRem.bernoulli2Frac_measurable [GreenV6.DirectedRem.bernoulli2Frac]
+DEPS GreenV6.ThetaTail.hTheta_derivs_abs_le [GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta3,
+ GreenV6.ThetaTail.hTailTerm1,
+ GreenV6.ThetaTail.hTailTerm2,
+ GreenV6.ThetaTail.hTailTerm3,
+ GreenV6.ThetaTail.hTailTerm_derivs_abs_le]
+DEPS GreenV6.CoupledTrap.coupledDirichlet []
+DEPS GreenV6.ExactTail.Phi_glue_eq_neg_log_thetaR_add_CR [GreenV6.ExactTail.Phi_glue,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ThetaTail.thetaR_pos,
+ GreenV6.ThetaTail.thetaR_contDiffAt,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.ExactTail.hasDerivAt_Phi_glue_pos,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.LogSlope.pR_glue_eq_pR_true,
+ GreenV6.ExactTail.Phi_glue_even,
+ GreenV6.ExactTail.C_R._proof_1]
+DEPS GreenV6.LogSlope.pR_true_gt_p0 [GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.p0_bounds,
+ GreenV6.LogSlope.pR_true_tight_bounds]
+DEPS GreenV6.ExactTail.Phi_glue [GreenV5.DoubleExp.Phi, GreenV6.LogSlope.pR_glue]
+DEPS GreenV6.DirectedRem.bernoulli2Frac_bounds [GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV6.DirectedRem.bernoulli2Frac._proof_1]
+DEPS GreenV6.ThetaTail.p0_contDiff [GreenV6.ThetaTail.p0,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV6.ThetaTail.p0_eq,
+ GreenV5.DoubleExp.denom_pos]
+DEPS GreenV6.LogSlope.deriv2_chiR_abs_le [GreenV6.LogSlope.chiR,
+ GreenV6.LogSlope.M2_chi,
+ GreenV6.LogSlope.deriv_chiR_zero_of_lt,
+ GreenV6.LogSlope.deriv_chiR_zero_of_gt,
+ GreenV6.LogSlope.hasDerivAt_deriv_chiR,
+ GreenV6.LogSlope.deriv2_chi_bound]
+DEPS GreenV6.LogSlope.qR_glue_eq [GreenV6.LogSlope.qR_glue,
+ GreenV6.LogSlope.chiR,
+ GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.ThetaTail.p0_pos,
+ GreenV6.LogSlope.pR_true_pos_ge50,
+ GreenV6.LogSlope.pR_glue,
+ GreenV6.LogSlope.pR_glue_eq_exp,
+ GreenV6.LogSlope.hasDerivAt_chiR,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV6.ThetaTail.hasDerivAt_p0,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hasDerivAt_pR_true,
+ GreenV6.LogSlope.pR_glue_pos]
+DEPS GreenV6.DirectedRem.bernoulli2Frac._proof_1 []
+DEPS GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary [GreenV6.CoupledTrap.coupledRem,
+ GreenV6.DirectedRem.coupledKernel,
+ GreenV6.DirectedRem.shortBoundary,
+ GreenV5.Arithmetic.trapRem,
+ GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary._proof_1_1,
+ GreenV6.DirectedRem.cpow_neg_mul_trapRem_rescaled,
+ GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary._simp_1_2,
+ GreenV6.DirectedRem.bernoulli2Frac_cpow_integrableOn,
+ GreenV6.DirectedRem.bernoulli2Frac._proof_1,
+ GreenV6.DirectedRem.coupledRem_eq_signed_kernel_add_boundary._proof_1_3]
+DEPS GreenV6.LogSlope.qR_glue_bounds [GreenV6.LogSlope.c1_const,
+ GreenV6.LogSlope.qR_glue,
+ GreenV6.LogSlope.c2_const,
+ GreenV6.LogSlope.c3_const,
+ GreenV6.LogSlope.chiR,
+ GreenV6.LogSlope.chiR_nonneg,
+ GreenV6.LogSlope.chiR_le_one,
+ GreenV6.LogSlope.deriv_chiR_nonneg,
+ GreenV6.LogSlope.M1_chi,
+ GreenV6.LogSlope.deriv_chiR_le,
+ GreenV6.LogSlope.M2_chi,
+ GreenV6.LogSlope.deriv2_chiR_abs_le,
+ GreenV6.ThetaTail.p0,
+ GreenV6.ThetaTail.p0_bounds,
+ GreenV6.ThetaTail.deriv_p0_bounds,
+ GreenV6.ThetaTail.pR_true,
+ GreenV6.LogSlope.pR_ratio_bounds,
+ GreenV6.LogSlope.log_pR_div_p0_bounds,
+ GreenV6.LogSlope.qR_glue_eq,
+ GreenV6.LogSlope.c1_const._proof_1,
+ GreenV6.LogSlope.c1_const._proof_2,
+ GreenV6.LogSlope.chiR_one_of_ge,
+ GreenV6.LogSlope.deriv_chiR_zero_of_gt,
+ GreenV6.LogSlope.c2_const._proof_1,
+ GreenV6.LogSlope.c2_const._proof_2,
+ GreenV6.LogSlope.hasDerivAt_chiR,
+ GreenV6.LogSlope.hasDerivAt_deriv_chiR,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV6.ThetaTail.hasDerivAt_p0,
+ GreenV5.DoubleExp.logTerm3,
+ GreenV6.ThetaTail.hasDerivAt_deriv_p0,
+ GreenV6.ThetaTail.hTheta2,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.hTheta1,
+ GreenV6.ThetaTail.hasDerivAt_pR_true,
+ GreenV6.ThetaTail.hTheta3,
+ GreenV6.ThetaTail.hasDerivAt_deriv_pR_true,
+ GreenV6.LogSlope.pR_true_pos_ge50,
+ GreenV6.ThetaTail.p0_deriv2_abs_le_six,
+ GreenV6.LogSlope.pR_ratio_deriv_abs_le]
+DEPS GreenV6.CoupledTrap.coupledDirichlet_cancelled._simp_1_1 []
+DEPS GreenV6.LogSlope.deriv_chi_bound [GreenV6.LogSlope.M1_chi]
+DEPS GreenV6.ExactTail.thetaTilde_contDiff [GreenV6.ExactTail.thetaTilde,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.Theta_glue_contDiff]
+DEPS GreenV6.DirectedRem.bernoulli2Frac_eq_trapKern [GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV5.Arithmetic.trapKern,
+ GreenV6.DirectedRem.bernoulli2Frac._proof_1,
+ GreenV5.Arithmetic.Z_N._proof_1]
+DEPS GreenV6.ThetaTail.hTail_real_analytic [GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTermC,
+ GreenV6.ThetaTail.hTail_analyticOnNhd_strip,
+ GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2]
+DEPS GreenV6.LogSlope.M1_chi [GreenV6.LogSlope.M1_chi._proof_1]
+DEPS GreenV6.ExactTailNoGo.thetaR_ext_eq_thetaR [GreenV6.ExactTailNoGo.thetaR_ext,
+ GreenV5.Arithmetic.thetaR,
+ GreenV6.ThetaTail.hTheta,
+ GreenV6.ThetaTail.thetaR_eq_factor]
+DEPS GreenV6.ThetaTail.hTailTerm1 [GreenV6.ThetaTail.hTailTerm._proof_1,
+ GreenV6.ThetaTail.hTailTerm._proof_2,
+ GreenV6.ThetaTail.hTailTerm1._proof_1]
+DEPS GreenV6.CoupledTrap.cH []
+DEPS GreenV6.DirectedRem.bernoulli2Frac [GreenV6.DirectedRem.bernoulli2Frac._proof_1]
+DEPS GreenV6.CoupledTrap.coupledMain [GreenV5.Arithmetic.Z_N]
+DEPS GreenV6.CoupledTrap.coupledBoundary._proof_1 []
+DEPS GreenV6.ThetaTail.hTail_sum_le [GreenV6.ThetaTail.hTailTerm,
+ GreenV6.ThetaTail.hTailTerm_le,
+ GreenV6.ThetaTail.hTail_summable]
+DEPS GreenV6.ExactTail.thetaTilde_pos [GreenV6.ExactTail.thetaTilde,
+ GreenV6.ExactTail.C_R,
+ GreenV6.ExactTail.Theta_glue,
+ GreenV6.ExactTail.Theta_glue_pos]
