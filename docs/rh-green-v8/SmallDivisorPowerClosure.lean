@@ -263,41 +263,181 @@ theorem channel_integral_eq_neg_sum {φ1 φ2 : ℝ → ℝ}
     rw [hja]; exact hFa
 
 /-- **Unconditional double-IBP channel bound via `PeriodicBernoulliPrimitive.primP` (`|P| ≤ 1/48`):**
-for any `C²` function `φ'` supported strictly inside `(eA, eC)` with `φ'(eA)=φ'(eC)=φ''(eA)=φ''(eC)=0`,
-`|∫_A^C φ''(v) k'(v X / d) dv| ≤ ((∫_A^C |φ'''(v)| dv) / 48) * (d / X)^2`. -/
-theorem abs_channel_integral_le_sq {φ2 φ3 : ℝ → ℝ}
-    (_hder2 : ∀ v : ℝ, HasDerivAt φ2 (φ3 v) v)
-    (hc3 : Continuous φ3)
-    (_hsuppA : φ2 eA = 0) (_hsuppC : φ2 eC = 0)
-    (_hsuppA' : φ3 eA = 0) (_hsuppC' : φ3 eC = 0)
-    (_hder1 : ∀ v : ℝ, HasDerivAt φ2 (φ3 v) v)
-    (_hφ2_int0 : ∫ v in eA..eC, φ2 v = 0)
-    {X : ℝ} (_hX : 0 < X) {d : ℕ} (hd : 1 ≤ d)
-    (hIBP : ∫ v in eA..eC, φ2 v * kDeriv (v * X / (d : ℝ)) =
-      ((d : ℝ) / X) ^ 2 * ∫ v in eA..eC, φ3 v * primP (v * X / (d : ℝ))) :
+replaces the defective `hIBP` hypothesis flagged in Audit Defect V8-1.
+For any genuinely `C²` test function `φ2` (`φ2' = φ3`, `φ3' = φ4` continuous) vanishing together with
+`φ3` at `eA` and `eC`, double integration by parts is **proved inside the theorem** (no `hIBP`!),
+yielding `|∫_A^C φ2(v) k'(v X / d) dv| ≤ ((∫_A^C |φ4(v)| dv) / 48) * (d / X)^2`.
+For the piecewise-`C²` cubic B-spline `phiSmoothC`, where `φ3` has jumps at the five knots,
+see `GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline` and `abs_channel_integral_bspline_le_sq`. -/
+theorem abs_channel_integral_le_sq_of_C2 {φ2 φ3 φ4 : ℝ → ℝ}
+    (hder2 : ∀ v : ℝ, HasDerivAt φ2 (φ3 v) v)
+    (hder3 : ∀ v : ℝ, HasDerivAt φ3 (φ4 v) v)
+    (hc4 : Continuous φ4)
+    (hsuppA : φ2 eA = 0) (hsuppC : φ2 eC = 0)
+    (hsuppA' : φ3 eA = 0) (hsuppC' : φ3 eC = 0)
+    {X : ℝ} (hX : 0 < X) {d : ℕ} (hd : 1 ≤ d) :
     |∫ v in eA..eC, φ2 v * kDeriv (v * X / (d : ℝ))| ≤
-      ((∫ v in eA..eC, |φ3 v|) / 48) * ((d : ℝ) / X) ^ 2 := by
-  have _hd0 : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_one hd)
+      ((∫ v in eA..eC, |φ4 v|) / 48) * ((d : ℝ) / X) ^ 2 := by
+  have hd0 : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_one hd)
+  set h : ℝ := (d : ℝ) / X
+  have hh0 : 0 < h := div_pos hd0 hX
   have hAC : eA ≤ eC := by unfold eA eC; norm_num
-  rw [hIBP, abs_mul, abs_of_nonneg (sq_nonneg ((d : ℝ) / X))]
-  have hint_prod : IntervalIntegrable (fun v : ℝ => |φ3 v * primP (v * X / (d : ℝ))|) volume eA eC := by
-    have hcont_p : Continuous (fun v : ℝ => |φ3 v * primP (v * X / (d : ℝ))|) :=
-      (hc3.mul (GreenV7.CenteredRem.primP_continuous.comp
-        ((continuous_id.mul continuous_const).div_const _))).abs
-    exact hcont_p.intervalIntegrable eA eC
-  calc ((d : ℝ) / X) ^ 2 * |∫ v in eA..eC, φ3 v * primP (v * X / (d : ℝ))|
-      ≤ ((d : ℝ) / X) ^ 2 * ∫ v in eA..eC, |φ3 v * primP (v * X / (d : ℝ))| :=
+  have hdiv : ∀ v : ℝ, v / h = v * X / (d : ℝ) := fun v => by dsimp [h]; field_simp [hX.ne', hd0.ne']
+  have hc3 : Continuous φ3 := continuous_iff_continuousAt.mpr fun v => (hder3 v).continuousAt
+  have hc2 : Continuous φ2 := continuous_iff_continuousAt.mpr fun v => (hder2 v).continuousAt
+  have hcont_k : Continuous (fun v : ℝ => kCore (v / h)) := kCore_continuous.comp (continuous_id.div_const h)
+  have hcont_P : Continuous (fun v : ℝ => primP (v / h)) := primP_continuous.comp (continuous_id.div_const h)
+  have hcont_g : Continuous (fun v : ℝ => gCore (v / h)) := by
+    change Continuous (fun v : ℝ => kCore (v / h) - 1 / 12); exact hcont_k.sub continuous_const
+  have hk_int : IntervalIntegrable (fun v : ℝ => φ2 v * kDeriv (v / h)) volume eA eC := by
+    have hmeas : Measurable (fun v : ℝ => φ2 v * kDeriv (v / h)) :=
+      hc2.measurable.mul ((measurable_const.sub measurable_fract).comp (measurable_id.div_const h))
+    obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn hc2.continuousOn (s := Set.Icc eA eC)
+    refine IntervalIntegrable.mono_fun' (g := fun _ => max B 0) intervalIntegrable_const hmeas.aestronglyMeasurable ?_
+    refine MeasureTheory.ae_restrict_of_forall_mem measurableSet_uIoc fun v hv => ?_
+    rw [Set.uIoc_of_le hAC] at hv
+    have hvB : |φ2 v| ≤ max B 0 :=
+      (show |φ2 v| ≤ B by simpa [Real.norm_eq_abs] using hB v ⟨hv.1.le, hv.2⟩).trans (le_max_left _ _)
+    have hk : |kDeriv (v / h)| ≤ 1 := by
+      unfold kDeriv; rw [abs_le]
+      constructor <;> linarith [Int.fract_nonneg (v / h), Int.fract_lt_one (v / h)]
+    change ‖φ2 v * kDeriv (v / h)‖ ≤ max B 0
+    rw [Real.norm_eq_abs, abs_mul]; nlinarith [abs_nonneg (φ2 v), abs_nonneg (kDeriv (v / h))]
+  have h3k_int : IntervalIntegrable (fun v : ℝ => φ3 v * kCore (v / h)) volume eA eC :=
+    (hc3.mul hcont_k).intervalIntegrable eA eC
+  -- Step 1: piecewise FTC over integer multiples of h
+  have hpiece : ∀ {x y : ℝ}, eA ≤ x → x ≤ y → y ≤ eC →
+      (∀ v ∈ Set.Ioo x y, ∀ m : ℤ, v / h ≠ (m : ℝ)) →
+      ∫ v in x..y, (φ2 v * kDeriv (v / h) + h * (φ3 v * kCore (v / h))) =
+        h * (φ2 y * kCore (y / h) - φ2 x * kCore (x / h)) := by
+    intro x y hax hxy hyb hno
+    have hi1 : IntervalIntegrable (fun v : ℝ => φ2 v * kDeriv (v / h)) volume x y :=
+      hk_int.mono_set (Set.uIcc_subset_uIcc (by rw [Set.uIcc_of_le hAC]; exact ⟨hax, by linarith⟩)
+        (by rw [Set.uIcc_of_le hAC]; exact ⟨by linarith, hyb⟩))
+    have hi2 : IntervalIntegrable (fun v : ℝ => h * (φ3 v * kCore (v / h))) volume x y :=
+      ((h3k_int.mono_set (Set.uIcc_subset_uIcc (by rw [Set.uIcc_of_le hAC]; exact ⟨hax, by linarith⟩)
+        (by rw [Set.uIcc_of_le hAC]; exact ⟨by linarith, hyb⟩)))).const_mul h
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hxy
+      (f := fun v : ℝ => h * (φ2 v * kCore (v / h)))
+      (continuous_const.mul (hc2.mul hcont_k)).continuousOn
+      (fun v hv => by
+        have hfr : Int.fract (v / h) ≠ 0 := fun h0 =>
+          hno v hv ⌊v / h⌋ (by unfold Int.fract at h0; linarith)
+        have hlin : HasDerivAt (fun t : ℝ => t / h) (1 / h) v := (hasDerivAt_id v).div_const h
+        have hk_d : HasDerivAt (fun t : ℝ => kCore (t / h)) (kDeriv (v / h) / h) v := by
+          have hc := (kCore_hasDerivAt_of_not_int (x := v / h) hfr).comp v hlin
+          exact (hc.congr_deriv (by ring) : HasDerivAt (kCore ∘ fun t : ℝ => t / h) (kDeriv (v / h) / h) v)
+        exact (((hder2 v).mul hk_d).const_mul h).congr_deriv (by field_simp [hh0.ne']; ring))
+      (hi1.add hi2)
+    simpa [mul_sub] using hftc
+  have hgen : ∀ (k : ℕ) {x y : ℝ}, eA ≤ x → x ≤ y → y ≤ eC → ⌈y / h⌉₊ - ⌊x / h⌋₊ = k →
+      ∫ v in x..y, (φ2 v * kDeriv (v / h) + h * (φ3 v * kCore (v / h))) =
+        h * (φ2 y * kCore (y / h) - φ2 x * kCore (x / h)) := by
+    intro k; induction k with
+    | zero =>
+      intro x y hax hxy hyb hk
+      refine hpiece hax hxy hyb fun v hv m hm => ?_
+      have hx0 : 0 < x / h := div_pos (lt_of_lt_of_le (by unfold eA; norm_num) hax) hh0
+      have hv1 : x / h < (m : ℝ) := by rw [← hm]; exact div_lt_div_of_pos_right hv.1 hh0
+      have hv2 : (m : ℝ) < y / h := by rw [← hm]; exact div_lt_div_of_pos_right hv.2 hh0
+      have hfl : (⌊x / h⌋₊ : ℤ) < m := by exact_mod_cast lt_of_le_of_lt (Nat.floor_le hx0.le) hv1
+      have hle : ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) ≤ y / h := by
+        have hm_nn : 0 ≤ m := by omega
+        have h1 : ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) ≤ (m.toNat : ℝ) := by exact_mod_cast (by omega : ⌊x / h⌋₊ + 1 ≤ m.toNat)
+        have h2 : (m.toNat : ℝ) = (m : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hm_nn
+        linarith
+      have h4 : ⌊x / h⌋₊ + 1 ≤ ⌈y / h⌉₊ := by exact_mod_cast (hle.trans (Nat.le_ceil _))
+      omega
+    | succ k ih =>
+      intro x y hax hxy hyb hk
+      set p : ℝ := ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) * h
+      have hxp : x < p := (div_lt_iff₀ hh0).mp (by push_cast; exact Nat.lt_floor_add_one _)
+      by_cases hpy : p ≤ y
+      · have hl := hpiece hax hxp.le (by linarith) fun v hv m hm => by
+          have hx0 : 0 < x / h := div_pos (lt_of_lt_of_le (by unfold eA; norm_num) hax) hh0
+          have hv1 : x / h < (m : ℝ) := by rw [← hm]; exact div_lt_div_of_pos_right hv.1 hh0
+          have hv2 : (m : ℝ) < ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) := by
+            rw [← hm]; have := div_lt_div_of_pos_right hv.2 hh0
+            rwa [show p / h = ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) by dsimp [p]; field_simp [hh0.ne']] at this
+          have h1 : (⌊x / h⌋₊ : ℤ) < m := by exact_mod_cast lt_of_le_of_lt (Nat.floor_le hx0.le) hv1
+          have h2 : m < (⌊x / h⌋₊ + 1 : ℤ) := by exact_mod_cast hv2
+          omega
+        have hfl_p : ⌊p / h⌋₊ = ⌊x / h⌋₊ + 1 := by
+          rw [show p / h = ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) by dsimp [p]; field_simp [hh0.ne'], Nat.floor_natCast]
+        have hr := ih (by linarith) hpy hyb (by rw [hfl_p]; omega)
+        have hsub : ∀ {s t : ℝ}, eA ≤ s → s ≤ t → t ≤ eC →
+            IntervalIntegrable (fun v : ℝ => φ2 v * kDeriv (v / h) + h * (φ3 v * kCore (v / h))) volume s t :=
+          fun hs hst ht =>
+            (hk_int.mono_set (Set.uIcc_subset_uIcc (by rw [Set.uIcc_of_le hAC]; exact ⟨hs, by linarith⟩)
+              (by rw [Set.uIcc_of_le hAC]; exact ⟨by linarith, ht⟩))).add
+            ((h3k_int.mono_set (Set.uIcc_subset_uIcc (by rw [Set.uIcc_of_le hAC]; exact ⟨hs, by linarith⟩)
+              (by rw [Set.uIcc_of_le hAC]; exact ⟨by linarith, ht⟩))).const_mul h)
+        rw [← intervalIntegral.integral_add_adjacent_intervals (hsub hax hxp.le (by linarith)) (hsub (by linarith) hpy hyb), hl, hr]
+        ring
+      · push Not at hpy
+        refine hpiece hax hxy hyb fun v hv m hm => ?_
+        have hx0 : 0 < x / h := div_pos (lt_of_lt_of_le (by unfold eA; norm_num) hax) hh0
+        have hv1 : x / h < (m : ℝ) := by rw [← hm]; exact div_lt_div_of_pos_right hv.1 hh0
+        have hv2 : (m : ℝ) < ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) := by
+          rw [← hm]; have := div_lt_div_of_pos_right (lt_trans hv.2 hpy) hh0
+          rwa [show p / h = ((⌊x / h⌋₊ + 1 : ℕ) : ℝ) by dsimp [p]; field_simp [hh0.ne']] at this
+        have h1 : (⌊x / h⌋₊ : ℤ) < m := by exact_mod_cast lt_of_le_of_lt (Nat.floor_le hx0.le) hv1
+        have h2 : m < (⌊x / h⌋₊ + 1 : ℤ) := by exact_mod_cast hv2
+        omega
+  have hibp1 := hgen (⌈eC / h⌉₊ - ⌊eA / h⌋₊) le_rfl hAC le_rfl rfl
+  rw [intervalIntegral.integral_add hk_int (h3k_int.const_mul h), intervalIntegral.integral_const_mul,
+    hsuppA, hsuppC] at hibp1
+  simp only [zero_mul, sub_self, mul_zero] at hibp1
+  -- Center kCore -> gCore since ∫ φ3 = φ2(eC) - φ2(eA) = 0
+  have h3_int0 : ∫ v in eA..eC, φ3 v = 0 := by
+    have := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun v _ => hder2 v) (hc3.intervalIntegrable eA eC)
+    rw [this, hsuppC, hsuppA, sub_self]
+  have h3g_eq : ∫ v in eA..eC, φ3 v * kCore (v / h) = ∫ v in eA..eC, φ3 v * gCore (v / h) := by
+    have hrew : (fun v : ℝ => φ3 v * kCore (v / h)) = fun v => φ3 v * gCore (v / h) + (1 / 12 : ℝ) * φ3 v := by
+      ext v; unfold gCore; ring
+    rw [hrew, intervalIntegral.integral_add (f := fun v => φ3 v * gCore (v / h)) (g := fun v => (1 / 12 : ℝ) * φ3 v)
+      ((hc3.mul hcont_g).intervalIntegrable eA eC)
+      ((hc3.intervalIntegrable eA eC).const_mul _), intervalIntegral.integral_const_mul, h3_int0, mul_zero, add_zero]
+  -- Step 2: classical IBP using primP_hasDerivAt
+  have hftc2 := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun v : ℝ => h * (φ3 v * primP (v / h)))
+    (fun v _ => by
+      have hp_d : HasDerivAt (fun t : ℝ => primP (t / h)) (gCore (v / h) / h) v := by
+        have hc := (primP_hasDerivAt (v / h)).comp v ((hasDerivAt_id v).div_const h)
+        exact (hc.congr_deriv (by rw [div_eq_mul_inv (a := gCore _)]; ring) :
+          HasDerivAt (primP ∘ fun t : ℝ => t / h) (gCore (v / h) / h) v)
+      exact (((hder3 v).mul hp_d).const_mul h).congr_deriv (by
+        simp only [Pi.mul_apply]; rw [div_eq_mul_inv (a := v), div_eq_mul_inv (a := gCore _)]; field_simp [hh0.ne']; ring))
+    (((hc3.mul hcont_g).intervalIntegrable eA eC).add (((hc4.mul hcont_P).intervalIntegrable eA eC).const_mul h))
+  rw [intervalIntegral.integral_add ((hc3.mul hcont_g).intervalIntegrable eA eC)
+    (((hc4.mul hcont_P).intervalIntegrable eA eC).const_mul h), intervalIntegral.integral_const_mul,
+    hsuppA', hsuppC'] at hftc2
+  simp only [zero_mul, sub_self, mul_zero, Pi.mul_apply] at hftc2
+  have hIBP : ∫ v in eA..eC, φ2 v * kDeriv (v * X / (d : ℝ)) =
+      h ^ 2 * ∫ v in eA..eC, φ4 v * primP (v / h) := by
+    simp_rw [← hdiv]
+    calc ∫ v in eA..eC, φ2 v * kDeriv (v / h)
+        = -(h * ∫ v in eA..eC, φ3 v * kCore (v / h)) := by linarith [hibp1]
+      _ = -(h * ∫ v in eA..eC, φ3 v * gCore (v / h)) := by rw [h3g_eq]
+      _ = -(h * (-(h * ∫ v in eA..eC, φ4 v * primP (v / h)))) := by
+          congr 2; linarith [hftc2]
+      _ = h ^ 2 * ∫ v in eA..eC, φ4 v * primP (v / h) := by ring
+  rw [hIBP, abs_mul, abs_of_nonneg (sq_nonneg h)]
+  have hint_prod : IntervalIntegrable (fun v : ℝ => |φ4 v * primP (v / h)|) volume eA eC :=
+    (hc4.mul hcont_P).abs.intervalIntegrable eA eC
+  calc h ^ 2 * |∫ v in eA..eC, φ4 v * primP (v / h)|
+      ≤ h ^ 2 * ∫ v in eA..eC, |φ4 v * primP (v / h)| :=
         mul_le_mul_of_nonneg_left (intervalIntegral.abs_integral_le_integral_abs hAC) (sq_nonneg _)
-    _ ≤ ((d : ℝ) / X) ^ 2 * ∫ v in eA..eC, |φ3 v| / 48 := by
+    _ ≤ h ^ 2 * ∫ v in eA..eC, |φ4 v| / 48 := by
         refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
         refine intervalIntegral.integral_mono_on hAC hint_prod
-          ((hc3.abs.div_const 48).intervalIntegrable eA eC) fun v _ => ?_
+          ((hc4.abs.div_const 48).intervalIntegrable eA eC) fun v _ => ?_
         rw [abs_mul]
-        calc |φ3 v| * |primP (v * X / (d : ℝ))|
-            ≤ |φ3 v| * (1 / 48) := mul_le_mul_of_nonneg_left (abs_primP_le_1_48 _) (abs_nonneg _)
-          _ = |φ3 v| / 48 := by ring
-    _ = ((∫ v in eA..eC, |φ3 v|) / 48) * ((d : ℝ) / X) ^ 2 := by
-        rw [intervalIntegral.integral_div]; ring
+        calc |φ4 v| * |primP (v / h)|
+            ≤ |φ4 v| * (1 / 48) := mul_le_mul_of_nonneg_left (abs_primP_le_1_48 _) (abs_nonneg _)
+          _ = |φ4 v| / 48 := by ring
+    _ = ((∫ v in eA..eC, |φ4 v|) / 48) * ((d : ℝ) / X) ^ 2 := by
+        rw [intervalIntegral.integral_div]; dsimp [h]; ring
 
 /-- Exact small-divisor double-IBP bound: given `|∫_A^C φ''(v) k'(v X / d) dv| ≤ C_w * (d / X)^2`,
 summing over `1 ≤ d ≤ Y` yields `|∑_{d ≤ Y} μ(d) I_d(X)| ≤ C_w * Y^3 / X^2`. -/

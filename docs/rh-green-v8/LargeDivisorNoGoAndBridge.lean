@@ -176,11 +176,16 @@ theorem producer_T_lower_of_large_divisor_rest {B R E : ℝ → ℝ} {CR CE ε X
     _ = -(CR + CE) * X ^ (1 / 2 + ε) := by rw [div_mul_cancel₀ _ hX0.ne']
     _ ≤ B X := hB
 
-/-- **Generalized Landau non-vanishing consumer interface:**
-For ANY entire Mellin factor `W` with `W(z) ≠ 0` on `Re z ≠ 0` (such as `mellinWInf` or
-`mellinFactorM m`!), if `F` extends holomorphically to `{z : ℂ | -1/2 + ε < z.re}` and satisfies
-`z * riemannZeta (1 + z) * F z = (z - z * riemannZeta (1 + z)) * W z` there, then
-`riemannZeta s ≠ 0` for every `s : ℂ` with `1/2 + ε < s.re < 1`! -/
+/-- **Conditional helper step ONLY (NOT the Landau continuation — see Audit Defect V8-2!):**
+For ANY Mellin factor `W` with `W(z) ≠ 0` on `Re z ≠ 0`, if `F` *already* satisfies the
+extended-strip product identity on `{z : ℂ | -1/2 + ε < z.re}`, then `riemannZeta s ≠ 0` on
+`1/2 + ε < s.re < 1`.
+**IMPORTANT:** This helper does **not** prove the continuation from `Re z > 0` to `Re z > -1/2 + ε`.
+The genuine Landau continuation (deriving the extended-strip identity from the one-sided
+arithmetic producer alone, with NO assumed `hprod`) is formalized in
+`GreenV8.SmoothLandau.product_identity_of_smooth_producer`,
+`GreenV8.SmoothLandau.riemannHypothesis_of_smooth_producer`, and
+`GreenV8.SmoothLandau.riemannHypothesis_of_bspline_producer` (`SmoothLandauClosure.lean`). -/
 theorem riemannZeta_ne_zero_of_generalized_product {W F : ℂ → ℂ} {ε : ℝ}
     (_hε0 : 0 < ε) (_hε1 : ε < 1 / 2)
     (hW_ne : ∀ z : ℂ, z.re ≠ 0 → W z ≠ 0)
@@ -199,10 +204,10 @@ theorem riemannZeta_ne_zero_of_generalized_product {W F : ℂ → ℂ} {ε : ℝ
   have hWz : W z ≠ 0 := hW_ne z hz_neg.ne
   exact (mul_ne_zero hz_ne hWz) heq.symm
 
-/-- **Instant instantiation for the infinite-convolution Mellin multiplier `mellinWInf`:**
-because `mellinWInf_ne_zero` is ALREADY unconditionally proved in `InfiniteMellinProduct.lean`,
-any holomorphic extension of `F_∞` satisfying the product identity on `Re z > -1/2 + ε`
-immediately rules out all zeros of `riemannZeta` in `1/2 + ε < Re s < 1`! -/
+/-- **Conditional helper instantiation for `mellinWInf` (see Audit Defect V8-2):**
+assumes the extended-strip identity `hprod` as an explicit hypothesis; it is NOT by itself
+the Landau closure. Use `SmoothLandauClosure.riemannHypothesis_of_smooth_producer` for the
+genuine Landau continuation from the one-sided arithmetic producer. -/
 theorem riemannZeta_ne_zero_of_inf_product {F : ℂ → ℂ} {ε : ℝ}
     (hε0 : 0 < ε) (hε1 : ε < 1 / 2)
     (hprod : ∀ z : ℂ, -1 / 2 + ε < z.re →

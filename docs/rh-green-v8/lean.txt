@@ -61,18 +61,13 @@ GreenV8.SmallDiv.channel_integral_eq_neg_sum {φ1 φ2 : ℝ → ℝ} (hder : ∀
   ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v * GreenV7.Curvature.kDeriv (v * X / ↑d) =
     -∑ j ∈ Finset.Ico ⌈GreenV7.A11Seam.eA * X / ↑d⌉₊ ⌈GreenV7.A11Seam.eC * X / ↑d⌉₊, φ1 (↑j * ↑d / X)
 'GreenV8.SmallDiv.channel_integral_eq_neg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-GreenV8.SmallDiv.abs_channel_integral_le_sq {φ2 φ3 : ℝ → ℝ} (_hder2 : ∀ (v : ℝ), HasDerivAt φ2 (φ3 v) v)
-  (hc3 : Continuous φ3) (_hsuppA : φ2 GreenV7.A11Seam.eA = 0) (_hsuppC : φ2 GreenV7.A11Seam.eC = 0)
-  (_hsuppA' : φ3 GreenV7.A11Seam.eA = 0) (_hsuppC' : φ3 GreenV7.A11Seam.eC = 0)
-  (_hder1 : ∀ (v : ℝ), HasDerivAt φ2 (φ3 v) v)
-  (_hφ2_int0 : ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v = 0) {X : ℝ} (_hX : 0 < X) {d : ℕ} (hd : 1 ≤ d)
-  (hIBP :
-    ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v * GreenV7.Curvature.kDeriv (v * X / ↑d) =
-      (↑d / X) ^ 2 *
-        ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ3 v * GreenV7.CenteredRem.primP (v * X / ↑d)) :
+GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2 {φ2 φ3 φ4 : ℝ → ℝ} (hder2 : ∀ (v : ℝ), HasDerivAt φ2 (φ3 v) v)
+  (hder3 : ∀ (v : ℝ), HasDerivAt φ3 (φ4 v) v) (hc4 : Continuous φ4) (hsuppA : φ2 GreenV7.A11Seam.eA = 0)
+  (hsuppC : φ2 GreenV7.A11Seam.eC = 0) (hsuppA' : φ3 GreenV7.A11Seam.eA = 0) (hsuppC' : φ3 GreenV7.A11Seam.eC = 0)
+  {X : ℝ} (hX : 0 < X) {d : ℕ} (hd : 1 ≤ d) :
   |∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, φ2 v * GreenV7.Curvature.kDeriv (v * X / ↑d)| ≤
-    (∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, |φ3 v|) / 48 * (↑d / X) ^ 2
-'GreenV8.SmallDiv.abs_channel_integral_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+    (∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, |φ4 v|) / 48 * (↑d / X) ^ 2
+'GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
 GreenV8.SmallDiv.sum_small_divisors_sq_le {I : ℕ → ℝ} {X Cw : ℝ} (hX : 0 < X) (hCw : 0 ≤ Cw) (Y : ℕ)
   (hI : ∀ d ∈ Finset.Icc 1 Y, |I d| ≤ Cw * (↑d / X) ^ 2) :
   |∑ d ∈ Finset.Icc 1 Y, ↑(ArithmeticFunction.moebius d) * I d| ≤ Cw * (↑Y ^ 3 / X ^ 2)
@@ -228,11 +223,427 @@ GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_inf_product {F : ℂ → ℂ} {ε : 
         z * riemannZeta (1 + z) * F z = (z - z * riemannZeta (1 + z)) * GreenV8.InfMellin.mellinWInf z)
   {s : ℂ} (hs_lo : 1 / 2 + ε < s.re) (hs_hi : s.re < 1) : riemannZeta s ≠ 0
 'GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_inf_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_piecewise_eq (u : ℝ) :
+  GreenV7.SmoothProducer.bspline3 u =
+    if u ≤ -2 then 0
+    else
+      if u ≤ -1 then (u + 2) ^ 3 / 6
+      else
+        if u ≤ 0 then (4 - 6 * u ^ 2 - 3 * u ^ 3) / 6
+        else if u ≤ 1 then (4 - 6 * u ^ 2 + 3 * u ^ 3) / 6 else if u ≤ 2 then (2 - u) ^ 3 / 6 else 0
+'GreenV8.BSplineIBP.bspline3_piecewise_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d1_eq_zero_of_ge {u : ℝ} (hu : 2 ≤ |u|) : GreenV8.BSplineIBP.bspline3_d1 u = 0
+'GreenV8.BSplineIBP.bspline3_d1_eq_zero_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d2_eq_zero_of_ge {u : ℝ} (hu : 2 ≤ |u|) : GreenV8.BSplineIBP.bspline3_d2 u = 0
+'GreenV8.BSplineIBP.bspline3_d2_eq_zero_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d3_eq_zero_of_out {u : ℝ} (hu : u < -2 ∨ 2 ≤ u) : GreenV8.BSplineIBP.bspline3_d3 u = 0
+'GreenV8.BSplineIBP.bspline3_d3_eq_zero_of_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d1_continuous : Continuous GreenV8.BSplineIBP.bspline3_d1
+'GreenV8.BSplineIBP.bspline3_d1_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d2_continuous : Continuous GreenV8.BSplineIBP.bspline3_d2
+'GreenV8.BSplineIBP.bspline3_d2_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_hasDerivAt (u : ℝ) :
+  HasDerivAt GreenV7.SmoothProducer.bspline3 (GreenV8.BSplineIBP.bspline3_d1 u) u
+'GreenV8.BSplineIBP.bspline3_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d1_hasDerivAt (u : ℝ) :
+  HasDerivAt GreenV8.BSplineIBP.bspline3_d1 (GreenV8.BSplineIBP.bspline3_d2 u) u
+'GreenV8.BSplineIBP.bspline3_d1_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d2_hasDerivAt_of_non_int {u : ℝ} (h1 : u ≠ -2) (h2 : u ≠ -1) (h3 : u ≠ 0) (h4 : u ≠ 1)
+  (h5 : u ≠ 2) : HasDerivAt GreenV8.BSplineIBP.bspline3_d2 (GreenV8.BSplineIBP.bspline3_d3 u) u
+'GreenV8.BSplineIBP.bspline3_d2_hasDerivAt_of_non_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.aStar_pos : 0 < GreenV8.BSplineIBP.aStar
+'GreenV8.BSplineIBP.aStar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.analyticCw_pos : 0 < GreenV8.BSplineIBP.analyticCw
+'GreenV8.BSplineIBP.analyticCw_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bsplineKnot_strictMono : StrictMono GreenV8.BSplineIBP.bsplineKnot
+'GreenV8.BSplineIBP.bsplineKnot_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bsplineKnot_zero : GreenV8.BSplineIBP.bsplineKnot 0 = GreenV8.BSplineIBP.aStar
+'GreenV8.BSplineIBP.bsplineKnot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bsplineKnot_four :
+  GreenV8.BSplineIBP.bsplineKnot 4 = GreenV7.A11Seam.eB * Real.exp (4 * GreenV7.SmoothProducer.delta)
+'GreenV8.BSplineIBP.bsplineKnot_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bsplineKnot_in_A11 (j : Fin 5) :
+  GreenV7.A11Seam.eA < GreenV8.BSplineIBP.bsplineKnot j ∧ GreenV8.BSplineIBP.bsplineKnot j < GreenV7.A11Seam.eC
+'GreenV8.BSplineIBP.bsplineKnot_in_A11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.log_knot_div_two_delta (j : Fin 5) :
+  Real.log (GreenV8.BSplineIBP.bsplineKnot j / GreenV7.A11Seam.eB) / (2 * GreenV7.SmoothProducer.delta) = ↑↑j - 2
+'GreenV8.BSplineIBP.log_knot_div_two_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD1_eq_zero_of_outside {v : ℝ}
+  (hv : v ≤ GreenV8.BSplineIBP.aStar ∨ GreenV7.A11Seam.eB * Real.exp (4 * GreenV7.SmoothProducer.delta) ≤ v) :
+  GreenV8.BSplineIBP.phiD1 v = 0
+'GreenV8.BSplineIBP.phiD1_eq_zero_of_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD2_eq_zero_of_outside {v : ℝ}
+  (hv : v ≤ GreenV8.BSplineIBP.aStar ∨ GreenV7.A11Seam.eB * Real.exp (4 * GreenV7.SmoothProducer.delta) ≤ v) :
+  GreenV8.BSplineIBP.phiD2 v = 0
+'GreenV8.BSplineIBP.phiD2_eq_zero_of_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11 {v : ℝ} (hv : v ≤ GreenV7.A11Seam.eA ∨ GreenV7.A11Seam.eC ≤ v) :
+  GreenV8.BSplineIBP.phiD1 v = 0
+'GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD2_eq_zero_outside_A11 {v : ℝ} (hv : v ≤ GreenV7.A11Seam.eA ∨ GreenV7.A11Seam.eC ≤ v) :
+  GreenV8.BSplineIBP.phiD2 v = 0
+'GreenV8.BSplineIBP.phiD2_eq_zero_outside_A11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.Wsm_eq_zero_outside_A11 {v : ℝ} (hv : v ≤ GreenV7.A11Seam.eA ∨ GreenV7.A11Seam.eC ≤ v) :
+  GreenV8.BSplineIBP.Wsm v = 0
+'GreenV8.BSplineIBP.Wsm_eq_zero_outside_A11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.Wsm_eq_zero_outside_1_2 {v : ℝ} (hv : v ≤ 1 ∨ 2 ≤ v) : GreenV8.BSplineIBP.Wsm v = 0
+'GreenV8.BSplineIBP.Wsm_eq_zero_outside_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD1_continuous : Continuous GreenV8.BSplineIBP.phiD1
+'GreenV8.BSplineIBP.phiD1_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD2_continuous : Continuous GreenV8.BSplineIBP.phiD2
+'GreenV8.BSplineIBP.phiD2_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.Wsm_continuous : Continuous GreenV8.BSplineIBP.Wsm
+'GreenV8.BSplineIBP.Wsm_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiSmoothC_hasDerivAt (v : ℝ) :
+  HasDerivAt GreenV8.SmoothMellin.phiSmoothC (GreenV8.BSplineIBP.phiD1 v) v
+'GreenV8.BSplineIBP.phiSmoothC_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD1_hasDerivAt (v : ℝ) : HasDerivAt GreenV8.BSplineIBP.phiD1 (GreenV8.BSplineIBP.phiD2 v) v
+'GreenV8.BSplineIBP.phiD1_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD2_hasDerivAt_on_knot_Ioo (j : Fin 4) {v : ℝ}
+  (hv : v ∈ Set.Ioo (GreenV8.BSplineIBP.bsplineKnot j.castSucc) (GreenV8.BSplineIBP.bsplineKnot j.succ)) :
+  HasDerivAt GreenV8.BSplineIBP.phiD2 (GreenV8.BSplineIBP.phiD3Reg v) v
+'GreenV8.BSplineIBP.phiD2_hasDerivAt_on_knot_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline3_d3_on_Ioo (j : Fin 4) {u : ℝ} (hlo : ↑↑j - 2 < u) (hhi : u < ↑↑j - 1) :
+  GreenV8.BSplineIBP.bspline3_d3 u = GreenV8.BSplineIBP.d3Const j
+'GreenV8.BSplineIBP.bspline3_d3_on_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD3Reg_hasDerivAt_on_knot_Ioo (j : Fin 4) {v : ℝ}
+  (hv : v ∈ Set.Ioo (GreenV8.BSplineIBP.bsplineKnot j.castSucc) (GreenV8.BSplineIBP.bsplineKnot j.succ)) :
+  HasDerivAt GreenV8.BSplineIBP.phiD3Reg (GreenV8.BSplineIBP.wD2Reg v) v
+'GreenV8.BSplineIBP.phiD3Reg_hasDerivAt_on_knot_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD3Seg_continuousOn (j : Fin 4) :
+  ContinuousOn (GreenV8.BSplineIBP.phiD3Seg j)
+    (Set.Icc (GreenV8.BSplineIBP.bsplineKnot j.castSucc) (GreenV8.BSplineIBP.bsplineKnot j.succ))
+'GreenV8.BSplineIBP.phiD3Seg_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.wD2Seg_continuousOn (j : Fin 4) :
+  ContinuousOn (GreenV8.BSplineIBP.wD2Seg j)
+    (Set.Icc (GreenV8.BSplineIBP.bsplineKnot j.castSucc) (GreenV8.BSplineIBP.bsplineKnot j.succ))
+'GreenV8.BSplineIBP.wD2Seg_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD3Seg_eq_phiD3Reg_on_Ioo (j : Fin 4) {v : ℝ}
+  (hv : v ∈ Set.Ioo (GreenV8.BSplineIBP.bsplineKnot j.castSucc) (GreenV8.BSplineIBP.bsplineKnot j.succ)) :
+  GreenV8.BSplineIBP.phiD3Seg j v = GreenV8.BSplineIBP.phiD3Reg v
+'GreenV8.BSplineIBP.phiD3Seg_eq_phiD3Reg_on_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.wD2Seg_eq_wD2Reg_on_Ioo (j : Fin 4) {v : ℝ}
+  (hv : v ∈ Set.Ioo (GreenV8.BSplineIBP.bsplineKnot j.castSucc) (GreenV8.BSplineIBP.bsplineKnot j.succ)) :
+  GreenV8.BSplineIBP.wD2Seg j v = GreenV8.BSplineIBP.wD2Reg v
+'GreenV8.BSplineIBP.wD2Seg_eq_wD2Reg_on_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD1_integral_zero :
+  ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, GreenV8.BSplineIBP.phiD1 v = 0
+'GreenV8.BSplineIBP.phiD1_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD2_integral_zero :
+  ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, GreenV8.BSplineIBP.phiD2 v = 0
+'GreenV8.BSplineIBP.phiD2_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.phiD2_first_moment_zero :
+  ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, v * GreenV8.BSplineIBP.phiD2 v = 0
+'GreenV8.BSplineIBP.phiD2_first_moment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv (H : ℕ) {u : ℝ} (hu : 0 ≤ u) :
+  GreenV7.Curvature.KHDeriv H u =
+    ∑ d ∈ Finset.Icc 1 H, ↑(ArithmeticFunction.moebius d) * GreenV7.Curvature.kDeriv (u / ↑d)
+'GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.BwC_eq_sum_moebius_channel {X : ℝ} (hX : 0 < X) :
+  GreenV8.BSplineIBP.BwC X =
+    ∑ d ∈ Finset.Icc 1 ⌊X⌋₊,
+      ↑(ArithmeticFunction.moebius d) *
+        ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC,
+          GreenV8.BSplineIBP.phiD2 v * GreenV7.Curvature.kDeriv (v * X / ↑d)
+'GreenV8.BSplineIBP.BwC_eq_sum_moebius_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi {X : ℝ} (hX : 1 ≤ X) :
+  GreenV8.BSplineIBP.BwC X = ∑' (n : ℕ), ↑(ArithmeticFunction.moebius n) * GreenV8.BSplineIBP.phiD1 (↑n / X)
+'GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.BwC_div_X_eq_prodTW {X : ℝ} (hX : 1 ≤ X) :
+  GreenV8.BSplineIBP.BwC X / X = GreenV8.SmoothMellin.prodTW GreenV8.BSplineIBP.Wsm X
+'GreenV8.BSplineIBP.BwC_div_X_eq_prodTW' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline {X : ℝ} (hX : 0 < X) {d : ℕ} (hd : 1 ≤ d) :
+  ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC,
+      GreenV8.BSplineIBP.phiD2 v * GreenV7.Curvature.kDeriv (v * X / ↑d) =
+    (↑d / X) ^ 2 *
+      ((∑ j,
+          ∫ (v : ℝ) in GreenV8.BSplineIBP.bsplineKnot j.castSucc..GreenV8.BSplineIBP.bsplineKnot j.succ,
+            GreenV8.BSplineIBP.wD2Seg j v * GreenV7.CenteredRem.primP (v * X / ↑d)) +
+        ∑ j, GreenV8.BSplineIBP.bsplineJump j * GreenV7.CenteredRem.primP (GreenV8.BSplineIBP.bsplineKnot j * X / ↑d))
+'GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.tv_wSmoothC_d1_le :
+  (∑ j,
+        ∫ (v : ℝ) in GreenV8.BSplineIBP.bsplineKnot j.castSucc..GreenV8.BSplineIBP.bsplineKnot j.succ,
+          |GreenV8.BSplineIBP.wD2Seg j v|) +
+      ∑ j, |GreenV8.BSplineIBP.bsplineJump j| ≤
+    48 * GreenV8.BSplineIBP.analyticCw
+'GreenV8.BSplineIBP.tv_wSmoothC_d1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.abs_channel_integral_bspline_le_sq {X : ℝ} (hX : 0 < X) {d : ℕ} (hd : 1 ≤ d) :
+  |∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC,
+        GreenV8.BSplineIBP.phiD2 v * GreenV7.Curvature.kDeriv (v * X / ↑d)| ≤
+    GreenV8.BSplineIBP.analyticCw * (↑d / X) ^ 2
+'GreenV8.BSplineIBP.abs_channel_integral_bspline_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.small_divisor_bspline_closure_5_6 {X : ℝ} (hX : 1 ≤ X) :
+  |∑ d ∈ Finset.Icc 1 ⌊X ^ (5 / 6)⌋₊,
+        ↑(ArithmeticFunction.moebius d) *
+          ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC,
+            GreenV8.BSplineIBP.phiD2 v * GreenV7.Curvature.kDeriv (v * X / ↑d)| ≤
+    GreenV8.BSplineIBP.analyticCw * √X
+'GreenV8.BSplineIBP.small_divisor_bspline_closure_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.bspline_fourier_cubic_decay {ξ : ℝ} (hξ : ξ ≠ 0) :
+  ‖∫ (v : ℝ), Complex.exp (-↑(2 * Real.pi * ξ * v) * Complex.I) * ↑(GreenV8.BSplineIBP.phiD1 v)‖ ≤
+    48 * GreenV8.BSplineIBP.analyticCw / (2 * Real.pi * |ξ|) ^ 3
+'GreenV8.BSplineIBP.bspline_fourier_cubic_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.abs_channel_integral_poisson_le {X : ℝ} (hX : 0 < X) {d : ℕ} (hd : 1 ≤ d) :
+  |∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC,
+        GreenV8.BSplineIBP.phiD2 v * GreenV7.Curvature.kDeriv (v * X / ↑d)| ≤
+    (∑' (m : ℕ), (↑(m + 1) ^ 3)⁻¹) / (4 * Real.pi ^ 3) * (48 * GreenV8.BSplineIBP.analyticCw) * (↑d / X) ^ 2
+'GreenV8.BSplineIBP.abs_channel_integral_poisson_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.laplace_bspline3_eq (w : ℂ) :
+  ∫ (u : ℝ) in -2..2, ↑(GreenV7.SmoothProducer.bspline3 u) * Complex.exp (w * ↑u) =
+    GreenV8.SmoothMellin.sinhFactor (w / 2) ^ 4
+'GreenV8.BSplineIBP.laplace_bspline3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4 (z : ℂ) :
+  ∫ (y : ℝ) in 1..2, ↑(GreenV8.BSplineIBP.Wsm y) * ↑y ^ (z - 1) = GreenV8.SmoothMellin.mellinFactorM 4 z
+'GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.mellin_BwC_product_identity {z : ℂ} (hz : 0 < z.re) :
+  ∫ (X : ℝ) in Set.Ioi 1, ↑(GreenV8.BSplineIBP.BwC X / X) * ↑X ^ (-z - 1) =
+    GreenV8.SmoothMellin.mellinFactorM 4 z * (1 / riemannZeta (1 + z) - 1)
+'GreenV8.BSplineIBP.mellin_BwC_product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.BSplineIBP.Ew_eq_W_div_s {w : ℝ → ℝ} (hw : Continuous w)
+  (hm0 : ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, w v = 0) {s : ℂ} (hs : s ≠ 0) :
+  ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, ↑(w v) * ↑v ^ s * ∫ (y : ℝ) in 1..v, ↑y ^ (-s - 1) =
+    (∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, ↑(w v) * ↑v ^ s) / s
+'GreenV8.BSplineIBP.Ew_eq_W_div_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.mellinWOf_differentiable {W : ℝ → ℝ} (hcont : Continuous W) :
+  Differentiable ℂ (GreenV8.SmoothLandau.mellinWOf W)
+'GreenV8.SmoothLandau.mellinWOf_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.smoothQ_differentiableAt {W : ℝ → ℝ} (hcont : Continuous W) {C a : ℝ} {s : ℂ} (hsa : a < s.re)
+  (hJ : RH.A11.Zeta.zetaJ s ≠ 0) : DifferentiableAt ℂ (GreenV8.SmoothLandau.smoothQ W C a) s
+'GreenV8.SmoothLandau.smoothQ_differentiableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.prodTW_exp_aestronglyMeasurable {W : ℝ → ℝ} (hcont : Continuous W) :
+  MeasureTheory.AEStronglyMeasurable (fun u => GreenV8.SmoothMellin.prodTW W (Real.exp u))
+    (MeasureTheory.volume.restrict (Set.Ioi 0))
+'GreenV8.SmoothLandau.prodTW_exp_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.prodTW_abs_le {W : ℝ → ℝ} (hcont : Continuous W) (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0) :
+  ∃ M, 0 ≤ M ∧ ∀ (X : ℝ), 1 ≤ X → |GreenV8.SmoothMellin.prodTW W X| ≤ 3 * M
+'GreenV8.SmoothLandau.prodTW_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin {W : ℝ → ℝ} (z : ℂ) :
+  RH.A11.Closure.laplaceC (fun u => GreenV8.SmoothMellin.prodTW W (Real.exp u)) z =
+    ∫ (X : ℝ) in Set.Ioi 1, ↑(GreenV8.SmoothMellin.prodTW W X) * ↑X ^ (-z - 1)
+'GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.prodTW_laplace_integrableOn {W : ℝ → ℝ} (hcont : Continuous W)
+  (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0) {s : ℂ} (hs : 0 < s.re) :
+  MeasureTheory.IntegrableOn (fun u => ↑(GreenV8.SmoothMellin.prodTW W (Real.exp u)) * Complex.exp (-s * ↑u))
+    (Set.Ioi 0) MeasureTheory.volume
+'GreenV8.SmoothLandau.prodTW_laplace_integrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos {W : ℝ → ℝ} (hcont : Continuous W)
+  (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0) (C a : ℝ) (ha : a < 0) {s : ℂ} (hs : 0 < s.re) :
+  RH.A11.Closure.laplaceC (fun u => GreenV8.SmoothMellin.prodTW W (Real.exp u) + C * Real.exp (a * u)) s =
+    GreenV8.SmoothLandau.smoothQ W C a s
+'GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.product_identity_of_smooth_producer {W : ℝ → ℝ} (hcont : Continuous W)
+  (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0) {a C : ℝ} (ha_gt : -1 / 2 < a) (ha_lt : a < 0)
+  (hprod : ∀ (X : ℝ), 1 ≤ X → -C * X ^ a ≤ GreenV8.SmoothMellin.prodTW W X) :
+  ∃ F,
+    ∀ (s : ℂ),
+      a < s.re →
+        RH.A11.Zeta.zetaJ s * (F s - ↑C / (s - ↑a)) = (s - RH.A11.Zeta.zetaJ s) * GreenV8.SmoothLandau.mellinWOf W s
+'GreenV8.SmoothLandau.product_identity_of_smooth_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.riemannHypothesis_of_smooth_producer {W : ℝ → ℝ} (hcont : Continuous W)
+  (hsupp : ∀ (y : ℝ), y ≤ 1 ∨ 2 ≤ y → W y = 0)
+  (hW_ne : ∀ (z : ℂ), -1 / 2 < z.re → z.re < 0 → GreenV8.SmoothLandau.mellinWOf W z ≠ 0)
+  (hprod :
+    ∀ (ε : ℝ), 0 < ε → ε < 1 / 2 → ∃ C, ∀ (X : ℝ), 1 ≤ X → -C * X ^ (-1 / 2 + ε) ≤ GreenV8.SmoothMellin.prodTW W X) :
+  RiemannHypothesis
+'GreenV8.SmoothLandau.riemannHypothesis_of_smooth_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.SmoothLandau.riemannHypothesis_of_bspline_producer
+  (hprod :
+    ∀ (ε : ℝ), 0 < ε → ε < 1 / 2 → ∃ C, ∀ (X : ℝ), 1 ≤ X → -C * X ^ (-1 / 2 + ε) ≤ GreenV8.BSplineIBP.BwC X / X) :
+  RiemannHypothesis
+'GreenV8.SmoothLandau.riemannHypothesis_of_bspline_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.boxDensity_nonneg {a : ℝ} (ha : 0 < a) (x : ℝ) : 0 ≤ GreenV8.InfConvReal.boxDensity a x
+'GreenV8.InfConvReal.boxDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.boxDensity_even (a x : ℝ) :
+  GreenV8.InfConvReal.boxDensity a (-x) = GreenV8.InfConvReal.boxDensity a x
+'GreenV8.InfConvReal.boxDensity_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.boxDensity_le {a : ℝ} (ha : 0 < a) (x : ℝ) : GreenV8.InfConvReal.boxDensity a x ≤ 1 / (2 * a)
+'GreenV8.InfConvReal.boxDensity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.boxDensity_eq_zero_of_gt {a x : ℝ} (hx : a < |x|) : GreenV8.InfConvReal.boxDensity a x = 0
+'GreenV8.InfConvReal.boxDensity_eq_zero_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.boxDensity_measurable (a : ℝ) : Measurable (GreenV8.InfConvReal.boxDensity a)
+'GreenV8.InfConvReal.boxDensity_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_eq_shift (a : ℝ) (f : ℝ → ℝ) (x : ℝ) :
+  GreenV8.InfConvReal.convBox a f x = 1 / (2 * a) * ∫ (y : ℝ) in x - a..x + a, f y
+'GreenV8.InfConvReal.convBox_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_eq_add (a : ℝ) (f : ℝ → ℝ) (x : ℝ) :
+  GreenV8.InfConvReal.convBox a f x = 1 / (2 * a) * ∫ (t : ℝ) in -a..a, f (x + t)
+'GreenV8.InfConvReal.convBox_eq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_nonneg {a : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hf : ∀ (x : ℝ), 0 ≤ f x) (x : ℝ) :
+  0 ≤ GreenV8.InfConvReal.convBox a f x
+'GreenV8.InfConvReal.convBox_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_even {a : ℝ} {f : ℝ → ℝ} (hf : ∀ (x : ℝ), f (-x) = f x) (x : ℝ) :
+  GreenV8.InfConvReal.convBox a f (-x) = GreenV8.InfConvReal.convBox a f x
+'GreenV8.InfConvReal.convBox_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_support {a R : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hf : ∀ (x : ℝ), R < |x| → f x = 0) {x : ℝ}
+  (hx : R + a < |x|) : GreenV8.InfConvReal.convBox a f x = 0
+'GreenV8.InfConvReal.convBox_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_abs_le {a M : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hfm : Measurable f) (hf : ∀ (x : ℝ), |f x| ≤ M)
+  (x : ℝ) : |GreenV8.InfConvReal.convBox a f x| ≤ M
+'GreenV8.InfConvReal.convBox_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_continuous_of_bounded {a M : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hfm : Measurable f)
+  (hf : ∀ (x : ℝ), |f x| ≤ M) : Continuous (GreenV8.InfConvReal.convBox a f)
+'GreenV8.InfConvReal.convBox_continuous_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_hasDerivAt_of_continuous {a : ℝ} (_ha : 0 < a) {f : ℝ → ℝ} (hf : Continuous f) (x : ℝ) :
+  HasDerivAt (GreenV8.InfConvReal.convBox a f) (GreenV8.InfConvReal.diffBox a f x) x
+'GreenV8.InfConvReal.convBox_hasDerivAt_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.diffBox_abs_le {a M : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hf : ∀ (x : ℝ), |f x| ≤ M) (x : ℝ) :
+  |GreenV8.InfConvReal.diffBox a f x| ≤ a⁻¹ * M
+'GreenV8.InfConvReal.diffBox_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.diffBox_hasDerivAt {a : ℝ} {f f' : ℝ → ℝ} (hd : ∀ (x : ℝ), HasDerivAt f (f' x) x) (x : ℝ) :
+  HasDerivAt (GreenV8.InfConvReal.diffBox a f) (GreenV8.InfConvReal.diffBox a f' x) x
+'GreenV8.InfConvReal.diffBox_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_hasDerivAt_of_hasDerivAt {a M : ℝ} (ha : 0 < a) {f f' : ℝ → ℝ}
+  (hd : ∀ (x : ℝ), HasDerivAt f (f' x) x) (hfc : Continuous f') (hf' : ∀ (x : ℝ), |f' x| ≤ M) (x : ℝ) :
+  HasDerivAt (GreenV8.InfConvReal.convBox a f) (GreenV8.InfConvReal.convBox a f' x) x
+'GreenV8.InfConvReal.convBox_hasDerivAt_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_comm {a b M : ℝ} (ha : 0 < a) (hb : 0 < b) {f : ℝ → ℝ} (hfm : Measurable f)
+  (hf : ∀ (x : ℝ), |f x| ≤ M) (x : ℝ) :
+  GreenV8.InfConvReal.convBox a (GreenV8.InfConvReal.convBox b f) x =
+    GreenV8.InfConvReal.convBox b (GreenV8.InfConvReal.convBox a f) x
+'GreenV8.InfConvReal.convBox_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_diffBox_comm_of_cont {a b : ℝ} {f : ℝ → ℝ} (hf : Continuous f) (x : ℝ) :
+  GreenV8.InfConvReal.convBox a (GreenV8.InfConvReal.diffBox b f) x =
+    GreenV8.InfConvReal.diffBox b (GreenV8.InfConvReal.convBox a f) x
+'GreenV8.InfConvReal.convBox_diffBox_comm_of_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_sub_self_abs_le {a M1 : ℝ} (ha : 0 < a) {f f' : ℝ → ℝ}
+  (hd : ∀ (x : ℝ), HasDerivAt f (f' x) x) (hfc : Continuous f) (hf' : ∀ (x : ℝ), |f' x| ≤ M1) (x : ℝ) :
+  |GreenV8.InfConvReal.convBox a f x - f x| ≤ a * M1
+'GreenV8.InfConvReal.convBox_sub_self_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.laplace_convBox {a R : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hfm : Measurable f)
+  (hfb : ∃ M, ∀ (x : ℝ), |f x| ≤ M) (hsupp : ∀ (x : ℝ), R < |x| → f x = 0) (z : ℂ) :
+  ∫ (x : ℝ), ↑(GreenV8.InfConvReal.convBox a f x) * Complex.exp (z * ↑x) =
+    GreenV8.SmoothMellin.sinhFactor (↑a * z) * ∫ (x : ℝ), ↑(f x) * Complex.exp (z * ↑x)
+'GreenV8.InfConvReal.laplace_convBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_nonneg (k m : ℕ) (x : ℝ) : 0 ≤ GreenV8.InfConvReal.psiSuffix k m x
+'GreenV8.InfConvReal.psiSuffix_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_even (k m : ℕ) (x : ℝ) :
+  GreenV8.InfConvReal.psiSuffix k m (-x) = GreenV8.InfConvReal.psiSuffix k m x
+'GreenV8.InfConvReal.psiSuffix_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_support (k m : ℕ) {x : ℝ}
+  (hx : ∑ j ∈ Finset.range (m + 1), GreenV8.InfConv.aSeq (k + j) < |x|) : GreenV8.InfConvReal.psiSuffix k m x = 0
+'GreenV8.InfConvReal.psiSuffix_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_support_ell (m : ℕ) {x : ℝ} (hx : GreenV7.SmoothProducer.ell / 2 < |x|) :
+  GreenV8.InfConvReal.psiSuffix 0 m x = 0
+'GreenV8.InfConvReal.psiSuffix_support_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_measurable_and_bound (k m : ℕ) :
+  Measurable (GreenV8.InfConvReal.psiSuffix k m) ∧
+    ∀ (x : ℝ), |GreenV8.InfConvReal.psiSuffix k m x| ≤ 1 / (2 * GreenV8.InfConv.aSeq (k + m))
+'GreenV8.InfConvReal.psiSuffix_measurable_and_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_continuous {k m : ℕ} (hm : 1 ≤ m) : Continuous (GreenV8.InfConvReal.psiSuffix k m)
+'GreenV8.InfConvReal.psiSuffix_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_continuous {k m r : ℕ} (hm : r + 1 ≤ m) :
+  Continuous (GreenV8.InfConvReal.psiSuffixDeriv k m r)
+'GreenV8.InfConvReal.psiSuffixDeriv_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt {k m r : ℕ} (hm : r + 2 ≤ m) (x : ℝ) :
+  HasDerivAt (GreenV8.InfConvReal.psiSuffixDeriv k m r) (GreenV8.InfConvReal.psiSuffixDeriv k m (r + 1) x) x
+'GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_abs_le {k m r : ℕ} (hm : r ≤ m) (x : ℝ) :
+  |GreenV8.InfConvReal.psiSuffixDeriv k m r x| ≤
+    1 / (2 * GreenV8.InfConv.aSeq (k + m)) * ∏ j ∈ Finset.range r, (GreenV8.InfConv.aSeq (k + j))⁻¹
+'GreenV8.InfConvReal.psiSuffixDeriv_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.boxDensity_integral_eq_one {a : ℝ} (ha : 0 < a) : ∫ (x : ℝ), GreenV8.InfConvReal.boxDensity a x = 1
+'GreenV8.InfConvReal.boxDensity_integral_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.convBox_integral_eq {a R : ℝ} (ha : 0 < a) {f : ℝ → ℝ} (hfm : Measurable f)
+  (hfb : ∃ M, ∀ (x : ℝ), |f x| ≤ M) (hsupp : ∀ (x : ℝ), R < |x| → f x = 0) :
+  ∫ (x : ℝ), GreenV8.InfConvReal.convBox a f x = ∫ (x : ℝ), f x
+'GreenV8.InfConvReal.convBox_integral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_integral_eq_one (k m : ℕ) : ∫ (x : ℝ), GreenV8.InfConvReal.psiSuffix k m x = 1
+'GreenV8.InfConvReal.psiSuffix_integral_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_integrable (k m : ℕ) :
+  MeasureTheory.Integrable (GreenV8.InfConvReal.psiSuffix k m) MeasureTheory.volume
+'GreenV8.InfConvReal.psiSuffix_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_abs_le_head (k m : ℕ) (x : ℝ) :
+  |GreenV8.InfConvReal.psiSuffix k m x| ≤ 1 / (2 * GreenV8.InfConv.aSeq k)
+'GreenV8.InfConvReal.psiSuffix_abs_le_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp {k m r : ℕ} (hm : r ≤ m) (x : ℝ) :
+  |GreenV8.InfConvReal.psiSuffixDeriv k m r x| ≤
+    1 / (2 * GreenV8.InfConv.aSeq (k + r)) * ∏ j ∈ Finset.range r, (GreenV8.InfConv.aSeq (k + j))⁻¹
+'GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.gevreyM_pos (r : ℕ) : 0 < GreenV8.InfConvReal.gevreyM r
+'GreenV8.InfConvReal.gevreyM_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_abs_le_gevreyM {m r : ℕ} (hm : r ≤ m) (x : ℝ) :
+  |GreenV8.InfConvReal.psiSuffixDeriv 0 m r x| ≤ GreenV8.InfConvReal.gevreyM r
+'GreenV8.InfConvReal.psiSuffixDeriv_abs_le_gevreyM' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffix_succ_eq_convBox (k m : ℕ) (x : ℝ) :
+  GreenV8.InfConvReal.psiSuffix k (m + 1) x =
+    GreenV8.InfConvReal.convBox (GreenV8.InfConv.aSeq (k + m + 1)) (GreenV8.InfConvReal.psiSuffix k m) x
+'GreenV8.InfConvReal.psiSuffix_succ_eq_convBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox {k m r : ℕ} (hm : r + 1 ≤ m) (x : ℝ) :
+  GreenV8.InfConvReal.psiSuffixDeriv k (m + 1) r x =
+    GreenV8.InfConvReal.convBox (GreenV8.InfConv.aSeq (k + m + 1)) (GreenV8.InfConvReal.psiSuffixDeriv k m r) x
+'GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_step_abs_le {m r : ℕ} (hm : r + 2 ≤ m) (x : ℝ) :
+  |GreenV8.InfConvReal.psiSuffixDeriv 0 (m + 1) r x - GreenV8.InfConvReal.psiSuffixDeriv 0 m r x| ≤
+    GreenV8.InfConv.aSeq (m + 1) * GreenV8.InfConvReal.gevreyM (r + 1)
+'GreenV8.InfConvReal.psiSuffixDeriv_step_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly (r : ℕ) :
+  TendstoUniformly (fun m => GreenV8.InfConvReal.psiSuffixDeriv 0 m r) (GreenV8.InfConvReal.psiInfDeriv r) Filter.atTop
+'GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInfDeriv_continuous (r : ℕ) : Continuous (GreenV8.InfConvReal.psiInfDeriv r)
+'GreenV8.InfConvReal.psiInfDeriv_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInfDeriv_hasDerivAt (r : ℕ) (x : ℝ) :
+  HasDerivAt (GreenV8.InfConvReal.psiInfDeriv r) (GreenV8.InfConvReal.psiInfDeriv (r + 1) x) x
+'GreenV8.InfConvReal.psiInfDeriv_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInfDeriv_eq_iteratedDeriv (r : ℕ) :
+  iteratedDeriv r GreenV8.InfConvReal.psiInf = GreenV8.InfConvReal.psiInfDeriv r
+'GreenV8.InfConvReal.psiInfDeriv_eq_iteratedDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInf_contDiff_top : ContDiff ℝ (↑⊤) GreenV8.InfConvReal.psiInf
+'GreenV8.InfConvReal.psiInf_contDiff_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInf_nonneg (x : ℝ) : 0 ≤ GreenV8.InfConvReal.psiInf x
+'GreenV8.InfConvReal.psiInf_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInf_even (x : ℝ) : GreenV8.InfConvReal.psiInf (-x) = GreenV8.InfConvReal.psiInf x
+'GreenV8.InfConvReal.psiInf_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInf_support {x : ℝ} (hx : GreenV7.SmoothProducer.ell / 2 ≤ |x|) :
+  GreenV8.InfConvReal.psiInf x = 0
+'GreenV8.InfConvReal.psiInf_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInf_gevrey2_bound (r : ℕ) (x : ℝ) :
+  |iteratedDeriv r GreenV8.InfConvReal.psiInf x| ≤
+    2 / GreenV7.SmoothProducer.ell * (16 / GreenV7.SmoothProducer.ell) ^ r * ↑r.factorial ^ 2
+'GreenV8.InfConvReal.psiInf_gevrey2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.laplace_psiSuffix_eq (k m : ℕ) (z : ℂ) :
+  ∫ (x : ℝ), ↑(GreenV8.InfConvReal.psiSuffix k m x) * Complex.exp (z * ↑x) =
+    ∏ j ∈ Finset.range (m + 1), GreenV8.SmoothMellin.sinhFactor (↑(GreenV8.InfConv.aSeq (k + j)) * z)
+'GreenV8.InfConvReal.laplace_psiSuffix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.laplace_psiInf_eq_GInf (z : ℂ) :
+  ∫ (x : ℝ) in -(GreenV7.SmoothProducer.ell / 2)..GreenV7.SmoothProducer.ell / 2,
+      ↑(GreenV8.InfConvReal.psiInf x) * Complex.exp (z * ↑x) =
+    GreenV8.InfMellin.GInf z
+'GreenV8.InfConvReal.laplace_psiInf_eq_GInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV8.InfConvReal.psiInf_integral_eq_one :
+  ∫ (x : ℝ) in -(GreenV7.SmoothProducer.ell / 2)..GreenV7.SmoothProducer.ell / 2, GreenV8.InfConvReal.psiInf x = 1
+'GreenV8.InfConvReal.psiInf_integral_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV8.BSplineIBP.bspline3_d2_continuous [GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.BSplineIBP.bsplineKnot_zero [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1]
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_9 []
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_5 []
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_2 []
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_10 []
 DEPS GreenV8.InfConv.zetaReal_summable []
+DEPS GreenV8.BSplineIBP.bspline3_d2_eq_zero_of_ge [GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_8 []
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_5 []
 DEPS GreenV8.InfConv.aSeq_hasSum [GreenV8.InfConv.aSeq,
  GreenV7.SmoothProducer.ell,
  GreenV8.InfConv.aSeq_pos,
  GreenV8.InfConv.aSeq_partial_sum]
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt._simp_1_7 []
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s._simp_1_3 []
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW [GreenV8.BSplineIBP.BwC,
+ GreenV8.SmoothMellin.prodTW,
+ GreenV8.BSplineIBP.Wsm,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV7.A11Seam.eB]
 DEPS GreenV8.InfConv.aSeq._proof_1 []
 DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_3 []
 DEPS GreenV8.SmoothMellin.phiSmoothC_continuous [GreenV8.SmoothMellin.phiSmoothC,
@@ -245,11 +656,99 @@ DEPS GreenV8.SmoothMellin.phiSmoothC_continuous [GreenV8.SmoothMellin.phiSmoothC
  GreenV7.A11Seam.eB._proof_1,
  GreenV7.A11Seam.eB._proof_2,
  GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support]
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_2 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_2 []
 DEPS GreenV8.InfMellin.GInf [GreenV8.SmoothMellin.sinhFactor, GreenV8.InfConv.aSeq]
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._simp_1_11 []
+DEPS GreenV8.InfConvReal.diffBox_abs_le._simp_1_4 []
+DEPS GreenV8.BSplineIBP.d3Const [GreenV8.BSplineIBP.d3Const.match_1, GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_8 []
+DEPS GreenV8.InfConvReal.psiSuffix_abs_le_head [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix_nonneg,
+ GreenV8.InfConvReal.boxDensity_le,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.convBox_eq_shift,
+ GreenV8.InfConvReal.psiSuffix_integrable,
+ GreenV8.InfConvReal.psiSuffix_integral_eq_one]
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_7 []
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt._simp_1_1 []
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_5 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv.match_1 []
+DEPS GreenV8.BSplineIBP.bsplineKnot_in_A11 [GreenV7.A11Seam.eA,
+ GreenV8.BSplineIBP.bsplineKnot,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11.match_1_1,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.bsplineKnot_zero,
+ GreenV8.BSplineIBP.bsplineKnot_strictMono,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11._proof_1_3,
+ GreenV8.BSplineIBP.bsplineKnot_four]
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_3 []
+DEPS GreenV8.InfConvReal.psiSuffix_continuous._proof_1_1 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._simp_1_2 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_1 []
+DEPS GreenV8.BSplineIBP.phiD1_eq_zero_of_outside [GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV8.BSplineIBP.bspline3_d1_eq_zero_of_ge]
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq [GreenV7.SmoothProducer.bspline3,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.SmoothMellin.sinhFactor_zero,
+ GreenV7.SmoothProducer.integral_bspline3_eq_one,
+ GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two,
+ GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_1,
+ GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_2,
+ GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_3,
+ GreenV7.SmoothProducer.bspline3_continuous]
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_1 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.kCore_continuous,
+ GreenV7.CenteredRem.primP,
+ GreenV7.CenteredRem.primP_continuous,
+ GreenV7.Curvature.gCore,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.kCore_hasDerivAt_of_not_int,
+ GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_8,
+ GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_9,
+ GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_10,
+ GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_11,
+ GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_12,
+ GreenV7.Curvature.gCore._proof_1,
+ GreenV7.CenteredRem.primP_hasDerivAt,
+ GreenV7.CenteredRem.abs_primP_le_1_48]
+DEPS GreenV8.InfConvReal.boxDensity_integral_eq_one._simp_1_2 []
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded._simp_1_6 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_14 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_16 []
+DEPS GreenV8.BSplineIBP.phiD3Seg.eq_1 [GreenV8.BSplineIBP.phiD3Seg,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.psiD1]
+DEPS GreenV8.InfConvReal.diffBox_abs_le._simp_1_2 []
+DEPS GreenV8.InfConvReal.diffBox_abs_le._simp_1_7 []
 DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_3 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_10 []
 DEPS GreenV8.InfMellin.mellinWInf_differentiable [GreenV8.InfMellin.mellinWInf,
@@ -261,23 +760,133 @@ DEPS GreenV8.InfMellin.mellinWInf_differentiable [GreenV8.InfMellin.mellinWInf,
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_9 []
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_1 []
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_10 []
+DEPS GreenV8.InfConvReal.convBox_eq_add [GreenV8.InfConvReal.convBox, GreenV8.InfConvReal.boxDensity._proof_1]
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_1 []
 DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_4 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_3 []
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos._simp_1_1 []
 DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq [GreenV7.A11Seam.eA,
  GreenV7.A11Seam.eC,
  GreenV7.A11Seam.eA._proof_1,
  GreenV7.A11Seam.eA._proof_2,
  GreenV7.A11Seam.eC._proof_1,
  GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_3 []
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4 [GreenV8.BSplineIBP.Wsm,
+ GreenV8.SmoothMellin.mellinFactorM,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV8.BSplineIBP.Wsm_continuous,
+ GreenV8.BSplineIBP.Wsm_eq_zero_outside_A11,
+ GreenV8.SmoothMellin.phiSmoothC,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiSmoothC_hasDerivAt,
+ GreenV8.SmoothMellin.mellin_y_deriv_eq,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_1,
+ GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_2,
+ GreenV8.BSplineIBP.aStar_pos,
+ GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4.match_1_3,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV8.SmoothMellin.phiSmoothC_continuous,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support,
+ GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_8,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.BSplineIBP.laplace_bspline3_eq,
+ GreenV8.SmoothMellin.deltaM,
+ GreenV7.SmoothProducer.ell,
+ GreenV7.SmoothProducer.delta._proof_1,
+ GreenV8.SmoothMellin.deltaM._proof_1]
 DEPS GreenV8.SmoothMellin.deltaM [GreenV7.SmoothProducer.ell, GreenV8.SmoothMellin.deltaM._proof_1]
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le._simp_1_6 []
 DEPS GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffix.eq_def [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffix.match_1,
+ GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.psiSuffix._f]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_11 []
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_7 []
+DEPS GreenV8.InfConvReal.convBox_eq_shift [GreenV8.InfConvReal.convBox, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.BSplineIBP.analyticCw [GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.wD2Reg._proof_2,
+ GreenV8.BSplineIBP.analyticCw._proof_1,
+ GreenV8.BSplineIBP.aStar]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_12 []
 DEPS GreenV8.SmoothMellin.deltaM._proof_1 []
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW._simp_1_5 []
+DEPS GreenV8.BSplineIBP.bspline3_d2 [GreenV8.BSplineIBP.bspline3_d1._proof_1, GreenV8.BSplineIBP.bspline3_d1._proof_3]
 DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_3 []
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_1 []
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_channel [GreenV8.BSplineIBP.BwC,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV8.BSplineIBP.Wsm [GreenV8.BSplineIBP.phiD1]
+DEPS GreenV8.InfConvReal.gevreyM._proof_1 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_4 []
 DEPS GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_3 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_6 []
 DEPS GreenV8.InfConv.stretched_exp_of_gevrey_p []
+DEPS GreenV8.InfConvReal.psiInf_integral_eq_one [GreenV8.InfConvReal.psiInf,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfMellin.GInf,
+ GreenV8.InfConvReal.laplace_psiInf_eq_GInf,
+ GreenV8.InfMellin.GInf_zero]
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_8 []
+DEPS GreenV8.BSplineIBP.phiD2_hasDerivAt_on_knot_Ioo [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV8.BSplineIBP.phiD3Reg,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV8.BSplineIBP.log_knot_div_two_delta,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1_hasDerivAt,
+ GreenV8.BSplineIBP.psiD3,
+ GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.bspline3_d2_hasDerivAt_of_non_int,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer.match_1_2 [RH.A11.Closure.laplaceC,
+ GreenV8.SmoothLandau.smoothQ]
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt._simp_1_3 []
 DEPS GreenV8.InfMellin.GInf_zero [GreenV8.InfMellin.GInf,
  GreenV8.SmoothMellin.sinhFactor,
  GreenV8.InfConv.aSeq,
@@ -303,46 +912,271 @@ DEPS GreenV8.InfConv.prod_inv_aSeqP [GreenV8.InfConv.aSeqP,
  GreenV8.InfConv.zetaReal,
  GreenV7.SmoothProducer.ell,
  GreenV8.InfConv.aSeq._proof_1]
-DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq [GreenV7.A11Seam.eA,
- GreenV7.A11Seam.eC,
- GreenV7.Curvature.kDeriv,
- GreenV7.CenteredRem.primP,
- GreenV7.A11Seam.eA._proof_1,
- GreenV7.A11Seam.eA._proof_2,
- GreenV7.A11Seam.eC._proof_1,
- GreenV7.A11Seam.eC._proof_2,
- GreenV7.CenteredRem.primP_continuous,
- GreenV7.CenteredRem.abs_primP_le_1_48]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_6 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv._f [GreenV8.InfConvReal.psiSuffixDeriv.match_1,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConv.aSeq]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_6 []
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le._simp_1_5 []
+DEPS GreenV8.BSplineIBP.bspline3_d1_hasDerivAt [GreenV8.BSplineIBP.bspline3_d1, GreenV8.BSplineIBP.bspline3_d2]
+DEPS GreenV8.InfConvReal.convBox_comm._simp_1_1 []
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_7 []
+DEPS GreenV8.InfConvReal.convBox_abs_le._simp_1_6 []
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_4 []
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s._simp_1_4 []
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_10 []
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_6 []
 DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_4 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_14 []
+DEPS GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv.match_1_4 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_11 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_3 []
 DEPS GreenV8.SmoothMellin.sinhFactor_zero [GreenV8.SmoothMellin.sinhFactor]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_13 []
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le [GreenV8.BSplineIBP.wD2Seg,
+ GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.bsplineJump,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.aStar_pos,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.BSplineIBP.bsplineKnot_zero,
+ GreenV8.BSplineIBP.bsplineKnot_strictMono,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_1,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.wD2Reg._proof_2,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.wD2Seg_continuousOn,
+ GreenV8.BSplineIBP.bspline3_d2_continuous,
+ GreenV8.BSplineIBP.bspline3_d1_continuous,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV8.BSplineIBP.bspline3_hasDerivAt,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV8.BSplineIBP.analyticCw._proof_1]
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_4 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_11 []
+DEPS GreenV8.InfConvReal.laplace_convBox._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_continuous._proof_1_1 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_9 []
+DEPS GreenV8.InfConvReal.boxDensity_integral_eq_one [GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConvReal.boxDensity_eq_zero_of_gt,
+ GreenV8.InfConvReal.boxDensity_integral_eq_one._simp_1_1,
+ GreenV8.InfConvReal.boxDensity_integral_eq_one._simp_1_2,
+ GreenV8.InfConvReal.boxDensity_integral_eq_one._simp_1_3,
+ GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_9 []
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW._simp_1_7 []
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_2 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_10 []
 DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_5 []
 DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11.match_1_1 [GreenV7.A11Seam.eA,
  GreenV7.A11Seam.eB,
  GreenV7.SmoothProducer.delta,
  GreenV7.A11Seam.eC]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_10 []
+DEPS GreenV8.InfConvReal.laplace_psiSuffix_eq._simp_1_1 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_13 []
 DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_5 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_3 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_10 []
+DEPS GreenV8.BSplineIBP.phiD3Reg_hasDerivAt_on_knot_Ioo [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.phiD3Reg,
+ GreenV8.BSplineIBP.wD2Reg,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV8.BSplineIBP.psiD3,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d3_on_Ioo,
+ GreenV8.BSplineIBP.log_knot_div_two_delta,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1_hasDerivAt,
+ GreenV8.BSplineIBP.bspline3_d2_hasDerivAt_of_non_int,
+ GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.wD2Reg._proof_2]
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_2 []
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi [GreenV8.BSplineIBP.BwC,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_channel,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum,
+ GreenV8.BSplineIBP.phiD1_hasDerivAt,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11,
+ GreenV8.BSplineIBP.phiD1_integral_zero,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_1,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_3,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_5,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._proof_1_7,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_8,
+ GreenV7.A11Seam.a11_index_in_seam,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._simp_1_10,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._simp_1_11,
+ GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._simp_1_12]
+DEPS GreenV8.BSplineIBP.phiD3Seg_continuousOn [GreenV8.BSplineIBP.phiD3Seg,
+ GreenV8.BSplineIBP.bsplineKnot,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1_continuous,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d2_continuous,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_9 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_17 []
+DEPS GreenV8.InfConvReal.psiSuffix_integrable._simp_1_3 []
 DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_7 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_8 []
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s._simp_1_5 []
+DEPS GreenV8.InfConvReal.convBox_abs_le._simp_1_2 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_2 []
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffix.eq_2 [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConv.aSeq]
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_11 []
 DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_5 []
 DEPS GreenV8.InfConv.gevrey2_deriv_majorant._proof_1_1 []
+DEPS GreenV8.InfConvReal.gevreyM_pos [GreenV8.InfConvReal.gevreyM,
+ GreenV7.SmoothProducer.ell,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV8.InfConvReal.boxDensity._proof_1,
+ GreenV8.InfConvReal.gevreyM._proof_1]
+DEPS GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv.match_1_2 []
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW._simp_1_3 []
 DEPS GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero [GreenV8.SmoothMellin.sinhFactor]
+DEPS GreenV8.BSplineIBP.bspline3_d1 [GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.BSplineIBP.phiD2_eq_zero_outside_A11 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV8.BSplineIBP.phiD2_eq_zero_outside_A11.match_1_1,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV8.BSplineIBP.phiD2_eq_zero_of_outside,
+ GreenV8.BSplineIBP.aStar]
 DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_4 []
 DEPS GreenV8.SmoothMellin.sinhFactor.eq_1 [GreenV8.SmoothMellin.sinhFactor]
+DEPS GreenV8.InfConvReal.boxDensity_eq_zero_of_gt [GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos._simp_1_7 []
+DEPS GreenV8.BSplineIBP.d3Const.eq_4 [GreenV8.BSplineIBP.d3Const]
 DEPS GreenV8.LogClosure.combinedWeightQ_eq_zero_of_gt [GreenV8.LogClosure.combinedWeightQ]
+DEPS GreenV8.InfConvReal.psiSuffix_integrable [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.psiSuffix_integrable._simp_1_2,
+ GreenV8.InfConvReal.psiSuffix_integrable._simp_1_3,
+ GreenV8.InfConvReal.psiSuffix_integrable._simp_1_4,
+ GreenV8.InfConvReal.psiSuffix_support]
 DEPS GreenV8.InfConv.aSeq_tsum_eq [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq_hasSum]
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_5 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._simp_1_6 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_7 []
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_7 []
+DEPS GreenV8.InfConvReal.laplace_convBox._simp_1_3 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_step_abs_le._proof_1_1 []
+DEPS GreenV8.BSplineIBP.bspline3_d1._proof_2 []
+DEPS GreenV8.BSplineIBP.phiD3Reg [GreenV8.BSplineIBP.psiD3,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.psiD1]
+DEPS GreenV8.InfConvReal.psiSuffix.eq_1 [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConv.aSeq]
 DEPS GreenV8.LogClosure.channel_stretched_exp_bound [GreenV8.LogClosure.summable_exp_neg_sqrt,
  GreenV8.LogClosure.sqrt_mul_ge_avg]
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s._simp_1_7 []
 DEPS GreenV8.SmallDiv.small_divisor_closure_5_6 [GreenV8.SmallDiv.sum_small_divisors_sq_le]
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_7 []
 DEPS GreenV8.InfConv.aSeq [GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1]
+DEPS GreenV8.BSplineIBP.log_knot_div_two_delta [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1]
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._proof_1_1 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_24 [GreenV7.A11Seam.eC, GreenV7.A11Seam.eA]
 DEPS GreenV8.SmoothMellin.phiSmoothC [GreenV7.SmoothProducer.psiDelta, GreenV7.SmoothProducer.delta, GreenV7.A11Seam.eB]
+DEPS GreenV8.InfConvReal.diffBox_abs_le [GreenV8.InfConvReal.diffBox, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW._simp_1_8 []
+DEPS GreenV8.InfConvReal.convBox_even [GreenV8.InfConvReal.convBox, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.laplace_psiSuffix_eq._simp_1_3 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_3 []
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt [GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1_hasDerivAt,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.aStar_pos,
+ GreenV8.BSplineIBP.phiD2_eq_zero_of_outside,
+ GreenV8.BSplineIBP.phiD1_eq_zero_of_outside]
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_9 []
+DEPS GreenV8.InfConvReal.psiSuffix_support._proof_1_1 []
 DEPS GreenV8.InfConv.aSeq_summable [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq_hasSum]
 DEPS GreenV8.InfMellin.GInf_ne_zero [GreenV8.InfMellin.GInf,
  GreenV8.SmoothMellin.sinhFactor,
@@ -352,16 +1186,63 @@ DEPS GreenV8.InfMellin.GInf_ne_zero [GreenV8.InfMellin.GInf,
  GreenV8.InfConv.aSeq_summable,
  GreenV8.InfConv.aSeq_sq_summable,
  GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero]
+DEPS GreenV8.InfConvReal.psiInf_contDiff_top [GreenV8.InfConvReal.psiInf,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiInfDeriv_continuous,
+ GreenV8.InfConvReal.psiInfDeriv_hasDerivAt]
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_4 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_10 []
 DEPS GreenV8.InfMellin.GInf_differentiable [GreenV8.InfMellin.GInf,
  GreenV8.SmoothMellin.sinhFactor,
  GreenV8.InfConv.aSeq]
+DEPS GreenV8.InfConvReal.psiSuffix._sunfold [GreenV8.InfConvReal.psiSuffix.match_1,
+ GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.psiSuffix]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv._sunfold [GreenV8.InfConvReal.psiSuffixDeriv.match_1,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffixDeriv]
+DEPS GreenV8.BSplineIBP.bsplineJump.eq_1 [GreenV8.BSplineIBP.bsplineJump,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bsplineKnot]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox._proof_1_2 []
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_8 []
+DEPS GreenV8.InfConvReal.psiSuffix_support [GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.boxDensity_eq_zero_of_gt,
+ GreenV8.InfConvReal.psiSuffix_support._proof_1_1,
+ GreenV8.InfConvReal.convBox_support,
+ GreenV8.InfConv.aSeq_pos]
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars [GreenV8.SmoothMellin.mellin_term_change_of_vars._proof_1_1,
  GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_2,
  GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_3,
  GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_4]
+DEPS GreenV8.InfConvReal.convBox_comm [GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.boxDensity._proof_1,
+ GreenV8.InfConvReal.convBox_comm._simp_1_1]
+DEPS GreenV8.InfConvReal.psiInf_nonneg [GreenV8.InfConvReal.psiInf,
+ GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffix_nonneg]
+DEPS GreenV8.InfConvReal.psiInfDeriv.eq_1 [GreenV8.InfConvReal.psiInfDeriv, GreenV8.InfConvReal.psiSuffixDeriv]
+DEPS GreenV8.InfConvReal.convBox_abs_le._simp_1_1 []
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW._simp_1_6 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_12 []
+DEPS GreenV8.InfConvReal.diffBox_abs_le._simp_1_3 []
 DEPS GreenV8.LogClosure.summable_exp_neg_sqrt []
 DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv.eq_1 [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffixDeriv.match_1,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffixDeriv.eq_def]
 DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support [GreenV7.A11Seam.eB,
  GreenV7.SmoothProducer.delta,
  GreenV8.SmoothMellin.phiSmoothC,
@@ -371,21 +1252,129 @@ DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support [GreenV7.A11Seam.eB
  GreenV7.A11Seam.eB._proof_1,
  GreenV7.A11Seam.eB._proof_2,
  GreenV8.SmoothMellin.phiSmoothC_eq_zero_of_le_zero]
+DEPS GreenV8.BSplineIBP.psiD2 [GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta]
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_2 []
+DEPS GreenV8.BSplineIBP.phiD3Seg_eq_phiD3Reg_on_Ioo [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.phiD3Seg,
+ GreenV8.BSplineIBP.phiD3Reg,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.psiD3,
+ GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.bspline3_d3_on_Ioo,
+ GreenV8.BSplineIBP.log_knot_div_two_delta]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_5 []
+DEPS GreenV8.InfConvReal.diffBox_abs_le._simp_1_1 []
+DEPS GreenV8.BSplineIBP.bsplineKnot_four [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1]
+DEPS GreenV8.BSplineIBP.analyticCw._proof_1 []
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt._simp_1_2 []
 DEPS GreenV8.LogClosure.combinedWeightQ []
+DEPS GreenV8.InfConvReal.psiSuffix_support_ell [GreenV7.SmoothProducer.ell,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffix_support,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConv.aSeq_partial_sum,
+ GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le._simp_1_1 []
 DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_6 []
+DEPS GreenV8.InfConvReal.psiInfDeriv_hasDerivAt [GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly,
+ GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt]
+DEPS GreenV8.InfConvReal.convBox_diffBox_comm_of_cont [GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded._simp_1_2 []
+DEPS GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv._proof_1_1 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline [GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.wD2Seg,
+ GreenV7.CenteredRem.primP,
+ GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.bsplineJump,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV8.BSplineIBP.phiD2_eq_zero_of_outside,
+ GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bsplineKnot_zero,
+ GreenV8.BSplineIBP.bsplineKnot_four,
+ GreenV8.BSplineIBP.bsplineKnot_strictMono,
+ GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_8,
+ GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_9,
+ GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_10,
+ GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_11,
+ GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_12,
+ GreenV7.Curvature.kCore,
+ GreenV8.BSplineIBP.phiD3Seg,
+ GreenV7.Curvature.gCore,
+ GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_13,
+ GreenV8.BSplineIBP.phiD3Seg_continuousOn,
+ GreenV7.Curvature.gCore._proof_1,
+ GreenV7.Curvature.kCore_continuous,
+ GreenV8.BSplineIBP.phiD3Reg,
+ GreenV8.BSplineIBP.phiD3Seg_eq_phiD3Reg_on_Ioo,
+ GreenV8.BSplineIBP.phiD2_hasDerivAt_on_knot_Ioo]
+DEPS GreenV8.BSplineIBP.d3Const.eq_3 [GreenV8.BSplineIBP.d3Const, GreenV8.BSplineIBP.bspline3_d1._proof_3]
 DEPS GreenV8.InfMellin.mellinWInf_zero [GreenV8.InfMellin.mellinWInf, GreenV7.A11Seam.eB, GreenV8.InfMellin.GInf]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_7 []
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh [GreenV8.SmoothMellin.sinhFactor,
  GreenV8.SmoothMellin.sinhFactor_zero]
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le [GreenV8.SmoothMellin.sinhFactor,
  GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_8,
  GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_9,
  GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_10]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_8 []
 DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_7 []
 DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_1 []
 DEPS GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_generalized_product []
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_5 []
+DEPS GreenV8.InfConvReal.boxDensity_le [GreenV8.InfConvReal.boxDensity, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.psiSuffix_nonneg [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.boxDensity_nonneg,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.convBox_nonneg]
+DEPS GreenV8.InfConvReal.boxDensity [GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.convBox_abs_le._simp_1_4 []
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV8.InfConvReal.psiSuffix [GreenV8.InfConvReal.psiSuffix._f]
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos._simp_1_4 []
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_11 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_5 []
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_4 []
 DEPS GreenV8.InfConv.aSeq_le_div_sq._proof_1_1 []
 DEPS GreenV8.InfConv.phiInf_support_endpoints [GreenV7.A11Seam.eB,
  GreenV7.SmoothProducer.ell,
@@ -399,7 +1388,16 @@ DEPS GreenV8.InfConv.phiInf_support_endpoints [GreenV7.A11Seam.eB,
  GreenV7.A11Seam.eA._proof_2,
  GreenV7.A11Seam.eC._proof_1,
  GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV8.InfConvReal.diffBox_abs_le._simp_1_5 []
 DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower.match_1_1 []
+DEPS GreenV8.BSplineIBP.wD2Seg [GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.wD2Reg._proof_2,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.psiD1]
 DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11 [GreenV7.A11Seam.eA,
  GreenV7.A11Seam.eC,
  GreenV8.SmoothMellin.phiSmoothC,
@@ -408,6 +1406,7 @@ DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11 [GreenV7.A11Seam.eA,
  GreenV7.SmoothProducer.delta,
  GreenV7.SmoothProducer.support_strictly_inside_A11,
  GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_7 []
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_4 []
 DEPS GreenV8.InfConv.aSeq_le_div_sq [GreenV8.InfConv.aSeq,
  GreenV7.SmoothProducer.ell,
@@ -416,11 +1415,62 @@ DEPS GreenV8.InfConv.aSeq_le_div_sq [GreenV8.InfConv.aSeq,
  GreenV7.SmoothProducer.ell_pos]
 DEPS GreenV8.InfMellin.summable_norm_sinhFactor_sub_one [GreenV8.SmoothMellin.sinhFactor,
  GreenV8.InfMellin.norm_sinhFactor_aSeq_sub_one_le]
+DEPS GreenV8.BSplineIBP.phiD2 [GreenV8.BSplineIBP.psiD2, GreenV7.A11Seam.eB, GreenV8.BSplineIBP.psiD1]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox._proof_1_3 []
 DEPS GreenV8.LogClosure.remaining_j_range_log [GreenV8.LogClosure.remaining_j_range_log._proof_1_1]
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded._simp_1_3 []
+DEPS GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv.eq_def [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv.match_1,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffixDeriv._f]
+DEPS GreenV8.InfConvReal.psiSuffix_integral_eq_one.match_1_1 [GreenV8.InfConvReal.psiSuffix, GreenV8.InfConv.aSeq]
+DEPS GreenV8.BSplineIBP.bspline3_piecewise_eq [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffixDeriv.eq_1,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_5,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConvReal.psiSuffixDeriv.match_1,
+ GreenV8.InfConvReal.psiSuffixDeriv.eq_def,
+ GreenV8.InfConvReal.diffBox_abs_le,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_6,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_7,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_8]
 DEPS GreenV8.InfConv.aSeq_pos [GreenV8.InfConv.aSeq,
  GreenV7.SmoothProducer.ell,
  GreenV8.InfConv.aSeq._proof_1,
  GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_11 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_5 []
+DEPS GreenV8.BSplineIBP.bsplineKnot_in_A11.match_1_1 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eC]
+DEPS GreenV8.BSplineIBP.phiD1_continuous [GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1_continuous,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.aStar_pos,
+ GreenV8.BSplineIBP.phiD1_eq_zero_of_outside]
+DEPS GreenV8.BSplineIBP.psiD3 [GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta]
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity [GreenV8.SmoothMellin.prodTW,
  GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_1,
  GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_2,
@@ -432,14 +1482,78 @@ DEPS GreenV8.SmoothMellin.mellin_TW_product_identity [GreenV8.SmoothMellin.prodT
  GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_8,
  GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_9,
  GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_10]
+DEPS GreenV8.SmoothLandau.mellinWOf_differentiable [GreenV8.SmoothLandau.mellinWOf,
+ GreenV8.SmoothLandau.mellinWOf._proof_1]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_8 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_15 []
+DEPS GreenV8.BSplineIBP.bspline3_d3_on_Ioo [GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3,
+ GreenV8.BSplineIBP.d3Const.match_1]
+DEPS GreenV8.InfConvReal.convBox_hasDerivAt_of_continuous [GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConvReal.convBox_eq_shift,
+ GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded._simp_1_7 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_26 [GreenV7.A11Seam.eC, GreenV7.A11Seam.eA]
 DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_7 []
+DEPS GreenV8.InfConvReal.laplace_psiSuffix_eq._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiInf_support [GreenV7.SmoothProducer.ell,
+ GreenV8.InfConvReal.psiInf,
+ GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffix_support_ell,
+ GreenV8.InfConvReal.psiInfDeriv_continuous,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV8.InfConvReal.psiInf_even]
+DEPS GreenV8.InfConvReal.laplace_psiInf_eq_GInf._simp_1_4 []
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt._simp_1_1 []
 DEPS GreenV8.LogClosure.sqrt_mul_ge_avg []
 DEPS GreenV8.LogClosure.log_cutoff_beats_power_cutoff []
 DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_5 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_3 []
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt._simp_1_4 []
+DEPS GreenV8.InfConvReal.psiSuffix.match_1 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay [GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.bsplineKnot_strictMono,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_1,
+ GreenV8.BSplineIBP.phiD1_eq_zero_of_outside,
+ GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_2,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_3,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_4,
+ GreenV8.BSplineIBP.bsplineKnot_zero,
+ GreenV8.BSplineIBP.bsplineKnot_four,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV8.BSplineIBP.phiD2_eq_zero_of_outside,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV8.BSplineIBP.phiD1_hasDerivAt,
+ GreenV8.BSplineIBP.phiD3Seg,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_5,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_6,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_7,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_8,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_9,
+ GreenV8.BSplineIBP.phiD3Seg_continuousOn,
+ GreenV8.BSplineIBP.phiD3Reg,
+ GreenV8.BSplineIBP.phiD3Seg_eq_phiD3Reg_on_Ioo,
+ GreenV8.BSplineIBP.phiD2_hasDerivAt_on_knot_Ioo,
+ GreenV8.BSplineIBP.wD2Seg,
+ GreenV8.BSplineIBP.wD2Seg_continuousOn,
+ GreenV8.BSplineIBP.wD2Reg,
+ GreenV8.BSplineIBP.wD2Seg_eq_wD2Reg_on_Ioo,
+ GreenV8.BSplineIBP.phiD3Reg_hasDerivAt_on_knot_Ioo,
+ GreenV8.BSplineIBP.bsplineJump,
+ GreenV8.BSplineIBP.tv_wSmoothC_d1_le]
+DEPS GreenV8.BSplineIBP.bsplineKnot_in_A11._proof_1_3 []
 DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_5 []
 DEPS GreenV8.InfMellin.GInfP_ne_zero [GreenV8.InfMellin.GInfP,
  GreenV8.InfConv.aSeqP,
@@ -452,30 +1566,288 @@ DEPS GreenV8.InfMellin.GInfP_ne_zero [GreenV8.InfMellin.GInfP,
  GreenV8.InfConv.aSeqP_pos,
  GreenV8.InfConv.aSeqP_sq_summable,
  GreenV8.SmoothMellin.sinhFactor_ne_zero_of_re_ne_zero]
+DEPS GreenV8.InfConvReal.psiSuffix_succ_eq_convBox._proof_1_1 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_10 []
+DEPS GreenV8.BSplineIBP.phiD1_integral_zero [GreenV8.BSplineIBP.phiD1,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.SmoothMellin.phiSmoothC,
+ GreenV8.BSplineIBP.phiSmoothC_hasDerivAt,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_A11]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_1 []
+DEPS GreenV8.BSplineIBP.phiD2_continuous [GreenV8.BSplineIBP.phiD2,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1_continuous,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d2_continuous,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.aStar_pos,
+ GreenV8.BSplineIBP.phiD2_eq_zero_of_outside]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv.eq_3 [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConv.aSeq]
 DEPS GreenV8.SmoothMellin.mellinFactorM_zero [GreenV8.SmoothMellin.mellinFactorM,
  GreenV7.A11Seam.eB,
  GreenV8.SmoothMellin.sinhFactor,
  GreenV8.SmoothMellin.deltaM]
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_7 []
+DEPS GreenV8.InfConvReal.convBox_abs_le [GreenV8.InfConvReal.convBox, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._proof_1_7 []
+DEPS GreenV8.InfConvReal.laplace_convBox [GreenV8.InfConvReal.convBox,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConvReal.laplace_convBox._simp_1_2,
+ GreenV8.InfConvReal.laplace_convBox._simp_1_3,
+ GreenV8.InfConvReal.laplace_convBox._simp_1_4,
+ GreenV8.InfConvReal.convBox_support,
+ GreenV8.InfConvReal.boxDensity._proof_1,
+ GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh]
+DEPS GreenV8.InfConvReal.psiSuffix_integrable._simp_1_4 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_4 []
+DEPS GreenV8.SmoothLandau.riemannHypothesis_of_bspline_producer [GreenV8.BSplineIBP.BwC,
+ GreenV8.SmoothLandau.riemannHypothesis_of_smooth_producer,
+ GreenV8.BSplineIBP.Wsm,
+ GreenV8.BSplineIBP.Wsm_continuous,
+ GreenV8.BSplineIBP.Wsm_eq_zero_outside_1_2,
+ GreenV8.SmoothLandau.mellinWOf,
+ GreenV8.SmoothLandau.mellinWOf._proof_1,
+ GreenV8.SmoothMellin.mellinFactorM,
+ GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4,
+ GreenV8.SmoothMellin.mellinFactorM_ne_zero,
+ GreenV8.SmoothLandau.riemannHypothesis_of_bspline_producer._proof_1_1,
+ GreenV8.SmoothMellin.prodTW,
+ GreenV8.BSplineIBP.BwC_div_X_eq_prodTW]
+DEPS GreenV8.BSplineIBP.abs_channel_integral_bspline_le_sq [GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV8.BSplineIBP.wD2Seg,
+ GreenV7.CenteredRem.primP,
+ GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.bsplineJump,
+ GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline,
+ GreenV8.BSplineIBP.bsplineKnot_strictMono,
+ GreenV8.BSplineIBP.abs_channel_integral_bspline_le_sq._simp_1_1,
+ GreenV8.BSplineIBP.wD2Seg_continuousOn,
+ GreenV7.CenteredRem.primP_continuous,
+ GreenV7.CenteredRem.abs_primP_le_1_48,
+ GreenV8.BSplineIBP.tv_wSmoothC_d1_le]
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_4 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_12 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffix_succ_eq_convBox,
+ GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox._proof_1_1,
+ GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox._proof_1_2,
+ GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox._proof_1_3,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConvReal.convBox_diffBox_comm_of_cont,
+ GreenV8.InfConvReal.psiSuffixDeriv_continuous]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_6 []
 DEPS GreenV8.InfConv.harmonic_not_summable []
+DEPS GreenV8.InfConvReal.psiSuffix_measurable_and_bound [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.boxDensity_measurable,
+ GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConvReal.boxDensity_nonneg,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.boxDensity_le,
+ GreenV8.InfConvReal.convBox_continuous_of_bounded,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound._proof_1_1,
+ GreenV8.InfConvReal.convBox_abs_le]
 DEPS GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta._proof_1_1 []
+DEPS GreenV8.BSplineIBP.wD2Reg._proof_1 []
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_6 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_13 []
+DEPS GreenV8.SmoothLandau.smoothQ [RH.A11.Zeta.zetaJ, GreenV8.SmoothLandau.mellinWOf]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_continuous._proof_1_4 []
 DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_7 []
+DEPS GreenV8.InfConvReal.boxDensity_even [GreenV8.InfConvReal.boxDensity, GreenV8.InfConvReal.boxDensity._proof_1]
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_10 []
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_2 []
+DEPS GreenV8.BSplineIBP.phiD3Seg [GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.psiD1]
 DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_6 []
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_10 []
+DEPS GreenV8.BSplineIBP.bspline3_d1_continuous [GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.BSplineIBP.wD2Seg_continuousOn [GreenV8.BSplineIBP.wD2Seg,
+ GreenV8.BSplineIBP.bsplineKnot,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1_continuous,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d2_continuous,
+ GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.wD2Reg._proof_2]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_1 []
 DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_2 []
+DEPS GreenV8.BSplineIBP.mellin_BwC_product_identity [GreenV8.BSplineIBP.BwC,
+ GreenV8.SmoothMellin.mellinFactorM,
+ GreenV8.SmoothMellin.prodTW,
+ GreenV8.BSplineIBP.Wsm,
+ GreenV8.BSplineIBP.BwC_div_X_eq_prodTW,
+ GreenV8.SmoothMellin.mellin_TW_product_identity,
+ GreenV8.BSplineIBP.Wsm_continuous,
+ GreenV8.BSplineIBP.Wsm_eq_zero_outside_1_2,
+ GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4]
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s._simp_1_6 []
+DEPS GreenV8.InfConvReal.convBox [GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_8 []
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos._simp_1_3 []
+DEPS GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11.match_1_1 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eC]
+DEPS GreenV8.InfConvReal.laplace_psiSuffix_eq [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConvReal.laplace_psiSuffix_eq._simp_1_1,
+ GreenV8.InfConvReal.laplace_psiSuffix_eq._simp_1_2,
+ GreenV8.InfConvReal.laplace_psiSuffix_eq._simp_1_3,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.boxDensity_eq_zero_of_gt,
+ GreenV8.InfConvReal.boxDensity._proof_1,
+ GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.psiSuffix.eq_2,
+ GreenV8.InfConvReal.laplace_convBox,
+ GreenV8.InfConvReal.psiSuffix_support,
+ GreenV8.InfConvReal.laplace_psiSuffix_eq._proof_1_7]
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le [GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum,
+ GreenV8.BSplineIBP.phiD1_hasDerivAt,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV8.BSplineIBP.phiD1_integral_zero,
+ GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_1,
+ GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_2,
+ GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_3,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_11,
+ GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_12,
+ GreenV8.BSplineIBP.bspline_fourier_cubic_decay,
+ GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_13,
+ GreenV8.BSplineIBP.analyticCw_pos]
+DEPS GreenV8.InfConvReal.psiInfDeriv_eq_iteratedDeriv [GreenV8.InfConvReal.psiInf,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiInfDeriv_hasDerivAt]
 DEPS GreenV8.LargeDivNoGo.producer_T_lower_of_large_divisor_rest []
+DEPS GreenV8.SmoothLandau.smoothQ_differentiableAt [RH.A11.Zeta.zetaJ,
+ GreenV8.SmoothLandau.smoothQ,
+ GreenV8.SmoothLandau.mellinWOf,
+ RH.A11.Zeta.zetaJ_differentiable,
+ GreenV8.SmoothLandau.mellinWOf_differentiable]
 DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_7 []
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_6 []
+DEPS GreenV8.InfConvReal.diffBox [GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.SmoothLandau.prodTW_laplace_integrableOn [GreenV8.SmoothMellin.prodTW,
+ GreenV8.SmoothLandau.prodTW_abs_le,
+ GreenV8.SmoothLandau.prodTW_exp_aestronglyMeasurable]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_3 []
+DEPS GreenV8.BSplineIBP.psiD1 [GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta]
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_13 []
+DEPS GreenV8.BSplineIBP.aStar [GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV7.SmoothProducer.delta]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_8 []
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_2 []
+DEPS GreenV8.SmoothLandau.mellinWOf [GreenV8.SmoothLandau.mellinWOf._proof_1]
+DEPS GreenV8.InfConvReal.psiInf [GreenV8.InfConvReal.psiInfDeriv]
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos._simp_1_6 []
 DEPS GreenV8.SmoothMellin.phiSmoothC_eq_phiSmooth_of_pos [GreenV8.SmoothMellin.phiSmoothC,
  GreenV7.SmoothProducer.phiSmooth,
  GreenV7.SmoothProducer.psiDelta,
  GreenV7.SmoothProducer.delta,
  GreenV7.A11Seam.eB]
+DEPS GreenV8.InfConvReal.convBox_hasDerivAt_of_hasDerivAt [GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_1,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConvReal.convBox_hasDerivAt_of_continuous,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.psiSuffix_continuous,
+ GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_2,
+ GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_3,
+ GreenV8.InfConvReal.diffBox_hasDerivAt,
+ GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_4]
+DEPS GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11.match_1_1,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV8.BSplineIBP.phiD1_eq_zero_of_outside,
+ GreenV8.BSplineIBP.aStar]
+DEPS GreenV8.SmoothLandau.riemannHypothesis_of_bspline_producer._proof_1_1 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_13 []
 DEPS GreenV8.SmoothMellin.sinhFactor []
 DEPS GreenV8.SmoothMellin.landau_product_eq [GreenV8.SmoothMellin.prodTW,
  GreenV8.SmoothMellin.mellin_TW_product_identity]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_4 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_6 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_8 []
+DEPS GreenV8.InfConvReal.diffBox_abs_le._simp_1_6 []
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt._simp_1_5 []
+DEPS GreenV8.BSplineIBP.bspline3_d2.eq_1 [GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW._simp_1_4 []
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4.match_1_3 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eC]
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt._simp_1_4 []
 DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_6 []
 DEPS GreenV8.InfConv.gevrey2_deriv_majorant [GreenV8.InfConv.aSeq,
  GreenV7.SmoothProducer.ell,
@@ -487,19 +1859,83 @@ DEPS GreenV8.InfConv.zetaReal_pos [GreenV8.InfConv.zetaReal, GreenV8.InfConv.zet
 DEPS GreenV8.InfConv.stretched_exp_of_gevrey2 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_7 []
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._proof_1_8 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_5 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_aSeq_sub_one_le [GreenV8.SmoothMellin.sinhFactor,
  GreenV8.InfMellin.norm_sinhFactor_sub_one_le]
+DEPS GreenV8.BSplineIBP.wD2Reg [GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.psiD3,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.wD2Reg._proof_2,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.psiD1]
 DEPS GreenV8.SmoothMellin.phiSmoothC_eq_zero_of_le_zero [GreenV8.SmoothMellin.phiSmoothC,
  GreenV7.SmoothProducer.psiDelta,
  GreenV7.SmoothProducer.delta,
  GreenV7.A11Seam.eB]
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_8 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._simp_1_3 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_continuous [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_continuous._proof_1_1,
+ GreenV8.InfConvReal.psiSuffix_continuous,
+ GreenV8.InfConvReal.psiSuffixDeriv_continuous._proof_1_2,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffixDeriv.eq_def,
+ GreenV8.InfConvReal.psiSuffixDeriv_continuous._proof_1_4,
+ GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le_gevreyM [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.gevreyM,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp,
+ GreenV8.InfConv.gevrey2_deriv_majorant]
+DEPS GreenV8.SmoothLandau.prodTW_exp_aestronglyMeasurable [GreenV8.SmoothMellin.prodTW]
+DEPS GreenV8.InfConvReal.psiSuffix_integrable._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_2 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_25 [GreenV7.A11Seam.eA, GreenV7.A11Seam.eC]
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_6 []
 DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_2 []
+DEPS GreenV8.InfConvReal.laplace_psiInf_eq_GInf._simp_1_2 []
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s._simp_1_1 []
+DEPS GreenV8.InfConvReal.psiSuffix_measurable_and_bound._proof_1_1 []
 DEPS GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_inf_product [GreenV8.InfMellin.mellinWInf,
  GreenV8.LargeDivNoGo.riemannZeta_ne_zero_of_generalized_product,
  GreenV8.InfMellin.mellinWInf_ne_zero]
+DEPS GreenV8.InfConvReal.convBox_abs_le._simp_1_7 []
+DEPS GreenV8.BSplineIBP.bspline3_d1.eq_1 [GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.InfConvReal.boxDensity_nonneg [GreenV8.InfConvReal.boxDensity, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.boxDensity_measurable [GreenV8.InfConvReal.boxDensity, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._proof_1_6 []
+DEPS GreenV8.BSplineIBP.BwC_div_X_eq_prodTW._simp_1_2 []
+DEPS GreenV8.InfConvReal.psiSuffix_integral_eq_one [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.boxDensity_integral_eq_one,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.psiSuffix_integral_eq_one.match_1_1,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.psiSuffix.eq_2,
+ GreenV8.InfConvReal.convBox_integral_eq,
+ GreenV8.InfConvReal.psiSuffix_support]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox._proof_1_1 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_bspline_le_sq._simp_1_1 []
+DEPS GreenV8.BSplineIBP.d3Const.eq_2 [GreenV8.BSplineIBP.d3Const, GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_5 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_4 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_step_abs_le [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.gevreyM,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.psiSuffixDeriv_succ_eq_convBox,
+ GreenV8.InfConvReal.psiSuffixDeriv_step_abs_le._proof_1_1,
+ GreenV8.InfConvReal.convBox_sub_self_abs_le,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt,
+ GreenV8.InfConvReal.psiSuffixDeriv_continuous,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_gevreyM]
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le._simp_1_3 []
 DEPS GreenV8.LargeDivNoGo.ratio_lt_three_halves []
 DEPS GreenV8.InfConv.aSeqP_pos [GreenV8.InfConv.aSeqP,
  GreenV7.SmoothProducer.ell,
@@ -507,17 +1943,58 @@ DEPS GreenV8.InfConv.aSeqP_pos [GreenV8.InfConv.aSeqP,
  GreenV8.InfConv.zetaReal,
  GreenV7.SmoothProducer.ell_pos,
  GreenV8.InfConv.zetaReal_pos]
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_1 []
+DEPS GreenV8.InfConvReal.psiSuffix._f [GreenV8.InfConvReal.psiSuffix.match_1,
+ GreenV8.InfConvReal.boxDensity,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.convBox]
 DEPS GreenV8.SmoothMellin.mellinFactorM.eq_1 [GreenV8.SmoothMellin.mellinFactorM,
  GreenV7.A11Seam.eB,
  GreenV8.SmoothMellin.sinhFactor,
  GreenV8.SmoothMellin.deltaM]
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_5 [GreenV7.A11Seam.eA]
 DEPS GreenV8.SmoothMellin.prodTW []
 DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_4 []
 DEPS GreenV8.SmallDiv.small_divisor_closure_general_m [GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_1,
  GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_2,
  GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_3]
+DEPS GreenV8.InfConvReal.psiSuffix_even [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.boxDensity_even,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.convBox_even]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_12 []
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos._simp_1_5 []
+DEPS GreenV8.BSplineIBP.bspline3_d3 [GreenV8.BSplineIBP.bspline3_d1._proof_1, GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_6 []
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._simp_1_10 []
+DEPS GreenV8.BSplineIBP.Wsm_eq_zero_outside_A11 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.Wsm,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_5 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffixDeriv.eq_1,
+ GreenV8.InfConvReal.psiSuffix_abs_le_head,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_5,
+ GreenV8.InfConvReal.diffBox,
+ GreenV8.InfConvReal.psiSuffixDeriv.match_1,
+ GreenV8.InfConvReal.psiSuffixDeriv.eq_def,
+ GreenV8.InfConvReal.diffBox_abs_le,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_6,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_7,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_sharp._proof_1_8]
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt._simp_1_3 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv [GreenV8.InfConvReal.psiSuffixDeriv._f]
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_3 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_8 []
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_5 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_5 []
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le [GreenV8.InfConvReal.convBox, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.InfConvReal.convBox_abs_le._simp_1_3 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum [GreenV7.A11Seam.eA,
  GreenV7.A11Seam.eC,
  GreenV7.Curvature.kDeriv,
@@ -549,7 +2026,29 @@ DEPS GreenV8.InfConv.aSeqP_tsum_eq [GreenV8.InfConv.aSeqP,
  GreenV8.InfConv.zetaReal,
  GreenV8.InfConv.zetaReal_pos]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_7 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly [GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.gevreyM,
+ GreenV8.InfConvReal.psiSuffixDeriv_step_abs_le,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_1,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_2,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_3,
+ GreenV8.InfConv.aSeq_summable,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_4,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_5,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_6,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_7,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_8,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_9,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.gevreyM_pos,
+ GreenV8.InfConvReal.psiInfDeriv.eq_1]
+DEPS GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv._proof_1_7 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_12 []
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded._simp_1_1 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_1 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_4 []
 DEPS GreenV8.InfMellin.mellinWInf_ne_zero [GreenV8.InfMellin.mellinWInf,
  GreenV7.A11Seam.eB,
  GreenV7.A11Seam.eB._proof_1,
@@ -557,34 +2056,170 @@ DEPS GreenV8.InfMellin.mellinWInf_ne_zero [GreenV8.InfMellin.mellinWInf,
  GreenV8.InfMellin.GInf,
  GreenV8.InfMellin.GInf_ne_zero]
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_3 []
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded [GreenV8.InfConvReal.convBox,
+ GreenV8.InfConvReal.convBox_eq_shift]
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_8 []
+DEPS GreenV8.BSplineIBP.phiD2_eq_zero_outside_A11.match_1_1 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eC]
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt._simp_1_2 []
+DEPS GreenV8.InfConvReal.convBox_abs_le._simp_1_5 []
+DEPS GreenV8.InfConvReal.laplace_convBox._simp_1_4 []
 DEPS GreenV8.InfMellin.mellinWInf [GreenV7.A11Seam.eB, GreenV8.InfMellin.GInf]
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_1 []
 DEPS GreenV8.InfConv.aSeq_sq_summable [GreenV8.InfConv.aSeq,
  GreenV7.SmoothProducer.ell,
  GreenV8.InfConv.aSeq_le_div_sq,
  GreenV8.InfConv.aSeq_pos]
+DEPS GreenV8.BSplineIBP.d3Const.eq_1 [GreenV8.BSplineIBP.d3Const]
 DEPS GreenV8.InfConv.zetaReal []
+DEPS GreenV8.InfConvReal.laplace_psiInf_eq_GInf._simp_1_3 []
+DEPS GreenV8.InfConvReal.psiInf_even [GreenV8.InfConvReal.psiInf,
+ GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffix_even,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_6 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le [GreenV8.SmoothMellin.prodTW,
+ GreenV8.SmoothLandau.prodTW_abs_le._simp_1_1,
+ GreenV8.SmoothLandau.prodTW_abs_le._simp_1_2,
+ GreenV8.SmoothLandau.prodTW_abs_le._simp_1_3,
+ GreenV8.SmoothLandau.prodTW_abs_le._simp_1_4,
+ GreenV8.SmoothLandau.prodTW_abs_le._simp_1_5,
+ GreenV8.SmoothLandau.prodTW_abs_le._proof_1_6]
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_9 []
+DEPS GreenV8.InfConvReal.psiSuffix_succ_eq_convBox [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.convBox,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConv.aSeq_pos,
+ GreenV8.InfConvReal.psiSuffix_succ_eq_convBox._proof_1_1,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound,
+ GreenV8.InfConvReal.convBox_comm]
 DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_2 []
+DEPS GreenV8.BSplineIBP.BwC [GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC]
+DEPS GreenV8.InfConvReal.psiInf_gevrey2_bound [GreenV8.InfConvReal.psiInf,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiInfDeriv_eq_iteratedDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_gevreyM]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_2 []
 DEPS GreenV8.SmallDiv.sum_small_divisors_sq_le []
 DEPS GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_3 []
 DEPS GreenV8.SmoothMellin.mellin_TW_product_identity._simp_1_3 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_15 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_4 []
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_2 []
 DEPS GreenV8.SmoothMellin.laplace_uniform_box_eq_sinh._simp_1_5 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_12 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_2 []
+DEPS GreenV8.BSplineIBP.bspline3_d1_eq_zero_of_ge [GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.SmoothLandau.mellinWOf_differentiable._simp_1_1 []
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_4 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_7 []
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_11 []
+DEPS GreenV8.BSplineIBP.bsplineKnot [GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._simp_1_16 []
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt._simp_1_7 []
 DEPS GreenV8.InfConv.aSeq_partial_sum [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum.match_1_19 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_1 []
+DEPS GreenV8.BSplineIBP.bsplineKnot_strictMono [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2]
 DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_6 []
+DEPS GreenV8.BSplineIBP.phiD2_first_moment_zero [GreenV8.BSplineIBP.phiD2,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.BSplineIBP.phiD1_hasDerivAt,
+ GreenV8.BSplineIBP.phiD1_integral_zero,
+ GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11]
+DEPS GreenV8.InfConvReal.psiInfDeriv [GreenV8.InfConvReal.psiSuffixDeriv]
+DEPS GreenV8.SmoothLandau.riemannHypothesis_of_smooth_producer [GreenV8.SmoothLandau.mellinWOf,
+ GreenV8.SmoothMellin.prodTW,
+ RH.A11.Zeta.nontrivial_zero_mem_open_strip,
+ RH.A11.Zeta.zetaJ,
+ GreenV8.SmoothLandau.product_identity_of_smooth_producer,
+ RH.A11.Zeta.zetaJ_of_ne_zero]
 DEPS GreenV8.LargeDivNoGo.channel_two_isolated [GreenV8.LargeDivNoGo.channel_two_isolated._simp_1_1,
  GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_2,
  GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_3,
  GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_4,
  GreenV8.LargeDivNoGo.channel_two_isolated._proof_1_5]
+DEPS GreenV8.InfConvReal.convBox_support [GreenV8.InfConvReal.convBox, GreenV8.InfConvReal.boxDensity._proof_1]
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_21 [GreenV7.A11Seam.eC, GreenV7.A11Seam.eA]
 DEPS GreenV8.InfMellin.mellinWInf.eq_1 [GreenV8.InfMellin.mellinWInf, GreenV7.A11Seam.eB, GreenV8.InfMellin.GInf]
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_4 []
 DEPS GreenV8.InfConv.aSeqP_tsum_eq._simp_1_3 []
 DEPS GreenV8.LogClosure.log_small_divisor_closure []
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_6 []
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt._simp_1_5 []
 DEPS GreenV8.SmallDiv.small_divisor_closure_general_m._proof_1_1 []
+DEPS GreenV8.BSplineIBP.Wsm_continuous [GreenV8.BSplineIBP.Wsm,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD1_continuous]
+DEPS GreenV8.InfConvReal.diffBox_hasDerivAt [GreenV8.InfConvReal.diffBox, GreenV8.InfConvReal.boxDensity._proof_1]
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt [GreenV8.SmoothMellin.phiSmoothC,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_hasDerivAt,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.aStar_pos,
+ GreenV8.BSplineIBP.phiD1_eq_zero_of_outside,
+ GreenV8.SmoothMellin.phiSmoothC_eq_zero_outside_support]
+DEPS GreenV8.InfConvReal.boxDensity_integral_eq_one._simp_1_1 []
+DEPS GreenV8.BSplineIBP.d3Const.match_1 []
+DEPS GreenV8.BSplineIBP.wD2Reg._proof_2 []
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer [GreenV8.SmoothMellin.prodTW,
+ RH.A11.Zeta.zetaJ,
+ GreenV8.SmoothLandau.mellinWOf,
+ GreenV8.SmoothLandau.prodTW_exp_aestronglyMeasurable,
+ RH.A11.Zeta.zetaJ_differentiable,
+ RH.A11.EtaExt.zetaJ_ne_zero_of_real_gt_neg_one_uncond,
+ RH.A11.Continuation.compact_interval_uniform_ball,
+ RH.A11.Closure.laplaceC,
+ GreenV8.SmoothLandau.smoothQ,
+ GreenV8.SmoothLandau.prodTW_laplace_integrableOn,
+ GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos,
+ GreenV8.SmoothLandau.product_identity_of_smooth_producer.match_1_2,
+ GreenV8.SmoothLandau.smoothQ_differentiableAt,
+ RH.A11.Closure.momentCoeff,
+ RH.A11.Closure.laplaceC_hasFPowerSeriesOnBall,
+ RH.A11.moment_integrableOn_of_laplace_shift,
+ RH.A11.Continuation.laplace_step_left,
+ RH.A11.Closure.laplaceC_differentiableAt,
+ RH.A11.Continuation.laplace_finite_continuation,
+ GreenV8.SmoothLandau.mellinWOf_differentiable,
+ RH.A11.Zeta.zetaJ_ne_zero_of_re_nonneg]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_continuous._proof_1_2 []
 DEPS GreenV8.SmallDiv.remaining_j_range_5_6._proof_1_1 []
 DEPS GreenV8.InfMellin.GInf_multipliable [GreenV8.SmoothMellin.sinhFactor,
  GreenV8.InfConv.aSeq,
@@ -593,32 +2228,154 @@ DEPS GreenV8.InfMellin.GInf_multipliable [GreenV8.SmoothMellin.sinhFactor,
  GreenV8.InfConv.aSeq_summable,
  GreenV8.InfConv.aSeq_sq_summable]
 DEPS GreenV8.SmallDiv.remaining_j_range_5_6 [GreenV7.A11Seam.eC, GreenV8.SmallDiv.remaining_j_range_5_6._proof_1_1]
+DEPS GreenV8.BSplineIBP.small_divisor_bspline_closure_5_6 [GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV8.SmallDiv.small_divisor_closure_5_6,
+ GreenV8.BSplineIBP.analyticCw_pos,
+ GreenV8.BSplineIBP.abs_channel_integral_bspline_le_sq]
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos [RH.A11.Closure.laplaceC,
+ GreenV8.SmoothMellin.prodTW,
+ GreenV8.SmoothLandau.smoothQ,
+ GreenV8.SmoothLandau.prodTW_laplace_integrableOn,
+ GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin,
+ GreenV8.SmoothMellin.mellin_TW_product_identity,
+ RH.A11.Closure.laplace_exp_eq_div,
+ RH.A11.Zeta.zetaJ,
+ GreenV8.SmoothLandau.mellinWOf,
+ GreenV8.SmoothLandau.mellinWOf._proof_1,
+ RH.A11.Zeta.zetaJ_of_ne_zero]
+DEPS GreenV8.BSplineIBP.bsplineJump [GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.bsplineKnot]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_hasDerivAt._proof_1_2 []
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le._simp_1_4 []
+DEPS GreenV8.BSplineIBP.bspline3_d2_hasDerivAt_of_non_int [GreenV8.BSplineIBP.bspline3_d2,
+ GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.SmoothLandau.mellinWOf._proof_1 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum.match_1_22 []
+DEPS GreenV8.BSplineIBP.tv_wSmoothC_d1_le._simp_1_8 []
+DEPS GreenV8.BSplineIBP.phiD1 [GreenV8.BSplineIBP.psiD1, GreenV7.A11Seam.eB]
+DEPS GreenV8.InfConvReal.boxDensity_integral_eq_one._simp_1_3 []
 DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_5 []
 DEPS GreenV8.InfMellin.GInfP [GreenV8.SmoothMellin.sinhFactor, GreenV8.InfConv.aSeqP]
 DEPS GreenV8.LogClosure.remaining_j_range_log._proof_1_1 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._simp_1_5 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv.eq_2 [GreenV8.InfConvReal.psiSuffixDeriv]
+DEPS GreenV8.BSplineIBP.wD2Seg_eq_wD2Reg_on_Ioo [GreenV8.BSplineIBP.bsplineKnot,
+ GreenV8.BSplineIBP.wD2Seg,
+ GreenV8.BSplineIBP.wD2Reg,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.bsplineKnot_in_A11,
+ GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.d3Const,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.wD2Reg._proof_2,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.psiD3,
+ GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.bspline3_d3_on_Ioo,
+ GreenV8.BSplineIBP.log_knot_div_two_delta]
+DEPS GreenV8.InfConvReal.boxDensity._proof_1 []
+DEPS GreenV8.InfConvReal.psiInfDeriv_continuous [GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly,
+ GreenV8.InfConvReal.psiSuffixDeriv_continuous]
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_7 []
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_1 []
+DEPS GreenV8.InfConvReal.laplace_psiSuffix_eq._proof_1_7 []
+DEPS GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin [RH.A11.Closure.laplaceC,
+ GreenV8.SmoothMellin.prodTW,
+ GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin._simp_1_1,
+ GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin._simp_1_2]
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._simp_1_5 []
 DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_1 []
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_8 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._proof_1_10 []
 DEPS GreenV8.InfConv.aSeqP_sq_summable [GreenV8.InfConv.aSeqP,
  GreenV7.SmoothProducer.ell,
  GreenV8.InfConv.zetaReal,
  GreenV8.InfConv.zetaReal_summable,
  GreenV8.InfConv.aSeq._proof_1]
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded._simp_1_4 []
 DEPS GreenV8.SmoothMellin.mellin_y_deriv_eq._simp_1_1 []
+DEPS GreenV8.BSplineIBP.phiD1_hasDerivAt._simp_1_6 []
 DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_4 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._proof_1_18 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_3 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._proof_1_9 []
+DEPS GreenV8.InfConvReal.convBox_integral_eq [GreenV8.InfConvReal.convBox,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConvReal.laplace_convBox,
+ GreenV8.InfConvReal.boxDensity._proof_1,
+ GreenV8.SmoothMellin.sinhFactor_zero]
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._simp_1_4 []
 DEPS GreenV8.LargeDivNoGo.channel_two_isolated._simp_1_1 []
+DEPS GreenV8.BSplineIBP.bspline3_hasDerivAt [GreenV7.SmoothProducer.bspline3, GreenV8.BSplineIBP.bspline3_d1]
 DEPS GreenV8.SmoothMellin.sinhFactor_differentiable [GreenV8.SmoothMellin.sinhFactor]
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_1 [GreenV7.A11Seam.eA, GreenV7.A11Seam.eC]
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_5 []
 DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_3 []
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly._proof_1_9 []
 DEPS GreenV8.InfMellin.norm_sinhFactor_sub_one_le._proof_1_9 []
+DEPS GreenV8.BSplineIBP.channel_integral_eq_stieltjes_bspline._simp_1_1 []
+DEPS GreenV8.SmoothLandau.product_identity_of_smooth_producer._simp_1_9 []
+DEPS GreenV8.BSplineIBP.bspline3_d1._proof_1 []
+DEPS GreenV8.InfConvReal.convBox_nonneg [GreenV8.InfConvReal.convBox, GreenV8.InfConvReal.convBox_eq_shift]
 DEPS GreenV8.SmoothMellin.phiSmoothC_nonneg [GreenV8.SmoothMellin.phiSmoothC,
  GreenV7.SmoothProducer.psiDelta,
  GreenV7.SmoothProducer.delta,
  GreenV7.A11Seam.eB,
  GreenV7.SmoothProducer.psiDelta_nonneg,
  GreenV7.SmoothProducer.delta_pos]
+DEPS GreenV8.BSplineIBP.bspline_fourier_cubic_decay._proof_1_8 []
+DEPS GreenV8.BSplineIBP.phiD2_eq_zero_of_outside [GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV8.BSplineIBP.psiD2,
+ GreenV8.BSplineIBP.psiD1,
+ GreenV8.BSplineIBP.bspline3_d1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV8.BSplineIBP.bspline3_d1_eq_zero_of_ge,
+ GreenV8.BSplineIBP.bspline3_d2_eq_zero_of_ge]
+DEPS GreenV8.InfConvReal.gevreyM [GreenV8.InfConvReal.boxDensity._proof_1,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConvReal.gevreyM._proof_1]
+DEPS GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv.match_1_8 []
+DEPS GreenV8.BSplineIBP.analyticCw_pos [GreenV8.BSplineIBP.analyticCw,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV8.BSplineIBP.aStar,
+ GreenV8.BSplineIBP.aStar_pos,
+ GreenV8.BSplineIBP.wD2Reg._proof_1,
+ GreenV8.BSplineIBP.wD2Reg._proof_2,
+ GreenV8.BSplineIBP.analyticCw._proof_1]
+DEPS GreenV8.BSplineIBP.bspline3_d1._proof_3 []
 DEPS GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta [GreenV8.SmallDiv.cutoff_exponent_beats_fixed_eta._proof_1_1]
+DEPS GreenV8.BSplineIBP.bspline3_d3_eq_zero_of_out [GreenV8.BSplineIBP.bspline3_d3,
+ GreenV8.BSplineIBP.bspline3_d1._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_3]
+DEPS GreenV8.SmoothLandau.laplaceC_prodTW_eq_mellin._simp_1_1 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._simp_1_1 []
+DEPS GreenV8.InfConvReal.convBox_continuous_of_bounded._simp_1_5 []
 DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower [GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower.match_1_1,
  GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_3,
  GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_4,
@@ -626,6 +2383,8 @@ DEPS GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower [GreenV8.LargeDivNo
  GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_5,
  GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_6,
  GreenV8.LargeDivNoGo.large_divisor_abs_sum_linear_lower._proof_1_7]
+DEPS GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv._proof_1_6 []
+DEPS GreenV8.InfConvReal.convBox_sub_self_abs_le._simp_1_7 []
 DEPS GreenV8.SmoothMellin.mellinFactorM_differentiable [GreenV8.SmoothMellin.mellinFactorM,
  GreenV7.A11Seam.eB,
  GreenV7.A11Seam.eB._proof_1,
@@ -634,11 +2393,83 @@ DEPS GreenV8.SmoothMellin.mellinFactorM_differentiable [GreenV8.SmoothMellin.mel
  GreenV8.SmoothMellin.deltaM,
  GreenV8.SmoothMellin.sinhFactor_differentiable]
 DEPS GreenV8.InfConv.aSeqP [GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1, GreenV8.InfConv.zetaReal]
+DEPS GreenV8.BSplineIBP.mellin_Wsm_eq_mellinFactorM4._simp_1_9 []
+DEPS GreenV8.BSplineIBP.aStar_pos [GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2]
+DEPS GreenV8.BSplineIBP.Ew_eq_W_div_s._simp_1_2 []
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi._simp_1_12 []
 DEPS GreenV8.SmoothMellin.landau_product_eq._simp_1_4 []
+DEPS GreenV8.BSplineIBP.abs_channel_integral_poisson_le._simp_1_6 []
+DEPS GreenV8.BSplineIBP.BwC_eq_sum_moebius_deriv_phi.match_1_3 [GreenV7.A11Seam.eA]
 DEPS GreenV8.LogClosure.gevrey_p_log_cutoff_closure []
+DEPS GreenV8.BSplineIBP.Wsm_eq_zero_outside_1_2 [GreenV8.BSplineIBP.Wsm,
+ GreenV8.BSplineIBP.Wsm_eq_zero_outside_A11,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_3 []
+DEPS GreenV8.BSplineIBP.laplace_bspline3_eq._simp_1_6 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_11 []
 DEPS GreenV8.InfMellin.GInf.eq_1 [GreenV8.InfMellin.GInf, GreenV8.SmoothMellin.sinhFactor, GreenV8.InfConv.aSeq]
+DEPS GreenV8.InfConvReal.laplace_psiInf_eq_GInf [GreenV8.InfConvReal.psiInf,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfMellin.GInf,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.gevreyM,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound,
+ GreenV8.InfConvReal.psiSuffixDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_abs_le_gevreyM,
+ GreenV8.InfConvReal.gevreyM_pos,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV8.InfConvReal.psiSuffixDeriv_tendstoUniformly,
+ GreenV8.SmoothMellin.sinhFactor,
+ GreenV8.InfConvReal.psiSuffix_support_ell,
+ GreenV8.InfConvReal.laplace_psiInf_eq_GInf._simp_1_2,
+ GreenV8.InfConvReal.laplace_psiInf_eq_GInf._simp_1_3,
+ GreenV8.InfConvReal.laplace_psiInf_eq_GInf._simp_1_4,
+ GreenV8.InfConvReal.laplace_psiSuffix_eq,
+ GreenV8.InfMellin.GInf_multipliable]
+DEPS GreenV8.BSplineIBP.phiSmoothC_hasDerivAt._simp_1_6 []
+DEPS GreenV8.SmoothLandau.prodTW_abs_le._simp_1_9 []
 DEPS GreenV8.SmallDiv.channel_integral_eq_neg_sum._simp_1_1 []
 DEPS GreenV8.SmoothMellin.mellin_term_change_of_vars._simp_1_7 []
+DEPS GreenV8.SmallDiv.abs_channel_integral_le_sq_of_C2._simp_1_7 []
+DEPS GreenV8.BSplineIBP.phiD2_integral_zero [GreenV8.BSplineIBP.phiD2,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV8.BSplineIBP.phiD1_hasDerivAt,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11]
+DEPS GreenV8.SmoothLandau.laplaceC_eq_smoothQ_of_re_pos._simp_1_2 []
 DEPS GreenV8.InfConv.prod_inv_aSeq [GreenV8.InfConv.aSeq, GreenV7.SmoothProducer.ell, GreenV8.InfConv.aSeq._proof_1]
 DEPS GreenV8.InfConv.aSeq_partial_sum._simp_1_1 []
+DEPS GreenV8.BSplineIBP.phiD1.eq_1 [GreenV8.BSplineIBP.phiD1, GreenV8.BSplineIBP.psiD1, GreenV7.A11Seam.eB]
+DEPS GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv [GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.kDeriv,
+ GreenV6.CoupledTrap.cH,
+ GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv._proof_1_1,
+ GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv.match_1_2,
+ GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv.match_1_4,
+ GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv._proof_1_6,
+ GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv._proof_1_7,
+ GreenV8.BSplineIBP.KHDeriv_eq_sum_moebius_kDeriv.match_1_8,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.mertens,
+ GreenV7.Curvature.ahHarmonic]
+DEPS GreenV8.InfConvReal.psiSuffixDeriv_abs_le._proof_1_6 []
+DEPS GreenV8.InfConvReal.psiSuffix_continuous [GreenV8.InfConvReal.psiSuffix,
+ GreenV8.InfConvReal.psiSuffix_continuous._proof_1_1,
+ GreenV8.InfConv.aSeq,
+ GreenV8.InfConvReal.psiSuffix_measurable_and_bound,
+ GreenV8.InfConvReal.convBox_continuous_of_bounded,
+ GreenV8.InfConv.aSeq_pos]
