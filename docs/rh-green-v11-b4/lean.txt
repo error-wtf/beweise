@@ -1,0 +1,112 @@
+GreenV11.B4.ThetaJets.val_natCast_eq_padicValNat.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1) (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0) {n : ℕ}
+  (hn : n ≠ 0) : v ↑n = ↑↑(padicValNat p n)
+'GreenV11.B4.ThetaJets.val_natCast_eq_padicValNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.val_sum_ge_of_forall_ge.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) (s : Finset ι) (f : ι → K) (B : WithTop ℚ) (h : ∀ r ∈ s, B ≤ v (f r)) :
+  B ≤ v (∑ r ∈ s, f r)
+'GreenV11.B4.ThetaJets.val_sum_ge_of_forall_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.val_sum_eq_of_unique_min.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) (s : Finset ι) (f : ι → K) {k : ι} (hk : k ∈ s)
+  (hlt : ∀ r ∈ s, r ≠ k → v (f k) < v (f r)) : v (∑ r ∈ s, f r) = v (f k)
+'GreenV11.B4.ThetaJets.val_sum_eq_of_unique_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.val_kappa_pow_div_factorial.{u_1} {K : Type u_1} [Field K] [CharZero K] {p : ℕ}
+  [Fact (Nat.Prime p)] (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1)
+  (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0) {κ : K} (hκ : v κ = ↑(-1 + 1 / (↑p - 1))) (k : ℕ) :
+  v (κ ^ k / ↑k.factorial) = ↑(GreenV11.B4.ThetaJets.expCoeffVal p k)
+'GreenV11.B4.ThetaJets.val_kappa_pow_div_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.expCoeffVal_step {p : ℕ} [Fact (Nat.Prime p)] (k : ℕ) :
+  GreenV11.B4.ThetaJets.expCoeffVal p (k + 1) - GreenV11.B4.ThetaJets.expCoeffVal p k =
+    -1 + 1 / (↑p - 1) - ↑(padicValNat p (k + 1))
+'GreenV11.B4.ThetaJets.expCoeffVal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.expCoeffVal_strictAnti {p : ℕ} [Fact (Nat.Prime p)] (hp_odd : 2 < p) :
+  StrictAnti (GreenV11.B4.ThetaJets.expCoeffVal p)
+'GreenV11.B4.ThetaJets.expCoeffVal_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.not_strictAnti_expCoeffVal_two :
+  GreenV11.B4.ThetaJets.expCoeffVal 2 1 = GreenV11.B4.ThetaJets.expCoeffVal 2 0
+'GreenV11.B4.ThetaJets.not_strictAnti_expCoeffVal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.coeff_expSeries.{u_1} {K : Type u_1} [Field K] (f : PowerSeries K) (n : ℕ) :
+  (PowerSeries.coeff n) (GreenV11.B4.ThetaJets.expSeries f) =
+    ∑ r ∈ Finset.range (n + 1), (↑r.factorial)⁻¹ * (PowerSeries.coeff n) (f ^ r)
+'GreenV11.B4.ThetaJets.coeff_expSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.constantCoeff_expSeries.{u_1} {K : Type u_1} [Field K] (f : PowerSeries K) :
+  PowerSeries.constantCoeff (GreenV11.B4.ThetaJets.expSeries f) = 1
+'GreenV11.B4.ThetaJets.constantCoeff_expSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.coeff_expSeries_eq_sum_of_ge.{u_1} {K : Type u_1} [Field K] {f : PowerSeries K}
+  (hf0 : PowerSeries.constantCoeff f = 0) {n M : ℕ} (hnM : n ≤ M) :
+  (PowerSeries.coeff n) (GreenV11.B4.ThetaJets.expSeries f) =
+    ∑ r ∈ Finset.range (M + 1), (↑r.factorial)⁻¹ * (PowerSeries.coeff n) (f ^ r)
+'GreenV11.B4.ThetaJets.coeff_expSeries_eq_sum_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.expSeries_add.{u_1} {K : Type u_1} [Field K] [CharZero K] {f g : PowerSeries K}
+  (hf0 : PowerSeries.constantCoeff f = 0) (hg0 : PowerSeries.constantCoeff g = 0) :
+  GreenV11.B4.ThetaJets.expSeries (f + g) = GreenV11.B4.ThetaJets.expSeries f * GreenV11.B4.ThetaJets.expSeries g
+'GreenV11.B4.ThetaJets.expSeries_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.isIntegralPS_mul.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ))
+  {f g : PowerSeries K} (hf : GreenV11.B4.ThetaJets.IsIntegralPS v f) (hg : GreenV11.B4.ThetaJets.IsIntegralPS v g) :
+  GreenV11.B4.ThetaJets.IsIntegralPS v (f * g)
+'GreenV11.B4.ThetaJets.isIntegralPS_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.isIntegralPS_pow.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ))
+  {f : PowerSeries K} (hf : GreenV11.B4.ThetaJets.IsIntegralPS v f) (r : ℕ) :
+  GreenV11.B4.ThetaJets.IsIntegralPS v (f ^ r)
+'GreenV11.B4.ThetaJets.isIntegralPS_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.expSeries_integral_of_kappa_pi.{u_1} {K : Type u_1} [Field K] [CharZero K] {p : ℕ}
+  [Fact (Nat.Prime p)] (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1)
+  (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0) {κ π_el : K} (hκ : v κ = ↑(-1 + 1 / (↑p - 1))) (hπ : v π_el = ↑1)
+  {R : PowerSeries K} (hR : GreenV11.B4.ThetaJets.IsIntegralPS v R) :
+  GreenV11.B4.ThetaJets.IsIntegralPS v (GreenV11.B4.ThetaJets.expSeries ((κ * π_el) • R))
+'GreenV11.B4.ThetaJets.expSeries_integral_of_kappa_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.order_unit_mul_one_const.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ))
+  {V E : PowerSeries K} {j : ℕ} (hV_int : GreenV11.B4.ThetaJets.IsIntegralPS v V)
+  (hV_lt : ∀ i < j, (PowerSeries.coeff i) V = 0) (hV_unit : v ((PowerSeries.coeff j) V) = 0)
+  (hE_int : GreenV11.B4.ThetaJets.IsIntegralPS v E) (hE0 : PowerSeries.constantCoeff E = 1) :
+  GreenV11.B4.ThetaJets.IsIntegralPS v (V * E) ∧
+    (∀ i < j, (PowerSeries.coeff i) (V * E) = 0) ∧
+      (PowerSeries.coeff j) (V * E) = (PowerSeries.coeff j) V ∧ v ((PowerSeries.coeff j) (V * E)) = 0
+'GreenV11.B4.ThetaJets.order_unit_mul_one_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.theta_coeff_val_eq.{u_1} {K : Type u_1} [Field K] [CharZero K] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp_odd : 2 < p) (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1) (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0)
+  {κ : K} (hκ : v κ = ↑(-1 + 1 / (↑p - 1))) {U H : PowerSeries K} {j : ℕ}
+  (hU_int : GreenV11.B4.ThetaJets.IsIntegralPS v U) (hU_lt : ∀ i < j, (PowerSeries.coeff i) U = 0)
+  (hU_unit : v ((PowerSeries.coeff j) U) = 0) (hH_int : GreenV11.B4.ThetaJets.IsIntegralPS v H)
+  (hH_lt : ∀ i < p + 1, (PowerSeries.coeff i) H = 0) (hH_unit : v ((PowerSeries.coeff (p + 1)) H) = 0) (k : ℕ) :
+  v ((PowerSeries.coeff (j + k * (p + 1))) (U * GreenV11.B4.ThetaJets.expSeries (κ • H))) =
+    ↑(GreenV11.B4.ThetaJets.expCoeffVal p k)
+'GreenV11.B4.ThetaJets.theta_coeff_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.theta_full_factor_coeff_val_eq.{u_1} {K : Type u_1} [Field K] [CharZero K] {p : ℕ}
+  [Fact (Nat.Prime p)] (hp_odd : 2 < p) (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1)
+  (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0) {κ π_el : K} (hκ : v κ = ↑(-1 + 1 / (↑p - 1))) (hπ : v π_el = ↑1)
+  {V H R : PowerSeries K} {j : ℕ} (hV_int : GreenV11.B4.ThetaJets.IsIntegralPS v V)
+  (hV_lt : ∀ i < j, (PowerSeries.coeff i) V = 0) (hV_unit : v ((PowerSeries.coeff j) V) = 0)
+  (hH_int : GreenV11.B4.ThetaJets.IsIntegralPS v H) (hH_lt : ∀ i < p + 1, (PowerSeries.coeff i) H = 0)
+  (hH_unit : v ((PowerSeries.coeff (p + 1)) H) = 0) (hR_int : GreenV11.B4.ThetaJets.IsIntegralPS v R)
+  (hR0 : PowerSeries.constantCoeff R = 0) (k : ℕ) :
+  v ((PowerSeries.coeff (j + k * (p + 1))) (V * GreenV11.B4.ThetaJets.expSeries (κ • (H + π_el • R)))) =
+    ↑(GreenV11.B4.ThetaJets.expCoeffVal p k)
+'GreenV11.B4.ThetaJets.theta_full_factor_coeff_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.theta_jet_val_eq.{u_1} {K : Type u_1} [Field K] [CharZero K] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp_odd : 2 < p) (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1) (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0)
+  {κ : K} (hκ : v κ = ↑(-1 + 1 / (↑p - 1))) {U H : PowerSeries K} {j : ℕ}
+  (hU_int : GreenV11.B4.ThetaJets.IsIntegralPS v U) (hU_lt : ∀ i < j, (PowerSeries.coeff i) U = 0)
+  (hU_unit : v ((PowerSeries.coeff j) U) = 0) (hH_int : GreenV11.B4.ThetaJets.IsIntegralPS v H)
+  (hH_lt : ∀ i < p + 1, (PowerSeries.coeff i) H = 0) (hH_unit : v ((PowerSeries.coeff (p + 1)) H) = 0) (k : ℕ) :
+  have n := j + k * (p + 1);
+  v (↑n.factorial * (PowerSeries.coeff n) (U * GreenV11.B4.ThetaJets.expSeries (κ • H))) =
+    ↑((↑j + 2 * ↑k + ↑(p.digits k).sum - ↑(p.digits n).sum) / (↑p - 1))
+'GreenV11.B4.ThetaJets.theta_jet_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.theta_jet_val_eq_zero.{u_1} {K : Type u_1} [Field K] [CharZero K] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp_odd : 2 < p) (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1) (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0)
+  {κ : K} (hκ : v κ = ↑(-1 + 1 / (↑p - 1))) {U H : PowerSeries K} (hU_int : GreenV11.B4.ThetaJets.IsIntegralPS v U)
+  (hU_unit : v (PowerSeries.constantCoeff U) = 0) (hH_int : GreenV11.B4.ThetaJets.IsIntegralPS v H)
+  (hH_lt : ∀ i < p + 1, (PowerSeries.coeff i) H = 0) (hH_unit : v ((PowerSeries.coeff (p + 1)) H) = 0) (k : ℕ) :
+  have n := k * (p + 1);
+  v (↑n.factorial * (PowerSeries.coeff n) (U * GreenV11.B4.ThetaJets.expSeries (κ • H))) =
+    ↑((2 * ↑k + ↑(p.digits k).sum - ↑(p.digits n).sum) / (↑p - 1))
+'GreenV11.B4.ThetaJets.theta_jet_val_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B4.ThetaJets.theta_unscaled_jet_val_eq.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ))
+  {θ : PowerSeries K} {ϖ : K} {w : ℚ} (hϖ : v ϖ = ↑w) (n : ℕ) :
+  ↑n.factorial * (PowerSeries.coeff n) ((PowerSeries.rescale ϖ) θ) = ϖ ^ n * (↑n.factorial * (PowerSeries.coeff n) θ) ∧
+    ∀ (q : ℚ),
+      v (↑n.factorial * (PowerSeries.coeff n) ((PowerSeries.rescale ϖ) θ)) = ↑q →
+        v (↑n.factorial * (PowerSeries.coeff n) θ) = ↑(q - ↑n * w)
+'GreenV11.B4.ThetaJets.theta_unscaled_jet_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_GREEN11_B4_CONSTANTS=72 AXIOM_BAD=0 DEP_BAD=0
