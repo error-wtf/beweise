@@ -3,7 +3,7 @@ import HankelMoments
 import HankelCountermodel
 
 /-!
-# CheckV9 — Audit check of all 77 public Revision 9 theorems + project-level `DEPS`
+# CheckV9 — Audit check of all 78 public Revision 9 theorems + project-level `DEPS`
 
 Run via `lean --root=docs/rh-green-v9 -DwarningAsError=true docs/rh-green-v9/CheckV9.lean > docs/rh-green-v9/lean.txt`.
 Every public theorem is `#check`ed and `#print axioms`ed (must be a subset of
@@ -11,7 +11,9 @@ Every public theorem is `#check`ed and `#print axioms`ed (must be a subset of
 `GreenV9.*` declaration to audit anti-circularity.
 -/
 
--- MultiplicativeCountermodel (30 public theorems)
+-- MultiplicativeCountermodel (31 public theorems)
+#check GreenV9.MultCounter.muSq_apply
+#print axioms GreenV9.MultCounter.muSq_apply
 #check GreenV9.MultCounter.muSq_eq_zero_or_one
 #print axioms GreenV9.MultCounter.muSq_eq_zero_or_one
 #check GreenV9.MultCounter.muSq_eq_one_iff

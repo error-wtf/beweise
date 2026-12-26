@@ -69,7 +69,7 @@ for name, ax in lines:
     if extra:
         bad.append((name, sorted(extra)))
 print(f"AXIOM_ENTRIES={len(lines)} BAD={len(bad)}")
-if len(lines) != 77 or bad:
+if len(lines) != 78 or bad:
     print("BAD:", bad, file=sys.stderr)
     sys.exit(1)
 PY
@@ -80,8 +80,28 @@ for m in "${MODULES[@]}"; do
   "$LEANCHECKER_BIN" "$m"
 done
 
-echo "=== verify_v9.py ==="
-"$PY" "$HERE/verify_v9.py"
+UPDATE_HASHES=0
+if [ "${1:-}" = "--update-hashes" ]; then
+  UPDATE_HASHES=1
+fi
+
+echo "=== verify_v9.py (hard numerical gates) ==="
+TMP_CERT="$(mktemp)"
+trap 'rm -f "$TMP_CERT"' EXIT
+if [ "$UPDATE_HASHES" -eq 1 ]; then
+  "$PY" "$HERE/verify_v9.py" --out "$HERE/certificate_v9.json"
+else
+  EXPECTED_CERT_SHA="$(awk '$2 == "certificate_v9.json" {print $1}' "$HERE/INPUTS.sha256")"
+  if [ -z "$EXPECTED_CERT_SHA" ]; then
+    echo "ERROR: certificate_v9.json entry missing in INPUTS.sha256" >&2
+    exit 1
+  fi
+  "$PY" "$HERE/verify_v9.py" --out "$TMP_CERT" --expected-sha256 "$EXPECTED_CERT_SHA"
+  cmp -s "$TMP_CERT" "$HERE/certificate_v9.json" || {
+    echo "ERROR: generated certificate differs from committed certificate_v9.json" >&2
+    exit 1
+  }
+fi
 
 echo "=== sorry / axiom / admit / native_decide & private-path check ==="
 if grep -rnE '\bsorry\b|\baxiom\b|\badmit\b|\bnative_decide\b' "$HERE"/*.lean | grep -vE '^\s*--|^[^:]+:[0-9]+:\s*/-|zero `sorry`|Zero `sorry`|no `sorry`|No `sorry`|zero sorry|Zero sorry|NO `sorry`|print axioms|standard axioms|Standard axioms|Axiom, Type|standard Lean axioms|reject sorry/axiom'; then
@@ -94,5 +114,10 @@ if grep -rnE '/home/|/root/|/tmp/' "$HERE"/*.lean "$HERE"/*.md "$HERE"/*.json "$
 fi
 
 echo "=== sha256sum ==="
-(cd "$HERE" && sha256sum "${MODULES[@]/%/.lean}" CheckV9.lean verify_v9.py certificate_v9.json lean.txt verify.sh > INPUTS.sha256)
-echo "VERIFY_V9_OK"
+if [ "$UPDATE_HASHES" -eq 1 ]; then
+  (cd "$HERE" && sha256sum "${MODULES[@]/%/.lean}" CheckV9.lean verify_v9.py certificate_v9.json lean.txt verify.sh > INPUTS.sha256)
+  echo "INPUTS_SHA256_UPDATED"
+else
+  (cd "$HERE" && sha256sum -c INPUTS.sha256)
+fi
+echo "VERIFY_V9_OK (kernel_axioms=78/78_bad=0, leanchecker=3/3_replay_only, numeric_gates=pass)"
