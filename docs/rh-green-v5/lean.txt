@@ -1,0 +1,1034 @@
+GreenV5.Orientation.reflected_hasDerivAt {M : ℝ → ℝ} {M' t : ℝ} (hM : HasDerivAt M M' (-t)) :
+  HasDerivAt (fun s => M (-s)) (-M') t
+'GreenV5.Orientation.reflected_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.flux_integral_left {M_minus M_minus' : ℝ → ℝ} {R : ℝ}
+  (hderiv : ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_minus (M_minus' (-t)) (-t))
+  (hint : IntervalIntegrable (fun t => -M_minus' (-t)) MeasureTheory.volume 0 R) :
+  ∫ (t : ℝ) in 0..R, -M_minus' (-t) = M_minus (-R) - M_minus 0
+'GreenV5.Orientation.flux_integral_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.flux_integral_right {M_plus M_plus' : ℝ → ℝ} {R : ℝ}
+  (hderiv : ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_plus (M_plus' t) t)
+  (hint : IntervalIntegrable M_plus' MeasureTheory.volume 0 R) : ∫ (t : ℝ) in 0..R, M_plus' t = M_plus R - M_plus 0
+'GreenV5.Orientation.flux_integral_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.flux_limit_balance {M_minus M_minus' M_plus M_plus' : ℝ → ℝ} {E_minus E_plus : ℝ}
+  (hderivL : ∀ (R : ℝ), 0 ≤ R → ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_minus (M_minus' (-t)) (-t))
+  (hderivR : ∀ (R : ℝ), 0 ≤ R → ∀ t ∈ Set.uIcc 0 R, HasDerivAt M_plus (M_plus' t) t)
+  (hintL : ∀ (R : ℝ), 0 ≤ R → IntervalIntegrable (fun t => -M_minus' (-t)) MeasureTheory.volume 0 R)
+  (hintR : ∀ (R : ℝ), 0 ≤ R → IntervalIntegrable M_plus' MeasureTheory.volume 0 R)
+  (hbdL : Filter.Tendsto (fun R => M_minus (-R)) Filter.atTop (nhds 0))
+  (hbdR : Filter.Tendsto (fun R => M_plus R) Filter.atTop (nhds 0))
+  (hEL : Filter.Tendsto (fun R => ∫ (t : ℝ) in 0..R, -M_minus' (-t)) Filter.atTop (nhds E_minus))
+  (hER : Filter.Tendsto (fun R => ∫ (t : ℝ) in 0..R, M_plus' t) Filter.atTop (nhds E_plus))
+  (hmatch : M_minus 0 = M_plus 0) (hnonnegR : ∀ (t : ℝ), 0 ≤ t → 0 ≤ M_plus' t) :
+  E_minus = -M_minus 0 ∧
+    E_plus = -M_plus 0 ∧
+      E_minus = E_plus ∧ 0 ≤ E_plus ∧ E_minus + E_plus = 2 * E_plus ∧ (0 < E_plus → E_minus + E_plus ≠ 0)
+'GreenV5.Orientation.flux_limit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.boundary_flux_tendsto_zero {β α_norm : ℝ} (hβ : 0 < β) :
+  Filter.Tendsto (GreenV5.Orientation.boundaryFluxBound β α_norm) Filter.atTop (nhds 0)
+'GreenV5.Orientation.boundary_flux_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.boundary_flux_majorized {β α_norm t θ Φ Φ' P u F : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1 / 2)
+  (hα : 0 ≤ α_norm) (hθ : 0 ≤ θ) (hΦ' : 9 ≤ Φ') (hP : 19 ≤ P) (hu : |u| ≤ θ / (Φ' - β))
+  (hF : |F| ≤ θ + (Φ' + α_norm) * |u|) (hwt : θ ^ 2 * Real.exp (2 * Φ - 2 * β * t) ≤ Real.exp (-2 * β * t)) :
+  (u ^ 2 + F ^ 2 / P) * Real.exp (2 * Φ - 2 * β * t) ≤ GreenV5.Orientation.boundaryFluxBound β α_norm t
+'GreenV5.Orientation.boundary_flux_majorized' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.hermForm_posDef_iff_schur {a c : ℝ} {b : ℂ} (ha : 0 < a) :
+  (∀ (v₁ v₂ : ℂ), v₁ ≠ 0 ∨ v₂ ≠ 0 → 0 < GreenV5.Orientation.hermForm a c b v₁ v₂) ↔ 0 < a * c - ‖b‖ ^ 2
+'GreenV5.Orientation.hermForm_posDef_iff_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.right_matrix_posDef {q β T P : ℝ} (hq : 0 < q) (hβ : 0 < β) (hT : 0 < T) (hP : 0 < P) (v₁ v₂ : ℂ) :
+  v₁ ≠ 0 ∨ v₂ ≠ 0 → 0 < GreenV5.Orientation.hermForm (q * (2 * β)) (q * (T / P)) 0 v₁ v₂
+'GreenV5.Orientation.right_matrix_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Orientation.left_matrix_posDef {q β T P k k' : ℝ} (hq : 0 < q) (hβ : 0 < β) (hP : 0 < P)
+  (hG : 0 < (1 + k) * (T - 4 * β) + k' - P * k ^ 2 / (2 * β)) (v₁ v₂ : ℂ) :
+  v₁ ≠ 0 ∨ v₂ ≠ 0 →
+    0 < GreenV5.Orientation.hermForm (q * (2 * β)) (q * (((1 + k) * (T - 4 * β) + k') / P)) (Complex.I * ↑(q * k)) v₁ v₂
+'GreenV5.Orientation.left_matrix_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.cParam_pos (b : ℝ) : 0 < GreenV5.DoubleExp.cParam b
+'GreenV5.DoubleExp.cParam_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.cParam_lt_one (b : ℝ) : GreenV5.DoubleExp.cParam b < 1
+'GreenV5.DoubleExp.cParam_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.profile_even (b d t : ℝ) : GreenV5.DoubleExp.profile b d (-t) = GreenV5.DoubleExp.profile b d t
+'GreenV5.DoubleExp.profile_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.profile_pos (b d t : ℝ) : 0 < GreenV5.DoubleExp.profile b d t
+'GreenV5.DoubleExp.profile_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.profile_smooth (b d : ℝ) : ContDiff ℝ ⊤ (GreenV5.DoubleExp.profile b d)
+'GreenV5.DoubleExp.profile_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.double_exp_upper {b d : ℝ} (hd : 0 ≤ d) (t : ℝ) :
+  GreenV5.DoubleExp.profile b d t ≤ 2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)
+'GreenV5.DoubleExp.double_exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.double_exp_lower {b d : ℝ} (hd : 0 ≤ d) (t : ℝ) :
+  Real.exp (-(d / 2) * Real.exp (2 * |t|) - d / 2 - 10 * t ^ 2) ≤ GreenV5.DoubleExp.profile b d t
+'GreenV5.DoubleExp.double_exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.log_profile_double_exp_asymp {b d : ℝ} (hd : 0 ≤ d) (t : ℝ) :
+  -(d / 2) * Real.exp (2 * |t|) - d / 2 - 10 * t ^ 2 ≤ Real.log (GreenV5.DoubleExp.profile b d t) ∧
+    Real.log (GreenV5.DoubleExp.profile b d t) ≤ Real.log 2 - d / 2 * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|
+'GreenV5.DoubleExp.log_profile_double_exp_asymp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.logTerm2_bounds (b t : ℝ) : 0 ≤ GreenV5.DoubleExp.logTerm2 b t ∧ GreenV5.DoubleExp.logTerm2 b t ≤ 1
+'GreenV5.DoubleExp.logTerm2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.logTerm4_abs_le_four (b t : ℝ) : |GreenV5.DoubleExp.logTerm4 b t| ≤ 4
+'GreenV5.DoubleExp.logTerm4_abs_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.logTerm3_abs_le_four_mul (b t : ℝ) : |GreenV5.DoubleExp.logTerm3 b t| ≤ 4 * |t|
+'GreenV5.DoubleExp.logTerm3_abs_le_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.logTerm1_bounds (b t : ℝ) (ht : 0 ≤ t) :
+  0 ≤ GreenV5.DoubleExp.logTerm1 b t ∧ GreenV5.DoubleExp.logTerm1 b t ≤ t
+'GreenV5.DoubleExp.logTerm1_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.Phi_deriv_ge {b d t : ℝ} (ht : 0 ≤ t) :
+  19 * t + 2 * d * Real.sinh (2 * t) ≤ deriv (GreenV5.DoubleExp.Phi b d) t
+'GreenV5.DoubleExp.Phi_deriv_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.P_fn_ge_19 {b d : ℝ} (hd : 0 ≤ d) (t : ℝ) : 19 ≤ GreenV5.DoubleExp.P_fn b d t
+'GreenV5.DoubleExp.P_fn_ge_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.Phi_strictConvexOn {b d : ℝ} (hd : 0 ≤ d) : StrictConvexOn ℝ Set.univ (GreenV5.DoubleExp.Phi b d)
+'GreenV5.DoubleExp.Phi_strictConvexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.P_fn_lt_22 {b d t : ℝ} (hd1 : d ≤ 1 / 4) (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 2) :
+  GreenV5.DoubleExp.P_fn b d t < 22
+'GreenV5.DoubleExp.P_fn_lt_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.T_fn_gt_27 {b d t : ℝ} (hd : 0 ≤ d) (ht : 0 < t) : 27 * t < GreenV5.DoubleExp.T_fn b d t
+'GreenV5.DoubleExp.T_fn_gt_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.DoubleExp.profile_pow_exp_integrable {b d B : ℝ} (hd : 0 ≤ d) (k : ℕ) :
+  MeasureTheory.Integrable (fun t => |t| ^ k * GreenV5.DoubleExp.profile b d t * Real.exp (B * |t|))
+    MeasureTheory.volume
+'GreenV5.DoubleExp.profile_pow_exp_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Schur.schurPoly_quarter_pos (x : ℝ) (hx : 0 ≤ x) (hy : x ≤ 1) : 0 < GreenV5.Schur.schurPoly x (1 / 4)
+'GreenV5.Schur.schurPoly_quarter_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Schur.schurPoly_pos {x u : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hu0 : 0 ≤ u) (hu1 : u ≤ 1 / 4) :
+  0 < GreenV5.Schur.schurPoly x u
+'GreenV5.Schur.schurPoly_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Schur.G_beta_pos_all {b d β t : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 4) (hβ0 : 0 < β) (hβ1 : β ≤ 1 / 2)
+  (ht : 0 < t) : 0 < GreenV5.Schur.G_beta b d β t
+'GreenV5.Schur.G_beta_pos_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Schur.H_plus_and_H_minus_posDef {b d β t : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 4) (hβ0 : 0 < β) (hβ1 : β ≤ 1 / 2)
+  (ht : 0 < t) :
+  have q := Real.exp (2 * GreenV5.DoubleExp.Phi b d t - 2 * β * t);
+  have P := GreenV5.DoubleExp.P_fn b d t;
+  have T := GreenV5.DoubleExp.T_fn b d t;
+  have k := GreenV5.Schur.corrK β t;
+  have k' := GreenV5.Schur.corrK' β t;
+  (∀ (v₁ v₂ : ℂ), v₁ ≠ 0 ∨ v₂ ≠ 0 → 0 < GreenV5.Orientation.hermForm (q * (2 * β)) (q * (T / P)) 0 v₁ v₂) ∧
+    ∀ (v₁ v₂ : ℂ),
+      v₁ ≠ 0 ∨ v₂ ≠ 0 →
+        0 <
+          GreenV5.Orientation.hermForm (q * (2 * β)) (q * (((1 + k) * (T - 4 * β) + k') / P)) (Complex.I * ↑(q * k)) v₁
+            v₂
+'GreenV5.Schur.H_plus_and_H_minus_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.GaussianCosh.fourierProfile_zero_eq (b : ℝ) (α : ℂ) :
+  GreenV5.GaussianCosh.fourierProfile b 0 α = GreenV5.GaussianCosh.F0_closed b α
+'GreenV5.GaussianCosh.fourierProfile_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.GaussianCosh.fourierProfile_zero_differentiable (b : ℝ) :
+  Differentiable ℂ (GreenV5.GaussianCosh.fourierProfile b 0)
+'GreenV5.GaussianCosh.fourierProfile_zero_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff (b : ℝ) (α : ℂ) :
+  GreenV5.GaussianCosh.fourierProfile b 0 α = 0 ↔
+    ∃ k, α = ↑((2 * ↑k + 1) * 20 * Real.pi) + ↑b * Complex.I ∨ α = ↑((2 * ↑k + 1) * 20 * Real.pi) - ↑b * Complex.I
+'GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.GaussianCosh.fourierProfile_zero_root (b : ℝ) :
+  GreenV5.GaussianCosh.fourierProfile b 0 (GreenV5.GaussianCosh.alpha0 b) = 0
+'GreenV5.GaussianCosh.fourierProfile_zero_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.GaussianCosh.fourierProfile_zero_simple {b : ℝ} (hb : 0 < b) :
+  deriv (GreenV5.GaussianCosh.fourierProfile b 0) (GreenV5.GaussianCosh.alpha0 b) ≠ 0
+'GreenV5.GaussianCosh.fourierProfile_zero_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower {b : ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) {α : ℂ}
+  (hα : α ∈ Metric.sphere (GreenV5.GaussianCosh.alpha0 b) (GreenV5.GaussianCosh.radius b)) :
+  GreenV5.GaussianCosh.margin b ≤ ‖GreenV5.GaussianCosh.fourierProfile b 0 α‖
+'GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg {b : ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) :
+  deriv (GreenV5.GaussianCosh.F0_real b) (20 * Real.pi) ^ 2 -
+      GreenV5.GaussianCosh.F0_real b (20 * Real.pi) * deriv (deriv (GreenV5.GaussianCosh.F0_real b)) (20 * Real.pi) <
+    0
+'GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.KB_le {b B : ℝ} (hB : 0 ≤ B) :
+  GreenV5.Perturbation.KB b B ≤ 4 * √(Real.pi / 10) * Real.exp ((B + 3) ^ 2 / 40)
+'GreenV5.Perturbation.KB_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.KB_half_lt_four (b : ℝ) : GreenV5.Perturbation.KB b (1 / 2) < 4
+'GreenV5.Perturbation.KB_half_lt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.fourierProfile_perturbation_bound {b d B : ℝ} (hd : 0 ≤ d) {α : ℂ} (hα : |α.im| ≤ B) :
+  ‖GreenV5.GaussianCosh.fourierProfile b d α - GreenV5.GaussianCosh.fourierProfile b 0 α‖ ≤
+    d * GreenV5.Perturbation.KB b B
+'GreenV5.Perturbation.fourierProfile_perturbation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.fourierProfile_tendstoUniformlyOn (b B : ℝ) :
+  TendstoUniformlyOn (fun d => GreenV5.GaussianCosh.fourierProfile b d) (GreenV5.GaussianCosh.fourierProfile b 0)
+    (nhdsWithin 0 (Set.Ioi 0)) {α | |α.im| ≤ B}
+'GreenV5.Perturbation.fourierProfile_tendstoUniformlyOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.fourierProfile_differentiable {b d : ℝ} (hd : 0 ≤ d) :
+  Differentiable ℂ (GreenV5.GaussianCosh.fourierProfile b d)
+'GreenV5.Perturbation.fourierProfile_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 < r)
+  (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ < ‖f z‖) :
+  ∮ (z : ℂ) in C(a, r), logDeriv g z = ∮ (z : ℂ) in C(a, r), logDeriv f z
+'GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul {a : ℂ} {r : ℝ} (hr : 0 < r) (n : ℕ) (q : ℂ → ℂ) :
+  Differentiable ℂ q →
+    (∀ z ∈ Metric.sphere a r, q z ≠ 0) →
+      (∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w ≤ n) →
+        ∃ k,
+          ∮ (z : ℂ) in C(a, r), logDeriv q z = ↑k * (2 * ↑Real.pi * Complex.I) ∧
+            ∀ (hfin : {z | z ∈ Metric.closedBall a r ∧ q z = 0}.Finite), k = ∑ w ∈ hfin.toFinset, analyticOrderNatAt q w
+'GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.rouche_unique_simple_zero {f g : ℂ → ℂ} {a : ℂ} {r : ℝ} (hr : 0 < r) (hf : Differentiable ℂ f)
+  (hg : Differentiable ℂ g) (hfa : f a = 0) (hfda : deriv f a ≠ 0)
+  (hf_nz : ∀ z ∈ Metric.closedBall a r, z ≠ a → f z ≠ 0) (hrouche : ∀ z ∈ Metric.sphere a r, ‖g z - f z‖ < ‖f z‖) :
+  ∃! z, z ∈ Metric.ball a r ∧ g z = 0 ∧ deriv g z ≠ 0
+'GreenV5.Perturbation.rouche_unique_simple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.extended_green_nogo_theorem {b d : ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) (hd0 : 0 < d)
+  (hd1 : d ≤ 10 ^ (-51) * GreenV5.GaussianCosh.radius b * (2 * b - GreenV5.GaussianCosh.radius b)) :
+  have r := GreenV5.GaussianCosh.radius b;
+  (∀ (t : ℝ), GreenV5.DoubleExp.profile b d (-t) = GreenV5.DoubleExp.profile b d t) ∧
+    (∀ (t : ℝ), 0 < GreenV5.DoubleExp.profile b d t) ∧
+      ContDiff ℝ ⊤ (GreenV5.DoubleExp.profile b d) ∧
+        (∀ (t : ℝ), GreenV5.DoubleExp.profile b d t ≤ 2 * Real.exp (-(d / 2) * Real.exp (2 * |t|) - 10 * t ^ 2 + |t|)) ∧
+          StrictConvexOn ℝ Set.univ (GreenV5.DoubleExp.Phi b d) ∧
+            (∀ (t : ℝ), 19 ≤ GreenV5.DoubleExp.P_fn b d t) ∧
+              (∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → GreenV5.DoubleExp.P_fn b d t < 22) ∧
+                (∀ (t : ℝ), 0 < t → 27 * t < GreenV5.DoubleExp.T_fn b d t) ∧
+                  (∀ (β t : ℝ), 0 < β → β ≤ 1 / 2 → 0 < t → 0 < GreenV5.Schur.G_beta b d β t) ∧
+                    (∀ (β α_n : ℝ),
+                        0 < β → Filter.Tendsto (GreenV5.Orientation.boundaryFluxBound β α_n) Filter.atTop (nhds 0)) ∧
+                      (∃! z,
+                          z ∈ Metric.ball (GreenV5.GaussianCosh.alpha0 b) r ∧
+                            GreenV5.GaussianCosh.fourierProfile b d z = 0 ∧
+                              deriv (GreenV5.GaussianCosh.fourierProfile b d) z ≠ 0) ∧
+                        ∃ z, 0 < z.im ∧ z.im < 1 / 2 ∧ GreenV5.GaussianCosh.fourierProfile b d z = 0
+'GreenV5.Perturbation.extended_green_nogo_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Perturbation.laguerre_violation_persists_small_delta {b : ℝ} (hb0 : 0 < b) (hb1 : b < 1 / 2) :
+  ∃ d0 > 0,
+    ∀ d ∈ Set.Ioc 0 d0,
+      have F := fun x => (GreenV5.GaussianCosh.fourierProfile b d ↑x).re;
+      deriv F (20 * Real.pi) ^ 2 - F (20 * Real.pi) * deriv (deriv F) (20 * Real.pi) < 0
+'GreenV5.Perturbation.laguerre_violation_persists_small_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV5.Arithmetic.trapezoid_step_identity {n : ℕ} (hn : 1 ≤ n) (s : ℂ) :
+  (↑n ^ (-s) + ↑(n + 1) ^ (-s)) / 2 - ∫ (x : ℝ) in ↑n..↑n + 1, ↑x ^ (-s) =
+    s * (s + 1) * ∫ (x : ℝ) in ↑n..↑n + 1, ↑(GreenV5.Arithmetic.trapKern n x) * ↑x ^ (-s - 2)
+'GreenV5.Arithmetic.trapezoid_step_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.trapezoid_step_bound {n : ℕ} (hn : 1 ≤ n) {s : ℂ} (hs : 0 < s.re) :
+  ‖(↑n ^ (-s) + ↑(n + 1) ^ (-s)) / 2 - ∫ (x : ℝ) in ↑n..↑n + 1, ↑x ^ (-s)‖ ≤
+    ‖s * (s + 1)‖ / (8 * (s.re + 1)) * (↑n ^ (-s.re - 1) - ↑(n + 1) ^ (-s.re - 1))
+'GreenV5.Arithmetic.trapezoid_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.trapRem_differentiableOn {N : ℕ} (hN : 1 ≤ N) :
+  DifferentiableOn ℂ (GreenV5.Arithmetic.trapRem N) {s | 0 < s.re}
+'GreenV5.Arithmetic.trapRem_differentiableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
+  riemannZeta s = GreenV5.Arithmetic.Z_N N s + GreenV5.Arithmetic.trapRem N s
+'GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.trapezoid_error_bound {N : ℕ} (hN : 1 ≤ N) {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
+  ‖riemannZeta s - GreenV5.Arithmetic.Z_N N s‖ ≤ GreenV5.Arithmetic.D_N N s
+'GreenV5.Arithmetic.trapezoid_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.moebius_mul_dirichlet_eq (H N : ℕ) (s : ℂ) :
+  GreenV5.Arithmetic.moebiusPoly H s * ∑ n ∈ Finset.Icc 1 N, ↑n ^ (-s) =
+    ∑ k ∈ Finset.Icc 1 (H * N), ↑(GreenV5.Arithmetic.truncCoeff H N k) * ↑k ^ (-s)
+'GreenV5.Arithmetic.moebius_mul_dirichlet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.truncCoeff_one {H N : ℕ} (hH : 1 ≤ H) (hN : 1 ≤ N) : GreenV5.Arithmetic.truncCoeff H N 1 = 1
+'GreenV5.Arithmetic.truncCoeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.truncCoeff_eq_zero {H N k : ℕ} (hk1 : 1 < k) (hk : k ≤ min H N) :
+  GreenV5.Arithmetic.truncCoeff H N k = 0
+'GreenV5.Arithmetic.truncCoeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.zeta_ne_zero_of_moebius_trapezoid {H N : ℕ} {s : ℂ}
+  (hrem : ‖riemannZeta s - GreenV5.Arithmetic.Z_N N s‖ ≤ GreenV5.Arithmetic.D_N N s)
+  (hpos :
+    ‖GreenV5.Arithmetic.moebiusPoly H s‖ * GreenV5.Arithmetic.D_N N s <
+      (GreenV5.Arithmetic.moebiusPoly H s * GreenV5.Arithmetic.Z_N N s).re) :
+  riemannZeta s ≠ 0
+'GreenV5.Arithmetic.zeta_ne_zero_of_moebius_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.zeta_ne_zero_of_trapezoid_re {N : ℕ} {s : ℂ}
+  (hrem : ‖riemannZeta s - GreenV5.Arithmetic.Z_N N s‖ ≤ GreenV5.Arithmetic.D_N N s)
+  (hpos : GreenV5.Arithmetic.D_N N s < (GreenV5.Arithmetic.Z_N N s).re) : riemannZeta s ≠ 0
+'GreenV5.Arithmetic.zeta_ne_zero_of_trapezoid_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.riemannZeta_re_gt_two_of_box {N : ℕ} {s : ℂ}
+  (hrem : ‖riemannZeta s - GreenV5.Arithmetic.Z_N N s‖ ≤ GreenV5.Arithmetic.D_N N s)
+  (hZ : 25 / 12 < (GreenV5.Arithmetic.Z_N N s).re) (hD : GreenV5.Arithmetic.D_N N s ≤ 1 / 12) :
+  2 < (riemannZeta s).re ∧ riemannZeta s ≠ 0
+'GreenV5.Arithmetic.riemannZeta_re_gt_two_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.thetaR_lower {t : ℝ} (ht : 0 ≤ t) :
+  Real.pi * (2 * Real.pi - 3) * Real.exp (9 * t / 2 - Real.pi * Real.exp (2 * t)) ≤ GreenV5.Arithmetic.thetaR t
+'GreenV5.Arithmetic.thetaR_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.thetaR_upper {t : ℝ} (ht : 0 ≤ t) :
+  GreenV5.Arithmetic.thetaR t ≤ 192 * Real.pi ^ 2 * Real.exp (9 * t / 2 - Real.pi * Real.exp (2 * t))
+'GreenV5.Arithmetic.thetaR_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi {b d : ℝ} (hd0 : 0 ≤ d) (hd1 : d < 2 * Real.pi) :
+  Filter.Tendsto (fun t => GreenV5.DoubleExp.profile b d t / GreenV5.Arithmetic.thetaR t) Filter.atTop Filter.atTop
+'GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.ratio_dichotomy_ge_two_pi {b d : ℝ} (hd : 2 * Real.pi ≤ d) :
+  Filter.Tendsto (fun t => GreenV5.DoubleExp.profile b d t / GreenV5.Arithmetic.thetaR t) Filter.atTop (nhds 0)
+'GreenV5.Arithmetic.ratio_dichotomy_ge_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.no_countermodel_comparable_to_thetaR {b d : ℝ} (hd : 0 ≤ d) :
+  ¬∃ C₁ C₂,
+      0 < C₁ ∧
+        0 < C₂ ∧
+          ∀ (t : ℝ),
+            0 ≤ t →
+              C₁ ≤ GreenV5.DoubleExp.profile b d t / GreenV5.Arithmetic.thetaR t ∧
+                GreenV5.DoubleExp.profile b d t / GreenV5.Arithmetic.thetaR t ≤ C₂
+'GreenV5.Arithmetic.no_countermodel_comparable_to_thetaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV5.Arithmetic.vaughan_dirichlet_identity (a : ArithmeticFunction ℤ) :
+  ArithmeticFunction.moebius =
+    2 * a - a * a * ↑ArithmeticFunction.zeta +
+      (ArithmeticFunction.moebius - a) * (ArithmeticFunction.moebius - a) * ↑ArithmeticFunction.zeta
+'GreenV5.Arithmetic.vaughan_dirichlet_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3._simp_1_1 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_15 []
+DEPS GreenV5.Perturbation.logDeriv_mul_eq._simp_1_5 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2._simp_1_5 []
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_4 []
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_differentiable [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.F0_closed,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq,
+ GreenV5.GaussianCosh.F0_closed_differentiable]
+DEPS GreenV5.Orientation.boundaryFluxBound._proof_3 []
+DEPS GreenV5.DoubleExp.Phi_strictConvexOn [GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.hasDerivAt_Phi,
+ GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.P_fn_ge_19]
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._simp_1_10 []
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor._simp_1_6 []
+DEPS GreenV5.Schur.corrK [GreenV5.Schur.corrF]
+DEPS GreenV5.GaussianCosh.F0_closed._proof_1 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_13 []
+DEPS GreenV5.Perturbation.profile_fourier_integrable [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile_pow_exp_integrable,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos]
+DEPS GreenV5.Perturbation.KB_le [GreenV5.Perturbation.KB,
+ GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.double_exp_upper,
+ GreenV5.DoubleExp.cosh_two_bounds,
+ GreenV5.Perturbation.KB_integrable,
+ GreenV5.Perturbation.integral_gauss_abs_le]
+DEPS GreenV5.Arithmetic.thetaR_lower [GreenV5.Arithmetic.thetaR,
+ GreenV5.Arithmetic.thetaR_summable,
+ GreenV5.Arithmetic.thetaR_term_nonneg]
+DEPS GreenV5.Arithmetic.nat_cpow_neg_differentiable [GreenV5.Arithmetic.nat_cpow_neg_differentiable._proof_1_1]
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior._simp_1_2 []
+DEPS GreenV5.Perturbation.entire_factor_zero []
+DEPS GreenV5.GaussianCosh.radius [GreenV5.GaussianCosh.radius._proof_1, GreenV5.GaussianCosh.radius._proof_2]
+DEPS GreenV5.DoubleExp.hasDerivAt_deriv_Phi [GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.deriv_Phi_eq,
+ GreenV5.DoubleExp.hasDerivAt_logTerm1]
+DEPS GreenV5.Arithmetic.thetaR_upper._proof_1_1 []
+DEPS GreenV5.Arithmetic.zeta_ne_zero_of_moebius_trapezoid [GreenV5.Arithmetic.Z_N,
+ GreenV5.Arithmetic.D_N,
+ GreenV5.Arithmetic.moebiusPoly]
+DEPS GreenV5.DoubleExp.logTerm3 [GreenV5.DoubleExp.cParam, GreenV5.DoubleExp.profile._proof_2]
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_5 []
+DEPS GreenV5.DoubleExp.profile_pow_exp_integrable [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.double_exp_upper,
+ GreenV5.DoubleExp.profile_pos]
+DEPS GreenV5.DoubleExp.P_fn_ge [GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.P_fn_eq,
+ GreenV5.DoubleExp.logTerm2_bounds]
+DEPS GreenV5.Arithmetic.intervalIntegral_cpow_differentiable._simp_1_2 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1._simp_1_3 []
+DEPS GreenV5.Arithmetic.trapKern_nonneg_le [GreenV5.Arithmetic.trapKern, GreenV5.Arithmetic.Z_N._proof_1]
+DEPS GreenV5.Orientation.boundaryFluxBound._proof_1 []
+DEPS GreenV5.GaussianCosh.norm_sin_ge_half []
+DEPS GreenV5.Perturbation.logDeriv_mul_eq._simp_1_1 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3._simp_1_2 []
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor._simp_1_7 []
+DEPS GreenV5.Schur.corrF [GreenV5.Schur.corrF._proof_1]
+DEPS GreenV5.Orientation.flux_integral_left [GreenV5.Orientation.reflected_hasDerivAt]
+DEPS GreenV5.DoubleExp.cosh_two_bounds []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche._simp_1_7 []
+DEPS GreenV5.Orientation.flux_integral_right []
+DEPS GreenV5.Orientation.left_matrix_posDef._simp_1_3 []
+DEPS GreenV5.Arithmetic.ratio_dichotomy_ge_two_pi [GreenV5.DoubleExp.profile,
+ GreenV5.Arithmetic.thetaR,
+ GreenV5.DoubleExp.double_exp_upper,
+ GreenV5.Arithmetic.thetaR_lower,
+ GreenV5.DoubleExp.profile_pos]
+DEPS GreenV5.Perturbation.logDeriv_mul_eq._simp_1_7 []
+DEPS GreenV5.Arithmetic.trapezoid_step_bound [GreenV5.Arithmetic.trapKern,
+ GreenV5.Arithmetic.trapezoid_step_identity,
+ GreenV5.Arithmetic.trapKern_nonneg_le]
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor._simp_1_2 []
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero._simp_1_3 []
+DEPS GreenV5.GaussianCosh.F0_closed._proof_2 []
+DEPS GreenV5.DoubleExp.logTerm4_abs_le_four [GreenV5.DoubleExp.logTerm4,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.logTerm4._proof_1,
+ GreenV5.DoubleExp.logTerm4._proof_2,
+ GreenV5.DoubleExp.cParam_pos,
+ GreenV5.DoubleExp.cParam_lt_one]
+DEPS GreenV5.Arithmetic.D_N [GreenV5.Arithmetic.D_N._proof_1]
+DEPS GreenV5.Schur.corrF._proof_1 []
+DEPS GreenV5.DoubleExp.logTerm3_abs_le_four_mul [GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.logTerm4,
+ GreenV5.DoubleExp.hasDerivAt_logTerm3,
+ GreenV5.DoubleExp.logTerm4_abs_le_four]
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior [GreenV5.Schur.corrK,
+ GreenV5.Schur.corrK',
+ GreenV5.Schur.corrF,
+ GreenV5.Schur.corrF',
+ GreenV5.Schur.hasDerivAt_corrF]
+DEPS GreenV5.DoubleExp.logTerm4._proof_1 []
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior._simp_1_8 []
+DEPS GreenV5.DoubleExp.cParam_pos [GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.cParam._proof_1,
+ GreenV5.DoubleExp.cParam._proof_2]
+DEPS GreenV5.DoubleExp.cParam._proof_2 []
+DEPS GreenV5.Schur.schurPoly_pos [GreenV5.Schur.schurPoly,
+ GreenV5.Schur.schurPoly_quarter_pos,
+ GreenV5.Schur.corrF,
+ GreenV5.Schur.schurPoly._proof_1,
+ GreenV5.Schur.schurPoly._proof_2,
+ GreenV5.Schur.corrF',
+ GreenV5.Schur.schurPoly._proof_3,
+ GreenV5.Schur.corrF._proof_1,
+ GreenV5.Schur.corrF'._proof_1]
+DEPS GreenV5.Arithmetic.hasDerivAt_ofReal_cpow []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_4 []
+DEPS GreenV5.Orientation.right_matrix_posDef [GreenV5.Orientation.hermForm,
+ GreenV5.Orientation.hermForm_posDef_iff_schur,
+ GreenV5.Orientation.right_matrix_posDef._simp_1_1]
+DEPS GreenV5.DoubleExp.logTerm1_bounds [GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.cParam_pos,
+ GreenV5.DoubleExp.denom_pos,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.hasDerivAt_logTerm1,
+ GreenV5.DoubleExp.logTerm2_bounds]
+DEPS GreenV5.DoubleExp.cParam [GreenV5.DoubleExp.cParam._proof_1, GreenV5.DoubleExp.cParam._proof_2]
+DEPS GreenV5.Schur.schurPoly [GreenV5.Schur.corrF,
+ GreenV5.Schur.schurPoly._proof_1,
+ GreenV5.Schur.schurPoly._proof_2,
+ GreenV5.Schur.corrF',
+ GreenV5.Schur.schurPoly._proof_3]
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_zero._simp_1_1 []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche._simp_1_3 []
+DEPS GreenV5.DoubleExp.logTerm3.eq_1 [GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile._proof_2]
+DEPS GreenV5.Arithmetic.truncCoeff_one [GreenV5.Arithmetic.truncCoeff]
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche._simp_1_6 []
+DEPS GreenV5.Arithmetic.trapezoid_error_bound [GreenV5.Arithmetic.Z_N,
+ GreenV5.Arithmetic.D_N,
+ GreenV5.Arithmetic.trapRem,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem,
+ GreenV5.Arithmetic.norm_trapRem_le]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1._simp_1_6 []
+DEPS GreenV5.Schur.schurPoly._proof_2 []
+DEPS GreenV5.Schur.schurPoly._proof_1 []
+DEPS GreenV5.GaussianCosh.F0_closed._proof_3 []
+DEPS GreenV5.Arithmetic.thetaR._proof_2 []
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_root [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.DoubleExp.double_exp_upper [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.cParam_lt_one,
+ GreenV5.DoubleExp.cosh_eq_abs_bounds,
+ GreenV5.DoubleExp.cosh_two_bounds,
+ GreenV5.DoubleExp.denom_pos]
+DEPS GreenV5.Arithmetic.trapRem [GreenV5.Arithmetic.trapRemTerm]
+DEPS GreenV5.Arithmetic.moebius_mul_dirichlet_eq [GreenV5.Arithmetic.moebiusPoly,
+ GreenV5.Arithmetic.truncCoeff,
+ GreenV5.Arithmetic.nat_cpow_neg_mul,
+ GreenV5.Arithmetic.moebius_mul_dirichlet_eq._simp_1_2,
+ GreenV5.Arithmetic.moebius_mul_dirichlet_eq._simp_1_1,
+ GreenV5.Arithmetic.moebius_mul_dirichlet_eq._proof_1_3,
+ GreenV5.Arithmetic.moebius_mul_dirichlet_eq._simp_1_4,
+ GreenV5.Arithmetic.truncCoeff.eq_1]
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._simp_1_9 []
+DEPS GreenV5.Orientation.left_matrix_posDef [GreenV5.Orientation.hermForm,
+ GreenV5.Orientation.hermForm_posDef_iff_schur]
+DEPS GreenV5.DoubleExp.denom_pos [GreenV5.DoubleExp.cParam, GreenV5.DoubleExp.cParam_pos]
+DEPS GreenV5.Perturbation.extended_green_nogo_theorem._simp_1_2 []
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_6 []
+DEPS GreenV5.Orientation.boundary_flux_tendsto_zero [GreenV5.Orientation.boundaryFluxBound]
+DEPS GreenV5.Orientation.boundaryFluxBound._proof_2 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_2 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1._simp_1_5 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_14 []
+DEPS GreenV5.DoubleExp.profile_pos [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.denom_pos]
+DEPS GreenV5.Perturbation.KB_integrable [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV5.DoubleExp.double_exp_upper,
+ GreenV5.DoubleExp.cosh_two_bounds]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2._simp_1_4 []
+DEPS GreenV5.Arithmetic.norm_trapRem_le [GreenV5.Arithmetic.trapRem,
+ GreenV5.Arithmetic.D_N,
+ GreenV5.Arithmetic.summable_telescope_rpow,
+ GreenV5.Arithmetic.D_N._proof_1,
+ GreenV5.Arithmetic.trapRemTerm,
+ GreenV5.Arithmetic.norm_trapRemTerm_le]
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one [GreenV5.Arithmetic.Z_N,
+ GreenV5.Arithmetic.trapRem,
+ GreenV5.Arithmetic.trapRemTerm,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_1,
+ GreenV5.Arithmetic.hasDerivAt_ofReal_cpow,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_9,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_10,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.summable_telescope_rpow,
+ GreenV5.Arithmetic.norm_trapRemTerm_le,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_11,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_12,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_13,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_14,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_15,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_16,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_17]
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_real_eq [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.F0_real,
+ GreenV5.GaussianCosh.F0_closed,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.Perturbation.fourierProfile_tendstoUniformlyOn [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.Perturbation.KB,
+ GreenV5.DoubleExp.profile,
+ GreenV5.Perturbation.KB._proof_1,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV5.Perturbation.fourierProfile_perturbation_bound]
+DEPS GreenV5.DoubleExp.profile_eq_exp_neg_Phi [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.logTerm,
+ GreenV5.DoubleExp.denom_pos]
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche._simp_1_2 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_9 []
+DEPS GreenV5.GaussianCosh.radius._proof_1 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_5 []
+DEPS GreenV5.Perturbation.logDeriv_mul_eq []
+DEPS GreenV5.Arithmetic.pow4_exp_neg_le []
+DEPS GreenV5.DoubleExp.cosh_one_lt_two []
+DEPS GreenV5.GaussianCosh.radius_lt_b [GreenV5.GaussianCosh.radius,
+ GreenV5.GaussianCosh.radius._proof_1,
+ GreenV5.GaussianCosh.radius._proof_2]
+DEPS GreenV5.Arithmetic.Z_N [GreenV5.Arithmetic.Z_N._proof_1]
+DEPS GreenV5.Perturbation.logDeriv_mul_eq._simp_1_4 []
+DEPS GreenV5.Orientation.flux_limit_balance [GreenV5.Orientation.flux_integral_left,
+ GreenV5.Orientation.flux_integral_right]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1._simp_1_7 []
+DEPS GreenV5.Orientation.left_matrix_posDef._simp_1_1 []
+DEPS GreenV5.DoubleExp.logTerm4 [GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.logTerm4._proof_1,
+ GreenV5.DoubleExp.logTerm4._proof_2]
+DEPS GreenV5.GaussianCosh.margin._proof_1 []
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_3 []
+DEPS GreenV5.Arithmetic.thetaR [GreenV5.Arithmetic.thetaR._proof_1,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.thetaR._proof_2]
+DEPS GreenV5.DoubleExp.Phi [GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.logTerm]
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_7 []
+DEPS GreenV5.Arithmetic.vaughan_dirichlet_identity []
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._simp_1_6 []
+DEPS GreenV5.DoubleExp.double_exp_lower [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.cosh_two_bounds,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.cParam_pos]
+DEPS GreenV5.DoubleExp.logTerm1.eq_1 [GreenV5.DoubleExp.logTerm1, GreenV5.DoubleExp.cParam]
+DEPS GreenV5.Perturbation.logDeriv_mul_eq._simp_1_3 []
+DEPS GreenV5.Orientation.hermForm [GreenV5.Orientation.boundaryFluxBound._proof_1]
+DEPS GreenV5.Arithmetic.thetaR_upper [GreenV5.Arithmetic.thetaR,
+ GreenV5.Arithmetic.thetaR_summable,
+ GreenV5.Arithmetic.thetaR._proof_1,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.thetaR._proof_2,
+ GreenV5.Arithmetic.thetaR_upper._proof_1_1,
+ GreenV5.Arithmetic.pow4_exp_neg_le]
+DEPS GreenV5.Orientation.left_matrix_posDef._simp_1_2 []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche._simp_1_5 []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_zero []
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior._simp_1_3 []
+DEPS GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg [GreenV5.GaussianCosh.F0_real,
+ GreenV5.DoubleExp.cosh_one_lt_two,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.DoubleExp.logTerm2_bounds [GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.cParam_pos,
+ GreenV5.DoubleExp.denom_pos]
+DEPS GreenV5.Schur.corrK.eq_1 [GreenV5.Schur.corrK, GreenV5.Schur.corrF]
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor._simp_1_4 []
+DEPS GreenV5.Arithmetic.zeta_ne_zero_of_trapezoid_re [GreenV5.Arithmetic.Z_N,
+ GreenV5.Arithmetic.D_N,
+ GreenV5.Arithmetic.moebiusPoly,
+ GreenV5.Arithmetic.zeta_ne_zero_of_moebius_trapezoid]
+DEPS GreenV5.Arithmetic.nat_cpow_neg_mul []
+DEPS GreenV5.Perturbation.finite_zeros_closedBall []
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.F0_closed,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3,
+ GreenV5.GaussianCosh.one_add_cos_div_cosh_factor]
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor []
+DEPS GreenV5.Arithmetic.nat_cpow_neg_differentiable._proof_1_1 []
+DEPS GreenV5.Orientation.reflected_hasDerivAt []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_12 []
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior._simp_1_5 []
+DEPS GreenV5.Perturbation.KB [GreenV5.DoubleExp.profile, GreenV5.Perturbation.KB._proof_1]
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._simp_1_11 []
+DEPS GreenV5.GaussianCosh.margin_pos [GreenV5.GaussianCosh.margin,
+ GreenV5.GaussianCosh.radius,
+ GreenV5.GaussianCosh.radius_pos,
+ GreenV5.GaussianCosh.radius_lt_b,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.radius._proof_1,
+ GreenV5.GaussianCosh.margin._proof_1]
+DEPS GreenV5.DoubleExp.hasDerivAt_P_fn [GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.P_fn_eq,
+ GreenV5.DoubleExp.hasDerivAt_logTerm2]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1._simp_1_1 []
+DEPS GreenV5.Arithmetic.trapezoid_error_bound_gt_one [GreenV5.Arithmetic.Z_N,
+ GreenV5.Arithmetic.D_N,
+ GreenV5.Arithmetic.trapezoid_error_bound]
+DEPS GreenV5.Arithmetic.moebius_mul_dirichlet_eq._proof_1_3 []
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_1 []
+DEPS GreenV5.GaussianCosh.hasDerivAt_F0_closed [GreenV5.GaussianCosh.F0_closed,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.Perturbation.logDeriv_mul_eq._simp_1_6 []
+DEPS GreenV5.Perturbation.extended_green_nogo_theorem._simp_1_5 []
+DEPS GreenV5.Arithmetic.Z_N._proof_1 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_17 []
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn [GreenV5.Arithmetic.trapRem,
+ GreenV5.Arithmetic.trapRemTerm,
+ GreenV5.Arithmetic.intervalIntegral_cpow_differentiable,
+ GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_1,
+ GreenV5.Arithmetic.nat_cpow_neg_differentiable,
+ GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_2,
+ GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_3,
+ GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_4,
+ GreenV5.Arithmetic.norm_trapRemTerm_le]
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul [GreenV5.Perturbation.finite_zeros_closedBall,
+ GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul._proof_1_1,
+ GreenV5.Perturbation.circleIntegral_logDeriv_eq_zero,
+ GreenV5.Perturbation.entire_factor_zero,
+ GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul._proof_1_2,
+ GreenV5.Perturbation.logDeriv_mul_eq,
+ GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul._proof_1_3]
+DEPS GreenV5.GaussianCosh.radius_strip [GreenV5.GaussianCosh.radius,
+ GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.F0_closed._proof_3,
+ GreenV5.GaussianCosh.radius._proof_1,
+ GreenV5.GaussianCosh.radius._proof_2]
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower._simp_1_1 []
+DEPS GreenV5.Perturbation.integral_gauss_abs_le []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul._proof_1_1 []
+DEPS GreenV5.Orientation.hermForm_posDef_iff_schur [GreenV5.Orientation.hermForm,
+ GreenV5.Orientation.boundaryFluxBound._proof_1,
+ GreenV5.Orientation.hermForm_posDef_iff_schur._simp_1_1]
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero._simp_1_1 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2._simp_1_1 []
+DEPS GreenV5.Arithmetic.trapKern [GreenV5.Arithmetic.Z_N._proof_1]
+DEPS GreenV5.GaussianCosh.F0_closed [GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.Arithmetic.moebiusPoly.eq_1 [GreenV5.Arithmetic.moebiusPoly]
+DEPS GreenV5.Arithmetic.thetaR_term_nonneg []
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor._simp_1_5 []
+DEPS GreenV5.GaussianCosh.integral_gauss_linear []
+DEPS GreenV5.Perturbation.fourierProfile_perturbation_bound [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.Perturbation.KB,
+ GreenV5.DoubleExp.profile,
+ GreenV5.Perturbation.KB._proof_1,
+ GreenV5.Perturbation.profile_fourier_integrable,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV5.Perturbation.KB_integrable]
+DEPS GreenV5.Schur.G_beta._proof_1 []
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower [GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.radius,
+ GreenV5.GaussianCosh.margin,
+ GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.F0_closed,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3,
+ GreenV5.GaussianCosh.radius._proof_1,
+ GreenV5.GaussianCosh.margin._proof_1,
+ GreenV5.GaussianCosh.radius_pos,
+ GreenV5.GaussianCosh.radius._proof_2,
+ GreenV5.GaussianCosh.one_add_cos_div_cosh_factor,
+ GreenV5.GaussianCosh.norm_sin_ge_half,
+ GreenV5.DoubleExp.cosh_one_lt_two,
+ GreenV5.GaussianCosh.radius_lt_b]
+DEPS GreenV5.Perturbation.rouche_unique_simple_zero._proof_1_1 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_3 []
+DEPS GreenV5.Perturbation.fourierProfile_differentiable [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.DoubleExp.profile,
+ GreenV5.Perturbation.hasDerivAt_fourierProfile]
+DEPS GreenV5.Schur.schurPoly._proof_3 []
+DEPS GreenV5.DoubleExp.cParam._proof_1 []
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._simp_1_8 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_10 []
+DEPS GreenV5.Schur.corrF'._proof_1 []
+DEPS GreenV5.DoubleExp.logTerm [GreenV5.DoubleExp.cParam]
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero [GreenV5.Arithmetic.truncCoeff,
+ GreenV5.Arithmetic.truncCoeff_eq_zero._simp_1_1,
+ GreenV5.Arithmetic.truncCoeff_eq_zero._simp_1_2,
+ GreenV5.Arithmetic.truncCoeff_eq_zero._simp_1_3,
+ GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_4,
+ GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_5,
+ GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_6,
+ GreenV5.Arithmetic.truncCoeff_eq_zero._proof_1_7]
+DEPS GreenV5.DoubleExp.P_fn_eq [GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.hasDerivAt_deriv_Phi]
+DEPS GreenV5.Schur.G_beta [GreenV5.Schur.corrK,
+ GreenV5.DoubleExp.T_fn,
+ GreenV5.Schur.schurPoly._proof_2,
+ GreenV5.Schur.corrK',
+ GreenV5.DoubleExp.P_fn,
+ GreenV5.Schur.G_beta._proof_1]
+DEPS GreenV5.Perturbation.rouche_unique_simple_zero [GreenV5.Perturbation.entire_factor_zero,
+ GreenV5.Perturbation.logDeriv_mul_eq,
+ GreenV5.Perturbation.circleIntegral_logDeriv_eq_zero,
+ GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche,
+ GreenV5.Perturbation.finite_zeros_closedBall,
+ GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul,
+ GreenV5.Perturbation.rouche_unique_simple_zero._proof_1_1]
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior._simp_1_4 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1._simp_1_2 []
+DEPS GreenV5.DoubleExp.profile._proof_2 []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche._simp_1_1 []
+DEPS GreenV5.Arithmetic.moebiusPoly []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul._proof_1_3 []
+DEPS GreenV5.GaussianCosh.fourierProfile [GreenV5.DoubleExp.profile]
+DEPS GreenV5.Perturbation.laguerre_violation_persists_small_delta [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile_pow_exp_integrable,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV5.DoubleExp.cosh_two_bounds,
+ GreenV5.Perturbation.hasDerivAt_fourierProfile,
+ GreenV5.GaussianCosh.F0_real,
+ GreenV5.Perturbation.KB,
+ GreenV5.Perturbation.KB._proof_1,
+ GreenV5.GaussianCosh.fourierProfile_zero_real_eq,
+ GreenV5.Perturbation.fourierProfile_perturbation_bound,
+ GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg]
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior._simp_1_6 []
+DEPS GreenV5.Arithmetic.truncCoeff.eq_1 [GreenV5.Arithmetic.truncCoeff]
+DEPS GreenV5.Arithmetic.summable_telescope_rpow [GreenV5.Arithmetic.summable_telescope_rpow._proof_1_1]
+DEPS GreenV5.Arithmetic.D_N._proof_1 []
+DEPS GreenV5.Perturbation.extended_green_nogo_theorem.match_1_3 [GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.radius,
+ GreenV5.GaussianCosh.fourierProfile]
+DEPS GreenV5.DoubleExp.log_profile_double_exp_asymp [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV5.DoubleExp.double_exp_lower,
+ GreenV5.DoubleExp.double_exp_upper]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2 [GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.denom_pos,
+ GreenV5.DoubleExp.profile._proof_2]
+DEPS GreenV5.DoubleExp.cParam_lt_one [GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.cParam._proof_1,
+ GreenV5.DoubleExp.cParam._proof_2]
+DEPS GreenV5.GaussianCosh.alpha0 [GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.Arithmetic.moebius_mul_dirichlet_eq._simp_1_4 []
+DEPS GreenV5.GaussianCosh.F0_real [GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm [GreenV5.DoubleExp.logTerm,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.denom_pos]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2._simp_1_6 []
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor._simp_1_3 []
+DEPS GreenV5.Perturbation.hasDerivAt_fourierProfile [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.Perturbation.profile_fourier_integrable,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV5.DoubleExp.profile_pow_exp_integrable]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3._simp_1_6 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_7 []
+DEPS GreenV5.DoubleExp.logTerm4._proof_2 []
+DEPS GreenV5.DoubleExp.profile_even [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam]
+DEPS GreenV5.Arithmetic.trapRemTerm [GreenV5.Arithmetic.Z_N._proof_1]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3._simp_1_5 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_1 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1._simp_1_4 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_16 []
+DEPS GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi [GreenV5.DoubleExp.profile,
+ GreenV5.Arithmetic.thetaR,
+ GreenV5.Arithmetic.tendsto_exp_two_sub_quad_atTop,
+ GreenV5.DoubleExp.double_exp_lower,
+ GreenV5.Arithmetic.thetaR_upper,
+ GreenV5.Arithmetic.thetaR_lower,
+ GreenV5.DoubleExp.profile_pos]
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_eq [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.F0_closed,
+ GreenV5.DoubleExp.profile,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.GaussianCosh.integral_gauss_linear,
+ GreenV5.DoubleExp.cParam._proof_1,
+ GreenV5.DoubleExp.cParam._proof_2]
+DEPS GreenV5.Perturbation.KB_half_lt_four [GreenV5.Perturbation.KB, GreenV5.Perturbation.KB_le]
+DEPS GreenV5.Arithmetic.moebius_mul_dirichlet_eq._simp_1_2 []
+DEPS GreenV5.Arithmetic.thetaR_summable [GreenV5.Arithmetic.thetaR_term_nonneg, GreenV5.Arithmetic.pow4_exp_neg_le]
+DEPS GreenV5.DoubleExp.T_fn [GreenV5.DoubleExp.profile._proof_2, GreenV5.DoubleExp.Phi, GreenV5.DoubleExp.P_fn]
+DEPS GreenV5.GaussianCosh.norm_sin_ge_half._simp_1_1 []
+DEPS GreenV5.Orientation.left_matrix_posDef._simp_1_5 []
+DEPS GreenV5.DoubleExp.profile._proof_1 []
+DEPS GreenV5.DoubleExp.logTerm2 [GreenV5.DoubleExp.cParam]
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche._simp_1_4 []
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche [GreenV5.Perturbation.logDeriv_mul_eq]
+DEPS GreenV5.Schur.corrF' [GreenV5.Schur.corrF._proof_1, GreenV5.Schur.corrF'._proof_1]
+DEPS GreenV5.Perturbation.extended_green_nogo_theorem._simp_1_1 []
+DEPS GreenV5.Orientation.hermForm_posDef_iff_schur._simp_1_1 []
+DEPS GreenV5.Orientation.boundary_flux_majorized [GreenV5.Orientation.boundaryFluxBound,
+ GreenV5.Orientation.boundary_flux_majorized._simp_1_1]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2._simp_1_2 []
+DEPS GreenV5.Orientation.boundaryFluxBound [GreenV5.Orientation.boundaryFluxBound._proof_1,
+ GreenV5.Orientation.boundaryFluxBound._proof_2,
+ GreenV5.Orientation.boundaryFluxBound._proof_3]
+DEPS GreenV5.DoubleExp.cosh_eq_abs_bounds []
+DEPS GreenV5.DoubleExp.hasDerivAt_Phi [GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.logTerm,
+ GreenV5.DoubleExp.hasDerivAt_logTerm]
+DEPS GreenV5.Arithmetic.moebius_mul_dirichlet_eq._simp_1_1 []
+DEPS GreenV5.DoubleExp.logTerm1 [GreenV5.DoubleExp.cParam]
+DEPS GreenV5.DoubleExp.P_fn_ge_19 [GreenV5.DoubleExp.P_fn, GreenV5.DoubleExp.P_fn_ge]
+DEPS GreenV5.Arithmetic.truncCoeff_eq_zero._simp_1_2 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3._simp_1_4 []
+DEPS GreenV5.Arithmetic.truncCoeff []
+DEPS GreenV5.Schur.G_beta_pos_all [GreenV5.Schur.G_beta,
+ GreenV5.DoubleExp.T_fn,
+ GreenV5.DoubleExp.T_fn_gt_27,
+ GreenV5.Schur.corrF,
+ GreenV5.Schur.corrF._proof_1,
+ GreenV5.Schur.corrK,
+ GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.P_fn_lt_22,
+ GreenV5.Schur.schurPoly,
+ GreenV5.Schur.schurPoly_pos,
+ GreenV5.Schur.corrF',
+ GreenV5.Schur.corrK',
+ GreenV5.Schur.corrF'._proof_1,
+ GreenV5.Schur.schurPoly._proof_1,
+ GreenV5.Schur.schurPoly._proof_2,
+ GreenV5.Schur.schurPoly._proof_3,
+ GreenV5.Schur.G_beta._proof_1,
+ GreenV5.Schur.G_beta_pos_all._simp_1_3]
+DEPS GreenV5.Perturbation.hasDerivAt_fourierProfile._simp_1_1 []
+DEPS GreenV5.Perturbation.KB._proof_1 []
+DEPS GreenV5.Arithmetic.riemannZeta_re_gt_two_of_box [GreenV5.Arithmetic.Z_N, GreenV5.Arithmetic.D_N]
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_6 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._proof_1_11 []
+DEPS GreenV5.DoubleExp.P_fn_lt_22 [GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.P_fn_eq,
+ GreenV5.DoubleExp.logTerm2_bounds,
+ GreenV5.DoubleExp.cosh_one_lt_two]
+DEPS GreenV5.Schur.H_plus_and_H_minus_posDef [GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.T_fn,
+ GreenV5.Schur.corrK,
+ GreenV5.Schur.corrK',
+ GreenV5.Orientation.hermForm,
+ GreenV5.DoubleExp.P_fn_ge_19,
+ GreenV5.DoubleExp.T_fn_gt_27,
+ GreenV5.Schur.G_beta,
+ GreenV5.Schur.G_beta_pos_all,
+ GreenV5.Orientation.right_matrix_posDef,
+ GreenV5.Orientation.left_matrix_posDef]
+DEPS GreenV5.GaussianCosh.F0_real.eq_1 [GreenV5.GaussianCosh.F0_real,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem [GreenV5.Arithmetic.Z_N,
+ GreenV5.Arithmetic.trapRem,
+ GreenV5.Arithmetic.nat_cpow_neg_differentiable,
+ GreenV5.Arithmetic.trapRem_differentiableOn,
+ GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one]
+DEPS GreenV5.DoubleExp.profile_smooth [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam]
+DEPS GreenV5.Arithmetic.thetaR._proof_1 []
+DEPS GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one._simp_1_8 []
+DEPS GreenV5.DoubleExp.deriv_P_fn_eq [GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.hasDerivAt_P_fn]
+DEPS GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul._proof_1_2 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2._simp_1_7 []
+DEPS GreenV5.DoubleExp.profile.eq_1 [GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam]
+DEPS GreenV5.Schur.schurPoly_quarter_pos [GreenV5.Schur.schurPoly,
+ GreenV5.Schur.corrF,
+ GreenV5.Schur.schurPoly._proof_1,
+ GreenV5.Schur.schurPoly._proof_2,
+ GreenV5.Schur.corrF',
+ GreenV5.Schur.schurPoly._proof_3,
+ GreenV5.Schur.corrF._proof_1,
+ GreenV5.Schur.corrF'._proof_1]
+DEPS GreenV5.Orientation.left_matrix_posDef._simp_1_7 []
+DEPS GreenV5.Orientation.left_matrix_posDef._simp_1_6 []
+DEPS GreenV5.Arithmetic.trapezoid_step_identity [GreenV5.Arithmetic.trapKern,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.hasDerivAt_ofReal_cpow]
+DEPS GreenV5.Arithmetic.no_countermodel_comparable_to_thetaR [GreenV5.DoubleExp.profile,
+ GreenV5.Arithmetic.thetaR,
+ GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi,
+ GreenV5.Arithmetic.ratio_dichotomy_ge_two_pi]
+DEPS GreenV5.Schur.corrK' [GreenV5.Schur.corrF']
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_4 []
+DEPS GreenV5.DoubleExp.T_fn_gt_27 [GreenV5.DoubleExp.T_fn,
+ GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.P_fn_ge_19,
+ GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.Phi_deriv_ge,
+ GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.deriv_P_fn_eq,
+ GreenV5.DoubleExp.logTerm3_abs_le_four_mul,
+ GreenV5.DoubleExp.sinh_le_mul_cosh,
+ GreenV5.DoubleExp.P_fn_ge,
+ GreenV5.DoubleExp.profile._proof_2]
+DEPS GreenV5.GaussianCosh.F0_closed_differentiable [GreenV5.GaussianCosh.F0_closed,
+ GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.F0_closed._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3._simp_1_3 []
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._proof_1_2 []
+DEPS GreenV5.Arithmetic.norm_trapRemTerm_le [GreenV5.Arithmetic.trapRemTerm,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.trapezoid_step_bound,
+ GreenV5.Arithmetic.norm_trapRemTerm_le._proof_1_1]
+DEPS GreenV5.Arithmetic.intervalIntegral_cpow_differentiable [GreenV5.Arithmetic.hasDerivAt_ofReal_cpow]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm1 [GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.logTerm2,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.denom_pos]
+DEPS GreenV5.DoubleExp.P_fn [GreenV5.DoubleExp.Phi]
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._simp_1_7 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3._simp_1_7 []
+DEPS GreenV5.Perturbation.extended_green_nogo_theorem [GreenV5.GaussianCosh.radius,
+ GreenV5.DoubleExp.profile,
+ GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.P_fn,
+ GreenV5.DoubleExp.T_fn,
+ GreenV5.Schur.G_beta,
+ GreenV5.Orientation.boundaryFluxBound,
+ GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.radius_pos,
+ GreenV5.GaussianCosh.radius_lt_b,
+ GreenV5.GaussianCosh.radius_strip,
+ GreenV5.GaussianCosh.radius._proof_1,
+ GreenV5.GaussianCosh.radius._proof_2,
+ GreenV5.GaussianCosh.F0_closed._proof_3,
+ GreenV5.Perturbation.KB,
+ GreenV5.Perturbation.fourierProfile_perturbation_bound,
+ GreenV5.Perturbation.KB_half_lt_four,
+ GreenV5.GaussianCosh.margin,
+ GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower,
+ GreenV5.GaussianCosh.margin_pos,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff,
+ GreenV5.Perturbation.rouche_unique_simple_zero,
+ GreenV5.GaussianCosh.fourierProfile_zero_differentiable,
+ GreenV5.Perturbation.fourierProfile_differentiable,
+ GreenV5.GaussianCosh.fourierProfile_zero_root,
+ GreenV5.GaussianCosh.fourierProfile_zero_simple,
+ GreenV5.Perturbation.extended_green_nogo_theorem.match_1_3,
+ GreenV5.DoubleExp.profile_even,
+ GreenV5.DoubleExp.profile_pos,
+ GreenV5.DoubleExp.profile_smooth,
+ GreenV5.DoubleExp.double_exp_upper,
+ GreenV5.DoubleExp.Phi_strictConvexOn,
+ GreenV5.DoubleExp.P_fn_ge_19,
+ GreenV5.DoubleExp.P_fn_lt_22,
+ GreenV5.DoubleExp.T_fn_gt_27,
+ GreenV5.Schur.G_beta_pos_all,
+ GreenV5.Orientation.boundary_flux_tendsto_zero]
+DEPS GreenV5.Schur.corrK'.eq_1 [GreenV5.Schur.corrK', GreenV5.Schur.corrF']
+DEPS GreenV5.Perturbation.logDeriv_mul_eq._simp_1_2 []
+DEPS GreenV5.GaussianCosh.one_add_cos_div_cosh_factor._simp_1_1 []
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm3 [GreenV5.DoubleExp.logTerm3,
+ GreenV5.DoubleExp.logTerm4,
+ GreenV5.DoubleExp.cParam,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.denom_pos,
+ GreenV5.DoubleExp.logTerm4._proof_1,
+ GreenV5.DoubleExp.logTerm4._proof_2]
+DEPS GreenV5.Orientation.right_matrix_posDef._simp_1_1 []
+DEPS GreenV5.Schur.hasDerivAt_corrF [GreenV5.Schur.corrF,
+ GreenV5.Schur.corrF',
+ GreenV5.Schur.corrF._proof_1,
+ GreenV5.Schur.corrF'._proof_1]
+DEPS GreenV5.GaussianCosh.radius_pos [GreenV5.GaussianCosh.radius,
+ GreenV5.GaussianCosh.radius._proof_1,
+ GreenV5.GaussianCosh.radius._proof_2]
+DEPS GreenV5.DoubleExp.Phi_deriv_ge [GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.deriv_Phi_eq,
+ GreenV5.DoubleExp.logTerm1_bounds]
+DEPS GreenV5.DoubleExp.hasDerivAt_logTerm2._simp_1_3 []
+DEPS GreenV5.Arithmetic.norm_trapRemTerm_le._proof_1_1 []
+DEPS GreenV5.DoubleExp.deriv_Phi_eq [GreenV5.DoubleExp.Phi,
+ GreenV5.DoubleExp.logTerm1,
+ GreenV5.DoubleExp.hasDerivAt_Phi]
+DEPS GreenV5.Arithmetic.tendsto_exp_two_sub_quad_atTop []
+DEPS GreenV5.Perturbation.entire_factor_zero._simp_1_1 []
+DEPS GreenV5.Orientation.left_matrix_posDef._simp_1_4 []
+DEPS GreenV5.GaussianCosh.radius._proof_2 []
+DEPS GreenV5.GaussianCosh.fourierProfile_zero_simple [GreenV5.GaussianCosh.fourierProfile,
+ GreenV5.GaussianCosh.alpha0,
+ GreenV5.GaussianCosh.F0_closed,
+ GreenV5.GaussianCosh.fourierProfile_zero_eq,
+ GreenV5.GaussianCosh.hasDerivAt_F0_closed,
+ GreenV5.GaussianCosh.F0_closed._proof_3]
+DEPS GreenV5.Arithmetic.summable_telescope_rpow._proof_1_1 []
+DEPS GreenV5.DoubleExp.profile [GreenV5.DoubleExp.profile._proof_1,
+ GreenV5.DoubleExp.profile._proof_2,
+ GreenV5.DoubleExp.cParam]
+DEPS GreenV5.Orientation.boundary_flux_majorized._simp_1_1 []
+DEPS GreenV5.Schur.G_beta_pos_all._simp_1_3 []
+DEPS GreenV5.GaussianCosh.margin [GreenV5.GaussianCosh.F0_closed._proof_1,
+ GreenV5.GaussianCosh.radius,
+ GreenV5.GaussianCosh.radius._proof_1,
+ GreenV5.GaussianCosh.margin._proof_1]
+DEPS GreenV5.Schur.hasDerivAt_corrK_interior._simp_1_7 []
+DEPS GreenV5.Arithmetic.trapRem_differentiableOn._simp_1_5 []
+DEPS GreenV5.DoubleExp.sinh_le_mul_cosh []
