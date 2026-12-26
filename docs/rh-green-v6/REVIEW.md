@@ -21,7 +21,7 @@
 
 ## Externe Prüfungen & Offene Verpflichtungen
 
-- **Revision-6 Formale Verifikation**: 8 Lean-Module + `CheckV6.lean` (`3.728` Zeilen, `-DwarningAsError=true`, `0 sorry`, **142** auditierte Theoreme, **275** `DEPS`-Einträge, ausschließlich Standardaxiome `[propext, Classical.choice, Quot.sound]`).
+- **Revision-6 Formale Verifikation**: 8 Lean-Module + `CheckV6.lean` (`3.728` Zeilen, `-DwarningAsError=true`, `0 sorry`, **144** auditierte Theoreme, **275** `DEPS`-Einträge, ausschließlich Standardaxiome `[propext, Classical.choice, Quot.sound]`).
 - **Revision-6 `leanchecker`-Replay**: Alle 8 Revision-6-Module (`MoebiusRotationNoGo`, `MoebiusCoupledTrapezoid`, `DirectedArithmeticRemainder`, `ExactThetaTailGluing`, `LogSlopeInterpolation`, `GluedGreenPositivity`, `ExactTailFourierStability`, `ExactThetaTailNoGo`) bestanden `leanchecker` mit Exit-Code 0.
 - **Revision-5 `leanchecker`-Replay**: Alle 6 Revision-5-Module (`GreenOrientationNoGo`, `DoubleExponentialCountermodel`, `CountermodelSchurPositivity`, `GaussianCoshCountermodel`, `FourierPerturbationStability`, `ArithmeticThetaSeparation`) bestanden `leanchecker` mit Exit-Code 0. (Kein `nanoda`-Binary im lokalen System verfügbar.)
 - **Klassischer Primzahlsatz (PNT)**: Bereits klassisch bewiesen; nicht als offenes Weltproblem dargestellt.
