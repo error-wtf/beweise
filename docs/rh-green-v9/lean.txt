@@ -1,0 +1,1099 @@
+GreenV9.MultCounter.muSq_eq_zero_or_one (n : ℕ) : GreenV9.MultCounter.muSq n = 0 ∨ GreenV9.MultCounter.muSq n = 1
+'GreenV9.MultCounter.muSq_eq_zero_or_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.muSq_eq_one_iff {n : ℕ} : GreenV9.MultCounter.muSq n = 1 ↔ Squarefree n
+'GreenV9.MultCounter.muSq_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.muSq_eq_zero_iff {n : ℕ} : GreenV9.MultCounter.muSq n = 0 ↔ ¬Squarefree n
+'GreenV9.MultCounter.muSq_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.muSq_isMultiplicative : GreenV9.MultCounter.muSq.IsMultiplicative
+'GreenV9.MultCounter.muSq_isMultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_apply_ne_zero (P : Finset ℕ) {n : ℕ} (hn : n ≠ 0) :
+  (GreenV9.MultCounter.lambdaP P) n = GreenV9.MultCounter.muSq n * (-1) ^ {p ∈ P | p ∣ n}.card
+'GreenV9.MultCounter.lambdaP_apply_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_isMultiplicative {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) :
+  (GreenV9.MultCounter.lambdaP P).IsMultiplicative
+'GreenV9.MultCounter.lambdaP_isMultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_eq_zero_of_not_squarefree (P : Finset ℕ) {n : ℕ} (hns : ¬Squarefree n) :
+  (GreenV9.MultCounter.lambdaP P) n = 0
+'GreenV9.MultCounter.lambdaP_eq_zero_of_not_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_mem_neg_one_zero_one (P : Finset ℕ) (n : ℕ) :
+  (GreenV9.MultCounter.lambdaP P) n = -1 ∨ (GreenV9.MultCounter.lambdaP P) n = 0 ∨ (GreenV9.MultCounter.lambdaP P) n = 1
+'GreenV9.MultCounter.lambdaP_mem_neg_one_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_abs_le_one (P : Finset ℕ) (n : ℕ) : |↑((GreenV9.MultCounter.lambdaP P) n)| ≤ 1
+'GreenV9.MultCounter.lambdaP_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_prime_mem {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) {p : ℕ} (hp : p ∈ P) :
+  (GreenV9.MultCounter.lambdaP P) p = -1
+'GreenV9.MultCounter.lambdaP_prime_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_prime_not_mem {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) {p : ℕ} (hpr : Nat.Prime p)
+  (hp : p ∉ P) : (GreenV9.MultCounter.lambdaP P) p = 1
+'GreenV9.MultCounter.lambdaP_prime_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) {n : ℕ}
+  (hsub : n.primeFactors ⊆ P) : (GreenV9.MultCounter.lambdaP P) n = ArithmeticFunction.moebius n
+'GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV9.MultCounter.hP_isMultiplicative (P : Finset ℕ) : (GreenV9.MultCounter.hP P).IsMultiplicative
+'GreenV9.MultCounter.hP_isMultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.hP_prime_pow_mem {P : Finset ℕ} {p k : ℕ} (hpr : Nat.Prime p) (hp : p ∈ P) (hk : 1 ≤ k) :
+  (GreenV9.MultCounter.hP P) (p ^ k) = 2 * (-1) ^ k
+'GreenV9.MultCounter.hP_prime_pow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.hP_prime_pow_not_mem {P : Finset ℕ} {p k : ℕ} (hpr : Nat.Prime p) (hp : p ∉ P) (hk : 1 ≤ k) :
+  (GreenV9.MultCounter.hP P) (p ^ k) = 0
+'GreenV9.MultCounter.hP_prime_pow_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP {P : Finset ℕ} (hP_prime : ∀ p ∈ P, Nat.Prime p) :
+  GreenV9.MultCounter.lambdaP P = GreenV9.MultCounter.muSq * GreenV9.MultCounter.hP P
+'GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd {n : ℕ} (hn : n ≠ 0) :
+  GreenV9.MultCounter.muSq n = ∑ d ∈ Finset.Icc 1 n, if d ^ 2 ∣ n then ArithmeticFunction.moebius d else 0
+'GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.moebius_div_sq_tsum : ∑' (n : ℕ), ↑(ArithmeticFunction.moebius n) / ↑n ^ 2 = 6 / Real.pi ^ 2
+'GreenV9.MultCounter.moebius_div_sq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.tail_inv_sq_le {x : ℝ} (hx : 1 ≤ x) : ∑' (m : ℕ), 1 / ↑(⌊√x⌋₊ + 1 + m) ^ 2 ≤ 2 / √x
+'GreenV9.MultCounter.tail_inv_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.sqfree_sum_bound {x : ℝ} (hx : 0 ≤ x) :
+  |∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ↑(GreenV9.MultCounter.muSq n) - 6 / Real.pi ^ 2 * x| ≤ 3 * √x
+'GreenV9.MultCounter.sqfree_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.cP_pos {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) : 0 < GreenV9.MultCounter.cP P
+'GreenV9.MultCounter.cP_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.cP_le_one {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) : GreenV9.MultCounter.cP P ≤ 1
+'GreenV9.MultCounter.cP_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.BP_pos {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) : 0 < GreenV9.MultCounter.BP P
+'GreenV9.MultCounter.BP_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.tsum_mul_on_primes {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prime p) (g : ℕ → ℝ) (hg1 : g 1 = 1)
+  (hg0 : g 0 = 0) (hsupp : ∀ (d : ℕ), d ≠ 0 → (¬∀ p ∈ d.primeFactors, p ∈ P) → g d = 0)
+  (hmul : ∀ (a b : ℕ), a.Coprime b → g (a * b) = g a * g b) (habs : ∀ p ∈ P, Summable fun k => |g (p ^ k)|) :
+  (Summable fun d => |g d|) ∧ ∑' (d : ℕ), g d = ∏ p ∈ P, ∑' (k : ℕ), g (p ^ k)
+'GreenV9.MultCounter.tsum_mul_on_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.hP_series_eval {P : Finset ℕ} (hP_prime : ∀ p ∈ P, Nat.Prime p) :
+  (Summable fun d => |↑((GreenV9.MultCounter.hP P) d)| / √↑d) ∧
+    ∑' (d : ℕ), |↑((GreenV9.MultCounter.hP P) d)| / √↑d = GreenV9.MultCounter.BP P ∧
+      (Summable fun d => ↑((GreenV9.MultCounter.hP P) d) / ↑d) ∧
+        ∑' (d : ℕ), ↑((GreenV9.MultCounter.hP P) d) / ↑d = ∏ p ∈ P, (↑p - 1) / (↑p + 1)
+'GreenV9.MultCounter.hP_series_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_sum_bound {P : Finset ℕ} (hP_prime : ∀ p ∈ P, Nat.Prime p) {x : ℝ} (hx : 0 ≤ x) :
+  |∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ↑((GreenV9.MultCounter.lambdaP P) n) - GreenV9.MultCounter.cP P * x| ≤
+    3 * GreenV9.MultCounter.BP P * √x
+'GreenV9.MultCounter.lambdaP_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.P_dyn_prime (X : ℝ) (p : ℕ) : p ∈ GreenV9.MultCounter.P_dyn X → Nat.Prime p
+'GreenV9.MultCounter.P_dyn_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.lambdaP_dyn_eq_moebius_of_ge (n : ℕ) {X : ℝ} (hX : Real.exp (Real.exp ↑n) ≤ X) :
+  (GreenV9.MultCounter.lambdaP (GreenV9.MultCounter.P_dyn X)) n = ArithmeticFunction.moebius n
+'GreenV9.MultCounter.lambdaP_dyn_eq_moebius_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.cP_dyn_lower {X : ℝ} (hX : Real.exp 1 ≤ X) :
+  6 / Real.pi ^ 2 * Real.log X ^ (-Real.log 3) ≤ GreenV9.MultCounter.cP (GreenV9.MultCounter.P_dyn X)
+'GreenV9.MultCounter.cP_dyn_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.MultCounter.BP_dyn_upper {X : ℝ} (hX : Real.exp 1 ≤ X) :
+  GreenV9.MultCounter.BP (GreenV9.MultCounter.P_dyn X) ≤ Real.log X ^ Real.log 6
+'GreenV9.MultCounter.BP_dyn_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.aStarInf_eq_aStar : GreenV9.HankelMoments.aStarInf = GreenV8.BSplineIBP.aStar
+'GreenV9.HankelMoments.aStarInf_eq_aStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.bStarInf_eq_knot4 :
+  GreenV9.HankelMoments.bStarInf = GreenV7.A11Seam.eB * Real.exp (4 * GreenV7.SmoothProducer.delta)
+'GreenV9.HankelMoments.bStarInf_eq_knot4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.aStarInf_pos : 0 < GreenV9.HankelMoments.aStarInf
+'GreenV9.HankelMoments.aStarInf_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.bStarInf_pos : 0 < GreenV9.HankelMoments.bStarInf
+'GreenV9.HankelMoments.bStarInf_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.aStarInf_lt_bStarInf : GreenV9.HankelMoments.aStarInf < GreenV9.HankelMoments.bStarInf
+'GreenV9.HankelMoments.aStarInf_lt_bStarInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.bStarInf_lt_two : GreenV9.HankelMoments.bStarInf < 2
+'GreenV9.HankelMoments.bStarInf_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.one_lt_aStarInf : 1 < GreenV9.HankelMoments.aStarInf
+'GreenV9.HankelMoments.one_lt_aStarInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.hankelLimit_pos : 0 < GreenV9.HankelMoments.hankelLimit
+'GreenV9.HankelMoments.hankelLimit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.realZeta_summable {z : ℝ} (hz : 0 < z) : Summable fun n => if n = 0 then 0 else ↑n ^ (-(1 + z))
+'GreenV9.HankelMoments.realZeta_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.realZeta_eq_riemannZeta_re {z : ℝ} (hz : 0 < z) :
+  GreenV9.HankelMoments.realZeta (1 + z) = (riemannZeta (1 + ↑z)).re
+'GreenV9.HankelMoments.realZeta_eq_riemannZeta_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.tendsto_real_zeta_sub_inv :
+  Filter.Tendsto (fun z => GreenV9.HankelMoments.realZeta (1 + z) - z⁻¹) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds Real.eulerMascheroniConstant)
+'GreenV9.HankelMoments.tendsto_real_zeta_sub_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.SOf_eq_zero_of_le_zero (f : ℝ → ℝ) {v : ℝ} (hv : v ≤ 0) : GreenV9.HankelMoments.SOf f v = 0
+'GreenV9.HankelMoments.SOf_eq_zero_of_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.SOf_eq_zero_of_ge_bStar (f : ℝ → ℝ)
+  (hsupp : ∀ (u : ℝ), u ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ u → f u = 0) {v : ℝ}
+  (hv : GreenV9.HankelMoments.bStarInf ≤ v) : GreenV9.HankelMoments.SOf f v = 0
+'GreenV9.HankelMoments.SOf_eq_zero_of_ge_bStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.SOf_eq_sum_pos (f : ℝ → ℝ)
+  (hsupp : ∀ (u : ℝ), u ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ u → f u = 0) {v : ℝ}
+  (hv : 0 < v) : GreenV9.HankelMoments.SOf f v = ∑ k ∈ Finset.Icc 1 ⌊GreenV9.HankelMoments.bStarInf / v⌋₊, f (↑k * v)
+'GreenV9.HankelMoments.SOf_eq_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.mellin_SOf_eq_pos {ψ f : ℝ → ℝ} (_hψ_cont : Continuous ψ)
+  (hψ_supp : ∀ (x : ℝ), GreenV7.SmoothProducer.ell / 2 ≤ |x| → ψ x = 0)
+  (hder : ∀ (v : ℝ), HasDerivAt (GreenV9.HankelMoments.phiOf ψ) (f v) v) (hf_cont : Continuous f) {z : ℝ} (hz : 0 < z) :
+  ∫ (v : ℝ) in Set.Ioc 0 GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf f v * v ^ z =
+    -(z * GreenV9.HankelMoments.realZeta (1 + z)) * GreenV7.A11Seam.eB ^ z *
+      ∫ (x : ℝ) in -(GreenV7.SmoothProducer.ell / 2)..GreenV7.SmoothProducer.ell / 2, ψ x * Real.exp (z * x)
+'GreenV9.HankelMoments.mellin_SOf_eq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.moment0_SOf_eq_neg_one {ψ f : ℝ → ℝ} (hψ_cont : Continuous ψ)
+  (hψ_supp : ∀ (x : ℝ), GreenV7.SmoothProducer.ell / 2 ≤ |x| → ψ x = 0)
+  (hψ_int : ∫ (x : ℝ) in -(GreenV7.SmoothProducer.ell / 2)..GreenV7.SmoothProducer.ell / 2, ψ x = 1)
+  (hder : ∀ (v : ℝ), HasDerivAt (GreenV9.HankelMoments.phiOf ψ) (f v) v) (hf_cont : Continuous f)
+  (hS_cont : ContinuousOn (GreenV9.HankelMoments.SOf f) (Set.Ioc 0 GreenV9.HankelMoments.bStarInf)) {M : ℝ}
+  (hM0 : 0 ≤ M) (hS_bd : ∀ v ∈ Set.Ioc 0 GreenV9.HankelMoments.bStarInf, |GreenV9.HankelMoments.SOf f v| ≤ M) :
+  ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf f v = -1
+'GreenV9.HankelMoments.moment0_SOf_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.moment1_SOf_eq_neg_gamma_sub_log_B {ψ f : ℝ → ℝ} (hψ_cont : Continuous ψ)
+  (hψ_even : ∀ (x : ℝ), ψ (-x) = ψ x) (hψ_supp : ∀ (x : ℝ), GreenV7.SmoothProducer.ell / 2 ≤ |x| → ψ x = 0)
+  (hψ_int : ∫ (x : ℝ) in -(GreenV7.SmoothProducer.ell / 2)..GreenV7.SmoothProducer.ell / 2, ψ x = 1)
+  (hder : ∀ (v : ℝ), HasDerivAt (GreenV9.HankelMoments.phiOf ψ) (f v) v) (hf_cont : Continuous f)
+  (hS_cont : ContinuousOn (GreenV9.HankelMoments.SOf f) (Set.Ioc 0 GreenV9.HankelMoments.bStarInf)) {M : ℝ}
+  (hM0 : 0 ≤ M) (hS_bd : ∀ v ∈ Set.Ioc 0 GreenV9.HankelMoments.bStarInf, |GreenV9.HankelMoments.SOf f v| ≤ M) :
+  ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf f v * Real.log v =
+    -Real.eulerMascheroniConstant - Real.log GreenV7.A11Seam.eB
+'GreenV9.HankelMoments.moment1_SOf_eq_neg_gamma_sub_log_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.hankel_double_integral_eq {f : ℝ → ℝ}
+  (_hsupp : ∀ (u : ℝ), u ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ u → f u = 0)
+  (hS_cont : ContinuousOn (GreenV9.HankelMoments.SOf f) (Set.Ioc 0 GreenV9.HankelMoments.bStarInf)) {M : ℝ}
+  (hM0 : 0 ≤ M) (hS_bd : ∀ v ∈ Set.Ioc 0 GreenV9.HankelMoments.bStarInf, |GreenV9.HankelMoments.SOf f v| ≤ M)
+  (hm0 : ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf f v = -1)
+  (hm1 :
+    ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf f v * Real.log v =
+      -Real.eulerMascheroniConstant - Real.log GreenV7.A11Seam.eB) :
+  ∫ (x : ℝ) (y : ℝ) in 0..√GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf f (x * y) =
+    GreenV9.HankelMoments.hankelLimit
+'GreenV9.HankelMoments.hankel_double_integral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf {f : ℝ → ℝ}
+  (hsupp : ∀ (u : ℝ), u ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ u → f u = 0) {X : ℝ}
+  (hX : GreenV9.HankelMoments.bStarInf / GreenV9.HankelMoments.aStarInf ^ 2 < X) :
+  have H := ⌊√(GreenV9.HankelMoments.bStarInf * X)⌋₊;
+  ∑ a ∈ Finset.Icc 1 H,
+      ∑ d ∈ Finset.Icc 1 H,
+        ↑(ArithmeticFunction.moebius a) * ↑(ArithmeticFunction.moebius d) * GreenV9.HankelMoments.SOf f (↑a * ↑d / X) =
+    -∑' (n : ℕ), ↑(ArithmeticFunction.moebius n) * f (↑n / X)
+'GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.phiSmoothC_eq_phiOf :
+  GreenV8.SmoothMellin.phiSmoothC =
+    GreenV9.HankelMoments.phiOf fun x =>
+      GreenV7.SmoothProducer.bspline3 (x / (2 * GreenV7.SmoothProducer.delta)) / (2 * GreenV7.SmoothProducer.delta)
+'GreenV9.HankelMoments.phiSmoothC_eq_phiOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.bspline_psi_cont :
+  Continuous fun x =>
+    GreenV7.SmoothProducer.bspline3 (x / (2 * GreenV7.SmoothProducer.delta)) / (2 * GreenV7.SmoothProducer.delta)
+'GreenV9.HankelMoments.bspline_psi_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.bspline_psi_even (x : ℝ) :
+  GreenV7.SmoothProducer.bspline3 (-x / (2 * GreenV7.SmoothProducer.delta)) / (2 * GreenV7.SmoothProducer.delta) =
+    GreenV7.SmoothProducer.bspline3 (x / (2 * GreenV7.SmoothProducer.delta)) / (2 * GreenV7.SmoothProducer.delta)
+'GreenV9.HankelMoments.bspline_psi_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.bspline_psi_supp {x : ℝ} (hx : GreenV7.SmoothProducer.ell / 2 ≤ |x|) :
+  GreenV7.SmoothProducer.bspline3 (x / (2 * GreenV7.SmoothProducer.delta)) / (2 * GreenV7.SmoothProducer.delta) = 0
+'GreenV9.HankelMoments.bspline_psi_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.bspline_psi_int :
+  ∫ (x : ℝ) in -(GreenV7.SmoothProducer.ell / 2)..GreenV7.SmoothProducer.ell / 2,
+      GreenV7.SmoothProducer.bspline3 (x / (2 * GreenV7.SmoothProducer.delta)) / (2 * GreenV7.SmoothProducer.delta) =
+    1
+'GreenV9.HankelMoments.bspline_psi_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.SBspline_continuousOn_and_bound :
+  ContinuousOn (GreenV9.HankelMoments.SOf GreenV8.BSplineIBP.phiD1) (Set.Ioc 0 GreenV9.HankelMoments.bStarInf) ∧
+    ∀ v ∈ Set.Ioc 0 GreenV9.HankelMoments.bStarInf,
+      |GreenV9.HankelMoments.SOf GreenV8.BSplineIBP.phiD1 v| ≤
+        GreenV8.BSplineIBP.analyticCw * GreenV9.HankelMoments.bStarInf ^ 2
+'GreenV9.HankelMoments.SBspline_continuousOn_and_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.moment0_SBspline_eq_neg_one :
+  ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf GreenV8.BSplineIBP.phiD1 v = -1
+'GreenV9.HankelMoments.moment0_SBspline_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelMoments.moment1_SBspline_eq_neg_gamma_sub_log_B :
+  ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf GreenV8.BSplineIBP.phiD1 v * Real.log v =
+    -Real.eulerMascheroniConstant - Real.log GreenV7.A11Seam.eB
+'GreenV9.HankelMoments.moment1_SBspline_eq_neg_gamma_sub_log_B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV9.HankelMoments.hankel_double_integral_SBspline :
+  ∫ (x : ℝ) (y : ℝ) in 0..√GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.SOf GreenV8.BSplineIBP.phiD1 (x * y) =
+    GreenV9.HankelMoments.hankelLimit
+'GreenV9.HankelMoments.hankel_double_integral_SBspline' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.phiInf_eq_zero_outside {v : ℝ}
+  (hv : v ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ v) : GreenV9.HankelCounter.phiInf v = 0
+'GreenV9.HankelCounter.phiInf_eq_zero_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.phiInf_contDiff_top : ContDiff ℝ (↑⊤) GreenV9.HankelCounter.phiInf
+'GreenV9.HankelCounter.phiInf_contDiff_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.fInf_contDiff_top : ContDiff ℝ (↑⊤) GreenV9.HankelCounter.fInf
+'GreenV9.HankelCounter.fInf_contDiff_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.fInf_iteratedDeriv_continuous (r : ℕ) : Continuous (iteratedDeriv r GreenV9.HankelCounter.fInf)
+'GreenV9.HankelCounter.fInf_iteratedDeriv_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.fInf_iteratedDeriv_hasDerivAt (r : ℕ) (v : ℝ) :
+  HasDerivAt (iteratedDeriv r GreenV9.HankelCounter.fInf) (iteratedDeriv (r + 1) GreenV9.HankelCounter.fInf v) v
+'GreenV9.HankelCounter.fInf_iteratedDeriv_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.fInf_iteratedDeriv_supp (r : ℕ) {v : ℝ}
+  (hv : v ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ v) :
+  iteratedDeriv r GreenV9.HankelCounter.fInf v = 0
+'GreenV9.HankelCounter.fInf_iteratedDeriv_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.fInf_integral_zero :
+  ∫ (v : ℝ) in GreenV9.HankelMoments.aStarInf..GreenV9.HankelMoments.bStarInf, GreenV9.HankelCounter.fInf v = 0
+'GreenV9.HankelCounter.fInf_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.fourier_decay_of_Ck_compact (k : ℕ) {h : ℝ → ℝ} (hc : ContDiff ℝ (↑↑k) h)
+  (hsupp : ∀ (v : ℝ), v ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ v → h v = 0) {ξ : ℝ}
+  (hξ : ξ ≠ 0) :
+  ‖∫ (v : ℝ) in GreenV9.HankelMoments.aStarInf..GreenV9.HankelMoments.bStarInf,
+        Complex.exp (-↑(2 * Real.pi * ξ * v) * Complex.I) * ↑(h v)‖ ≤
+    (∫ (v : ℝ) in GreenV9.HankelMoments.aStarInf..GreenV9.HankelMoments.bStarInf, |iteratedDeriv k h v|) /
+      (2 * Real.pi * |ξ|) ^ k
+'GreenV9.HankelCounter.fourier_decay_of_Ck_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int (r : ℕ) {h : ℝ → ℝ} (hc : ContDiff ℝ (↑↑(r + 3)) h)
+  (hsupp : ∀ (v : ℝ), v ≤ GreenV9.HankelMoments.aStarInf ∨ GreenV9.HankelMoments.bStarInf ≤ v → h v = 0)
+  (hint0 : ∫ (v : ℝ) in GreenV9.HankelMoments.aStarInf..GreenV9.HankelMoments.bStarInf, h v = 0) :
+  ∃ K, 0 ≤ K ∧ ∀ (v : ℝ), 0 < v → |∑' (k : ℕ), if k = 0 then 0 else h (↑k * v)| ≤ K * v ^ (r + 2)
+'GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.SInf_C2_regularity :
+  Continuous GreenV9.HankelCounter.SInf ∧
+    Continuous GreenV9.HankelCounter.SInf1 ∧
+      Continuous GreenV9.HankelCounter.SInf2 ∧
+        (∀ (v : ℝ), HasDerivAt GreenV9.HankelCounter.SInf (GreenV9.HankelCounter.SInf1 v) v) ∧
+          (∀ (v : ℝ), HasDerivAt GreenV9.HankelCounter.SInf1 (GreenV9.HankelCounter.SInf2 v) v) ∧
+            ∃ M0 M1 M2,
+              0 ≤ M0 ∧
+                0 ≤ M1 ∧
+                  0 ≤ M2 ∧
+                    (∀ (v : ℝ), |GreenV9.HankelCounter.SInf v| ≤ M0) ∧
+                      (∀ (v : ℝ), |GreenV9.HankelCounter.SInf1 v| ≤ M1) ∧
+                        ∀ (v : ℝ), |GreenV9.HankelCounter.SInf2 v| ≤ M2
+'GreenV9.HankelCounter.SInf_C2_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.moment0_SInf_eq_neg_one :
+  ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelCounter.SInf v = -1
+'GreenV9.HankelCounter.moment0_SInf_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.moment1_SInf_eq_neg_gamma_sub_log_B :
+  ∫ (v : ℝ) in 0..GreenV9.HankelMoments.bStarInf, GreenV9.HankelCounter.SInf v * Real.log v =
+    -Real.eulerMascheroniConstant - Real.log GreenV7.A11Seam.eB
+'GreenV9.HankelCounter.moment1_SInf_eq_neg_gamma_sub_log_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.hankel_double_integral_SInf :
+  ∫ (x : ℝ) (y : ℝ) in 0..√GreenV9.HankelMoments.bStarInf, GreenV9.HankelCounter.SInf (x * y) =
+    GreenV9.HankelMoments.hankelLimit
+'GreenV9.HankelCounter.hankel_double_integral_SInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.abel_sum_eq_integral (lam : ℕ → ℝ) (c : ℝ) (H : ℕ) {g g' : ℝ → ℝ}
+  (hder : ∀ (u : ℝ), HasDerivAt g (g' u) u) (hcg' : Continuous g') :
+  have E := fun u => ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, lam n - c * u;
+  ∑ n ∈ Finset.Icc 1 H, lam n * g ↑n = (c * ∫ (u : ℝ) in 0..↑H, g u) + E ↑H * g ↑H - ∫ (u : ℝ) in 0..↑H, E u * g' u
+'GreenV9.HankelCounter.abel_sum_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.general_hankel_double_summation :
+  ∃ CS,
+    0 < CS ∧
+      ∀ (lam : ℕ → ℝ) (c D X : ℝ),
+        0 ≤ D →
+          1 ≤ X →
+            (∀ (u : ℝ),
+                0 ≤ u → u ≤ ↑⌊√(GreenV9.HankelMoments.bStarInf * X)⌋₊ → |∑ n ∈ Finset.Icc 1 ⌊u⌋₊, lam n - c * u| ≤ D) →
+              |GreenV9.HankelCounter.VQuad lam X - c ^ 2 * GreenV9.HankelMoments.hankelLimit * X| ≤
+                CS * (c ^ 2 * √X + |c| * √X * D + D ^ 2)
+'GreenV9.HankelCounter.general_hankel_double_summation' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.hankel_VP_asymptotic :
+  ∃ KS,
+    0 < KS ∧
+      ∀ (P : Finset ℕ),
+        (∀ p ∈ P, Nat.Prime p) →
+          ∀ (X : ℝ),
+            1 ≤ X →
+              |GreenV9.HankelCounter.VQuad (fun n => ↑((GreenV9.MultCounter.lambdaP P) n)) X -
+                    GreenV9.MultCounter.cP P ^ 2 * GreenV9.HankelMoments.hankelLimit * X| ≤
+                KS *
+                  (GreenV9.MultCounter.cP P * GreenV9.MultCounter.BP P * X ^ (3 / 4) +
+                      GreenV9.MultCounter.BP P ^ 2 * X ^ (1 / 2) +
+                    GreenV9.MultCounter.cP P ^ 2 * X ^ (1 / 2))
+'GreenV9.HankelCounter.hankel_VP_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.hankel_VP_dyn_lower_bound :
+  ∃ c₀,
+    0 < c₀ ∧
+      ∃ X₀,
+        Real.exp 1 ≤ X₀ ∧
+          ∀ (X : ℝ),
+            X₀ ≤ X →
+              c₀ * X / Real.log X ^ (2 * Real.log 3) ≤
+                GreenV9.HankelCounter.VQuad (fun n => ↑((GreenV9.MultCounter.lambdaP (GreenV9.MultCounter.P_dyn X)) n))
+                  X
+'GreenV9.HankelCounter.hankel_VP_dyn_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.hankel_VP_dyn_not_sqrt_plus_eps {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1 / 2) (C : ℝ) :
+  ∃ X,
+    1 ≤ X ∧
+      C * X ^ (1 / 2 + ε) <
+        GreenV9.HankelCounter.VQuad (fun n => ↑((GreenV9.MultCounter.lambdaP (GreenV9.MultCounter.P_dyn X)) n)) X
+'GreenV9.HankelCounter.hankel_VP_dyn_not_sqrt_plus_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV9.HankelCounter.hankel_Vmu_le_mertens_sq :
+  ∃ CS,
+    0 < CS ∧
+      ∀ (X D : ℝ),
+        0 ≤ D →
+          1 ≤ X →
+            (∀ (u : ℝ),
+                0 ≤ u →
+                  u ≤ ↑⌊√(GreenV9.HankelMoments.bStarInf * X)⌋₊ →
+                    |∑ n ∈ Finset.Icc 1 ⌊u⌋₊, ↑(ArithmeticFunction.moebius n)| ≤ D) →
+              |GreenV9.HankelCounter.VQuad (fun n => ↑(ArithmeticFunction.moebius n)) X| ≤ CS * D ^ 2
+'GreenV9.HankelCounter.hankel_Vmu_le_mertens_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV9.MultCounter.lambdaP_isMultiplicative._simp_1_2 []
+DEPS GreenV9.HankelMoments.aStarInf_lt_bStarInf [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV9.MultCounter.hP_prime_pow_mem._simp_1_4 []
+DEPS GreenV9.HankelCounter.hankel_double_integral_SInf [GreenV9.HankelCounter.SInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.hankelLimit,
+ GreenV9.HankelCounter.SInf1,
+ GreenV9.HankelCounter.SInf2,
+ GreenV9.HankelCounter.SInf_C2_regularity,
+ GreenV9.HankelMoments.hankel_double_integral_eq,
+ GreenV9.HankelCounter.fInf,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_supp,
+ GreenV9.HankelCounter.moment0_SInf_eq_neg_one,
+ GreenV9.HankelCounter.moment1_SInf_eq_neg_gamma_sub_log_B]
+DEPS GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.hP,
+ GreenV9.MultCounter.lambdaP_isMultiplicative,
+ GreenV9.MultCounter.muSq_isMultiplicative,
+ GreenV9.MultCounter.hP_isMultiplicative,
+ GreenV9.MultCounter.muSq_eq_one_iff,
+ GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_1,
+ GreenV9.MultCounter.muSq_eq_zero_iff,
+ GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_2,
+ GreenV9.MultCounter.hP_prime_pow_mem,
+ GreenV9.MultCounter.lambdaP_prime_mem,
+ GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_3,
+ GreenV9.MultCounter.lambdaP_eq_zero_of_not_squarefree,
+ GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_4,
+ GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_5,
+ GreenV9.MultCounter.hP_prime_pow_not_mem,
+ GreenV9.MultCounter.lambdaP_prime_not_mem]
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_9 []
+DEPS GreenV9.HankelMoments.bspline_psi_supp [GreenV7.SmoothProducer.ell,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.SmoothProducer.delta._proof_1,
+ GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two,
+ GreenV7.SmoothProducer.bspline3_continuous,
+ GreenV7.SmoothProducer.bspline3_even]
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_10 []
+DEPS GreenV9.HankelMoments.bStarInf_eq_knot4 [GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.SmoothProducer.delta._proof_1]
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.SOf,
+ GreenV9.HankelMoments.bStarInf_pos,
+ GreenV9.HankelMoments.aStarInf_pos,
+ GreenV9.HankelMoments.SOf_eq_sum_pos,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_8,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_9,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_10,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_11,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_13,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_14,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_15,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_16,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_17,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_18,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_19,
+ GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_20]
+DEPS GreenV9.HankelCounter.general_hankel_double_summation [GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.VQuad,
+ GreenV9.HankelMoments.hankelLimit,
+ GreenV9.HankelCounter.SInf,
+ GreenV9.HankelCounter.SInf1,
+ GreenV9.HankelCounter.SInf2,
+ GreenV9.HankelCounter.SInf_C2_regularity,
+ GreenV9.HankelMoments.bStarInf_pos,
+ GreenV9.HankelCounter.general_hankel_double_summation.match_1_3,
+ GreenV9.HankelCounter.abel_sum_eq_integral,
+ GreenV9.HankelMoments.SOf,
+ GreenV9.HankelCounter.fInf,
+ GreenV9.HankelCounter.general_hankel_double_summation._simp_1_12,
+ GreenV9.HankelCounter.general_hankel_double_summation._simp_1_13,
+ GreenV9.HankelCounter.general_hankel_double_summation.match_1_16]
+DEPS GreenV9.MultCounter.muSq_eq_one_iff._simp_1_2 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_1 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_8 []
+DEPS GreenV9.MultCounter.muSq_apply [GreenV9.MultCounter.muSq]
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_8 []
+DEPS GreenV9.MultCounter.tsum_mul_on_primes.match_1_3 []
+DEPS GreenV9.MultCounter.BP._proof_1 []
+DEPS GreenV9.HankelMoments.bspline_psi_cont [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.bspline3_continuous]
+DEPS GreenV9.HankelCounter.fInf_iteratedDeriv_hasDerivAt [GreenV9.HankelCounter.fInf,
+ GreenV9.HankelCounter.fInf_contDiff_top]
+DEPS GreenV9.MultCounter.hP_series_eval._simp_1_3 []
+DEPS GreenV9.MultCounter.hP_series_eval.match_1_8 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_6 []
+DEPS GreenV9.HankelMoments.SOf_eq_zero_of_ge_bStar [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.SOf]
+DEPS GreenV9.HankelCounter.fInf_integral_zero [GreenV9.HankelCounter.fInf,
+ GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.phiInf,
+ GreenV9.HankelCounter.phiInf_contDiff_top,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_continuous,
+ GreenV9.HankelCounter.phiInf_eq_zero_outside]
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_4 []
+DEPS GreenV9.HankelMoments.one_lt_aStarInf [GreenV9.HankelMoments.aStarInf,
+ GreenV8.BSplineIBP.aStar,
+ GreenV9.HankelMoments.aStarInf_eq_aStar,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eC,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2]
+DEPS GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_7 []
+DEPS GreenV9.MultCounter.lambdaP_prime_mem._simp_1_1 []
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._proof_1_3 []
+DEPS GreenV9.MultCounter.lambdaP [GreenV9.MultCounter.lambdaP._proof_1]
+DEPS GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._simp_1_4 []
+DEPS GreenV9.MultCounter.P_dyn []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_10 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_11 []
+DEPS GreenV9.MultCounter.hP_prime_pow_not_mem._simp_1_3 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._proof_1_2 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_4 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_14 []
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_5 []
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_1 []
+DEPS GreenV9.HankelMoments.tendsto_real_zeta_sub_inv._proof_1_1 []
+DEPS GreenV9.HankelMoments.phiSmoothC_eq_phiOf [GreenV8.SmoothMellin.phiSmoothC,
+ GreenV9.HankelMoments.phiOf,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.delta]
+DEPS GreenV9.HankelMoments.tendsto_real_zeta_sub_inv [GreenV9.HankelMoments.realZeta,
+ GreenV9.HankelMoments.tendsto_real_zeta_sub_inv._proof_1_1,
+ GreenV9.HankelMoments.realZeta_summable]
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._simp_1_4 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_3 []
+DEPS GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._proof_1_3 []
+DEPS GreenV9.MultCounter.cP_dyn_lower [GreenV9.MultCounter.cP,
+ GreenV9.MultCounter.P_dyn,
+ GreenV9.MultCounter.P_dyn_prime]
+DEPS GreenV9.HankelCounter.hankel_VP_dyn_lower_bound [GreenV9.HankelCounter.VQuad,
+ GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.P_dyn,
+ GreenV9.MultCounter.cP,
+ GreenV9.HankelMoments.hankelLimit,
+ GreenV9.MultCounter.BP,
+ GreenV9.HankelCounter.hankel_VP_asymptotic,
+ GreenV9.HankelMoments.hankelLimit_pos,
+ GreenV9.MultCounter.P_dyn_prime,
+ GreenV9.MultCounter.cP_dyn_lower,
+ GreenV9.MultCounter.BP_dyn_upper,
+ GreenV9.MultCounter.cP_le_one,
+ GreenV9.MultCounter.BP_pos,
+ GreenV9.MultCounter.cP_pos]
+DEPS GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset._simp_1_2 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_16 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_9 []
+DEPS GreenV9.HankelCounter.abel_sum_eq_integral._proof_1_3 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_12 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_9 []
+DEPS GreenV9.HankelCounter.hankel_VP_dyn_not_sqrt_plus_eps [GreenV9.HankelCounter.VQuad,
+ GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.P_dyn,
+ GreenV9.HankelCounter.hankel_VP_dyn_lower_bound]
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.SOf,
+ GreenV7.A11Seam.eB,
+ GreenV9.HankelMoments.hankelLimit,
+ GreenV9.HankelMoments.bStarInf_pos,
+ GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_1,
+ GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_2,
+ GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_10,
+ GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_11,
+ GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_12,
+ GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_13,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2]
+DEPS GreenV9.MultCounter.lambdaP_abs_le_one [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.lambdaP_mem_neg_one_zero_one]
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum.match_1_5 []
+DEPS GreenV9.MultCounter.hP_prime_pow_not_mem._proof_1_1 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_19 [GreenV9.HankelMoments.bStarInf]
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_3 []
+DEPS GreenV9.HankelCounter.hankel_VP_asymptotic [GreenV9.HankelCounter.VQuad,
+ GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.cP,
+ GreenV9.HankelMoments.hankelLimit,
+ GreenV9.MultCounter.BP,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.general_hankel_double_summation,
+ GreenV9.HankelMoments.bStarInf_pos,
+ GreenV9.MultCounter.BP_pos,
+ GreenV9.MultCounter.cP_pos,
+ GreenV9.MultCounter.lambdaP_sum_bound]
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_7 []
+DEPS GreenV9.MultCounter.cP_le_one [GreenV9.MultCounter.cP, GreenV9.MultCounter.cP._proof_1]
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_13 []
+DEPS GreenV9.MultCounter.tail_inv_sq_le._proof_1_2 []
+DEPS GreenV9.HankelMoments.bspline_psi_int._simp_1_2 []
+DEPS GreenV9.MultCounter.hP_series_eval._simp_1_2 []
+DEPS GreenV9.MultCounter.tail_inv_sq_le._proof_1_1 []
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._simp_1_5 []
+DEPS GreenV9.HankelMoments.moment0_SBspline_eq_neg_one [GreenV9.HankelMoments.SOf,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.moment0_SOf_eq_neg_one,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.delta,
+ GreenV9.HankelMoments.bspline_psi_cont,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.bspline_psi_supp,
+ GreenV9.HankelMoments.bspline_psi_int,
+ GreenV9.HankelMoments.phiOf,
+ GreenV8.SmoothMellin.phiSmoothC,
+ GreenV9.HankelMoments.phiSmoothC_eq_phiOf,
+ GreenV8.BSplineIBP.phiSmoothC_hasDerivAt,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV9.HankelMoments.SBspline_continuousOn_and_bound,
+ GreenV8.BSplineIBP.analyticCw_pos]
+DEPS GreenV9.MultCounter.hP_series_eval [GreenV9.MultCounter.hP,
+ GreenV9.MultCounter.BP,
+ GreenV9.MultCounter.hP_isMultiplicative,
+ GreenV9.MultCounter.hP_prime_pow_mem,
+ GreenV9.MultCounter.hP_series_eval._simp_1_7,
+ GreenV9.MultCounter.hP_series_eval.match_1_8,
+ GreenV9.MultCounter.tsum_mul_on_primes,
+ GreenV9.MultCounter.BP._proof_1]
+DEPS GreenV9.MultCounter.lambdaP_isMultiplicative._simp_1_4 []
+DEPS GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_5 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_14 []
+DEPS GreenV9.MultCounter.hP [GreenV9.MultCounter.hP._proof_1]
+DEPS GreenV9.MultCounter.lambdaP_apply_ne_zero [GreenV9.MultCounter.lambdaP, GreenV9.MultCounter.muSq]
+DEPS GreenV9.HankelCounter.hankel_Vmu_le_mertens_sq [GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.VQuad,
+ GreenV9.HankelMoments.hankelLimit,
+ GreenV9.HankelCounter.general_hankel_double_summation]
+DEPS GreenV9.MultCounter.sqfree_sum_bound._proof_1_9 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound.match_1_1 [GreenV9.MultCounter.hP, GreenV9.MultCounter.BP]
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_8 []
+DEPS GreenV9.MultCounter.tsum_mul_on_primes [GreenV9.MultCounter.tsum_mul_on_primes.match_1_1,
+ GreenV9.MultCounter.tsum_mul_on_primes.match_1_3]
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_10 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_12 []
+DEPS GreenV9.MultCounter.hP_prime_pow_not_mem._simp_1_4 []
+DEPS GreenV9.MultCounter.hP.eq_1 [GreenV9.MultCounter.hP, GreenV9.MultCounter.hP._proof_1]
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._simp_1_8 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_7 []
+DEPS GreenV9.MultCounter.BP_dyn_upper [GreenV9.MultCounter.BP,
+ GreenV9.MultCounter.P_dyn,
+ GreenV9.MultCounter.P_dyn_prime]
+DEPS GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd [GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._proof_1_1,
+ GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._proof_1_2,
+ GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._proof_1_3,
+ GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._simp_1_4,
+ GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._simp_1_5,
+ GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._simp_1_6,
+ GreenV9.MultCounter.muSq_eq_one_iff,
+ GreenV9.MultCounter.muSq_eq_zero_iff]
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._proof_1_1 []
+DEPS GreenV9.HankelCounter.phiInf_contDiff_top [GreenV9.HankelCounter.phiInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelCounter.phiInf_eq_zero_outside,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.aStarInf_pos,
+ GreenV8.InfConvReal.psiInf,
+ GreenV9.HankelMoments.phiOf,
+ GreenV8.InfConvReal.psiInf_contDiff_top]
+DEPS GreenV9.MultCounter.sqfree_sum_bound._simp_1_2 []
+DEPS GreenV9.HankelMoments.SOf_eq_zero_of_le_zero [GreenV9.HankelMoments.SOf]
+DEPS GreenV9.HankelCounter.fInf_iteratedDeriv_supp [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.fInf,
+ GreenV9.HankelCounter.phiInf,
+ GreenV9.HankelCounter.phiInf_eq_zero_outside,
+ GreenV9.HankelCounter.phiInf_contDiff_top,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_hasDerivAt,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_continuous]
+DEPS GreenV9.MultCounter.sqfree_sum_bound._proof_1_1 []
+DEPS GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset._simp_1_1 []
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_12 []
+DEPS GreenV9.HankelCounter.SInf2 [GreenV9.HankelCounter.fInf]
+DEPS GreenV9.MultCounter.cP_pos [GreenV9.MultCounter.cP, GreenV9.MultCounter.cP._proof_1]
+DEPS GreenV9.MultCounter.lambdaP_sum_bound [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.cP,
+ GreenV9.MultCounter.BP,
+ GreenV9.MultCounter.lambdaP_sum_bound.match_1_1,
+ GreenV9.MultCounter.hP,
+ GreenV9.MultCounter.hP_series_eval,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP,
+ GreenV9.MultCounter.lambdaP_sum_bound._simp_1_3,
+ GreenV9.MultCounter.lambdaP_sum_bound._simp_1_4,
+ GreenV9.MultCounter.lambdaP_sum_bound._simp_1_5,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_6,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_7,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_8,
+ GreenV9.MultCounter.lambdaP_sum_bound._simp_1_9,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_10,
+ GreenV9.MultCounter.cP._proof_1,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_11,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_12,
+ GreenV9.MultCounter.sqfree_sum_bound,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_13,
+ GreenV9.MultCounter.lambdaP_sum_bound._proof_1_14]
+DEPS GreenV9.MultCounter.hP_series_eval._simp_1_4 []
+DEPS GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_5 [GreenV9.MultCounter.hP]
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._proof_1_13 []
+DEPS GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._proof_1_1 []
+DEPS GreenV9.HankelMoments.bStarInf_pos [GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2]
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_5 []
+DEPS GreenV9.MultCounter.muSq_eq_zero_or_one._simp_1_1 []
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_9 []
+DEPS GreenV9.MultCounter.sqfree_sum_bound._proof_1_4 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_4 []
+DEPS GreenV9.HankelCounter.VQuad [GreenV9.HankelMoments.bStarInf, GreenV9.HankelCounter.SInf]
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_1 []
+DEPS GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_1 []
+DEPS GreenV9.MultCounter.sqfree_sum_bound._proof_1_7 []
+DEPS GreenV9.MultCounter.hP_prime_pow_mem._simp_1_3 []
+DEPS GreenV9.MultCounter.hP_prime_pow_not_mem [GreenV9.MultCounter.hP,
+ GreenV9.MultCounter.hP_prime_pow_not_mem._proof_1_1,
+ GreenV9.MultCounter.hP_prime_pow_not_mem._simp_1_3,
+ GreenV9.MultCounter.hP_prime_pow_not_mem._simp_1_4]
+DEPS GreenV9.HankelMoments.bspline_psi_even [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.bspline3_even]
+DEPS GreenV9.MultCounter.lambdaP_isMultiplicative._simp_1_3 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_11 [GreenV9.HankelMoments.bStarInf]
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_5 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.aStarInf_lt_bStarInf,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._proof_1_1,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._proof_1_2,
+ GreenV9.HankelMoments.aStarInf_pos,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_10,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_11,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_12,
+ GreenV9.HankelCounter.fourier_decay_of_Ck_compact,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._proof_1_13,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_14]
+DEPS GreenV9.HankelMoments.SOf_eq_sum_pos [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.SOf,
+ GreenV9.HankelMoments.SOf_eq_sum_pos._proof_1_1]
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_13 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_12 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_2 []
+DEPS GreenV9.MultCounter.sqfree_sum_bound._simp_1_3 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._simp_1_4 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_3 []
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_3 []
+DEPS GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_3 [GreenV9.MultCounter.hP]
+DEPS GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._proof_1_2 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_12 []
+DEPS GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_6 []
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_11 []
+DEPS GreenV9.MultCounter.muSq_eq_zero_iff [GreenV9.MultCounter.muSq, GreenV9.MultCounter.muSq_eq_one_iff]
+DEPS GreenV9.HankelCounter.general_hankel_double_summation.match_1_3 []
+DEPS GreenV9.HankelCounter.fourier_decay_of_Ck_compact._proof_1_1 []
+DEPS GreenV9.HankelCounter.moment1_SInf_eq_neg_gamma_sub_log_B [GreenV9.HankelCounter.SInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV9.HankelCounter.SInf1,
+ GreenV9.HankelCounter.SInf2,
+ GreenV9.HankelCounter.SInf_C2_regularity,
+ GreenV9.HankelMoments.moment1_SOf_eq_neg_gamma_sub_log_B,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV9.HankelCounter.fInf,
+ GreenV8.InfConvReal.psiInfDeriv_continuous,
+ GreenV8.InfConvReal.psiInf_even,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConvReal.psiInf_support,
+ GreenV8.InfConvReal.psiInf_integral_eq_one,
+ GreenV9.HankelCounter.phiInf,
+ GreenV9.HankelCounter.phiInf_contDiff_top,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_continuous]
+DEPS GreenV9.HankelMoments.bspline_psi_int._simp_1_3 []
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._simp_1_7 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_6 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_5 []
+DEPS GreenV9.HankelMoments.moment1_SBspline_eq_neg_gamma_sub_log_B [GreenV9.HankelMoments.SOf,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV9.HankelMoments.moment1_SOf_eq_neg_gamma_sub_log_B,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.delta,
+ GreenV9.HankelMoments.bspline_psi_cont,
+ GreenV9.HankelMoments.bspline_psi_even,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.bspline_psi_supp,
+ GreenV9.HankelMoments.bspline_psi_int,
+ GreenV9.HankelMoments.phiOf,
+ GreenV8.SmoothMellin.phiSmoothC,
+ GreenV9.HankelMoments.phiSmoothC_eq_phiOf,
+ GreenV8.BSplineIBP.phiSmoothC_hasDerivAt,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV9.HankelMoments.SBspline_continuousOn_and_bound,
+ GreenV8.BSplineIBP.analyticCw_pos]
+DEPS GreenV9.MultCounter.hP_isMultiplicative [GreenV9.MultCounter.hP]
+DEPS GreenV9.MultCounter.muSq [GreenV9.MultCounter.muSq._proof_1]
+DEPS GreenV9.MultCounter.lambdaP._proof_1 []
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_8 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_10 []
+DEPS GreenV9.HankelCounter.phiInf_eq_zero_outside [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.phiInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV9.HankelMoments.phiOf,
+ GreenV8.InfConvReal.psiInf,
+ GreenV8.InfConvReal.psiInf_support,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_6 []
+DEPS GreenV9.MultCounter.hP_series_eval._simp_1_6 []
+DEPS GreenV9.MultCounter.muSq_eq_zero_or_one [GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.muSq._proof_1,
+ GreenV9.MultCounter.muSq_eq_zero_or_one._simp_1_1]
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_20 [GreenV9.HankelMoments.bStarInf]
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_6 []
+DEPS GreenV9.MultCounter.sqfree_sum_bound._simp_1_6 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation.match_1_16 []
+DEPS GreenV9.HankelMoments.realZeta_eq_riemannZeta_re [GreenV9.HankelMoments.realZeta,
+ GreenV9.HankelMoments.realZeta_summable]
+DEPS GreenV9.MultCounter.tsum_mul_on_primes.match_1_1 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_11 []
+DEPS GreenV9.HankelMoments.SOf_eq_sum_pos._proof_1_1 []
+DEPS GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_4 [GreenV9.MultCounter.hP]
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_6 []
+DEPS GreenV9.MultCounter.muSq_isMultiplicative [GreenV9.MultCounter.muSq]
+DEPS GreenV9.HankelMoments.bStarInf_lt_two [GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV9.HankelMoments.bStarInf_eq_knot4,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_8 []
+DEPS GreenV9.MultCounter.lambdaP_prime_mem [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.lambdaP_apply_ne_zero,
+ GreenV9.MultCounter.muSq_eq_one_iff,
+ GreenV9.MultCounter.lambdaP_prime_mem._simp_1_1,
+ GreenV9.MultCounter.lambdaP_prime_mem._simp_1_2]
+DEPS GreenV9.HankelMoments.bspline_psi_int [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.ell,
+ GreenV7.SmoothProducer.delta_pos,
+ GreenV7.SmoothProducer.delta._proof_1,
+ GreenV7.SmoothProducer.integral_bspline3_eq_one,
+ GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two,
+ GreenV9.HankelMoments.bspline_psi_int._simp_1_1,
+ GreenV9.HankelMoments.bspline_psi_int._simp_1_2,
+ GreenV9.HankelMoments.bspline_psi_int._simp_1_3]
+DEPS GreenV9.MultCounter.hP_series_eval._simp_1_1 []
+DEPS GreenV9.MultCounter.tail_inv_sq_le [GreenV9.MultCounter.tail_inv_sq_le._proof_1_1,
+ GreenV9.MultCounter.tail_inv_sq_le._proof_1_2,
+ GreenV9.MultCounter.tail_inv_sq_le._proof_1_3]
+DEPS GreenV9.MultCounter.cP [GreenV9.MultCounter.cP._proof_1]
+DEPS GreenV9.HankelCounter.SInf1 [GreenV9.HankelCounter.fInf]
+DEPS GreenV9.HankelMoments.hankelLimit_pos [GreenV9.HankelMoments.hankelLimit,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.SmoothProducer.ell._proof_1,
+ GreenV7.SmoothProducer.ell._proof_2]
+DEPS GreenV9.MultCounter.hP._proof_1 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._simp_1_9 []
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_2 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_4 []
+DEPS GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._simp_1_6 []
+DEPS GreenV9.HankelCounter.fInf.eq_1 [GreenV9.HankelCounter.fInf, GreenV9.HankelCounter.phiInf]
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_7 []
+DEPS GreenV9.MultCounter.hP_series_eval._simp_1_5 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_7 []
+DEPS GreenV9.MultCounter.lambdaP.eq_1 [GreenV9.MultCounter.lambdaP, GreenV9.MultCounter.lambdaP._proof_1]
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_4 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_17 [GreenV9.HankelMoments.bStarInf]
+DEPS GreenV9.HankelMoments.aStarInf [GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1]
+DEPS GreenV9.MultCounter.BP_pos [GreenV9.MultCounter.BP, GreenV9.MultCounter.BP._proof_1]
+DEPS GreenV9.HankelMoments.aStarInf_eq_aStar [GreenV9.HankelMoments.aStarInf,
+ GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV8.BSplineIBP.bspline3_d1._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta._proof_1]
+DEPS GreenV9.HankelMoments.moment0_SOf_eq_neg_one [GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.phiOf,
+ GreenV9.HankelMoments.SOf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV9.HankelMoments.realZeta,
+ GreenV9.HankelMoments.tendsto_real_zeta_sub_inv,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos,
+ GreenV9.HankelMoments.bStarInf_pos]
+DEPS GreenV9.MultCounter.sqfree_sum_bound._proof_1_8 []
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._simp_1_9 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_8 []
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_11 []
+DEPS GreenV9.HankelMoments.realZeta []
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound._proof_1_9 []
+DEPS GreenV9.HankelMoments.aStarInf_pos [GreenV9.HankelMoments.aStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2]
+DEPS GreenV9.MultCounter.lambdaP_prime_not_mem [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.lambdaP_apply_ne_zero,
+ GreenV9.MultCounter.muSq_eq_one_iff]
+DEPS GreenV9.MultCounter.lambdaP_prime_mem._simp_1_2 []
+DEPS GreenV9.HankelMoments.bStarInf [GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.aStarInf._proof_1]
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_13 []
+DEPS GreenV9.MultCounter.hP_prime_pow_mem [GreenV9.MultCounter.hP,
+ GreenV9.MultCounter.hP_prime_pow_mem._proof_1_1,
+ GreenV9.MultCounter.hP_prime_pow_mem._simp_1_3,
+ GreenV9.MultCounter.hP_prime_pow_mem._simp_1_4]
+DEPS GreenV9.MultCounter.lambdaP_dyn_eq_moebius_of_ge [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.P_dyn,
+ GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset,
+ GreenV9.MultCounter.P_dyn_prime]
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_10 []
+DEPS GreenV9.HankelMoments.SOf []
+DEPS GreenV9.HankelMoments.mellin_SOf_eq_pos.match_1_3 [GreenV9.HankelMoments.bStarInf, GreenV9.HankelMoments.aStarInf]
+DEPS GreenV9.HankelMoments.realZeta_summable []
+DEPS GreenV9.MultCounter.sqfree_sum_bound [GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd,
+ GreenV9.MultCounter.sqfree_sum_bound._proof_1_1,
+ GreenV9.MultCounter.sqfree_sum_bound._simp_1_2,
+ GreenV9.MultCounter.sqfree_sum_bound._simp_1_3,
+ GreenV9.MultCounter.sqfree_sum_bound._proof_1_4,
+ GreenV9.MultCounter.sqfree_sum_bound._proof_1_5,
+ GreenV9.MultCounter.sqfree_sum_bound._simp_1_6,
+ GreenV9.MultCounter.sqfree_sum_bound._proof_1_7,
+ GreenV9.MultCounter.moebius_div_sq_tsum,
+ GreenV9.MultCounter.sqfree_sum_bound._proof_1_8,
+ GreenV9.MultCounter.sqfree_sum_bound._proof_1_9,
+ GreenV9.MultCounter.tail_inv_sq_le]
+DEPS GreenV9.HankelCounter.fourier_decay_of_Ck_compact [GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.fourier_decay_of_Ck_compact._proof_1_1,
+ GreenV9.HankelCounter.fourier_decay_of_Ck_compact._proof_1_2,
+ GreenV9.HankelMoments.aStarInf_lt_bStarInf]
+DEPS GreenV9.MultCounter.lambdaP_mem_neg_one_zero_one [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.lambdaP_apply_ne_zero,
+ GreenV9.MultCounter.muSq_eq_zero_or_one]
+DEPS GreenV9.HankelMoments.hankel_double_integral_SBspline [GreenV9.HankelMoments.SOf,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.hankelLimit,
+ GreenV9.HankelMoments.hankel_double_integral_eq,
+ GreenV9.HankelMoments.aStarInf,
+ GreenV8.BSplineIBP.phiD1_eq_zero_of_outside,
+ GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV9.HankelMoments.bStarInf_eq_knot4,
+ GreenV9.HankelMoments.aStarInf_eq_aStar,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV9.HankelMoments.SBspline_continuousOn_and_bound,
+ GreenV8.BSplineIBP.analyticCw_pos,
+ GreenV9.HankelMoments.moment0_SBspline_eq_neg_one,
+ GreenV9.HankelMoments.moment1_SBspline_eq_neg_gamma_sub_log_B]
+DEPS GreenV9.MultCounter.muSq.eq_1 [GreenV9.MultCounter.muSq, GreenV9.MultCounter.muSq._proof_1]
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_2 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._simp_1_5 []
+DEPS GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_2 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_5 []
+DEPS GreenV9.MultCounter.BP [GreenV9.MultCounter.BP._proof_1]
+DEPS GreenV9.HankelMoments.hankelLimit [GreenV7.SmoothProducer.ell, GreenV9.HankelMoments.aStarInf._proof_1]
+DEPS GreenV9.HankelCounter.fInf_iteratedDeriv_continuous [GreenV9.HankelCounter.fInf,
+ GreenV9.HankelCounter.fInf_contDiff_top]
+DEPS GreenV9.HankelCounter.phiInf [GreenV9.HankelMoments.phiOf, GreenV8.InfConvReal.psiInf]
+DEPS GreenV9.MultCounter.cP._proof_1 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._proof_1_7 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_18 [GreenV9.HankelMoments.bStarInf]
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_11 []
+DEPS GreenV9.HankelMoments.phiOf [GreenV7.A11Seam.eB]
+DEPS GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int._simp_1_7 []
+DEPS GreenV9.HankelMoments.moment1_SOf_eq_neg_gamma_sub_log_B [GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.phiOf,
+ GreenV9.HankelMoments.SOf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV9.HankelMoments.bStarInf_pos,
+ GreenV9.HankelMoments.moment0_SOf_eq_neg_one,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV9.HankelMoments.realZeta,
+ GreenV9.HankelMoments.tendsto_real_zeta_sub_inv,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos]
+DEPS GreenV9.MultCounter.lambdaP_isMultiplicative [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.lambdaP_isMultiplicative._simp_1_2,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.lambdaP_apply_ne_zero,
+ GreenV9.MultCounter.muSq_isMultiplicative,
+ GreenV9.MultCounter.lambdaP_isMultiplicative._simp_1_3,
+ GreenV9.MultCounter.lambdaP_isMultiplicative._simp_1_4]
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_13 []
+DEPS GreenV9.MultCounter.muSq._proof_1 []
+DEPS GreenV9.MultCounter.muSq_eq_sum_moebius_sq_dvd._simp_1_5 []
+DEPS GreenV9.MultCounter.sqfree_sum_bound._proof_1_5 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_9 []
+DEPS GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_1 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_6 []
+DEPS GreenV9.HankelCounter.fInf [GreenV9.HankelCounter.phiInf]
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum [GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_1,
+ GreenV9.MultCounter.moebius_div_sq_tsum.match_1_2,
+ GreenV9.MultCounter.moebius_div_sq_tsum.match_1_5]
+DEPS GreenV9.MultCounter.hP_prime_pow_mem._proof_1_1 []
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._simp_1_6 []
+DEPS GreenV9.HankelMoments.bspline_psi_int._simp_1_1 []
+DEPS GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.lambdaP_apply_ne_zero,
+ GreenV9.MultCounter.muSq_eq_one_iff,
+ GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset._simp_1_1,
+ GreenV9.MultCounter.lambdaP_eq_moebius_of_primeFactors_subset._simp_1_2,
+ GreenV9.MultCounter.lambdaP_eq_zero_of_not_squarefree]
+DEPS GreenV9.HankelCounter.SInf [GreenV9.HankelMoments.SOf, GreenV9.HankelCounter.fInf]
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_7 []
+DEPS GreenV9.HankelCounter.fourier_decay_of_Ck_compact._proof_1_2 []
+DEPS GreenV9.MultCounter.hP_series_eval._simp_1_7 []
+DEPS GreenV9.HankelCounter.SInf.eq_1 [GreenV9.HankelCounter.SInf, GreenV9.HankelMoments.SOf, GreenV9.HankelCounter.fInf]
+DEPS GreenV9.HankelMoments.hankel_double_integral_eq._simp_1_10 []
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum.match_1_2 []
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_12 []
+DEPS GreenV9.MultCounter.lambdaP_sum_bound._simp_1_3 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_13 []
+DEPS GreenV9.MultCounter.lambdaP_eq_muSq_mul_hP._proof_1_2 []
+DEPS GreenV9.MultCounter.tail_inv_sq_le._proof_1_3 []
+DEPS GreenV9.MultCounter.moebius_div_sq_tsum._simp_1_1 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._proof_1_15 [GreenV9.HankelMoments.bStarInf]
+DEPS GreenV9.HankelCounter.general_hankel_double_summation._simp_1_8 []
+DEPS GreenV9.HankelMoments.SBspline_continuousOn_and_bound [GreenV9.HankelMoments.SOf,
+ GreenV8.BSplineIBP.phiD1,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV8.BSplineIBP.analyticCw,
+ GreenV9.HankelMoments.aStarInf,
+ GreenV8.BSplineIBP.phiD1_eq_zero_of_outside,
+ GreenV8.BSplineIBP.aStar,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV9.HankelMoments.bStarInf_eq_knot4,
+ GreenV9.HankelMoments.aStarInf_eq_aStar,
+ GreenV9.HankelMoments.SOf_eq_sum_pos,
+ GreenV9.HankelMoments.bStarInf_pos,
+ GreenV8.BSplineIBP.phiD1_continuous,
+ GreenV8.BSplineIBP.phiD2,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV8.SmallDiv.channel_integral_eq_neg_sum,
+ GreenV8.BSplineIBP.phiD1_hasDerivAt,
+ GreenV8.BSplineIBP.phiD2_continuous,
+ GreenV8.BSplineIBP.phiD1_eq_zero_outside_A11,
+ GreenV8.BSplineIBP.phiD1_integral_zero,
+ GreenV7.SmoothProducer.support_strictly_inside_A11,
+ GreenV9.HankelMoments.SBspline_continuousOn_and_bound._simp_1_1,
+ GreenV9.HankelMoments.SBspline_continuousOn_and_bound._proof_1_9,
+ GreenV9.HankelMoments.aStarInf_pos,
+ GreenV8.BSplineIBP.abs_channel_integral_bspline_le_sq,
+ GreenV8.BSplineIBP.analyticCw_pos]
+DEPS GreenV9.HankelCounter.abel_sum_eq_integral._simp_1_2 []
+DEPS GreenV9.HankelMoments.vaughan_mu_eq_neg_Bf._simp_1_14 []
+DEPS GreenV9.HankelMoments.SOf.eq_1 [GreenV9.HankelMoments.SOf]
+DEPS GreenV9.HankelMoments.mellin_SOf_eq_pos [GreenV7.SmoothProducer.ell,
+ GreenV9.HankelMoments.phiOf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelMoments.SOf,
+ GreenV9.HankelMoments.realZeta,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.aStarInf._proof_1,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_1,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_2,
+ GreenV9.HankelMoments.aStarInf_lt_bStarInf,
+ GreenV9.HankelMoments.aStarInf_pos,
+ GreenV9.HankelMoments.bStarInf_pos,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos.match_1_3,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_5,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_6,
+ GreenV9.HankelMoments.mellin_SOf_eq_pos._simp_1_7,
+ GreenV9.HankelMoments.realZeta_summable]
+DEPS GreenV9.HankelCounter.abel_sum_eq_integral [GreenV9.HankelCounter.abel_sum_eq_integral._simp_1_1,
+ GreenV9.HankelCounter.abel_sum_eq_integral._simp_1_2,
+ GreenV9.HankelCounter.abel_sum_eq_integral._proof_1_3]
+DEPS GreenV9.MultCounter.P_dyn_prime [GreenV9.MultCounter.P_dyn]
+DEPS GreenV9.MultCounter.muSq_eq_one_iff [GreenV9.MultCounter.muSq, GreenV9.MultCounter.muSq_eq_one_iff._simp_1_2]
+DEPS GreenV9.MultCounter.lambdaP_eq_zero_of_not_squarefree [GreenV9.MultCounter.lambdaP,
+ GreenV9.MultCounter.muSq,
+ GreenV9.MultCounter.lambdaP_apply_ne_zero,
+ GreenV9.MultCounter.muSq_eq_zero_iff]
+DEPS GreenV9.HankelCounter.abel_sum_eq_integral._simp_1_1 []
+DEPS GreenV9.HankelMoments.aStarInf._proof_1 []
+DEPS GreenV9.HankelCounter.moment0_SInf_eq_neg_one [GreenV9.HankelCounter.SInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.SInf1,
+ GreenV9.HankelCounter.SInf2,
+ GreenV9.HankelCounter.SInf_C2_regularity,
+ GreenV9.HankelMoments.moment0_SOf_eq_neg_one,
+ GreenV8.InfConvReal.psiInfDeriv,
+ GreenV9.HankelCounter.fInf,
+ GreenV8.InfConvReal.psiInfDeriv_continuous,
+ GreenV7.SmoothProducer.ell,
+ GreenV8.InfConvReal.psiInf_support,
+ GreenV8.InfConvReal.psiInf_integral_eq_one,
+ GreenV9.HankelCounter.phiInf,
+ GreenV9.HankelCounter.phiInf_contDiff_top,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_continuous]
+DEPS GreenV9.HankelCounter.SInf_C2_regularity [GreenV9.HankelCounter.SInf,
+ GreenV9.HankelCounter.SInf1,
+ GreenV9.HankelCounter.SInf2,
+ GreenV9.HankelCounter.fInf,
+ GreenV9.HankelCounter.fInf_contDiff_top,
+ GreenV9.HankelMoments.aStarInf,
+ GreenV9.HankelMoments.bStarInf,
+ GreenV9.HankelCounter.fInf_integral_zero,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_continuous,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_hasDerivAt,
+ GreenV9.HankelCounter.fInf_iteratedDeriv_supp,
+ GreenV9.HankelCounter.periodized_decay_of_smooth_zero_int,
+ GreenV9.HankelCounter.SInf_C2_regularity._proof_1_3,
+ GreenV9.HankelMoments.SOf_eq_zero_of_le_zero,
+ GreenV9.HankelMoments.SOf_eq_zero_of_ge_bStar,
+ GreenV9.HankelMoments.SOf]
+DEPS GreenV9.HankelCounter.fInf_contDiff_top [GreenV9.HankelCounter.fInf,
+ GreenV9.HankelCounter.phiInf,
+ GreenV9.HankelCounter.phiInf_contDiff_top]
+DEPS GreenV9.HankelCounter.SInf_C2_regularity._simp_1_10 []
