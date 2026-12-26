@@ -1,0 +1,1260 @@
+GreenV7.Curvature.kCore_eq_bernoulli2 (x : ℝ) :
+  GreenV7.Curvature.kCore x = 1 / 12 - GreenV7.Curvature.bernoulli2 (Int.fract x) / 2
+'GreenV7.Curvature.kCore_eq_bernoulli2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.gCore_eq_neg_half_bernoulli2 (x : ℝ) :
+  GreenV7.Curvature.gCore x = -GreenV7.Curvature.bernoulli2 (Int.fract x) / 2
+'GreenV7.Curvature.gCore_eq_neg_half_bernoulli2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kCore_eq_bernoulli2Frac (x : ℝ) : GreenV7.Curvature.kCore x = GreenV6.DirectedRem.bernoulli2Frac x
+'GreenV7.Curvature.kCore_eq_bernoulli2Frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KH_eq_coupledKernel (H : ℕ) (u : ℝ) : GreenV7.Curvature.KH H u = GreenV6.DirectedRem.coupledKernel H u
+'GreenV7.Curvature.KH_eq_coupledKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kCore_periodic (x : ℝ) : GreenV7.Curvature.kCore (x + 1) = GreenV7.Curvature.kCore x
+'GreenV7.Curvature.kCore_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kCore_add_int (x : ℝ) (n : ℤ) : GreenV7.Curvature.kCore (x + ↑n) = GreenV7.Curvature.kCore x
+'GreenV7.Curvature.kCore_add_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kCore_even (x : ℝ) : GreenV7.Curvature.kCore (-x) = GreenV7.Curvature.kCore x
+'GreenV7.Curvature.kCore_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kCore_bounds (x : ℝ) : 0 ≤ GreenV7.Curvature.kCore x ∧ GreenV7.Curvature.kCore x ≤ 1 / 8
+'GreenV7.Curvature.kCore_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kDeriv_eq_kDerivLeft_of_not_int {x : ℝ} (h : Int.fract x ≠ 0) :
+  GreenV7.Curvature.kDeriv x = GreenV7.Curvature.kDerivLeft x
+'GreenV7.Curvature.kDeriv_eq_kDerivLeft_of_not_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kDeriv_jump_at_int (n : ℤ) : GreenV7.Curvature.kDeriv ↑n - GreenV7.Curvature.kDerivLeft ↑n = 1
+'GreenV7.Curvature.kDeriv_jump_at_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kCore_continuous : Continuous GreenV7.Curvature.kCore
+'GreenV7.Curvature.kCore_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.kCore_hasDerivAt_of_not_int {x : ℝ} (h : Int.fract x ≠ 0) :
+  HasDerivAt GreenV7.Curvature.kCore (GreenV7.Curvature.kDeriv x) x
+'GreenV7.Curvature.kCore_hasDerivAt_of_not_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.mul_kCore_eq_pos_parts {d : ℕ} (hd : 1 ≤ d) {u : ℝ} (hu : 0 ≤ u) :
+  ↑d * GreenV7.Curvature.kCore (u / ↑d) = u / 2 - u ^ 2 / (2 * ↑d) + ∑ j ∈ Finset.Icc 1 ⌊u / ↑d⌋₊, (u - ↑j * ↑d)
+'GreenV7.Curvature.mul_kCore_eq_pos_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KH_eq_pos_parts (H : ℕ) {u : ℝ} (hu : 0 ≤ u) :
+  GreenV7.Curvature.KH H u =
+    ↑(GreenV7.Curvature.mertens H) * u / 2 - GreenV7.Curvature.ahHarmonic H * u ^ 2 / 2 +
+      ∑ n ∈ Finset.Icc 1 ⌊u⌋₊, ↑(GreenV6.CoupledTrap.cH H n) * (u - ↑n)
+'GreenV7.Curvature.KH_eq_pos_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KH_hasDerivAt_of_non_int (H : ℕ) {u : ℝ} (hu : 0 < u) (hni : Int.fract u ≠ 0) :
+  HasDerivAt (GreenV7.Curvature.KH H) (GreenV7.Curvature.KHDeriv H u) u
+'GreenV7.Curvature.KH_hasDerivAt_of_non_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KHDeriv_hasDerivAt_of_non_int (H : ℕ) {u : ℝ} (hu : 0 < u) (hni : Int.fract u ≠ 0) :
+  HasDerivAt (GreenV7.Curvature.KHDeriv H) (-GreenV7.Curvature.ahHarmonic H) u
+'GreenV7.Curvature.KHDeriv_hasDerivAt_of_non_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KHDeriv_jump_at_nat (H n : ℕ) (hn : 1 ≤ n) :
+  GreenV7.Curvature.KHDeriv H ↑n - GreenV7.Curvature.KHDerivLeft H ↑n = ↑(GreenV6.CoupledTrap.cH H n)
+'GreenV7.Curvature.KHDeriv_jump_at_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KH_continuous (H : ℕ) : Continuous (GreenV7.Curvature.KH H)
+'GreenV7.Curvature.KH_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KHDeriv_eq_left_of_non_int (H : ℕ) {u : ℝ} (hu : 0 < u) (hni : Int.fract u ≠ 0) :
+  GreenV7.Curvature.KHDeriv H u = GreenV7.Curvature.KHDerivLeft H u
+'GreenV7.Curvature.KHDeriv_eq_left_of_non_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Curvature.KHDeriv_seam_eq {H : ℕ} (hH : 1 ≤ H) {u : ℝ} (hu1 : ↑H < u) (hu2 : u < 2 * ↑H + 2) :
+  GreenV7.Curvature.KHDeriv H u =
+    1 + 3 / 2 * ↑(GreenV7.Curvature.mertens H) - ↑(GreenV7.Curvature.mertens ⌊u⌋₊) - u * GreenV7.Curvature.ahHarmonic H
+'GreenV7.Curvature.KHDeriv_seam_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.elem_order_and_geom :
+  1 < GreenV7.A11Seam.eA ∧
+    GreenV7.A11Seam.eA < GreenV7.A11Seam.eB ∧
+      GreenV7.A11Seam.eB < GreenV7.A11Seam.eC ∧
+        GreenV7.A11Seam.eC < 2 ∧
+          GreenV7.A11Seam.eB / GreenV7.A11Seam.eA = GreenV7.A11Seam.eQ ∧
+            GreenV7.A11Seam.eC / GreenV7.A11Seam.eB = GreenV7.A11Seam.eQ ∧
+              GreenV7.A11Seam.eB ^ 2 = GreenV7.A11Seam.eA * GreenV7.A11Seam.eC
+'GreenV7.A11Seam.elem_order_and_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.cH_seam_eq_neg_moebius {H n : ℕ} (hH : 1 ≤ H) (h1 : H < n) (h2 : n < 2 * H + 2) :
+  GreenV6.CoupledTrap.cH H n = -ArithmeticFunction.moebius n
+'GreenV7.A11Seam.cH_seam_eq_neg_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.cH_three_regimes {H n : ℕ} (hH : 1 ≤ H) :
+  (n = 1 → GreenV6.CoupledTrap.cH H n = 1) ∧
+    (2 ≤ n ∧ n ≤ H → GreenV6.CoupledTrap.cH H n = 0) ∧
+      (H < n ∧ n < 2 * H + 2 → GreenV6.CoupledTrap.cH H n = -ArithmeticFunction.moebius n)
+'GreenV7.A11Seam.cH_three_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.a11_index_in_seam {X : ℝ} (hX : 1 ≤ X) {n : ℕ} (h1 : GreenV7.A11Seam.eA * X ≤ ↑n)
+  (h2 : ↑n < GreenV7.A11Seam.eC * X) : ⌊X⌋₊ < n ∧ n < 2 * ⌊X⌋₊ + 2
+'GreenV7.A11Seam.a11_index_in_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.elemW_haar_moment_zero : ∫ (y : ℝ) in Set.Ioi 0, GreenV7.A11Seam.elemW y / y = 0
+'GreenV7.A11Seam.elemW_haar_moment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.a11_background_curvature_cancel (H : ℕ) {X : ℝ} (hX : 0 < X) :
+  -GreenV7.Curvature.ahHarmonic H * ∫ (u : ℝ) in Set.Ioi 0, GreenV7.A11Seam.elemW (u / X) / u = 0
+'GreenV7.A11Seam.a11_background_curvature_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.elemT_eq_neg_jump_sum {X : ℝ} (hX : 1 ≤ X) :
+  GreenV7.A11Seam.elemT X =
+    -(∑ n ∈ Finset.Ico ⌈GreenV7.A11Seam.eA * X⌉₊ ⌈GreenV7.A11Seam.eB * X⌉₊, ↑(GreenV6.CoupledTrap.cH ⌊X⌋₊ n) / ↑n -
+        ∑ n ∈ Finset.Ico ⌈GreenV7.A11Seam.eB * X⌉₊ ⌈GreenV7.A11Seam.eC * X⌉₊, ↑(GreenV6.CoupledTrap.cH ⌊X⌋₊ n) / ↑n)
+'GreenV7.A11Seam.elemT_eq_neg_jump_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.jump_sum_eq_boundary_integral (H : ℕ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+  ∑ n ∈ Finset.Ico ⌈a⌉₊ ⌈b⌉₊, ↑(GreenV6.CoupledTrap.cH H n) / ↑n =
+    (GreenV7.Curvature.KHDerivLeft H b / b - GreenV7.Curvature.KHDerivLeft H a / a +
+        ∫ (u : ℝ) in a..b, GreenV7.Curvature.KHDeriv H u / u ^ 2) +
+      GreenV7.Curvature.ahHarmonic H * Real.log (b / a)
+'GreenV7.A11Seam.jump_sum_eq_boundary_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.elemT_eq_deriv_boundary_integral {X : ℝ} (hX : 1 ≤ X) :
+  have H := ⌊X⌋₊;
+  have a := GreenV7.A11Seam.eA * X;
+  have b := GreenV7.A11Seam.eB * X;
+  have c := GreenV7.A11Seam.eC * X;
+  GreenV7.A11Seam.elemT X =
+    (GreenV7.Curvature.KHDerivLeft H a / a - 2 * (GreenV7.Curvature.KHDerivLeft H b / b) +
+          GreenV7.Curvature.KHDerivLeft H c / c -
+        ∫ (u : ℝ) in a..b, GreenV7.Curvature.KHDeriv H u / u ^ 2) +
+      ∫ (u : ℝ) in b..c, GreenV7.Curvature.KHDeriv H u / u ^ 2
+'GreenV7.A11Seam.elemT_eq_deriv_boundary_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.integral_KHDeriv_div_sq (H : ℕ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+  ∫ (u : ℝ) in a..b, GreenV7.Curvature.KHDeriv H u / u ^ 2 =
+    GreenV7.Curvature.KH H b / b ^ 2 - GreenV7.Curvature.KH H a / a ^ 2 +
+      2 * ∫ (u : ℝ) in a..b, GreenV7.Curvature.KH H u / u ^ 3
+'GreenV7.A11Seam.integral_KHDeriv_div_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.elemT_eq_potential_boundary_integral {X : ℝ} (hX : 1 ≤ X) :
+  have H := ⌊X⌋₊;
+  have a := GreenV7.A11Seam.eA * X;
+  have b := GreenV7.A11Seam.eB * X;
+  have c := GreenV7.A11Seam.eC * X;
+  GreenV7.A11Seam.elemT X =
+    (GreenV7.A11Seam.JH H a - 2 * GreenV7.A11Seam.JH H b + GreenV7.A11Seam.JH H c -
+        2 * ∫ (u : ℝ) in a..b, GreenV7.Curvature.KH H u / u ^ 3) +
+      2 * ∫ (u : ℝ) in b..c, GreenV7.Curvature.KH H u / u ^ 3
+'GreenV7.A11Seam.elemT_eq_potential_boundary_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.A11Seam.elemT_sub_floor_abs_le {X : ℝ} (hX : 1 ≤ X) :
+  |GreenV7.A11Seam.elemT X - GreenV7.A11Seam.elemT ↑⌊X⌋₊| ≤ 8 / ↑⌊X⌋₊
+'GreenV7.A11Seam.elemT_sub_floor_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.primP_periodic (x : ℝ) : GreenV7.CenteredRem.primP (x + 1) = GreenV7.CenteredRem.primP x
+'GreenV7.CenteredRem.primP_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.primP_int (n : ℤ) : GreenV7.CenteredRem.primP ↑n = 0
+'GreenV7.CenteredRem.primP_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.abs_primP_le_1_48 (x : ℝ) : |GreenV7.CenteredRem.primP x| ≤ 1 / 48
+'GreenV7.CenteredRem.abs_primP_le_1_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.primP_hasDerivAt (x : ℝ) : HasDerivAt GreenV7.CenteredRem.primP (GreenV7.Curvature.gCore x) x
+'GreenV7.CenteredRem.primP_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.primP_continuous : Continuous GreenV7.CenteredRem.primP
+'GreenV7.CenteredRem.primP_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.QH_hasDerivAt (H : ℕ) (u : ℝ) :
+  HasDerivAt (GreenV7.CenteredRem.QH H) (GreenV7.Curvature.KH H u - ↑(GreenV7.CenteredRem.moebiusLinearSum H) / 12) u
+'GreenV7.CenteredRem.QH_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.abs_QH_le (H : ℕ) (u : ℝ) : |GreenV7.CenteredRem.QH H u| ≤ ↑H ^ 3 / 48
+'GreenV7.CenteredRem.abs_QH_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.centered_coupled_rem_bound (H : ℕ) {X : ℝ} (hX : 0 < X) {s : ℂ} (hs : 0 < s.re) :
+  ‖(∫ (u : ℝ) in Set.Ioi X, ↑(GreenV7.Curvature.KH H u) * ↑u ^ (-s - 2)) -
+        ↑(GreenV7.CenteredRem.moebiusLinearSum H) / (12 * (s + 1) * ↑X ^ (s + 1))‖ ≤
+    ↑H ^ 3 / (48 * X ^ (s.re + 2)) * (1 + ‖s + 2‖ / (s.re + 2))
+'GreenV7.CenteredRem.centered_coupled_rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.CenteredRem.short_boundary_single_le {X d : ℕ} (_hX : 1 ≤ X) (hd : 1 ≤ d) (hdX : d < X) {σ : ℝ} (hσ : 0 < σ) :
+  ↑d * ∫ (u : ℝ) in ↑(d * (X / d))..↑X, GreenV7.Curvature.kCore (u / ↑d) * u ^ (-(σ + 2)) ≤
+    ↑d ^ 2 / (4 * ↑(X - d) ^ (σ + 2))
+'GreenV7.CenteredRem.short_boundary_single_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.dyadic_kCore_identity (x : ℝ) :
+  GreenV7.Curvature.kCore (2 * x) - 2 * GreenV7.Curvature.kCore x = -GreenV7.Channels.distInt x ^ 2
+'GreenV7.Channels.dyadic_kCore_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.dyadic_pair_identity {d : ℕ} (hd : 1 ≤ d) (hodd : Odd d) (u : ℝ) :
+  ↑(ArithmeticFunction.moebius d) * ↑d * GreenV7.Curvature.kCore (u / ↑d) +
+      ↑(ArithmeticFunction.moebius (2 * d)) * ↑(2 * d) * GreenV7.Curvature.kCore (u / ↑(2 * d)) =
+    -↑(ArithmeticFunction.moebius d) * ↑d * GreenV7.Channels.distInt (u / ↑(2 * d)) ^ 2
+'GreenV7.Channels.dyadic_pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.KH_dyadic_decomposition (H : ℕ) (u : ℝ) :
+  GreenV7.Curvature.KH H u =
+    -∑ d ∈ Finset.Icc 1 (H / 2) with Odd d,
+          ↑(ArithmeticFunction.moebius d) * ↑d * GreenV7.Channels.distInt (u / ↑(2 * d)) ^ 2 +
+      ∑ d ∈ Finset.Icc (H / 2 + 1) H with Odd d, ↑(ArithmeticFunction.moebius d) * ↑d * GreenV7.Curvature.kCore (u / ↑d)
+'GreenV7.Channels.KH_dyadic_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.Dp_eq_quadratic {p : ℕ} (hp : 2 ≤ p) (x : ℝ) :
+  have r := Int.fract x;
+  have j := ⌊↑p * r⌋₊;
+  GreenV7.Channels.Dp p x = -(↑p * (↑p - 1) / 2) * (r - ↑j / (↑p - 1)) ^ 2 - ↑j * (↑p - 1 - ↑j) / (2 * (↑p - 1))
+'GreenV7.Channels.Dp_eq_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.Dp_nonpos {p : ℕ} (hp : 2 ≤ p) (x : ℝ) : GreenV7.Channels.Dp p x ≤ 0
+'GreenV7.Channels.Dp_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.primeOp_comm (p q : ℕ) (f : ℝ → ℝ) :
+  GreenV7.Channels.primeOp p (GreenV7.Channels.primeOp q f) = GreenV7.Channels.primeOp q (GreenV7.Channels.primeOp p f)
+'GreenV7.Channels.primeOp_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.multiPrimeOp_list_eq (L : List ℕ) (hnd : L.Nodup) (hp : ∀ p ∈ L, Nat.Prime p) (f : ℝ → ℝ) (x : ℝ) :
+  List.foldr (fun p acc => GreenV7.Channels.primeOp p acc) f L x =
+    ∑ a ∈ L.prod.divisors, ↑(ArithmeticFunction.moebius a) * ↑a * f (x / ↑a)
+'GreenV7.Channels.multiPrimeOp_list_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.raabe_sawtooth {a : ℕ} (ha : 1 ≤ a) (t : ℝ) : ∑ i ∈ Finset.range a, (1 / 2 - (↑i + t) / ↑a) = 1 / 2 - t
+'GreenV7.Channels.raabe_sawtooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.raabe_bernoulli2 {a : ℕ} (ha : 1 ≤ a) (t : ℝ) :
+  ∑ i ∈ Finset.range a, GreenV7.Curvature.bernoulli2 ((↑i + t) / ↑a) = GreenV7.Curvature.bernoulli2 t / ↑a
+'GreenV7.Channels.raabe_bernoulli2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.gcd_corr_deriv {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e) :
+  have L := ↑(d.lcm e);
+  1 / L * ∫ (u : ℝ) in 0..L, GreenV7.Curvature.kDeriv (u / ↑d) * GreenV7.Curvature.kDeriv (u / ↑e) =
+    ↑(d.gcd e) ^ 2 / (12 * ↑d * ↑e)
+'GreenV7.Channels.gcd_corr_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.gcd_corr_centered {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e) :
+  have L := ↑(d.lcm e);
+  1 / L * ∫ (u : ℝ) in 0..L, GreenV7.Curvature.gCore (u / ↑d) * GreenV7.Curvature.gCore (u / ↑e) =
+    ↑(d.gcd e) ^ 4 / (720 * ↑d ^ 2 * ↑e ^ 2)
+'GreenV7.Channels.gcd_corr_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.sum_divisors_jordanJ2 {n : ℕ} (hn : 1 ≤ n) : ∑ b ∈ n.divisors, GreenV7.Channels.jordanJ2 b = ↑n ^ 2
+'GreenV7.Channels.sum_divisors_jordanJ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.gcd_gram_factorization (H : ℕ) :
+  ∑ d ∈ Finset.Icc 1 H,
+      ∑ e ∈ Finset.Icc 1 H,
+        ↑(ArithmeticFunction.moebius d) * ↑(ArithmeticFunction.moebius e) * ↑(d.gcd e) ^ 2 / (↑d * ↑e) =
+    ∑ b ∈ Finset.Icc 1 H,
+      GreenV7.Channels.jordanJ2 b * (∑ d ∈ Finset.Icc 1 H with b ∣ d, ↑(ArithmeticFunction.moebius d) / ↑d) ^ 2
+'GreenV7.Channels.gcd_gram_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.gcd_quadratic_upper (H : ℕ) :
+  1 / 12 *
+      ∑ d ∈ Finset.Icc 1 H,
+        ∑ e ∈ Finset.Icc 1 H,
+          ↑(ArithmeticFunction.moebius d) * ↑(ArithmeticFunction.moebius e) * ↑(d.gcd e) ^ 2 / (↑d * ↑e) ≤
+    32 / 12 * ↑H
+'GreenV7.Channels.gcd_quadratic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.gcd_quadratic_lower_single_terms (H : ℕ) :
+  (1 / 12 * ∑ b ∈ Finset.Icc (H / 2 + 1) H, if Squarefree b then GreenV7.Channels.jordanJ2 b / ↑b ^ 2 else 0) ≤
+    1 / 12 *
+      ∑ d ∈ Finset.Icc 1 H,
+        ∑ e ∈ Finset.Icc 1 H,
+          ↑(ArithmeticFunction.moebius d) * ↑(ArithmeticFunction.moebius e) * ↑(d.gcd e) ^ 2 / (↑d * ↑e)
+'GreenV7.Channels.gcd_quadratic_lower_single_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.Channels.non_localization_lower_bound {H : ℕ} (_hH : 20 ≤ H) :
+  have S := {d ∈ Finset.Icc 1 H | 9 * H ≤ 10 * d};
+  ∀ (u : ℝ), 6 / 5 * ↑H ≤ u → u ≤ 5 / 4 * ↑H → ↑S.card / 9 ≤ ∑ d ∈ S, GreenV7.Curvature.kDeriv (u / ↑d)
+'GreenV7.Channels.non_localization_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.ell_pos : 0 < GreenV7.SmoothProducer.ell
+'GreenV7.SmoothProducer.ell_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.delta_pos : 0 < GreenV7.SmoothProducer.delta
+'GreenV7.SmoothProducer.delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.support_strictly_inside_A11 :
+  GreenV7.A11Seam.eA < GreenV7.A11Seam.eB * Real.exp (-(4 * GreenV7.SmoothProducer.delta)) ∧
+    GreenV7.A11Seam.eB * Real.exp (-(4 * GreenV7.SmoothProducer.delta)) <
+        GreenV7.A11Seam.eB * Real.exp (4 * GreenV7.SmoothProducer.delta) ∧
+      GreenV7.A11Seam.eB * Real.exp (4 * GreenV7.SmoothProducer.delta) < GreenV7.A11Seam.eC
+'GreenV7.SmoothProducer.support_strictly_inside_A11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.bspline3_even (u : ℝ) : GreenV7.SmoothProducer.bspline3 (-u) = GreenV7.SmoothProducer.bspline3 u
+'GreenV7.SmoothProducer.bspline3_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.bspline3_nonneg (u : ℝ) : 0 ≤ GreenV7.SmoothProducer.bspline3 u
+'GreenV7.SmoothProducer.bspline3_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two {u : ℝ} (hu : 2 < |u|) : GreenV7.SmoothProducer.bspline3 u = 0
+'GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.psiDelta_even (d y : ℝ) :
+  GreenV7.SmoothProducer.psiDelta d (-y) = GreenV7.SmoothProducer.psiDelta d y
+'GreenV7.SmoothProducer.psiDelta_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.psiDelta_nonneg {d : ℝ} (hd : 0 < d) (y : ℝ) : 0 ≤ GreenV7.SmoothProducer.psiDelta d y
+'GreenV7.SmoothProducer.psiDelta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.psiDelta_support {d y : ℝ} (hd : 0 < d) (hy : 4 * d < |y|) :
+  GreenV7.SmoothProducer.psiDelta d y = 0
+'GreenV7.SmoothProducer.psiDelta_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.bspline3_continuous : Continuous GreenV7.SmoothProducer.bspline3
+'GreenV7.SmoothProducer.bspline3_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.integral_bspline3_eq_one : ∫ (u : ℝ), GreenV7.SmoothProducer.bspline3 u = 1
+'GreenV7.SmoothProducer.integral_bspline3_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.mellinW_ne_zero {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) : GreenV7.SmoothProducer.mellinW s ≠ 0
+'GreenV7.SmoothProducer.mellinW_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.vanishing_moments_of_compact_support {φ : ℝ → ℝ} (hc1 : Differentiable ℝ φ)
+  (hc2 : Differentiable ℝ (deriv φ))
+  (hint2 : IntervalIntegrable (deriv (deriv φ)) MeasureTheory.volume GreenV7.A11Seam.eA GreenV7.A11Seam.eC)
+  (hint1 : IntervalIntegrable (deriv φ) MeasureTheory.volume GreenV7.A11Seam.eA GreenV7.A11Seam.eC)
+  (hsuppA : φ =ᶠ[nhds GreenV7.A11Seam.eA] 0) (hsuppC : φ =ᶠ[nhds GreenV7.A11Seam.eC] 0) :
+  ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, deriv (deriv φ) v = 0 ∧
+    ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, v * deriv (deriv φ) v = 0
+'GreenV7.SmoothProducer.vanishing_moments_of_compact_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.Bw_abs_le_of_local_L2 {X C W₂ ε : ℝ} (hX : 1 ≤ X) (hC : 0 ≤ C) (hW₂ : 0 ≤ W₂)
+  (hw_int :
+    IntervalIntegrable (fun v => GreenV7.SmoothProducer.wSmooth v ^ 2) MeasureTheory.volume GreenV7.A11Seam.eA
+      GreenV7.A11Seam.eC)
+  (hK_int :
+    IntervalIntegrable (fun v => GreenV7.Curvature.KHDeriv ⌊X⌋₊ (v * X) ^ 2) MeasureTheory.volume GreenV7.A11Seam.eA
+      GreenV7.A11Seam.eC)
+  (hw_mul :
+    IntervalIntegrable (fun v => GreenV7.SmoothProducer.wSmooth v * GreenV7.Curvature.KHDeriv ⌊X⌋₊ (v * X))
+      MeasureTheory.volume GreenV7.A11Seam.eA GreenV7.A11Seam.eC)
+  (hW : ∫ (v : ℝ) in GreenV7.A11Seam.eA..GreenV7.A11Seam.eC, GreenV7.SmoothProducer.wSmooth v ^ 2 ≤ W₂)
+  (hL2 :
+    ∫ (u : ℝ) in GreenV7.A11Seam.eA * X..GreenV7.A11Seam.eC * X, GreenV7.Curvature.KHDeriv ⌊X⌋₊ u ^ 2 ≤
+      C * X ^ (2 + 2 * ε)) :
+  |GreenV7.SmoothProducer.Bw X| ≤ √(W₂ * C) * X ^ (1 / 2 + ε)
+'GreenV7.SmoothProducer.Bw_abs_le_of_local_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.SmoothProducer.KHDeriv_seam_abs_le_of_mertens {X C C' ε : ℝ} (hX : 2 ≤ X) (hC : 0 ≤ C) (_hC' : 0 ≤ C')
+  (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 2) (hM : ∀ (n : ℕ), 1 ≤ n → |↑(GreenV7.Curvature.mertens n)| ≤ C * ↑n ^ (1 / 2 + ε))
+  (hA : |GreenV7.Curvature.ahHarmonic ⌊X⌋₊| ≤ C' * X ^ (-(1 / 2) + ε)) {u : ℝ} (hu1 : GreenV7.A11Seam.eA * X ≤ u)
+  (hu2 : u < GreenV7.A11Seam.eC * X) : |GreenV7.Curvature.KHDeriv ⌊X⌋₊ u| ≤ (1 + 7 / 2 * C + 2 * C') * X ^ (1 / 2 + ε)
+'GreenV7.SmoothProducer.KHDeriv_seam_abs_le_of_mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.rpow_mul_hGen_shift {n : ℕ} (hn : 1 ≤ n) (t : ℝ) :
+  ↑n ^ (-(1 / 2)) * GreenV7.ThetaInversion.hGen (t + Real.log ↑n) =
+    Real.pi * ↑n ^ 2 * Real.exp (5 * t / 2) * (2 * Real.pi * ↑n ^ 2 * Real.exp (2 * t) - 3) *
+      Real.exp (-Real.pi * ↑n ^ 2 * Real.exp (2 * t))
+'GreenV7.ThetaInversion.rpow_mul_hGen_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.abs_hGen_le (x : ℝ) :
+  |GreenV7.ThetaInversion.hGen x| ≤ 6 * Real.pi * Real.exp (5 * x / 2) * Real.exp (-(Real.pi / 2) * Real.exp (2 * x))
+'GreenV7.ThetaInversion.abs_hGen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.hGen_shift_summable (t : ℝ) :
+  Summable fun n => (↑n + 1) ^ (-(1 / 2)) * |GreenV7.ThetaInversion.hGen (t + Real.log (↑n + 1))|
+'GreenV7.ThetaInversion.hGen_shift_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.thetaR_eq_tsum_hGen (t : ℝ) :
+  GreenV5.Arithmetic.thetaR t = ∑' (n : ℕ), (↑n + 1) ^ (-(1 / 2)) * GreenV7.ThetaInversion.hGen (t + Real.log (↑n + 1))
+'GreenV7.ThetaInversion.thetaR_eq_tsum_hGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.moebius_theta_double_summable (t : ℝ) :
+  Summable fun p =>
+    |↑(ArithmeticFunction.moebius (p.1 + 1))| / √(↑p.1 + 1) * (↑p.2 + 1) ^ (-(1 / 2)) *
+      |GreenV7.ThetaInversion.hGen (t + Real.log (↑p.1 + 1) + Real.log (↑p.2 + 1))|
+'GreenV7.ThetaInversion.moebius_theta_double_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.hGen_eq_moebius_thetaR (t : ℝ) :
+  GreenV7.ThetaInversion.hGen t =
+    ∑' (d : ℕ), ↑(ArithmeticFunction.moebius (d + 1)) / √(↑d + 1) * GreenV5.Arithmetic.thetaR (t + Real.log (↑d + 1))
+'GreenV7.ThetaInversion.hGen_eq_moebius_thetaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.fourier_hGen_eq_gamma (α : ℂ) (hs : 0 < (1 / 2 + Complex.I * α).re) :
+  have s := 1 / 2 + Complex.I * α;
+  ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α * ↑t) =
+    s * (s - 1) / 4 * ↑Real.pi ^ (-s / 2) * Complex.Gamma (s / 2)
+'GreenV7.ThetaInversion.fourier_hGen_eq_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.fourier_hGen_ne_zero (α : ℂ) (h0 : 0 < (1 / 2 + Complex.I * α).re)
+  (h1 : (1 / 2 + Complex.I * α).re < 1) :
+  ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α * ↑t) ≠ 0
+'GreenV7.ThetaInversion.fourier_hGen_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.fourier_hFinite_eq (H : ℕ) (α : ℂ)
+  (hint :
+    MeasureTheory.Integrable (fun t => ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α * ↑t))
+      MeasureTheory.volume) :
+  have s := 1 / 2 + Complex.I * α;
+  ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.hFinite H t) * Complex.exp (Complex.I * α * ↑t) =
+    GreenV7.ThetaInversion.moebiusPoly H s *
+      ∫ (t : ℝ), ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α * ↑t)
+'GreenV7.ThetaInversion.fourier_hFinite_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled {H : ℕ} (hH : 1 ≤ H) (α : ℂ) :
+  have s := 1 / 2 + Complex.I * α;
+  ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.rDefect H t) * Complex.exp (Complex.I * α * ↑t) =
+    ↑H ^ (-s) * ∫ (u : ℝ), ↑(GreenV7.ThetaInversion.boundaryLayer H u) * Complex.exp (Complex.I * α * ↑u)
+'GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero (α : ℂ) (h0 : 0 < (1 / 2 + Complex.I * α).re)
+  (h1 : (1 / 2 + Complex.I * α).re < 1)
+  (hint_h :
+    MeasureTheory.Integrable (fun t => ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α * ↑t))
+      MeasureTheory.volume)
+  (hint_θ :
+    MeasureTheory.Integrable (fun t => ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α * ↑t))
+      MeasureTheory.volume)
+  (hdef :
+    Filter.Tendsto (fun H => ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.rDefect H t) * Complex.exp (Complex.I * α * ↑t))
+      Filter.atTop (nhds 0)) :
+  ∫ (t : ℝ), ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α * ↑t) ≠ 0
+'GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV7.ThetaInversion.negative_control_defect_const (α₀ : ℂ) (h0 : 0 < (1 / 2 + Complex.I * α₀).re)
+  (h1 : (1 / 2 + Complex.I * α₀).re < 1)
+  (hint_h :
+    MeasureTheory.Integrable (fun t => ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α₀ * ↑t))
+      MeasureTheory.volume)
+  (hint_θ :
+    MeasureTheory.Integrable (fun t => ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α₀ * ↑t))
+      MeasureTheory.volume)
+  (hzero : ∫ (t : ℝ), ↑(GreenV5.Arithmetic.thetaR t) * Complex.exp (Complex.I * α₀ * ↑t) = 0) {H : ℕ} (hH : 1 ≤ H) :
+  have s₀ := 1 / 2 + Complex.I * α₀;
+  ↑H ^ (-s₀) * ∫ (u : ℝ), ↑(GreenV7.ThetaInversion.boundaryLayer H u) * Complex.exp (Complex.I * α₀ * ↑u) =
+      ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α₀ * ↑t) ∧
+    ∫ (t : ℝ), ↑(GreenV7.ThetaInversion.hGen t) * Complex.exp (Complex.I * α₀ * ↑t) ≠ 0
+'GreenV7.ThetaInversion.negative_control_defect_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV7.ThetaInversion.left_tail_hGen_bound {lam : ℝ} (hlam : 0 < lam) (M : ℝ) :
+  ∫ (t : ℝ) in Set.Iic (-M), |GreenV7.ThetaInversion.hGen t| * Real.exp (lam * t) ≤
+    6 * Real.pi / (5 / 2 + lam) * Real.exp (-(5 / 2 + lam) * M)
+'GreenV7.ThetaInversion.left_tail_hGen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_6 []
+DEPS GreenV7.A11Seam.elemT_eq_potential_boundary_integral.match_1_1 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eQ]
+DEPS GreenV7.Channels.dyadic_pair_identity._proof_1_1 []
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._proof_1_8 []
+DEPS GreenV7.A11Seam.a11_index_in_seam [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV7.Channels.multiPrimeOp_list_eq._simp_1_3 []
+DEPS GreenV7.ThetaInversion.left_tail_hGen_bound [GreenV7.ThetaInversion.hGen,
+ GreenV7.ThetaInversion.abs_hGen_le,
+ GreenV7.ThetaInversion.left_tail_hGen_bound._simp_1_1,
+ GreenV7.ThetaInversion.left_tail_hGen_bound._simp_1_2,
+ GreenV7.ThetaInversion.left_tail_hGen_bound._simp_1_3]
+DEPS GreenV7.Channels.dyadic_pair_identity._simp_1_3 []
+DEPS GreenV7.Curvature.mul_kCore_eq_pos_parts._simp_1_1 []
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq.match_1_4 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_17 []
+DEPS GreenV7.A11Seam.elemT_eq_neg_jump_sum._simp_1_2 []
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_2 []
+DEPS GreenV7.Channels.dyadic_pair_identity._simp_1_5 []
+DEPS GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled._proof_1_1 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_15 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._simp_1_10 []
+DEPS GreenV7.SmoothProducer.delta_pos [GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.ell,
+ GreenV7.SmoothProducer.delta._proof_1,
+ GreenV7.SmoothProducer.ell_pos]
+DEPS GreenV7.Curvature.KHDeriv [GreenV7.Curvature.mertens,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV6.CoupledTrap.cH]
+DEPS GreenV7.ThetaInversion.moebiusPoly []
+DEPS GreenV7.Curvature.KHDeriv_jump_at_nat [GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.KHDerivLeft,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.mertens,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.ahHarmonic]
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._simp_1_3 []
+DEPS GreenV7.Channels.Dp_eq_quadratic [GreenV7.Channels.Dp,
+ GreenV7.Channels.Dp_eq_quadratic._proof_1_1,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq.match_1_6 []
+DEPS GreenV7.Channels.dyadic_pair_identity._simp_1_7 []
+DEPS GreenV7.A11Seam.eB [GreenV7.A11Seam.eB._proof_1, GreenV7.A11Seam.eB._proof_2]
+DEPS GreenV7.A11Seam.elemW_haar_moment_zero.match_1_1 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eQ]
+DEPS GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_5 []
+DEPS GreenV7.SmoothProducer.wSmooth [GreenV7.SmoothProducer.phiSmooth]
+DEPS GreenV7.SmoothProducer.mellinW_ne_zero [GreenV7.SmoothProducer.mellinW,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.SmoothProducer.delta_pos]
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_9 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_16 []
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq._proof_1_12 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_6 []
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2._simp_1_2 []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt._simp_1_6 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_11 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_18 []
+DEPS GreenV7.A11Seam.cH_three_regimes [GreenV6.CoupledTrap.cH,
+ GreenV6.CoupledTrap.cH_one,
+ GreenV6.CoupledTrap.cH_eq_zero,
+ GreenV7.A11Seam.cH_three_regimes._proof_1_1,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius]
+DEPS GreenV7.ThetaInversion.hGen._proof_2 []
+DEPS GreenV7.Channels.raabe_bernoulli2 [GreenV7.Curvature.bernoulli2,
+ GreenV7.Channels.raabe_bernoulli2._proof_1_1,
+ GreenV7.Curvature.bernoulli2._proof_1]
+DEPS GreenV7.A11Seam.eA [GreenV7.A11Seam.eA._proof_1, GreenV7.A11Seam.eA._proof_2]
+DEPS GreenV7.A11Seam.cH_three_regimes._proof_1_1 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_4 []
+DEPS GreenV7.CenteredRem.QH_hasDerivAt._simp_1_7 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_10 []
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_11 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_5 []
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_7 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._simp_1_2 []
+DEPS GreenV7.Curvature.bernoulli2._proof_1 []
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._simp_1_4 []
+DEPS GreenV7.ThetaInversion.rDefect [GreenV7.ThetaInversion.hGen, GreenV7.ThetaInversion.hFinite]
+DEPS GreenV7.Channels.dyadic_kCore_identity [GreenV7.Curvature.kCore,
+ GreenV7.Channels.distInt,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.gcd_gram_factorization._proof_1_5 []
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq._proof_1_10 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._simp_1_1 []
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_3 []
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_12 []
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_7 []
+DEPS GreenV7.SmoothProducer.support_strictly_inside_A11 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eC,
+ GreenV7.SmoothProducer.ell,
+ GreenV7.SmoothProducer.delta._proof_1,
+ GreenV7.SmoothProducer.ell_pos,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.SmoothProducer.ell._proof_1,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound._simp_1_4 []
+DEPS GreenV7.Channels.gcd_corr_centered._proof_1_15 []
+DEPS GreenV7.CenteredRem.QH [GreenV7.CenteredRem.primP]
+DEPS GreenV7.Channels.sum_divisors_jordanJ2 [GreenV7.Channels.jordanJ2,
+ GreenV7.Channels.sum_divisors_jordanJ2._proof_1_2,
+ GreenV7.Channels.sum_divisors_jordanJ2._proof_1_3,
+ GreenV7.Channels.sum_divisors_jordanJ2._proof_1_4,
+ GreenV7.Channels.sum_divisors_jordanJ2._simp_1_5,
+ GreenV7.Channels.sum_divisors_jordanJ2._simp_1_6,
+ GreenV7.Channels.sum_divisors_jordanJ2._proof_1_7,
+ GreenV7.Channels.sum_divisors_jordanJ2._proof_1_8,
+ GreenV7.Channels.sum_divisors_jordanJ2._proof_1_9]
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_13 []
+DEPS GreenV7.Curvature.kCore_continuous [GreenV7.Curvature.kCore,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.kCore_bounds]
+DEPS GreenV7.Channels.Dp_nonpos._proof_1_2 []
+DEPS GreenV7.Curvature.mul_kCore_eq_pos_parts._simp_1_2 []
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_1 []
+DEPS GreenV7.SmoothProducer.ell._proof_1 []
+DEPS GreenV7.SmoothProducer.bspline3_continuous [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3]
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_13 []
+DEPS GreenV7.CenteredRem.short_boundary_single_le [GreenV7.Curvature.kCore,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.kCore_continuous,
+ GreenV7.CenteredRem.short_boundary_single_le._simp_1_8]
+DEPS GreenV7.SmoothProducer.bspline3 [GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3]
+DEPS GreenV7.Channels.gcd_gram_factorization._simp_1_4 []
+DEPS GreenV7.A11Seam.elemW_haar_moment_zero [GreenV7.A11Seam.elemW,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.elemW_haar_moment_zero.match_1_1,
+ GreenV7.A11Seam.eQ,
+ GreenV7.A11Seam.elem_order_and_geom,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2]
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_13 []
+DEPS GreenV7.SmoothProducer.bspline3._proof_2 []
+DEPS GreenV7.Channels.dyadic_pair_identity._simp_1_4 []
+DEPS GreenV7.Curvature.kDeriv_jump_at_int [GreenV7.Curvature.kDeriv,
+ GreenV7.Curvature.kDerivLeft,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Curvature.KH_eq_pos_parts._proof_1_4 []
+DEPS GreenV7.ThetaInversion.moebius_theta_double_summable [GreenV7.ThetaInversion.hGen]
+DEPS GreenV7.CenteredRem.QH_hasDerivAt._simp_1_4 []
+DEPS GreenV7.SmoothProducer.integral_bspline3_eq_one [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two,
+ GreenV7.SmoothProducer.bspline3_continuous,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV7.SmoothProducer.bspline3_even,
+ GreenV7.SmoothProducer.integral_bspline3_eq_one._simp_1_1,
+ GreenV7.SmoothProducer.integral_bspline3_eq_one._simp_1_2,
+ GreenV7.SmoothProducer.integral_bspline3_eq_one._simp_1_3]
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_4 []
+DEPS GreenV7.SmoothProducer.ell_pos [GreenV7.SmoothProducer.ell,
+ GreenV7.SmoothProducer.ell._proof_1,
+ GreenV7.SmoothProducer.ell._proof_2]
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_16 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_1 []
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_4 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_5 []
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound._simp_1_5 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_11 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_5 []
+DEPS GreenV7.Curvature.mul_kCore_eq_pos_parts [GreenV7.Curvature.kCore,
+ GreenV7.Curvature.mul_kCore_eq_pos_parts._simp_1_1,
+ GreenV7.Curvature.mul_kCore_eq_pos_parts._simp_1_2,
+ GreenV7.Curvature.mul_kCore_eq_pos_parts._proof_1_3,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_17 []
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_2 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_14 []
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_8 []
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_8 []
+DEPS GreenV7.Channels.raabe_bernoulli2._proof_1_1 []
+DEPS GreenV7.ThetaInversion.boundaryLayer [GreenV7.ThetaInversion.rDefect]
+DEPS GreenV7.ThetaInversion.hGen_eq_moebius_thetaR.match_1_1 []
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_8 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_4 []
+DEPS GreenV7.SmoothProducer.psiDelta_support [GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two]
+DEPS GreenV7.SmoothProducer.integral_bspline3_eq_one._simp_1_3 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_2 []
+DEPS GreenV7.Curvature.kCore_eq_bernoulli2Frac [GreenV7.Curvature.kCore,
+ GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV6.DirectedRem.bernoulli2Frac._proof_1]
+DEPS GreenV7.SmoothProducer.bspline3_even [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3]
+DEPS GreenV7.CenteredRem.QH_hasDerivAt._simp_1_5 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_21 []
+DEPS GreenV7.CenteredRem.primP_periodic [GreenV7.CenteredRem.primP,
+ GreenV7.CenteredRem.primP._proof_1,
+ GreenV7.CenteredRem.primP._proof_2]
+DEPS GreenV7.SmoothProducer.phiSmooth [GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.delta,
+ GreenV7.A11Seam.eB]
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_3 []
+DEPS GreenV7.Curvature.kDeriv_eq_kDerivLeft_of_not_int [GreenV7.Curvature.kDeriv,
+ GreenV7.Curvature.kDerivLeft,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.SmoothProducer.KHDeriv_seam_abs_le_of_mertens [GreenV7.Curvature.mertens,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV7.Curvature.KHDeriv_seam_eq]
+DEPS GreenV7.ThetaInversion.rpow_mul_hGen_shift._proof_1_1 []
+DEPS GreenV7.Channels.jordanJ2.eq_1 [GreenV7.Channels.jordanJ2]
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2._simp_1_1 []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt._simp_1_4 []
+DEPS GreenV7.A11Seam.JH [GreenV7.Curvature.KHDerivLeft, GreenV7.Curvature.KH]
+DEPS GreenV7.Curvature.kCore_even [GreenV7.Curvature.kCore, GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.primeOp []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt [GreenV7.CenteredRem.primP,
+ GreenV7.Curvature.gCore,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.gCore._proof_1,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.CenteredRem.primP_int,
+ GreenV7.CenteredRem.primP._proof_1,
+ GreenV7.CenteredRem.primP._proof_2]
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_5 []
+DEPS GreenV7.Curvature.gCore [GreenV7.Curvature.kCore, GreenV7.Curvature.gCore._proof_1]
+DEPS GreenV7.Curvature.KH_hasDerivAt_of_non_int [GreenV7.Curvature.KH,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.mertens,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.KH_eq_pos_parts]
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_13 []
+DEPS GreenV7.Curvature.kCore_hasDerivAt_of_not_int [GreenV7.Curvature.kCore,
+ GreenV7.Curvature.kDeriv,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._simp_1_9 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_24 []
+DEPS GreenV7.Curvature.kDeriv [GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.non_localization_lower_bound._simp_1_1 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_9 []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt._simp_1_1 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_18 []
+DEPS GreenV7.Channels.multiPrimeOp [GreenV7.Channels.primeOp]
+DEPS GreenV7.Channels.gcd_corr_centered._proof_1_4 []
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound [GreenV7.Curvature.KH,
+ GreenV7.CenteredRem.moebiusLinearSum,
+ GreenV7.CenteredRem.QH,
+ GreenV7.Curvature.KH_continuous,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.kCore_bounds,
+ GreenV7.CenteredRem.primP,
+ GreenV7.CenteredRem.primP_continuous,
+ GreenV7.CenteredRem.abs_QH_le,
+ GreenV7.CenteredRem.QH_hasDerivAt]
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_8 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_7 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_6 []
+DEPS GreenV7.Channels.non_localization_lower_bound._proof_1_3 []
+DEPS GreenV7.ThetaInversion.fourier_hGen_ne_zero [GreenV7.ThetaInversion.hGen,
+ GreenV7.ThetaInversion.fourier_hGen_eq_gamma]
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq._simp_1_1 []
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._proof_1_2 []
+DEPS GreenV7.Channels.gcd_corr_centered._proof_1_3 []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt._simp_1_5 []
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._proof_1_7 []
+DEPS GreenV7.A11Seam.eB._proof_1 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_25 []
+DEPS GreenV7.A11Seam.elemT [GreenV7.A11Seam.eA, GreenV7.A11Seam.eB, GreenV7.A11Seam.eC]
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel [GreenV7.Curvature.ahHarmonic,
+ GreenV7.A11Seam.elemW,
+ GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_8,
+ GreenV7.A11Seam.elemW_haar_moment_zero]
+DEPS GreenV7.A11Seam.elemW [GreenV7.A11Seam.eA, GreenV7.A11Seam.eB, GreenV7.A11Seam.eC]
+DEPS GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_6 []
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound._simp_1_7 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_13 []
+DEPS GreenV7.Channels.gcd_gram_factorization._simp_1_2 []
+DEPS GreenV7.Channels.gcd_corr_deriv [GreenV7.Curvature.kDeriv,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_1,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_2,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_3,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_4,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_5,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_6,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_14,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Channels.gcd_corr_deriv._simp_1_15,
+ GreenV7.Channels.gcd_corr_deriv._proof_1_16,
+ GreenV7.Channels.raabe_sawtooth]
+DEPS GreenV7.ThetaInversion.negative_control_defect_const [GreenV7.ThetaInversion.hGen,
+ GreenV5.Arithmetic.thetaR,
+ GreenV7.ThetaInversion.boundaryLayer,
+ GreenV7.ThetaInversion.rDefect,
+ GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled,
+ GreenV7.ThetaInversion.hFinite,
+ GreenV7.ThetaInversion.moebiusPoly,
+ GreenV7.ThetaInversion.fourier_hFinite_eq,
+ GreenV7.ThetaInversion.fourier_hGen_ne_zero]
+DEPS GreenV7.Channels.Dp [GreenV7.Curvature.kCore]
+DEPS GreenV7.SmoothProducer.ell [GreenV7.SmoothProducer.ell._proof_1, GreenV7.SmoothProducer.ell._proof_2]
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq._proof_1_11 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_9 []
+DEPS GreenV7.ThetaInversion.hGen [GreenV7.ThetaInversion.hGen._proof_1,
+ GreenV7.ThetaInversion.hGen._proof_2,
+ GreenV7.ThetaInversion.hGen._proof_3]
+DEPS GreenV7.A11Seam.elemT_eq_deriv_boundary_integral.match_1_1 [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eQ]
+DEPS GreenV7.ThetaInversion.fourier_hGen_eq_gamma [GreenV7.ThetaInversion.hGen,
+ GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_1,
+ GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_2,
+ GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_3,
+ GreenV7.ThetaInversion.hGen._proof_1,
+ GreenV7.ThetaInversion.hGen._proof_2,
+ GreenV7.ThetaInversion.hGen._proof_3]
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2._simp_1_5 []
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_7 []
+DEPS GreenV7.CenteredRem.QH_hasDerivAt._simp_1_3 []
+DEPS GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_1 []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt._simp_1_2 []
+DEPS GreenV7.A11Seam.elemT_sub_floor_abs_le._simp_1_3 []
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._proof_1_3 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_22 []
+DEPS GreenV7.Curvature.kCore_bounds [GreenV7.Curvature.kCore, GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_5 []
+DEPS GreenV7.Curvature.KH_eq_pos_parts [GreenV7.Curvature.KH,
+ GreenV7.Curvature.mertens,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.mul_kCore_eq_pos_parts,
+ GreenV7.Curvature.KH_eq_pos_parts._simp_1_1,
+ GreenV7.Curvature.KH_eq_pos_parts._simp_1_2,
+ GreenV7.Curvature.KH_eq_pos_parts._proof_1_3,
+ GreenV7.Curvature.KH_eq_pos_parts._proof_1_4]
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_2 []
+DEPS GreenV7.Channels.gcd_gram_factorization._simp_1_3 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_19 []
+DEPS GreenV7.SmoothProducer.delta [GreenV7.SmoothProducer.ell, GreenV7.SmoothProducer.delta._proof_1]
+DEPS GreenV7.A11Seam.eC._proof_2 []
+DEPS GreenV7.Curvature.gCore_eq_neg_half_bernoulli2 [GreenV7.Curvature.gCore,
+ GreenV7.Curvature.bernoulli2,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.gCore._proof_1,
+ GreenV7.Curvature.kCore_eq_bernoulli2]
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_11 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_20 []
+DEPS GreenV7.Curvature.KH_eq_coupledKernel [GreenV7.Curvature.KH,
+ GreenV6.DirectedRem.coupledKernel,
+ GreenV7.Curvature.kCore,
+ GreenV6.DirectedRem.bernoulli2Frac,
+ GreenV7.Curvature.kCore_eq_bernoulli2Frac]
+DEPS GreenV7.A11Seam.elemT_sub_floor_abs_le [GreenV7.A11Seam.elemT,
+ GreenV7.A11Seam.elemT_sub_floor_abs_le.match_1_1,
+ GreenV7.A11Seam.elemT_sub_floor_abs_le._simp_1_4,
+ GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_5,
+ GreenV7.A11Seam.elemT_sub_floor_abs_le._simp_1_3,
+ GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_6,
+ GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_7,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV7.Channels.multiPrimeOp_list_eq._simp_1_4 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_15 []
+DEPS GreenV7.CenteredRem.QH_hasDerivAt [GreenV7.CenteredRem.QH,
+ GreenV7.Curvature.KH,
+ GreenV7.CenteredRem.moebiusLinearSum,
+ GreenV7.Curvature.gCore,
+ GreenV7.CenteredRem.primP,
+ GreenV7.CenteredRem.primP_hasDerivAt,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.gCore._proof_1]
+DEPS GreenV7.A11Seam.elemT_eq_potential_boundary_integral [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.elemT,
+ GreenV7.A11Seam.JH,
+ GreenV7.Curvature.KH,
+ GreenV7.A11Seam.elemT_eq_potential_boundary_integral.match_1_1,
+ GreenV7.A11Seam.eQ,
+ GreenV7.Curvature.KHDerivLeft,
+ GreenV7.A11Seam.elem_order_and_geom,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq,
+ GreenV7.A11Seam.elemT_eq_deriv_boundary_integral]
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_14 []
+DEPS GreenV7.A11Seam.elemT_sub_floor_abs_le.match_1_1 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_26 []
+DEPS GreenV7.A11Seam.elemT_sub_floor_abs_le._proof_1_7 []
+DEPS GreenV7.Channels.gcd_corr_centered._proof_1_6 []
+DEPS GreenV7.ThetaInversion.thetaR_eq_tsum_hGen [GreenV5.Arithmetic.thetaR,
+ GreenV7.ThetaInversion.hGen,
+ GreenV5.Arithmetic.thetaR._proof_1,
+ GreenV5.Arithmetic.Z_N._proof_1,
+ GreenV5.Arithmetic.thetaR._proof_2,
+ GreenV7.ThetaInversion.rpow_mul_hGen_shift]
+DEPS GreenV7.Channels.multiPrimeOp_list_eq._simp_1_2 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._simp_1_3 []
+DEPS GreenV7.A11Seam.eA._proof_1 []
+DEPS GreenV7.CenteredRem.primP._proof_2 []
+DEPS GreenV7.SmoothProducer.Bw [GreenV7.SmoothProducer.wSmooth,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC]
+DEPS GreenV7.Channels.distInt []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_14 []
+DEPS GreenV7.CenteredRem.QH_hasDerivAt._simp_1_1 []
+DEPS GreenV7.Channels.gcd_gram_factorization._simp_1_1 []
+DEPS GreenV7.Channels.dyadic_pair_identity._simp_1_6 []
+DEPS GreenV7.Channels.gcd_corr_centered._proof_1_5 []
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2._simp_1_6 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_9 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_6 []
+DEPS GreenV7.SmoothProducer.bspline3_nonneg [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3]
+DEPS GreenV7.A11Seam.eC._proof_1 []
+DEPS GreenV7.A11Seam.elemT_eq_neg_jump_sum._proof_1_1 [GreenV7.A11Seam.eC, GreenV7.A11Seam.eA]
+DEPS GreenV7.Curvature.bernoulli2 [GreenV7.Curvature.bernoulli2._proof_1]
+DEPS GreenV7.A11Seam.eQ._proof_1 []
+DEPS GreenV7.A11Seam.eC [GreenV7.A11Seam.eC._proof_1, GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV7.Curvature.kDerivLeft [GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_1 []
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._simp_1_6 []
+DEPS GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled [GreenV7.ThetaInversion.rDefect,
+ GreenV7.ThetaInversion.boundaryLayer,
+ GreenV7.ThetaInversion.fourier_rDefect_eq_rescaled._proof_1_1]
+DEPS GreenV7.ThetaInversion.hGen._proof_1 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_15 []
+DEPS GreenV7.CenteredRem.abs_QH_le [GreenV7.CenteredRem.QH,
+ GreenV7.CenteredRem.primP,
+ GreenV7.CenteredRem.abs_primP_le_1_48,
+ GreenV7.CenteredRem.abs_QH_le._proof_1_1]
+DEPS GreenV7.CenteredRem.QH_hasDerivAt._simp_1_6 []
+DEPS GreenV7.Channels.raabe_sawtooth._proof_1_1 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_6 []
+DEPS GreenV7.A11Seam.elemT_eq_neg_jump_sum [GreenV7.A11Seam.elemT,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.elemT_eq_neg_jump_sum._proof_1_1,
+ GreenV7.A11Seam.a11_index_in_seam,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV7.A11Seam.elemT_eq_neg_jump_sum._simp_1_2]
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._proof_1_9 []
+DEPS GreenV7.Channels.non_localization_lower_bound._simp_1_2 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_10 []
+DEPS GreenV7.Channels.primeOp_comm [GreenV7.Channels.primeOp]
+DEPS GreenV7.ThetaInversion.thetaR_fourier_ne_zero_of_defect_tendsto_zero [GreenV7.ThetaInversion.hGen,
+ GreenV5.Arithmetic.thetaR,
+ GreenV7.ThetaInversion.rDefect,
+ GreenV7.ThetaInversion.hFinite,
+ GreenV7.ThetaInversion.moebiusPoly,
+ GreenV7.ThetaInversion.fourier_hFinite_eq,
+ GreenV7.ThetaInversion.fourier_hGen_ne_zero]
+DEPS GreenV7.ThetaInversion.rpow_mul_hGen_shift [GreenV7.ThetaInversion.hGen,
+ GreenV7.ThetaInversion.rpow_mul_hGen_shift._proof_1_1,
+ GreenV7.ThetaInversion.hGen._proof_1,
+ GreenV7.ThetaInversion.hGen._proof_2,
+ GreenV7.ThetaInversion.hGen._proof_3]
+DEPS GreenV7.CenteredRem.primP_continuous [GreenV7.CenteredRem.primP,
+ GreenV7.Curvature.gCore,
+ GreenV7.CenteredRem.primP_hasDerivAt]
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._simp_1_1 []
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_8 []
+DEPS GreenV7.CenteredRem.abs_QH_le._proof_1_1 []
+DEPS GreenV7.Curvature.KH_eq_pos_parts._simp_1_1 []
+DEPS GreenV7.SmoothProducer.psiDelta_even [GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV7.SmoothProducer.bspline3_even]
+DEPS GreenV7.Channels.jordanJ2 []
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_8 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_5 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_16 []
+DEPS GreenV7.SmoothProducer.integral_bspline3_eq_one._simp_1_2 []
+DEPS GreenV7.SmoothProducer.mellinW [GreenV7.A11Seam.eB, GreenV7.SmoothProducer.delta]
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq [GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.KH,
+ GreenV7.Curvature.mertens,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq._simp_1_1,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq._simp_1_3,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq._simp_1_2,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq.match_1_4,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq.match_1_6,
+ GreenV7.Curvature.KH_continuous,
+ GreenV7.Curvature.KH_hasDerivAt_of_non_int,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq.match_1_8,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq._proof_1_10,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq._proof_1_11,
+ GreenV7.A11Seam.integral_KHDeriv_div_sq._proof_1_12]
+DEPS GreenV7.SmoothProducer.ell._proof_2 []
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_13 []
+DEPS GreenV7.SmoothProducer.psiDelta_nonneg [GreenV7.SmoothProducer.psiDelta,
+ GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.bspline3._proof_3,
+ GreenV7.SmoothProducer.bspline3_nonneg]
+DEPS GreenV7.A11Seam.elemT_eq_deriv_boundary_integral [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.elemT,
+ GreenV7.Curvature.KHDerivLeft,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.A11Seam.elemT_eq_deriv_boundary_integral.match_1_1,
+ GreenV7.A11Seam.eQ,
+ GreenV7.A11Seam.elem_order_and_geom,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral,
+ GreenV7.A11Seam.elemT_eq_neg_jump_sum]
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_20 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_2 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_7 []
+DEPS GreenV7.CenteredRem.primP [GreenV7.CenteredRem.primP._proof_1, GreenV7.CenteredRem.primP._proof_2]
+DEPS GreenV7.SmoothProducer.vanishing_moments_of_compact_support [GreenV7.A11Seam.eA, GreenV7.A11Seam.eC]
+DEPS GreenV7.SmoothProducer.bspline3._proof_1 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_4 []
+DEPS GreenV7.A11Seam.eB._proof_2 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_4 []
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_2 []
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_1 []
+DEPS GreenV7.Curvature.ahHarmonic []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_3 []
+DEPS GreenV7.ThetaInversion.hGen_eq_moebius_thetaR [GreenV7.ThetaInversion.hGen,
+ GreenV5.Arithmetic.thetaR,
+ GreenV7.ThetaInversion.moebius_theta_double_summable,
+ GreenV7.ThetaInversion.thetaR_eq_tsum_hGen,
+ GreenV7.ThetaInversion.hGen_eq_moebius_thetaR.match_1_1,
+ GreenV7.ThetaInversion.hGen_eq_moebius_thetaR._proof_1_3]
+DEPS GreenV7.Channels.gcd_gram_factorization [GreenV7.Channels.jordanJ2,
+ GreenV7.Channels.sum_divisors_jordanJ2,
+ GreenV7.Channels.gcd_gram_factorization._simp_1_1,
+ GreenV7.Channels.gcd_gram_factorization._simp_1_4,
+ GreenV7.Channels.gcd_gram_factorization._simp_1_2,
+ GreenV7.Channels.gcd_gram_factorization._simp_1_3,
+ GreenV7.Channels.gcd_gram_factorization._proof_1_5]
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_9 []
+DEPS GreenV7.ThetaInversion.left_tail_hGen_bound._simp_1_3 []
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound._simp_1_1 []
+DEPS GreenV7.A11Seam.elemT_sub_floor_abs_le._simp_1_4 []
+DEPS GreenV7.ThetaInversion.hGen._proof_3 []
+DEPS GreenV7.Channels.gcd_corr_centered [GreenV7.Curvature.gCore,
+ GreenV7.Channels.gcd_corr_centered._proof_1_1,
+ GreenV7.Channels.gcd_corr_centered._proof_1_2,
+ GreenV7.Channels.gcd_corr_centered._proof_1_3,
+ GreenV7.Channels.gcd_corr_centered._proof_1_4,
+ GreenV7.Channels.gcd_corr_centered._proof_1_5,
+ GreenV7.Channels.gcd_corr_centered._proof_1_6,
+ GreenV7.Curvature.kCore,
+ GreenV7.Curvature.gCore._proof_1,
+ GreenV7.Curvature.kCore_continuous,
+ GreenV7.Curvature.bernoulli2,
+ GreenV7.Channels.gcd_corr_centered._simp_1_14,
+ GreenV7.Channels.gcd_corr_centered._proof_1_15,
+ GreenV7.Curvature.gCore_eq_neg_half_bernoulli2,
+ GreenV7.Curvature.bernoulli2._proof_1,
+ GreenV7.Channels.raabe_bernoulli2]
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_12 []
+DEPS GreenV7.SmoothProducer.delta._proof_1 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_21 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_14 []
+DEPS GreenV7.ThetaInversion.hGen_eq_moebius_thetaR._proof_1_3 []
+DEPS GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_3 []
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_6 []
+DEPS GreenV7.Curvature.KHDeriv_eq_left_of_non_int [GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.KHDerivLeft,
+ GreenV7.Curvature.mertens,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV6.CoupledTrap.cH]
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_10 []
+DEPS GreenV7.CenteredRem.moebiusLinearSum []
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq._simp_1_3 []
+DEPS GreenV7.Curvature.KHDeriv_jump_at_nat._simp_1_1 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_8 []
+DEPS GreenV7.ThetaInversion.left_tail_hGen_bound._simp_1_1 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._simp_1_1 []
+DEPS GreenV7.Curvature.KH_eq_pos_parts._proof_1_3 []
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._proof_1_4 []
+DEPS GreenV7.ThetaInversion.fourier_hFinite_eq [GreenV5.Arithmetic.thetaR,
+ GreenV7.ThetaInversion.hFinite,
+ GreenV7.ThetaInversion.moebiusPoly]
+DEPS GreenV7.Channels.dyadic_pair_identity._proof_1_2 []
+DEPS GreenV7.Curvature.kCore_eq_bernoulli2 [GreenV7.Curvature.kCore,
+ GreenV7.Curvature.bernoulli2,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.bernoulli2._proof_1]
+DEPS GreenV7.Channels.Dp_eq_quadratic._proof_1_1 []
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound._simp_1_3 []
+DEPS GreenV7.Channels.dyadic_pair_identity [GreenV7.Curvature.kCore,
+ GreenV7.Channels.distInt,
+ GreenV7.Channels.dyadic_pair_identity._proof_1_1,
+ GreenV7.Channels.dyadic_pair_identity._proof_1_2,
+ GreenV7.Channels.dyadic_kCore_identity]
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_6 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_3 []
+DEPS GreenV7.Curvature.KHDerivLeft [GreenV7.Curvature.mertens,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV6.CoupledTrap.cH]
+DEPS GreenV7.Channels.dyadic_pair_identity._simp_1_8 []
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq.match_1_8 []
+DEPS GreenV7.SmoothProducer.psiDelta [GreenV7.SmoothProducer.bspline3, GreenV7.SmoothProducer.bspline3._proof_3]
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_1 []
+DEPS GreenV7.Channels.gcd_quadratic_upper [GreenV7.Channels.gcd_quadratic_upper._simp_1_1,
+ GreenV7.Channels.gcd_quadratic_upper._simp_1_2,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_3,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_4,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_5,
+ GreenV7.Channels.jordanJ2,
+ GreenV7.Channels.gcd_gram_factorization,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_6,
+ GreenV7.Channels.gcd_quadratic_upper._simp_1_7,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_8,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_9,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_10,
+ GreenV7.Channels.gcd_quadratic_upper._proof_1_11]
+DEPS GreenV7.Channels.multiPrimeOp_list_eq [GreenV7.Channels.primeOp,
+ GreenV7.Channels.multiPrimeOp_list_eq._simp_1_2,
+ GreenV7.Channels.multiPrimeOp_list_eq._simp_1_3,
+ GreenV7.Channels.multiPrimeOp_list_eq._simp_1_4]
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_7 []
+DEPS GreenV7.Curvature.kCore._proof_1 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_19 []
+DEPS GreenV7.CenteredRem.primP._proof_1 []
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_1 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_8 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._simp_1_2 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_4 []
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2 [GreenV7.SmoothProducer.wSmooth,
+ GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eC,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.SmoothProducer.Bw,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2]
+DEPS GreenV7.Channels.gcd_corr_centered._proof_1_1 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_7 []
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound._simp_1_6 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_18 []
+DEPS GreenV7.Curvature.kCore_periodic [GreenV7.Curvature.kCore, GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.sum_divisors_jordanJ2._simp_1_5 []
+DEPS GreenV7.Curvature.KH_eq_pos_parts._simp_1_2 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_7 []
+DEPS GreenV7.CenteredRem.primP_int [GreenV7.CenteredRem.primP,
+ GreenV7.CenteredRem.primP._proof_1,
+ GreenV7.CenteredRem.primP._proof_2]
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_6 []
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_2 []
+DEPS GreenV7.Curvature.KHDeriv_hasDerivAt_of_non_int [GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV7.Curvature.mertens,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms [GreenV7.Channels.jordanJ2,
+ GreenV7.Channels.gcd_gram_factorization,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._simp_1_1,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_2,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._simp_1_3,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._simp_1_4,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_5,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_6,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_7,
+ GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_8]
+DEPS GreenV7.A11Seam.elem_order_and_geom [GreenV7.A11Seam.eA,
+ GreenV7.A11Seam.eB,
+ GreenV7.A11Seam.eC,
+ GreenV7.A11Seam.eQ,
+ GreenV7.A11Seam.eA._proof_1,
+ GreenV7.A11Seam.eA._proof_2,
+ GreenV7.A11Seam.eB._proof_1,
+ GreenV7.A11Seam.eB._proof_2,
+ GreenV7.A11Seam.eC._proof_1,
+ GreenV7.A11Seam.eC._proof_2,
+ GreenV7.A11Seam.eQ._proof_1]
+DEPS GreenV7.Curvature.mertens []
+DEPS GreenV7.A11Seam.eA._proof_2 []
+DEPS GreenV7.Curvature.KH_continuous [GreenV7.Curvature.KH, GreenV7.Curvature.kCore, GreenV7.Curvature.kCore_continuous]
+DEPS GreenV7.CenteredRem.abs_primP_le_1_48 [GreenV7.CenteredRem.primP,
+ GreenV7.CenteredRem.primP._proof_1,
+ GreenV7.CenteredRem.primP._proof_2]
+DEPS GreenV7.Curvature.KH [GreenV7.Curvature.kCore]
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_3 []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt._simp_1_7 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_5 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_8 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_12 []
+DEPS GreenV7.Curvature.gCore._proof_1 []
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_7 []
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_15 []
+DEPS GreenV7.Channels.Dp_nonpos._proof_1_1 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_14 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_7 []
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_5 []
+DEPS GreenV7.Channels.dyadic_pair_identity._simp_1_9 []
+DEPS GreenV7.Channels.primeOp.eq_1 [GreenV7.Channels.primeOp]
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_8 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_12 []
+DEPS GreenV7.CenteredRem.primP_hasDerivAt._simp_1_3 []
+DEPS GreenV7.A11Seam.cH_seam_eq_neg_moebius [GreenV6.CoupledTrap.cH,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_1,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_2,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_5,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_3,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._simp_1_4,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_6,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_7,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_8,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_9,
+ GreenV7.A11Seam.cH_seam_eq_neg_moebius._proof_1_10]
+DEPS GreenV7.Channels.gcd_corr_centered._proof_1_2 []
+DEPS GreenV7.SmoothProducer.bspline3._proof_3 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._simp_1_11 []
+DEPS GreenV7.Channels.Dp_nonpos._proof_1_3 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_9 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq [GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.mertens,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.KHDeriv_seam_eq._simp_1_1,
+ GreenV7.Curvature.KHDeriv_seam_eq._simp_1_2,
+ GreenV7.Curvature.KHDeriv_seam_eq._simp_1_3,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_4,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_5,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_6,
+ GreenV6.CoupledTrap.cH_one,
+ GreenV6.CoupledTrap.cH_eq_zero,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_7,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_8,
+ GreenV7.Curvature.KHDeriv_seam_eq._simp_1_9,
+ GreenV7.Curvature.KHDeriv_seam_eq._simp_1_10,
+ GreenV7.Curvature.KHDeriv_seam_eq._simp_1_11,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_12,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_13,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_14,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_15,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_16,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_18,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_19,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_17,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_20,
+ GreenV7.Curvature.KHDeriv_seam_eq._proof_1_21,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.KH_dyadic_decomposition._proof_1_17 []
+DEPS GreenV7.Channels.non_localization_lower_bound [GreenV7.Curvature.kDeriv,
+ GreenV7.Channels.non_localization_lower_bound._proof_1_3,
+ GreenV7.Channels.non_localization_lower_bound._simp_1_1,
+ GreenV7.Channels.non_localization_lower_bound._simp_1_2,
+ GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_11 []
+DEPS GreenV7.ThetaInversion.fourier_hGen_eq_gamma._simp_1_2 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral [GreenV6.CoupledTrap.cH,
+ GreenV7.Curvature.KHDerivLeft,
+ GreenV7.Curvature.KHDeriv,
+ GreenV7.Curvature.ahHarmonic,
+ GreenV7.Curvature.mertens,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_1,
+ GreenV7.Curvature.kCore._proof_1,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_3,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_2,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_4,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_12,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_13,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_14,
+ GreenV7.Curvature.KHDeriv_eq_left_of_non_int,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_15,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_16,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_17,
+ GreenV7.Curvature.KHDeriv_jump_at_nat,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_18,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_19,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_20,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_21,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_22,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_24,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._simp_1_25,
+ GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_26]
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_12 []
+DEPS GreenV7.Curvature.KHDeriv_seam_eq._proof_1_12 []
+DEPS GreenV7.CenteredRem.short_boundary_single_le._simp_1_4 []
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_5 []
+DEPS GreenV7.Curvature.kCore [GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.gcd_corr_deriv._simp_1_10 []
+DEPS GreenV7.SmoothProducer.integral_bspline3_eq_one._simp_1_1 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._proof_1_10 []
+DEPS GreenV7.Channels.gcd_quadratic_lower_single_terms._proof_1_6 []
+DEPS GreenV7.SmoothProducer.bspline3_eq_zero_of_gt_two [GreenV7.SmoothProducer.bspline3,
+ GreenV7.SmoothProducer.ell._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_1,
+ GreenV7.SmoothProducer.bspline3._proof_2,
+ GreenV7.SmoothProducer.bspline3._proof_3]
+DEPS GreenV7.A11Seam.a11_background_curvature_cancel._simp_1_3 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_17 []
+DEPS GreenV7.Curvature.mul_kCore_eq_pos_parts._proof_1_3 []
+DEPS GreenV7.Channels.KH_dyadic_decomposition._simp_1_3 []
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2._simp_1_4 []
+DEPS GreenV7.A11Seam.jump_sum_eq_boundary_integral._proof_1_15 []
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2._simp_1_3 []
+DEPS GreenV7.CenteredRem.centered_coupled_rem_bound._simp_1_2 []
+DEPS GreenV7.A11Seam.eQ [GreenV7.A11Seam.eA._proof_2, GreenV7.A11Seam.eQ._proof_1]
+DEPS GreenV7.ThetaInversion.abs_hGen_le [GreenV7.ThetaInversion.hGen,
+ GreenV7.ThetaInversion.hGen._proof_1,
+ GreenV7.ThetaInversion.hGen._proof_2,
+ GreenV7.ThetaInversion.hGen._proof_3]
+DEPS GreenV7.A11Seam.integral_KHDeriv_div_sq._simp_1_2 []
+DEPS GreenV7.ThetaInversion.hGen_shift_summable [GreenV7.ThetaInversion.hGen, GreenV7.ThetaInversion.abs_hGen_le]
+DEPS GreenV7.Channels.raabe_sawtooth [GreenV7.Channels.raabe_sawtooth._proof_1_1]
+DEPS GreenV7.Channels.gcd_corr_centered._simp_1_10 []
+DEPS GreenV7.Channels.gcd_quadratic_upper._simp_1_16 []
+DEPS GreenV7.CenteredRem.QH_hasDerivAt._simp_1_2 []
+DEPS GreenV7.ThetaInversion.hFinite [GreenV5.Arithmetic.thetaR]
+DEPS GreenV7.Channels.Dp_nonpos [GreenV7.Channels.Dp,
+ GreenV7.Channels.Dp_eq_quadratic,
+ GreenV7.Channels.Dp_nonpos._proof_1_1,
+ GreenV7.Channels.Dp_nonpos._proof_1_2,
+ GreenV7.Channels.Dp_nonpos._proof_1_3]
+DEPS GreenV7.Channels.KH_dyadic_decomposition [GreenV7.Curvature.KH,
+ GreenV7.Channels.distInt,
+ GreenV7.Curvature.kCore,
+ GreenV7.Channels.KH_dyadic_decomposition._simp_1_3,
+ GreenV7.Channels.KH_dyadic_decomposition._simp_1_1,
+ GreenV7.Channels.KH_dyadic_decomposition._simp_1_2,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_4,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_5,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_6,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_7,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_8,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_9,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_11,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_12,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_13,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_10,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_14,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_15,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_16,
+ GreenV7.Channels.KH_dyadic_decomposition._proof_1_17,
+ GreenV7.Channels.dyadic_pair_identity]
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_16 []
+DEPS GreenV7.ThetaInversion.left_tail_hGen_bound._simp_1_2 []
+DEPS GreenV7.SmoothProducer.Bw_abs_le_of_local_L2._simp_1_7 []
+DEPS GreenV7.Curvature.kCore_add_int [GreenV7.Curvature.kCore, GreenV7.Curvature.kCore._proof_1]
+DEPS GreenV7.Channels.gcd_corr_deriv._proof_1_14 []
