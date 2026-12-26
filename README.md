@@ -2,6 +2,10 @@
 
 Wir veröffentlichen unsere eigenen Lean-Formalisierungen, Gegenbeispiele und Arbeitsstände zu **Segmented Spacetime (SSZ)** und zu einem **Volterra-Ansatz zur Riemannschen Vermutung (RH)**. Ihr könnt die Aussagen im Quelltext lesen und direkt zu den Prüfprotokollen springen. Es geht darum, was wir tatsächlich begründet haben – nicht nur darum, wann welche Datei existierte.
 
+**Revision 4** · [Doppelt exponentielles Gegenmodell und lokale arithmetische Trennung](docs/rh-green-v4/README.md). Für ein Rechteck um die Höhe 20π gilt Re ζ > 2. Die Vergleichsprofile haben nichtreelle Fourier-Nullstellen im korrespondierenden Bereich. [Zwölf Lean-Teilsätze und zwei Definitionen](docs/rh-green-v4/GreenV4.lean) sind separat nachprüfbar.
+
+**Nachtrag vom 26.12.2026** · [Green-Bilanz und Gegenmodell](docs/rh-green-audit/README.md). Die Gleichheit der beiden positiven Energien liefert keinen Widerspruch. Der RH-Beweis bleibt offen.
+
 ## Was wir selbst beigetragen haben
 
 | Eigener Beitrag | Was nachprüfbar ist |

@@ -1,0 +1,48 @@
+GreenV4.profile (b d t : ℝ) : ℝ
+'GreenV4.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.profile_even (b d t : ℝ) : GreenV4.profile b d (-t) = GreenV4.profile b d t
+'GreenV4.profile_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.profile_pos (b d t : ℝ) : 0 < GreenV4.profile b d t
+'GreenV4.profile_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.profile_smooth (b d : ℝ) : ContDiff ℝ ⊤ (GreenV4.profile b d)
+'GreenV4.profile_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.flux_balance (l r u v : ℝ) (hl : l = 0 - u) (hr : r = 0 - v) (hm : u = v) (hp : 0 < r) : l = r ∧ 0 < l + r
+'GreenV4.flux_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.slope_bound (t p q a : ℝ) (ht : 0 < t) (hp : 19 ≤ p) (ha : 19 * t ≤ a) (hq : q ≤ 4 * t * p + 4 * t) :
+  27 * t < 2 * a - q / p
+'GreenV4.slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.simple_factor (b : ℝ) (hb : 0 < b) :
+  have z := ↑Real.pi + ↑(b / 20) * Complex.I;
+  Complex.cos z = -↑(Real.cosh (b / 20)) ∧ Complex.sin z ≠ 0
+'GreenV4.simple_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.boundary_gap (a e m d K : ℝ) (hm : 0 < m) (ha : m ≤ a) (he : e ≤ d * K) (hd : d * K ≤ m / 2) : e < a
+'GreenV4.boundary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.arithmetic_margin (z s : ℝ) (hs : 25 / 12 < s) (h : |z - s| ≤ 1 / 12) : 2 < z
+'GreenV4.arithmetic_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.schur (x u : ℝ) : ℝ
+'GreenV4.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.schur_quarter (x : ℝ) (hx : 0 ≤ x) (hy : x ≤ 1) : 0 < GreenV4.schur x (1 / 4)
+'GreenV4.schur_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.schur_positive (x u : ℝ) (hx : 0 ≤ x) (hy : x ≤ 1) (hu : 0 ≤ u) (hv : u ≤ 1 / 4) : 0 < GreenV4.schur x u
+'GreenV4.schur_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.disk_zero (g : ℂ → ℂ) (a : ℂ) (r m : ℝ) (hr : 0 < r) (hg : Differentiable ℂ g) (hc : ‖g a‖ < m)
+  (hf : ∀ z ∈ Metric.sphere a r, m ≤ ‖g z‖) : ∃ z ∈ Metric.ball a r, g z = 0
+'GreenV4.disk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV4.nonreal_of_perturbation (g f : ℂ → ℂ) (a : ℂ) (r m : ℝ) (hr : 0 < r) (ha : r < a.im) (hb : a.im + r < 1 / 2)
+  (hm : 0 < m) (hg : Differentiable ℂ g) (hf : f a = 0) (hmin : ∀ z ∈ Metric.sphere a r, m ≤ ‖f z‖)
+  (herr : ∀ z ∈ Metric.closedBall a r, ‖g z - f z‖ ≤ m / 4) : ∃ z, 0 < z.im ∧ z.im < 1 / 2 ∧ g z = 0
+'GreenV4.nonreal_of_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV4.disk_zero []
+DEPS GreenV4.boundary_gap []
+DEPS GreenV4.profile_even [GreenV4.profile]
+DEPS GreenV4.slope_bound []
+DEPS GreenV4.schur []
+DEPS GreenV4.nonreal_of_perturbation [GreenV4.disk_zero]
+DEPS GreenV4.profile_smooth [GreenV4.profile]
+DEPS GreenV4.schur_quarter [GreenV4.schur]
+DEPS GreenV4.flux_balance []
+DEPS GreenV4.schur_positive [GreenV4.schur, GreenV4.schur_quarter]
+DEPS GreenV4.profile []
+DEPS GreenV4.simple_factor []
+DEPS GreenV4.profile_pos [GreenV4.profile]
+DEPS GreenV4.arithmetic_margin []
