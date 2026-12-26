@@ -1,0 +1,149 @@
+GreenV11.B2.GraphLift.graphBlock_apply_pair (d r : ℕ) (t : ℚ) (b : Fin (d + 1)) (k j : Fin r) :
+  GreenV11.B2.GraphLift.graphBlock d r t (finProdFinEquiv (b, k)) j = if k = j then if b = 0 then 1 else t else 0
+'GreenV11.B2.GraphLift.graphBlock_apply_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.graphBlock_injective (d r : ℕ) (t : ℚ) :
+  Function.Injective (GreenV11.B2.GraphLift.graphBlock d r t).mulVec
+'GreenV11.B2.GraphLift.graphBlock_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.gramMat_graphBlock (d r : ℕ) (t : ℚ) :
+  GreenV11.B1.TensorVolume.gramMat (GreenV11.B2.GraphLift.graphBlock d r t) = (1 + ↑d * t ^ 2) • 1
+'GreenV11.B2.GraphLift.gramMat_graphBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.volumeZ_graphBlock (d r : ℕ) (t : ℚ) :
+  GreenV11.B1.TensorVolume.volumeZ (GreenV11.B2.GraphLift.graphBlock d r t) = (1 + ↑d * t ^ 2) ^ r
+'GreenV11.B2.GraphLift.volumeZ_graphBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.volumeZ_graphBlock_pos (d r : ℕ) (t : ℚ) :
+  0 < GreenV11.B1.TensorVolume.volumeZ (GreenV11.B2.GraphLift.graphBlock d r t)
+'GreenV11.B2.GraphLift.volumeZ_graphBlock_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.gramMat_graphChain {k : ℕ} (d : ℕ) (r : Fin k → ℕ) (t : Fin k → ℚ) :
+  GreenV11.B1.TensorVolume.gramMat (GreenV11.B2.GraphLift.graphChain d r t) = (∏ q, (1 + ↑d * t q ^ 2)) • 1
+'GreenV11.B2.GraphLift.gramMat_graphChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.graphChain_injective {k : ℕ} (d : ℕ) (r : Fin k → ℕ) (t : Fin k → ℚ) :
+  Function.Injective (GreenV11.B2.GraphLift.graphChain d r t).mulVec
+'GreenV11.B2.GraphLift.graphChain_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.volumeZ_graphChain {k : ℕ} (d : ℕ) {r : Fin k → ℕ} (hr : ∀ (q : Fin k), 0 < r q) (t : Fin k → ℚ) :
+  GreenV11.B1.TensorVolume.volumeZ (GreenV11.B2.GraphLift.graphChain d r t) = (∏ q, (1 + ↑d * t q ^ 2)) ^ ∏ q, r q
+'GreenV11.B2.GraphLift.volumeZ_graphChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.leftInvBlock_mul_primBlock {d : ℕ} (hd : 1 ≤ d) (r : ℕ) {a b : ℤ} (hgcd : a.gcd b = 1) :
+  GreenV11.B2.GraphLift.leftInvBlock d r a b * GreenV11.B2.GraphLift.primBlock d r a b = 1
+'GreenV11.B2.GraphLift.leftInvBlock_mul_primBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.graphBlock_eq_inv_smul_primBlock (d r : ℕ) (a : ℤ) {b : ℤ} (hb : b ≠ 0) :
+  GreenV11.B2.GraphLift.graphBlock d r (↑a / ↑b) = (↑b)⁻¹ • (GreenV11.B2.GraphLift.primBlock d r a b).map Int.cast
+'GreenV11.B2.GraphLift.graphBlock_eq_inv_smul_primBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.chainB_pos {k : ℕ} {b : Fin k → ℤ} (hb : ∀ (q : Fin k), 0 < b q) :
+  0 < GreenV11.B2.GraphLift.chainB b
+'GreenV11.B2.GraphLift.chainB_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.chainN_pos {k : ℕ} (d : ℕ) {a b : Fin k → ℤ} (hb : ∀ (q : Fin k), 0 < b q) :
+  0 < GreenV11.B2.GraphLift.chainN d a b
+'GreenV11.B2.GraphLift.chainN_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.leftInvChain_mul_primChain {k d : ℕ} (_hd : 1 ≤ d) (r : Fin k → ℕ) {a b : Fin k → ℤ}
+  (_hgcd : ∀ (q : Fin k), (a q).gcd (b q) = 1) :
+  GreenV11.B2.GraphLift.leftInvChain d r a b * GreenV11.B2.GraphLift.primChain d r a b = 1
+'GreenV11.B2.GraphLift.leftInvChain_mul_primChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.graphChain_eq_inv_B_smul_prim {k : ℕ} (d : ℕ) (r : Fin k → ℕ) (a : Fin k → ℤ) {b : Fin k → ℤ}
+  (_hb : ∀ (q : Fin k), b q ≠ 0) :
+  (GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a q) / ↑(b q)) =
+    (↑(GreenV11.B2.GraphLift.chainB b))⁻¹ • (GreenV11.B2.GraphLift.primChain d r a b).map Int.cast
+'GreenV11.B2.GraphLift.graphChain_eq_inv_B_smul_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.volumeZ_graphChain_prim {k : ℕ} (d : ℕ) {r : Fin k → ℕ} (hr : ∀ (q : Fin k), 0 < r q)
+  (a : Fin k → ℤ) {b : Fin k → ℤ} (hb : ∀ (q : Fin k), b q ≠ 0) :
+  GreenV11.B1.TensorVolume.volumeZ (GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a q) / ↑(b q)) =
+    (↑(GreenV11.B2.GraphLift.chainN d a b) / ↑(GreenV11.B2.GraphLift.chainB b) ^ 2) ^ ∏ q, r q
+'GreenV11.B2.GraphLift.volumeZ_graphChain_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.isPIntegral_graphChain_mul_iff {p k d : ℕ} (hp : Nat.Prime p) (hd : 1 ≤ d) (r : Fin k → ℕ)
+  {a b : Fin k → ℤ} (hgcd : ∀ (q : Fin k), (a q).gcd (b q) = 1) (hb : ∀ (q : Fin k), b q ≠ 0)
+  (C : Matrix (GreenV11.B1.TensorVolume.chainIn r) (GreenV11.B1.TensorVolume.chainIn r) ℚ) :
+  (∀ (i : GreenV11.B1.TensorVolume.chainOut fun q => (d + 1) * r q) (j : GreenV11.B1.TensorVolume.chainIn r),
+      GreenV11.B1.ProductFormula.IsPIntegral p
+        (((GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a q) / ↑(b q)) * C) i j)) ↔
+    ∀ (i j : GreenV11.B1.TensorVolume.chainIn r),
+      GreenV11.B1.ProductFormula.IsPIntegral p (((↑(GreenV11.B2.GraphLift.chainB b))⁻¹ • C) i j)
+'GreenV11.B2.GraphLift.isPIntegral_graphChain_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.min_index_cost_ge {p k d : ℕ} (hp : Nat.Prime p) (hd : 1 ≤ d) (r : Fin k → ℕ) {a b : Fin k → ℤ}
+  (hgcd : ∀ (q : Fin k), (a q).gcd (b q) = 1) (hb : ∀ (q : Fin k), b q ≠ 0)
+  {C : Matrix (GreenV11.B1.TensorVolume.chainIn r) (GreenV11.B1.TensorVolume.chainIn r) ℚ} (hC : C.det ≠ 0)
+  (hint :
+    ∀ (i : GreenV11.B1.TensorVolume.chainOut fun q => (d + 1) * r q) (j : GreenV11.B1.TensorVolume.chainIn r),
+      GreenV11.B1.ProductFormula.IsPIntegral p
+        (((GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a q) / ↑(b q)) * C) i j)) :
+  ↑(∏ q, r q) * padicValRat p ↑(GreenV11.B2.GraphLift.chainB b) ≤ padicValRat p C.det
+'GreenV11.B2.GraphLift.min_index_cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.min_index_cost_achieved {p k d : ℕ} (hp : Nat.Prime p) (hd : 1 ≤ d) (r : Fin k → ℕ)
+  {a b : Fin k → ℤ} (hgcd : ∀ (q : Fin k), (a q).gcd (b q) = 1) (hb : ∀ (q : Fin k), b q ≠ 0) :
+  have C := ↑(GreenV11.B2.GraphLift.chainB b) • 1;
+  C.det ≠ 0 ∧
+    (∀ (i : GreenV11.B1.TensorVolume.chainOut fun q => (d + 1) * r q) (j : GreenV11.B1.TensorVolume.chainIn r),
+        GreenV11.B1.ProductFormula.IsPIntegral p
+          (((GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a q) / ↑(b q)) * C) i j)) ∧
+      padicValRat p C.det = ↑(∏ q, r q) * padicValRat p ↑(GreenV11.B2.GraphLift.chainB b)
+'GreenV11.B2.GraphLift.min_index_cost_achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.local_volume_balance_eq {p k d : ℕ} (hp : Nat.Prime p) {r : Fin k → ℕ}
+  (hr : ∀ (q : Fin k), 0 < r q) {a b : Fin k → ℤ} (hb : ∀ (q : Fin k), 0 < b q) {Z₁ : ℚ} (hZ₁ : Z₁ ≠ 0) :
+  2 * (↑(∏ q, r q) * padicValRat p ↑(GreenV11.B2.GraphLift.chainB b)) -
+      padicValRat p
+        (Z₁ / GreenV11.B1.TensorVolume.volumeZ (GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a q) / ↑(b q))) =
+    ↑(∏ q, r q) * padicValRat p ↑(GreenV11.B2.GraphLift.chainN d a b) - padicValRat p Z₁
+'GreenV11.B2.GraphLift.local_volume_balance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.global_volume_balance_eq {k d : ℕ} {r : Fin k → ℕ} (hr : ∀ (q : Fin k), 0 < r q)
+  (a b : Nat.Primes → Fin k → ℤ) (hb : ∀ (p : Nat.Primes) (q : Fin k), 0 < b p q) {Z₁ : ℚ} (hZ₁ : 0 < Z₁)
+  (hB_fin : {p | padicValRat ↑p ↑(GreenV11.B2.GraphLift.chainB (b p)) ≠ 0}.Finite)
+  (hN_fin : {p | padicValRat ↑p ↑(GreenV11.B2.GraphLift.chainN d (a p) (b p)) ≠ 0}.Finite) :
+  have D := ↑(∏ q, r q);
+  have δ := ∑ᶠ (p : Nat.Primes), D * ↑(padicValRat ↑p ↑(GreenV11.B2.GraphLift.chainB (b p))) * Real.log ↑↑p;
+  have b_volume :=
+    GreenV11.B1.FamilyHeight.familyHeight fun p =>
+      Z₁ / GreenV11.B1.TensorVolume.volumeZ (GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a p q) / ↑(b p q));
+  Real.log ↑Z₁ + 2 * δ + b_volume =
+    D * ∑ᶠ (p : Nat.Primes), ↑(padicValRat ↑p ↑(GreenV11.B2.GraphLift.chainN d (a p) (b p))) * Real.log ↑↑p
+'GreenV11.B2.GraphLift.global_volume_balance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.GraphLift.global_volume_balance_nonneg {k d : ℕ} {r : Fin k → ℕ} (hr : ∀ (q : Fin k), 0 < r q)
+  (a b : Nat.Primes → Fin k → ℤ) (hb : ∀ (p : Nat.Primes) (q : Fin k), 0 < b p q) {Z₁ : ℚ} (hZ₁ : 0 < Z₁)
+  (hB_fin : {p | padicValRat ↑p ↑(GreenV11.B2.GraphLift.chainB (b p)) ≠ 0}.Finite)
+  (hN_fin : {p | padicValRat ↑p ↑(GreenV11.B2.GraphLift.chainN d (a p) (b p)) ≠ 0}.Finite) :
+  have D := ↑(∏ q, r q);
+  have δ := ∑ᶠ (p : Nat.Primes), D * ↑(padicValRat ↑p ↑(GreenV11.B2.GraphLift.chainB (b p))) * Real.log ↑↑p;
+  have b_volume :=
+    GreenV11.B1.FamilyHeight.familyHeight fun p =>
+      Z₁ / GreenV11.B1.TensorVolume.volumeZ (GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a p q) / ↑(b p q));
+  0 ≤ Real.log ↑Z₁ + 2 * δ + b_volume
+'GreenV11.B2.GraphLift.global_volume_balance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.QuadraticChannels.mod_four_eq_three_of_mod_18480 {d : ℕ} (hd : d ≡ 9239 [MOD 18480]) : d % 4 = 3
+'GreenV11.B2.QuadraticChannels.mod_four_eq_three_of_mod_18480' depends on axioms: [propext, Quot.sound]
+GreenV11.B2.QuadraticChannels.legendreSym_neg_d_eq {d p : ℕ} [Fact (Nat.Prime d)] [Fact (Nat.Prime p)] (hd4 : d % 4 = 3)
+  (hp2 : p ≠ 2) (hpd : p ≠ d) : legendreSym p (-↑d) = legendreSym d ↑p
+'GreenV11.B2.QuadraticChannels.legendreSym_neg_d_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.QuadraticChannels.inert_not_dvd_quad_norm {d p : ℕ} [Fact (Nat.Prime d)] [Fact (Nat.Prime p)]
+  (hd4 : d % 4 = 3) (hp2 : p ≠ 2) (hpd : p ≠ d) (hinert : legendreSym d ↑p = -1) {a b : ℤ} (hgcd : a.gcd b = 1) :
+  ¬↑p ∣ b ^ 2 + ↑d * a ^ 2
+'GreenV11.B2.QuadraticChannels.inert_not_dvd_quad_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.QuadraticChannels.inert_padicValRat_chainN_eq_zero {k d p : ℕ} [Fact (Nat.Prime d)] [Fact (Nat.Prime p)]
+  (hd4 : d % 4 = 3) (hp2 : p ≠ 2) (hpd : p ≠ d) (hinert : legendreSym d ↑p = -1) {a b : Fin k → ℤ}
+  (hgcd : ∀ (q : Fin k), (a q).gcd (b q) = 1) : padicValRat p ↑(GreenV11.B2.GraphLift.chainN d a b) = 0
+'GreenV11.B2.QuadraticChannels.inert_padicValRat_chainN_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B2.QuadraticChannels.inert_local_balance_eq_const {k d p : ℕ} [Fact (Nat.Prime d)] [Fact (Nat.Prime p)]
+  (hd4 : d % 4 = 3) (hp2 : p ≠ 2) (hpd : p ≠ d) (hinert : legendreSym d ↑p = -1) {r : Fin k → ℕ}
+  (hr : ∀ (q : Fin k), 0 < r q) {a₁ b₁ a b : Fin k → ℤ} (hgcd₁ : ∀ (q : Fin k), (a₁ q).gcd (b₁ q) = 1)
+  (hb₁ : ∀ (q : Fin k), 0 < b₁ q) (hgcd : ∀ (q : Fin k), (a q).gcd (b q) = 1) (hb : ∀ (q : Fin k), 0 < b q) :
+  have Θ₁ := GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a₁ q) / ↑(b₁ q);
+  have Θ := GreenV11.B2.GraphLift.graphChain d r fun q => ↑(a q) / ↑(b q);
+  2 * (↑(∏ q, r q) * padicValRat p ↑(GreenV11.B2.GraphLift.chainB b)) -
+      padicValRat p (GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ Θ) =
+    2 * ↑(∏ q, r q) * padicValRat p ↑(GreenV11.B2.GraphLift.chainB b₁)
+'GreenV11.B2.QuadraticChannels.inert_local_balance_eq_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.QuadraticChannels.split_exists_pow_dvd_norm {d p : ℕ} [Fact (Nat.Prime d)] [Fact (Nat.Prime p)]
+  (hd4 : d % 4 = 3) (hp2 : p ≠ 2) (hpd : p ≠ d) (hsplit : legendreSym d ↑p = 1) (k : ℕ) :
+  1 ≤ k → ∃ a, ↑p ^ k ∣ 1 + ↑d * a ^ 2
+'GreenV11.B2.QuadraticChannels.split_exists_pow_dvd_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.QuadraticChannels.split_finset_simultaneous_pow_dvd {d : ℕ} [Fact (Nat.Prime d)] (hd4 : d % 4 = 3)
+  (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p ∧ p ≠ 2 ∧ p ≠ d ∧ legendreSym d ↑p = 1) {k : ℕ} (hk : 1 ≤ k) :
+  ∃ a, ∀ p ∈ S, ↑p ^ k ∣ 1 + ↑d * a ^ 2
+'GreenV11.B2.QuadraticChannels.split_finset_simultaneous_pow_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B2.QuadraticChannels.producer_weight_inert {d p : ℕ} [Fact (Nat.Prime d)] (hinert : legendreSym d ↑p = -1) :
+  (1 - ↑(legendreSym d ↑p)) * Real.log ↑p = 2 * Real.log ↑p
+'GreenV11.B2.QuadraticChannels.producer_weight_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B2.QuadraticChannels.producer_weight_split {d p : ℕ} [Fact (Nat.Prime d)] (hsplit : legendreSym d ↑p = 1) :
+  (1 - ↑(legendreSym d ↑p)) * Real.log ↑p = 0
+'GreenV11.B2.QuadraticChannels.producer_weight_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_GREEN11_B2_CONSTANTS=78 AXIOM_BAD=0 DEP_BAD=0
