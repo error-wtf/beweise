@@ -1,0 +1,415 @@
+GreenV11.B1.ProductFormula.padicAbsRat_zero (p : ℕ) : GreenV11.B1.ProductFormula.padicAbsRat p 0 = 0
+'GreenV11.B1.ProductFormula.padicAbsRat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_of_ne_zero (p : ℕ) {q : ℚ} (hq : q ≠ 0) :
+  GreenV11.B1.ProductFormula.padicAbsRat p q = ↑p ^ (-padicValRat p q)
+'GreenV11.B1.ProductFormula.padicAbsRat_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_pos {p : ℕ} (hp : Nat.Prime p) {q : ℚ} (hq : q ≠ 0) :
+  0 < GreenV11.B1.ProductFormula.padicAbsRat p q
+'GreenV11.B1.ProductFormula.padicAbsRat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_nonneg (p : ℕ) (q : ℚ) : 0 ≤ GreenV11.B1.ProductFormula.padicAbsRat p q
+'GreenV11.B1.ProductFormula.padicAbsRat_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_one (p : ℕ) : GreenV11.B1.ProductFormula.padicAbsRat p 1 = 1
+'GreenV11.B1.ProductFormula.padicAbsRat_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_mul {p : ℕ} (hp : Nat.Prime p) (q₁ q₂ : ℚ) :
+  GreenV11.B1.ProductFormula.padicAbsRat p (q₁ * q₂) =
+    GreenV11.B1.ProductFormula.padicAbsRat p q₁ * GreenV11.B1.ProductFormula.padicAbsRat p q₂
+'GreenV11.B1.ProductFormula.padicAbsRat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_inv {p : ℕ} (hp : Nat.Prime p) (q : ℚ) :
+  GreenV11.B1.ProductFormula.padicAbsRat p q⁻¹ = (GreenV11.B1.ProductFormula.padicAbsRat p q)⁻¹
+'GreenV11.B1.ProductFormula.padicAbsRat_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_pow {p : ℕ} (hp : Nat.Prime p) (q : ℚ) (k : ℕ) :
+  GreenV11.B1.ProductFormula.padicAbsRat p (q ^ k) = GreenV11.B1.ProductFormula.padicAbsRat p q ^ k
+'GreenV11.B1.ProductFormula.padicAbsRat_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_zpow {p : ℕ} (hp : Nat.Prime p) (q : ℚ) (k : ℤ) :
+  GreenV11.B1.ProductFormula.padicAbsRat p (q ^ k) = GreenV11.B1.ProductFormula.padicAbsRat p q ^ k
+'GreenV11.B1.ProductFormula.padicAbsRat_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicValRat_zpow_eq {p : ℕ} (hp : Nat.Prime p) {q : ℚ} (_hq : q ≠ 0) (k : ℤ) :
+  padicValRat p (q ^ k) = k * padicValRat p q
+'GreenV11.B1.ProductFormula.padicValRat_zpow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicAbsRat_prime_zpow {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (k : ℤ) :
+  GreenV11.B1.ProductFormula.padicAbsRat p (↑q ^ k) = if p = q then ↑p ^ (-k) else 1
+'GreenV11.B1.ProductFormula.padicAbsRat_prime_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.log_padicAbsRat_eq {p : ℕ} (_hp : Nat.Prime p) {q : ℚ} (hq : q ≠ 0) :
+  Real.log (GreenV11.B1.ProductFormula.padicAbsRat p q) = -↑(padicValRat p q) * Real.log ↑p
+'GreenV11.B1.ProductFormula.log_padicAbsRat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.log_nat_eq_sum_padicValNat {n : ℕ} (hn : n ≠ 0) {P : Finset ℕ}
+  (hP_prime : ∀ p ∈ P, Nat.Prime p) (hsub : n.primeFactors ⊆ P) :
+  Real.log ↑n = ∑ p ∈ P, ↑(padicValNat p n) * Real.log ↑p
+'GreenV11.B1.ProductFormula.log_nat_eq_sum_padicValNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicValRat_eq_num_sub_den {p : ℕ} (hp : Nat.Prime p) {q : ℚ} (hq : q ≠ 0) :
+  padicValRat p q = ↑(padicValNat p q.num.natAbs) - ↑(padicValNat p q.den)
+'GreenV11.B1.ProductFormula.padicValRat_eq_num_sub_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.log_abs_rat_eq_sum_padicValRat {q : ℚ} (hq : q ≠ 0) {P : Finset ℕ}
+  (hP_prime : ∀ p ∈ P, Nat.Prime p) (hnum : q.num.natAbs.primeFactors ⊆ P) (hden : q.den.primeFactors ⊆ P) :
+  Real.log |↑q| = ∑ p ∈ P, ↑(padicValRat p q) * Real.log ↑p
+'GreenV11.B1.ProductFormula.log_abs_rat_eq_sum_padicValRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.mem_primeFinset {S : Finset ℕ} {p : Nat.Primes} :
+  p ∈ GreenV11.B1.ProductFormula.primeFinset S ↔ ↑p ∈ S
+'GreenV11.B1.ProductFormula.mem_primeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.finite_support_padicValRat (q : ℚ) : {p | padicValRat (↑p) q ≠ 0}.Finite
+'GreenV11.B1.ProductFormula.finite_support_padicValRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.log_abs_rat_eq_finsum_padicValRat {q : ℚ} (hq : q ≠ 0) :
+  Real.log |↑q| = ∑ᶠ (p : Nat.Primes), ↑(padicValRat (↑p) q) * Real.log ↑↑p
+'GreenV11.B1.ProductFormula.log_abs_rat_eq_finsum_padicValRat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B1.ProductFormula.rational_product_formula_finset {q : ℚ} (hq : q ≠ 0) {P : Finset ℕ}
+  (hP_prime : ∀ p ∈ P, Nat.Prime p) (hnum : q.num.natAbs.primeFactors ⊆ P) (hden : q.den.primeFactors ⊆ P) :
+  Real.log |↑q| + ∑ p ∈ P, Real.log (GreenV11.B1.ProductFormula.padicAbsRat p q) = 0
+'GreenV11.B1.ProductFormula.rational_product_formula_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.rational_product_formula_finsum {q : ℚ} (hq : q ≠ 0) :
+  Real.log |↑q| + ∑ᶠ (p : Nat.Primes), Real.log (GreenV11.B1.ProductFormula.padicAbsRat (↑p) q) = 0
+'GreenV11.B1.ProductFormula.rational_product_formula_finsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.isPIntegral_zero (p : ℕ) : GreenV11.B1.ProductFormula.IsPIntegral p 0
+'GreenV11.B1.ProductFormula.isPIntegral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.isPIntegral_one (p : ℕ) : GreenV11.B1.ProductFormula.IsPIntegral p 1
+'GreenV11.B1.ProductFormula.isPIntegral_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.isPIntegral_natCast {p : ℕ} (hp : Nat.Prime p) (n : ℕ) :
+  GreenV11.B1.ProductFormula.IsPIntegral p ↑n
+'GreenV11.B1.ProductFormula.isPIntegral_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.isPIntegral_intCast {p : ℕ} (hp : Nat.Prime p) (n : ℤ) :
+  GreenV11.B1.ProductFormula.IsPIntegral p ↑n
+'GreenV11.B1.ProductFormula.isPIntegral_intCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.IsPIntegral.neg {p : ℕ} {q : ℚ} (h : GreenV11.B1.ProductFormula.IsPIntegral p q) :
+  GreenV11.B1.ProductFormula.IsPIntegral p (-q)
+'GreenV11.B1.ProductFormula.IsPIntegral.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.IsPIntegral.add {p : ℕ} (hp : Nat.Prime p) {a b : ℚ}
+  (ha : GreenV11.B1.ProductFormula.IsPIntegral p a) (hb : GreenV11.B1.ProductFormula.IsPIntegral p b) :
+  GreenV11.B1.ProductFormula.IsPIntegral p (a + b)
+'GreenV11.B1.ProductFormula.IsPIntegral.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.IsPIntegral.sub {p : ℕ} (hp : Nat.Prime p) {a b : ℚ}
+  (ha : GreenV11.B1.ProductFormula.IsPIntegral p a) (hb : GreenV11.B1.ProductFormula.IsPIntegral p b) :
+  GreenV11.B1.ProductFormula.IsPIntegral p (a - b)
+'GreenV11.B1.ProductFormula.IsPIntegral.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.IsPIntegral.mul {p : ℕ} (hp : Nat.Prime p) {a b : ℚ}
+  (ha : GreenV11.B1.ProductFormula.IsPIntegral p a) (hb : GreenV11.B1.ProductFormula.IsPIntegral p b) :
+  GreenV11.B1.ProductFormula.IsPIntegral p (a * b)
+'GreenV11.B1.ProductFormula.IsPIntegral.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.isPIntegral_sum.{u_1} {p : ℕ} (hp : Nat.Prime p) {ι : Type u_1} (s : Finset ι) {f : ι → ℚ}
+  (hf : ∀ i ∈ s, GreenV11.B1.ProductFormula.IsPIntegral p (f i)) :
+  GreenV11.B1.ProductFormula.IsPIntegral p (∑ i ∈ s, f i)
+'GreenV11.B1.ProductFormula.isPIntegral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.isPIntegral_prod.{u_1} {p : ℕ} (hp : Nat.Prime p) {ι : Type u_1} (s : Finset ι) {f : ι → ℚ}
+  (hf : ∀ i ∈ s, GreenV11.B1.ProductFormula.IsPIntegral p (f i)) :
+  GreenV11.B1.ProductFormula.IsPIntegral p (∏ i ∈ s, f i)
+'GreenV11.B1.ProductFormula.isPIntegral_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.isPIntegral_det {p D : ℕ} (hp : Nat.Prime p) {M : Matrix (Fin D) (Fin D) ℚ}
+  (hM : ∀ (i j : Fin D), GreenV11.B1.ProductFormula.IsPIntegral p (M i j)) :
+  GreenV11.B1.ProductFormula.IsPIntegral p M.det
+'GreenV11.B1.ProductFormula.isPIntegral_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.ProductFormula.padicValRat_det_nonneg_of_isPIntegral {p D : ℕ} (hp : Nat.Prime p)
+  {M : Matrix (Fin D) (Fin D) ℚ} (hM : ∀ (i j : Fin D), GreenV11.B1.ProductFormula.IsPIntegral p (M i j))
+  (hdet : M.det ≠ 0) : 0 ≤ padicValRat p M.det
+'GreenV11.B1.ProductFormula.padicValRat_det_nonneg_of_isPIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B1.FamilyHeight.HeightLe.mono {y : Nat.Primes → ℚ} {c₁ c₂ : ℝ} (hle : c₁ ≤ c₂)
+  (h : GreenV11.B1.FamilyHeight.HeightLe y c₁) : GreenV11.B1.FamilyHeight.HeightLe y c₂
+'GreenV11.B1.FamilyHeight.HeightLe.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.heightLe_one : GreenV11.B1.FamilyHeight.HeightLe (fun x => 1) 0
+'GreenV11.B1.FamilyHeight.heightLe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.HeightLe.mul {y z : Nat.Primes → ℚ} {cy cz : ℝ} (hy : GreenV11.B1.FamilyHeight.HeightLe y cy)
+  (hz : GreenV11.B1.FamilyHeight.HeightLe z cz) : GreenV11.B1.FamilyHeight.HeightLe (fun p => y p * z p) (cy + cz)
+'GreenV11.B1.FamilyHeight.HeightLe.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.heightLe_prod.{u_1} {ι : Type u_1} (s : Finset ι) (y : ι → Nat.Primes → ℚ) (c : ι → ℝ)
+  (h : ∀ j ∈ s, GreenV11.B1.FamilyHeight.HeightLe (y j) (c j)) :
+  GreenV11.B1.FamilyHeight.HeightLe (fun p => ∏ j ∈ s, y j p) (∑ j ∈ s, c j)
+'GreenV11.B1.FamilyHeight.heightLe_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.HeightLe.pow {y : Nat.Primes → ℚ} {c : ℝ} (h : GreenV11.B1.FamilyHeight.HeightLe y c) (m : ℕ) :
+  GreenV11.B1.FamilyHeight.HeightLe (fun p => y p ^ m) (↑m * c)
+'GreenV11.B1.FamilyHeight.HeightLe.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.optMultiplier_eq_prod {y : Nat.Primes → ℚ} (hfin : {p | padicValRat (↑p) (y p) ≠ 0}.Finite) :
+  GreenV11.B1.FamilyHeight.optMultiplier y = ∏ p ∈ hfin.toFinset, ↑↑p ^ (-padicValRat (↑p) (y p))
+'GreenV11.B1.FamilyHeight.optMultiplier_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.optMultiplier_ne_zero {y : Nat.Primes → ℚ} (hfin : {p | padicValRat (↑p) (y p) ≠ 0}.Finite) :
+  GreenV11.B1.FamilyHeight.optMultiplier y ≠ 0
+'GreenV11.B1.FamilyHeight.optMultiplier_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.padicValRat_optMultiplier {y : Nat.Primes → ℚ} (hfin : {p | padicValRat (↑p) (y p) ≠ 0}.Finite)
+  (q : Nat.Primes) : padicValRat (↑q) (GreenV11.B1.FamilyHeight.optMultiplier y) = -padicValRat (↑q) (y q)
+'GreenV11.B1.FamilyHeight.padicValRat_optMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.padicAbsRat_optMultiplier_mul_eq_one {y : Nat.Primes → ℚ} (hy : ∀ (p : Nat.Primes), y p ≠ 0)
+  (hfin : {p | padicValRat (↑p) (y p) ≠ 0}.Finite) (q : Nat.Primes) :
+  GreenV11.B1.ProductFormula.padicAbsRat (↑q) (GreenV11.B1.FamilyHeight.optMultiplier y * y q) = 1
+'GreenV11.B1.FamilyHeight.padicAbsRat_optMultiplier_mul_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B1.FamilyHeight.log_abs_optMultiplier_eq_familyHeight {y : Nat.Primes → ℚ}
+  (hfin : {p | padicValRat (↑p) (y p) ≠ 0}.Finite) :
+  Real.log |↑(GreenV11.B1.FamilyHeight.optMultiplier y)| = GreenV11.B1.FamilyHeight.familyHeight y
+'GreenV11.B1.FamilyHeight.log_abs_optMultiplier_eq_familyHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B1.FamilyHeight.heightLe_iff_familyHeight_le {y : Nat.Primes → ℚ} {c : ℝ} (hy : ∀ (p : Nat.Primes), y p ≠ 0)
+  (hfin : {p | padicValRat (↑p) (y p) ≠ 0}.Finite) :
+  GreenV11.B1.FamilyHeight.HeightLe y c ↔ GreenV11.B1.FamilyHeight.familyHeight y ≤ c
+'GreenV11.B1.FamilyHeight.heightLe_iff_familyHeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_one : (GreenV11.B1.FamilyHeight.familyHeight fun x => 1) = 0
+'GreenV11.B1.FamilyHeight.familyHeight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_mul {y z : Nat.Primes → ℚ} (hy : ∀ (p : Nat.Primes), y p ≠ 0)
+  (hz : ∀ (p : Nat.Primes), z p ≠ 0) (hfy : {p | padicValRat (↑p) (y p) ≠ 0}.Finite)
+  (hfz : {p | padicValRat (↑p) (z p) ≠ 0}.Finite) :
+  (GreenV11.B1.FamilyHeight.familyHeight fun p => y p * z p) =
+    GreenV11.B1.FamilyHeight.familyHeight y + GreenV11.B1.FamilyHeight.familyHeight z
+'GreenV11.B1.FamilyHeight.familyHeight_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_inv {y : Nat.Primes → ℚ} :
+  (GreenV11.B1.FamilyHeight.familyHeight fun p => (y p)⁻¹) = -GreenV11.B1.FamilyHeight.familyHeight y
+'GreenV11.B1.FamilyHeight.familyHeight_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_div {y z : Nat.Primes → ℚ} (hy : ∀ (p : Nat.Primes), y p ≠ 0)
+  (hz : ∀ (p : Nat.Primes), z p ≠ 0) (hfy : {p | padicValRat (↑p) (y p) ≠ 0}.Finite)
+  (hfz : {p | padicValRat (↑p) (z p) ≠ 0}.Finite) :
+  (GreenV11.B1.FamilyHeight.familyHeight fun p => y p / z p) =
+    GreenV11.B1.FamilyHeight.familyHeight y - GreenV11.B1.FamilyHeight.familyHeight z
+'GreenV11.B1.FamilyHeight.familyHeight_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_pow {y : Nat.Primes → ℚ} (m : ℕ) :
+  (GreenV11.B1.FamilyHeight.familyHeight fun p => y p ^ m) = ↑m * GreenV11.B1.FamilyHeight.familyHeight y
+'GreenV11.B1.FamilyHeight.familyHeight_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_const {q : ℚ} (hq : q ≠ 0) :
+  (GreenV11.B1.FamilyHeight.familyHeight fun x => q) = -Real.log |↑q|
+'GreenV11.B1.FamilyHeight.familyHeight_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_neg_example :
+  GreenV11.B1.FamilyHeight.familyHeight GreenV11.B1.FamilyHeight.negExampleFamily = -Real.log 72 ∧
+    GreenV11.B1.FamilyHeight.optMultiplier GreenV11.B1.FamilyHeight.negExampleFamily = 1 / 72 ∧
+      GreenV11.B1.FamilyHeight.familyHeight GreenV11.B1.FamilyHeight.negExampleFamily < 0
+'GreenV11.B1.FamilyHeight.familyHeight_neg_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.FamilyHeight.familyHeight_can_be_negative :
+  ∃ y,
+    (∀ (p : Nat.Primes), y p ≠ 0) ∧
+      {p | padicValRat (↑p) (y p) ≠ 0}.Finite ∧ GreenV11.B1.FamilyHeight.familyHeight y < 0
+'GreenV11.B1.FamilyHeight.familyHeight_can_be_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.gramMat_isHermitian.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (Θ : Matrix ι κ ℚ) : (GreenV11.B1.TensorVolume.gramMat Θ).IsHermitian
+'GreenV11.B1.TensorVolume.gramMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.gramMat_quadForm_eq.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (Θ : Matrix ι κ ℚ) (v : κ → ℚ) : star v ⬝ᵥ (GreenV11.B1.TensorVolume.gramMat Θ).mulVec v = ∑ i, Θ.mulVec v i ^ 2
+'GreenV11.B1.TensorVolume.gramMat_quadForm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.gramMat_posDef_of_injective.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  {Θ : Matrix ι κ ℚ} (hinj : Function.Injective Θ.mulVec) : (GreenV11.B1.TensorVolume.gramMat Θ).PosDef
+'GreenV11.B1.TensorVolume.gramMat_posDef_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.volumeZ_pos_of_injective.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] {Θ : Matrix ι κ ℚ} (hinj : Function.Injective Θ.mulVec) : 0 < GreenV11.B1.TensorVolume.volumeZ Θ
+'GreenV11.B1.TensorVolume.volumeZ_pos_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.volumeZ_ne_zero_of_injective.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] {Θ : Matrix ι κ ℚ} (hinj : Function.Injective Θ.mulVec) : GreenV11.B1.TensorVolume.volumeZ Θ ≠ 0
+'GreenV11.B1.TensorVolume.volumeZ_ne_zero_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.det_gramMat_basis_change.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (Θ : Matrix ι κ ℚ) (W : Matrix κ κ ℚ) :
+  (W.transpose * GreenV11.B1.TensorVolume.gramMat Θ * W).det = W.det ^ 2 * GreenV11.B1.TensorVolume.volumeZ Θ
+'GreenV11.B1.TensorVolume.det_gramMat_basis_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.volume_ratio_eq_Z_ratio.{u_1, u_2, u_3} {ι₁ : Type u_1} {ι₂ : Type u_2} {κ : Type u_3}
+  [Fintype ι₁] [Fintype ι₂] [Fintype κ] [DecidableEq κ] (Θ₁ : Matrix ι₁ κ ℚ) (Θ₂ : Matrix ι₂ κ ℚ) {W : Matrix κ κ ℚ}
+  (hW : W.det ≠ 0) (hZ₂ : GreenV11.B1.TensorVolume.volumeZ Θ₂ ≠ 0) :
+  (W.transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * W).det /
+      (W.transpose * GreenV11.B1.TensorVolume.gramMat Θ₂ * W).det =
+    GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ Θ₂
+'GreenV11.B1.TensorVolume.volume_ratio_eq_Z_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.gramMat_kronecker.{u_1, u_2, u_3, u_4} {ι₁ : Type u_1} {κ₁ : Type u_2} {ι₂ : Type u_3}
+  {κ₂ : Type u_4} [Fintype ι₁] [Fintype κ₁] [Fintype ι₂] [Fintype κ₂] (A : Matrix ι₁ κ₁ ℚ) (B : Matrix ι₂ κ₂ ℚ) :
+  GreenV11.B1.TensorVolume.gramMat (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B) =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (GreenV11.B1.TensorVolume.gramMat A) (GreenV11.B1.TensorVolume.gramMat B)
+'GreenV11.B1.TensorVolume.gramMat_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.volumeZ_kronecker.{u_1, u_2, u_3, u_4} {ι₁ : Type u_1} {κ₁ : Type u_2} {ι₂ : Type u_3}
+  {κ₂ : Type u_4} [Fintype ι₁] [Fintype κ₁] [Fintype ι₂] [Fintype κ₂] [DecidableEq κ₁] [DecidableEq κ₂]
+  (A : Matrix ι₁ κ₁ ℚ) (B : Matrix ι₂ κ₂ ℚ) :
+  GreenV11.B1.TensorVolume.volumeZ (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B) =
+    GreenV11.B1.TensorVolume.volumeZ A ^ Fintype.card κ₂ * GreenV11.B1.TensorVolume.volumeZ B ^ Fintype.card κ₁
+'GreenV11.B1.TensorVolume.volumeZ_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.padicValRat_volumeZ_kronecker.{u_1, u_2, u_3, u_4} {p : ℕ} (hp : Nat.Prime p) {ι₁ : Type u_1}
+  {κ₁ : Type u_2} {ι₂ : Type u_3} {κ₂ : Type u_4} [Fintype ι₁] [Fintype κ₁] [Fintype ι₂] [Fintype κ₂] [DecidableEq κ₁]
+  [DecidableEq κ₂] {A : Matrix ι₁ κ₁ ℚ} {B : Matrix ι₂ κ₂ ℚ} (hA : GreenV11.B1.TensorVolume.volumeZ A ≠ 0)
+  (hB : GreenV11.B1.TensorVolume.volumeZ B ≠ 0) :
+  padicValRat p (GreenV11.B1.TensorVolume.volumeZ (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B)) =
+    ↑(Fintype.card κ₂) * padicValRat p (GreenV11.B1.TensorVolume.volumeZ A) +
+      ↑(Fintype.card κ₁) * padicValRat p (GreenV11.B1.TensorVolume.volumeZ B)
+'GreenV11.B1.TensorVolume.padicValRat_volumeZ_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.card_chainIn {r : ℕ} (d : Fin r → ℕ) :
+  Fintype.card (GreenV11.B1.TensorVolume.chainIn d) = ∏ j, d j
+'GreenV11.B1.TensorVolume.card_chainIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.volumeZ_chainKron {r : ℕ} {m d : Fin r → ℕ} (_hd : ∀ (j : Fin r), 0 < d j)
+  (A : (j : Fin r) → Matrix (Fin (m j)) (Fin (d j)) ℚ) :
+  GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.TensorVolume.chainKron A) =
+    ∏ j, GreenV11.B1.TensorVolume.volumeZ (A j) ^ ((∏ k, d k) / d j)
+'GreenV11.B1.TensorVolume.volumeZ_chainKron' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.padicValRat_volumeZ_chainKron {p : ℕ} (hp : Nat.Prime p) {r : ℕ} {m d : Fin r → ℕ}
+  (hd : ∀ (j : Fin r), 0 < d j) {A : (j : Fin r) → Matrix (Fin (m j)) (Fin (d j)) ℚ}
+  (hZ : ∀ (j : Fin r), GreenV11.B1.TensorVolume.volumeZ (A j) ≠ 0) :
+  padicValRat p (GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.TensorVolume.chainKron A)) =
+    ∑ j, ↑((∏ k, d k) / d j) * padicValRat p (GreenV11.B1.TensorVolume.volumeZ (A j))
+'GreenV11.B1.TensorVolume.padicValRat_volumeZ_chainKron' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TensorVolume.volumeZ_chainKron_pos {r : ℕ} {m d : Fin r → ℕ} (hd : ∀ (j : Fin r), 0 < d j)
+  {A : (j : Fin r) → Matrix (Fin (m j)) (Fin (d j)) ℚ} (hinj : ∀ (j : Fin r), Function.Injective (A j).mulVec) :
+  0 < GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.TensorVolume.chainKron A)
+'GreenV11.B1.TensorVolume.volumeZ_chainKron_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.det_blockScale {n n' : ℕ} (C : Matrix (Fin n) (Fin n) ℚ) (γ : ℚ) :
+  (GreenV11.B1.TwistedLattice.blockScale C γ).det = C.det * γ ^ n'
+'GreenV11.B1.TwistedLattice.det_blockScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.blockLift_eq_mul_blockScale {m D n n' : ℕ} (Θ : Matrix (Fin m) (Fin D) ℚ)
+  (Y : Matrix (Fin D) (Fin n) ℚ) (U : Matrix (Fin D) (Fin n') ℚ) (C : Matrix (Fin n) (Fin n) ℚ) (γ : ℚ) :
+  GreenV11.B1.TwistedLattice.blockLift Θ Y U C γ = Θ * Y.fromCols U * GreenV11.B1.TwistedLattice.blockScale C γ
+'GreenV11.B1.TwistedLattice.blockLift_eq_mul_blockScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.det_block_gram_eq {m D n n' : ℕ} (Θ : Matrix (Fin m) (Fin D) ℚ)
+  (Y : Matrix (Fin D) (Fin n) ℚ) (U : Matrix (Fin D) (Fin n') ℚ) (C : Matrix (Fin n) (Fin n) ℚ) (γ : ℚ) :
+  (GreenV11.B1.TensorVolume.gramMat (GreenV11.B1.TwistedLattice.blockLift Θ Y U C γ)).det =
+    C.det ^ 2 * γ ^ (2 * n') * ((Y.fromCols U).transpose * GreenV11.B1.TensorVolume.gramMat Θ * Y.fromCols U).det
+'GreenV11.B1.TwistedLattice.det_block_gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.isPIntegral_gramMat_entries {p ι κ : ℕ} [Fintype (Fin ι)] (hp : Nat.Prime p)
+  {B : Matrix (Fin ι) (Fin κ) ℚ} (hB : ∀ (i : Fin ι) (j : Fin κ), GreenV11.B1.ProductFormula.IsPIntegral p (B i j))
+  (j₁ j₂ : Fin κ) : GreenV11.B1.ProductFormula.IsPIntegral p (GreenV11.B1.TensorVolume.gramMat B j₁ j₂)
+'GreenV11.B1.TwistedLattice.isPIntegral_gramMat_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.det_gram_fromCols_ratio {m₁ m₂ D n n' : ℕ} (Θ₁ : Matrix (Fin m₁) (Fin D) ℚ)
+  (Θ₂ : Matrix (Fin m₂) (Fin D) ℚ) (Y : Matrix (Fin D) (Fin n) ℚ) (U : Matrix (Fin D) (Fin n') ℚ)
+  (e : Fin n ⊕ Fin n' ≃ Fin D) (hW : ((Y.fromCols U).submatrix id ⇑e.symm).det ≠ 0)
+  (hZ₂ : GreenV11.B1.TensorVolume.volumeZ Θ₂ ≠ 0) :
+  ((Y.fromCols U).transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y.fromCols U).det /
+      ((Y.fromCols U).transpose * GreenV11.B1.TensorVolume.gramMat Θ₂ * Y.fromCols U).det =
+    GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ Θ₂
+'GreenV11.B1.TwistedLattice.det_gram_fromCols_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.local_gram_valuation_ge {p m₁ m₂ D n n' : ℕ} (hp : Nat.Prime p)
+  {Θ₁ : Matrix (Fin m₁) (Fin D) ℚ} {Θ₂ : Matrix (Fin m₂) (Fin D) ℚ} {Y : Matrix (Fin D) (Fin n) ℚ}
+  {U : Matrix (Fin D) (Fin n') ℚ} {C : Matrix (Fin n) (Fin n) ℚ} {γ : ℚ} (e : Fin n ⊕ Fin n' ≃ Fin D)
+  (hinj₁ : Function.Injective Θ₁.mulVec) (hinj₂ : Function.Injective Θ₂.mulVec)
+  (hW : ((Y.fromCols U).submatrix id ⇑e.symm).det ≠ 0) (hC : C.det ≠ 0) (hγ : γ ≠ 0)
+  (hBp :
+    ∀ (i : Fin m₂) (j : Fin n ⊕ Fin n'),
+      GreenV11.B1.ProductFormula.IsPIntegral p (GreenV11.B1.TwistedLattice.blockLift Θ₂ Y U C γ i j)) :
+  padicValRat p ((Y.fromCols U).transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y.fromCols U).det ≥
+    -2 * padicValRat p C.det - 2 * ↑n' * padicValRat p γ +
+      padicValRat p (GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ Θ₂)
+'GreenV11.B1.TwistedLattice.local_gram_valuation_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.log_det_gram_lower_bound {m₁ D n n' : ℕ} (m_p : Nat.Primes → ℕ)
+  (Θ₁ : Matrix (Fin m₁) (Fin D) ℚ) (Θ : (p : Nat.Primes) → Matrix (Fin (m_p p)) (Fin D) ℚ)
+  (Y : Matrix (Fin D) (Fin n) ℚ) (U : Matrix (Fin D) (Fin n') ℚ) (C : Nat.Primes → Matrix (Fin n) (Fin n) ℚ)
+  (γ : Nat.Primes → ℚ) (d_bd : Nat.Primes → ℝ) (e : Fin n ⊕ Fin n' ≃ Fin D) (hinj₁ : Function.Injective Θ₁.mulVec)
+  (hinj_p : ∀ (p : Nat.Primes), Function.Injective (Θ p).mulVec) (hW : ((Y.fromCols U).submatrix id ⇑e.symm).det ≠ 0)
+  (hC : ∀ (p : Nat.Primes), (C p).det ≠ 0) (hγ : ∀ (p : Nat.Primes), γ p ≠ 0)
+  (hBp :
+    ∀ (p : Nat.Primes) (i : Fin (m_p p)) (j : Fin n ⊕ Fin n'),
+      GreenV11.B1.ProductFormula.IsPIntegral (↑p) (GreenV11.B1.TwistedLattice.blockLift (Θ p) Y U (C p) (γ p) i j))
+  (hd_nn : ∀ (p : Nat.Primes), 0 ≤ d_bd p) (hd_le : ∀ (p : Nat.Primes), ↑(padicValRat (↑p) (C p).det) ≤ d_bd p)
+  (hd_fin : (Function.support d_bd).Finite) (hγ_fin : {p | padicValRat (↑p) (γ p) ≠ 0}.Finite)
+  (hr_fin :
+    {p | padicValRat (↑p) (GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ (Θ p)) ≠ 0}.Finite) :
+  ((-2 * ∑ᶠ (p : Nat.Primes), d_bd p * Real.log ↑↑p -
+        ↑n' * GreenV11.B1.FamilyHeight.familyHeight fun p => (γ p ^ 2)⁻¹) -
+      GreenV11.B1.FamilyHeight.familyHeight fun p =>
+        GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ (Θ p)) ≤
+    Real.log ↑((Y.fromCols U).transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y.fromCols U).det
+'GreenV11.B1.TwistedLattice.log_det_gram_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.det_gram_le_sub_mul_norm_sq {m D n : ℕ} (Θ₁ : Matrix (Fin m) (Fin D) ℚ)
+  (Y : Matrix (Fin D) (Fin n) ℚ) {n' : ℕ} (U : Matrix (Fin D) (Fin n') ℚ) :
+  ↑((Y.fromCols U).transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y.fromCols U).det ≤
+    ↑(Y.transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y).det * ∏ j, ∑ i, ↑((Θ₁ * U) i j) ^ 2
+'GreenV11.B1.TwistedLattice.det_gram_le_sub_mul_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.log_det_gram_upper_bound {m₁ D n n' : ℕ} {Θ₁ : Matrix (Fin m₁) (Fin D) ℚ}
+  {Y : Matrix (Fin D) (Fin n) ℚ} {U : Matrix (Fin D) (Fin n') ℚ} {c b_short : ℝ} (e : Fin n ⊕ Fin n' ≃ Fin D)
+  (hinj₁ : Function.Injective Θ₁.mulVec) (hW : ((Y.fromCols U).submatrix id ⇑e.symm).det ≠ 0)
+  (hY_pos : 0 < (Y.transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y).det)
+  (hc : Real.log ↑(Y.transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y).det ≤ c)
+  (hshort : ∀ (j : Fin n'), ∑ i, ↑((Θ₁ * U) i j) ^ 2 ≤ Real.exp b_short) :
+  Real.log ↑((Y.fromCols U).transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y.fromCols U).det ≤ c + ↑n' * b_short
+'GreenV11.B1.TwistedLattice.log_det_gram_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.covolume_add_index_nonneg {m₁ D n n' : ℕ} (m_p : Nat.Primes → ℕ)
+  (Θ₁ : Matrix (Fin m₁) (Fin D) ℚ) (Θ : (p : Nat.Primes) → Matrix (Fin (m_p p)) (Fin D) ℚ)
+  (Y : Matrix (Fin D) (Fin n) ℚ) (U : Matrix (Fin D) (Fin n') ℚ) (C : Nat.Primes → Matrix (Fin n) (Fin n) ℚ)
+  (γ : Nat.Primes → ℚ) (d_bd : Nat.Primes → ℝ) {c b_short : ℝ} (e : Fin n ⊕ Fin n' ≃ Fin D)
+  (hinj₁ : Function.Injective Θ₁.mulVec) (hinj_p : ∀ (p : Nat.Primes), Function.Injective (Θ p).mulVec)
+  (hW : ((Y.fromCols U).submatrix id ⇑e.symm).det ≠ 0)
+  (hY_pos : 0 < (Y.transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y).det) (hC : ∀ (p : Nat.Primes), (C p).det ≠ 0)
+  (hγ : ∀ (p : Nat.Primes), γ p ≠ 0)
+  (hBp :
+    ∀ (p : Nat.Primes) (i : Fin (m_p p)) (j : Fin n ⊕ Fin n'),
+      GreenV11.B1.ProductFormula.IsPIntegral (↑p) (GreenV11.B1.TwistedLattice.blockLift (Θ p) Y U (C p) (γ p) i j))
+  (hd_nn : ∀ (p : Nat.Primes), 0 ≤ d_bd p) (hd_le : ∀ (p : Nat.Primes), ↑(padicValRat (↑p) (C p).det) ≤ d_bd p)
+  (hd_fin : (Function.support d_bd).Finite) (hγ_fin : {p | padicValRat (↑p) (γ p) ≠ 0}.Finite)
+  (hr_fin :
+    {p | padicValRat (↑p) (GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ (Θ p)) ≠ 0}.Finite)
+  (hc : Real.log ↑(Y.transpose * GreenV11.B1.TensorVolume.gramMat Θ₁ * Y).det ≤ c)
+  (hshort : ∀ (j : Fin n'), ∑ i, ↑((Θ₁ * U) i j) ^ 2 ≤ Real.exp b_short) :
+  0 ≤
+    c + 2 * ∑ᶠ (p : Nat.Primes), d_bd p * Real.log ↑↑p +
+        ↑n' * (b_short + GreenV11.B1.FamilyHeight.familyHeight fun p => (γ p ^ 2)⁻¹) +
+      GreenV11.B1.FamilyHeight.familyHeight fun p =>
+        GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ (Θ p)
+'GreenV11.B1.TwistedLattice.covolume_add_index_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.TwistedLattice.volume_height_le_iff_valuation_sum_ge (r_fam : Nat.Primes → ℚ) (D b E h : ℝ) :
+  GreenV11.B1.FamilyHeight.familyHeight r_fam ≤ D * (b + E - h) ↔
+    D * (h - b - E) ≤ ∑ᶠ (p : Nat.Primes), ↑(padicValRat (↑p) (r_fam p)) * Real.log ↑↑p
+'GreenV11.B1.TwistedLattice.volume_height_le_iff_valuation_sum_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B1.TwistedLattice.lower_bound_from_volume_height {c δ b_short b_denom b_volume b E h D n' : ℝ}
+  (hcov : 0 ≤ c + 2 * δ + n' * (b_short + b_denom) + b_volume) (hcomp : n' * (b_short + b_denom) ≤ D * b)
+  (h_volume : b_volume ≤ D * (b + E - h)) (hbE : b ≤ E) (hD_nn : 0 ≤ D) : D * (h - 3 * E) ≤ c + 2 * δ
+'GreenV11.B1.TwistedLattice.lower_bound_from_volume_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.volumeZ_id (D : ℕ) : GreenV11.B1.TensorVolume.volumeZ 1 = 1
+'GreenV11.B1.AntiCircularity.volumeZ_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.volumeZ_smul_id (D : ℕ) (t : ℚ) : GreenV11.B1.TensorVolume.volumeZ (t • 1) = t ^ (2 * D)
+'GreenV11.B1.AntiCircularity.volumeZ_smul_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.volumeZ_scaledLift_at (D : ℕ) (p₀ : Nat.Primes) (k : ℕ) :
+  GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.AntiCircularity.scaledLift D p₀ k p₀) = ↑↑p₀ ^ (-(2 * ↑k * ↑D))
+'GreenV11.B1.AntiCircularity.volumeZ_scaledLift_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.volumeZ_ratio_scaledLift (D : ℕ) (p₀ : Nat.Primes) (k : ℕ) (p : Nat.Primes) :
+  GreenV11.B1.TensorVolume.volumeZ 1 /
+      GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.AntiCircularity.scaledLift D p₀ k p) =
+    if p = p₀ then ↑↑p₀ ^ (2 * k * D) else 1
+'GreenV11.B1.AntiCircularity.volumeZ_ratio_scaledLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.padicValRat_ratio_scaledLift (D : ℕ) (p₀ : Nat.Primes) (k : ℕ) (p : Nat.Primes) :
+  padicValRat (↑p)
+      (GreenV11.B1.TensorVolume.volumeZ 1 /
+        GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.AntiCircularity.scaledLift D p₀ k p)) =
+    if p = p₀ then 2 * ↑k * ↑D else 0
+'GreenV11.B1.AntiCircularity.padicValRat_ratio_scaledLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.scaled_b_volume_eq (D : ℕ) (p₀ : Nat.Primes) (k : ℕ) :
+  (GreenV11.B1.FamilyHeight.familyHeight fun p =>
+      GreenV11.B1.TensorVolume.volumeZ 1 /
+        GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.AntiCircularity.scaledLift D p₀ k p)) =
+    -2 * ↑k * ↑D * Real.log ↑↑p₀
+'GreenV11.B1.AntiCircularity.scaled_b_volume_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.scaled_minimal_clearer_isPIntegral (D : ℕ) (p₀ : Nat.Primes) (k : ℕ) (p : Nat.Primes)
+  (i j : Fin D) :
+  GreenV11.B1.ProductFormula.IsPIntegral (↑p)
+    ((GreenV11.B1.AntiCircularity.scaledLift D p₀ k p * 1 * GreenV11.B1.AntiCircularity.scaledClearer D p₀ k p) i j)
+'GreenV11.B1.AntiCircularity.scaled_minimal_clearer_isPIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B1.AntiCircularity.scaled_minimal_delta_eq (D : ℕ) (p₀ : Nat.Primes) (k : ℕ) :
+  ∑ᶠ (p : Nat.Primes), ↑(padicValRat (↑p) (GreenV11.B1.AntiCircularity.scaledClearer D p₀ k p).det) * Real.log ↑↑p =
+    ↑k * ↑D * Real.log ↑↑p₀
+'GreenV11.B1.AntiCircularity.scaled_minimal_delta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.scaled_cancellation_exact (D : ℕ) (p₀ : Nat.Primes) (k : ℕ) :
+  (2 *
+        ∑ᶠ (p : Nat.Primes),
+          ↑(padicValRat (↑p) (GreenV11.B1.AntiCircularity.scaledClearer D p₀ k p).det) * Real.log ↑↑p +
+      GreenV11.B1.FamilyHeight.familyHeight fun p =>
+        GreenV11.B1.TensorVolume.volumeZ 1 /
+          GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.AntiCircularity.scaledLift D p₀ k p)) =
+    0
+'GreenV11.B1.AntiCircularity.scaled_cancellation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.scaled_any_clearer_index_ge {D : ℕ} (p₀ : Nat.Primes) (k : ℕ) {C : Matrix (Fin D) (Fin D) ℚ}
+  (hC : C.det ≠ 0)
+  (hint :
+    ∀ (i j : Fin D),
+      GreenV11.B1.ProductFormula.IsPIntegral (↑p₀) ((GreenV11.B1.AntiCircularity.scaledLift D p₀ k p₀ * C) i j)) :
+  ↑k * ↑D ≤ padicValRat (↑p₀) C.det
+'GreenV11.B1.AntiCircularity.scaled_any_clearer_index_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.scaled_cancellation_lower_bound {D : ℕ} (p₀ : Nat.Primes) (k : ℕ)
+  {C : Matrix (Fin D) (Fin D) ℚ} (hC : C.det ≠ 0)
+  (hint :
+    ∀ (i j : Fin D),
+      GreenV11.B1.ProductFormula.IsPIntegral (↑p₀) ((GreenV11.B1.AntiCircularity.scaledLift D p₀ k p₀ * C) i j)) :
+  0 ≤
+    2 * (↑(padicValRat (↑p₀) C.det) * Real.log ↑↑p₀) +
+      GreenV11.B1.FamilyHeight.familyHeight fun p =>
+        GreenV11.B1.TensorVolume.volumeZ 1 /
+          GreenV11.B1.TensorVolume.volumeZ (GreenV11.B1.AntiCircularity.scaledLift D p₀ k p)
+'GreenV11.B1.AntiCircularity.scaled_cancellation_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B1.AntiCircularity.general_scalar_rescaling_invariant {p m₁ m₂ D : ℕ} (hp : Nat.Prime p)
+  {Θ₁ : Matrix (Fin m₁) (Fin D) ℚ} {Θ₂ : Matrix (Fin m₂) (Fin D) ℚ} {C : Matrix (Fin D) (Fin D) ℚ} {t : ℚ}
+  (hZ₁ : GreenV11.B1.TensorVolume.volumeZ Θ₁ ≠ 0) (hZ₂ : GreenV11.B1.TensorVolume.volumeZ Θ₂ ≠ 0) (hC : C.det ≠ 0)
+  (ht : t ≠ 0) :
+  2 * padicValRat p (t⁻¹ • C).det -
+      padicValRat p (GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ (t • Θ₂)) =
+    2 * padicValRat p C.det - padicValRat p (GreenV11.B1.TensorVolume.volumeZ Θ₁ / GreenV11.B1.TensorVolume.volumeZ Θ₂)
+'GreenV11.B1.AntiCircularity.general_scalar_rescaling_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ALL_GREEN11_CONSTANTS=197 AXIOM_BAD=0 DEP_BAD=0
