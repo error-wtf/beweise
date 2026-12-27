@@ -1,0 +1,76 @@
+GreenV11.B8.star_inequality_corrected_div {D n m r h_main E δ c b x99 : ℝ} (hD_pos : 0 < D) (hb_gt2 : 2 < b)
+  (hx99_nn : 0 ≤ x99) (hn_lo : (1 - 4 / b ^ 2) * D ≤ n) (hn_hi : n ≤ D) (hcrude : -h_main ≤ b ^ 2 * x99)
+  (hlow : D * (h_main - 3 * E) ≤ c + 2 * δ) (hup : c ≤ n * (h_main - m * r + E)) :
+  m * r ≤ (4 * x99 + (3 + n / D) * E + 2 * δ / D) / (n / D)
+'GreenV11.B8.star_inequality_corrected_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.charP_valRing_quot_maxIdeal.{u_1} {K : Type u_1} [NormedField K] [IsUltrametricDist K] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] (hp_lt : ‖↑p‖ < 1) : CharP (↥(GreenV11.B8.valRing K) ⧸ GreenV11.B8.maxIdeal K) p
+'GreenV11.B8.charP_valRing_quot_maxIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.coeff_pow_p_pow_of_char.{u_1} {R : Type u_1} [CommRing R] {p : ℕ} [Fact (Nat.Prime p)] [CharP R p] (e : ℕ)
+  (f : PowerSeries R) (n : ℕ) :
+  (PowerSeries.coeff n) (f ^ p ^ e) = if p ^ e ∣ n then (PowerSeries.coeff (n / p ^ e)) f ^ p ^ e else 0
+'GreenV11.B8.coeff_pow_p_pow_of_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.frob_eq_coeff_pow_eq_one.{u_1} {R : Type u_1} [CommRing R] {p e : ℕ} [hp : Fact (Nat.Prime p)] [CharP R p]
+  (he : 1 ≤ e) (S : PowerSeries R) (heq : S - S ^ p ^ e = PowerSeries.X) (j : ℕ) :
+  (PowerSeries.coeff (p ^ (e * j))) S = 1
+'GreenV11.B8.frob_eq_coeff_pow_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.frob_param_coeff_norm_eq_one.{u_1} {K : Type u_1} [NormedField K] [IsUltrametricDist K] {p e : ℕ}
+  [hp : Fact (Nat.Prime p)] (hp_lt : ‖↑p‖ < 1) (he : 1 ≤ e) (S : PowerSeries K)
+  (hSint : ∀ (k : ℕ), ‖(PowerSeries.coeff k) S‖ ≤ 1)
+  (hres : ∀ (k : ℕ), ‖(PowerSeries.coeff k) (S - S ^ p ^ e - PowerSeries.X)‖ < 1) (j : ℕ) :
+  ‖(PowerSeries.coeff (p ^ (e * j))) S‖ = 1
+'GreenV11.B8.frob_param_coeff_norm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.padicValNat_factorial_prime_pow {p : ℕ} [hp : Fact (Nat.Prime p)] (k : ℕ) :
+  (p - 1) * padicValNat p (p ^ k).factorial = p ^ k - 1
+'GreenV11.B8.padicValNat_factorial_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.norm_natCast_eq_rpow_neg_padicValNat.{u_1} {K : Type u_1} [NormedField K] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  (hp_norm : ‖↑p‖ = (↑p)⁻¹) (hcop_norm : ∀ (m : ℕ), p.Coprime m → ‖↑m‖ = 1) {n : ℕ} (hn : n ≠ 0) :
+  ‖↑n‖ = ↑p ^ (-↑(padicValNat p n))
+'GreenV11.B8.norm_natCast_eq_rpow_neg_padicValNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.norm_frob_param_jet_eq.{u_1} {K : Type u_1} [NormedField K] {p e : ℕ} [hp : Fact (Nat.Prime p)] {ρ : ℝ}
+  {ϖ : K} (hp_norm : ‖↑p‖ = (↑p)⁻¹) (hcop_norm : ∀ (m : ℕ), p.Coprime m → ‖↑m‖ = 1) (hϖ_norm : ‖ϖ‖ = ↑p ^ (-ρ))
+  {T S : PowerSeries K} (hrel : (PowerSeries.rescale ϖ) T = ϖ • S) {j : ℕ}
+  (hS_coeff : ‖(PowerSeries.coeff (p ^ (e * j))) S‖ = 1) :
+  have N := p ^ (e * j);
+  ‖↑N.factorial * (PowerSeries.coeff N) T‖ = ↑p ^ ((ρ - 1 / (↑p - 1)) * (↑N - 1))
+'GreenV11.B8.norm_frob_param_jet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.maxJetNorm_nonneg.{u_1} {K : Type u_1} [NormedField K] (φ : PowerSeries K) (n : ℕ) :
+  0 ≤ GreenV11.B8.maxJetNorm φ n
+'GreenV11.B8.maxJetNorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.maxJetNorm_zero_eq_one.{u_1} {K : Type u_1} [NormedField K] (φ : PowerSeries K) :
+  GreenV11.B8.maxJetNorm φ 0 = 1
+'GreenV11.B8.maxJetNorm_zero_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.exists_maximizer_maxJetNorm.{u_1} {K : Type u_1} [NormedField K] (φ : PowerSeries K) (n : ℕ) :
+  ∃ j ≤ n, ‖↑n.factorial * (PowerSeries.coeff n) (φ ^ j)‖ = GreenV11.B8.maxJetNorm φ n
+'GreenV11.B8.exists_maximizer_maxJetNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.norm_jet_le_maxJetNorm.{u_1} {K : Type u_1} [NormedField K] [IsUltrametricDist K] {φ g : PowerSeries K}
+  (hφ0 : (PowerSeries.coeff 0) φ = 0) (hg : GreenV11.B8.IsIntPS g) (n : ℕ) :
+  ‖↑n.factorial * (PowerSeries.coeff n) (PowerSeries.subst φ g)‖ ≤ GreenV11.B8.maxJetNorm φ n
+'GreenV11.B8.norm_jet_le_maxJetNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.maxJetNorm_add_le_mul.{u_1} {K : Type u_1} [NormedField K] [IsUltrametricDist K] {φ : PowerSeries K}
+  (hφ0 : (PowerSeries.coeff 0) φ = 0) {F : MvPowerSeries (Fin 2) K} (hF0 : MvPowerSeries.constantCoeff F = 0)
+  (hFint : GreenV11.B8.IsIntMV2 F)
+  (hgrp :
+    PowerSeries.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1) φ =
+      MvPowerSeries.subst ![PowerSeries.subst (MvPowerSeries.X 0) φ, PowerSeries.subst (MvPowerSeries.X 1) φ] F)
+  (n m : ℕ) : GreenV11.B8.maxJetNorm φ (n + m) ≤ GreenV11.B8.maxJetNorm φ n * GreenV11.B8.maxJetNorm φ m
+'GreenV11.B8.maxJetNorm_add_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.submult_ge_one_of_unif_pos_lb {C : ℕ → ℝ} {p e : ℕ} {c₀ : ℝ} (hp : 2 ≤ p) (he : 1 ≤ e) (hc₀ : 0 < c₀)
+  (hnn : ∀ (n : ℕ), 0 ≤ C n) (h0 : C 0 = 1) (hsub : ∀ (n m : ℕ), C (n + m) ≤ C n * C m)
+  (hlb : ∀ (j : ℕ), c₀ ≤ C (p ^ (e * j))) (n : ℕ) : 1 ≤ C n
+'GreenV11.B8.submult_ge_one_of_unif_pos_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B8.katz_divisibility_limit_core.{u_1} {K : Type u_1} [NormedField K] [IsUltrametricDist K] {p e : ℕ}
+  [hp : Fact (Nat.Prime p)] {ρ : ℝ} {ϖ : K} (hp_norm : ‖↑p‖ = (↑p)⁻¹) (hcop_norm : ∀ (m : ℕ), p.Coprime m → ‖↑m‖ = 1)
+  (he : 1 ≤ e) (hϖ_norm : ‖ϖ‖ = ↑p ^ (-ρ)) {φ : PowerSeries K} (hφ0 : (PowerSeries.coeff 0) φ = 0)
+  {F : MvPowerSeries (Fin 2) K} (hF0 : MvPowerSeries.constantCoeff F = 0) (hFint : GreenV11.B8.IsIntMV2 F)
+  (hgrp :
+    PowerSeries.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1) φ =
+      MvPowerSeries.subst ![PowerSeries.subst (MvPowerSeries.X 0) φ, PowerSeries.subst (MvPowerSeries.X 1) φ] F)
+  {g₀ S : PowerSeries K} (hg₀ : GreenV11.B8.IsIntPS g₀)
+  (hrel : (PowerSeries.rescale ϖ) (PowerSeries.subst φ g₀) = ϖ • S) (hSint : GreenV11.B8.IsIntPS S)
+  (hres : ∀ (k : ℕ), ‖(PowerSeries.coeff k) (S - S ^ p ^ e - PowerSeries.X)‖ < 1) (n : ℕ) :
+  ∃ g,
+    GreenV11.B8.IsIntPS g ∧
+      ↑p ^ ((ρ - 1 / (↑p - 1)) * ↑n) ≤ ‖↑n.factorial * (PowerSeries.coeff n) (PowerSeries.subst φ g)‖
+'GreenV11.B8.katz_divisibility_limit_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_GREEN11_B8_CONSTANTS=69 AXIOM_BAD=0 DEP_BAD=0
