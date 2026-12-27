@@ -1,7 +1,7 @@
 # beweise – Forschung von Carmen Casu und Lino Casu
 
 Wir veröffentlichen unsere eigenen Lean-Formalisierungen, Gegenbeispiele und Arbeitsstände zu **Segmented Spacetime (SSZ)** und zu einem **Volterra-Ansatz zur Riemannschen Vermutung (RH)**. Ihr könnt die Aussagen im Quelltext lesen und direkt zu den Prüfprotokollen springen. Es geht darum, was wir tatsächlich begründet haben – nicht nur darum, wann welche Datei existierte.
-**B11–B12** · [Euler-Operatoren, Primfaktorsektoren und signierte Momente](docs/rh-green-v11-b12/README.md) · 22 zusätzliche Lean-Theoreme und vier Definitionen. Der Vergleich mit dem Laplace-Integral erreicht die Potenzskala. Die globale arithmetische Abschätzung bleibt offen. [Interaktives Labor](https://error-wtf.github.io/ssz-research-portal/sektoren.html)
+**B11–B12** · [Euler-Operatoren, Primfaktorsektoren und signierte Momente](docs/rh-green-v11-b12/README.md) · 39 zusätzliche Lean-Theoreme und acht Definitionen in [B11](docs/rh-green-v11-b11/README.md) und B12. Der Vergleich mit dem Laplace-Integral erreicht die Potenzskala. Die globale arithmetische Abschätzung bleibt offen. [Interaktives Labor](https://error-wtf.github.io/ssz-research-portal/sektoren.html)
 
 
 **Revision 4** · [Doppelt exponentielles Gegenmodell und lokale arithmetische Trennung](docs/rh-green-v4/README.md). Für ein Rechteck um die Höhe 20π gilt Re ζ > 2. Die Vergleichsprofile haben nichtreelle Fourier-Nullstellen im korrespondierenden Bereich. [Zwölf Lean-Teilsätze und zwei Definitionen](docs/rh-green-v4/GreenV4.lean) sind separat nachprüfbar.

@@ -1,0 +1,189 @@
+GreenV11.B11.primeDilation (p : ℕ) (f : ℝ → ℂ) (X : ℝ) : ℂ
+'GreenV11.B11.primeDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.eulerOp (p : ℕ) (f : ℝ → ℂ) (X : ℝ) : ℂ
+'GreenV11.B11.eulerOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.prime_dilation_comm (p q : ℕ) (f : ℝ → ℂ) :
+  GreenV11.B11.primeDilation p (GreenV11.B11.primeDilation q f) =
+    GreenV11.B11.primeDilation q (GreenV11.B11.primeDilation p f)
+'GreenV11.B11.prime_dilation_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.euler_op_comm (p q : ℕ) (f : ℝ → ℂ) :
+  GreenV11.B11.eulerOp p (GreenV11.B11.eulerOp q f) = GreenV11.B11.eulerOp q (GreenV11.B11.eulerOp p f)
+'GreenV11.B11.euler_op_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.prime_dilation_eigenmode {p : ℕ} (hp : 1 ≤ p) (lam : ℂ) {X : ℝ} (hX : 0 < X) :
+  GreenV11.B11.eulerOp p (fun t => ↑t ^ lam) X = (1 - ↑p ^ (-1 - lam)) * ↑X ^ lam
+'GreenV11.B11.prime_dilation_eigenmode' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.eulerOpProd (P : Finset ℕ) (f : ℝ → ℂ) (X : ℝ) : ℂ
+'GreenV11.B11.eulerOpProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.euler_op_prod_eigenmode (P : Finset ℕ) (hP : ∀ p ∈ P, 1 ≤ p) (lam : ℂ) {X : ℝ} (hX : 0 < X) :
+  GreenV11.B11.eulerOpProd P (fun t => ↑t ^ lam) X = (∏ p ∈ P, (1 - ↑p ^ (-1 - lam))) * ↑X ^ lam
+'GreenV11.B11.euler_op_prod_eigenmode' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.finite_euler_operator_factorization (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (W : ℝ → ℂ) (X : ℝ)
+  (B : ℕ) :
+  have G := fun t => ∑ b ∈ Finset.Icc 1 B with ∀ p ∈ P, ¬p ∣ b, ↑(ArithmeticFunction.moebius b) / ↑b * W (↑b / t);
+  GreenV11.B11.eulerOpProd P G X =
+    ∑ S ∈ P.powerset,
+      ∑ b ∈ Finset.Icc 1 B with ∀ p ∈ P, ¬p ∣ b,
+        ↑(ArithmeticFunction.moebius ((∏ p ∈ S, p) * b)) / ↑((∏ p ∈ S, p) * b) * W (↑((∏ p ∈ S, p) * b) / X)
+'GreenV11.B11.finite_euler_operator_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.unique_large_prime_factor {n p q : ℕ} {y : ℝ} (hy : 0 ≤ y) (hn_pos : 0 < n) (hn : ↑n ≤ y ^ 2)
+  (hp : Nat.Prime p) (hq : Nat.Prime q) (hpy : y < ↑p) (hqy : y < ↑q) (hpd : p ∣ n) (hqd : q ∣ n) :
+  p = q ∧ ¬p ^ 2 ∣ n ∧ ↑(n / p) < y ∧ ¬p ∣ n / p ∧ ArithmeticFunction.moebius n = -ArithmeticFunction.moebius (n / p)
+'GreenV11.B11.unique_large_prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.largest_prime_factor_split (W : ℝ → ℂ) {R X : ℝ} (hR : 0 < R) (hX : 0 < X) :
+  have y := √(R * X);
+  have N := ⌊R * X⌋₊;
+  have P_large := {p ∈ Finset.Icc 1 N | Nat.Prime p ∧ y < ↑p};
+  have S_y := ∑ n ∈ Finset.Icc 1 N with ∀ p ∈ n.primeFactors, ↑p ≤ y, ↑(ArithmeticFunction.moebius n) / ↑n * W (↑n / X);
+  ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n * W (↑n / X) =
+    S_y -
+      ∑ p ∈ P_large, (↑p)⁻¹ * ∑ m ∈ Finset.Icc 1 ⌊R * X / ↑p⌋₊, ↑(ArithmeticFunction.moebius m) / ↑m * W (↑m / (X / ↑p))
+'GreenV11.B11.largest_prime_factor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.smoothSum (W : ℝ → ℂ) (B : ℕ) (X : ℝ) (y : ℕ) : ℂ
+'GreenV11.B11.smoothSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.smooth_moebius_prime_jump (W : ℝ → ℂ) (B : ℕ) (X : ℝ) {p : ℕ} (hp : Nat.Prime p) :
+  GreenV11.B11.smoothSum W B X p - GreenV11.B11.smoothSum W B X (p - 1) =
+    -(↑p)⁻¹ * GreenV11.B11.smoothSum W (B / p) (X / ↑p) (p - 1)
+'GreenV11.B11.smooth_moebius_prime_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.smooth_moebius_recursion (W : ℝ → ℂ) {B : ℕ} (hB : 1 ≤ B) (X : ℝ) (y : ℕ) :
+  GreenV11.B11.smoothSum W B X y =
+    W (1 / X) - ∑ p ∈ Finset.Icc 1 y with Nat.Prime p, (↑p)⁻¹ * GreenV11.B11.smoothSum W (B / p) (X / ↑p) (p - 1)
+'GreenV11.B11.smooth_moebius_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.window_log_moment_coeffs (a γ z : ℝ) :
+  (-a ^ 4 * z - 2 * a ^ 5 * z ^ 2) * (z - γ * z ^ 2) =
+      -a ^ 4 * z ^ 2 + a ^ 4 * (γ - 2 * a) * z ^ 3 + 2 * a ^ 5 * γ * z ^ 4 ∧
+    2 * -a ^ 4 = -2 * a ^ 4 ∧
+      -6 * (a ^ 4 * (γ - 2 * a)) = -6 * a ^ 4 * (γ - 2 * a) ∧
+        2 * (Real.log (5 / 4) / 4) ^ 4 = Real.log (5 / 4) ^ 4 / 128 ∧ 0 < 2 * (Real.log (5 / 4) / 4) ^ 4
+'GreenV11.B11.window_log_moment_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.geom_series_exact_rem {ℓ t : ℝ} (hℓ : 0 < ℓ) (ht : |t| ≤ ℓ / 2) (N : ℕ) :
+  1 / (ℓ - t) = ∑ j ∈ Finset.range (N + 1), t ^ j / ℓ ^ (j + 1) + t ^ (N + 1) / (ℓ ^ (N + 1) * (ℓ - t)) ∧
+    |t ^ (N + 1) / (ℓ ^ (N + 1) * (ℓ - t))| ≤ 2 * |t| ^ (N + 1) / ℓ ^ (N + 2)
+'GreenV11.B11.geom_series_exact_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.sector_leading_pos_and_dominates {a γ ℓ ε : ℝ} (ha : 0 < a) (hγ : 2 * a < γ) (hℓ : 0 < ℓ)
+  (hε : ε < 1 / 2) :
+  0 < -(-2 * a ^ 4) / ℓ ^ 3 ∧
+    0 < -(-6 * a ^ 4 * (γ - 2 * a)) / ℓ ^ 4 ∧
+      Filter.Tendsto (fun X => Real.log X ^ (-3) / X ^ (-(1 / 2) + ε)) Filter.atTop Filter.atTop
+'GreenV11.B11.sector_leading_pos_and_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.finite_prefix_mu_char_eq (P₀ : Finset ℕ) {n : ℕ} (hn : 1 ≤ n) (τ : ℝ) :
+  have zstar := fun p => if p ∈ P₀ then 1 else -↑p ^ (Complex.I * ↑τ);
+  ↑(ArithmeticFunction.moebius n) * ∏ p ∈ n.primeFactors, zstar p =
+    ↑n ^ (Complex.I * ↑τ) * ↑(ArithmeticFunction.moebius n) ^ 2 * ∏ p ∈ n.primeFactors ∩ P₀, -↑p ^ (-(Complex.I * ↑τ))
+'GreenV11.B11.finite_prefix_mu_char_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.finite_prefix_const_ne_zero (P₀ : Finset ℕ) (hP₀ : ∀ p ∈ P₀, Nat.Prime p) (τ : ℝ) :
+  ∏ p ∈ P₀, (1 - ↑p ^ (-1 - Complex.I * ↑τ)) / (1 + (↑p)⁻¹) ≠ 0
+'GreenV11.B11.finite_prefix_const_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.finite_prefix_local_factor_identity {w x : ℂ} (hx : 1 + x ≠ 0) :
+  (1 + w * x) / (1 + x) = 1 + (w - 1) * (x / (1 + x))
+'GreenV11.B11.finite_prefix_local_factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.finite_prefix_geom_summable {p : ℕ} (hp : Nat.Prime p) (w : ℂ) :
+  Summable fun j => ‖w - 1‖ * (↑p ^ (-(1 / 2))) ^ j
+'GreenV11.B11.finite_prefix_geom_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B11.mertens_to_window_integral_bound {M d : ℝ → ℝ} {X R C K ε : ℝ} (hX : 0 < X) (hR : 1 ≤ R) (hC : 0 ≤ C)
+  (hK : 0 ≤ K) (hε : -1 / 2 ≤ ε) (hM_int : IntervalIntegrable (fun u => |M u| * |d u|) MeasureTheory.volume X (R * X))
+  (hM : ∀ u ∈ Set.Icc X (R * X), |M u| ≤ C * u ^ (1 / 2 + ε)) (hd : ∀ u ∈ Set.Icc X (R * X), |d u| ≤ K / X ^ 2) :
+  ∫ (u : ℝ) in X..R * X, |M u| * |d u| ≤ C * K * R ^ (1 / 2 + ε) * (R - 1) * X ^ (-(1 / 2) + ε)
+'GreenV11.B11.mertens_to_window_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_2 []
+DEPS GreenV11.B11.largest_prime_factor_split._simp_1_3 []
+DEPS GreenV11.B11.euler_op_prod_eigenmode [GreenV11.B11.eulerOpProd, GreenV11.B11.eulerOpProd.eq_1]
+DEPS GreenV11.B11.geom_series_exact_rem._simp_1_5 []
+DEPS GreenV11.B11.window_log_moment_coeffs []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_4 []
+DEPS GreenV11.B11.prime_dilation_eigenmode [GreenV11.B11.eulerOp,
+ GreenV11.B11.prime_dilation_eigenmode._proof_1_1,
+ GreenV11.B11.primeDilation]
+DEPS GreenV11.B11.eulerOp [GreenV11.B11.primeDilation]
+DEPS GreenV11.B11.eulerOp.eq_1 [GreenV11.B11.eulerOp, GreenV11.B11.primeDilation]
+DEPS GreenV11.B11.finite_prefix_mu_char_eq [GreenV11.B11.finite_prefix_mu_char_eq._proof_1_1]
+DEPS GreenV11.B11.euler_op_comm [GreenV11.B11.eulerOp, GreenV11.B11.primeDilation]
+DEPS GreenV11.B11.finite_prefix_local_factor_identity []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_10 []
+DEPS GreenV11.B11.prime_dilation_comm [GreenV11.B11.primeDilation]
+DEPS GreenV11.B11.smooth_moebius_recursion._simp_1_2 []
+DEPS GreenV11.B11.finite_prefix_mu_char_eq._simp_1_2 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._simp_1_17 []
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_12 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_6 []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_5 []
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_5 []
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_9 []
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_4 []
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_8 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_3 []
+DEPS GreenV11.B11.geom_series_exact_rem._proof_1_1 []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_8 []
+DEPS GreenV11.B11.unique_large_prime_factor []
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_10 []
+DEPS GreenV11.B11.geom_series_exact_rem._simp_1_2 []
+DEPS GreenV11.B11.finite_prefix_const_ne_zero []
+DEPS GreenV11.B11.smooth_moebius_recursion._simp_1_1 []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_4 []
+DEPS GreenV11.B11.largest_prime_factor_split [GreenV11.B11.unique_large_prime_factor]
+DEPS GreenV11.B11.eulerOpProd []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_5 []
+DEPS GreenV11.B11.prime_dilation_eigenmode._proof_1_1 []
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_11 []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_3 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._simp_1_11 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_7 []
+DEPS GreenV11.B11.smoothSum []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._simp_1_15 []
+DEPS GreenV11.B11.smooth_moebius_recursion._simp_1_7 []
+DEPS GreenV11.B11.smoothSum.eq_1 [GreenV11.B11.smoothSum]
+DEPS GreenV11.B11.geom_series_exact_rem [GreenV11.B11.geom_series_exact_rem._proof_1_1]
+DEPS GreenV11.B11.mertens_to_window_integral_bound []
+DEPS GreenV11.B11.geom_series_exact_rem._simp_1_7 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump [GreenV11.B11.smoothSum,
+ GreenV11.B11.smoothSum.eq_1,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_2,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_3,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_4,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_5,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_6,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_7,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_8,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_9,
+ GreenV11.B11.smooth_moebius_prime_jump._proof_1_10]
+DEPS GreenV11.B11.smooth_moebius_prime_jump._simp_1_16 []
+DEPS GreenV11.B11.smooth_moebius_recursion [GreenV11.B11.smoothSum,
+ GreenV11.B11.smooth_moebius_recursion._simp_1_1,
+ GreenV11.B11.smooth_moebius_recursion._simp_1_2,
+ GreenV11.B11.smooth_moebius_recursion._simp_1_3,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_4,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_5,
+ GreenV11.B11.smooth_moebius_prime_jump,
+ GreenV11.B11.smooth_moebius_recursion._simp_1_7,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_8,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_9,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_10,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_11,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_12,
+ GreenV11.B11.smooth_moebius_recursion._proof_1_13]
+DEPS GreenV11.B11.geom_series_exact_rem._simp_1_3 []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_9 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_8 []
+DEPS GreenV11.B11.eulerOpProd.eq_1 [GreenV11.B11.eulerOpProd]
+DEPS GreenV11.B11.primeDilation []
+DEPS GreenV11.B11.finite_euler_operator_factorization [GreenV11.B11.eulerOpProd,
+ GreenV11.B11.eulerOpProd.eq_1,
+ GreenV11.B11.finite_euler_operator_factorization._simp_1_2]
+DEPS GreenV11.B11.smooth_moebius_prime_jump._simp_1_14 []
+DEPS GreenV11.B11.geom_series_exact_rem._simp_1_6 []
+DEPS GreenV11.B11.finite_prefix_mu_char_eq._proof_1_1 []
+DEPS GreenV11.B11.primeDilation.eq_1 [GreenV11.B11.primeDilation]
+DEPS GreenV11.B11.smooth_moebius_recursion._proof_1_13 []
+DEPS GreenV11.B11.sector_leading_pos_and_dominates []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_6 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._simp_1_12 []
+DEPS GreenV11.B11.largest_prime_factor_split._simp_1_2 []
+DEPS GreenV11.B11.finite_prefix_geom_summable []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_7 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._simp_1_13 []
+DEPS GreenV11.B11.smooth_moebius_recursion._simp_1_3 []
+DEPS GreenV11.B11.smooth_moebius_prime_jump._proof_1_9 []
+DEPS GreenV11.B11.largest_prime_factor_split._simp_1_1 []
+DEPS GreenV11.B11.geom_series_exact_rem._simp_1_4 []
+DEPS GreenV11.B11.geom_series_exact_rem._simp_1_8 []
+DEPS GreenV11.B11.finite_euler_operator_factorization._simp_1_2 []
+ALL_GREEN11_B11_CONSTANTS=75 AXIOM_BAD=0 DEP_BAD=0

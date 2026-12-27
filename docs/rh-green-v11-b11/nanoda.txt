@@ -1,0 +1,258 @@
+theorem GreenV11.B11.prime_dilation_comm (p q : Nat) (f : Real → Complex) :
+  Eq (GreenV11.B11.primeDilation p (GreenV11.B11.primeDilation q f))
+    (GreenV11.B11.primeDilation q (GreenV11.B11.primeDilation p f)) :=
+  _
+
+theorem GreenV11.B11.euler_op_comm (p q : Nat) (f : Real → Complex) :
+  Eq (GreenV11.B11.eulerOp p (GreenV11.B11.eulerOp q f)) (GreenV11.B11.eulerOp q (GreenV11.B11.eulerOp p f)) :=
+  _
+
+theorem GreenV11.B11.prime_dilation_eigenmode :
+  forall {p : Nat},
+  LE.le (OfNat.ofNat 1) p → (forall (lam : Complex) {X : Real},
+  LT.lt (OfNat.ofNat 0) X → Eq (GreenV11.B11.eulerOp p (fun (t : Real) => HPow.hPow (Complex.ofReal t) lam) X)
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Nat.cast p) (HSub.hSub (Neg.neg (OfNat.ofNat 1)) lam)))
+      (HPow.hPow (Complex.ofReal X) lam))) :=
+  _
+
+theorem GreenV11.B11.euler_op_prod_eigenmode (P : Finset Nat)
+  (hP : (forall (p : Nat), Membership.mem P p → LE.le (OfNat.ofNat 1) p)) (lam : Complex) :
+  forall {X : Real},
+  LT.lt (OfNat.ofNat 0) X → Eq (GreenV11.B11.eulerOpProd P (fun (t : Real) => HPow.hPow (Complex.ofReal t) lam) X)
+    (HMul.hMul
+      (Finset.prod P
+        (fun (p : Nat) => HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Nat.cast p) (HSub.hSub (Neg.neg (OfNat.ofNat 1)) lam))))
+      (HPow.hPow (Complex.ofReal X) lam)) :=
+  _
+
+theorem GreenV11.B11.finite_euler_operator_factorization (P : Finset Nat)
+  (hP : (forall (p : Nat), Membership.mem P p → Nat.Prime p)) (W : Real → Complex) (X : Real) (B : Nat) :
+  let G : Real → Complex :=
+    fun (t : Real) =>
+    Finset.sum
+      (Finset.filter (fun (b : Nat) => forall (p : Nat), Membership.mem P p → Not (Dvd.dvd p b))
+        (Finset.Icc (OfNat.ofNat 1) B))
+      (fun (b : Nat) =>
+      HMul.hMul (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius b)) (Nat.cast b))
+        (W (HDiv.hDiv (Nat.cast b) t)));
+  Eq (GreenV11.B11.eulerOpProd P G X)
+    (Finset.sum (Finset.powerset P)
+      (fun (S : Finset Nat) =>
+      Finset.sum
+        (Finset.filter (fun (b : Nat) => forall (p : Nat), Membership.mem P p → Not (Dvd.dvd p b))
+          (Finset.Icc (OfNat.ofNat 1) B))
+        (fun (b : Nat) =>
+        HMul.hMul
+          (HDiv.hDiv
+            (Int.cast (DFunLike.coe ArithmeticFunction.moebius (HMul.hMul (Finset.prod S (fun (a : Nat) => a)) b)))
+            (Nat.cast (HMul.hMul (Finset.prod S (fun (a : Nat) => a)) b)))
+          (W (HDiv.hDiv (Nat.cast (HMul.hMul (Finset.prod S (fun (a : Nat) => a)) b)) X))))) :=
+  _
+
+theorem GreenV11.B11.unique_large_prime_factor :
+  forall {n p q : Nat} {y : Real},
+  LE.le (OfNat.ofNat 0) y → LT.lt (OfNat.ofNat 0) n → LE.le (Nat.cast n) (HPow.hPow y (OfNat.ofNat 2)) → Nat.Prime
+      p →
+  Nat.Prime q → LT.lt y (Nat.cast p) → LT.lt y (Nat.cast q) → Dvd.dvd p n → Dvd.dvd q n → And (Eq p q)
+    (And (Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) n))
+      (And (LT.lt (Nat.cast (HDiv.hDiv n p)) y)
+        (And (Not (Dvd.dvd p (HDiv.hDiv n p)))
+          (Eq (DFunLike.coe ArithmeticFunction.moebius n)
+            (Neg.neg (DFunLike.coe ArithmeticFunction.moebius (HDiv.hDiv n p))))))) :=
+  _
+
+theorem GreenV11.B11.largest_prime_factor_split (W : Real → Complex) :
+  forall {R X : Real},
+  LT.lt (OfNat.ofNat 0) R → LT.lt (OfNat.ofNat 0) X → (let y : Real := Real.sqrt (HMul.hMul R X);
+  let N : Nat := Nat.floor (HMul.hMul R X);
+  let P_large : Finset Nat :=
+    Finset.filter (fun (p : Nat) => And (Nat.Prime p) (LT.lt y (Nat.cast p))) (Finset.Icc (OfNat.ofNat 1) N);
+  let S_y : Complex :=
+    Finset.sum
+      (Finset.filter (fun (n : Nat) => forall (p : Nat), Membership.mem (Nat.primeFactors n) p → LE.le (Nat.cast p) y)
+        (Finset.Icc (OfNat.ofNat 1) N))
+      (fun (n : Nat) =>
+      HMul.hMul (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (Nat.cast n))
+        (W (HDiv.hDiv (Nat.cast n) X)));
+  Eq
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) N)
+      (fun (n : Nat) =>
+      HMul.hMul (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (Nat.cast n))
+        (W (HDiv.hDiv (Nat.cast n) X))))
+    (HSub.hSub S_y
+      (Finset.sum P_large
+        (fun (p : Nat) =>
+        HMul.hMul (Inv.inv (Nat.cast p))
+          (Finset.sum (Finset.Icc (OfNat.ofNat 1) (Nat.floor (HDiv.hDiv (HMul.hMul R X) (Nat.cast p))))
+            (fun (m : Nat) =>
+            HMul.hMul (HDiv.hDiv (Int.cast (DFunLike.coe ArithmeticFunction.moebius m)) (Nat.cast m))
+              (W (HDiv.hDiv (Nat.cast m) (HDiv.hDiv X (Nat.cast p)))))))))) :=
+  _
+
+theorem GreenV11.B11.smooth_moebius_prime_jump (W : Real → Complex) (B : Nat) (X : Real) :
+  forall {p : Nat},
+  Nat.Prime p → Eq
+    (HSub.hSub (GreenV11.B11.smoothSum W B X p) (GreenV11.B11.smoothSum W B X (HSub.hSub p (OfNat.ofNat 1))))
+    (HMul.hMul (Neg.neg (Inv.inv (Nat.cast p)))
+      (GreenV11.B11.smoothSum W (HDiv.hDiv B p) (HDiv.hDiv X (Nat.cast p)) (HSub.hSub p (OfNat.ofNat 1)))) :=
+  _
+
+theorem GreenV11.B11.smooth_moebius_recursion (W : Real → Complex) :
+  forall {B : Nat},
+  LE.le (OfNat.ofNat 1) B → (forall (X : Real) (y : Nat),
+  Eq (GreenV11.B11.smoothSum W B X y)
+    (HSub.hSub (W (HDiv.hDiv (OfNat.ofNat 1) X))
+      (Finset.sum (Finset.filter Nat.Prime (Finset.Icc (OfNat.ofNat 1) y))
+        (fun (p : Nat) =>
+        HMul.hMul (Inv.inv (Nat.cast p))
+          (GreenV11.B11.smoothSum W (HDiv.hDiv B p) (HDiv.hDiv X (Nat.cast p)) (HSub.hSub p (OfNat.ofNat 1))))))) :=
+  _
+
+theorem GreenV11.B11.window_log_moment_coeffs (a γ z : Real) :
+  And
+    (Eq
+      (HMul.hMul
+        (HSub.hSub (HMul.hMul (Neg.neg (HPow.hPow a (OfNat.ofNat 4))) z)
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow a (OfNat.ofNat 5))) (HPow.hPow z (OfNat.ofNat 2))))
+        (HSub.hSub z (HMul.hMul γ (HPow.hPow z (OfNat.ofNat 2)))))
+      (HAdd.hAdd
+        (HAdd.hAdd (HMul.hMul (Neg.neg (HPow.hPow a (OfNat.ofNat 4))) (HPow.hPow z (OfNat.ofNat 2)))
+          (HMul.hMul (HMul.hMul (HPow.hPow a (OfNat.ofNat 4)) (HSub.hSub γ (HMul.hMul (OfNat.ofNat 2) a)))
+            (HPow.hPow z (OfNat.ofNat 3))))
+        (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow a (OfNat.ofNat 5))) γ)
+          (HPow.hPow z (OfNat.ofNat 4)))))
+    (And
+      (Eq (HMul.hMul (OfNat.ofNat 2) (Neg.neg (HPow.hPow a (OfNat.ofNat 4))))
+        (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (HPow.hPow a (OfNat.ofNat 4))))
+      (And
+        (Eq
+          (HMul.hMul (Neg.neg (OfNat.ofNat 6))
+            (HMul.hMul (HPow.hPow a (OfNat.ofNat 4)) (HSub.hSub γ (HMul.hMul (OfNat.ofNat 2) a))))
+          (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 6)) (HPow.hPow a (OfNat.ofNat 4)))
+            (HSub.hSub γ (HMul.hMul (OfNat.ofNat 2) a))))
+        (And
+          (Eq
+            (HMul.hMul (OfNat.ofNat 2)
+              (HPow.hPow (HDiv.hDiv (Real.log (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 4))) (OfNat.ofNat 4))
+                (OfNat.ofNat 4)))
+            (HDiv.hDiv (HPow.hPow (Real.log (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 4))) (OfNat.ofNat 4))
+              (OfNat.ofNat 128)))
+          (LT.lt (OfNat.ofNat 0)
+            (HMul.hMul (OfNat.ofNat 2)
+              (HPow.hPow (HDiv.hDiv (Real.log (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 4))) (OfNat.ofNat 4))
+                (OfNat.ofNat 4))))))) :=
+  _
+
+theorem GreenV11.B11.geom_series_exact_rem :
+  forall {ℓ t : Real},
+  LT.lt (OfNat.ofNat 0) ℓ → LE.le (abs t) (HDiv.hDiv ℓ (OfNat.ofNat 2)) → (forall (N : Nat),
+  And
+    (Eq (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub ℓ t))
+      (HAdd.hAdd
+        (Finset.sum (Finset.range (HAdd.hAdd N (OfNat.ofNat 1)))
+          (fun (j : Nat) => HDiv.hDiv (HPow.hPow t j) (HPow.hPow ℓ (HAdd.hAdd j (OfNat.ofNat 1)))))
+        (HDiv.hDiv (HPow.hPow t (HAdd.hAdd N (OfNat.ofNat 1)))
+          (HMul.hMul (HPow.hPow ℓ (HAdd.hAdd N (OfNat.ofNat 1))) (HSub.hSub ℓ t)))))
+    (LE.le
+      (abs
+        (HDiv.hDiv (HPow.hPow t (HAdd.hAdd N (OfNat.ofNat 1)))
+          (HMul.hMul (HPow.hPow ℓ (HAdd.hAdd N (OfNat.ofNat 1))) (HSub.hSub ℓ t))))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (abs t) (HAdd.hAdd N (OfNat.ofNat 1))))
+        (HPow.hPow ℓ (HAdd.hAdd N (OfNat.ofNat 2)))))) :=
+  _
+
+theorem GreenV11.B11.sector_leading_pos_and_dominates :
+  forall {a γ ℓ ε : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (HMul.hMul (OfNat.ofNat 2) a) γ → LT.lt (OfNat.ofNat 0) ℓ → LT.lt ε
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  And
+    (LT.lt (OfNat.ofNat 0)
+      (HDiv.hDiv (Neg.neg (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (HPow.hPow a (OfNat.ofNat 4))))
+        (HPow.hPow ℓ (OfNat.ofNat 3))))
+    (And
+      (LT.lt (OfNat.ofNat 0)
+        (HDiv.hDiv
+          (Neg.neg
+            (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 6)) (HPow.hPow a (OfNat.ofNat 4)))
+              (HSub.hSub γ (HMul.hMul (OfNat.ofNat 2) a)))) (HPow.hPow ℓ (OfNat.ofNat 4))))
+      (Filter.Tendsto
+        (fun (X : Real) =>
+        HDiv.hDiv (HPow.hPow (Real.log X) (Neg.neg (OfNat.ofNat 3)))
+          (HPow.hPow X (HAdd.hAdd (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) ε))) Filter.atTop
+        Filter.atTop)) :=
+  _
+
+theorem GreenV11.B11.finite_prefix_mu_char_eq (P₀ : Finset Nat) :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 1) n → (forall (τ : Real),
+  let zstar : Nat → Complex :=
+    fun (p : Nat) =>
+    ite (Membership.mem P₀ p) (OfNat.ofNat 1)
+      (Neg.neg (HPow.hPow (Nat.cast p) (HMul.hMul Complex.I (Complex.ofReal τ))));
+  Eq
+    (HMul.hMul (Int.cast (DFunLike.coe ArithmeticFunction.moebius n))
+      (Finset.prod (Nat.primeFactors n)
+        (fun (n._@.Init.Prelude.427477602._hygCtx._hyg.38 : Nat) => zstar n._@.Init.Prelude.427477602._hygCtx._hyg.38)))
+    (HMul.hMul
+      (HMul.hMul (HPow.hPow (Nat.cast n) (HMul.hMul Complex.I (Complex.ofReal τ)))
+        (HPow.hPow (Int.cast (DFunLike.coe ArithmeticFunction.moebius n)) (OfNat.ofNat 2)))
+      (Finset.prod (Inter.inter (Nat.primeFactors n) P₀)
+        (fun (p : Nat) => Neg.neg (HPow.hPow (Nat.cast p) (Neg.neg (HMul.hMul Complex.I (Complex.ofReal τ)))))))) :=
+  _
+
+theorem GreenV11.B11.finite_prefix_const_ne_zero (P₀ : Finset Nat)
+  (hP₀ : (forall (p : Nat), Membership.mem P₀ p → Nat.Prime p)) (τ : Real) :
+  Ne
+    (Finset.prod P₀
+      (fun (p : Nat) =>
+      HDiv.hDiv
+        (HSub.hSub (OfNat.ofNat 1)
+          (HPow.hPow (Nat.cast p) (HSub.hSub (Neg.neg (OfNat.ofNat 1)) (HMul.hMul Complex.I (Complex.ofReal τ)))))
+        (HAdd.hAdd (OfNat.ofNat 1) (Inv.inv (Nat.cast p))))) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV11.B11.finite_prefix_local_factor_identity :
+  forall {w x : Complex},
+  Ne (HAdd.hAdd (OfNat.ofNat 1) x) (OfNat.ofNat 0) → Eq
+    (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul w x)) (HAdd.hAdd (OfNat.ofNat 1) x))
+    (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HSub.hSub w (OfNat.ofNat 1)) (HDiv.hDiv x (HAdd.hAdd (OfNat.ofNat 1) x)))) :=
+  _
+
+theorem GreenV11.B11.finite_prefix_geom_summable :
+  forall {p : Nat},
+  Nat.Prime p → (forall (w : Complex),
+  Summable
+    (fun (j : Nat) =>
+    HMul.hMul (Norm.norm (HSub.hSub w (OfNat.ofNat 1)))
+      (HPow.hPow (HPow.hPow (Nat.cast p) (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))) j))
+    (SummationFilter.unconditional Nat)) :=
+  _
+
+theorem GreenV11.B11.mertens_to_window_integral_bound :
+  forall {M d : Real → Real} {X R C K ε : Real},
+  LT.lt (OfNat.ofNat 0) X → LE.le (OfNat.ofNat 1) R → LE.le (OfNat.ofNat 0) C → LE.le (OfNat.ofNat 0) K → LE.le
+      (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2)) ε →
+  IntervalIntegrable (fun (u : Real) => HMul.hMul (abs (M u)) (abs (d u))) MeasureTheory.MeasureSpace.volume X
+      (HMul.hMul R X) →
+  (forall (u : Real),
+    Membership.mem (Set.Icc X (HMul.hMul R X)) u → LE.le (abs (M u))
+      (HMul.hMul C (HPow.hPow u (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) ε)))) →
+  (forall (u : Real),
+    Membership.mem (Set.Icc X (HMul.hMul R X)) u → LE.le (abs (d u)) (HDiv.hDiv K (HPow.hPow X (OfNat.ofNat 2)))) →
+  LE.le
+    (intervalIntegral (fun (u : Real) => HMul.hMul (abs (M u)) (abs (d u))) X (HMul.hMul R X)
+      MeasureTheory.MeasureSpace.volume)
+    (HMul.hMul
+      (HMul.hMul (HMul.hMul (HMul.hMul C K) (HPow.hPow R (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) ε)))
+        (HSub.hSub R (OfNat.ofNat 1)))
+      (HPow.hPow X (HAdd.hAdd (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) ε))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+
+NANODA_OK 17 stdout-sha256 cb6ec7e617d7bc81e9848990f2d9d163faf654e53da719a0bc38a742717131f2

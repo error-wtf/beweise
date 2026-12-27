@@ -75,7 +75,7 @@ Denn der ausgelassene Term ist höchstens ‖U‖∞ exp(b−ℓ)/(ℓ−b). F_b
 
 ## 6 · Prüfumfang
 
-- [Euler](PrimeDilationOperators.lean) und [Schnitt](LargestPrimeFactorSplit.lean) beweisen die Operator-, Teilmengen- und Teleskopidentitäten sowie das Kofaktorargument. Die Identifikation mit der vollständigen Möbius-Summe steht in §1.
+- [Euler](PrimeDilationOperators.lean) und [Schnitt](LargestPrimeFactorSplit.lean) beweisen die Operator-, Teilmengen- und Teleskopidentitäten sowie das Kofaktorargument. Das separate [B11-Modul](../rh-green-v11-b11/README.md) beweist inzwischen die endliche Möbius-Zerlegung selbst. Der Übergang zum Fenster mit kompaktem Träger steht in §1.
 - [Momente](SignedLogarithmicMoments.lean), [Gamma](AbsoluteMomentGrowth.lean) und [Cauchy](SignedMomentGrowth.lean) prüfen die Polynomrechnung, das Majorantenintegral, den Fakultätsquotienten, die Normabschätzung und die Cauchy-Anwendung mit expliziten Voraussetzungen.
 - [Rest](QuantitativeSectorRemainder.lean), [Sektoren](PTATGProducerClosure.lean) und [Zusammenführung](PTATGMain.lean) prüfen beide punktweisen Restschranken, endliche Änderungen und bedingte Implikationen. Die Modulnamen bezeichnen Arbeitsziele. Kein Satz liefert die globale Potenzschranke. Die analytische Identifikation der Momente, Primzahlsummation und §5 sind nicht in Lean abgeschlossen.
 
