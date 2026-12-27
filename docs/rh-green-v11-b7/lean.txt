@@ -1,0 +1,69 @@
+GreenV11.B7.parameters18480_arith :
+  Nat.totient 18480 = 3840 ∧
+    9239 * 9239 % 18480 = 1 ∧ 18480 ∣ 2 * (9239 + 1) ∧ ¬18480 ∣ 9239 + 1 ∧ 9239 % 8 = 7 ∧ Nat.Coprime 18480 9239
+'GreenV11.B7.parameters18480_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.mellin_cpow_Ioi_eq {a : ℝ} (ha : 0 < a) {z : ℂ} (hz : z.re < -1) :
+  ∫ (x : ℝ) in Set.Ioi a, ↑x ^ z = -↑a ^ (z + 1) / (z + 1)
+'GreenV11.B7.mellin_cpow_Ioi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.mellin_kernel_eq {n : ℕ} (hn : 1 ≤ n) {s : ℂ} (hs : 1 < s.re) :
+  ∫ (x : ℝ) in Set.Ioi ↑n, (1 / ↑n - 1 / ↑x) * ↑x ^ (-s) = ↑n ^ (-s) / (s * (s - 1))
+'GreenV11.B7.mellin_kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.mellin_tail_eq {Y β : ℝ} (hY : 0 < Y) {s : ℂ} (hs : β < s.re) :
+  ∫ (x : ℝ) in Set.Ioi Y, ↑x ^ (↑β - 1 - s) = ↑Y ^ (↑β - s) / (s - ↑β)
+'GreenV11.B7.mellin_tail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.mellin_tail_sub_pole_entire {Y β : ℝ} (hY : 0 < Y) :
+  Differentiable ℂ (dslope (fun s => ↑Y ^ (↑β - s)) ↑β) ∧
+    ∀ (s : ℂ), s ≠ ↑β → dslope (fun s => ↑Y ^ (↑β - s)) (↑β) s = ↑Y ^ (↑β - s) / (s - ↑β) - 1 / (s - ↑β)
+'GreenV11.B7.mellin_tail_sub_pole_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.landau_residue_neg {β σ : ℝ} (hβ : 0 < β) (hβσ : β < σ) (hσ1 : σ < 1) {N φ : ℕ} (hN : 1 ≤ N) (hφ : 1 ≤ φ) :
+  -(↑N / (↑φ * σ * (1 - σ))) < 0
+'GreenV11.B7.landau_residue_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.exists_factorisation_le.{u_1, u_2, u_3} {G : Type u_1} {K : Type u_2} {F : Type u_3} [Group G] [Fintype G]
+  [CommRing K] [NormedField F] (ι : K →+* F) {a b : G → K} {V : K} (heq : V ^ Fintype.card G = ∏ χ, a χ * b χ) (ψ : G) :
+  ∃ φ χ, φ * χ = ψ ∧ ‖ι V‖ ≤ ‖ι (a φ * b χ)‖
+'GreenV11.B7.exists_factorisation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.exists_factorisation_three_le.{u_1, u_2, u_3} {G : Type u_1} {K : Type u_2} {F : Type u_3} [Group G]
+  [Fintype G] [CommRing K] [NormedField F] (ι : K →+* F) {A B : G → K} {t C₀ V : K}
+  (heq : V ^ Fintype.card G = ∏ χ, A χ * (B χ * (t * C₀))) (ψ : G) :
+  ∃ φ χ, φ * χ = ψ ∧ ‖ι V‖ ≤ ‖ι (A φ * (B χ * (t * C₀)))‖
+'GreenV11.B7.exists_factorisation_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.exists_fourier_coeff_ge.{u_1, u_2} {G : Type u_1} {F : Type u_2} [CommGroup G] [Fintype G] [NormedField F]
+  [IsUltrametricDist F] (ι : ℂ →+* F) (s : G → ℂ) :
+  have sHat := fun χ => (∑ g, s g * χ (Additive.ofMul g⁻¹)) / ↑(Fintype.card G);
+  ∃ χ, ‖ι (s 1)‖ ≤ ‖ι (sHat χ)‖
+'GreenV11.B7.exists_fourier_coeff_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.test_form_ineq_A.{u_1} {F : Type u_1} [NormedField F] (ι : ℂ →+* F) {p Fp : ℝ} (hp : 0 < p)
+  {V Aφ Bχ t C₀ s1 sHat innerVal Cψ : ℂ} {N : ℕ} (ht_ne : t ≠ 0) (hC₀_ne : C₀ ≠ 0) (hCψ_ne : Cψ ≠ 0)
+  (hs1 : p ^ (-Fp) ≤ ‖ι s1‖) (hfourier : ‖ι s1‖ ≤ ‖ι sHat‖) (hpigeon : ‖ι V‖ ≤ ‖ι (Aφ * Bχ * (t * C₀))‖)
+  (hid : ↑N ^ 2 * innerVal = Aφ * Bχ * Cψ * (t * sHat)) : ‖ι V‖ * p ^ (-Fp) ≤ ‖ι (↑N ^ 2 * innerVal / (Cψ / C₀))‖
+'GreenV11.B7.test_form_ineq_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.rank_one_projection_height_step.{u_1} {F : Type u_1} [NormedField F] (ι : ℂ →+* F) {p Fp γp : ℝ}
+  (hp : 0 < p) {V r uNormSq inner1 inner2 : ℂ} {N : ℕ} (hN_ne : ↑N ≠ 0) (hr_ne : r ≠ 0) (hu_ne : uNormSq ≠ 0)
+  (hA1 : ‖ι V‖ * p ^ (-Fp) ≤ ‖ι (↑N ^ 2 * inner1 / r)‖) (hA2 : ‖ι (star V)‖ * p ^ (-Fp) ≤ ‖ι (↑N ^ 2 * inner2 / r)‖)
+  (hrank1 : ‖ι (↑N * (inner1 * inner2) / uNormSq)‖ ≤ Real.exp γp) :
+  ‖ι (V * star V * (r ^ 2 / (↑N ^ 3 * uNormSq)))‖ ≤ Real.exp (γp + 2 * (Fp * Real.log p))
+'GreenV11.B7.rank_one_projection_height_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.hecke_height_combine_6B0 {B₀ J P γSum x999 : ℝ} (hγ : γSum ≤ B₀) (hx : x999 ≤ B₀) :
+  B₀ - J + 2 * x999 + (2 * B₀ + γSum + 2 * P) ≤ 6 * B₀ - (J - 2 * P)
+'GreenV11.B7.hecke_height_combine_6B0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.integral_forms_long_cancel {D V δ b L h_main : ℝ} (hD : 0 ≤ D) (hbL : b ≤ L)
+  (hprod : 0 ≤ 2 * (V + 2 * δ + D * b) + 2 * D * (2 * L - h_main)) : D * (h_main - 3 * L) ≤ V + 2 * δ
+'GreenV11.B7.integral_forms_long_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.star_inequality_exact {D n m rem h_main L b x99 δ budget : ℝ} (hD_pos : 0 < D) (hb_pos : 0 < b)
+  (hx99_nn : 0 ≤ x99) (hn_lo : (1 - 4 / b ^ 2) * D ≤ n) (hn_hi : n ≤ D) (hcrude : -(h_main - m * rem + L) ≤ b ^ 2 * x99)
+  (hidx : δ ≤ 5 * D * Real.log (1 + b ^ 2) * budget)
+  (hlong : D * (h_main - 3 * L) ≤ n * (h_main - m * rem + L) + 2 * δ) :
+  m * rem ≤ 4 * L + 4 * x99 + 10 * Real.log (1 + b ^ 2) * budget
+'GreenV11.B7.star_inequality_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.star_inequality_conditional_7E {D n m r h_main E δ c : ℝ} (hD_pos : 0 < D) (hn_lo : D / 2 ≤ n)
+  (hn_hi : n ≤ D) (hh_nn : 0 ≤ h_main) (hE_nn : 0 ≤ E) (hδ_nn : 0 ≤ δ) (hlow : D * (h_main - 3 * E) ≤ c + 2 * δ)
+  (hup : c ≤ n * (h_main - m * r + E)) : m * r ≤ 7 * E + 4 * δ / D
+'GreenV11.B7.star_inequality_conditional_7E' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B7.star_inequality_7E_counterexample :
+  ∃ D n m r h_main E δ c,
+    0 < D ∧
+      D / 2 ≤ n ∧
+        n ≤ D ∧
+          0 ≤ E ∧ 0 ≤ δ ∧ D * (h_main - 3 * E) ≤ c + 2 * δ ∧ c ≤ n * (h_main - m * r + E) ∧ 7 * E + 4 * δ / D < m * r
+'GreenV11.B7.star_inequality_7E_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_GREEN11_B7_CONSTANTS=54 AXIOM_BAD=0 DEP_BAD=0
