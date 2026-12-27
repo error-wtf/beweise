@@ -1,0 +1,121 @@
+GreenV11.B12.gamma_majorant (j : ℕ) {c : ℝ} (hc : 0 < c) :
+  ∫ (x : ℝ) in Set.Ioi 0, x ^ j * Real.exp (-c * x ^ (1 / 2)) = 2 * ↑(2 * j + 1).factorial / c ^ (2 * j + 2)
+'GreenV11.B12.gamma_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.factorial_ratio (n : ℕ) :
+  ↑(2 * (n + 1) + 3).factorial = (2 * ↑n + 5) * (2 * ↑n + 4) * ↑(2 * n + 3).factorial
+'GreenV11.B12.factorial_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.split (A : Finset ℕ) (f : ℕ → ℝ) (y : ℝ) (P : ℕ → ℕ) :
+  ∑ n ∈ A, f n = ∑ n ∈ A with ↑(P n) ≤ y, f n + ∑ n ∈ A with y < ↑(P n), f n
+'GreenV11.B12.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.cofactor_small {n p m : ℕ} (h : n = p * m) {y : ℝ} (hn : ↑n ≤ y ^ 2) (hy : 0 ≤ y) (hp : y < ↑p) : ↑m ≤ y
+'GreenV11.B12.cofactor_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.telescope (P : List ℕ) (f : ℝ → ℝ) (x : ℝ) :
+  List.foldr GreenV11.B12.step f P x =
+    f x -
+      (List.map
+          (fun T =>
+            match T with
+            | [] => 0
+            | p :: Q => List.foldr GreenV11.B12.step f Q (x / ↑p) / ↑p)
+          P.tails).sum
+'GreenV11.B12.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.term (f : ℝ → ℝ) (x : ℝ) (Q : List ℕ) : ℝ
+'GreenV11.B12.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.expansion (P : List ℕ) (f : ℝ → ℝ) (x : ℝ) :
+  List.foldr GreenV11.B12.step f P x = (List.map (GreenV11.B12.term f x) P.sublists).sum
+'GreenV11.B12.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.sector_budget {L I C E A : ℝ} (n : ℕ) (hp : |C + I| ≤ E) (hi : |I - A| ≤ (2 + 3 / 2 * (3 ^ n - 1)) * L) :
+  |C + A| ≤ E + (2 + 3 / 2 * (3 ^ n - 1)) * L
+'GreenV11.B12.sector_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.coupled_lower {S L A B : ℝ} (hb : 0 ≤ B) (h : (S - A) ^ 2 + (L + A) ^ 2 + 2 * (S - A) * (L + A) ≤ B ^ 2) :
+  -B ≤ S + L
+'GreenV11.B12.coupled_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.coupled (S L A : ℝ) : S - A + (L + A) = S + L
+'GreenV11.B12.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.signed_block (x y : ℝ) : (x + y) ^ 2 = x ^ 2 + y ^ 2 + 2 * x * y
+'GreenV11.B12.signed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.deficit (x y B : ℝ) (hb : 0 ≤ B) (h : x ^ 2 + y ^ 2 + 2 * x * y ≤ B ^ 2) : -B ≤ x + y
+'GreenV11.B12.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.shell (A : Finset ℕ) (T : ℝ → ℝ) (X Y C : ℝ) (hy : 0 < Y) (hc : 0 ≤ C) (hp : ∀ p ∈ A, Y ≤ ↑p)
+  (ht : ∀ p ∈ A, |T (X / ↑p)| ≤ C) : |∑ p ∈ A, T (X / ↑p) / ↑p| ≤ ↑A.card * (C / Y)
+'GreenV11.B12.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.step (p : ℕ) (f : ℝ → ℝ) (x : ℝ) : ℝ
+'GreenV11.B12.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.jump (p : ℕ) (f : ℝ → ℝ) (x : ℝ) : GreenV11.B12.step p f x - f x = -f (x / ↑p) / ↑p
+'GreenV11.B12.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.commute (p q : ℕ) (f : ℝ → ℝ) :
+  GreenV11.B12.step p (GreenV11.B12.step q f) = GreenV11.B12.step q (GreenV11.B12.step p f)
+'GreenV11.B12.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.eigen (P : List ℕ) (f : ℝ → ℝ) (w : ℕ → ℝ) (h : ∀ (p : ℕ) (x : ℝ), f (x / ↑p) = w p * f x) (x : ℝ) :
+  List.foldr GreenV11.B12.step f P x = (List.map (fun p => 1 - w p / ↑p) P).prod * f x
+'GreenV11.B12.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.poly (L t : ℝ) (n : ℕ) : ℝ
+'GreenV11.B12.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.exact_remainder (L t : ℝ) (h : L ≠ 0) (ht : L ≠ t) (n : ℕ) :
+  1 / (L - t) = GreenV11.B12.poly L t n + t ^ n / (L ^ n * (L - t))
+'GreenV11.B12.exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.inside (L t : ℝ) (h : 0 < L) (ht : t ≤ L / 2) (n : ℕ) :
+  |1 / (L - t) - GreenV11.B12.poly L t n| ≤ 2 * |t| ^ n / L ^ (n + 1)
+'GreenV11.B12.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.outside (L t : ℝ) (h : 0 < L) (ht : L ≤ 3 * t) (n : ℕ) :
+  |GreenV11.B12.poly L t n| ≤ 3 / 2 * (3 ^ n - 1) * t ^ n / L ^ (n + 1)
+'GreenV11.B12.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.moment (M : ℂ → ℂ) (j : ℕ) : ℂ
+'GreenV11.B12.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.jet (a g z : ℂ) :
+  (-a ^ 4 * z - 2 * a ^ 5 * z ^ 2) * (z - g * z ^ 2) =
+    -a ^ 4 * z ^ 2 + a ^ 4 * (g - 2 * a) * z ^ 3 + 2 * a ^ 5 * g * z ^ 4
+'GreenV11.B12.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.leading (a g L : ℝ) :
+  -(0 / L + 0 / L ^ 2 + -2 * a ^ 4 / L ^ 3 + -6 * a ^ 4 * (g - 2 * a) / L ^ 4) =
+    2 * a ^ 4 / L ^ 3 + 6 * a ^ 4 * (g - 2 * a) / L ^ 4
+'GreenV11.B12.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.cauchy {M : ℂ → ℂ} {r K : ℝ} (hr : 0 < r) (hf : DiffContOnCl ℂ M (Metric.ball 0 r))
+  (hk : ∀ z ∈ Metric.sphere 0 r, ‖M z‖ ≤ K) (j : ℕ) : ‖GreenV11.B12.moment M j‖ ≤ ↑j.factorial * K / r ^ j
+'GreenV11.B12.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B12.disk_margin (z E : ℂ) (hz : ‖z‖ ≤ 4 / 5) (he : ‖E‖ ≤ 21 / 40) : 9 / 50 ≤ ‖1 + z / 2 + z * E‖
+'GreenV11.B12.disk_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV11.B12.gamma_majorant []
+DEPS GreenV11.B12.factorial_ratio [GreenV11.B12.factorial_ratio._proof_1_1]
+DEPS GreenV11.B12.jump [GreenV11.B12.step]
+DEPS GreenV11.B12.cofactor_small []
+DEPS GreenV11.B12.moment []
+DEPS GreenV11.B12.inside._simp_1_1 []
+DEPS GreenV11.B12.term []
+DEPS GreenV11.B12.eigen [GreenV11.B12.step]
+DEPS GreenV11.B12.telescope.match_1 []
+DEPS GreenV11.B12.expansion [GreenV11.B12.step, GreenV11.B12.term, GreenV11.B12.step.eq_1]
+DEPS GreenV11.B12.poly []
+DEPS GreenV11.B12.inside._simp_1_5 []
+DEPS GreenV11.B12.inside [GreenV11.B12.poly, GreenV11.B12.exact_remainder]
+DEPS GreenV11.B12.term.eq_1 [GreenV11.B12.term]
+DEPS GreenV11.B12.leading []
+DEPS GreenV11.B12.deficit [GreenV11.B12.signed_block]
+DEPS GreenV11.B12.jet []
+DEPS GreenV11.B12.moment.eq_1 [GreenV11.B12.moment]
+DEPS GreenV11.B12.coupled []
+DEPS GreenV11.B12.cauchy [GreenV11.B12.moment]
+DEPS GreenV11.B12.inside._simp_1_4 []
+DEPS GreenV11.B12.split._simp_1_1 []
+DEPS GreenV11.B12.split [GreenV11.B12.split._simp_1_1]
+DEPS GreenV11.B12.exact_remainder [GreenV11.B12.poly, GreenV11.B12.poly.eq_1]
+DEPS GreenV11.B12.signed_block []
+DEPS GreenV11.B12.coupled_lower [GreenV11.B12.coupled, GreenV11.B12.deficit]
+DEPS GreenV11.B12.sector_budget []
+DEPS GreenV11.B12.step.eq_1 [GreenV11.B12.step]
+DEPS GreenV11.B12.step []
+DEPS GreenV11.B12.telescope [GreenV11.B12.step, GreenV11.B12.telescope.match_1, GreenV11.B12.step.eq_1]
+DEPS _private.LargestPrimeFactorSplit.0.GreenV11.B12.telescope.match_1.eq_2 [GreenV11.B12.telescope.match_1]
+DEPS _private.LargestPrimeFactorSplit.0.GreenV11.B12.telescope.match_1.eq_1 [GreenV11.B12.telescope.match_1]
+DEPS GreenV11.B12.inside._simp_1_6 []
+DEPS GreenV11.B12.shell []
+DEPS GreenV11.B12.outside [GreenV11.B12.poly, GreenV11.B12.poly.eq_1]
+DEPS GreenV11.B12.factorial_ratio._proof_1_1 []
+DEPS GreenV11.B12.inside._simp_1_7 []
+DEPS GreenV11.B12.inside._simp_1_3 []
+DEPS GreenV11.B12.commute [GreenV11.B12.step]
+DEPS _private.LargestPrimeFactorSplit.0.GreenV11.B12.telescope.match_1.splitter [GreenV11.B12.telescope.match_1]
+DEPS GreenV11.B12.poly.eq_1 [GreenV11.B12.poly]
+DEPS GreenV11.B12.inside._simp_1_2 []
+DEPS GreenV11.B12.disk_margin []
+ALL_GREEN11_B12_CONSTANTS=43 AXIOM_BAD=0 DEP_BAD=0

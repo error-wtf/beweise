@@ -1,0 +1,189 @@
+theorem GreenV11.B12.gamma_majorant (j : Nat) :
+  forall {c : Real},
+  LT.lt (OfNat.ofNat 0) c → Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+      (fun (x : Real) =>
+      HMul.hMul (HPow.hPow x j)
+        (Real.exp (HMul.hMul (Neg.neg c) (HPow.hPow x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))))))
+    (HDiv.hDiv
+      (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Nat.factorial (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) j) (OfNat.ofNat 1)))))
+      (HPow.hPow c (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) j) (OfNat.ofNat 2)))) :=
+  _
+
+theorem GreenV11.B12.factorial_ratio (n : Nat) :
+  Eq (Nat.cast (Nat.factorial (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 3))))
+    (HMul.hMul
+      (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast n)) (OfNat.ofNat 5))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast n)) (OfNat.ofNat 4)))
+      (Nat.cast (Nat.factorial (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 3))))) :=
+  _
+
+theorem GreenV11.B12.split (A : Finset Nat) (f : Nat → Real) (y : Real) (P : Nat → Nat) :
+  Eq
+    (Finset.sum A
+      (fun (n._@.Init.Prelude.2408276648._hygCtx._hyg.83 : Nat) => f n._@.Init.Prelude.2408276648._hygCtx._hyg.83))
+    (HAdd.hAdd
+      (Finset.sum (Finset.filter (fun (n : Nat) => LE.le (Nat.cast (P n)) y) A)
+        (fun (n._@.Init.Prelude.2408276648._hygCtx._hyg.83 : Nat) => f n._@.Init.Prelude.2408276648._hygCtx._hyg.83))
+      (Finset.sum (Finset.filter (fun (n : Nat) => LT.lt y (Nat.cast (P n))) A)
+        (fun (n._@.Init.Prelude.2408276648._hygCtx._hyg.83 : Nat) =>
+        f n._@.Init.Prelude.2408276648._hygCtx._hyg.83))) :=
+  _
+
+theorem GreenV11.B12.cofactor_small :
+  forall {n p m : Nat},
+  Eq n (HMul.hMul p m) → (forall {y : Real},
+  LE.le (Nat.cast n) (HPow.hPow y (OfNat.ofNat 2)) → LE.le (OfNat.ofNat 0) y → LT.lt y (Nat.cast p) → LE.le
+    (Nat.cast m) y) :=
+  _
+
+theorem GreenV11.B12.telescope (P : List Nat) (f : Real → Real) (x : Real) :
+  Eq (List.foldr GreenV11.B12.step f P x)
+    (HSub.hSub (f x)
+      (List.sum
+        (List.map
+          (fun (T : List Nat) =>
+          GreenV11.B12.telescope.match_1
+            (fun (T._@.LargestPrimeFactorSplit.2164126432._hygCtx._hyg.43 : List Nat) => Real) T
+            (fun (_ : Unit) => OfNat.ofNat 0)
+            (fun (p : Nat) (Q : List Nat) =>
+            HDiv.hDiv (List.foldr GreenV11.B12.step f Q (HDiv.hDiv x (Nat.cast p))) (Nat.cast p))) (List.tails P)))) :=
+  _
+
+theorem GreenV11.B12.expansion (P : List Nat) (f : Real → Real) (x : Real) :
+  Eq (List.foldr GreenV11.B12.step f P x) (List.sum (List.map (GreenV11.B12.term f x) (List.sublists P))) :=
+  _
+
+theorem GreenV11.B12.sector_budget :
+  forall {L I C E A : Real} (n : Nat),
+  LE.le (abs (HAdd.hAdd C I)) E → LE.le (abs (HSub.hSub I A))
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 2)
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+            (HSub.hSub (HPow.hPow (OfNat.ofNat 3) n) (OfNat.ofNat 1)))) L) →
+  LE.le (abs (HAdd.hAdd C A))
+    (HAdd.hAdd E
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 2)
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+            (HSub.hSub (HPow.hPow (OfNat.ofNat 3) n) (OfNat.ofNat 1)))) L)) :=
+  _
+
+theorem GreenV11.B12.coupled_lower :
+  forall {S L A B : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow (HSub.hSub S A) (OfNat.ofNat 2)) (HPow.hPow (HAdd.hAdd L A) (OfNat.ofNat 2)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HSub.hSub S A)) (HAdd.hAdd L A))) (HPow.hPow B (OfNat.ofNat 2)) →
+  LE.le (Neg.neg B) (HAdd.hAdd S L) :=
+  _
+
+theorem GreenV11.B12.coupled (S L A : Real) : Eq (HAdd.hAdd (HSub.hSub S A) (HAdd.hAdd L A)) (HAdd.hAdd S L) := _
+
+theorem GreenV11.B12.signed_block (x y : Real) :
+  Eq (HPow.hPow (HAdd.hAdd x y) (OfNat.ofNat 2))
+    (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) x) y)) :=
+  _
+
+theorem GreenV11.B12.deficit (x y B : Real) (hb : LE.le (OfNat.ofNat 0) B)
+  (h :
+    LE.le
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) x) y)) (HPow.hPow B (OfNat.ofNat 2))) :
+  LE.le (Neg.neg B) (HAdd.hAdd x y) :=
+  _
+
+theorem GreenV11.B12.shell (A : Finset Nat) (T : Real → Real) (X Y C : Real) (hy : LT.lt (OfNat.ofNat 0) Y)
+  (hc : LE.le (OfNat.ofNat 0) C) (hp : (forall (p : Nat), Membership.mem A p → LE.le Y (Nat.cast p)))
+  (ht : (forall (p : Nat), Membership.mem A p → LE.le (abs (T (HDiv.hDiv X (Nat.cast p)))) C)) :
+  LE.le (abs (Finset.sum A (fun (p : Nat) => HDiv.hDiv (T (HDiv.hDiv X (Nat.cast p))) (Nat.cast p))))
+    (HMul.hMul (Nat.cast (Finset.card A)) (HDiv.hDiv C Y)) :=
+  _
+
+theorem GreenV11.B12.jump (p : Nat) (f : Real → Real) (x : Real) :
+  Eq (HSub.hSub (GreenV11.B12.step p f x) (f x)) (HDiv.hDiv (Neg.neg (f (HDiv.hDiv x (Nat.cast p)))) (Nat.cast p)) :=
+  _
+
+theorem GreenV11.B12.commute (p q : Nat) (f : Real → Real) :
+  Eq (GreenV11.B12.step p (GreenV11.B12.step q f)) (GreenV11.B12.step q (GreenV11.B12.step p f)) :=
+  _
+
+theorem GreenV11.B12.eigen (P : List Nat) (f : Real → Real) (w : Nat → Real)
+  (h : (forall (p : Nat) (x : Real), Eq (f (HDiv.hDiv x (Nat.cast p))) (HMul.hMul (w p) (f x)))) (x : Real) :
+  Eq (List.foldr GreenV11.B12.step f P x)
+    (HMul.hMul (List.prod (List.map (fun (p : Nat) => HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (w p) (Nat.cast p))) P))
+      (f x)) :=
+  _
+
+theorem GreenV11.B12.exact_remainder (L t : Real) (h : Ne L (OfNat.ofNat 0)) (ht : Ne L t) (n : Nat) :
+  Eq (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub L t))
+    (HAdd.hAdd (GreenV11.B12.poly L t n) (HDiv.hDiv (HPow.hPow t n) (HMul.hMul (HPow.hPow L n) (HSub.hSub L t)))) :=
+  _
+
+theorem GreenV11.B12.inside (L t : Real) (h : LT.lt (OfNat.ofNat 0) L) (ht : LE.le t (HDiv.hDiv L (OfNat.ofNat 2)))
+  (n : Nat) :
+  LE.le (abs (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub L t)) (GreenV11.B12.poly L t n)))
+    (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (abs t) n)) (HPow.hPow L (HAdd.hAdd n (OfNat.ofNat 1)))) :=
+  _
+
+theorem GreenV11.B12.outside (L t : Real) (h : LT.lt (OfNat.ofNat 0) L) (ht : LE.le L (HMul.hMul (OfNat.ofNat 3) t))
+  (n : Nat) :
+  LE.le (abs (GreenV11.B12.poly L t n))
+    (HDiv.hDiv
+      (HMul.hMul
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+          (HSub.hSub (HPow.hPow (OfNat.ofNat 3) n) (OfNat.ofNat 1))) (HPow.hPow t n))
+      (HPow.hPow L (HAdd.hAdd n (OfNat.ofNat 1)))) :=
+  _
+
+theorem GreenV11.B12.jet (a g z : Complex) :
+  Eq
+    (HMul.hMul
+      (HSub.hSub (HMul.hMul (Neg.neg (HPow.hPow a (OfNat.ofNat 4))) z)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow a (OfNat.ofNat 5))) (HPow.hPow z (OfNat.ofNat 2))))
+      (HSub.hSub z (HMul.hMul g (HPow.hPow z (OfNat.ofNat 2)))))
+    (HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul (Neg.neg (HPow.hPow a (OfNat.ofNat 4))) (HPow.hPow z (OfNat.ofNat 2)))
+        (HMul.hMul (HMul.hMul (HPow.hPow a (OfNat.ofNat 4)) (HSub.hSub g (HMul.hMul (OfNat.ofNat 2) a)))
+          (HPow.hPow z (OfNat.ofNat 3))))
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow a (OfNat.ofNat 5))) g)
+        (HPow.hPow z (OfNat.ofNat 4)))) :=
+  _
+
+theorem GreenV11.B12.leading (a g L : Real) :
+  Eq
+    (Neg.neg
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 0) L) (HDiv.hDiv (OfNat.ofNat 0) (HPow.hPow L (OfNat.ofNat 2))))
+          (HDiv.hDiv (HMul.hMul (Neg.neg (OfNat.ofNat 2)) (HPow.hPow a (OfNat.ofNat 4))) (HPow.hPow L (OfNat.ofNat 3))))
+        (HDiv.hDiv
+          (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 6)) (HPow.hPow a (OfNat.ofNat 4)))
+            (HSub.hSub g (HMul.hMul (OfNat.ofNat 2) a))) (HPow.hPow L (OfNat.ofNat 4)))))
+    (HAdd.hAdd (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow a (OfNat.ofNat 4))) (HPow.hPow L (OfNat.ofNat 3)))
+      (HDiv.hDiv
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (HPow.hPow a (OfNat.ofNat 4)))
+          (HSub.hSub g (HMul.hMul (OfNat.ofNat 2) a))) (HPow.hPow L (OfNat.ofNat 4)))) :=
+  _
+
+theorem GreenV11.B12.cauchy :
+  forall {M : Complex → Complex} {r K : Real},
+  LT.lt (OfNat.ofNat 0) r → DiffContOnCl Complex M (Metric.ball (OfNat.ofNat 0) r) → (forall (z : Complex),
+    Membership.mem (Metric.sphere (OfNat.ofNat 0) r) z → LE.le (Norm.norm (M z)) K) →
+  (forall (j : Nat),
+  LE.le (Norm.norm (GreenV11.B12.moment M j)) (HDiv.hDiv (HMul.hMul (Nat.cast (Nat.factorial j)) K) (HPow.hPow r j))) :=
+  _
+
+theorem GreenV11.B12.disk_margin (z E : Complex) (hz : LE.le (Norm.norm z) (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 5)))
+  (he : LE.le (Norm.norm E) (HDiv.hDiv (OfNat.ofNat 21) (OfNat.ofNat 40))) :
+  LE.le (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 50))
+    (Norm.norm (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv z (OfNat.ofNat 2))) (HMul.hMul z E))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+
+NANODA_OK 22 stdout-sha256 64d665e4937e26c140ff8817e7f58466405c501fcfe1790ca65179d0f61c50fc

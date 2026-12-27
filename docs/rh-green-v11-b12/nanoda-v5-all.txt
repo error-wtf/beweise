@@ -1,0 +1,973 @@
+theorem GreenV5.Arithmetic.trapKern_nonneg_le :
+  forall {n : Nat} {x : Real},
+  LE.le (Nat.cast n) x → LE.le x (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) → And
+    (LE.le (OfNat.ofNat 0) (GreenV5.Arithmetic.trapKern n x))
+    (LE.le (GreenV5.Arithmetic.trapKern n x) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))) :=
+  _
+
+theorem GreenV5.Arithmetic.hasDerivAt_ofReal_cpow (w : Complex) :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → HasDerivAt (fun (t : Real) => HPow.hPow (Complex.ofReal t) w)
+    (HMul.hMul w (HPow.hPow (Complex.ofReal x) (HSub.hSub w (OfNat.ofNat 1)))) x :=
+  _
+
+theorem GreenV5.Arithmetic.trapezoid_step_identity :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 1) n → (forall (s : Complex),
+  Eq
+    (HSub.hSub
+      (HDiv.hDiv
+        (HAdd.hAdd (HPow.hPow (Nat.cast n) (Neg.neg s))
+          (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (Neg.neg s))) (OfNat.ofNat 2))
+      (intervalIntegral (fun (x : Real) => HPow.hPow (Complex.ofReal x) (Neg.neg s)) (Nat.cast n)
+        (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) MeasureTheory.MeasureSpace.volume))
+    (HMul.hMul (HMul.hMul s (HAdd.hAdd s (OfNat.ofNat 1)))
+      (intervalIntegral
+        (fun (x : Real) =>
+        HMul.hMul (Complex.ofReal (GreenV5.Arithmetic.trapKern n x))
+          (HPow.hPow (Complex.ofReal x) (HSub.hSub (Neg.neg s) (OfNat.ofNat 2)))) (Nat.cast n)
+        (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem GreenV5.Arithmetic.trapezoid_step_bound :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 1) n → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → LE.le
+    (Norm.norm
+      (HSub.hSub
+        (HDiv.hDiv
+          (HAdd.hAdd (HPow.hPow (Nat.cast n) (Neg.neg s))
+            (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (Neg.neg s))) (OfNat.ofNat 2))
+        (intervalIntegral (fun (x : Real) => HPow.hPow (Complex.ofReal x) (Neg.neg s)) (Nat.cast n)
+          (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) MeasureTheory.MeasureSpace.volume)))
+    (HMul.hMul
+      (HDiv.hDiv (Norm.norm (HMul.hMul s (HAdd.hAdd s (OfNat.ofNat 1))))
+        (HMul.hMul (OfNat.ofNat 8) (HAdd.hAdd (Complex.re s) (OfNat.ofNat 1))))
+      (HSub.hSub (HPow.hPow (Nat.cast n) (HSub.hSub (Neg.neg (Complex.re s)) (OfNat.ofNat 1)))
+        (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (HSub.hSub (Neg.neg (Complex.re s)) (OfNat.ofNat 1)))))) :=
+  _
+
+theorem GreenV5.Arithmetic.norm_trapRemTerm_le :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → (forall (k : Nat),
+  LE.le (Norm.norm (GreenV5.Arithmetic.trapRemTerm N s k))
+    (HMul.hMul
+      (HDiv.hDiv (Norm.norm (HMul.hMul s (HAdd.hAdd s (OfNat.ofNat 1))))
+        (HMul.hMul (OfNat.ofNat 8) (HAdd.hAdd (Complex.re s) (OfNat.ofNat 1))))
+      (HSub.hSub (HPow.hPow (Nat.cast (HAdd.hAdd N k)) (HSub.hSub (Neg.neg (Complex.re s)) (OfNat.ofNat 1)))
+        (HPow.hPow (Nat.cast (HAdd.hAdd (HAdd.hAdd N k) (OfNat.ofNat 1)))
+          (HSub.hSub (Neg.neg (Complex.re s)) (OfNat.ofNat 1))))))) :=
+  _
+
+theorem GreenV5.Arithmetic.summable_telescope_rpow :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → (forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → HasSum
+    (fun (k : Nat) =>
+    HSub.hSub (HPow.hPow (Nat.cast (HAdd.hAdd N k)) (Neg.neg a))
+      (HPow.hPow (Nat.cast (HAdd.hAdd (HAdd.hAdd N k) (OfNat.ofNat 1))) (Neg.neg a)))
+    (HPow.hPow (Nat.cast N) (Neg.neg a)) (SummationFilter.unconditional Nat)) :=
+  _
+
+theorem GreenV5.Arithmetic.norm_trapRem_le :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → LE.le (Norm.norm (GreenV5.Arithmetic.trapRem N s))
+    (GreenV5.Arithmetic.D_N N s)) :=
+  _
+
+theorem GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem_gt_one :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → Eq (riemannZeta s)
+    (HAdd.hAdd (GreenV5.Arithmetic.Z_N N s) (GreenV5.Arithmetic.trapRem N s))) :=
+  _
+
+theorem GreenV5.Arithmetic.intervalIntegral_cpow_differentiable :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a b → Differentiable Complex
+    (fun (s : Complex) =>
+    intervalIntegral (fun (x : Real) => HPow.hPow (Complex.ofReal x) (Neg.neg s)) a b
+      MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem GreenV5.Arithmetic.nat_cpow_neg_differentiable :
+  forall {m : Nat},
+  LE.le (OfNat.ofNat 1) m → Differentiable Complex (fun (s : Complex) => HPow.hPow (Nat.cast m) (Neg.neg s)) :=
+  _
+
+theorem GreenV5.Arithmetic.trapRem_differentiableOn :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → DifferentiableOn Complex (GreenV5.Arithmetic.trapRem N)
+    (Set.ofPred (fun (c : Complex) => LT.lt (OfNat.ofNat 0) (Complex.re c))) :=
+  _
+
+theorem GreenV5.Arithmetic.riemannZeta_eq_Z_N_add_trapRem :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → Ne s (OfNat.ofNat 1) → Eq (riemannZeta s)
+    (HAdd.hAdd (GreenV5.Arithmetic.Z_N N s) (GreenV5.Arithmetic.trapRem N s))) :=
+  _
+
+theorem GreenV5.Arithmetic.trapezoid_error_bound :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 0) (Complex.re s) → Ne s (OfNat.ofNat 1) → LE.le
+    (Norm.norm (HSub.hSub (riemannZeta s) (GreenV5.Arithmetic.Z_N N s))) (GreenV5.Arithmetic.D_N N s)) :=
+  _
+
+theorem GreenV5.Arithmetic.trapezoid_error_bound_gt_one :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 1) N → (forall {s : Complex},
+  LT.lt (OfNat.ofNat 1) (Complex.re s) → LE.le (Norm.norm (HSub.hSub (riemannZeta s) (GreenV5.Arithmetic.Z_N N s)))
+    (GreenV5.Arithmetic.D_N N s)) :=
+  _
+
+theorem GreenV5.Arithmetic.nat_cpow_neg_mul :
+  forall {m n : Nat},
+  LE.le (OfNat.ofNat 1) m → LE.le (OfNat.ofNat 1) n → (forall (s : Complex),
+  Eq (HPow.hPow (Nat.cast (HMul.hMul m n)) (Neg.neg s))
+    (HMul.hMul (HPow.hPow (Nat.cast m) (Neg.neg s)) (HPow.hPow (Nat.cast n) (Neg.neg s)))) :=
+  _
+
+theorem GreenV5.Arithmetic.moebius_mul_dirichlet_eq (H N : Nat) (s : Complex) :
+  Eq
+    (HMul.hMul (GreenV5.Arithmetic.moebiusPoly H s)
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) N) (fun (n : Nat) => HPow.hPow (Nat.cast n) (Neg.neg s))))
+    (Finset.sum (Finset.Icc (OfNat.ofNat 1) (HMul.hMul H N))
+      (fun (k : Nat) =>
+      HMul.hMul (Int.cast (GreenV5.Arithmetic.truncCoeff H N k)) (HPow.hPow (Nat.cast k) (Neg.neg s)))) :=
+  _
+
+theorem GreenV5.Arithmetic.truncCoeff_one :
+  forall {H N : Nat},
+  LE.le (OfNat.ofNat 1) H → LE.le (OfNat.ofNat 1) N → Eq (GreenV5.Arithmetic.truncCoeff H N (OfNat.ofNat 1))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem GreenV5.Arithmetic.truncCoeff_eq_zero :
+  forall {H N k : Nat},
+  LT.lt (OfNat.ofNat 1) k → LE.le k (Min.min H N) → Eq (GreenV5.Arithmetic.truncCoeff H N k) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV5.Arithmetic.zeta_ne_zero_of_moebius_trapezoid :
+  forall {H N : Nat} {s : Complex},
+  LE.le (Norm.norm (HSub.hSub (riemannZeta s) (GreenV5.Arithmetic.Z_N N s))) (GreenV5.Arithmetic.D_N N s) → LT.lt
+      (HMul.hMul (Norm.norm (GreenV5.Arithmetic.moebiusPoly H s)) (GreenV5.Arithmetic.D_N N s))
+      (Complex.re (HMul.hMul (GreenV5.Arithmetic.moebiusPoly H s) (GreenV5.Arithmetic.Z_N N s))) →
+  Ne (riemannZeta s) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV5.Arithmetic.zeta_ne_zero_of_trapezoid_re :
+  forall {N : Nat} {s : Complex},
+  LE.le (Norm.norm (HSub.hSub (riemannZeta s) (GreenV5.Arithmetic.Z_N N s))) (GreenV5.Arithmetic.D_N N s) → LT.lt
+      (GreenV5.Arithmetic.D_N N s) (Complex.re (GreenV5.Arithmetic.Z_N N s)) →
+  Ne (riemannZeta s) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV5.Arithmetic.riemannZeta_re_gt_two_of_box :
+  forall {N : Nat} {s : Complex},
+  LE.le (Norm.norm (HSub.hSub (riemannZeta s) (GreenV5.Arithmetic.Z_N N s))) (GreenV5.Arithmetic.D_N N s) → LT.lt
+      (HDiv.hDiv (OfNat.ofNat 25) (OfNat.ofNat 12)) (Complex.re (GreenV5.Arithmetic.Z_N N s)) →
+  LE.le (GreenV5.Arithmetic.D_N N s) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 12)) → And
+    (LT.lt (OfNat.ofNat 2) (Complex.re (riemannZeta s))) (Ne (riemannZeta s) (OfNat.ofNat 0)) :=
+  _
+
+theorem GreenV5.Arithmetic.thetaR_term_nonneg :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → (forall (n : Nat),
+  LE.le (OfNat.ofNat 0)
+    (HMul.hMul
+      (HMul.hMul (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2))
+        (HSub.hSub
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi)
+            (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2)))
+          (HMul.hMul (OfNat.ofNat 3) (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) t)))))
+      (Real.exp
+        (HMul.hMul (HMul.hMul (Neg.neg Real.pi) (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2)))
+          (Real.exp (HMul.hMul (OfNat.ofNat 2) t)))))) :=
+  _
+
+theorem GreenV5.Arithmetic.pow4_exp_neg_le (m : Real) (hm : LE.le (OfNat.ofNat 0) m) :
+  LE.le (HMul.hMul (HPow.hPow m (OfNat.ofNat 4)) (Real.exp (Neg.neg m))) (OfNat.ofNat 24) :=
+  _
+
+theorem GreenV5.Arithmetic.thetaR_summable :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → Summable
+    (fun (n : Nat) =>
+    HMul.hMul
+      (HMul.hMul (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2))
+        (HSub.hSub
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi)
+            (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2)))
+          (HMul.hMul (OfNat.ofNat 3) (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) t)))))
+      (Real.exp
+        (HMul.hMul (HMul.hMul (Neg.neg Real.pi) (HPow.hPow (Nat.cast (HAdd.hAdd n (OfNat.ofNat 1))) (OfNat.ofNat 2)))
+          (Real.exp (HMul.hMul (OfNat.ofNat 2) t))))) (SummationFilter.unconditional Nat) :=
+  _
+
+theorem GreenV5.Arithmetic.thetaR_lower :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → LE.le
+    (HMul.hMul (HMul.hMul Real.pi (HSub.hSub (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 3)))
+      (Real.exp
+        (HSub.hSub (HDiv.hDiv (HMul.hMul (OfNat.ofNat 9) t) (OfNat.ofNat 2))
+          (HMul.hMul Real.pi (Real.exp (HMul.hMul (OfNat.ofNat 2) t)))))) (GreenV5.Arithmetic.thetaR t) :=
+  _
+
+theorem GreenV5.Arithmetic.thetaR_upper :
+  forall {t : Real},
+  LE.le (OfNat.ofNat 0) t → LE.le (GreenV5.Arithmetic.thetaR t)
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 192) (HPow.hPow Real.pi (OfNat.ofNat 2)))
+      (Real.exp
+        (HSub.hSub (HDiv.hDiv (HMul.hMul (OfNat.ofNat 9) t) (OfNat.ofNat 2))
+          (HMul.hMul Real.pi (Real.exp (HMul.hMul (OfNat.ofNat 2) t)))))) :=
+  _
+
+theorem GreenV5.Arithmetic.tendsto_exp_two_sub_quad_atTop :
+  forall {c a : Real},
+  LT.lt (OfNat.ofNat 0) c → Filter.Tendsto
+    (fun (t : Real) =>
+    HSub.hSub
+      (HSub.hSub (HMul.hMul c (Real.exp (HMul.hMul (OfNat.ofNat 2) t)))
+        (HMul.hMul (OfNat.ofNat 10) (HPow.hPow t (OfNat.ofNat 2)))) (HMul.hMul a t)) Filter.atTop Filter.atTop :=
+  _
+
+theorem GreenV5.Arithmetic.ratio_dichotomy_lt_two_pi :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → LT.lt d (HMul.hMul (OfNat.ofNat 2) Real.pi) → Filter.Tendsto
+    (fun (t : Real) => HDiv.hDiv (GreenV5.DoubleExp.profile b d t) (GreenV5.Arithmetic.thetaR t)) Filter.atTop
+    Filter.atTop :=
+  _
+
+theorem GreenV5.Arithmetic.ratio_dichotomy_ge_two_pi :
+  forall {b d : Real},
+  LE.le (HMul.hMul (OfNat.ofNat 2) Real.pi) d → Filter.Tendsto
+    (fun (t : Real) => HDiv.hDiv (GreenV5.DoubleExp.profile b d t) (GreenV5.Arithmetic.thetaR t)) Filter.atTop
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem GreenV5.Arithmetic.no_countermodel_comparable_to_thetaR :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → Not
+    (Exists
+      (fun (C₁ : Real) =>
+      Exists
+        (fun (C₂ : Real) =>
+        And (LT.lt (OfNat.ofNat 0) C₁)
+          (And (LT.lt (OfNat.ofNat 0) C₂)
+            (forall (t : Real),
+            LE.le (OfNat.ofNat 0) t → And
+              (LE.le C₁ (HDiv.hDiv (GreenV5.DoubleExp.profile b d t) (GreenV5.Arithmetic.thetaR t)))
+              (LE.le (HDiv.hDiv (GreenV5.DoubleExp.profile b d t) (GreenV5.Arithmetic.thetaR t)) C₂)))))) :=
+  _
+
+theorem GreenV5.Arithmetic.vaughan_dirichlet_identity (a : ArithmeticFunction Int) :
+  Eq ArithmeticFunction.moebius
+    (HAdd.hAdd
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 2) a)
+        (HMul.hMul (HMul.hMul a a) (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta)))
+      (HMul.hMul (HMul.hMul (HSub.hSub ArithmeticFunction.moebius a) (HSub.hSub ArithmeticFunction.moebius a))
+        (ArithmeticFunction.natToArithmeticFunction ArithmeticFunction.zeta))) :=
+  _
+
+theorem GreenV5.Schur.hasDerivAt_corrF (x : Real) : HasDerivAt GreenV5.Schur.corrF (GreenV5.Schur.corrF' x) x := _
+
+theorem GreenV5.Schur.hasDerivAt_corrK_interior :
+  forall {β t : Real},
+  LT.lt (OfNat.ofNat 0) β → LT.lt t β → HasDerivAt (GreenV5.Schur.corrK β) (GreenV5.Schur.corrK' β t) t :=
+  _
+
+theorem GreenV5.Schur.schurPoly_quarter_pos (x : Real) (hx : LE.le (OfNat.ofNat 0) x) (hy : LE.le x (OfNat.ofNat 1)) :
+  LT.lt (OfNat.ofNat 0) (GreenV5.Schur.schurPoly x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))) :=
+  _
+
+theorem GreenV5.Schur.schurPoly_pos :
+  forall {x u : Real},
+  LE.le (OfNat.ofNat 0) x → LE.le x (OfNat.ofNat 1) → LE.le (OfNat.ofNat 0) u → LE.le u
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) →
+  LT.lt (OfNat.ofNat 0) (GreenV5.Schur.schurPoly x u) :=
+  _
+
+theorem GreenV5.Schur.G_beta_pos_all :
+  forall {b d β t : Real},
+  LE.le (OfNat.ofNat 0) d → LE.le d (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → LT.lt (OfNat.ofNat 0) β → LE.le
+      β (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  LT.lt (OfNat.ofNat 0) t → LT.lt (OfNat.ofNat 0) (GreenV5.Schur.G_beta b d β t) :=
+  _
+
+theorem GreenV5.Schur.H_plus_and_H_minus_posDef :
+  forall {b d β t : Real},
+  LE.le (OfNat.ofNat 0) d → LE.le d (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → LT.lt (OfNat.ofNat 0) β → LE.le
+      β (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  LT.lt (OfNat.ofNat 0) t → (let q : Real :=
+    Real.exp
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (GreenV5.DoubleExp.Phi b d t))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) β) t));
+  let P : Real := GreenV5.DoubleExp.P_fn b d t;
+  let T : Real := GreenV5.DoubleExp.T_fn b d t;
+  let k : Real := GreenV5.Schur.corrK β t;
+  let k' : Real := GreenV5.Schur.corrK' β t;
+  And
+    (forall (v₁ v₂ : Complex),
+    Or (Ne v₁ (OfNat.ofNat 0)) (Ne v₂ (OfNat.ofNat 0)) → LT.lt (OfNat.ofNat 0)
+      (GreenV5.Orientation.hermForm (HMul.hMul q (HMul.hMul (OfNat.ofNat 2) β)) (HMul.hMul q (HDiv.hDiv T P))
+        (OfNat.ofNat 0) v₁ v₂))
+    (forall (v₁ v₂ : Complex),
+    Or (Ne v₁ (OfNat.ofNat 0)) (Ne v₂ (OfNat.ofNat 0)) → LT.lt (OfNat.ofNat 0)
+      (GreenV5.Orientation.hermForm (HMul.hMul q (HMul.hMul (OfNat.ofNat 2) β))
+        (HMul.hMul q
+          (HDiv.hDiv
+            (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) k) (HSub.hSub T (HMul.hMul (OfNat.ofNat 4) β))) k') P))
+        (HMul.hMul Complex.I (Complex.ofReal (HMul.hMul q k))) v₁ v₂))) :=
+  _
+
+theorem GreenV5.DoubleExp.cParam_pos (b : Real) : LT.lt (OfNat.ofNat 0) (GreenV5.DoubleExp.cParam b) := _
+
+theorem GreenV5.DoubleExp.cParam_lt_one (b : Real) : LT.lt (GreenV5.DoubleExp.cParam b) (OfNat.ofNat 1) := _
+
+theorem GreenV5.DoubleExp.denom_pos (b t : Real) :
+  LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (GreenV5.DoubleExp.cParam b) (Real.cosh t))) :=
+  _
+
+theorem GreenV5.DoubleExp.profile_even (b d t : Real) :
+  Eq (GreenV5.DoubleExp.profile b d (Neg.neg t)) (GreenV5.DoubleExp.profile b d t) :=
+  _
+
+theorem GreenV5.DoubleExp.profile_pos (b d t : Real) : LT.lt (OfNat.ofNat 0) (GreenV5.DoubleExp.profile b d t) := _
+
+theorem GreenV5.DoubleExp.profile_smooth (b d : Real) : ContDiff Real Top.top (GreenV5.DoubleExp.profile b d) := _
+
+theorem GreenV5.DoubleExp.profile_eq_exp_neg_Phi (b d t : Real) :
+  Eq (GreenV5.DoubleExp.profile b d t) (Real.exp (Neg.neg (GreenV5.DoubleExp.Phi b d t))) :=
+  _
+
+theorem GreenV5.DoubleExp.cosh_eq_abs_bounds (t : Real) :
+  And (LE.le (HDiv.hDiv (Real.exp (abs t)) (OfNat.ofNat 2)) (Real.cosh t)) (LE.le (Real.cosh t) (Real.exp (abs t))) :=
+  _
+
+theorem GreenV5.DoubleExp.cosh_two_bounds (t : Real) :
+  And
+    (LE.le (HDiv.hDiv (Real.exp (HMul.hMul (OfNat.ofNat 2) (abs t))) (OfNat.ofNat 2))
+      (Real.cosh (HMul.hMul (OfNat.ofNat 2) t)))
+    (LE.le (Real.cosh (HMul.hMul (OfNat.ofNat 2) t))
+      (HDiv.hDiv (HAdd.hAdd (Real.exp (HMul.hMul (OfNat.ofNat 2) (abs t))) (OfNat.ofNat 1)) (OfNat.ofNat 2))) :=
+  _
+
+theorem GreenV5.DoubleExp.double_exp_upper :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → (forall (t : Real),
+  LE.le (GreenV5.DoubleExp.profile b d t)
+    (HMul.hMul (OfNat.ofNat 2)
+      (Real.exp
+        (HAdd.hAdd
+          (HSub.hSub (HMul.hMul (Neg.neg (HDiv.hDiv d (OfNat.ofNat 2))) (Real.exp (HMul.hMul (OfNat.ofNat 2) (abs t))))
+            (HMul.hMul (OfNat.ofNat 10) (HPow.hPow t (OfNat.ofNat 2)))) (abs t))))) :=
+  _
+
+theorem GreenV5.DoubleExp.double_exp_lower :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → (forall (t : Real),
+  LE.le
+    (Real.exp
+      (HSub.hSub
+        (HSub.hSub (HMul.hMul (Neg.neg (HDiv.hDiv d (OfNat.ofNat 2))) (Real.exp (HMul.hMul (OfNat.ofNat 2) (abs t))))
+          (HDiv.hDiv d (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 10) (HPow.hPow t (OfNat.ofNat 2)))))
+    (GreenV5.DoubleExp.profile b d t)) :=
+  _
+
+theorem GreenV5.DoubleExp.log_profile_double_exp_asymp :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → (forall (t : Real),
+  And
+    (LE.le
+      (HSub.hSub
+        (HSub.hSub (HMul.hMul (Neg.neg (HDiv.hDiv d (OfNat.ofNat 2))) (Real.exp (HMul.hMul (OfNat.ofNat 2) (abs t))))
+          (HDiv.hDiv d (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 10) (HPow.hPow t (OfNat.ofNat 2))))
+      (Real.log (GreenV5.DoubleExp.profile b d t)))
+    (LE.le (Real.log (GreenV5.DoubleExp.profile b d t))
+      (HAdd.hAdd
+        (HSub.hSub
+          (HSub.hSub (Real.log (OfNat.ofNat 2))
+            (HMul.hMul (HDiv.hDiv d (OfNat.ofNat 2)) (Real.exp (HMul.hMul (OfNat.ofNat 2) (abs t)))))
+          (HMul.hMul (OfNat.ofNat 10) (HPow.hPow t (OfNat.ofNat 2)))) (abs t)))) :=
+  _
+
+theorem GreenV5.DoubleExp.hasDerivAt_logTerm (b t : Real) :
+  HasDerivAt (GreenV5.DoubleExp.logTerm b) (GreenV5.DoubleExp.logTerm1 b t) t :=
+  _
+
+theorem GreenV5.DoubleExp.hasDerivAt_logTerm1 (b t : Real) :
+  HasDerivAt (GreenV5.DoubleExp.logTerm1 b) (GreenV5.DoubleExp.logTerm2 b t) t :=
+  _
+
+theorem GreenV5.DoubleExp.hasDerivAt_logTerm2 (b t : Real) :
+  HasDerivAt (GreenV5.DoubleExp.logTerm2 b) (GreenV5.DoubleExp.logTerm3 b t) t :=
+  _
+
+theorem GreenV5.DoubleExp.hasDerivAt_logTerm3 (b t : Real) :
+  HasDerivAt (GreenV5.DoubleExp.logTerm3 b) (GreenV5.DoubleExp.logTerm4 b t) t :=
+  _
+
+theorem GreenV5.DoubleExp.logTerm2_bounds (b t : Real) :
+  And (LE.le (OfNat.ofNat 0) (GreenV5.DoubleExp.logTerm2 b t))
+    (LE.le (GreenV5.DoubleExp.logTerm2 b t) (OfNat.ofNat 1)) :=
+  _
+
+theorem GreenV5.DoubleExp.logTerm4_abs_le_four (b t : Real) :
+  LE.le (abs (GreenV5.DoubleExp.logTerm4 b t)) (OfNat.ofNat 4) :=
+  _
+
+theorem GreenV5.DoubleExp.logTerm3_abs_le_four_mul (b t : Real) :
+  LE.le (abs (GreenV5.DoubleExp.logTerm3 b t)) (HMul.hMul (OfNat.ofNat 4) (abs t)) :=
+  _
+
+theorem GreenV5.DoubleExp.logTerm1_bounds (b t : Real) (ht : LE.le (OfNat.ofNat 0) t) :
+  And (LE.le (OfNat.ofNat 0) (GreenV5.DoubleExp.logTerm1 b t)) (LE.le (GreenV5.DoubleExp.logTerm1 b t) t) :=
+  _
+
+theorem GreenV5.DoubleExp.hasDerivAt_Phi (b d t : Real) :
+  HasDerivAt (GreenV5.DoubleExp.Phi b d)
+    (HSub.hSub
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 20) t)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) (Real.sinh (HMul.hMul (OfNat.ofNat 2) t))))
+      (GreenV5.DoubleExp.logTerm1 b t)) t :=
+  _
+
+theorem GreenV5.DoubleExp.deriv_Phi_eq (b d t : Real) :
+  Eq (deriv (GreenV5.DoubleExp.Phi b d) t)
+    (HSub.hSub
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 20) t)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) (Real.sinh (HMul.hMul (OfNat.ofNat 2) t))))
+      (GreenV5.DoubleExp.logTerm1 b t)) :=
+  _
+
+theorem GreenV5.DoubleExp.hasDerivAt_deriv_Phi (b d t : Real) :
+  HasDerivAt (deriv (GreenV5.DoubleExp.Phi b d))
+    (HSub.hSub
+      (HAdd.hAdd (OfNat.ofNat 20) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) d) (Real.cosh (HMul.hMul (OfNat.ofNat 2) t))))
+      (GreenV5.DoubleExp.logTerm2 b t)) t :=
+  _
+
+theorem GreenV5.DoubleExp.P_fn_eq (b d t : Real) :
+  Eq (GreenV5.DoubleExp.P_fn b d t)
+    (HSub.hSub
+      (HAdd.hAdd (OfNat.ofNat 20) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) d) (Real.cosh (HMul.hMul (OfNat.ofNat 2) t))))
+      (GreenV5.DoubleExp.logTerm2 b t)) :=
+  _
+
+theorem GreenV5.DoubleExp.hasDerivAt_P_fn (b d t : Real) :
+  HasDerivAt (GreenV5.DoubleExp.P_fn b d)
+    (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 8) d) (Real.sinh (HMul.hMul (OfNat.ofNat 2) t)))
+      (GreenV5.DoubleExp.logTerm3 b t)) t :=
+  _
+
+theorem GreenV5.DoubleExp.deriv_P_fn_eq (b d t : Real) :
+  Eq (deriv (GreenV5.DoubleExp.P_fn b d) t)
+    (HSub.hSub (HMul.hMul (HMul.hMul (OfNat.ofNat 8) d) (Real.sinh (HMul.hMul (OfNat.ofNat 2) t)))
+      (GreenV5.DoubleExp.logTerm3 b t)) :=
+  _
+
+theorem GreenV5.DoubleExp.Phi_deriv_ge :
+  forall {b d t : Real},
+  LE.le (OfNat.ofNat 0) t → LE.le
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 19) t)
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) (Real.sinh (HMul.hMul (OfNat.ofNat 2) t))))
+    (deriv (GreenV5.DoubleExp.Phi b d) t) :=
+  _
+
+theorem GreenV5.DoubleExp.P_fn_ge :
+  forall {b d : Real} (t : Real),
+  LE.le (HAdd.hAdd (OfNat.ofNat 19) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) d) (Real.cosh (HMul.hMul (OfNat.ofNat 2) t))))
+    (GreenV5.DoubleExp.P_fn b d t) :=
+  _
+
+theorem GreenV5.DoubleExp.P_fn_ge_19 :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → (forall (t : Real),
+  LE.le (OfNat.ofNat 19) (GreenV5.DoubleExp.P_fn b d t)) :=
+  _
+
+theorem GreenV5.DoubleExp.Phi_strictConvexOn :
+  forall {b d : Real}, LE.le (OfNat.ofNat 0) d → StrictConvexOn Real Set.univ (GreenV5.DoubleExp.Phi b d) :=
+  _
+
+theorem GreenV5.DoubleExp.cosh_one_lt_two : LT.lt (Real.cosh (OfNat.ofNat 1)) (OfNat.ofNat 2) := _
+
+theorem GreenV5.DoubleExp.P_fn_lt_22 :
+  forall {b d t : Real},
+  LE.le d (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → LE.le (OfNat.ofNat 0) t → LE.le t
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  LT.lt (GreenV5.DoubleExp.P_fn b d t) (OfNat.ofNat 22) :=
+  _
+
+theorem GreenV5.DoubleExp.sinh_le_mul_cosh :
+  forall {u : Real}, LE.le (OfNat.ofNat 0) u → LE.le (Real.sinh u) (HMul.hMul u (Real.cosh u)) :=
+  _
+
+theorem GreenV5.DoubleExp.T_fn_gt_27 :
+  forall {b d t : Real},
+  LE.le (OfNat.ofNat 0) d → LT.lt (OfNat.ofNat 0) t → LT.lt (HMul.hMul (OfNat.ofNat 27) t)
+    (GreenV5.DoubleExp.T_fn b d t) :=
+  _
+
+theorem GreenV5.DoubleExp.profile_pow_exp_integrable :
+  forall {b d B : Real},
+  LE.le (OfNat.ofNat 0) d → (forall (k : Nat),
+  MeasureTheory.Integrable
+    (fun (t : Real) =>
+    HMul.hMul (HMul.hMul (HPow.hPow (abs t) k) (GreenV5.DoubleExp.profile b d t)) (Real.exp (HMul.hMul B (abs t))))
+    MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem GreenV5.Perturbation.integral_gauss_abs_le :
+  forall {a : Real},
+  LE.le (OfNat.ofNat 0) a → LE.le
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (t : Real) =>
+      Real.exp (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 10)) (HPow.hPow t (OfNat.ofNat 2))) (HMul.hMul a (abs t)))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HDiv.hDiv Real.pi (OfNat.ofNat 10))))
+      (Real.exp (HDiv.hDiv (HPow.hPow a (OfNat.ofNat 2)) (OfNat.ofNat 40)))) :=
+  _
+
+theorem GreenV5.Perturbation.KB_integrable (b B : Real) :
+  MeasureTheory.Integrable
+    (fun (t : Real) =>
+    HMul.hMul (HMul.hMul (GreenV5.DoubleExp.profile b (OfNat.ofNat 0) t) (Real.cosh (HMul.hMul (OfNat.ofNat 2) t)))
+      (Real.exp (HMul.hMul B (abs t)))) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem GreenV5.Perturbation.KB_le :
+  forall {b B : Real},
+  LE.le (OfNat.ofNat 0) B → LE.le (GreenV5.Perturbation.KB b B)
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (Real.sqrt (HDiv.hDiv Real.pi (OfNat.ofNat 10))))
+      (Real.exp (HDiv.hDiv (HPow.hPow (HAdd.hAdd B (OfNat.ofNat 3)) (OfNat.ofNat 2)) (OfNat.ofNat 40)))) :=
+  _
+
+theorem GreenV5.Perturbation.KB_half_lt_four (b : Real) :
+  LT.lt (GreenV5.Perturbation.KB b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (OfNat.ofNat 4) :=
+  _
+
+theorem GreenV5.Perturbation.profile_fourier_integrable :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → (forall (α : Complex),
+  MeasureTheory.Integrable
+    (fun (t : Real) =>
+    HMul.hMul (Complex.ofReal (GreenV5.DoubleExp.profile b d t))
+      (Complex.exp (HMul.hMul (HMul.hMul Complex.I α) (Complex.ofReal t)))) MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem GreenV5.Perturbation.fourierProfile_perturbation_bound :
+  forall {b d B : Real},
+  LE.le (OfNat.ofNat 0) d → (forall {α : Complex},
+  LE.le (abs (Complex.im α)) B → LE.le
+    (Norm.norm
+      (HSub.hSub (GreenV5.GaussianCosh.fourierProfile b d α)
+        (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0) α))) (HMul.hMul d (GreenV5.Perturbation.KB b B))) :=
+  _
+
+theorem GreenV5.Perturbation.fourierProfile_tendstoUniformlyOn (b B : Real) :
+  TendstoUniformlyOn (fun (d : Real) => GreenV5.GaussianCosh.fourierProfile b d)
+    (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0)) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (Set.ofPred (fun (α : Complex) => LE.le (abs (Complex.im α)) B)) :=
+  _
+
+theorem GreenV5.Perturbation.hasDerivAt_fourierProfile :
+  forall {b d : Real},
+  LE.le (OfNat.ofNat 0) d → (forall (α₀ : Complex),
+  HasDerivAt (GreenV5.GaussianCosh.fourierProfile b d)
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (t : Real) =>
+      HMul.hMul (HMul.hMul (Complex.ofReal (GreenV5.DoubleExp.profile b d t)) (HMul.hMul Complex.I (Complex.ofReal t)))
+        (Complex.exp (HMul.hMul (HMul.hMul Complex.I α₀) (Complex.ofReal t))))) α₀) :=
+  _
+
+theorem GreenV5.Perturbation.fourierProfile_differentiable :
+  forall {b d : Real}, LE.le (OfNat.ofNat 0) d → Differentiable Complex (GreenV5.GaussianCosh.fourierProfile b d) :=
+  _
+
+theorem GreenV5.Perturbation.logDeriv_mul_eq :
+  forall {f g : Complex → Complex} {z : Complex},
+  DifferentiableAt Complex f z → DifferentiableAt Complex g z → Ne (f z) (OfNat.ofNat 0) → Ne (g z)
+      (OfNat.ofNat 0) →
+  Eq (logDeriv (fun (w : Complex) => HMul.hMul (f w) (g w)) z) (HAdd.hAdd (logDeriv f z) (logDeriv g z)) :=
+  _
+
+theorem GreenV5.Perturbation.circleIntegral_logDeriv_eq_zero :
+  forall {u : Complex → Complex} {a : Complex} {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Differentiable Complex u → (forall (z : Complex),
+    Membership.mem (Metric.closedBall a r) z → Ne (u z) (OfNat.ofNat 0)) →
+  Eq (circleIntegral (fun (z : Complex) => logDeriv u z) a r) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV5.Perturbation.circleIntegral_logDeriv_eq_of_rouche :
+  forall {f g : Complex → Complex} {a : Complex} {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Differentiable Complex f → Differentiable Complex g → (forall (z : Complex),
+    Membership.mem (Metric.sphere a r) z → LT.lt (Norm.norm (HSub.hSub (g z) (f z))) (Norm.norm (f z))) →
+  Eq (circleIntegral (fun (z : Complex) => logDeriv g z) a r)
+    (circleIntegral (fun (z : Complex) => logDeriv f z) a r) :=
+  _
+
+theorem GreenV5.Perturbation.entire_factor_zero :
+  forall {q : Complex → Complex},
+  Differentiable Complex q → (forall {w : Complex},
+  Eq (q w) (OfNat.ofNat 0) → Exists
+    (fun (q₁ : Complex → Complex) =>
+    And (Differentiable Complex q₁) (forall (z : Complex), Eq (q z) (HMul.hMul (HSub.hSub z w) (q₁ z))))) :=
+  _
+
+theorem GreenV5.Perturbation.finite_zeros_closedBall :
+  forall {q : Complex → Complex} {a : Complex} {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Differentiable Complex q → (forall (z : Complex),
+    Membership.mem (Metric.sphere a r) z → Ne (q z) (OfNat.ofNat 0)) →
+  Set.Finite
+    (Set.ofPred (fun (z : Complex) => And (Membership.mem (Metric.closedBall a r) z) (Eq (q z) (OfNat.ofNat 0)))) :=
+  _
+
+theorem GreenV5.Perturbation.circleIntegral_logDeriv_eq_nat_mul :
+  forall {a : Complex} {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (n : Nat) (q : Complex → Complex),
+  Differentiable Complex q → (forall (z : Complex),
+    Membership.mem (Metric.sphere a r) z → Ne (q z) (OfNat.ofNat 0)) →
+  (forall (hfin :
+        Set.Finite
+          (Set.ofPred
+            (fun (z : Complex) => And (Membership.mem (Metric.closedBall a r) z) (Eq (q z) (OfNat.ofNat 0))))),
+    LE.le (Finset.sum (Set.Finite.toFinset _) (fun (z : Complex) => analyticOrderNatAt q z)) n) →
+  Exists
+    (fun (k : Nat) =>
+    And
+      (Eq (circleIntegral (fun (z : Complex) => logDeriv q z) a r)
+        (HMul.hMul (Nat.cast k) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Complex.ofReal Real.pi)) Complex.I)))
+      (forall (hfin :
+          Set.Finite
+            (Set.ofPred
+              (fun (z : Complex) => And (Membership.mem (Metric.closedBall a r) z) (Eq (q z) (OfNat.ofNat 0))))),
+      Eq k (Finset.sum (Set.Finite.toFinset _) (fun (w : Complex) => analyticOrderNatAt q w))))) :=
+  _
+
+theorem GreenV5.Perturbation.rouche_unique_simple_zero :
+  forall {f g : Complex → Complex} {a : Complex} {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Differentiable Complex f → Differentiable Complex g → Eq (f a) (OfNat.ofNat 0) → Ne
+      (deriv f a) (OfNat.ofNat 0) →
+  (forall (z : Complex), Membership.mem (Metric.closedBall a r) z → Ne z a → Ne (f z) (OfNat.ofNat 0)) →
+  (forall (z : Complex),
+    Membership.mem (Metric.sphere a r) z → LT.lt (Norm.norm (HSub.hSub (g z) (f z))) (Norm.norm (f z))) →
+  ExistsUnique
+    (fun (z : Complex) =>
+    And (Membership.mem (Metric.ball a r) z) (And (Eq (g z) (OfNat.ofNat 0)) (Ne (deriv g z) (OfNat.ofNat 0)))) :=
+  _
+
+theorem GreenV5.Perturbation.extended_green_nogo_theorem :
+  forall {b d : Real},
+  LT.lt (OfNat.ofNat 0) b → LT.lt b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt (OfNat.ofNat 0) d → LE.le
+      d
+      (HMul.hMul (HMul.hMul (HPow.hPow (OfNat.ofNat 10) (Neg.neg (OfNat.ofNat 51))) (GreenV5.GaussianCosh.radius b))
+        (HSub.hSub (HMul.hMul (OfNat.ofNat 2) b) (GreenV5.GaussianCosh.radius b))) →
+  (let r : Real := GreenV5.GaussianCosh.radius b;
+  And (forall (t : Real), Eq (GreenV5.DoubleExp.profile b d (Neg.neg t)) (GreenV5.DoubleExp.profile b d t))
+    (And (forall (t : Real), LT.lt (OfNat.ofNat 0) (GreenV5.DoubleExp.profile b d t))
+      (And (ContDiff Real Top.top (GreenV5.DoubleExp.profile b d))
+        (And
+          (forall (t : Real),
+          LE.le (GreenV5.DoubleExp.profile b d t)
+            (HMul.hMul (OfNat.ofNat 2)
+              (Real.exp
+                (HAdd.hAdd
+                  (HSub.hSub
+                    (HMul.hMul (Neg.neg (HDiv.hDiv d (OfNat.ofNat 2))) (Real.exp (HMul.hMul (OfNat.ofNat 2) (abs t))))
+                    (HMul.hMul (OfNat.ofNat 10) (HPow.hPow t (OfNat.ofNat 2)))) (abs t)))))
+          (And (StrictConvexOn Real Set.univ (GreenV5.DoubleExp.Phi b d))
+            (And (forall (t : Real), LE.le (OfNat.ofNat 19) (GreenV5.DoubleExp.P_fn b d t))
+              (And
+                (forall (t : Real),
+                LE.le (OfNat.ofNat 0) t → LE.le t (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt
+                  (GreenV5.DoubleExp.P_fn b d t) (OfNat.ofNat 22))
+                (And
+                  (forall (t : Real),
+                  LT.lt (OfNat.ofNat 0) t → LT.lt (HMul.hMul (OfNat.ofNat 27) t) (GreenV5.DoubleExp.T_fn b d t))
+                  (And
+                    (forall (β t : Real),
+                    LT.lt (OfNat.ofNat 0) β → LE.le β (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt
+                        (OfNat.ofNat 0) t →
+                    LT.lt (OfNat.ofNat 0) (GreenV5.Schur.G_beta b d β t))
+                    (And
+                      (forall {β α_norm : Real},
+                      LT.lt (OfNat.ofNat 0) β → Filter.Tendsto (GreenV5.Orientation.boundaryFluxBound β α_norm)
+                        Filter.atTop (nhds (OfNat.ofNat 0)))
+                      (And
+                        (ExistsUnique
+                          (fun (z : Complex) =>
+                          And (Membership.mem (Metric.ball (GreenV5.GaussianCosh.alpha0 b) r) z)
+                            (And (Eq (GreenV5.GaussianCosh.fourierProfile b d z) (OfNat.ofNat 0))
+                              (Ne (deriv (GreenV5.GaussianCosh.fourierProfile b d) z) (OfNat.ofNat 0)))))
+                        (Exists
+                          (fun (z : Complex) =>
+                          And (LT.lt (OfNat.ofNat 0) (Complex.im z))
+                            (And (LT.lt (Complex.im z) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+                              (Eq (GreenV5.GaussianCosh.fourierProfile b d z) (OfNat.ofNat 0)))))))))))))))) :=
+  _
+
+theorem GreenV5.Perturbation.laguerre_violation_persists_small_delta :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → LT.lt b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → Exists
+    (fun (d0 : Real) =>
+    And (GT.gt d0 (OfNat.ofNat 0))
+      (forall (d : Real),
+      Membership.mem (Set.Ioc (OfNat.ofNat 0) d0) d → (let F : Real → Real :=
+        fun (x : Real) => Complex.re (GreenV5.GaussianCosh.fourierProfile b d (Complex.ofReal x));
+      LT.lt
+        (HSub.hSub (HPow.hPow (deriv F (HMul.hMul (OfNat.ofNat 20) Real.pi)) (OfNat.ofNat 2))
+          (HMul.hMul (F (HMul.hMul (OfNat.ofNat 20) Real.pi)) (deriv (deriv F) (HMul.hMul (OfNat.ofNat 20) Real.pi))))
+        (OfNat.ofNat 0)))) :=
+  _
+
+theorem GreenV5.GaussianCosh.integral_gauss_linear (w : Complex) :
+  Eq
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (t : Real) =>
+      Complex.exp
+        (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 10)) (HPow.hPow (Complex.ofReal t) (OfNat.ofNat 2)))
+          (HMul.hMul w (Complex.ofReal t)))))
+    (HMul.hMul (Complex.ofReal (Real.sqrt (HDiv.hDiv Real.pi (OfNat.ofNat 10))))
+      (Complex.exp (HDiv.hDiv (HPow.hPow w (OfNat.ofNat 2)) (OfNat.ofNat 40)))) :=
+  _
+
+theorem GreenV5.GaussianCosh.fourierProfile_zero_eq (b : Real) (α : Complex) :
+  Eq (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0) α) (GreenV5.GaussianCosh.F0_closed b α) :=
+  _
+
+theorem GreenV5.GaussianCosh.F0_closed_differentiable (b : Real) :
+  Differentiable Complex (GreenV5.GaussianCosh.F0_closed b) :=
+  _
+
+theorem GreenV5.GaussianCosh.fourierProfile_zero_differentiable (b : Real) :
+  Differentiable Complex (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0)) :=
+  _
+
+theorem GreenV5.GaussianCosh.one_add_cos_div_cosh_factor (z : Complex) (y : Real) :
+  Eq (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (Complex.cos z) (Complex.ofReal (Real.cosh y))))
+    (HDiv.hDiv
+      (HMul.hMul
+        (HMul.hMul (OfNat.ofNat 2)
+          (Complex.sin
+            (HDiv.hDiv (HSub.hSub (HSub.hSub z (Complex.ofReal Real.pi)) (HMul.hMul (Complex.ofReal y) Complex.I))
+              (OfNat.ofNat 2))))
+        (Complex.sin
+          (HDiv.hDiv (HAdd.hAdd (HSub.hSub z (Complex.ofReal Real.pi)) (HMul.hMul (Complex.ofReal y) Complex.I))
+            (OfNat.ofNat 2)))) (Complex.ofReal (Real.cosh y))) :=
+  _
+
+theorem GreenV5.GaussianCosh.fourierProfile_zero_eq_zero_iff (b : Real) (α : Complex) :
+  Iff (Eq (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0) α) (OfNat.ofNat 0))
+    (Exists
+      (fun (k : Int) =>
+      Or
+        (Eq α
+          (HAdd.hAdd
+            (Complex.ofReal
+              (HMul.hMul
+                (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Int.cast k)) (OfNat.ofNat 1)) (OfNat.ofNat 20))
+                Real.pi)) (HMul.hMul (Complex.ofReal b) Complex.I)))
+        (Eq α
+          (HSub.hSub
+            (Complex.ofReal
+              (HMul.hMul
+                (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Int.cast k)) (OfNat.ofNat 1)) (OfNat.ofNat 20))
+                Real.pi)) (HMul.hMul (Complex.ofReal b) Complex.I))))) :=
+  _
+
+theorem GreenV5.GaussianCosh.fourierProfile_zero_root (b : Real) :
+  Eq (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0) (GreenV5.GaussianCosh.alpha0 b)) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV5.GaussianCosh.hasDerivAt_F0_closed (b : Real) (α : Complex) :
+  HasDerivAt (GreenV5.GaussianCosh.F0_closed b)
+    (HMul.hMul
+      (HMul.hMul (Complex.ofReal (Real.sqrt (HDiv.hDiv Real.pi (OfNat.ofNat 10))))
+        (Complex.exp (HDiv.hDiv (Neg.neg (HPow.hPow α (OfNat.ofNat 2))) (OfNat.ofNat 40))))
+      (HSub.hSub
+        (HMul.hMul (HDiv.hDiv (Neg.neg α) (OfNat.ofNat 20))
+          (HAdd.hAdd (OfNat.ofNat 1)
+            (HDiv.hDiv (Complex.cos (HDiv.hDiv α (OfNat.ofNat 20)))
+              (Complex.ofReal (Real.cosh (HDiv.hDiv b (OfNat.ofNat 20)))))))
+        (HDiv.hDiv (Complex.sin (HDiv.hDiv α (OfNat.ofNat 20)))
+          (HMul.hMul (OfNat.ofNat 20) (Complex.ofReal (Real.cosh (HDiv.hDiv b (OfNat.ofNat 20)))))))) α :=
+  _
+
+theorem GreenV5.GaussianCosh.fourierProfile_zero_simple :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → Ne
+    (deriv (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0)) (GreenV5.GaussianCosh.alpha0 b)) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV5.GaussianCosh.radius_pos :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → LT.lt b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt (OfNat.ofNat 0)
+    (GreenV5.GaussianCosh.radius b) :=
+  _
+
+theorem GreenV5.GaussianCosh.radius_lt_b :
+  forall {b : Real}, LT.lt (OfNat.ofNat 0) b → LT.lt (GreenV5.GaussianCosh.radius b) b :=
+  _
+
+theorem GreenV5.GaussianCosh.radius_strip :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → LT.lt b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → And
+    (LT.lt (GreenV5.GaussianCosh.radius b) (Complex.im (GreenV5.GaussianCosh.alpha0 b)))
+    (LT.lt (HAdd.hAdd (Complex.im (GreenV5.GaussianCosh.alpha0 b)) (GreenV5.GaussianCosh.radius b))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :=
+  _
+
+theorem GreenV5.GaussianCosh.margin_pos :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → LT.lt b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt (OfNat.ofNat 0)
+    (GreenV5.GaussianCosh.margin b) :=
+  _
+
+theorem GreenV5.GaussianCosh.norm_sin_ge_half :
+  forall {z : Complex},
+  LE.le (Norm.norm z) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LE.le (HDiv.hDiv (Norm.norm z) (OfNat.ofNat 2))
+    (Norm.norm (Complex.sin z)) :=
+  _
+
+theorem GreenV5.GaussianCosh.fourierProfile_zero_sphere_lower :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → LT.lt b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → (forall {α : Complex},
+  Membership.mem (Metric.sphere (GreenV5.GaussianCosh.alpha0 b) (GreenV5.GaussianCosh.radius b)) α → LE.le
+    (GreenV5.GaussianCosh.margin b) (Norm.norm (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0) α))) :=
+  _
+
+theorem GreenV5.GaussianCosh.fourierProfile_zero_real_eq (b x : Real) :
+  Eq (Complex.re (GreenV5.GaussianCosh.fourierProfile b (OfNat.ofNat 0) (Complex.ofReal x)))
+    (GreenV5.GaussianCosh.F0_real b x) :=
+  _
+
+theorem GreenV5.GaussianCosh.laguerre_F0_at_20pi_neg :
+  forall {b : Real},
+  LT.lt (OfNat.ofNat 0) b → LT.lt b (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LT.lt
+    (HSub.hSub (HPow.hPow (deriv (GreenV5.GaussianCosh.F0_real b) (HMul.hMul (OfNat.ofNat 20) Real.pi)) (OfNat.ofNat 2))
+      (HMul.hMul (GreenV5.GaussianCosh.F0_real b (HMul.hMul (OfNat.ofNat 20) Real.pi))
+        (deriv (deriv (GreenV5.GaussianCosh.F0_real b)) (HMul.hMul (OfNat.ofNat 20) Real.pi)))) (OfNat.ofNat 0) :=
+  _
+
+theorem GreenV5.Orientation.reflected_hasDerivAt :
+  forall {M : Real → Real} {M' t : Real},
+  HasDerivAt M M' (Neg.neg t) → HasDerivAt (fun (x : Real) => M (Neg.neg x)) (Neg.neg M') t :=
+  _
+
+theorem GreenV5.Orientation.flux_integral_left :
+  forall {M_minus M_minus' : Real → Real} {R : Real},
+  (forall (t : Real),
+    Membership.mem (Set.uIcc (OfNat.ofNat 0) R) t → HasDerivAt M_minus (M_minus' (Neg.neg t)) (Neg.neg t)) →
+  IntervalIntegrable (fun (t : Real) => Neg.neg (M_minus' (Neg.neg t))) MeasureTheory.MeasureSpace.volume
+      (OfNat.ofNat 0) R →
+  Eq
+    (intervalIntegral (fun (t : Real) => Neg.neg (M_minus' (Neg.neg t))) (OfNat.ofNat 0) R
+      MeasureTheory.MeasureSpace.volume) (HSub.hSub (M_minus (Neg.neg R)) (M_minus (OfNat.ofNat 0))) :=
+  _
+
+theorem GreenV5.Orientation.flux_integral_right :
+  forall {M_plus M_plus' : Real → Real} {R : Real},
+  (forall (t : Real), Membership.mem (Set.uIcc (OfNat.ofNat 0) R) t → HasDerivAt M_plus (M_plus' t) t) →
+  IntervalIntegrable M_plus' MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R → Eq
+    (intervalIntegral (fun (x : Real) => M_plus' x) (OfNat.ofNat 0) R MeasureTheory.MeasureSpace.volume)
+    (HSub.hSub (M_plus R) (M_plus (OfNat.ofNat 0))) :=
+  _
+
+theorem GreenV5.Orientation.flux_limit_balance :
+  forall {M_minus M_minus' M_plus M_plus' : Real → Real} {E_minus E_plus : Real},
+  (forall (R : Real),
+    LE.le (OfNat.ofNat 0) R → (forall (t : Real),
+    Membership.mem (Set.uIcc (OfNat.ofNat 0) R) t → HasDerivAt M_minus (M_minus' (Neg.neg t)) (Neg.neg t))) →
+  (forall (R : Real),
+    LE.le (OfNat.ofNat 0) R → (forall (t : Real),
+    Membership.mem (Set.uIcc (OfNat.ofNat 0) R) t → HasDerivAt M_plus (M_plus' t) t)) →
+  (forall (R : Real),
+    LE.le (OfNat.ofNat 0) R → IntervalIntegrable (fun (t : Real) => Neg.neg (M_minus' (Neg.neg t)))
+      MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R) →
+  (forall (R : Real),
+    LE.le (OfNat.ofNat 0) R → IntervalIntegrable M_plus' MeasureTheory.MeasureSpace.volume (OfNat.ofNat 0) R) →
+  Filter.Tendsto (fun (R : Real) => M_minus (Neg.neg R)) Filter.atTop (nhds (OfNat.ofNat 0)) → Filter.Tendsto
+      (fun (x : Real) => M_plus x) Filter.atTop (nhds (OfNat.ofNat 0)) →
+  Filter.Tendsto
+      (fun (R : Real) =>
+      intervalIntegral (fun (t : Real) => Neg.neg (M_minus' (Neg.neg t))) (OfNat.ofNat 0) R
+        MeasureTheory.MeasureSpace.volume) Filter.atTop (nhds E_minus) →
+  Filter.Tendsto
+      (fun (R : Real) =>
+      intervalIntegral (fun (x : Real) => M_plus' x) (OfNat.ofNat 0) R MeasureTheory.MeasureSpace.volume) Filter.atTop
+      (nhds E_plus) →
+  Eq (M_minus (OfNat.ofNat 0)) (M_plus (OfNat.ofNat 0)) → (forall (t : Real),
+    LE.le (OfNat.ofNat 0) t → LE.le (OfNat.ofNat 0) (M_plus' t)) →
+  And (Eq E_minus (Neg.neg (M_minus (OfNat.ofNat 0))))
+    (And (Eq E_plus (Neg.neg (M_plus (OfNat.ofNat 0))))
+      (And (Eq E_minus E_plus)
+        (And (LE.le (OfNat.ofNat 0) E_plus)
+          (And (Eq (HAdd.hAdd E_minus E_plus) (HMul.hMul (OfNat.ofNat 2) E_plus))
+            (LT.lt (OfNat.ofNat 0) E_plus → Ne (HAdd.hAdd E_minus E_plus) (OfNat.ofNat 0)))))) :=
+  _
+
+theorem GreenV5.Orientation.boundary_flux_tendsto_zero :
+  forall {β α_norm : Real},
+  LT.lt (OfNat.ofNat 0) β → Filter.Tendsto (GreenV5.Orientation.boundaryFluxBound β α_norm) Filter.atTop
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem GreenV5.Orientation.boundary_flux_majorized :
+  forall {β α_norm t θ Φ Φ' P u F : Real},
+  LE.le (OfNat.ofNat 0) β → LE.le β (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) → LE.le (OfNat.ofNat 0)
+      α_norm →
+  LE.le (OfNat.ofNat 0) θ → LE.le (OfNat.ofNat 9) Φ' → LE.le (OfNat.ofNat 19) P → LE.le (abs u)
+      (HDiv.hDiv θ (HSub.hSub Φ' β)) →
+  LE.le (abs F) (HAdd.hAdd θ (HMul.hMul (HAdd.hAdd Φ' α_norm) (abs u))) → LE.le
+      (HMul.hMul (HPow.hPow θ (OfNat.ofNat 2))
+        (Real.exp (HSub.hSub (HMul.hMul (OfNat.ofNat 2) Φ) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) β) t))))
+      (Real.exp (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 2)) β) t)) →
+  LE.le
+    (HMul.hMul (HAdd.hAdd (HPow.hPow u (OfNat.ofNat 2)) (HDiv.hDiv (HPow.hPow F (OfNat.ofNat 2)) P))
+      (Real.exp (HSub.hSub (HMul.hMul (OfNat.ofNat 2) Φ) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) β) t))))
+    (GreenV5.Orientation.boundaryFluxBound β α_norm t) :=
+  _
+
+theorem GreenV5.Orientation.hermForm_posDef_iff_schur :
+  forall {a c : Real} {b : Complex},
+  LT.lt (OfNat.ofNat 0) a → Iff
+    (forall (v₁ v₂ : Complex),
+    Or (Ne v₁ (OfNat.ofNat 0)) (Ne v₂ (OfNat.ofNat 0)) → LT.lt (OfNat.ofNat 0)
+      (GreenV5.Orientation.hermForm a c b v₁ v₂))
+    (LT.lt (OfNat.ofNat 0) (HSub.hSub (HMul.hMul a c) (HPow.hPow (Norm.norm b) (OfNat.ofNat 2)))) :=
+  _
+
+theorem GreenV5.Orientation.right_matrix_posDef :
+  forall {q β T P : Real},
+  LT.lt (OfNat.ofNat 0) q → LT.lt (OfNat.ofNat 0) β → LT.lt (OfNat.ofNat 0) T → LT.lt (OfNat.ofNat 0) P →
+  (forall (v₁ v₂ : Complex),
+  Or (Ne v₁ (OfNat.ofNat 0)) (Ne v₂ (OfNat.ofNat 0)) → LT.lt (OfNat.ofNat 0)
+    (GreenV5.Orientation.hermForm (HMul.hMul q (HMul.hMul (OfNat.ofNat 2) β)) (HMul.hMul q (HDiv.hDiv T P))
+      (OfNat.ofNat 0) v₁ v₂)) :=
+  _
+
+theorem GreenV5.Orientation.left_matrix_posDef :
+  forall {q β T P k k' : Real},
+  LT.lt (OfNat.ofNat 0) q → LT.lt (OfNat.ofNat 0) β → LT.lt (OfNat.ofNat 0) P → LT.lt (OfNat.ofNat 0)
+      (HSub.hSub (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) k) (HSub.hSub T (HMul.hMul (OfNat.ofNat 4) β))) k')
+        (HDiv.hDiv (HMul.hMul P (HPow.hPow k (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 2) β))) →
+  (forall (v₁ v₂ : Complex),
+  Or (Ne v₁ (OfNat.ofNat 0)) (Ne v₂ (OfNat.ofNat 0)) → LT.lt (OfNat.ofNat 0)
+    (GreenV5.Orientation.hermForm (HMul.hMul q (HMul.hMul (OfNat.ofNat 2) β))
+      (HMul.hMul q
+        (HDiv.hDiv (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) k) (HSub.hSub T (HMul.hMul (OfNat.ofNat 4) β))) k')
+          P)) (HMul.hMul Complex.I (Complex.ofReal (HMul.hMul q k))) v₁ v₂)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+
+NANODA_OK 116 stdout-sha256 c9884969f75350a46bf76dc919b397f8001b334d31c12273ec480eec7be06ee4
