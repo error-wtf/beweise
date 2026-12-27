@@ -1,0 +1,176 @@
+theorem SSZ.V30.pointwise (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {c y r a : Real},
+  LE.le (Neg.neg c) y → LE.le (OfNat.ofNat 0) r → LT.lt (OfNat.ofNat 0) a → LE.le
+    (HSub.hSub
+      (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))
+        (HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) y)) r))
+      (HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 2)) y)) (SSZPaper.Korrektur.Analytic.potential p r)))
+    (HAdd.hAdd (HMul.hMul (HMul.hMul (SSZ.V30.L p c) a) (HAdd.hAdd r (HPow.hPow y (OfNat.ofNat 6))))
+      (HMul.hMul (SSZ.V30.K p c a) (HPow.hPow r (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.V30.integrated (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  forall {c a : Real},
+  Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      LE.le (Neg.neg c) (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  LT.lt (OfNat.ofNat 0) a → LE.le
+    (HSub.hSub
+      (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))
+        (SSZPaper.Korrektur.Plateau.J4 p u))
+      (SSZPaper.Korrektur.Analytic.weightedV p (Prod.fst (Subtype.val u)) (Prod.snd (Subtype.val u))))
+    (HAdd.hAdd
+      (HMul.hMul (HMul.hMul (SSZ.V30.L p c) a)
+        (HAdd.hAdd (SSZPaper.Korrektur.Analytic.normSq (Prod.fst (Subtype.val u)))
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x) (OfNat.ofNat 6)))))
+      (HMul.hMul (SSZ.V30.K p c a)
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.rho2 u x)))) :=
+  _
+
+theorem SSZ.V30.budget (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  forall {Q E c : Real},
+  LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → LT.lt (OfNat.ofNat 0) E → Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      LE.le (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x) c)
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  And (LE.le (SSZPaper.Korrektur.Analytic.matterT (Prod.fst (Subtype.val u))) E)
+    (And
+      (LE.le (SSZPaper.Korrektur.Analytic.normSq (Prod.fst (Subtype.val u)))
+        (HMul.hMul (Real.exp (HMul.hMul (OfNat.ofNat 4) c)) (SSZPaper.Korrektur.Plateau.J4 p u)))
+      (LE.le
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x) (OfNat.ofNat 6)))
+        (HMul.hMul SSZ.M1.fieldK
+          (HPow.hPow
+            (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) Real.pi) (SSZPaper.Korrektur.Analytic.Parameters.G p)) E)
+            (OfNat.ofNat 3))))) :=
+  _
+
+theorem SSZ.V30.binding_loss (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  forall {Q E : Real},
+  LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → LE.le
+    (HSub.hSub (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q) E)
+    (HSub.hSub
+      (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))
+        (SSZPaper.Korrektur.Plateau.J4 p u))
+      (SSZPaper.Korrektur.Analytic.weightedV p (Prod.fst (Subtype.val u)) (Prod.snd (Subtype.val u)))) :=
+  _
+
+theorem SSZ.V30.tail_integrable (p : SSZPaper.Korrektur.Analytic.Parameters) (c : Real)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  MeasureTheory.Integrable (SSZ.V30.tailSite p c u) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.V30.tail_loss (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (c : Real) :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le
+    (HSub.hSub
+      (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))
+        (SSZPaper.Korrektur.Plateau.J4 p u))
+      (SSZPaper.Korrektur.Analytic.weightedV p (Prod.fst (Subtype.val u)) (Prod.snd (Subtype.val u))))
+    (HAdd.hAdd
+      (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2)) (SSZ.V30.tailJ p c u))
+      (HAdd.hAdd
+        (HMul.hMul (HMul.hMul (SSZ.V30.L p c) a)
+          (HAdd.hAdd (SSZPaper.Korrektur.Analytic.normSq (Prod.fst (Subtype.val u)))
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+              HPow.hPow (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x) (OfNat.ofNat 6)))))
+        (HMul.hMul (SSZ.V30.K p c a)
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.M1.rho2 u x))))) :=
+  _
+
+theorem SSZ.V30.tail_local_mass (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q E c R : Real},
+  LT.lt (OfNat.ofNat 0) E → LT.lt
+      (HAdd.hAdd E (HMul.hMul (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2)) R))
+      (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q) →
+  LT.lt E (SSZ.M1.asymptoticPlateau p) → Exists
+    (fun (b : Real) =>
+    And (GT.gt b (OfNat.ofNat 0))
+      (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → LE.le (SSZ.V30.tailJ p c u) R → Exists
+        (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+        LE.le b
+          (MeasureTheory.integral
+            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall z (OfNat.ofNat 2)))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x))))) :=
+  _
+
+theorem SSZ.V30.vanishing_forces_tail (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q : Real},
+  LT.lt (OfNat.ofNat 0) Q → (forall (u : Nat → SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Filter.Tendsto (fun (n : Nat) => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (u n)) Filter.atTop
+      (nhds (SSZ.M1.quarticInfimum p Q)) →
+  LT.lt (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p) → (forall (b : Real),
+    GT.gt b (OfNat.ofNat 0) → Filter.Eventually
+      (fun (n : Nat) =>
+      forall (z : SSZPaper.Korrektur.Analytic.Space),
+      LT.lt
+        (MeasureTheory.integral
+          (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall z (OfNat.ofNat 2)))
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val (u n))) x)) b) Filter.atTop) →
+  (forall (c R : Real),
+  LT.lt R
+      (HDiv.hDiv (HSub.hSub (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q) (SSZ.M1.quarticInfimum p Q))
+        (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))) →
+  Filter.Eventually (fun (n : Nat) => LT.lt R (SSZ.V30.tailJ p c (u n))) Filter.atTop)) :=
+  _
+
+theorem SSZ.V30.sublevel_local_mass (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q E c : Real},
+  LT.lt (OfNat.ofNat 0) E → LT.lt E (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q) → LT.lt E
+      (SSZ.M1.asymptoticPlateau p) →
+  Exists
+    (fun (b : Real) =>
+    And (GT.gt b (OfNat.ofNat 0))
+      (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → Filter.Eventually
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          LE.le (Neg.neg c) (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+          (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+      Exists
+        (fun (z : SSZPaper.Korrektur.Analytic.Space) =>
+        LE.le b
+          (MeasureTheory.integral
+            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (SSZ.M1.EuBall z (OfNat.ofNat 2)))
+            (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+            SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x))))) :=
+  _
+
+theorem SSZ.V30.small_tail_mass (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {E : Real},
+  LT.lt E (SSZ.M1.asymptoticPlateau p) → Exists
+    (fun (B : Real) =>
+    And (GT.gt B (OfNat.ofNat 0))
+      (forall (Q c : Real) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → LE.le
+        (MeasureTheory.integral
+          (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+            (Set.ofPred
+              (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+              LT.lt (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x) (Neg.neg c))))
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+          SSZPaper.Korrektur.Analytic.density (Prod.fst (Subtype.val u)) x))
+        (HMul.hMul (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) c)) B))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+
+NANODA_OK 10 stdout-sha256 9438282eeddbbfbfe1e31cc7e3e16e43e5eea1f7bbfa6b44b47bfb67c85147f0

@@ -1,0 +1,80 @@
+SSZ.V30.pointwise (p : SSZPaper.Korrektur.Analytic.Parameters) {c y r a : ℝ} (hy : -c ≤ y) (hr : 0 ≤ r) (ha : 0 < a) :
+  p.m ^ 2 * (Real.exp (-4 * y) * r) - Real.exp (-2 * y) * SSZPaper.Korrektur.Analytic.potential p r ≤
+    SSZ.V30.L p c * a * (r + y ^ 6) + SSZ.V30.K p c a * r ^ 2
+'SSZ.V30.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.integrated (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {c a : ℝ} (hy : ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), -c ≤ (↑u).2.y x) (ha : 0 < a) :
+  p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p u - SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2 ≤
+    SSZ.V30.L p c * a *
+        (SSZPaper.Korrektur.Analytic.normSq (↑u).1 + ∫ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ^ 6) +
+      SSZ.V30.K p c a * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 u x
+'SSZ.V30.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.budget (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {Q E c : ℝ} (he : SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E) (hE : 0 < E)
+  (hy : ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ≤ c) :
+  SSZPaper.Korrektur.Analytic.matterT (↑u).1 ≤ E ∧
+    SSZPaper.Korrektur.Analytic.normSq (↑u).1 ≤ Real.exp (4 * c) * SSZPaper.Korrektur.Plateau.J4 p u ∧
+      ∫ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ^ 6 ≤ SSZ.M1.fieldK * (8 * Real.pi * p.G * E) ^ 3
+'SSZ.V30.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.binding_loss (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {Q E : ℝ} (he : SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E) :
+  p.m * Q - E ≤ p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p u - SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2
+'SSZ.V30.binding_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.tail_integrable (p : SSZPaper.Korrektur.Analytic.Parameters) (c : ℝ)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  MeasureTheory.Integrable (SSZ.V30.tailSite p c u) MeasureTheory.volume
+'SSZ.V30.tail_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.tail_loss (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (c : ℝ)
+  {a : ℝ} (ha : 0 < a) :
+  p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p u - SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2 ≤
+    p.m ^ 2 * SSZ.V30.tailJ p c u +
+      (SSZ.V30.L p c * a *
+          (SSZPaper.Korrektur.Analytic.normSq (↑u).1 + ∫ (x : SSZPaper.Korrektur.Analytic.Space), (↑u).2.y x ^ 6) +
+        SSZ.V30.K p c a * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.M1.rho2 u x)
+'SSZ.V30.tail_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.tail_local_mass (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E c R : ℝ} (hE : 0 < E)
+  (hb : E + p.m ^ 2 * R < p.m * Q) (hs : E < SSZ.M1.asymptoticPlateau p) :
+  ∃ b > 0,
+    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →
+        SSZ.V30.tailJ p c u ≤ R →
+          ∃ z,
+            b ≤
+              ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall z 2,
+                SSZPaper.Korrektur.Analytic.density (↑u).1 x
+'SSZ.V30.tail_local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.vanishing_forces_tail (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (hQ : 0 < Q)
+  (u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hu :
+    Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (u n)) Filter.atTop
+      (nhds (SSZ.M1.quarticInfimum p Q)))
+  (hs : SSZ.M1.quarticInfimum p Q < SSZ.M1.asymptoticPlateau p)
+  (hv :
+    ∀ b > 0,
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (z : SSZPaper.Korrektur.Analytic.Space),
+          ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall z 2,
+              SSZPaper.Korrektur.Analytic.density (↑(u n)).1 x <
+            b)
+  (c R : ℝ) (hr : R < (p.m * Q - SSZ.M1.quarticInfimum p Q) / p.m ^ 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, R < SSZ.V30.tailJ p c (u n)
+'SSZ.V30.vanishing_forces_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.sublevel_local_mass (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E c : ℝ} (hE : 0 < E) (hb : E < p.m * Q)
+  (hs : E < SSZ.M1.asymptoticPlateau p) :
+  ∃ b > 0,
+    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →
+        (∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), -c ≤ (↑u).2.y x) →
+          ∃ z,
+            b ≤
+              ∫ (x : SSZPaper.Korrektur.Analytic.Space) in SSZ.M1.EuBall z 2,
+                SSZPaper.Korrektur.Analytic.density (↑u).1 x
+'SSZ.V30.sublevel_local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V30.small_tail_mass (p : SSZPaper.Korrektur.Analytic.Parameters) {E : ℝ} (hs : E < SSZ.M1.asymptoticPlateau p) :
+  ∃ B > 0,
+    ∀ (Q c : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E →
+        ∫ (x : SSZPaper.Korrektur.Analytic.Space) in {x | (↑u).2.y x < -c},
+            SSZPaper.Korrektur.Analytic.density (↑u).1 x ≤
+          Real.exp (-4 * c) * B
+'SSZ.V30.small_tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

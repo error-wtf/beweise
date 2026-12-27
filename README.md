@@ -1,6 +1,10 @@
 # beweise – Forschung von Carmen Casu und Lino Casu
 
-[PDF-Archiv · 77 Dokumente und 1.507 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
+[PDF-Archiv · 78 Dokumente und 1.509 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
+
+[SSZ V30 · Lokale Masse und gewichtete Konzentration](docs/ssz-v30/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v30.html)
+
+10 Lean-Sätze mit Nanoda-Prüfung. Eine kleine gewichtete Restmasse erzwingt lokale Materiemasse. Das allgemeine Plateauziel bleibt offen.
 
 [SSZ V29 · Potenzprofil und Hardy-Schranke](docs/ssz-v29/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v29.html)
 
