@@ -51,3 +51,7 @@ Die vierfache Summe ihrer Quadrate mit Multiplizitäten 1,2,2,1 ergibt R⁴ Kret
 Setze t=log b. Division der beiden Flussgleichungen führt zu dq/dt=q[1+exp(2t)(3q−2)]/[2−q+exp(2t)(4−3q)]. [60 Läufe](study.txt) variieren Verfahren, Start, Ende und Toleranz. Am äußeren Ende ergibt die Rechnung etwa 2,712474425 für b/q² und 0,368667070 für den Kehrwert. Aus q∼GM/ρ und b∼ℓGM/ρ² folgt die Interpretation als ℓ/(GM) bei entsprechender Fernfeldnormierung. Die Gleichsetzung mit der Plateaukonstante verlangt die Identifikation des Grenzfelds mit dem Minimierer. Bei V33 lag das Original noch nicht vor. [V34](../ssz-v34/README.md) enthält jetzt Skript und Wiederholung. Die neue Rechnung ist keine Wiederholung dieses Shootings und keine Intervallzertifizierung.
 
 Weder die Existenz des angenommenen globalen singulären Minimierers noch die globale Defizitschranke oder die reguläre Materielösung unterhalb des Plateaus sind damit bewiesen. [T09 bleibt offen](../ssz-v31/README.md).
+
+## Übergang zur Massenfamilie
+
+Die Barriere des kritischen Zweigs setzt dessen Randverhalten voraus. [V36](../ssz-v36/README.md) startet stattdessen am räumlichen Unendlichen. Mit w=μ/ρ und p=−dy/dw werden q=wp und b=L exp(y) w²p. Aus der Fortsetzbarkeit für endliches w folgt kein kritischer Grenzwert bei w→∞.

@@ -21,3 +21,7 @@ Die explizite Funktion correction ist für q<2/3 stetig. Sie darf vom tatsächli
 Am Ring folgt aus der linearisierten Nullgeodäte Λ²=−D⁴C″/(2C) in Einheiten c=1. Mit Ω=D²/ρ und q=1/2 gibt das (Λ/Ω)²=F. Lean prüft den algebraischen Quotienten. Die [Studie](orbits.txt) liefert Λ/Ω≈0,530687 und R_ISCO/μ≈5,895111. Die Vergleichswerte im Schwarzschild-Modell sind 1 und 6. Diese Modellzahlen sind keine Messdaten.
 
 Die Normierung spielt in den letzten Stellen eine Rolle. Im Fernfeld ist y≈−q. Deshalb verwendet die Studie L≈exp(log b−2 log q+q) und verschiebt y auf y(∞)=0. Setzt man stattdessen den endlichen V33-Wert b/q² bei log b=−30 ein, ändern sich die Radien relativ um etwa 1,86·10⁻⁷. Für R_ph/μ ergibt sich 2,36788447 statt 2,36788491. Das erklärt die Größenordnung der Abweichung vom Entwurf. Die letzten Ziffern sind nicht intervallzertifiziert.
+
+## Reichweite der Zahlenwerte
+
+Die kritischen Bahnwerte gelten für L=ℓc²/(GM)≈2,712474425. Bei festem ℓ wählt das genau eine Massenskala aus. [V36](../ssz-v36/README.md) untersucht andere L. Ein formaler Vakuumorbit kann innerhalb einer Materiequelle liegen. Existenz und Radius einer passenden Quelle sind gesondert zu zeigen.

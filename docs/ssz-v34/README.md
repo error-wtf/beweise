@@ -19,3 +19,7 @@ Die unabhängige [Integration in log b](../ssz-v35/orbits.py) läuft in Gegenric
 Nur wenn M_grav c²=e(Q) und E⋆=sup e(Q) gelten, folgt M_grav≤E⋆/c². Unter zusätzlicher Identifikation des Grenzfelds mit dem Plateau wäre M⋆=(c²ℓ/G)/L⋆. Eine erreichte Maximalmasse, der Wert von ℓ und eine empirische Übereinstimmung folgen daraus nicht. T09 bleibt offen.
 
 [Weiter zur ISCO und zur Instabilitätsrate](../ssz-v35/README.md)
+
+## Reichweite der Zahlenwerte
+
+Die kritischen Bahnwerte gelten für L=ℓc²/(GM)≈2,712474425. Bei festem ℓ wählt das genau eine Massenskala aus. [V36](../ssz-v36/README.md) untersucht andere L. Ein formaler Vakuumorbit kann innerhalb einer Materiequelle liegen. Existenz und Radius einer passenden Quelle sind gesondert zu zeigen.
