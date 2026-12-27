@@ -125,7 +125,7 @@ Formalisiert die Gruppen-, Charakter-, L-Reihen-, Mertens-Brücken-, bilineare `
 
 Formalisiert die beiden elementaren Vergleichsbausteine zwischen unserem Mellin-Ansatz und der Alpöge–Rubinstein-Reduktion (nur `[propext, Classical.choice, Quot.sound]`):
 
-- `mellin_weight_integral`: $\int_{n}^{\infty} (\frac{1}{n} - \frac{1}{y}) y^{-s}\,dy = \frac{n^{-s}}{s(s-1)}$ für $n \ge 1,\ 1 < \operatorname{Re}(s)$, und `mellin_const_integral`: $\int_{1}^{\infty} c_0 y^{-s}\,dy = \frac{c_0}{s-1}$.
+- `mellin_weight_integral`: $\int_{n}^{\infty} (\frac{1}{n} - \frac{1}{y}) y^{-s}\,dy = \frac{n^{-s}}{s(s-1)}$ für $n \ge 1,\ 1 < \mathrm{Re}(s)$, und `mellin_const_integral`: $\int_{1}^{\infty} c_0 y^{-s}\,dy = \frac{c_0}{s-1}$.
 - `offAxisEnergy_on_axis`: für $F_{\delta,\gamma}(u) = 4\cosh(\delta u)\cos(\gamma u)$ gilt auf der kritischen Geraden ($\delta = 0, \gamma > 0$) exakt $E_{0,\gamma}(U) = 8U + \frac{4\sin(2\gamma U)}{\gamma}$ und $|E_{0,\gamma}(U) - 8U| \le \frac{4}{\gamma}$.
 - `four_cosh_sq_ge_exp` & `offAxisEnergy_off_axis_lower`: für $U \ge 0$ gilt punktweise $4\cosh^2(\delta u) \ge e^{2\delta u}$ und $E_{\delta,\gamma}(U) \ge 2\int_0^U e^{2\delta u}(1+\cos(2\gamma u))\,du$.
 
@@ -143,13 +143,13 @@ Formalisiert die exakte Fourier-Darstellung der bilinearen Möbius-Summe `B(X)` 
 - `F1_eq_fourier_M_div`: exakte Fourier-Darstellung der mit $\mathbf{1}_{\gcd(a,b)\mid P}$ gesiebten Rechtecksumme $F_1(Y; A, B)$ über $\sum_{d} \mu(d) M_{A,d}(t) M_{B,d}(t)$.
 - `M_sq_ne_normSq_counterexample`: Gegenbeispiel $M_2(t)^2 \neq \|M_2(t)\|^2$ bei $t = \frac{\pi}{2\log 2}$ — belegt formal, dass die Phase in $M_H(t)^2$ bei einer Schrankenabschätzung nicht durch $|M_H(t)|^2$ ersetzt werden darf.
 
-**Explizite Abgrenzung:** Bewiesen sind die exakten Fourier- und Primorial-Siebidentitäten sowie die Phasen-Nichtersetzbarkeit. Die einseitige globale Integralabschätzung $\operatorname{Re}\int \widehat{k}(t) e^{-it\log X} M_H(t)^2\,dt \le C_\varepsilon X^\varepsilon$ und damit ein unbedingter RH-Abschluss bleiben offen.
+**Explizite Abgrenzung:** Bewiesen sind die exakten Fourier- und Primorial-Siebidentitäten sowie die Phasen-Nichtersetzbarkeit. Die einseitige globale Integralabschätzung $\mathrm{Re}\int \widehat{k}(t) e^{-it\log X} M_H(t)^2\,dt \le C_\varepsilon X^\varepsilon$ und damit ein unbedingter RH-Abschluss bleiben offen.
 
 ## Gerichtete Korrelation, Torus-Haar-Mittel & Off-Axis-Detektor ([DirectedCorrelationAndTorus.lean](DirectedCorrelationAndTorus.lean), 14.12.2026, 16 `#print axioms`-Theoreme, 63 Replay-Theoreme, kernel- und Nanoda-geprüft)
 
 Formalisiert die Phase-II-Synthese (nur `[propext, Classical.choice, Quot.sound]`):
 
-- **Richtungsumkehr & Polarisation:** `M_poly_neg_eq_star` ($\overline{M_H(t)} = M_H(-t)$), `M_poly_mul_neg_eq_normSq` / `M_poly_mul_neg_eq_quotient_sum` ($M_H(t)M_H(-t) = \|M_H(t)\|^2$ mit Quotientenfrequenzen $a/b$) vs. `M_poly_sq_eq_product_sum` (Produktfrequenzen $ab$), `normSq_sub_re_sq` ($\|M_H(t)\|^2 - \operatorname{Re}(M_H(t)^2) = 2(\operatorname{Im} M_H(t))^2$) sowie `M_poly_sq_even_part` / `M_poly_sq_odd_part`.
+- **Richtungsumkehr & Polarisation:** `M_poly_neg_eq_star` ($\overline{M_H(t)} = M_H(-t)$), `M_poly_mul_neg_eq_normSq` / `M_poly_mul_neg_eq_quotient_sum` ($M_H(t)M_H(-t) = \|M_H(t)\|^2$ mit Quotientenfrequenzen $a/b$) vs. `M_poly_sq_eq_product_sum` (Produktfrequenzen $ab$), `normSq_sub_re_sq` ($\|M_H(t)\|^2 - \mathrm{Re}(M_H(t)^2) = 2(\mathrm{Im} M_H(t))^2$) sowie `M_poly_sq_even_part` / `M_poly_sq_odd_part`.
 - **Abgeschnittene Koeffizienten $c_H(n)$:** `cH_eq_mumu_of_le` ($c_H(n) = (\mu*\mu)(n)$ für $1 \le n \le H$), `cH_eq_zero_of_prime_cube_dvd` ($p^3 \mid n \implies c_H(n) = 0$ für alle $H$) und `M_poly_sq_eq_sum_cH`.
 - **Torus-Haar-Mittel:** `circle_phase_integral` ($\frac{1}{2\pi}\int_0^{2\pi} e^{ik\theta}\,d\theta = \mathbf{1}_{k=0}$), `torusAvg_sq_eq_one` ($\int_{\mathbb{T}^d} P_H(\theta)^2\,d\theta = 1$) und `torusAvg_normSq_eq` ($\int_{\mathbb{T}^d} |P_H(\theta)|^2\,d\theta = \sum_{n=1}^H \frac{\mu(n)^2}{n}$).
 - **Komplexe Volterra-Zerlegung & exponentieller Off-Axis-Detektor:** `cos_complex_split`, `volterra_off_axis_re_im`, `offAxisEnergy_off_axis_closed` und `offAxisEnergy_exp_lower`.
@@ -183,7 +183,7 @@ Siehe auch die gebündelten Phase-II-Dokumente unter [`../phase2/RH_MASTER_PROOF
 ## Vaughan-Produktkern: Nullmoment & Mellin-Zeta-Faktorisierung ([VaughanKernelMellin.lean](VaughanKernelMellin.lean), 14.12.2026, 5 `#print axioms`-Theoreme, 13 Replay-Theoreme, kernel- und Nanoda-geprüft)
 
 - `vaughanW_zero_moment`: für $W(y) = y^2\varphi''(y)$ und $\varphi \in C^2$ mit $\varphi(a)=\varphi(b)=\varphi'(a)=\varphi'(b)=0$ ($0 < a \le b$) verschwindet das Nullmoment $\int_a^b W(y)y^{-1}\,dy = 0$ (Aufhebung des Pols von $\zeta(1+s)$ bei $s = 0$).
-- `mellin_scaled_term` & `mellin_vaughanK_eq_zeta_mul_mellin_W`: für $K(y) = \sum_{m \ge 1} W(my)/m$ gilt im Konvergenzbereich $\operatorname{Re}(s) > 0$ exakt $\widehat{K}_M(s) = \zeta(1+s)\widehat{W}_M(s)$.
+- `mellin_scaled_term` & `mellin_vaughanK_eq_zeta_mul_mellin_W`: für $K(y) = \sum_{m \ge 1} W(my)/m$ gilt im Konvergenzbereich $\mathrm{Re}(s) > 0$ exakt $\widehat{K}_M(s) = \zeta(1+s)\widehat{W}_M(s)$.
 - `fourier_k_log_eq_mellin` & `vaughan_bilinear_B_eq_zeta_fourier`: logarithmische Fourier–Mellin-Korrespondenz $\int_{\mathbb{R}} e^{-v/2} K(e^v)e^{-itv}\,dv = \widehat{K}_M(-1/2-it)$ und Einsetzen von $\widehat{k}(t) = \zeta(1/2-it)\widehat{W}_M(-1/2-it)$ in die Torus–Möbius–Mellin-Brücke.
 
-**Abgrenzung:** Auch mit diesen exakten Brücken bleibt die universelle arithmetische Abschätzung (`UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER` bzw. $R(X) \le C_\varepsilon X^{-1/2+\varepsilon}$) sowie die analytische Fortsetzung von $\widehat{K}_M(s)$ auf $\operatorname{Re}(s) = -1/2$ offen.
+**Abgrenzung:** Auch mit diesen exakten Brücken bleibt die universelle arithmetische Abschätzung (`UNCONDITIONAL_ONE_SIDED_ARITHMETIC_PRODUCER` bzw. $R(X) \le C_\varepsilon X^{-1/2+\varepsilon}$) sowie die analytische Fortsetzung von $\widehat{K}_M(s)$ auf $\mathrm{Re}(s) = -1/2$ offen.
