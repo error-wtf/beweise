@@ -14,7 +14,8 @@ Im Einklang mit [AUTHORS.md](AUTHORS.md) und der unveränderten [Suite-AUTHORS.m
   - Fourier-, Mellin- und Landau-Beweisketten
   - Frobenius-Packungen und arithmetische Höhen (Revision 11, B1–B8)
   - Quantitative Tensorenergien, höhere Momente, Borel–Cantelli-Konzentration und Ausnahme-Phasenkonstruktion (Revision 11, B10)
-- **KI-Assistenzrollen (begründen keinen eigenen Urheberschafts- oder Copyright-Anspruch):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi und Codex (Forschungsassistenz, Ausarbeitung, Strukturierung, Programmierung, Formalisierung, Audit, Replay).
+- **KI-Assistenzrollen (begründen keinen eigenen Urheberschafts- oder Copyright-Anspruch):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex und Mistral Vibe (Forschungsassistenz, Ausarbeitung, Strukturierung, Programmierung, Formalisierung, Audit, Replay).
+  - *Hinweis zur GitHub-Contributors-Box:* Einträge wie `codex` und `mistral-vibe` entstehen ausschließlich durch automatische Auswertung von Commit-Autorenzeilen bzw. `Co-Authored-By:`-Trailern älterer Commits (z. B. `0bf3722`, `2dc7467`, `e033990`, `1de3149`) und begründen weder fremden Repo-Zugriff noch Urheberschaft. Alle hier genannten KI-Systeme — einschließlich Antigravity, ZCode, Hermes/Bingsi und ChatGPT — wurden ausschließlich als Werkzeuge genutzt; historische Commit-Metadaten werden nicht umgeschrieben und es werden keine fiktiven E-Mail-Trailer hinzugefügt.
 - **Dateigenaue Herkunft:** Wo eine Datei eine abweichende oder spezifischere, belegte Herkunft besitzt, hat die dateigenaue Angabe in [register/eigene-lean-dateien.json](register/eigene-lean-dateien.json) und in den historischen Nachträgen von [AUTHORS.md](AUTHORS.md) (10. und 19. Dezember 2026) Vorrang.
 
 ## 2. Externe Referenzen (strikt getrennt)
