@@ -1,4 +1,4 @@
-# Scientific Provenance, Authorship & Governance (Stand 27. Dezember 2026)
+# Scientific Provenance, Authorship & Governance (Stand 28. Dezember 2026)
 
 ## 1. Menschliche Urheberschaft & KI-Assistenzrollen
 
@@ -26,19 +26,20 @@ Im Einklang mit [AUTHORS.md](AUTHORS.md) und der unveränderten [Suite-AUTHORS.m
 | Luke Sernau / Anthropic (`lsernau/grh-lean@72fead1`) | 25.11.2026 | „Copyright 2026 Anthropic, PBC“ | Externe Referenz für Hybridabschluss `55e7c15` |
 | OpenAI (`openai/math`) | 24.11.–25.12.2026 | Öffentliche Preprints / Repo | Vergleichsgegenstand in [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) |
 
-## 3. Provenienz-Galerie (ChatGPT-Gesprächsauszüge)
+## 3. Provenienz-Galerie (sechs ChatGPT-Gesprächsauszüge)
 
-Die ersten drei bereitgestellten, byte-identisch deduplizierten Originalscreenshots sind unter [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) mit vollständigen SHA-256-Prüfsummen und transparentem Schwärzungs-/Datenschutzvermerk veröffentlicht (Dateien unter `docs/rh-green-v11-b10/provenance/screenshots/`).
+Sechs deduplizierte ChatGPT-Gesprächsauszüge (Auszüge 1–3: Urheberschafts- und Methodendiskussion; Auszüge 4–6: rückblickende Chronologie `13.02.2025`–`19.12.2026` inkl. `04.10.2026`, `51` Tage vor `openai/math` am `24.11.2026` und `68` Tage vor `11.12.2026`) sind unter [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) mit vollständigen SHA-256-Prüfsummen und transparentem Schwärzungs-/Datenschutzvermerk veröffentlicht (Dateien unter `docs/rh-green-v11-b10/provenance/screenshots/`). Die erneut übergebenen PNG-Uploads zu Auszügen 4–6 sind zu den bereits abgelegten Repo-Dateien exakt pixel-identisch (`max_diff = 0`, `mean_diff = 0.0`).
 
-- **Beweisgrenze:** Die Screenshots dokumentieren eine interne Urheberschafts- und Methodendiskussion mit ChatGPT. Sie enthalten **keine** eingebetteten Server-Zeitstempel oder Kontokennungen und stellen für sich genommen **weder** einen Nachweis einer Übernahme durch Dritte **noch** einen zeitlichen Prioritätsbeweis vor dem 24.11.2026 dar.
+- **Beweisgrenze:** Die Screenshots enthalten **keine** eingebetteten Server-Zeitstempel oder Kontokennungen und stellen für sich genommen **weder** einen Nachweis einer Übernahme durch Dritte **noch** einen eigenständigen zeitlichen Prioritätsbeweis vor dem 24.11.2026 dar. Auszug 6 vermerkt selbst ausdrücklich: *„Der konkrete Übertragungsweg in OpenAIs Forschung: bislang nicht nachgewiesen“* und weist auf Lücken bei den abgerufenen Oktober-Originalnachrichten hin.
+- **Schutz privater Beweis-PDFs:** Weitere/private Beweis-PDFs und vollständige Gesprächsexporte werden bewusst **nicht** öffentlich hochgeladen.
 
 ## 4. Weiterführende Dokumente
 
-- [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md) — überprüfbare Entwicklungs- und Commit-Chronologie seit 2025
+- [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md) — überprüfbare Entwicklungs- und Commit-Chronologie seit 2025 (getrennt vom Gesprächsrückblick)
 - [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md) — klare Trennung eigener Resultate, externer Sätze, Hybridbeweis und offener Fragen
-- [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) — gleichungs- und zeitstempelbasierter Vergleich mit `openai/math`
+- [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) — korrigierte Chronologie (`13.02.2025`–`28.12.2026`), 4-Punkte-Befund aus Auszug 6 und gleichungsbasierter Vergleich mit `openai/math`
 - [EVIDENCE_SHA256SUMS](EVIDENCE_SHA256SUMS) — SHA-256-Prüfsummen der Provenienz-Nachweise
 - [CITATION.cff](CITATION.cff) — maschinenlesbare Zitierdaten
 - [Live-Portalseite (SSZ Research Portal)](https://error-wtf.github.io/ssz-research-portal/provenance.html) — *Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu*
 
-Der [Gesprächsrückblick, Auszüge 4–6](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md#gesprächsrückblick) führt geometrische Zeta-Arbeiten auf Februar 2025 und den Primzahlphasentorus auf den 04.10.2026 zurück. Die [Chronologie](OPENAI_MATH_COMPARISON.md#vorgeschichte-laut-gesprächsrückblick) trennt diese rückblickenden Angaben von der Lean-Formalisierung im Dezember 2026.
+Der [Gesprächsrückblick, Auszüge 4–6](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md#gesprächsrückblick) führt geometrische Zeta-Arbeiten auf Februar 2025 (inkl. wörtlichem Zitat vom `19.02.2025`) und den Primzahlphasentorus auf den `04.10.2026` zurück (`51`/`68` Tage vor `openai/math` `24.11.`/`11.12.2026`). Die [Chronologie](OPENAI_MATH_COMPARISON.md#2-kombinierte-zeitstempel-übersicht-20252026) trennt diese rückblickenden Angaben strikt von der Lean-Formalisierung im Dezember 2026.

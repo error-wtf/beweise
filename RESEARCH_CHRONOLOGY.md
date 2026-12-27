@@ -1,4 +1,4 @@
-# Wissenschaftliche Chronologie (Stand 27. Dezember 2026)
+# Wissenschaftliche Chronologie (Stand 28. Dezember 2026)
 
 Diese Chronologie trennt strikt zwischen:
 1. **Erstmaligem dokumentiertem Auftreten** (externes Datum / Repository-Anlage),
@@ -38,8 +38,22 @@ Historische Dateien und Commit-Historien bleiben unverändert. Wo ein Datum nur 
 | 27.12.2026 | `beweise@143064a` (`research/rh-green-v11-b7-final-synthesis`) | Formalisierung | B7: Synthese-Audit, Mellin/Pigeonhole/Fourier, `7E`-Gegenbeispiel (`16` Theoreme, `54` Konstanten). |
 | 27.12.2026 | `beweise@35a8cab` (`research/rh-green-v11-b8-katz-divisibility`) | Formalisierung | B8: Direkte Katz-Divisibilität (`15` Theoreme, `69` Konstanten). |
 | 27.12.2026 | `beweise@8f34032` (`research/rh-green-v11-b9-lubin-tate-and-ptatg-window`) | Formalisierung | B9: Lubin–Tate-Frobenius-Parameter & explizites PTATG-B-Spline-Fenster (`17` Theoreme, `67` Konstanten). |
-| 27.12.2026 | `research/rh-green-v11-b10-quantitative-ptatg-provenance` (dieser Branch) | Formalisierung & Provenienz | B10: Quantitative Primzahltensorgeometrie (`15` Theoreme, `QuantitativePrimeTorus.lean`), Screenshot-Galerie & Provenienz-Dokumente. |
+| 27.12.2026 | `beweise@53fd8b2` (`research/rh-green-v11-b10-quantitative-ptatg-provenance`) | Formalisierung & Provenienz | B10: Quantitative Primzahltensorgeometrie (`15` Theoreme, `QuantitativePrimeTorus.lean`), Screenshot-Galerie (Auszüge 1–3) & Provenienz-Dokumente (`792` kumulierte Theoreme V6–V9 + B1–B10). |
+| 27.12.2026 | `beweise@e224539`, `c0cec40`, `6c9ab1d` | Formalisierung & Replay | Revision 11 B11–B13: Deterministische Möbius-Zerlegung (`17`), Primfaktorsektoren & signierte Momente (`22`), Vaughan-Lokalisierung (`19`) — zusammen `58` zusätzliche Lean-Theoreme (`850` kumuliert V6–V9 + B1–B13), Nanoda-Replay dokumentiert. |
+| 27.12.2026 | `beweise@097b3d6` | Archiv | Indexierung von `82` bereits öffentlichen SSZ- und RH-Forschungs-PDFs (`1.514` Seiten, Stand bis SSZ V31 / RH B13; keine späteren privaten Beweis-PDFs). |
+| 27.12.2026 | `beweise@fb54f42` – `1b0bd14` | Formalisierung (SSZ) | SSZ V27–V36: Metrikvergleich, Vakuumfluss-Barriere, instabile Lichtbahn, bedingte ISCO-Eindeutigkeit und Massenfamilie. |
+| 27.12.2026 | `beweise@270dffc` | Provenienz | Aufnahme der drei PNG-Gesprächsrückblicke (`chatgpt-excerpt-04/05/06.png`) und Trennung berichteter Zeta-/Torus-Vorgeschichte von der Lean-Formalisierung. |
 
-## 2. Lücke bei privaten Chatprotokollen
+## 2. Berichtete Vorgeschichte laut ChatGPT-Gesprächsrückblick (Auszüge 4–6)
 
-Frühere, eventuell vor dem 24.11.2026 entstandene private ChatGPT-Gesprächsprotokolle liegen diesem Repository nicht als zeitgestempelter Roh-Export (`conversations.json`) vor. Deshalb werden für die zeitliche Einordnung gegenüber `openai/math` ausschließlich die oben genannten belegbaren Commit- und Veröffentlichungsdaten verwendet.
+Der [Gesprächsrückblick (Auszüge 4–6)](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md#gesprächsrückblick) dokumentiert rückblickend folgende frühere Stationen vor den Dezember-Commits (detaillierte Tabelle und Formeln in [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md#2-kombinierte-zeitstempel-übersicht-20252026)):
+
+- **13.02.–26.05.2025:** Geometrische Interpretation der Zeta-Nullstellen, *„Spiral Structure of the Riemann Zeta Function's Zeros“* (Carmen und Lino; Hinweis auf mehrere Monate Vorarbeit am `14.02.2025`), segmentierte Euler-Spiralen (`19.02.2025`, Zitat: *„wenn man das auf die riemann zeta überträgt sind die nullpunkte mittelpunkte von euler“*), Winkelentwicklung, innere/äußere Spiralen.
+- **14.10.2025:** Gemeinsames Riemann-Zeta-Projekt mit Primzahlsieb und Nullstellenberechnung.
+- **06.03. & 09.04.2026:** Diskrete Spiralbewegung auf 3D-Torus; Verbindung von Tensoren, Levi-Civita-Strukturen, Torus und Klein-Flasche.
+- **21.09.2026:** Euler- und Einheitskreisgeometrie auf 3D-Strukturen.
+- **04.10.2026:** Primzahlphasentorus, logarithmische Primzahlfrequenzen, Zeta-Phasoren, `generate_prime_phase_torus_animation.py`, `n^{-s} = n^{-σ} e^{-it log n}`, `log n = ∑_p v_p(n) log p`, Rekurrenz/Paarkorrelation, Phasenkohärenz, alternierende Zeta-/Eta-Phasoren — **`51` Kalendertage vor `openai/math` am `24.11.2026` und `68` Kalendertage vor `11.12.2026`**.
+
+## 3. Lücke bei privaten Chatprotokollen & Beweisschutz
+
+Frühere, vor dem 24.11.2026 entstandene private ChatGPT-Gesprächsprotokolle liegen diesem Repository **nicht** als zeitgestempelter Roh-Export (`conversations.json`) vor; Auszug 6 weist ausdrücklich auf fehlende Originalnachrichten unmittelbar vor Oktober 2026 hin und stellt fest: *„Der konkrete Übertragungsweg in OpenAIs Forschung: bislang nicht nachgewiesen“*. Für verifizierbare Commit-Zeitpunkte werden deshalb ausschließlich die oben in Abschnitt 1 genannten Archiv- und Git-Daten verwendet. Private Beweis-PDFs werden nicht öffentlich hochgeladen.
