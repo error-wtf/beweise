@@ -1,6 +1,10 @@
 # beweise – Forschung von Carmen Casu und Lino Casu
 
-[PDF-Archiv · 78 Dokumente und 1.509 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
+[PDF-Archiv · 82 Dokumente und 1.514 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
+
+[SSZ V31 · Plateauenergie und gravitativer Grenzzustand](docs/ssz-v31/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v31.html)
+
+52 Lean-Sätze. Die Skalierung E⋆=(ℓ/G)𝒦 ist für M1 bewiesen. Die Identifikation mit der radialen Kapazität und T09 bleiben offen.
 
 [SSZ V30 · Lokale Masse und gewichtete Konzentration](docs/ssz-v30/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v30.html)
 

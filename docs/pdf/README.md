@@ -1,11 +1,12 @@
-# Forschungsarchiv · 78 PDF-Dateien
+# Forschungsarchiv · 82 PDF-Dateien
 
-**1.509 Seiten in fünf Gruppen.** Die Sammlung enthält verschiedene Arbeitsstände. Widersprüche zwischen Fassungen sind möglich. Eine Aussage im PDF hat den Status ihrer jeweiligen Quelle. Insbesondere belegen historische Titel mit „Closure“ keinen vollständigen Lean-Abschluss.
+**1.514 Seiten in fünf Gruppen.** Die Sammlung enthält verschiedene Arbeitsstände. Widersprüche zwischen Fassungen sind möglich. Eine Aussage im PDF hat den Status ihrer jeweiligen Quelle. Insbesondere belegen historische Titel mit „Closure“ keinen vollständigen Lean-Abschluss.
 
 ## Welche Ergebnisse sind formal geprüft?
 
 | Thema | Prüfbare Quelle | Grenze |
 |---|---|---|
+| SSZ V31 | [52 Lean-Sätze](../ssz-v31/README.md) · [Nanoda](../ssz-v31/nanoda.txt) | Universelle Skalierung bewiesen, radiale Kapazitätsgleichheit offen |
 | SSZ V30 | [10 Lean-Sätze](../ssz-v30/README.md) · [Nanoda](../ssz-v30/nanoda.txt) | Gewichteter Rest getrennt ausgewiesen |
 | SSZ V29 | [15 Lean-Sätze](../ssz-v29/README.md) · [Nanoda](../ssz-v29/nanoda.txt) | 5 benötigen IntegralControl |
 | SSZ V28 | [12 Lean-Sätze](../ssz-v28/CheckV28.lean) · [Nanoda](../ssz-v28/nanoda.txt) | 7 benötigen eine Defizitschranke |
@@ -23,6 +24,10 @@ Die Dateien lassen sich im Stammverzeichnis des Repositorys mit `python -IB tool
 
 | Dokument | Seiten |
 |---|---:|
+| [SSZ V31 – Kapazität und Recovery](nachweise/ssz-v31-kapazitaet.pdf) | 2 |
+| [SSZ V31 – Energieintervall](nachweise/ssz-v31-intervall.pdf) | 1 |
+| [SSZ V31 – Virialsatz und Energiefluss](nachweise/ssz-v31-virial.pdf) | 1 |
+| [SSZ V31 – Fernfeld](nachweise/ssz-v31-fernfeld.pdf) | 1 |
 | [SSZ V30 – Lokale Masse und gewichtete Konzentration](nachweise/ssz-v30-lokale-masse.pdf) | 2 |
 | [SSZ V29 – Potenzprofil und Hardy-Schranke](nachweise/ssz-v29-potenzprofil.pdf) | 2 |
 | [SSZ V28 – Kritische Ladung](nachweise/ssz-v28-kritische-ladung.pdf) | 2 |

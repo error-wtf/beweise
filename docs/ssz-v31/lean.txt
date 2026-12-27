@@ -1,0 +1,194 @@
+SSZ.V31.outer_exact : ∫ (t : ℝ) in 0..1, t ^ 4 * Real.exp (-t) = 24 - 65 / Real.exp 1
+'SSZ.V31.outer_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.trial_bounds : 0 < SSZ.V31.trial ∧ SSZ.V31.trial < 16 / (27 * Real.exp 1) + 1 / 80
+'SSZ.V31.trial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.trial_radius {A B : ℝ} (ha : 0 < A) (hb : 0 < B) :
+  have r := √B / √A;
+  (A * r + B / r) / 2 = √(A * B)
+'SSZ.V31.trial_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.trial_upper {K : ℝ} (h : ∀ (r : ℝ), 0 < r → K ≤ (25 / 36 * r + SSZ.V31.trial / r) / 2) :
+  K ≤ √(25 / 36 * SSZ.V31.trial) ∧ √(25 / 36 * SSZ.V31.trial) < √(25 / 36 * (16 / (27 * Real.exp 1) + 1 / 80))
+'SSZ.V31.trial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.crossing_lower {K R : ℝ} (hr : 0 < R) (h : R / 2 + 8 / (27 * R * Real.exp 1 ^ 2) ≤ K) :
+  4 / (3 * √3 * Real.exp 1) ≤ K
+'SSZ.V31.crossing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.ratio_barrier (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (hq : 0 < Q)
+  (h : SSZ.M1.quarticInfimum p Q = SSZ.M1.asymptoticPlateau p) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  SSZ.M1.asymptoticPlateau p - SSZ.V31.field p u ≤ Q * √(SSZ.V31.ratio p u)
+'SSZ.V31.ratio_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.saturation_iff_barrier (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  (∃ Q > 0, SSZ.M1.quarticInfimum p Q = SSZ.M1.asymptoticPlateau p) ↔
+    ∃ B > 0,
+      ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+        SSZ.M1.asymptoticPlateau p - SSZ.V31.field p u ≤ B * √(SSZ.V31.ratio p u)
+'SSZ.V31.saturation_iff_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.classical_field {l : ℝ} {Z F : ℝ → ℝ} (h : SSZ.V31.Radial Z) (hv : ∀ r > 0, 0 ≤ deriv Z r)
+  (hd : ∀ r > 0, HasDerivAt Z (deriv Z r) r) (hc : ContinuousOn (deriv Z) (Set.Ioi 0))
+  (hf : ∀ r > 0, F r = SSZ.V31.flux l r (Z r) (deriv Z r))
+  (hel : ∀ r > 0, HasDerivAt F (-r ^ 2 * deriv Z r ^ 2 / Z r ^ 3) r) :
+  SSZ.V31.Exterior l (SSZ.V31.quarticIntegral l Z) Z F (deriv Z)
+'SSZ.V31.classical_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.far_field_energy {l G E : ℝ} {Z F : ℝ → ℝ} (h : SSZ.V31.Exterior l (SSZ.V31.quarticIntegral l Z) Z F (deriv Z))
+  (hvir : SSZ.V31.quarticIntegral l Z = G * E / 2) :
+  (fun r => 2 * Real.log (Z r) + G * E / r) =O[Filter.atTop] fun r => 1 / r ^ 5
+'SSZ.V31.far_field_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.virial_balance {A B : ℝ} (h : ∀ (a : ℝ), 0 < a → A + B ≤ a * A + B / a) : A = B
+'SSZ.V31.virial_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.virial_field (p : SSZPaper.Korrektur.Analytic.Parameters) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (h :
+    ∀ (a : ℝ) (ha : 0 < a),
+      SSZPaper.Korrektur.Analytic.W2 p y + SSZPaper.Korrektur.Analytic.W4 p y ≤
+        SSZPaper.Korrektur.Analytic.W2 p (SSZ.V31.segD ha y) + SSZPaper.Korrektur.Analytic.W4 p (SSZ.V31.segD ha y)) :
+  SSZPaper.Korrektur.Analytic.W2 p y = SSZPaper.Korrektur.Analytic.W4 p y
+'SSZ.V31.virial_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.flux_identity {Z F : ℝ → ℝ} {l r v : ℝ} (hz : 0 < Z r) (hd : HasDerivAt Z v r)
+  (hf : F r = SSZ.V31.flux l r (Z r) v) (hel : HasDerivAt F (-r ^ 2 * v ^ 2 / Z r ^ 3) r) :
+  HasDerivAt (fun x => Z x * F x) (8 * l ^ 2 * r ^ 2 * v ^ 4) r
+'SSZ.V31.flux_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.increasing_limit {f : ℝ → ℝ} {L : ℝ} (hl : Filter.Tendsto f Filter.atTop (nhds L))
+  (h : ∀ x ≥ 1, ∃ d ≥ 0, HasDerivAt f d x) {r : ℝ} (hr : 1 ≤ r) : f r ≤ L
+'SSZ.V31.increasing_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.tail_bound {f : ℝ → ℝ} {L C : ℝ} (hl : Filter.Tendsto f Filter.atTop (nhds L)) (hc : 0 ≤ C)
+  (h : ∀ x ≥ 1, ∃ d ≤ C / x ^ 6, HasDerivAt f d x) {r : ℝ} (hr : 1 ≤ r) : L - f r ≤ C / r ^ 5
+'SSZ.V31.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.Exterior.product_limit {l P : ℝ} {Z F v : ℝ → ℝ} (h : SSZ.V31.Exterior l P Z F v) :
+  Filter.Tendsto (fun x => Z x * F x) Filter.atTop (nhds P)
+'SSZ.V31.Exterior.product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.Exterior.basic {l P : ℝ} {Z F v : ℝ → ℝ} (h : SSZ.V31.Exterior l P Z F v) {r : ℝ} (hr : 1 ≤ r) :
+  r ^ 2 * v r ≤ r ^ 2 * (v r / Z r) ∧ r ^ 2 * (v r / Z r) ≤ Z r * F r ∧ Z r * F r ≤ P
+'SSZ.V31.Exterior.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.Exterior.gradient {l P : ℝ} {Z F v : ℝ → ℝ} (h : SSZ.V31.Exterior l P Z F v) {r : ℝ} (hr : 1 ≤ r) :
+  v r ≤ P / r ^ 2
+'SSZ.V31.Exterior.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.Exterior.remainder {l P : ℝ} {Z F v : ℝ → ℝ} (h : SSZ.V31.Exterior l P Z F v) {r : ℝ} (hr : 1 ≤ r) :
+  P - Z r * F r ≤ 8 * l ^ 2 * P ^ 4 / r ^ 5
+'SSZ.V31.Exterior.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.Exterior.far_field {l P : ℝ} {Z F v : ℝ → ℝ} (h : SSZ.V31.Exterior l P Z F v) {r : ℝ} (hr : 1 ≤ r) :
+  0 ≤ Real.log (Z r) + P / r ∧ Real.log (Z r) + P / r ≤ (8 * l ^ 2 * P ^ 4 + 8 * l ^ 2 * P ^ 3) / r ^ 5
+'SSZ.V31.Exterior.far_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.log_lip {s : ℝ} (hs : 0 < s) : LipschitzOnWith ⟨1 / s, ⋯⟩ Real.log (Set.Ici s)
+'SSZ.V31.log_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.outer_log_bound {Z : ℝ → ℝ} (h : SSZ.V31.Radial Z) {R : ℝ} (hr : 0 < R) (b : ℝ) :
+  2 * b * -Real.log (Z R) ≤ (∫ (x : ℝ) in Set.Ioi 0, x ^ 2 * deriv Z x ^ 2 / Z x ^ 2) + b ^ 2 / R
+'SSZ.V31.outer_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.radial_lower {Z : ℝ → ℝ} (h : SSZ.V31.Radial Z) {G l : ℝ} (hg : 0 < G) (hl : 0 < l) :
+  l / G * (4 / (3 * √3 * Real.exp 1)) ≤ SSZ.V31.radialEnergy G l Z
+'SSZ.V31.radial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.cubic_root {x : ℝ} (hx : 0 < x) : (x ^ (1 / 3)) ^ 3 = x
+'SSZ.V31.cubic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.radial_young {x : ℝ} (hx : 0 < x) (v b : ℝ) : 4 * b ^ 3 * v ≤ x ^ 2 * v ^ 4 + 3 * b ^ 4 * x ^ (-2 / 3)
+'SSZ.V31.radial_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.radial_morrey {Z : ℝ → ℝ} (h : SSZ.V31.Radial Z) {r : ℝ} (hr : 0 < r) :
+  Z r ^ 4 ≤ 27 * r * ∫ (x : ℝ) in 0..r, x ^ 2 * deriv Z x ^ 4
+'SSZ.V31.radial_morrey' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.radial_morrey_little_o {Z : ℝ → ℝ} (h : SSZ.V31.Radial Z) :
+  Filter.Tendsto (fun r => Z r ^ 4 / r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+'SSZ.V31.radial_morrey_little_o' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.origin_trace {Z F v : ℝ → ℝ} (h0 : Filter.Tendsto Z (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) (hp : ∀ r > 0, 0 < Z r)
+  (hv : ∀ r > 0, 0 ≤ v r) (hd : ∀ r > 0, HasDerivAt Z (v r) r) (hc : ContinuousOn v (Set.Ioi 0)) (hf : ∀ r > 0, 0 ≤ F r)
+  (hm : MonotoneOn (fun r => Z r * F r) (Set.Ioi 0))
+  (hi : MeasureTheory.IntegrableOn (fun r => F r * v r) (Set.Ioi 0) MeasureTheory.volume) :
+  Filter.Tendsto (fun r => Z r * F r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+'SSZ.V31.origin_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.flux_integral {Z F v : ℝ → ℝ} {l P : ℝ} (hz : ∀ r > 0, 0 < Z r) (hd : ∀ r > 0, HasDerivAt Z (v r) r)
+  (hf : ∀ r > 0, F r = SSZ.V31.flux l r (Z r) (v r)) (hel : ∀ r > 0, HasDerivAt F (-r ^ 2 * v r ^ 2 / Z r ^ 3) r)
+  (h0 : Filter.Tendsto (fun r => Z r * F r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0))
+  (hi : MeasureTheory.IntegrableOn (fun x => 8 * l ^ 2 * x ^ 2 * v x ^ 4) (Set.Ioi 0) MeasureTheory.volume)
+  (hl : Filter.Tendsto (fun r => Z r * F r) Filter.atTop (nhds P)) :
+  ∫ (x : ℝ) in Set.Ioi 0, 8 * l ^ 2 * x ^ 2 * v x ^ 4 = P
+'SSZ.V31.flux_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.radial_field_energy_transform {r z v G l : ℝ} (hz : 0 < z) :
+  r ^ 2 / (2 * G) * ((2 * v / z) ^ 2 + l ^ 2 * Real.exp (2 * (2 * Real.log z)) * (2 * v / z) ^ 4) =
+    2 / G * (r ^ 2 * v ^ 2 / z ^ 2) + 8 * l ^ 2 / G * (r ^ 2 * v ^ 4)
+'SSZ.V31.radial_field_energy_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.limit_of_el {Z F v : ℝ → ℝ} {l : ℝ} (hz : ∀ r > 0, 0 < Z r) (hv : ∀ r > 0, 0 ≤ v r)
+  (hf : ∀ r > 0, F r = SSZ.V31.flux l r (Z r) (v r)) (hel : ∀ r > 0, HasDerivAt F (-r ^ 2 * v r ^ 2 / Z r ^ 3) r) :
+  ∃ P, Filter.Tendsto F Filter.atTop (nhds P)
+'SSZ.V31.limit_of_el' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.mass_integrable (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  MeasureTheory.Integrable (SSZ.V31.massSite p u) MeasureTheory.volume
+'SSZ.V31.mass_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.positive_scale (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {t : ℝ} (ht : 0 < t) :
+  SSZPaper.Korrektur.Analytic.QuarticAdmissible p (SSZ.M1.scaleMatter t (↑u).1) (↑u).2 ∧
+    SSZPaper.Korrektur.Analytic.weightedV p (SSZ.M1.scaleMatter t (↑u).1) (↑u).2 ≤
+      t * ∫ (x : SSZPaper.Korrektur.Analytic.Space), SSZ.V31.massSite p u x
+'SSZ.V31.positive_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.ratio_positive (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  0 < SSZ.V31.ratio p u
+'SSZ.V31.ratio_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.general_recovery (p : SSZPaper.Korrektur.Analytic.Parameters) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  {Q : ℝ} (hQ : 0 < Q) : SSZ.M1.quarticInfimum p Q ≤ SSZ.V31.field p u + Q * √(SSZ.V31.ratio p u)
+'SSZ.V31.general_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.lapse_floor (p : SSZPaper.Korrektur.Analytic.Parameters) {Q c : ℝ}
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (hy : ∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), c ≤ (↑u).2.y x) :
+  SSZPaper.Korrektur.Analytic.mstar p * Real.exp c * Q ≤ SSZPaper.Korrektur.Analytic.quarticFunctional p Q u
+'SSZ.V31.lapse_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.large_charge_forces_small_lapse (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E c : ℝ}
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (he : SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E)
+  (hq : E < SSZPaper.Korrektur.Analytic.mstar p * Real.exp c * Q) :
+  ¬∀ᵐ (x : SSZPaper.Korrektur.Analytic.Space), c ≤ (↑u).2.y x
+'SSZ.V31.large_charge_forces_small_lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.plateau_le_recovery_level (p : SSZPaper.Korrektur.Analytic.Parameters) {w : ℝ}
+  (hw : w ∈ SSZ.V31.recoveryLevels p) : SSZ.M1.asymptoticPlateau p ≤ w
+'SSZ.V31.plateau_le_recovery_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.linear_budget (p : SSZPaper.Korrektur.Analytic.Parameters) {Q E : ℝ}
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (h : SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ E) :
+  SSZ.V31.linear p u ≤ (1 + p.m ^ 2 / SSZPaper.Korrektur.Analytic.mstar p ^ 2) * E ∧
+    Q ^ 2 ≤ 4 * SSZPaper.Korrektur.Plateau.J4 p u * E ∧ SSZ.V31.field p u ≤ E
+'SSZ.V31.linear_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.plateau_is_least_recovery_level (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  IsLeast (SSZ.V31.recoveryLevels p) (SSZ.M1.asymptoticPlateau p)
+'SSZ.V31.plateau_is_least_recovery_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.lp_dilate {a : ℝ} (ha : 0 < a) {f : SSZPaper.Korrektur.Analytic.Space → ℝ} {k : ENNReal}
+  (h : MeasureTheory.MemLp f k MeasureTheory.volume) : MeasureTheory.MemLp (fun x => f (a⁻¹ • x)) k MeasureTheory.volume
+'SSZ.V31.lp_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.int_dilate {a : ℝ} (ha : 0 < a) {f : SSZPaper.Korrektur.Analytic.Space → ℝ}
+  (h : MeasureTheory.Integrable f MeasureTheory.volume) :
+  MeasureTheory.Integrable (fun x => f (a⁻¹ • x)) MeasureTheory.volume
+'SSZ.V31.int_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.weak_dilate {a : ℝ} (ha : 0 < a) {f : SSZPaper.Korrektur.Analytic.Space → ℝ}
+  {g : Fin 3 → SSZPaper.Korrektur.Analytic.Space → ℝ} (h : SSZPaper.Korrektur.Analytic.WeakGradient f g) :
+  SSZPaper.Korrektur.Analytic.WeakGradient (fun x => f (a⁻¹ • x)) fun i x => a⁻¹ * g i (a⁻¹ • x)
+'SSZ.V31.weak_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.grad_m {a : ℝ} (ha : 0 < a) (f : SSZPaper.Korrektur.Analytic.MatterProfile)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  SSZPaper.Korrektur.Analytic.matterGradientSq (SSZ.V31.matD ha f) x =
+    a⁻¹ ^ 2 * SSZPaper.Korrektur.Analytic.matterGradientSq f (a⁻¹ • x)
+'SSZ.V31.grad_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.grad_y {a : ℝ} (ha : 0 < a) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.V31.segD ha y) x =
+    a⁻¹ ^ 2 * SSZPaper.Korrektur.Analytic.fieldGradientSq y (a⁻¹ • x)
+'SSZ.V31.grad_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.quartic_site {a : ℝ} (ha : 0 < a) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (x : SSZPaper.Korrektur.Analytic.Space) :
+  Real.exp (2 * (SSZ.V31.segD ha y).y x) * SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.V31.segD ha y) x ^ 2 =
+    a⁻¹ ^ 4 * (Real.exp (2 * y.y (a⁻¹ • x)) * SSZPaper.Korrektur.Analytic.fieldGradientSq y (a⁻¹ • x) ^ 2)
+'SSZ.V31.quartic_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.transformed {a : ℝ} (ha : 0 < a) (p q : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  SSZPaper.Korrektur.Analytic.QuarticAdmissible q (SSZ.V31.matD ha (↑u).1) (SSZ.V31.segD ha (↑u).2)
+'SSZ.V31.transformed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.dilation {a : ℝ} (ha : 0 < a) (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (y : SSZPaper.Korrektur.Analytic.SegmentProfile) :
+  SSZPaper.Korrektur.Analytic.W2 p (SSZ.V31.segD ha y) = a * SSZPaper.Korrektur.Analytic.W2 p y ∧
+    SSZPaper.Korrektur.Analytic.W4 p (SSZ.V31.segD ha y) = a⁻¹ * SSZPaper.Korrektur.Analytic.W4 p y
+'SSZ.V31.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.field_scale {a : ℝ} (ha : 0 < a) (p q : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (h : q.ell = a * p.ell) :
+  SSZ.V31.field q (SSZ.V31.D ha p q u) = a * p.G / q.G * SSZ.V31.field p u
+'SSZ.V31.field_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.ratio_scale {a : ℝ} (ha : 0 < a) (p q : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  SSZ.V31.ratio q (SSZ.V31.D ha p q u) ≤ (1 / a ^ 2 + q.m ^ 2 / p.m ^ 2) * SSZ.V31.ratio p u
+'SSZ.V31.ratio_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.plateau_scale_le (p q : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZ.M1.asymptoticPlateau q ≤ q.ell / p.ell * p.G / q.G * SSZ.M1.asymptoticPlateau p
+'SSZ.V31.plateau_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.universal_scaling (p q : SSZPaper.Korrektur.Analytic.Parameters) :
+  p.G * SSZ.M1.asymptoticPlateau p / p.ell = q.G * SSZ.M1.asymptoticPlateau q / q.ell
+'SSZ.V31.universal_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V31.universal_constant :
+  ∃ K, 0 < K ∧ ∀ (p : SSZPaper.Korrektur.Analytic.Parameters), SSZ.M1.asymptoticPlateau p = p.ell / p.G * K
+'SSZ.V31.universal_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

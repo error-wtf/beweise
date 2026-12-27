@@ -1,0 +1,490 @@
+theorem SSZ.V31.outer_exact :
+  Eq
+    (intervalIntegral (fun (t : Real) => HMul.hMul (HPow.hPow t (OfNat.ofNat 4)) (Real.exp (Neg.neg t))) (OfNat.ofNat 0)
+      (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume)
+    (HSub.hSub (OfNat.ofNat 24) (HDiv.hDiv (OfNat.ofNat 65) (Real.exp (OfNat.ofNat 1)))) :=
+  _
+
+theorem SSZ.V31.trial_bounds :
+  And (LT.lt (OfNat.ofNat 0) SSZ.V31.trial)
+    (LT.lt SSZ.V31.trial
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 16) (HMul.hMul (OfNat.ofNat 27) (Real.exp (OfNat.ofNat 1))))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 80)))) :=
+  _
+
+theorem SSZ.V31.trial_radius :
+  forall {A B : Real},
+  LT.lt (OfNat.ofNat 0) A → LT.lt (OfNat.ofNat 0) B → (let r : Real := HDiv.hDiv (Real.sqrt B) (Real.sqrt A);
+  Eq (HDiv.hDiv (HAdd.hAdd (HMul.hMul A r) (HDiv.hDiv B r)) (OfNat.ofNat 2)) (Real.sqrt (HMul.hMul A B))) :=
+  _
+
+theorem SSZ.V31.trial_upper :
+  forall {K : Real},
+  (forall (r : Real),
+    LT.lt (OfNat.ofNat 0) r → LE.le K
+      (HDiv.hDiv (HAdd.hAdd (HMul.hMul (HDiv.hDiv (OfNat.ofNat 25) (OfNat.ofNat 36)) r) (HDiv.hDiv SSZ.V31.trial r))
+        (OfNat.ofNat 2))) →
+  And (LE.le K (Real.sqrt (HMul.hMul (HDiv.hDiv (OfNat.ofNat 25) (OfNat.ofNat 36)) SSZ.V31.trial)))
+    (LT.lt (Real.sqrt (HMul.hMul (HDiv.hDiv (OfNat.ofNat 25) (OfNat.ofNat 36)) SSZ.V31.trial))
+      (Real.sqrt
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 25) (OfNat.ofNat 36))
+          (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 16) (HMul.hMul (OfNat.ofNat 27) (Real.exp (OfNat.ofNat 1))))
+            (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 80)))))) :=
+  _
+
+theorem SSZ.V31.crossing_lower :
+  forall {K R : Real},
+  LT.lt (OfNat.ofNat 0) R → LE.le
+      (HAdd.hAdd (HDiv.hDiv R (OfNat.ofNat 2))
+        (HDiv.hDiv (OfNat.ofNat 8)
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 27) R) (HPow.hPow (Real.exp (OfNat.ofNat 1)) (OfNat.ofNat 2))))) K →
+  LE.le
+    (HDiv.hDiv (OfNat.ofNat 4)
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (Real.sqrt (OfNat.ofNat 3))) (Real.exp (OfNat.ofNat 1)))) K :=
+  _
+
+theorem SSZ.V31.ratio_barrier (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q : Real},
+  LT.lt (OfNat.ofNat 0) Q → Eq (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p) → (forall (u :
+      SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  LE.le (HSub.hSub (SSZ.M1.asymptoticPlateau p) (SSZ.V31.field p u)) (HMul.hMul Q (Real.sqrt (SSZ.V31.ratio p u)))) :=
+  _
+
+theorem SSZ.V31.saturation_iff_barrier (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  Iff
+    (Exists
+      (fun (Q : Real) => And (GT.gt Q (OfNat.ofNat 0)) (Eq (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p))))
+    (Exists
+      (fun (B : Real) =>
+      And (GT.gt B (OfNat.ofNat 0))
+        (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+        LE.le (HSub.hSub (SSZ.M1.asymptoticPlateau p) (SSZ.V31.field p u))
+          (HMul.hMul B (Real.sqrt (SSZ.V31.ratio p u)))))) :=
+  _
+
+theorem SSZ.V31.classical_field :
+  forall {l : Real} {Z F : Real → Real},
+  SSZ.V31.Radial Z → (forall (r : Real), GT.gt r (OfNat.ofNat 0) → LE.le (OfNat.ofNat 0) (deriv Z r)) →
+  (forall (r : Real), GT.gt r (OfNat.ofNat 0) → HasDerivAt Z (deriv Z r) r) → ContinuousOn (deriv Z)
+      (Set.Ioi (OfNat.ofNat 0)) →
+  (forall (r : Real), GT.gt r (OfNat.ofNat 0) → Eq (F r) (SSZ.V31.flux l r (Z r) (deriv Z r))) → (forall (r : Real),
+    GT.gt r (OfNat.ofNat 0) → HasDerivAt F
+      (HDiv.hDiv (HMul.hMul (Neg.neg (HPow.hPow r (OfNat.ofNat 2))) (HPow.hPow (deriv Z r) (OfNat.ofNat 2)))
+        (HPow.hPow (Z r) (OfNat.ofNat 3))) r) →
+  SSZ.V31.Exterior l (SSZ.V31.quarticIntegral l Z) Z F (deriv Z) :=
+  _
+
+theorem SSZ.V31.far_field_energy :
+  forall {l G E : Real} {Z F : Real → Real},
+  SSZ.V31.Exterior l (SSZ.V31.quarticIntegral l Z) Z F (deriv Z) → Eq (SSZ.V31.quarticIntegral l Z)
+      (HDiv.hDiv (HMul.hMul G E) (OfNat.ofNat 2)) →
+  Asymptotics.IsBigO Filter.atTop
+    (fun (r : Real) => HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Real.log (Z r))) (HDiv.hDiv (HMul.hMul G E) r))
+    (fun (r : Real) => HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow r (OfNat.ofNat 5))) :=
+  _
+
+theorem SSZ.V31.virial_balance :
+  forall {A B : Real},
+  (forall (a : Real), LT.lt (OfNat.ofNat 0) a → LE.le (HAdd.hAdd A B) (HAdd.hAdd (HMul.hMul a A) (HDiv.hDiv B a))) →
+  Eq A B :=
+  _
+
+theorem SSZ.V31.virial_field (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+  (h :
+    (forall (a : Real) (ha : LT.lt (OfNat.ofNat 0) a),
+    LE.le (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p y) (SSZPaper.Korrektur.Analytic.W4 p y))
+      (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p (SSZ.V31.segD _ y))
+        (SSZPaper.Korrektur.Analytic.W4 p (SSZ.V31.segD _ y))))) :
+  Eq (SSZPaper.Korrektur.Analytic.W2 p y) (SSZPaper.Korrektur.Analytic.W4 p y) :=
+  _
+
+theorem SSZ.V31.flux_identity :
+  forall {Z F : Real → Real} {l r v : Real},
+  LT.lt (OfNat.ofNat 0) (Z r) → HasDerivAt Z v r → Eq (F r) (SSZ.V31.flux l r (Z r) v) → HasDerivAt F
+      (HDiv.hDiv (HMul.hMul (Neg.neg (HPow.hPow r (OfNat.ofNat 2))) (HPow.hPow v (OfNat.ofNat 2)))
+        (HPow.hPow (Z r) (OfNat.ofNat 3))) r →
+  HasDerivAt (fun (x : Real) => HMul.hMul (Z x) (F x))
+    (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow l (OfNat.ofNat 2))) (HPow.hPow r (OfNat.ofNat 2)))
+      (HPow.hPow v (OfNat.ofNat 4))) r :=
+  _
+
+theorem SSZ.V31.increasing_limit :
+  forall {f : Real → Real} {L : Real},
+  Filter.Tendsto f Filter.atTop (nhds L) → (forall (x : Real),
+    GE.ge x (OfNat.ofNat 1) → Exists (fun (d : Real) => And (GE.ge d (OfNat.ofNat 0)) (HasDerivAt f d x))) →
+  (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le (f r) L) :=
+  _
+
+theorem SSZ.V31.tail_bound :
+  forall {f : Real → Real} {L C : Real},
+  Filter.Tendsto f Filter.atTop (nhds L) → LE.le (OfNat.ofNat 0) C → (forall (x : Real),
+    GE.ge x (OfNat.ofNat 1) → Exists
+      (fun (d : Real) => And (LE.le d (HDiv.hDiv C (HPow.hPow x (OfNat.ofNat 6)))) (HasDerivAt f d x))) →
+  (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le (HSub.hSub L (f r)) (HDiv.hDiv C (HPow.hPow r (OfNat.ofNat 5)))) :=
+  _
+
+theorem SSZ.V31.Exterior.product_limit :
+  forall {l P : Real} {Z F v : Real → Real},
+  SSZ.V31.Exterior l P Z F v → Filter.Tendsto (fun (x : Real) => HMul.hMul (Z x) (F x)) Filter.atTop (nhds P) :=
+  _
+
+theorem SSZ.V31.Exterior.basic :
+  forall {l P : Real} {Z F v : Real → Real},
+  SSZ.V31.Exterior l P Z F v → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → And
+    (LE.le (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (v r))
+      (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (HDiv.hDiv (v r) (Z r))))
+    (And (LE.le (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (HDiv.hDiv (v r) (Z r))) (HMul.hMul (Z r) (F r)))
+      (LE.le (HMul.hMul (Z r) (F r)) P))) :=
+  _
+
+theorem SSZ.V31.Exterior.gradient :
+  forall {l P : Real} {Z F v : Real → Real},
+  SSZ.V31.Exterior l P Z F v → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le (v r) (HDiv.hDiv P (HPow.hPow r (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.V31.Exterior.remainder :
+  forall {l P : Real} {Z F v : Real → Real},
+  SSZ.V31.Exterior l P Z F v → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le (HSub.hSub P (HMul.hMul (Z r) (F r)))
+    (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow l (OfNat.ofNat 2))) (HPow.hPow P (OfNat.ofNat 4)))
+      (HPow.hPow r (OfNat.ofNat 5)))) :=
+  _
+
+theorem SSZ.V31.Exterior.far_field :
+  forall {l P : Real} {Z F v : Real → Real},
+  SSZ.V31.Exterior l P Z F v → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → And (LE.le (OfNat.ofNat 0) (HAdd.hAdd (Real.log (Z r)) (HDiv.hDiv P r)))
+    (LE.le (HAdd.hAdd (Real.log (Z r)) (HDiv.hDiv P r))
+      (HDiv.hDiv
+        (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow l (OfNat.ofNat 2))) (HPow.hPow P (OfNat.ofNat 4)))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow l (OfNat.ofNat 2))) (HPow.hPow P (OfNat.ofNat 3))))
+        (HPow.hPow r (OfNat.ofNat 5))))) :=
+  _
+
+theorem SSZ.V31.log_lip :
+  forall {s : Real} (hs : LT.lt (OfNat.ofNat 0) s),
+  LipschitzOnWith (Subtype.mk (HDiv.hDiv (OfNat.ofNat 1) s) _) Real.log (Set.Ici s) :=
+  _
+
+theorem SSZ.V31.outer_log_bound :
+  forall {Z : Real → Real},
+  SSZ.V31.Radial Z → (forall {R : Real},
+  LT.lt (OfNat.ofNat 0) R → (forall (b : Real),
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) (Neg.neg (Real.log (Z R))))
+    (HAdd.hAdd
+      (MeasureTheory.integral
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+        (fun (x : Real) =>
+        HDiv.hDiv (HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow (deriv Z x) (OfNat.ofNat 2)))
+          (HPow.hPow (Z x) (OfNat.ofNat 2)))) (HDiv.hDiv (HPow.hPow b (OfNat.ofNat 2)) R)))) :=
+  _
+
+theorem SSZ.V31.radial_lower :
+  forall {Z : Real → Real},
+  SSZ.V31.Radial Z → (forall {G l : Real},
+  LT.lt (OfNat.ofNat 0) G → LT.lt (OfNat.ofNat 0) l → LE.le
+    (HMul.hMul (HDiv.hDiv l G)
+      (HDiv.hDiv (OfNat.ofNat 4)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (Real.sqrt (OfNat.ofNat 3))) (Real.exp (OfNat.ofNat 1)))))
+    (SSZ.V31.radialEnergy G l Z)) :=
+  _
+
+theorem SSZ.V31.cubic_root :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → Eq (HPow.hPow (HPow.hPow x (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) (OfNat.ofNat 3))
+    x :=
+  _
+
+theorem SSZ.V31.radial_young :
+  forall {x : Real},
+  LT.lt (OfNat.ofNat 0) x → (forall (v b : Real),
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (HPow.hPow b (OfNat.ofNat 3))) v)
+    (HAdd.hAdd (HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow v (OfNat.ofNat 4)))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (HPow.hPow b (OfNat.ofNat 4)))
+        (HPow.hPow x (HDiv.hDiv (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 3)))))) :=
+  _
+
+theorem SSZ.V31.radial_morrey :
+  forall {Z : Real → Real},
+  SSZ.V31.Radial Z → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → LE.le (HPow.hPow (Z r) (OfNat.ofNat 4))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 27) r)
+      (intervalIntegral
+        (fun (x : Real) => HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow (deriv Z x) (OfNat.ofNat 4)))
+        (OfNat.ofNat 0) r MeasureTheory.MeasureSpace.volume))) :=
+  _
+
+theorem SSZ.V31.radial_morrey_little_o :
+  forall {Z : Real → Real},
+  SSZ.V31.Radial Z → Filter.Tendsto (fun (r : Real) => HDiv.hDiv (HPow.hPow (Z r) (OfNat.ofNat 4)) r)
+    (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.V31.origin_trace :
+  forall {Z F v : Real → Real},
+  Filter.Tendsto Z (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds (OfNat.ofNat 0)) → (forall (x : Real),
+    GT.gt x (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) (Z x)) →
+  (forall (r : Real), GT.gt r (OfNat.ofNat 0) → LE.le (OfNat.ofNat 0) (v r)) → (forall (r : Real),
+    GT.gt r (OfNat.ofNat 0) → HasDerivAt Z (v r) r) →
+  ContinuousOn v (Set.Ioi (OfNat.ofNat 0)) → (forall (t : Real),
+    GT.gt t (OfNat.ofNat 0) → LE.le (OfNat.ofNat 0) (F t)) →
+  MonotoneOn (fun (x : Real) => HMul.hMul (Z x) (F x)) (Set.Ioi (OfNat.ofNat 0)) → MeasureTheory.IntegrableOn
+      (fun (x : Real) => HMul.hMul (F x) (v x)) (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume →
+  Filter.Tendsto (fun (r : Real) => HMul.hMul (Z r) (F r)) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem SSZ.V31.flux_integral :
+  forall {Z F v : Real → Real} {l P : Real},
+  (forall (x : Real), GT.gt x (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) (Z x)) → (forall (r : Real),
+    GT.gt r (OfNat.ofNat 0) → HasDerivAt Z (v r) r) →
+  (forall (r : Real), GT.gt r (OfNat.ofNat 0) → Eq (F r) (SSZ.V31.flux l r (Z r) (v r))) → (forall (r : Real),
+    GT.gt r (OfNat.ofNat 0) → HasDerivAt F
+      (HDiv.hDiv (HMul.hMul (Neg.neg (HPow.hPow r (OfNat.ofNat 2))) (HPow.hPow (v r) (OfNat.ofNat 2)))
+        (HPow.hPow (Z r) (OfNat.ofNat 3))) r) →
+  Filter.Tendsto (fun (x : Real) => HMul.hMul (Z x) (F x)) (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0)))
+      (nhds (OfNat.ofNat 0)) →
+  MeasureTheory.IntegrableOn
+      (fun (x : Real) =>
+      HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow l (OfNat.ofNat 2))) (HPow.hPow x (OfNat.ofNat 2)))
+        (HPow.hPow (v x) (OfNat.ofNat 4))) (Set.Ioi (OfNat.ofNat 0)) MeasureTheory.MeasureSpace.volume →
+  Filter.Tendsto (fun (r : Real) => HMul.hMul (Z r) (F r)) Filter.atTop (nhds P) → Eq
+    (MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi (OfNat.ofNat 0)))
+      (fun (x : Real) =>
+      HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HPow.hPow l (OfNat.ofNat 2))) (HPow.hPow x (OfNat.ofNat 2)))
+        (HPow.hPow (v x) (OfNat.ofNat 4)))) P :=
+  _
+
+theorem SSZ.V31.radial_field_energy_transform :
+  forall {r z v G l : Real},
+  LT.lt (OfNat.ofNat 0) z → Eq
+    (HMul.hMul (HDiv.hDiv (HPow.hPow r (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) G))
+      (HAdd.hAdd (HPow.hPow (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) v) z) (OfNat.ofNat 2))
+        (HMul.hMul
+          (HMul.hMul (HPow.hPow l (OfNat.ofNat 2))
+            (Real.exp (HMul.hMul (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) (Real.log z)))))
+          (HPow.hPow (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) v) z) (OfNat.ofNat 4)))))
+    (HAdd.hAdd
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) G)
+        (HDiv.hDiv (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (HPow.hPow v (OfNat.ofNat 2)))
+          (HPow.hPow z (OfNat.ofNat 2))))
+      (HMul.hMul (HDiv.hDiv (HMul.hMul (OfNat.ofNat 8) (HPow.hPow l (OfNat.ofNat 2))) G)
+        (HMul.hMul (HPow.hPow r (OfNat.ofNat 2)) (HPow.hPow v (OfNat.ofNat 4))))) :=
+  _
+
+theorem SSZ.V31.limit_of_el :
+  forall {Z F v : Real → Real} {l : Real},
+  (forall (x : Real), GT.gt x (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) (Z x)) → (forall (r : Real),
+    GT.gt r (OfNat.ofNat 0) → LE.le (OfNat.ofNat 0) (v r)) →
+  (forall (r : Real), GT.gt r (OfNat.ofNat 0) → Eq (F r) (SSZ.V31.flux l r (Z r) (v r))) → (forall (r : Real),
+    GT.gt r (OfNat.ofNat 0) → HasDerivAt F
+      (HDiv.hDiv (HMul.hMul (Neg.neg (HPow.hPow r (OfNat.ofNat 2))) (HPow.hPow (v r) (OfNat.ofNat 2)))
+        (HPow.hPow (Z r) (OfNat.ofNat 3))) r) →
+  Exists (fun (P : Real) => Filter.Tendsto F Filter.atTop (nhds P)) :=
+  _
+
+theorem SSZ.V31.mass_integrable (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  MeasureTheory.Integrable (SSZ.V31.massSite p u) MeasureTheory.MeasureSpace.volume :=
+  _
+
+theorem SSZ.V31.positive_scale (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  forall {t : Real},
+  LT.lt (OfNat.ofNat 0) t → And
+    (SSZPaper.Korrektur.Analytic.QuarticAdmissible p (SSZ.M1.scaleMatter t (Prod.fst (Subtype.val u)))
+      (Prod.snd (Subtype.val u)))
+    (LE.le
+      (SSZPaper.Korrektur.Analytic.weightedV p (SSZ.M1.scaleMatter t (Prod.fst (Subtype.val u)))
+        (Prod.snd (Subtype.val u)))
+      (HMul.hMul t
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : SSZPaper.Korrektur.Analytic.Space) => SSZ.V31.massSite p u x)))) :=
+  _
+
+theorem SSZ.V31.ratio_positive (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  LT.lt (OfNat.ofNat 0) (SSZ.V31.ratio p u) :=
+  _
+
+theorem SSZ.V31.general_recovery (p : SSZPaper.Korrektur.Analytic.Parameters)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  forall {Q : Real},
+  LT.lt (OfNat.ofNat 0) Q → LE.le (SSZ.M1.quarticInfimum p Q)
+    (HAdd.hAdd (SSZ.V31.field p u) (HMul.hMul Q (Real.sqrt (SSZ.V31.ratio p u)))) :=
+  _
+
+theorem SSZ.V31.lapse_floor (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q c : Real} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      LE.le c (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume) →
+  LE.le (HMul.hMul (HMul.hMul (SSZPaper.Korrektur.Analytic.mstar p) (Real.exp c)) Q)
+    (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) :=
+  _
+
+theorem SSZ.V31.large_charge_forces_small_lapse (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q E c : Real} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → LT.lt E
+      (HMul.hMul (HMul.hMul (SSZPaper.Korrektur.Analytic.mstar p) (Real.exp c)) Q) →
+  Not
+    (Filter.Eventually
+      (fun (x : SSZPaper.Korrektur.Analytic.Space) =>
+      LE.le c (SSZPaper.Korrektur.Analytic.SegmentProfile.y (Prod.snd (Subtype.val u)) x))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) :=
+  _
+
+theorem SSZ.V31.plateau_le_recovery_level (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {w : Real}, Membership.mem (SSZ.V31.recoveryLevels p) w → LE.le (SSZ.M1.asymptoticPlateau p) w :=
+  _
+
+theorem SSZ.V31.linear_budget (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q E : Real} (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  LE.le (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) E → And
+    (LE.le (SSZ.V31.linear p u)
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (HDiv.hDiv (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2))
+            (HPow.hPow (SSZPaper.Korrektur.Analytic.mstar p) (OfNat.ofNat 2)))) E))
+    (And
+      (LE.le (HPow.hPow Q (OfNat.ofNat 2))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (SSZPaper.Korrektur.Plateau.J4 p u)) E)) (LE.le (SSZ.V31.field p u) E)) :=
+  _
+
+theorem SSZ.V31.plateau_is_least_recovery_level (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  IsLeast (SSZ.V31.recoveryLevels p) (SSZ.M1.asymptoticPlateau p) :=
+  _
+
+theorem SSZ.V31.lp_dilate :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall {f : SSZPaper.Korrektur.Analytic.Space → Real} {k : ENNReal},
+  MeasureTheory.MemLp f k MeasureTheory.MeasureSpace.volume → MeasureTheory.MemLp
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => f (HSMul.hSMul (Inv.inv a) x)) k
+    MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.V31.int_dilate :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall {f : SSZPaper.Korrektur.Analytic.Space → Real},
+  MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume → MeasureTheory.Integrable
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => f (HSMul.hSMul (Inv.inv a) x)) MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem SSZ.V31.weak_dilate :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → (forall {f : SSZPaper.Korrektur.Analytic.Space → Real}
+    {g : Fin (OfNat.ofNat 3) → SSZPaper.Korrektur.Analytic.Space → Real},
+  SSZPaper.Korrektur.Analytic.WeakGradient f g → SSZPaper.Korrektur.Analytic.WeakGradient
+    (fun (x : SSZPaper.Korrektur.Analytic.Space) => f (HSMul.hSMul (Inv.inv a) x))
+    (fun (i : Fin (OfNat.ofNat 3)) (x : SSZPaper.Korrektur.Analytic.Space) =>
+    HMul.hMul (Inv.inv a) (g i (HSMul.hSMul (Inv.inv a) x)))) :=
+  _
+
+theorem SSZ.V31.grad_m :
+  forall {a : Real} (ha : LT.lt (OfNat.ofNat 0) a) (f : SSZPaper.Korrektur.Analytic.MatterProfile)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq (SSZPaper.Korrektur.Analytic.matterGradientSq (SSZ.V31.matD _ f) x)
+    (HMul.hMul (HPow.hPow (Inv.inv a) (OfNat.ofNat 2))
+      (SSZPaper.Korrektur.Analytic.matterGradientSq f (HSMul.hSMul (Inv.inv a) x))) :=
+  _
+
+theorem SSZ.V31.grad_y :
+  forall {a : Real} (ha : LT.lt (OfNat.ofNat 0) a) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq (SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.V31.segD _ y) x)
+    (HMul.hMul (HPow.hPow (Inv.inv a) (OfNat.ofNat 2))
+      (SSZPaper.Korrektur.Analytic.fieldGradientSq y (HSMul.hSMul (Inv.inv a) x))) :=
+  _
+
+theorem SSZ.V31.quartic_site :
+  forall {a : Real} (ha : LT.lt (OfNat.ofNat 0) a) (y : SSZPaper.Korrektur.Analytic.SegmentProfile)
+    (x : SSZPaper.Korrektur.Analytic.Space),
+  Eq
+    (HMul.hMul
+      (Real.exp (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y (SSZ.V31.segD _ y) x)))
+      (HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq (SSZ.V31.segD _ y) x) (OfNat.ofNat 2)))
+    (HMul.hMul (HPow.hPow (Inv.inv a) (OfNat.ofNat 4))
+      (HMul.hMul
+        (Real.exp
+          (HMul.hMul (OfNat.ofNat 2) (SSZPaper.Korrektur.Analytic.SegmentProfile.y y (HSMul.hSMul (Inv.inv a) x))))
+        (HPow.hPow (SSZPaper.Korrektur.Analytic.fieldGradientSq y (HSMul.hSMul (Inv.inv a) x)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem SSZ.V31.transformed :
+  forall {a : Real} (ha : LT.lt (OfNat.ofNat 0) a) (p q : SSZPaper.Korrektur.Analytic.Parameters)
+    (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  SSZPaper.Korrektur.Analytic.QuarticAdmissible q (SSZ.V31.matD _ (Prod.fst (Subtype.val u)))
+    (SSZ.V31.segD _ (Prod.snd (Subtype.val u))) :=
+  _
+
+theorem SSZ.V31.dilation :
+  forall {a : Real} (ha : LT.lt (OfNat.ofNat 0) a) (p : SSZPaper.Korrektur.Analytic.Parameters)
+    (y : SSZPaper.Korrektur.Analytic.SegmentProfile),
+  And (Eq (SSZPaper.Korrektur.Analytic.W2 p (SSZ.V31.segD _ y)) (HMul.hMul a (SSZPaper.Korrektur.Analytic.W2 p y)))
+    (Eq (SSZPaper.Korrektur.Analytic.W4 p (SSZ.V31.segD _ y))
+      (HMul.hMul (Inv.inv a) (SSZPaper.Korrektur.Analytic.W4 p y))) :=
+  _
+
+theorem SSZ.V31.field_scale :
+  forall {a : Real} (ha : LT.lt (OfNat.ofNat 0) a) (p q : SSZPaper.Korrektur.Analytic.Parameters)
+    (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  Eq (SSZPaper.Korrektur.Analytic.Parameters.ell q) (HMul.hMul a (SSZPaper.Korrektur.Analytic.Parameters.ell p)) → Eq
+    (SSZ.V31.field q (SSZ.V31.D _ p q u))
+    (HMul.hMul
+      (HDiv.hDiv (HMul.hMul a (SSZPaper.Korrektur.Analytic.Parameters.G p))
+        (SSZPaper.Korrektur.Analytic.Parameters.G q)) (SSZ.V31.field p u)) :=
+  _
+
+theorem SSZ.V31.ratio_scale :
+  forall {a : Real} (ha : LT.lt (OfNat.ofNat 0) a) (p q : SSZPaper.Korrektur.Analytic.Parameters)
+    (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+  LE.le (SSZ.V31.ratio q (SSZ.V31.D _ p q u))
+    (HMul.hMul
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow a (OfNat.ofNat 2)))
+        (HDiv.hDiv (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m q) (OfNat.ofNat 2))
+          (HPow.hPow (SSZPaper.Korrektur.Analytic.Parameters.m p) (OfNat.ofNat 2)))) (SSZ.V31.ratio p u)) :=
+  _
+
+theorem SSZ.V31.plateau_scale_le (p q : SSZPaper.Korrektur.Analytic.Parameters) :
+  LE.le (SSZ.M1.asymptoticPlateau q)
+    (HMul.hMul
+      (HDiv.hDiv
+        (HMul.hMul
+          (HDiv.hDiv (SSZPaper.Korrektur.Analytic.Parameters.ell q) (SSZPaper.Korrektur.Analytic.Parameters.ell p))
+          (SSZPaper.Korrektur.Analytic.Parameters.G p)) (SSZPaper.Korrektur.Analytic.Parameters.G q))
+      (SSZ.M1.asymptoticPlateau p)) :=
+  _
+
+theorem SSZ.V31.universal_scaling (p q : SSZPaper.Korrektur.Analytic.Parameters) :
+  Eq
+    (HDiv.hDiv (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.G p) (SSZ.M1.asymptoticPlateau p))
+      (SSZPaper.Korrektur.Analytic.Parameters.ell p))
+    (HDiv.hDiv (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.G q) (SSZ.M1.asymptoticPlateau q))
+      (SSZPaper.Korrektur.Analytic.Parameters.ell q)) :=
+  _
+
+theorem SSZ.V31.universal_constant :
+  Exists
+    (fun (K : Real) =>
+    And (LT.lt (OfNat.ofNat 0) K)
+      (forall (p : SSZPaper.Korrektur.Analytic.Parameters),
+      Eq (SSZ.M1.asymptoticPlateau p)
+        (HMul.hMul
+          (HDiv.hDiv (SSZPaper.Korrektur.Analytic.Parameters.ell p) (SSZPaper.Korrektur.Analytic.Parameters.G p))
+          K))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+
+NANODA_OK 52 stdout-sha256 76f0f5d7166537fd392cf3b9924494bf48b2637804b134b841e1f7e1d4985b73
