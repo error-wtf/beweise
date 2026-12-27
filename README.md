@@ -1,6 +1,10 @@
 # beweise – Forschung von Carmen Casu und Lino Casu
 
-[PDF-Archiv · 76 Dokumente und 1.505 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
+[PDF-Archiv · 77 Dokumente und 1.507 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
+
+[SSZ V29 · Potenzprofil und Hardy-Schranke](docs/ssz-v29/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v29.html)
+
+15 Lean-Sätze mit Nanoda-Prüfung. Die radiale Rechnung verbessert den Hardy-Koeffizienten. IntegralControl und allgemeine Minimiererexistenz sind offen.
 
 [SSZ V28 · Kritische Ladung und minimierende Folgen](docs/ssz-v28/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v28.html)
 

@@ -1,0 +1,65 @@
+SSZ.V29.inner_power_profile_energy {a r G L z : ℝ} (ha : 1 / 2 < a) (hr : 0 < r) :
+  ∫ (_s : ℝ) in 0..r, a ^ 2 / (2 * G) = a ^ 2 * r / (2 * G) ∧
+    a ^ 4 * L ^ 2 * z ^ 4 / (2 * G * r ^ (2 * a)) * ∫ (s : ℝ) in 0..r, s ^ (2 * a - 2) =
+      a ^ 4 / (2 * a - 1) * (L ^ 2 * z ^ 4 / (2 * G * r))
+'SSZ.V29.inner_power_profile_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.quartic_exponent_optimal {a : ℝ} (ha : 1 / 2 < a) :
+  16 / 27 ≤ a ^ 4 / (2 * a - 1) ∧ (a ^ 4 / (2 * a - 1) = 16 / 27 ↔ a = 2 / 3)
+'SSZ.V29.quartic_exponent_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.annular_limits (j t v Q : ℝ) (hj : 0 < j) :
+  Filter.Tendsto (fun n => ↑n * j) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun n => Q ^ 2 / (4 * (↑n * j)) + t / ↑n + v / ↑n ^ 3) Filter.atTop (nhds 0)
+'SSZ.V29.annular_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.improved_inner_comparison {G L r d z : ℝ} (hr : 0 < r) (hs : r ≤ 9 / 4 * G * d)
+  (h : 2 * G * d ≤ 4 / 9 * r + 16 / 27 * L ^ 2 * z ^ 4 / r) : G * r * d ≤ 16 / 27 * L ^ 2 * z ^ 4
+'SSZ.V29.improved_inner_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.residual_square {k t b : ℝ} (ht : 0 ≤ t) (hk : t ≤ k) (hb : 2 * k - t ≤ b) : k ^ 2 ≤ b ^ 2 / 4 + t * b
+'SSZ.V29.residual_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.sharp_inner {G L r d z : ℝ} (hg : 0 < G) (hr : 0 < r) (hz : 0 < z) (hs : r ≤ 9 / 4 * G * d)
+  (h : 2 * G * d ≤ 4 / 9 * r + 16 / 27 * L ^ 2 * z ^ 4 / r) :
+  d ^ 2 / z ^ 8 ≤ 64 * L ^ 2 / (243 * G ^ 2) / z ^ 4 + 64 * L ^ 4 / (729 * G ^ 2) / r ^ 2
+'SSZ.V29.sharp_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.outer_comparison {G L d z z₀ : ℝ} (hg : 0 < G) (hz : 0 < z₀) (hm : z₀ ≤ z)
+  (h : G * (9 / 4 * G * d) * d ≤ 16 / 27 * L ^ 2 * z₀ ^ 4) : d ^ 2 / z ^ 8 ≤ 64 * L ^ 2 / (243 * G ^ 2) / z ^ 4
+'SSZ.V29.outer_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.radial_residual {G L d : ℝ} (hg : 0 < G) (hd : 0 < d) {Z : ℝ → ℝ} (hz : ∀ r > 0, 0 < Z r)
+  (hm : MonotoneOn Z (Set.Ioi 0)) (h : ∀ r > 0, 2 * G * d ≤ 4 / 9 * r + 16 / 27 * L ^ 2 * Z r ^ 4 / r) (r : ℝ)
+  (hr : 0 < r) : max (d ^ 2 / Z r ^ 8 - 64 * L ^ 2 / (243 * G ^ 2) / Z r ^ 4) 0 ≤ 64 * L ^ 4 / (729 * G ^ 2) / r ^ 2
+'SSZ.V29.radial_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.improved_mixed_hardy_bound (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) (hd : 0 < SSZ.V29.distance p u) :
+  SSZPaper.Korrektur.Plateau.J4 p u * SSZ.V29.distance p u ^ 2 ≤
+    SSZ.V29.C p * (SSZPaper.Korrektur.Analytic.matterT (↑u).1 + SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2)
+'SSZ.V29.improved_mixed_hardy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.deficit_bound (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) : SSZ.V28.gap p u ≤ SSZ.V29.C p
+'SSZ.V29.deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.bounded_of_control (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p) :
+  BddAbove (Set.range (SSZ.V28.gap p))
+'SSZ.V29.bounded_of_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.critical_upper (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p) :
+  SSZ.V28.critical p ≤ √(SSZ.V29.C p)
+'SSZ.V29.critical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.finite_plateau_of_control (p : SSZPaper.Korrektur.Analytic.Parameters) (hi : SSZ.V29.IntegralControl p)
+  (hs :
+    ∀ Q > 0,
+      SSZ.M1.quarticInfimum p Q < SSZ.M1.asymptoticPlateau p →
+        ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u) :
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p
+'SSZ.V29.finite_plateau_of_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.no_energy_dichotomy (p : SSZPaper.Korrektur.Analytic.Parameters) {q r : ℝ} (hq : 0 < q) (hr : 0 < r)
+  (u v : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  ¬Filter.Tendsto
+      (fun n =>
+        SSZPaper.Korrektur.Analytic.quarticFunctional p q (u n) +
+          SSZPaper.Korrektur.Analytic.quarticFunctional p r (v n))
+      Filter.atTop (nhds (SSZ.M1.quarticInfimum p (q + r)))
+'SSZ.V29.no_energy_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V29.no_free_limit (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (hQ : 0 < Q)
+  (u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hu :
+    Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (u n)) Filter.atTop
+      (nhds (SSZ.M1.quarticInfimum p Q))) :
+  ¬Filter.Tendsto (fun n => SSZPaper.Korrektur.Plateau.H4 p (u n) - p.m ^ 2 * SSZPaper.Korrektur.Plateau.J4 p (u n))
+      Filter.atTop (nhds 0)
+'SSZ.V29.no_free_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

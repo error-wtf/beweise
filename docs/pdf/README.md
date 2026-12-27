@@ -1,11 +1,12 @@
-# Forschungsarchiv · 76 PDF-Dateien
+# Forschungsarchiv · 77 PDF-Dateien
 
-**1.505 Seiten in fünf Gruppen.** Die Sammlung enthält verschiedene Arbeitsstände. Widersprüche zwischen Fassungen sind möglich. Eine Aussage im PDF hat den Status ihrer jeweiligen Quelle. Insbesondere belegen historische Titel mit „Closure“ keinen vollständigen Lean-Abschluss.
+**1.507 Seiten in fünf Gruppen.** Die Sammlung enthält verschiedene Arbeitsstände. Widersprüche zwischen Fassungen sind möglich. Eine Aussage im PDF hat den Status ihrer jeweiligen Quelle. Insbesondere belegen historische Titel mit „Closure“ keinen vollständigen Lean-Abschluss.
 
 ## Welche Ergebnisse sind formal geprüft?
 
 | Thema | Prüfbare Quelle | Grenze |
 |---|---|---|
+| SSZ V29 | [15 Lean-Sätze](../ssz-v29/README.md) · [Nanoda](../ssz-v29/nanoda.txt) | 5 benötigen IntegralControl |
 | SSZ V28 | [12 Lean-Sätze](../ssz-v28/CheckV28.lean) · [Nanoda](../ssz-v28/nanoda.txt) | 7 benötigen eine Defizitschranke |
 | SSZ V27 | [34 Lean-Sätze und Anschlüsse](../ssz-v27/README.md) | T09 bleibt offen, M0 enthält ein widerlegtes Ziel |
 | RH B11 bis B13 | [B11 und B12](../rh-green-v11-b12/README.md) · [B13](../rh-green-v11-b13/README.md) | Die globale gerichtete Summe ist offen |
@@ -21,6 +22,7 @@ Die Dateien lassen sich im Stammverzeichnis des Repositorys mit `python -IB tool
 
 | Dokument | Seiten |
 |---|---:|
+| [SSZ V29 – Potenzprofil und Hardy-Schranke](nachweise/ssz-v29-potenzprofil.pdf) | 2 |
 | [SSZ V28 – Kritische Ladung](nachweise/ssz-v28-kritische-ladung.pdf) | 2 |
 | [SSZ V27 – Geometrie, Bindung und Plateau](nachweise/ssz-v27-geometrie-bindung-und-plateau.pdf) | 9 |
 | [RH – B13](nachweise/rh-b13.pdf) | 2 |
