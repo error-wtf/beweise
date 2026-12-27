@@ -1,0 +1,10 @@
+HybridB4.parameters18480 (d : ℕ) (hd_prime : Nat.Prime d) (hd_mod : d ≡ 9239 [MOD 18480]) : Parameters
+HybridB4.primeError_eq_R_dQ {d : ℕ} [Fact (Nat.Prime d)] {x : ℝ} (hx : 0 < x) :
+  primeError d 18480 x = HybridB4.R_dQ d 18480 x
+HybridB4.eventually_R_dQ_le_rpow {d : ℕ} [Fact (Nat.Prime d)] (hd_mod : d ≡ 9239 [MOD 18480]) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (x : ℝ) in atTop, HybridB4.R_dQ d 18480 x ≤ x ^ (-1 / 2 + ε)
+HybridB4.hybrid_riemannZeta_ne_zero_of_half_lt_re {s : ℂ} (hs : 1 / 2 < s.re) (hs1 : s ≠ 1) : riemannZeta s ≠ 0
+HybridB4.hybrid_riemannHypothesis : RiemannHypothesis
+'HybridB4.eventually_R_dQ_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridB4.hybrid_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+HYBRID_AUDIT axioms=[propext, Classical.choice, Quot.sound] extra=[] visited=207729 forbiddenHits=[] BAD=0

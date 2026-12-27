@@ -2,7 +2,7 @@
 
 Eigenständige Mathlib-only Lean-4-Formalisierung (`v4.35.0-rc4`, ohne Abhängigkeit von `GreenV5..V10`, `RH_A11` oder `grh-lean`) von §§3–6 aus **Revision 11 — B4** sowie Quellenaudit (`CM_THETA_UNIT_AND_MULTIDIM_AUDIT.md`) zur Einheitenbedingung von `V`, den mehrdimensionalen Frobenius-Paarungen und der `PrimeError`-Schnittstelle am Referenz-Commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
 
-*(Der getrennte `v4.35.0`-Hybrid-Build von `grh-compact@72fead1` für `New.Main` und der zugehörige Adapter folgen in einem separaten Commit auf demselben Branch, sobald der laufende Vollbuild abgeschlossen ist.)*
+*(Der getrennte `v4.35.0`-Hybrid-Build von `grh-compact@72fead1` für `New.Main` (`9839` Jobs, `EXIT=0`) und der kompilierte, transitiv auditierte Adapter liegen unter `hybrid/` (`hybrid/README.md`, `hybrid/HybridAdapter18480.lean`, `hybrid/hybrid_lean.txt`).)*
 
 ## Modul & Theoremumfang
 

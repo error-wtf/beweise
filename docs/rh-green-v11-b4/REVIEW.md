@@ -7,7 +7,8 @@
 - `LEANCHECKER`: `1/1` (nur Replay; `nanoda` nicht verfügbar).
 - `NUMERIC_EXACT_GATES`: `CERT_B4_OK sha256=9d4e287c2a223894baa016d5f67f5ede82bfb4d921938c4b68ace08f2f6fe619`.
 - `MODEL_REVIEW`: `NOT_REVIEWED` (keine unabhängige Zweitmodell- oder Human-Prüfung).
-- `HYBRID_BUILD_GRH_COMPACT`: läuft noch separat unter `leanprover/lean4:v4.35.0` (wird nach Abschluss in einem eigenen Commit ergänzt).
+- `HYBRID_BUILD_GRH_COMPACT`: **ABGESCHLOSSEN** (`grh-compact@72fead1`, `leanprover/lean4:v4.35.0`, Mathlib `56a00585`, `lake build New.Main`: `9839` Jobs, `EXIT=0`).
+- `HYBRID_ADAPTER_18480`: **GRÜN** (`hybrid/HybridAdapter18480.lean`, `EXIT=0`, `visited=207729`, `axioms=[propext, Classical.choice, Quot.sound]`, `extra=[]`, `forbiddenHits=[]`, `BAD=0`, `leanchecker=NOT RUN`).
 - `STANDALONE_RH`: **OFFEN**.
 
 ## Isolierte Mutantentests (B4)
