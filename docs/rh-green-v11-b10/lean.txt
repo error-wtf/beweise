@@ -1,0 +1,66 @@
+GreenV11.B10.circleAvg_exp_int (k : ℤ) :
+  (GreenV11.B10.circleAvg fun θ => Complex.exp (Complex.I * ↑k * ↑θ)) = if k = 0 then 1 else 0
+'GreenV11.B10.circleAvg_exp_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.torusAvg_primeChar_orthogonality (ps : List ℕ) (hnd : ps.Nodup) {n m : ℕ} (hn0 : n ≠ 0) (hm0 : m ≠ 0)
+  (hn : ∀ p ∈ n.primeFactors, p ∈ ps) (hm : ∀ p ∈ m.primeFactors, p ∈ ps) :
+  (GreenV11.B10.torusAvg ps fun θ => GreenV11.B10.primeChar ps θ n * star (GreenV11.B10.primeChar ps θ m)) =
+    if n = m then 1 else 0
+'GreenV11.B10.torusAvg_primeChar_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.exact_quadratic_tensor_energy (ps : List ℕ) (hnd : ps.Nodup) (S : Finset ℕ) (W : ℝ → ℝ) (X : ℝ)
+  (hS0 : ∀ n ∈ S, n ≠ 0) (hSs : ∀ n ∈ S, ∀ p ∈ n.primeFactors, p ∈ ps) :
+  (GreenV11.B10.torusAvg ps fun θ =>
+      ↑‖∑ n ∈ S, ↑(ArithmeticFunction.moebius n) / ↑n * ↑(W (↑n / X)) * GreenV11.B10.primeChar ps θ n‖ ^ 2) =
+    ∑ n ∈ S, ↑(↑(ArithmeticFunction.moebius n) ^ 2 / ↑n ^ 2 * W (↑n / X) ^ 2)
+'GreenV11.B10.exact_quadratic_tensor_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.squarefree_indicator_eq_sum {n : ℕ} (hn : 1 ≤ n) :
+  ArithmeticFunction.moebius n ^ 2 = ∑ d ∈ n.divisors with d ^ 2 ∣ n, ArithmeticFunction.moebius d
+'GreenV11.B10.squarefree_indicator_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.squarefree_count_error_bound {x : ℝ} (hx : 0 ≤ x) :
+  have M := ⌊x⌋₊.sqrt;
+  |∑ d ∈ Finset.Icc 1 M, ↑(ArithmeticFunction.moebius d) * ↑⌊x / ↑d ^ 2⌋₊ -
+        x * ∑ d ∈ Finset.Icc 1 M, ↑(ArithmeticFunction.moebius d) / ↑d ^ 2| ≤
+    √x
+'GreenV11.B10.squarefree_count_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.directed_vanishing_pow (ps : List ℕ) (hnd : ps.Nodup) (S : Finset ℕ) (c : ℕ → ℂ) {j : ℕ} (hj : 1 ≤ j)
+  (hS2 : ∀ n ∈ S, 2 ≤ n) (hSs : ∀ n ∈ S, ∀ p ∈ n.primeFactors, p ∈ ps) :
+  (GreenV11.B10.torusAvg ps fun θ => (∑ n ∈ S, c n * GreenV11.B10.primeChar ps θ n) ^ j) = 0
+'GreenV11.B10.directed_vanishing_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.re_im_sq_split (z : ℂ) : z.re ^ 2 = (‖z‖ ^ 2 + (z ^ 2).re) / 2 ∧ z.im ^ 2 = (‖z‖ ^ 2 - (z ^ 2).re) / 2
+'GreenV11.B10.re_im_sq_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.higher_moment_eq_sum_conv_sq (ps : List ℕ) (hnd : ps.Nodup) (S : Finset ℕ) (c : ℕ → ℂ) (k : ℕ)
+  (hS0 : ∀ n ∈ S, n ≠ 0) (hSs : ∀ n ∈ S, ∀ p ∈ n.primeFactors, p ∈ ps) :
+  (GreenV11.B10.torusAvg ps fun θ => ↑‖∑ n ∈ S, c n * GreenV11.B10.primeChar ps θ n‖ ^ (2 * k)) =
+    ∑ m ∈ GreenV11.B10.prodSupport S k, ↑‖GreenV11.B10.convCoeff S k c m‖ ^ 2
+'GreenV11.B10.higher_moment_eq_sum_conv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.cauchy_schwarz_conv_bound (S : Finset ℕ) (k : ℕ) (c : ℕ → ℂ) (m : ℕ) :
+  have fiber := {f ∈ Fintype.piFinset fun x => S | ∏ i, f i = m};
+  ‖GreenV11.B10.convCoeff S k c m‖ ^ 2 ≤ ↑fiber.card * ∑ f ∈ fiber, ‖∏ i, c (f i)‖ ^ 2
+'GreenV11.B10.cauchy_schwarz_conv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.higher_moment_energy_bound (S : Finset ℕ) (k : ℕ) (c : ℕ → ℂ) (D_max : ℕ)
+  (hD : ∀ m ∈ GreenV11.B10.prodSupport S k, {f ∈ Fintype.piFinset fun x => S | ∏ i, f i = m}.card ≤ D_max) :
+  ∑ m ∈ GreenV11.B10.prodSupport S k, ‖GreenV11.B10.convCoeff S k c m‖ ^ 2 ≤ ↑D_max * (∑ n ∈ S, ‖c n‖ ^ 2) ^ k
+'GreenV11.B10.higher_moment_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.markov_concentration_exponent {ε A X : ℝ} (hε : 0 < ε) (hA : 0 < A) (hX : 1 ≤ X) :
+  have k := ⌈A / ε⌉₊;
+  have δ := ↑k * ε;
+  1 ≤ k ∧ ↑k - 2 * ↑k * ε + (-↑k + δ) ≤ -A ∧ X ^ (↑k - 2 * ↑k * ε) * X ^ (-↑k + δ) ≤ X ^ (-A)
+'GreenV11.B10.markov_concentration_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.deriv_FX_uniform_bound (ps : List ℕ) (S : Finset ℕ) (W' : ℝ → ℝ) {X M : ℝ} (hX : 0 < X)
+  (hS0 : ∀ n ∈ S, n ≠ 0) (hM : ∀ n ∈ S, |W' (↑n / X)| ≤ M) (θ : ℕ → ℝ) :
+  ‖∑ n ∈ S, ↑(ArithmeticFunction.moebius n) / ↑n * -(↑n / ↑X ^ 2) * ↑(W' (↑n / X)) * GreenV11.B10.primeChar ps θ n‖ ≤
+    ↑S.card * M / X ^ 2
+'GreenV11.B10.deriv_FX_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.counterexample_mu_char_star {n : ℕ} (hn : 1 ≤ n) (τ : ℝ) :
+  ↑(ArithmeticFunction.moebius n) * ∏ p ∈ n.primeFactors, -↑p ^ (Complex.I * ↑τ) =
+    ↑(ArithmeticFunction.moebius n) ^ 2 * ↑n ^ (Complex.I * ↑τ)
+'GreenV11.B10.counterexample_mu_char_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.counterexample_W_hat_i_ne_zero :
+  have a := Real.log (5 / 4) / 4;
+  -Complex.I * ((Complex.exp (Complex.I * ↑a) - 1) / Complex.I) ^ 4 ≠ 0
+'GreenV11.B10.counterexample_W_hat_i_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B10.counterexample_onesided_rotation {r : ℝ} (hr : 0 < r) (θ : ℝ) (k : ℤ) :
+  have X_k := Real.exp (Real.pi - θ + 2 * Real.pi * ↑k);
+  have c := ↑r * Complex.exp (Complex.I * ↑θ);
+  (↑X_k ^ Complex.I * c).re = -r ∧ (↑X_k ^ Complex.I * c).re < 0
+'GreenV11.B10.counterexample_onesided_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_GREEN11_B10_CONSTANTS=70 AXIOM_BAD=0 DEP_BAD=0

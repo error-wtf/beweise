@@ -1,0 +1,40 @@
+# Scientific Provenance, Authorship & Governance (Stand 27. Dezember 2026)
+
+## 1. Menschliche Urheberschaft & KI-Assistenzrollen
+
+Im Einklang mit [AUTHORS.md](AUTHORS.md) und der unveränderten [Suite-AUTHORS.md](quellen/riemann-suite/AUTHORS.md):
+
+- **Menschliche Ideengeber:** **Carmen Casu** (in historischen Suite-Dateien auch *Carmen Wrede*) und **Lino Casu** für ihre jeweiligen dokumentierten Forschungsansätze, insbesondere:
+  - *Prime Torus Arithmetic Tensor Geometry (PTATG)*
+  - Primzahlphasen und logarithmische Primzahlfrequenzen
+  - Gerichtete und alternierende Korrelationsstrukturen
+  - Signierte Primzahltensoren
+  - Möbius-Inversion und exakte Producer-Reduktion
+  - Geometrische Interpretation der kritischen Geraden
+  - Fourier-, Mellin- und Landau-Beweisketten
+  - Frobenius-Packungen und arithmetische Höhen (Revision 11, B1–B8)
+  - Quantitative Tensorenergien, höhere Momente, Borel–Cantelli-Konzentration und Ausnahme-Phasenkonstruktion (Revision 11, B10)
+- **KI-Assistenzrollen (begründen keinen eigenen Urheberschafts- oder Copyright-Anspruch):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi und Codex (Forschungsassistenz, Ausarbeitung, Strukturierung, Programmierung, Formalisierung, Audit, Replay).
+- **Dateigenaue Herkunft:** Wo eine Datei eine abweichende oder spezifischere, belegte Herkunft besitzt, hat die dateigenaue Angabe in [register/eigene-lean-dateien.json](register/eigene-lean-dateien.json) und in den historischen Nachträgen von [AUTHORS.md](AUTHORS.md) (10. und 19. Dezember 2026) Vorrang.
+
+## 2. Externe Referenzen (strikt getrennt)
+
+| Referenz | Datum | Rechte-/Quellhinweis | Rolle in diesem Archiv |
+| --- | --- | --- | --- |
+| Levent Alpöge (RH/GRH-Formalisierung mit Claude) | 20.11.2026 | `alpo.ge/remark.pdf` (upstream) | Externe Referenz; kein eigener Anspruch |
+| Luke Sernau / Anthropic (`lsernau/grh-lean@72fead1`) | 25.11.2026 | „Copyright 2026 Anthropic, PBC“ | Externe Referenz für Hybridabschluss `55e7c15` |
+| OpenAI (`openai/math`) | 24.11.–25.12.2026 | Öffentliche Preprints / Repo | Vergleichsgegenstand in [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) |
+
+## 3. Provenienz-Galerie (ChatGPT-Gesprächsauszüge)
+
+Die drei bereitgestellten, byte-identisch deduplizierten Originalscreenshots sind unter [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) mit vollständigen SHA-256-Prüfsummen und transparentem Schwärzungs-/Datenschutzvermerk veröffentlicht (Dateien unter `docs/rh-green-v11-b10/provenance/screenshots/`).
+
+- **Beweisgrenze:** Die Screenshots dokumentieren eine interne Urheberschafts- und Methodendiskussion mit ChatGPT. Sie enthalten **keine** eingebetteten Server-Zeitstempel oder Kontokennungen und stellen für sich genommen **weder** einen Nachweis einer Übernahme durch Dritte **noch** einen zeitlichen Prioritätsbeweis vor dem 24.11.2026 dar.
+
+## 4. Weiterführende Dokumente
+
+- [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md) — überprüfbare Entwicklungs- und Commit-Chronologie seit 2025
+- [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md) — klare Trennung eigener Resultate, externer Sätze, Hybridbeweis und offener Fragen
+- [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) — gleichungs- und zeitstempelbasierter Vergleich mit `openai/math`
+- [EVIDENCE_SHA256SUMS](EVIDENCE_SHA256SUMS) — SHA-256-Prüfsummen der Provenienz-Nachweise
+- [CITATION.cff](CITATION.cff) — maschinenlesbare Zitierdaten

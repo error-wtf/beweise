@@ -40,3 +40,12 @@ Nachtrag 19.12.2026, eigener konformer Lauf: `SegmentationReconstruction2.lean` 
 - Wissenschaftliche Herkunft: Eine zitierte mathematische Idee, eine modernisierte Formalisierung, eine technische Git-Übernahme und eine unabhängige Prüfung sind unterschiedliche Beiträge.
 
 Die [Provenienztabelle](register/eigene-lean-dateien.json) ordnet Dateien anhand ihres SHA-256 und ihrer konkreten Herkunft zu. Originale Dateiköpfe haben Vorrang. [Quellenregister](docs/QUELLEN.md) und [Lizenzübersicht](docs/LIZENZEN.md) ergänzen die Zuordnung.
+
+## Nachtrag 27. Dezember 2026: Revision 11 (B1–B10) & menschliche Urheberschaft
+
+**Carmen Casu** und **Lino Casu** sind die dokumentierten menschlichen Ideengeber ihrer jeweiligen eigenen Forschungsansätze — insbesondere zu *Prime Torus Arithmetic Tensor Geometry (PTATG)*, Primzahlphasen und logarithmischen Primzahlfrequenzen, gerichteten und alternierenden Korrelationsstrukturen, signierten Primzahltensoren, Möbius-Inversion und exakter Producer-Reduktion, geometrischer Interpretation der kritischen Geraden, Fourier-/Mellin-/Landau-Beweisketten, Frobenius-Packungen und arithmetischen Höhen sowie den quantitativen Tensorenergien und höheren Momenten aus Revision 11 (B10).
+
+- **KI-Assistenzrollen (begründen keinen Urheberschafts- oder Copyright-Anspruch):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi und Codex (Forschungsassistenz, Ausarbeitung, Strukturierung, Programmierung, Formalisierung, Audit und Replay).
+- **Wahrung älterer Zuordnungen:** Alle oben stehenden historischen Absätze (einschließlich der Datei- und Satz-Zuordnungen vom 10. und 19. Dezember 2026 sowie der unveränderten [Suite-AUTHORS.md](quellen/riemann-suite/AUTHORS.md)) bleiben unangetastet erhalten.
+- **Externe Referenzen & Hybridabgrenzung:** Alpöge (20.11.2026), Sernau / Anthropic (`lsernau/grh-lean@72fead1`, 25.11.2026, „Copyright 2026 Anthropic, PBC“) sowie `openai/math` (ab 24.11.2026) sind strikt getrennt dokumentiert. Siehe [PROVENANCE_AND_AUTHORSHIP.md](PROVENANCE_AND_AUTHORSHIP.md), [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md), [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md) und [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md).
+- **Offener RH-Status:** Der Hybridbeweis (`55e7c15`, `HybridB4.hybrid_riemannHypothesis : RiemannHypothesis`) baut gültig auf `grh-compact@72fead1` auf. Ein eigenständiger RH-Beweis (sowohl `(PT)` am Ursprung `z = 1` im PTATG-Weg als auch die konkrete CM-Realisierung) bleibt weiterhin **streng offen**.
