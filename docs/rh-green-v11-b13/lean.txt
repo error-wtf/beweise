@@ -1,0 +1,143 @@
+GreenV11.B13.entry (W : ℝ → ℂ) (X : ℝ) (p : ℕ × ℕ) : ℂ
+'GreenV11.B13.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.box (A B : ℕ) : Finset (ℕ × ℕ)
+'GreenV11.B13.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.box_card (A B : ℕ) : (GreenV11.B13.box A B).card = A * B
+'GreenV11.B13.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.mu_bound (d : ℕ) : ‖RH.ProducerReduction.μ d‖ ≤ 1
+'GreenV11.B13.mu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.reduction (W : ℝ → ℂ) {R X : ℝ} (hR : 1 < R) (hX : R < X) (hs : ∀ t ∉ Set.Icc 1 R, W t = 0) :
+  RH.ProducerReduction.T_W W X =
+    -∑ p ∈ GreenV11.B13.box (RH.ProducerReduction.Hcut R X) (RH.ProducerReduction.Hcut R X), GreenV11.B13.entry W X p
+'GreenV11.B13.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.entry_bound {W : ℝ → ℂ} {X : ℝ} (hx : 0 < X)
+  (hk : ∀ (h : ℝ), 0 < h → ‖RH.ProducerReduction.vaughanK W h‖ ≤ h ^ 3) {A B : ℕ} {p : ℕ × ℕ}
+  (hp : p ∈ GreenV11.B13.box A B) : ‖GreenV11.B13.entry W X p‖ ≤ (↑A * ↑B) ^ 2 / X ^ 3
+'GreenV11.B13.entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.sparse_bound {W : ℝ → ℂ} {X : ℝ} (hx : 0 < X)
+  (hk : ∀ (h : ℝ), 0 < h → ‖RH.ProducerReduction.vaughanK W h‖ ≤ h ^ 3) {A B : ℕ} {S : Finset (ℕ × ℕ)}
+  (hs : S ⊆ GreenV11.B13.box A B) : ‖∑ p ∈ S, GreenV11.B13.entry W X p‖ ≤ ↑S.card * ((↑A * ↑B) ^ 2 / X ^ 3)
+'GreenV11.B13.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.rectangle_bound {W : ℝ → ℂ} {X : ℝ} (hx : 0 < X)
+  (hk : ∀ (h : ℝ), 0 < h → ‖RH.ProducerReduction.vaughanK W h‖ ≤ h ^ 3) {A B : ℕ} {S : Finset (ℕ × ℕ)}
+  (hs : S ⊆ GreenV11.B13.box A B) : ‖∑ p ∈ S, GreenV11.B13.entry W X p‖ ≤ (↑A * ↑B / X) ^ 3
+'GreenV11.B13.rectangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.box_mono {A B C D : ℕ} (h : A ≤ C) (k : B ≤ D) : GreenV11.B13.box A B ⊆ GreenV11.B13.box C D
+'GreenV11.B13.box_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.core (H D : ℕ) (S : Finset (ℕ × ℕ)) : Finset (ℕ × ℕ)
+'GreenV11.B13.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.discard {W : ℝ → ℂ} {X : ℝ} (hx : 0 < X)
+  (hk : ∀ (h : ℝ), 0 < h → ‖RH.ProducerReduction.vaughanK W h‖ ≤ h ^ 3) (D H : ℕ) (S : Finset (ℕ × ℕ)) :
+  ‖∑ p ∈ GreenV11.B13.box H H, GreenV11.B13.entry W X p - ∑ p ∈ GreenV11.B13.core H D S, GreenV11.B13.entry W X p‖ ≤
+    2 * (↑D * ↑H / X) ^ 3 + ↑S.card * ((↑H * ↑H) ^ 2 / X ^ 3)
+'GreenV11.B13.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.localization (W : ℝ → ℂ) {R X : ℝ} (hR : 1 < R) (hX : R < X) (hs : ∀ t ∉ Set.Icc 1 R, W t = 0)
+  (hk : ∀ (h : ℝ), 0 < h → ‖RH.ProducerReduction.vaughanK W h‖ ≤ h ^ 3) (D : ℕ) (S : Finset (ℕ × ℕ)) :
+  have H := RH.ProducerReduction.Hcut R X;
+  ‖RH.ProducerReduction.T_W W X + ∑ p ∈ GreenV11.B13.core H D S, GreenV11.B13.entry W X p‖ ≤
+    2 * (↑D * ↑H / X) ^ 3 + ↑S.card * ((↑H * ↑H) ^ 2 / X ^ 3)
+'GreenV11.B13.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.bern (u : ℝ) : ℝ
+'GreenV11.B13.bern' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.bern_bound {u : ℝ} (hu : u ∈ Set.Icc 0 1) : |GreenV11.B13.bern u| ≤ 1 / 8
+'GreenV11.B13.bern_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.variation_budget {v a b c : ℝ} (hv : 1 ≤ v) (ha : |a| ≤ 3) (hb : |b| ≤ 4) (hc : |c| ≤ 1 / 2) :
+  |(-6 * a + 11 * b - 6 * c) / v ^ 4| ≤ 65
+'GreenV11.B13.variation_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.quadrature_budget {h : ℝ} (hh : 0 < h) {z : ℂ} (hz : ‖z‖ ≤ h ^ 3 / 6 * (1 / 8) * (16 + 65 * (5 / 4 - 1))) :
+  ‖z‖ ≤ h ^ 3
+'GreenV11.B13.quadrature_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.scale_budget {X H D R k n : ℝ} (hx : 0 < X) (hh : 0 ≤ H) (hr : 0 < R) (hk : 0 ≤ k) (hH : H ≤ √R * √X)
+  (hD : D ^ 3 ≤ X) (hn : n ≤ k * H) : 2 * (D * H / X) ^ 3 + n * ((H * H) ^ 2 / X ^ 3) ≤ (2 * √R ^ 3 + k * √R ^ 5) / √X
+'GreenV11.B13.scale_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.localized_bound (W : ℝ → ℂ) {R X : ℝ} (hR : 1 < R) (hX : R < X) (hs : ∀ t ∉ Set.Icc 1 R, W t = 0)
+  (hk : ∀ (h : ℝ), 0 < h → ‖RH.ProducerReduction.vaughanK W h‖ ≤ h ^ 3) {D : ℕ} (hD : ↑D ^ 3 ≤ X) {k : ℝ} (hk0 : 0 ≤ k)
+  {S : Finset (ℕ × ℕ)} (hn : ↑S.card ≤ k * ↑(RH.ProducerReduction.Hcut R X)) :
+  ‖RH.ProducerReduction.T_W W X +
+        ∑ p ∈ GreenV11.B13.core (RH.ProducerReduction.Hcut R X) D S, GreenV11.B13.entry W X p‖ ≤
+    (2 * √R ^ 3 + k * √R ^ 5) / √X
+'GreenV11.B13.localized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.one_sided {T B : ℂ} {E : ℝ} (h : ‖T + B‖ ≤ E) : -B.re - E ≤ T.re ∧ T.re ≤ -B.re + E
+'GreenV11.B13.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.rays (H Q : ℕ) : Finset (ℕ × ℕ)
+'GreenV11.B13.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.rays_card (H Q : ℕ) : (GreenV11.B13.rays H Q).card ≤ Q * H
+'GreenV11.B13.rays_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.bothRays (H Q : ℕ) : Finset (ℕ × ℕ)
+'GreenV11.B13.bothRays' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.both_card (H Q : ℕ) : (GreenV11.B13.bothRays H Q).card ≤ 2 * Q * H
+'GreenV11.B13.both_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.ray_mem {H Q u v g : ℕ} (hu : 1 ≤ u) (hv : u ≤ v) (hq : v ≤ Q) (hg : 1 ≤ g) (hh : v * g ≤ H) :
+  (u * g, v * g) ∈ GreenV11.B13.bothRays H Q
+'GreenV11.B13.ray_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B13.slope_localization (W : ℝ → ℂ) {R X : ℝ} (hR : 1 < R) (hX : R < X) (hs : ∀ t ∉ Set.Icc 1 R, W t = 0)
+  (hk : ∀ (h : ℝ), 0 < h → ‖RH.ProducerReduction.vaughanK W h‖ ≤ h ^ 3) {D : ℕ} (hD : ↑D ^ 3 ≤ X) (Q : ℕ) :
+  have H := RH.ProducerReduction.Hcut R X;
+  ‖RH.ProducerReduction.T_W W X + ∑ p ∈ GreenV11.B13.core H D (GreenV11.B13.bothRays H Q), GreenV11.B13.entry W X p‖ ≤
+    (2 * √R ^ 3 + 2 * ↑Q * √R ^ 5) / √X
+'GreenV11.B13.slope_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+DEPS GreenV11.B13.rays []
+DEPS GreenV11.B13.variation_budget []
+DEPS GreenV11.B13.scale_budget []
+DEPS GreenV11.B13.discard [GreenV11.B13.box,
+ GreenV11.B13.entry,
+ GreenV11.B13.core,
+ GreenV11.B13.rectangle_bound,
+ GreenV11.B13.sparse_bound]
+DEPS GreenV11.B13.entry []
+DEPS GreenV11.B13.bern [GreenV11.B13.bern._proof_1]
+DEPS GreenV11.B13.localization [GreenV11.B13.core,
+ GreenV11.B13.entry,
+ GreenV11.B13.box,
+ GreenV11.B13.reduction,
+ GreenV11.B13.discard]
+DEPS GreenV11.B13.box_mono._proof_1_4 []
+DEPS GreenV11.B13.box_mono._simp_1_2 []
+DEPS GreenV11.B13.one_sided []
+DEPS GreenV11.B13.sparse_bound [GreenV11.B13.box, GreenV11.B13.entry, GreenV11.B13.entry_bound]
+DEPS GreenV11.B13.rectangle_bound [GreenV11.B13.box,
+ GreenV11.B13.entry,
+ GreenV11.B13.sparse_bound,
+ GreenV11.B13.box_card]
+DEPS GreenV11.B13.box.eq_1 [GreenV11.B13.box]
+DEPS GreenV11.B13.bothRays [GreenV11.B13.rays]
+DEPS GreenV11.B13.ray_mem._proof_1_2 []
+DEPS GreenV11.B13.quadrature_budget []
+DEPS GreenV11.B13.reduction [GreenV11.B13.box, GreenV11.B13.entry, GreenV11.B13.box.eq_1]
+DEPS GreenV11.B13.box_card [GreenV11.B13.box]
+DEPS GreenV11.B13.ray_mem._proof_1_1 []
+DEPS GreenV11.B13.slope_localization [GreenV11.B13.core,
+ GreenV11.B13.bothRays,
+ GreenV11.B13.entry,
+ GreenV11.B13.localized_bound,
+ GreenV11.B13.both_card]
+DEPS GreenV11.B13.entry_bound._simp_1_3 []
+DEPS GreenV11.B13.ray_mem [GreenV11.B13.bothRays,
+ GreenV11.B13.rays,
+ GreenV11.B13.ray_mem._proof_1_1,
+ GreenV11.B13.ray_mem._proof_1_2]
+DEPS GreenV11.B13.core [GreenV11.B13.box]
+DEPS GreenV11.B13.bern_bound [GreenV11.B13.bern, GreenV11.B13.bern._proof_1, GreenV11.B13.bern.eq_1]
+DEPS GreenV11.B13.box []
+DEPS GreenV11.B13.mu_bound []
+DEPS GreenV11.B13.box_mono._simp_1_3 []
+DEPS GreenV11.B13.bern._proof_1 []
+DEPS GreenV11.B13.bern.eq_1 [GreenV11.B13.bern, GreenV11.B13.bern._proof_1]
+DEPS GreenV11.B13.rays_card [GreenV11.B13.rays]
+DEPS GreenV11.B13.both_card [GreenV11.B13.bothRays, GreenV11.B13.rays, GreenV11.B13.rays_card]
+DEPS GreenV11.B13.box_mono [GreenV11.B13.box,
+ GreenV11.B13.box_mono._simp_1_2,
+ GreenV11.B13.box_mono._simp_1_3,
+ GreenV11.B13.box_mono._proof_1_4]
+DEPS GreenV11.B13.entry_bound._simp_1_2 []
+DEPS GreenV11.B13.entry.eq_1 [GreenV11.B13.entry]
+DEPS GreenV11.B13.entry_bound [GreenV11.B13.box,
+ GreenV11.B13.entry,
+ GreenV11.B13.entry_bound._simp_1_2,
+ GreenV11.B13.entry_bound._simp_1_3,
+ GreenV11.B13.mu_bound]
+DEPS GreenV11.B13.localized_bound [GreenV11.B13.core,
+ GreenV11.B13.entry,
+ GreenV11.B13.localization,
+ GreenV11.B13.scale_budget]
+ALL_GREEN11_B13_CONSTANTS=36 AXIOM_BAD=0 DEP_BAD=0

@@ -1,0 +1,189 @@
+theorem GreenV11.B13.box_card (A B : Nat) : Eq (Finset.card (GreenV11.B13.box A B)) (HMul.hMul A B) := _
+
+theorem GreenV11.B13.mu_bound (d : Nat) : LE.le (Norm.norm (RH.ProducerReduction.μ d)) (OfNat.ofNat 1) := _
+
+theorem GreenV11.B13.reduction (W : Real → Complex) :
+  forall {R X : Real},
+  LT.lt (OfNat.ofNat 1) R → LT.lt R X → (forall (y : Real),
+    Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+  Eq (RH.ProducerReduction.T_W W X)
+    (Neg.neg
+      (Finset.sum (GreenV11.B13.box (RH.ProducerReduction.Hcut R X) (RH.ProducerReduction.Hcut R X))
+        (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p))) :=
+  _
+
+theorem GreenV11.B13.entry_bound :
+  forall {W : Real → Complex} {X : Real},
+  LT.lt (OfNat.ofNat 0) X → (forall (h : Real),
+    LT.lt (OfNat.ofNat 0) h → LE.le (Norm.norm (RH.ProducerReduction.vaughanK W h)) (HPow.hPow h (OfNat.ofNat 3))) →
+  (forall {A B : Nat} {p : Prod Nat Nat},
+  Membership.mem (GreenV11.B13.box A B) p → LE.le (Norm.norm (GreenV11.B13.entry W X p))
+    (HDiv.hDiv (HPow.hPow (HMul.hMul (Nat.cast A) (Nat.cast B)) (OfNat.ofNat 2)) (HPow.hPow X (OfNat.ofNat 3)))) :=
+  _
+
+theorem GreenV11.B13.sparse_bound :
+  forall {W : Real → Complex} {X : Real},
+  LT.lt (OfNat.ofNat 0) X → (forall (h : Real),
+    LT.lt (OfNat.ofNat 0) h → LE.le (Norm.norm (RH.ProducerReduction.vaughanK W h)) (HPow.hPow h (OfNat.ofNat 3))) →
+  (forall {A B : Nat} {S : Finset (Prod Nat Nat)},
+  LE.le S (GreenV11.B13.box A B) → LE.le
+    (Norm.norm (Finset.sum S (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p)))
+    (HMul.hMul (Nat.cast (Finset.card S))
+      (HDiv.hDiv (HPow.hPow (HMul.hMul (Nat.cast A) (Nat.cast B)) (OfNat.ofNat 2)) (HPow.hPow X (OfNat.ofNat 3))))) :=
+  _
+
+theorem GreenV11.B13.rectangle_bound :
+  forall {W : Real → Complex} {X : Real},
+  LT.lt (OfNat.ofNat 0) X → (forall (h : Real),
+    LT.lt (OfNat.ofNat 0) h → LE.le (Norm.norm (RH.ProducerReduction.vaughanK W h)) (HPow.hPow h (OfNat.ofNat 3))) →
+  (forall {A B : Nat} {S : Finset (Prod Nat Nat)},
+  LE.le S (GreenV11.B13.box A B) → LE.le
+    (Norm.norm (Finset.sum S (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p)))
+    (HPow.hPow (HDiv.hDiv (HMul.hMul (Nat.cast A) (Nat.cast B)) X) (OfNat.ofNat 3))) :=
+  _
+
+theorem GreenV11.B13.box_mono :
+  forall {A B C D : Nat}, LE.le A C → LE.le B D → LE.le (GreenV11.B13.box A B) (GreenV11.B13.box C D) :=
+  _
+
+theorem GreenV11.B13.discard :
+  forall {W : Real → Complex} {X : Real},
+  LT.lt (OfNat.ofNat 0) X → (forall (h : Real),
+    LT.lt (OfNat.ofNat 0) h → LE.le (Norm.norm (RH.ProducerReduction.vaughanK W h)) (HPow.hPow h (OfNat.ofNat 3))) →
+  (forall (D H : Nat) (S : Finset (Prod Nat Nat)),
+  LE.le
+    (Norm.norm
+      (HSub.hSub (Finset.sum (GreenV11.B13.box H H) (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p))
+        (Finset.sum (GreenV11.B13.core H D S) (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p))))
+    (HAdd.hAdd
+      (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HDiv.hDiv (HMul.hMul (Nat.cast D) (Nat.cast H)) X) (OfNat.ofNat 3)))
+      (HMul.hMul (Nat.cast (Finset.card S))
+        (HDiv.hDiv (HPow.hPow (HMul.hMul (Nat.cast H) (Nat.cast H)) (OfNat.ofNat 2))
+          (HPow.hPow X (OfNat.ofNat 3)))))) :=
+  _
+
+theorem GreenV11.B13.localization (W : Real → Complex) :
+  forall {R X : Real},
+  LT.lt (OfNat.ofNat 1) R → LT.lt R X → (forall (y : Real),
+    Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+  (forall (h : Real),
+    LT.lt (OfNat.ofNat 0) h → LE.le (Norm.norm (RH.ProducerReduction.vaughanK W h)) (HPow.hPow h (OfNat.ofNat 3))) →
+  (forall (D : Nat) (S : Finset (Prod Nat Nat)),
+  let H : Nat := RH.ProducerReduction.Hcut R X;
+  LE.le
+    (Norm.norm
+      (HAdd.hAdd (RH.ProducerReduction.T_W W X)
+        (Finset.sum (GreenV11.B13.core H D S) (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p))))
+    (HAdd.hAdd
+      (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HDiv.hDiv (HMul.hMul (Nat.cast D) (Nat.cast H)) X) (OfNat.ofNat 3)))
+      (HMul.hMul (Nat.cast (Finset.card S))
+        (HDiv.hDiv (HPow.hPow (HMul.hMul (Nat.cast H) (Nat.cast H)) (OfNat.ofNat 2))
+          (HPow.hPow X (OfNat.ofNat 3)))))) :=
+  _
+
+theorem GreenV11.B13.bern_bound :
+  forall {u : Real},
+  Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) u → LE.le (abs (GreenV11.B13.bern u))
+    (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)) :=
+  _
+
+theorem GreenV11.B13.variation_budget :
+  forall {v a b c : Real},
+  LE.le (OfNat.ofNat 1) v → LE.le (abs a) (OfNat.ofNat 3) → LE.le (abs b) (OfNat.ofNat 4) → LE.le (abs c)
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  LE.le
+    (abs
+      (HDiv.hDiv
+        (HSub.hSub (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 6)) a) (HMul.hMul (OfNat.ofNat 11) b))
+          (HMul.hMul (OfNat.ofNat 6) c)) (HPow.hPow v (OfNat.ofNat 4)))) (OfNat.ofNat 65) :=
+  _
+
+theorem GreenV11.B13.quadrature_budget :
+  forall {h : Real},
+  LT.lt (OfNat.ofNat 0) h → (forall {z : Complex},
+  LE.le (Norm.norm z)
+      (HMul.hMul
+        (HMul.hMul (HDiv.hDiv (HPow.hPow h (OfNat.ofNat 3)) (OfNat.ofNat 6))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)))
+        (HAdd.hAdd (OfNat.ofNat 16)
+          (HMul.hMul (OfNat.ofNat 65) (HSub.hSub (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 4)) (OfNat.ofNat 1))))) →
+  LE.le (Norm.norm z) (HPow.hPow h (OfNat.ofNat 3))) :=
+  _
+
+theorem GreenV11.B13.scale_budget :
+  forall {X H D R k n : Real},
+  LT.lt (OfNat.ofNat 0) X → LE.le (OfNat.ofNat 0) H → LT.lt (OfNat.ofNat 0) R → LE.le (OfNat.ofNat 0) k → LE.le
+      H (HMul.hMul (Real.sqrt R) (Real.sqrt X)) →
+  LE.le (HPow.hPow D (OfNat.ofNat 3)) X → LE.le n (HMul.hMul k H) → LE.le
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HDiv.hDiv (HMul.hMul D H) X) (OfNat.ofNat 3)))
+      (HMul.hMul n (HDiv.hDiv (HPow.hPow (HMul.hMul H H) (OfNat.ofNat 2)) (HPow.hPow X (OfNat.ofNat 3)))))
+    (HDiv.hDiv
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Real.sqrt R) (OfNat.ofNat 3)))
+        (HMul.hMul k (HPow.hPow (Real.sqrt R) (OfNat.ofNat 5)))) (Real.sqrt X)) :=
+  _
+
+theorem GreenV11.B13.localized_bound (W : Real → Complex) :
+  forall {R X : Real},
+  LT.lt (OfNat.ofNat 1) R → LT.lt R X → (forall (y : Real),
+    Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+  (forall (h : Real),
+    LT.lt (OfNat.ofNat 0) h → LE.le (Norm.norm (RH.ProducerReduction.vaughanK W h)) (HPow.hPow h (OfNat.ofNat 3))) →
+  (forall {D : Nat},
+  LE.le (HPow.hPow (Nat.cast D) (OfNat.ofNat 3)) X → (forall {k : Real},
+  LE.le (OfNat.ofNat 0) k → (forall {S : Finset (Prod Nat Nat)},
+  LE.le (Nat.cast (Finset.card S)) (HMul.hMul k (Nat.cast (RH.ProducerReduction.Hcut R X))) → LE.le
+    (Norm.norm
+      (HAdd.hAdd (RH.ProducerReduction.T_W W X)
+        (Finset.sum (GreenV11.B13.core (RH.ProducerReduction.Hcut R X) D S)
+          (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p))))
+    (HDiv.hDiv
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Real.sqrt R) (OfNat.ofNat 3)))
+        (HMul.hMul k (HPow.hPow (Real.sqrt R) (OfNat.ofNat 5)))) (Real.sqrt X))))) :=
+  _
+
+theorem GreenV11.B13.one_sided :
+  forall {T B : Complex} {E : Real},
+  LE.le (Norm.norm (HAdd.hAdd T B)) E → And (LE.le (HSub.hSub (Neg.neg (Complex.re B)) E) (Complex.re T))
+    (LE.le (Complex.re T) (HAdd.hAdd (Neg.neg (Complex.re B)) E)) :=
+  _
+
+theorem GreenV11.B13.rays_card (H Q : Nat) : LE.le (Finset.card (GreenV11.B13.rays H Q)) (HMul.hMul Q H) := _
+
+theorem GreenV11.B13.both_card (H Q : Nat) :
+  LE.le (Finset.card (GreenV11.B13.bothRays H Q)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Q) H) :=
+  _
+
+theorem GreenV11.B13.ray_mem :
+  forall {H Q u v g : Nat},
+  LE.le (OfNat.ofNat 1) u → LE.le u v → LE.le v Q → LE.le (OfNat.ofNat 1) g → LE.le (HMul.hMul v g) H →
+  Membership.mem (GreenV11.B13.bothRays H Q) (Prod.mk (HMul.hMul u g) (HMul.hMul v g)) :=
+  _
+
+theorem GreenV11.B13.slope_localization (W : Real → Complex) :
+  forall {R X : Real},
+  LT.lt (OfNat.ofNat 1) R → LT.lt R X → (forall (y : Real),
+    Not (Membership.mem (Set.Icc (OfNat.ofNat 1) R) y) → Eq (W y) (OfNat.ofNat 0)) →
+  (forall (h : Real),
+    LT.lt (OfNat.ofNat 0) h → LE.le (Norm.norm (RH.ProducerReduction.vaughanK W h)) (HPow.hPow h (OfNat.ofNat 3))) →
+  (forall {D : Nat},
+  LE.le (HPow.hPow (Nat.cast D) (OfNat.ofNat 3)) X → (forall (Q : Nat),
+  let H : Nat := RH.ProducerReduction.Hcut R X;
+  LE.le
+    (Norm.norm
+      (HAdd.hAdd (RH.ProducerReduction.T_W W X)
+        (Finset.sum (GreenV11.B13.core H D (GreenV11.B13.bothRays H Q))
+          (fun (p : Prod Nat Nat) => GreenV11.B13.entry W X p))))
+    (HDiv.hDiv
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Real.sqrt R) (OfNat.ofNat 3)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast Q)) (HPow.hPow (Real.sqrt R) (OfNat.ofNat 5))))
+      (Real.sqrt X)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+
+NANODA_OK 19 stdout-sha256 1d1dcaa1e0fbe0b5b3aa5db37b9f6bcae6eacc0a0bb15e3a24ea24a1db945fbd
