@@ -1,5 +1,9 @@
 # beweise – Forschung von Carmen Casu und Lino Casu
 
+[SSZ V28 · Kritische Ladung und minimierende Folgen](docs/ssz-v28/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v28.html)
+
+12 Lean-Sätze mit Nanoda-Prüfung. Unter jeder festen Energiegrenze unterhalb des Plateaus ist J gleichmäßig beschränkt. Die Schwellenformel setzt ein nach oben beschränktes Defizit voraus.
+
 [SSZ V27 · Geometrie, Bindung und Plateau](docs/ssz-v27/README.md) · [Forschungsportal](https://error-wtf.github.io/ssz-research-portal/ssz-v27.html)
 
 M0 enthält ein widerlegtes Ziel. Für M1 sind acht Ziele formal belegt. T09 liegt als analytischer Entwurf vor. Die Metrikprüfung zeigt Grenzen des Außenastes und eine zentrale Singularität.

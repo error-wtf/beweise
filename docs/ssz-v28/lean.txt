@@ -1,0 +1,56 @@
+SSZ.V28.at_charge (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (hQ : 0 < Q) :
+  SSZ.M1.quarticInfimum p Q = SSZ.M1.asymptoticPlateau p ↔
+    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p), SSZ.V28.gap p u ≤ Q ^ 2
+'SSZ.V28.at_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.positive_gap (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  ∃ u, (SSZ.M1.asymptoticPlateau p / p.m) ^ 2 < SSZ.V28.gap p u
+'SSZ.V28.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.critical_sq (p : SSZPaper.Korrektur.Analytic.Parameters) (hb : BddAbove (Set.range (SSZ.V28.gap p))) :
+  SSZ.V28.critical p ^ 2 = SSZ.V28.ceiling p
+'SSZ.V28.critical_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.critical_gt (p : SSZPaper.Korrektur.Analytic.Parameters) (hb : BddAbove (Set.range (SSZ.V28.gap p))) :
+  SSZ.M1.asymptoticPlateau p / p.m < SSZ.V28.critical p
+'SSZ.V28.critical_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.saturated (p : SSZPaper.Korrektur.Analytic.Parameters) (hb : BddAbove (Set.range (SSZ.V28.gap p))) {Q : ℝ}
+  (hQ : 0 < Q) : SSZ.M1.quarticInfimum p Q = SSZ.M1.asymptoticPlateau p ↔ SSZ.V28.critical p ≤ Q
+'SSZ.V28.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.above (p : SSZPaper.Korrektur.Analytic.Parameters) (hb : BddAbove (Set.range (SSZ.V28.gap p))) {Q : ℝ}
+  (h : SSZ.V28.critical p < Q) : ¬∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u
+'SSZ.V28.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.excess (p : SSZPaper.Korrektur.Analytic.Parameters) (hb : BddAbove (Set.range (SSZ.V28.gap p))) (Q : ℝ)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  Q ^ 2 - SSZ.V28.critical p ^ 2 ≤
+    4 * SSZPaper.Korrektur.Plateau.J4 p u *
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p Q u - SSZ.M1.asymptoticPlateau p)
+'SSZ.V28.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.endpoint (p : SSZPaper.Korrektur.Analytic.Parameters) (hb : BddAbove (Set.range (SSZ.V28.gap p)))
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p (SSZ.V28.critical p)) u ↔
+    SSZ.V28.gap p u = SSZ.V28.ceiling p
+'SSZ.V28.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.escape (p : SSZPaper.Korrektur.Analytic.Parameters) (hb : BddAbove (Set.range (SSZ.V28.gap p))) {Q : ℝ}
+  (h : SSZ.V28.critical p < Q) (u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hu :
+    Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (u n)) Filter.atTop
+      (nhds (SSZ.M1.quarticInfimum p Q))) :
+  Filter.Tendsto (fun n => SSZPaper.Korrektur.Plateau.J4 p (u n)) Filter.atTop Filter.atTop
+'SSZ.V28.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.charge_comparison (p : SSZPaper.Korrektur.Analytic.Parameters) (Q R : ℝ)
+  (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) :
+  4 * SSZPaper.Korrektur.Plateau.J4 p u *
+      (SSZPaper.Korrektur.Analytic.quarticFunctional p R u - SSZPaper.Korrektur.Analytic.quarticFunctional p Q u) =
+    R ^ 2 - Q ^ 2
+'SSZ.V28.charge_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.sublevel_bound (p : SSZPaper.Korrektur.Analytic.Parameters) {a : ℝ} (ha : a < SSZ.M1.asymptoticPlateau p) :
+  ∃ B,
+    ∀ (Q : ℝ) (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      SSZPaper.Korrektur.Analytic.quarticFunctional p Q u ≤ a → SSZPaper.Korrektur.Plateau.J4 p u ≤ B
+'SSZ.V28.sublevel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V28.escape_forces_plateau (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (hQ : 0 < Q)
+  (u : ℕ → SSZPaper.Korrektur.Analytic.QuarticDomain p)
+  (hu :
+    Filter.Tendsto (fun n => SSZPaper.Korrektur.Analytic.quarticFunctional p Q (u n)) Filter.atTop
+      (nhds (SSZ.M1.quarticInfimum p Q)))
+  (hj : Filter.Tendsto (fun n => SSZPaper.Korrektur.Plateau.J4 p (u n)) Filter.atTop Filter.atTop) :
+  SSZ.M1.quarticInfimum p Q = SSZ.M1.asymptoticPlateau p
+'SSZ.V28.escape_forces_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
