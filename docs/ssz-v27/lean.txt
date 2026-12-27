@@ -1,0 +1,130 @@
+SSZPaper.Korrektur.Analytic.explicit_gap (p : SSZPaper.Korrektur.Analytic.Parameters) {Q : ℝ} (h : 0 < Q) :
+  0 < min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ∧
+    ∃ e,
+      min (p.ell / (288 * √3 * p.G)) (SSZPaper.Korrektur.Analytic.mstar p * Q / 4) ≤ e ∧
+        SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e
+'SSZPaper.Korrektur.Analytic.explicit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.binding (p : SSZPaper.Korrektur.Analytic.Parameters) (Q cap : ℝ) (hq : 0 < Q)
+  (hc : 0 < cap) :
+  (∃ e, SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e ∧ 0 < e ∧ e < p.m * Q) ∧
+    ∃ u, SSZPaper.Korrektur.Analytic.capFunctional p cap Q u < p.m * Q
+'SSZPaper.Korrektur.Analytic.binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.tetra_pullback (L : Matrix (Fin 3) (Fin 3) ℝ) :
+  CarmenCore.V25.phaseMetricTensor (SSZ.V27.tetra L) = L.transpose * L
+'SSZ.V27.tetra_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.realize {G : Matrix (Fin 3) (Fin 3) ℝ} (h : G.PosDef) :
+  ∃ L, CarmenCore.V25.phaseMetricTensor (SSZ.V27.tetra L) = G
+'SSZ.V27.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.segment_log {a b : ℝ} (ha : 0 < 1 + a) (hb : 0 < 1 + b) :
+  Real.log (1 + (a + b + a * b)) = Real.log (1 + a) + Real.log (1 + b)
+'SSZ.V27.segment_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.directed {a b T : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < T) :
+  CarmenCore.chartInverse (a / b) = (a - b) / (a + b) ∧
+    (SSZ.V26.Dual.dRel a b = SSZ.V26.Dual.dSum a b T ↔ SSZ.V26.Dual.tHarm a b = T)
+'SSZ.V27.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.rapidity {b T : ℝ} (hb : |b| < 1) (ht : 0 < T) :
+  CarmenCore.chartInverse (CarmenCore.plusTime T b / CarmenCore.minusTime T b) = b
+'SSZ.V27.rapidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.binding_square (m Q C t : ℝ) (hc : 0 < C) :
+  C * t ^ 2 - m * Q * t = C * (t - m * Q / (2 * C)) ^ 2 - m ^ 2 * Q ^ 2 / (4 * C)
+'SSZ.V27.binding_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.binding_optimal (m Q C t : ℝ) (hc : 0 < C) :
+  C * (m * Q / (2 * C)) ^ 2 - m * Q * (m * Q / (2 * C)) ≤ C * t ^ 2 - m * Q * t
+'SSZ.V27.binding_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.quartic_chain (y g : ℝ) : Real.exp (2 * y) * g ^ 4 = 16 * (Real.exp (y / 2) * g / 2) ^ 4
+'SSZ.V27.quartic_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Analytic.unbounded_gravity_collapse_closed (p : SSZPaper.Analytic.Parameters) :
+  SSZPaper.Analytic.UnboundedGravityCollapseTarget p
+'SSZPaper.Analytic.unbounded_gravity_collapse_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Analytic.quartic_positive_infimum_refuted (p : SSZPaper.Analytic.Parameters) :
+  ¬SSZPaper.Analytic.QuarticPositiveInfimumTarget p
+'SSZPaper.Analytic.quartic_positive_infimum_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.log_ratio {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+  Real.exp (2 * (Real.log (a / b) / 2)) = CarmenCore.chartRatio (CarmenCore.chartInverse (a / b))
+'SSZ.V27.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.three_routes {A B s I h : ℝ} (ha : 0 < A) (hs : s = A) (hc : B * s ^ 2 = √A ^ 2) (hi : I = B / √A)
+  (hp : h = B) : h = 1 / A ∧ I * √A = h
+'SSZ.V27.three_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.clock_parts (A b H v : ℝ) :
+  have q := fun u => A - 2 * b * u - H * u ^ 2;
+  (q v + q (-v)) / 2 = A - H * v ^ 2 ∧ (q v - q (-v)) / 2 = -2 * b * v
+'SSZ.V27.clock_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.stationary_split {A b l : ℝ} (ha : 0 < A) :
+  have t := fun z => (z + √(z ^ 2 + A * l ^ 2)) / A;
+  t b - t (-b) = 2 * b / A ∧ t b + t (-b) = 2 * √(b ^ 2 + A * l ^ 2) / A ∧ A * t b ^ 2 - 2 * b * t b = l ^ 2
+'SSZ.V27.stationary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.ppn_match (k : ℝ) : 3 - 2 * k + 2 = 2 ↔ k = 3 / 2
+'SSZ.V27.ppn_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.strong_no_light_ring (z : ℝ) (hz : 0 < z) : z < 2 * Real.exp z - 1
+'SSZ.V27.strong_no_light_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.curvature_floor (x y A r : ℝ) : 4 * (1 - A) ^ 2 / r ^ 4 ≤ x ^ 2 + 4 * y ^ 2 + 4 * (1 - A) ^ 2 / r ^ 4
+'SSZ.V27.curvature_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.conservation (A d dd r : ℝ) (hr : 0 < r) :
+  have rho := (1 - A - r * d) / r ^ 2;
+  have pt := dd / 2 + d / r;
+  (2 * d + r * dd) / r ^ 2 + 2 * (1 - A - r * d) / r ^ 3 = 2 * (pt + rho) / r
+'SSZ.V27.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.flat_threshold_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.FlatThresholdTarget p
+'SSZPaper.Korrektur.Analytic.flat_threshold_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.flat_compactness_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.FlatCompactnessTarget p
+'SSZPaper.Korrektur.Analytic.flat_compactness_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.unbounded_gravity_collapse_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p
+'SSZPaper.Korrektur.Analytic.unbounded_gravity_collapse_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SSZPaper.Korrektur.Analytic.capped_gravity_existence_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.CappedGravityExistenceTarget p
+'SSZPaper.Korrektur.Analytic.capped_gravity_existence_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.cap_compactness_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.CapCompactnessTarget p
+'SSZPaper.Korrektur.Analytic.cap_compactness_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.quartic_positive_infimum_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p
+'SSZPaper.Korrektur.Analytic.quartic_positive_infimum_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.quartic_small_charge_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p
+'SSZPaper.Korrektur.Analytic.quartic_small_charge_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZPaper.Korrektur.Analytic.quartic_compactness_closed (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p
+'SSZPaper.Korrektur.Analytic.quartic_compactness_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.old_envelope_impossible {k d : ℝ} (hk : 0 < k) (hd : 0 < d) : ¬∀ (r : ℝ), 0 < r → k * r * d ≤ 1
+'SSZ.V27.old_envelope_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.inner_patch {G L r d z : ℝ} (hg : 0 < G) (hr : 0 < r) (hs : r ≤ G * d)
+  (h : d ≤ (r + L ^ 2 * z ^ 4 / r) / (2 * G)) : G * r * d ≤ L ^ 2 * z ^ 4
+'SSZ.V27.inner_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.inner_hardy {G L r d z : ℝ} (hg : 0 < G) (hr : 0 < r) (hd : 0 < d) (hz : 0 < z)
+  (h : G * r * d ≤ L ^ 2 * z ^ 4) : d ^ 2 / z ^ 8 ≤ L ^ 4 / G ^ 2 / r ^ 2
+'SSZ.V27.inner_hardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.outer_mass {G L d z : ℝ} (hg : 0 < G) (hz : 0 < z) (h : G * (G * d) * d ≤ L ^ 2 * z ^ 4) :
+  d ^ 2 / z ^ 8 ≤ L ^ 2 / G ^ 2 / z ^ 4
+'SSZ.V27.outer_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.no_split {a b e t : ℝ} (ha : t * e < a) (hb : (1 - t) * e ≤ b) : ¬a + b ≤ e
+'SSZ.V27.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.V27.plateau_of_mixed_estimate (p : SSZPaper.Korrektur.Analytic.Parameters) {C : ℝ} (hc : 0 ≤ C)
+  (hm :
+    ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+      have d :=
+        SSZ.M1.asymptoticPlateau p -
+          (SSZPaper.Korrektur.Analytic.W2 p (↑u).2 + SSZPaper.Korrektur.Analytic.W4 p (↑u).2);
+      0 < d →
+        SSZPaper.Korrektur.Plateau.J4 p u * d ^ 2 ≤
+          C * (SSZPaper.Korrektur.Analytic.matterT (↑u).1 + SSZPaper.Korrektur.Analytic.weightedV p (↑u).1 (↑u).2))
+  (hsub :
+    ∀ Q > 0,
+      SSZ.M1.quarticInfimum p Q < SSZ.M1.asymptoticPlateau p →
+        ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u) :
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p
+'SSZ.V27.plateau_of_mixed_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SSZ.M1.finitePlateauTarget_iff (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p ↔
+    (∃ B,
+        ∀ (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+          4 * SSZPaper.Korrektur.Plateau.J4 p u * (SSZ.M1.asymptoticPlateau p - SSZPaper.Korrektur.Plateau.H4 p u) ≤
+            B) ∧
+      ∀ Q > 0,
+        SSZ.M1.quarticInfimum p Q < SSZ.M1.asymptoticPlateau p →
+          ∃ u, SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u
+'SSZ.M1.finitePlateauTarget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

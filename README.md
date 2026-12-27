@@ -1,5 +1,9 @@
 # beweise – Forschung von Carmen Casu und Lino Casu
 
+[SSZ V27 · Geometrie, Bindung und Plateau](docs/ssz-v27/README.md) · [Forschungsportal](https://error-wtf.github.io/ssz-research-portal/ssz-v27.html)
+
+M0 enthält ein widerlegtes Ziel. Für M1 sind acht Ziele formal belegt. T09 liegt als analytischer Entwurf vor. Die Metrikprüfung zeigt Grenzen des Außenastes und eine zentrale Singularität.
+
 Wir veröffentlichen unsere eigenen Lean-Formalisierungen, Gegenbeispiele und Arbeitsstände zu **Segmented Spacetime (SSZ)** und zu einem **Volterra-Ansatz zur Riemannschen Vermutung (RH)**. Ihr könnt die Aussagen im Quelltext lesen und direkt zu den Prüfprotokollen springen. Es geht darum, was wir tatsächlich begründet haben – nicht nur darum, wann welche Datei existierte.
 **B13** · [Kurze Faktoren und rationale Richtungen](docs/rh-green-v11-b13/README.md). Für das B11-Fenster gilt |K(h)| ≤ h³. 19 Lean-Theoreme prüfen die Lokalisierung und Teilschritte. Die verbleibende gerichtete Summe ist offen.
 

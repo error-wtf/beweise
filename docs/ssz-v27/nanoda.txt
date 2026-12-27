@@ -1,0 +1,256 @@
+theorem SSZPaper.Korrektur.Analytic.explicit_gap (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {Q : Real},
+  LT.lt (OfNat.ofNat 0) Q → And
+    (LT.lt (OfNat.ofNat 0)
+      (Min.min
+        (HDiv.hDiv (SSZPaper.Korrektur.Analytic.Parameters.ell p)
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 288) (Real.sqrt (OfNat.ofNat 3)))
+            (SSZPaper.Korrektur.Analytic.Parameters.G p)))
+        (HDiv.hDiv (HMul.hMul (SSZPaper.Korrektur.Analytic.mstar p) Q) (OfNat.ofNat 4))))
+    (Exists
+      (fun (e : Real) =>
+      And
+        (LE.le
+          (Min.min
+            (HDiv.hDiv (SSZPaper.Korrektur.Analytic.Parameters.ell p)
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 288) (Real.sqrt (OfNat.ofNat 3)))
+                (SSZPaper.Korrektur.Analytic.Parameters.G p)))
+            (HDiv.hDiv (HMul.hMul (SSZPaper.Korrektur.Analytic.mstar p) Q) (OfNat.ofNat 4))) e)
+        (SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e))) :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.binding (p : SSZPaper.Korrektur.Analytic.Parameters) (Q cap : Real)
+  (hq : LT.lt (OfNat.ofNat 0) Q) (hc : LT.lt (OfNat.ofNat 0) cap) :
+  And
+    (Exists
+      (fun (e : Real) =>
+      And (SSZPaper.InfimumWitness (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) e)
+        (And (LT.lt (OfNat.ofNat 0) e) (LT.lt e (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q)))))
+    (Exists
+      (fun (u : SSZPaper.Korrektur.Analytic.CapDomain p cap) =>
+      LT.lt (SSZPaper.Korrektur.Analytic.capFunctional p cap Q u)
+        (HMul.hMul (SSZPaper.Korrektur.Analytic.Parameters.m p) Q))) :=
+  _
+
+theorem SSZ.V27.tetra_pullback (L : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) :
+  Eq (CarmenCore.V25.phaseMetricTensor (SSZ.V27.tetra L)) (HMul.hMul (Matrix.transpose L) L) :=
+  _
+
+theorem SSZ.V27.realize :
+  forall {G : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real},
+  Matrix.PosDef G → Exists
+    (fun (L : Matrix (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 3)) Real) =>
+    Eq (CarmenCore.V25.phaseMetricTensor (SSZ.V27.tetra L)) G) :=
+  _
+
+theorem SSZ.V27.segment_log :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) a) → LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 1) b) → Eq
+    (Real.log (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (HAdd.hAdd a b) (HMul.hMul a b))))
+    (HAdd.hAdd (Real.log (HAdd.hAdd (OfNat.ofNat 1) a)) (Real.log (HAdd.hAdd (OfNat.ofNat 1) b))) :=
+  _
+
+theorem SSZ.V27.directed :
+  forall {a b T : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → LT.lt (OfNat.ofNat 0) T → And
+    (Eq (CarmenCore.chartInverse (HDiv.hDiv a b)) (HDiv.hDiv (HSub.hSub a b) (HAdd.hAdd a b)))
+    (Iff (Eq (SSZ.V26.Dual.dRel a b) (SSZ.V26.Dual.dSum a b T)) (Eq (SSZ.V26.Dual.tHarm a b) T)) :=
+  _
+
+theorem SSZ.V27.rapidity :
+  forall {b T : Real},
+  LT.lt (abs b) (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) T → Eq
+    (CarmenCore.chartInverse (HDiv.hDiv (CarmenCore.plusTime T b) (CarmenCore.minusTime T b))) b :=
+  _
+
+theorem SSZ.V27.binding_square (m Q C t : Real) (hc : LT.lt (OfNat.ofNat 0) C) :
+  Eq (HSub.hSub (HMul.hMul C (HPow.hPow t (OfNat.ofNat 2))) (HMul.hMul (HMul.hMul m Q) t))
+    (HSub.hSub
+      (HMul.hMul C (HPow.hPow (HSub.hSub t (HDiv.hDiv (HMul.hMul m Q) (HMul.hMul (OfNat.ofNat 2) C))) (OfNat.ofNat 2)))
+      (HDiv.hDiv (HMul.hMul (HPow.hPow m (OfNat.ofNat 2)) (HPow.hPow Q (OfNat.ofNat 2)))
+        (HMul.hMul (OfNat.ofNat 4) C))) :=
+  _
+
+theorem SSZ.V27.binding_optimal (m Q C t : Real) (hc : LT.lt (OfNat.ofNat 0) C) :
+  LE.le
+    (HSub.hSub (HMul.hMul C (HPow.hPow (HDiv.hDiv (HMul.hMul m Q) (HMul.hMul (OfNat.ofNat 2) C)) (OfNat.ofNat 2)))
+      (HMul.hMul (HMul.hMul m Q) (HDiv.hDiv (HMul.hMul m Q) (HMul.hMul (OfNat.ofNat 2) C))))
+    (HSub.hSub (HMul.hMul C (HPow.hPow t (OfNat.ofNat 2))) (HMul.hMul (HMul.hMul m Q) t)) :=
+  _
+
+theorem SSZ.V27.quartic_chain (y g : Real) :
+  Eq (HMul.hMul (Real.exp (HMul.hMul (OfNat.ofNat 2) y)) (HPow.hPow g (OfNat.ofNat 4)))
+    (HMul.hMul (OfNat.ofNat 16)
+      (HPow.hPow (HDiv.hDiv (HMul.hMul (Real.exp (HDiv.hDiv y (OfNat.ofNat 2))) g) (OfNat.ofNat 2)) (OfNat.ofNat 4))) :=
+  _
+
+theorem SSZPaper.Analytic.unbounded_gravity_collapse_closed :
+  forall (p : SSZPaper.Analytic.Parameters), SSZPaper.Analytic.UnboundedGravityCollapseTarget p :=
+  _
+
+theorem SSZPaper.Analytic.quartic_positive_infimum_refuted :
+  forall (p : SSZPaper.Analytic.Parameters), Not (SSZPaper.Analytic.QuarticPositiveInfimumTarget p) :=
+  _
+
+theorem SSZ.V27.log_ratio :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → Eq
+    (Real.exp (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv (Real.log (HDiv.hDiv a b)) (OfNat.ofNat 2))))
+    (CarmenCore.chartRatio (CarmenCore.chartInverse (HDiv.hDiv a b))) :=
+  _
+
+theorem SSZ.V27.three_routes :
+  forall {A B s I h : Real},
+  LT.lt (OfNat.ofNat 0) A → Eq s A → Eq (HMul.hMul B (HPow.hPow s (OfNat.ofNat 2)))
+      (HPow.hPow (Real.sqrt A) (OfNat.ofNat 2)) →
+  Eq I (HDiv.hDiv B (Real.sqrt A)) → Eq h B → And (Eq h (HDiv.hDiv (OfNat.ofNat 1) A))
+    (Eq (HMul.hMul I (Real.sqrt A)) h) :=
+  _
+
+theorem SSZ.V27.clock_parts (A b H v : Real) :
+  let q : Real → Real :=
+    fun (u : Real) =>
+    HSub.hSub (HSub.hSub A (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) u)) (HMul.hMul H (HPow.hPow u (OfNat.ofNat 2)));
+  And
+    (Eq (HDiv.hDiv (HAdd.hAdd (q v) (q (Neg.neg v))) (OfNat.ofNat 2))
+      (HSub.hSub A (HMul.hMul H (HPow.hPow v (OfNat.ofNat 2)))))
+    (Eq (HDiv.hDiv (HSub.hSub (q v) (q (Neg.neg v))) (OfNat.ofNat 2))
+      (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 2)) b) v)) :=
+  _
+
+theorem SSZ.V27.stationary_split :
+  forall {A b l : Real},
+  LT.lt (OfNat.ofNat 0) A → (let t : Real → Real :=
+    fun (z : Real) =>
+    HDiv.hDiv
+      (HAdd.hAdd z (Real.sqrt (HAdd.hAdd (HPow.hPow z (OfNat.ofNat 2)) (HMul.hMul A (HPow.hPow l (OfNat.ofNat 2)))))) A;
+  And (Eq (HSub.hSub (t b) (t (Neg.neg b))) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) b) A))
+    (And
+      (Eq (HAdd.hAdd (t b) (t (Neg.neg b)))
+        (HDiv.hDiv
+          (HMul.hMul (OfNat.ofNat 2)
+            (Real.sqrt (HAdd.hAdd (HPow.hPow b (OfNat.ofNat 2)) (HMul.hMul A (HPow.hPow l (OfNat.ofNat 2)))))) A))
+      (Eq (HSub.hSub (HMul.hMul A (HPow.hPow (t b) (OfNat.ofNat 2))) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) b) (t b)))
+        (HPow.hPow l (OfNat.ofNat 2))))) :=
+  _
+
+theorem SSZ.V27.ppn_match (k : Real) :
+  Iff (Eq (HAdd.hAdd (HSub.hSub (OfNat.ofNat 3) (HMul.hMul (OfNat.ofNat 2) k)) (OfNat.ofNat 2)) (OfNat.ofNat 2))
+    (Eq k (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.V27.strong_no_light_ring (z : Real) (hz : LT.lt (OfNat.ofNat 0) z) :
+  LT.lt z (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Real.exp z)) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.V27.curvature_floor (x y A r : Real) :
+  LE.le
+    (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) A) (OfNat.ofNat 2)))
+      (HPow.hPow r (OfNat.ofNat 4)))
+    (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow y (OfNat.ofNat 2))))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) A) (OfNat.ofNat 2)))
+        (HPow.hPow r (OfNat.ofNat 4)))) :=
+  _
+
+theorem SSZ.V27.conservation (A d dd r : Real) (hr : LT.lt (OfNat.ofNat 0) r) :
+  let rho : Real := HDiv.hDiv (HSub.hSub (HSub.hSub (OfNat.ofNat 1) A) (HMul.hMul r d)) (HPow.hPow r (OfNat.ofNat 2));
+  let pt : Real := HAdd.hAdd (HDiv.hDiv dd (OfNat.ofNat 2)) (HDiv.hDiv d r);
+  Eq
+    (HAdd.hAdd (HDiv.hDiv (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) d) (HMul.hMul r dd)) (HPow.hPow r (OfNat.ofNat 2)))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HSub.hSub (HSub.hSub (OfNat.ofNat 1) A) (HMul.hMul r d)))
+        (HPow.hPow r (OfNat.ofNat 3)))) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd pt rho)) r) :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.flat_threshold_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.FlatThresholdTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.flat_compactness_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.FlatCompactnessTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.unbounded_gravity_collapse_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.UnboundedGravityCollapseTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.capped_gravity_existence_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.CappedGravityExistenceTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.cap_compactness_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.CapCompactnessTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.quartic_positive_infimum_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticPositiveInfimumTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.quartic_small_charge_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticSmallChargeTarget p :=
+  _
+
+theorem SSZPaper.Korrektur.Analytic.quartic_compactness_closed :
+  forall (p : SSZPaper.Korrektur.Analytic.Parameters), SSZPaper.Korrektur.Analytic.QuarticCompactnessTarget p :=
+  _
+
+theorem SSZ.V27.old_envelope_impossible :
+  forall {k d : Real},
+  LT.lt (OfNat.ofNat 0) k → LT.lt (OfNat.ofNat 0) d → Not
+    (forall (r : Real), LT.lt (OfNat.ofNat 0) r → LE.le (HMul.hMul (HMul.hMul k r) d) (OfNat.ofNat 1)) :=
+  _
+
+theorem SSZ.V27.inner_patch :
+  forall {G L r d z : Real},
+  LT.lt (OfNat.ofNat 0) G → LT.lt (OfNat.ofNat 0) r → LE.le r (HMul.hMul G d) → LE.le d
+      (HDiv.hDiv (HAdd.hAdd r (HDiv.hDiv (HMul.hMul (HPow.hPow L (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 4))) r))
+        (HMul.hMul (OfNat.ofNat 2) G)) →
+  LE.le (HMul.hMul (HMul.hMul G r) d) (HMul.hMul (HPow.hPow L (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 4))) :=
+  _
+
+theorem SSZ.V27.inner_hardy :
+  forall {G L r d z : Real},
+  LT.lt (OfNat.ofNat 0) G → LT.lt (OfNat.ofNat 0) r → LT.lt (OfNat.ofNat 0) d → LT.lt (OfNat.ofNat 0) z → LE.le
+      (HMul.hMul (HMul.hMul G r) d) (HMul.hMul (HPow.hPow L (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 4))) →
+  LE.le (HDiv.hDiv (HPow.hPow d (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 8)))
+    (HDiv.hDiv (HDiv.hDiv (HPow.hPow L (OfNat.ofNat 4)) (HPow.hPow G (OfNat.ofNat 2))) (HPow.hPow r (OfNat.ofNat 2))) :=
+  _
+
+theorem SSZ.V27.outer_mass :
+  forall {G L d z : Real},
+  LT.lt (OfNat.ofNat 0) G → LT.lt (OfNat.ofNat 0) z → LE.le (HMul.hMul (HMul.hMul G (HMul.hMul G d)) d)
+      (HMul.hMul (HPow.hPow L (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 4))) →
+  LE.le (HDiv.hDiv (HPow.hPow d (OfNat.ofNat 2)) (HPow.hPow z (OfNat.ofNat 8)))
+    (HDiv.hDiv (HDiv.hDiv (HPow.hPow L (OfNat.ofNat 2)) (HPow.hPow G (OfNat.ofNat 2))) (HPow.hPow z (OfNat.ofNat 4))) :=
+  _
+
+theorem SSZ.V27.no_split :
+  forall {a b e t : Real},
+  LT.lt (HMul.hMul t e) a → LE.le (HMul.hMul (HSub.hSub (OfNat.ofNat 1) t) e) b → Not (LE.le (HAdd.hAdd a b) e) :=
+  _
+
+theorem SSZ.V27.plateau_of_mixed_estimate (p : SSZPaper.Korrektur.Analytic.Parameters) :
+  forall {C : Real},
+  LE.le (OfNat.ofNat 0) C → (forall (u : SSZPaper.Korrektur.Analytic.QuarticDomain p),
+    let d : Real :=
+      HSub.hSub (SSZ.M1.asymptoticPlateau p)
+        (HAdd.hAdd (SSZPaper.Korrektur.Analytic.W2 p (Prod.snd (Subtype.val u)))
+          (SSZPaper.Korrektur.Analytic.W4 p (Prod.snd (Subtype.val u))));
+    LT.lt (OfNat.ofNat 0) d → LE.le (HMul.hMul (SSZPaper.Korrektur.Plateau.J4 u) (HPow.hPow d (OfNat.ofNat 2)))
+      (HMul.hMul C
+        (HAdd.hAdd (SSZPaper.Korrektur.Analytic.matterT (Prod.fst (Subtype.val u)))
+          (SSZPaper.Korrektur.Analytic.weightedV p (Prod.fst (Subtype.val u)) (Prod.snd (Subtype.val u)))))) →
+  (forall (Q : Real),
+    GT.gt Q (OfNat.ofNat 0) → LT.lt (SSZ.M1.quarticInfimum p Q) (SSZ.M1.asymptoticPlateau p) → Exists
+      (fun (u : SSZPaper.Korrektur.Analytic.QuarticDomain p) =>
+      SSZPaper.GlobalMinimum (SSZPaper.Korrektur.Analytic.quarticFunctional p Q) u)) →
+  SSZPaper.Korrektur.Plateau.FinitePlateauTarget p :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+
+NANODA_OK 34 stdout-sha256 f4f3507c4b8f6984677400698225d3102fb12ee0d5cdb262a300d36c4c7560a3
