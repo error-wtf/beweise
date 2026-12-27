@@ -1,0 +1,180 @@
+GreenV11.B6.SmallPrime.odd_pow_eq_one_imp_eq_one {s i : ℕ} (hi : Odd i) {x : (ZMod (2 ^ s))ˣ} (hx : x ^ i = 1) : x = 1
+'GreenV11.B6.SmallPrime.odd_pow_eq_one_imp_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.neg_nat_ne_one_zmod_two_pow {p s : ℕ} (hlt : p + 1 < 2 ^ s) : -↑p ≠ 1
+'GreenV11.B6.SmallPrime.neg_nat_ne_one_zmod_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.phi_pow_odd_ne_one.{u_1} {G : Type u_1} [CommGroup G] {p s : ℕ} (hlt : p + 1 < 2 ^ s) {g : G}
+  {φ : G →* (ZMod (2 ^ s))ˣ} (hφg : ↑(φ g) = -↑p) {i : ℕ} (hi : Odd i) : φ g ^ i ≠ 1
+'GreenV11.B6.SmallPrime.phi_pow_odd_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.frobEdge_no_odd_self_loop.{u_1} {G : Type u_1} [CommGroup G] {p s : ℕ} (hlt : p + 1 < 2 ^ s)
+  {g : G} {T : Finset G} {φ : G →* (ZMod (2 ^ s))ˣ} (hφg : ↑(φ g) = -↑p) {σ : G} {i : ℕ}
+  (he : GreenV11.B6.SmallPrime.IsFrobEdge g T s σ i) : g ^ i * σ ≠ σ
+'GreenV11.B6.SmallPrime.frobEdge_no_odd_self_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.frobEdge_no_two_out.{u_1} {G : Type u_1} [CommGroup G] {p s : ℕ} (hlt : p + 1 < 2 ^ s) {g : G}
+  {T : Finset G} {φ : G →* (ZMod (2 ^ s))ˣ} (h3t : GreenV11.B6.SmallPrime.IsThreeTerm s T φ) (hφg : ↑(φ g) = -↑p)
+  {σ : G} {i j : ℕ} (hi : GreenV11.B6.SmallPrime.IsFrobEdge g T s σ i)
+  (hj : GreenV11.B6.SmallPrime.IsFrobEdge g T s σ j) : i = j
+'GreenV11.B6.SmallPrime.frobEdge_no_two_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.frobEdge_no_two_in.{u_1} {G : Type u_1} [CommGroup G] {p s : ℕ} (hlt : p + 1 < 2 ^ s) {g : G}
+  {T : Finset G} {φ : G →* (ZMod (2 ^ s))ˣ} (h3t : GreenV11.B6.SmallPrime.IsThreeTerm s T φ) (hφg : ↑(φ g) = -↑p)
+  {σ ρ : G} {i j : ℕ} (hi : GreenV11.B6.SmallPrime.IsFrobEdge g T s σ i)
+  (hj : GreenV11.B6.SmallPrime.IsFrobEdge g T s ρ j) (heq_end : g ^ i * σ = g ^ j * ρ) : i = j ∧ σ = ρ
+'GreenV11.B6.SmallPrime.frobEdge_no_two_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.frobEdge_no_consecutive.{u_1} {G : Type u_1} [CommGroup G] {p s : ℕ} (hlt : p + 1 < 2 ^ s)
+  {g : G} {T : Finset G} {φ : G →* (ZMod (2 ^ s))ˣ} (h3t : GreenV11.B6.SmallPrime.IsThreeTerm s T φ)
+  (hφg : ↑(φ g) = -↑p) {σ : G} {i j : ℕ} (hi : GreenV11.B6.SmallPrime.IsFrobEdge g T s σ i)
+  (hj : GreenV11.B6.SmallPrime.IsFrobEdge g T s (g ^ i * σ) j) : False
+'GreenV11.B6.SmallPrime.frobEdge_no_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.smallPrimeI_spec.{u_1} {G : Type u_1} [CommGroup G] {g : G} {T : Finset G} {s : ℕ} {σ : G}
+  (h : ∃ i, GreenV11.B6.SmallPrime.IsFrobEdge g T s σ i) :
+  GreenV11.B6.SmallPrime.IsFrobEdge g T s σ (GreenV11.B6.SmallPrime.smallPrimeI g T s σ)
+'GreenV11.B6.SmallPrime.smallPrimeI_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.smallPrimeY_ne_zero_imp_edge.{u_1} {G : Type u_1} [CommGroup G] {p : ℕ} {g : G} {T : Finset G}
+  {s : ℕ} {n : G → ℕ} {σ : G} (hy : GreenV11.B6.SmallPrime.smallPrimeY p g T s n σ ≠ 0) :
+  GreenV11.B6.SmallPrime.IsFrobEdge g T s σ (GreenV11.B6.SmallPrime.smallPrimeI g T s σ)
+'GreenV11.B6.SmallPrime.smallPrimeY_ne_zero_imp_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.smallPrime_isFrobPacking.{u_1} {G : Type u_1} [CommGroup G] [Fintype G] {p s : ℕ} (hp2 : 2 ≤ p)
+  (hlt : p + 1 < 2 ^ s) {g : G} {T : Finset G} {φ : G →* (ZMod (2 ^ s))ˣ}
+  (h3t : GreenV11.B6.SmallPrime.IsThreeTerm s T φ) (hφg : ↑(φ g) = -↑p) {n : G → ℕ} {u Δ : ℕ} (hΔ : Δ ≤ u)
+  (hnT : ∀ σ ∈ T, u ≤ n σ ∧ n σ ≤ u + Δ) :
+  GreenV11.B6.SmallPrime.IsFrobPacking p (fun j σ => g ^ j * σ) n (GreenV11.B6.SmallPrime.smallPrimeI g T s)
+    (GreenV11.B6.SmallPrime.smallPrimeY p g T s n)
+'GreenV11.B6.SmallPrime.smallPrime_isFrobPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.sub_posPart_eq_min (a b : ℝ) : a - max (a - b) 0 = min a b
+'GreenV11.B6.SmallPrime.sub_posPart_eq_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.inert_alpha_eq_tsum {p : ℕ} (hp : 1 < p) :
+  HasSum (fun j => (↑p)⁻¹ ^ (2 * j + 1)) (↑p / (↑p ^ 2 - 1)) ∧ 1 / (↑p - 1) - 1 / (↑p ^ 2 - 1) = ↑p / (↑p ^ 2 - 1)
+'GreenV11.B6.SmallPrime.inert_alpha_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.ramified_alpha_eq_tsum {p : ℕ} (hp : 1 < p) :
+  HasSum (fun j => 1 / 2 * (↑p)⁻¹ ^ (j + 1)) (1 / (2 * (↑p - 1))) ∧
+    1 / (↑p - 1) - 1 / (2 * (↑p - 1)) = 1 / (2 * (↑p - 1))
+'GreenV11.B6.SmallPrime.ramified_alpha_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.tail_geom_le {p s : ℕ} (hp2 : 2 ≤ p) {u : ℝ} (hu : 0 ≤ u) :
+  ∑' (j : ℕ), u * (↑p)⁻¹ ^ (s + j) ≤ 2 * u * 2 ^ (-↑s)
+'GreenV11.B6.SmallPrime.tail_geom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.ramified_neg_pow_ne_one_mod {Q d : ℕ} (hQ_pos : 0 < Q) (hQ4 : 4 ∣ Q) (hd : d ≡ Q / 2 - 1 [MOD Q])
+  {e : ℕ} (_he : 1 ≤ e) : -↑d ^ e ≠ 1
+'GreenV11.B6.SmallPrime.ramified_neg_pow_ne_one_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.overlap_decomp_eq.{u_1} {G : Type u_1} {p : ℕ} (hp : 1 < p) {ω_p α_p : ℝ} (hω : 0 ≤ ω_p)
+  {mask : ℕ → Prop} {w : G → ℝ} {π : ℕ → G → G} {σ : G} {n_σ : ℝ}
+  (hα : HasSum (fun e => if mask e then ω_p * (↑p)⁻¹ ^ e else 0) α_p) (hw_nn : ∀ (τ : G), 0 ≤ w τ) :
+  (α_p * n_σ - ω_p * ∑' (e : ℕ), if mask e then max (w σ / ↑p ^ e - w (π e σ)) 0 else 0) =
+    α_p * (n_σ - w σ) + ω_p * ∑' (e : ℕ), if mask e then min (w σ / ↑p ^ e) (w (π e σ)) else 0
+'GreenV11.B6.SmallPrime.overlap_decomp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.smallPrime_place_bound.{u_1} {G : Type u_1} {p s : ℕ} (hp2 : 2 ≤ p) {ω_p α_p u v Δ : ℝ}
+  (hω_nn : 0 ≤ ω_p) (hω_le : ω_p ≤ 1) (hα_nn : 0 ≤ α_p) (hu : 0 ≤ u) (hv : 0 ≤ v) (_hΔ : 0 ≤ Δ) {mask : ℕ → Prop}
+  {w : G → ℝ} {π : ℕ → G → G} {σ : G} {n_σ y_σ : ℝ} (hα : HasSum (fun e => if mask e then ω_p * (↑p)⁻¹ ^ e else 0) α_p)
+  (hw_nn : ∀ (τ : G), 0 ≤ w τ) (hw_le_u : ∀ (τ : G), w τ ≤ u) (hn_bounds : w σ ≤ n_σ ∧ n_σ ≤ w σ + Δ) (hy_nn : 0 ≤ y_σ)
+  (hmatch : ∀ e < s, mask e → w (π e σ) ≤ v ∨ w σ / ↑p ^ e ≤ y_σ + 1)
+  (huniq : ∀ e₁ < s, ∀ e₂ < s, mask e₁ → mask e₂ → v < w (π e₁ σ) → v < w (π e₂ σ) → e₁ = e₂) (_hmask0 : ¬mask 0) :
+  α_p * n_σ - y_σ ≤
+    (ω_p * ∑' (e : ℕ), if mask e then max (w σ / ↑p ^ e - w (π e σ)) 0 else 0) + 1 + ↑s * v + 2 * u * 2 ^ (-↑s) +
+      α_p * Δ
+'GreenV11.B6.SmallPrime.smallPrime_place_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.div_le_padicValNat_ascFactorial {p : ℕ} [Fact (Nat.Prime p)] (c n : ℕ) :
+  c / p ≤ padicValNat p (GreenV11.B6.SmallPrime.depthLossRoot c n)
+'GreenV11.B6.SmallPrime.div_le_padicValNat_ascFactorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.error_le_padicValNat_depthLossInt {p : ℕ} [Fact (Nat.Prime p)] {c n : ℕ} {E : ℝ}
+  (h2p : 2 * p ≤ c) (hE : E ≤ ↑c / ↑p) : E ≤ ↑(padicValNat p (GreenV11.B6.SmallPrime.depthLossInt c n))
+'GreenV11.B6.SmallPrime.error_le_padicValNat_depthLossInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.smallPrime_sum_le_budget.{u_1} {G : Type u_1} [Fintype G] {p s c : ℕ} [Fact (Nat.Prime p)]
+  (hp2 : 2 ≤ p) (h2p : 2 * p ≤ c) {ω_p α_p u v Δ b₂ : ℝ} (hω_nn : 0 ≤ ω_p) (hω_le : ω_p ≤ 1) (hα_nn : 0 ≤ α_p)
+  (hu : 0 ≤ u) (hv : 0 ≤ v) (hΔ : 0 ≤ Δ) (hbudget : 1 + ↑s * v + 2 * u * 2 ^ (-↑s) + α_p * Δ + 4 * b₂ ≤ ↑c / ↑p)
+  {mask : ℕ → Prop} {w : G → ℝ} {π : ℕ → G → G} {n y : G → ℕ}
+  (hα : HasSum (fun e => if mask e then ω_p * (↑p)⁻¹ ^ e else 0) α_p) (hw_nn : ∀ (τ : G), 0 ≤ w τ)
+  (hw_le_u : ∀ (τ : G), w τ ≤ u) (hn_bounds : ∀ (σ : G), w σ ≤ ↑(n σ) ∧ ↑(n σ) ≤ w σ + Δ)
+  (hmatch : ∀ (σ : G), ∀ e < s, mask e → w (π e σ) ≤ v ∨ w σ / ↑p ^ e ≤ ↑(y σ) + 1)
+  (huniq : ∀ (σ : G), ∀ e₁ < s, ∀ e₂ < s, mask e₁ → mask e₂ → v < w (π e₁ σ) → v < w (π e₂ σ) → e₁ = e₂)
+  (hmask0 : ¬mask 0) :
+  ∑ σ, (α_p * ↑(n σ) + 4 * b₂ - ↑(y σ)) ≤
+    (∑ σ, ω_p * ∑' (e : ℕ), if mask e then max (w σ / ↑p ^ e - w (π e σ)) 0 else 0) +
+      ∑ σ, ↑(padicValNat p (GreenV11.B6.SmallPrime.depthLossInt c (n σ)))
+'GreenV11.B6.SmallPrime.smallPrime_sum_le_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.smallPrime_budget_of_scales {p k s : ℕ} {x x₁ b a u v Δ b₂ N₁ α_p C : ℝ} (hx : 1 ≤ x)
+  (hp_pos : 0 < p) (hpk : p ≤ k) (hk_pos : 0 < k) (hk_le : ↑k ≤ 3 * x ^ 5) (hs_pow : x ^ 11 ≤ 2 ^ s)
+  (hs_le : ↑s ≤ 32 * Real.log x) (hx1 : x ^ 100 ≤ x₁) (hb_nn : 0 ≤ b) (ha_le : a ≤ 2 * x * b) (hu_eq : u = a / x)
+  (hv_eq : v = a / x₁) (hb2_le : b₂ ≤ v + N₁) (hN1_le : N₁ ≤ C * x ^ 11 * Real.log x) (hΔ_eq : Δ = x ^ 42)
+  (hα_le : α_p ≤ 1) {c : ℕ} (hc_ge : 60 * b / ↑k ≤ ↑c)
+  (hscale :
+    1 + (32 * Real.log x + 4) * (2 * b / x ^ 99) + 4 * b / x ^ 11 + x ^ 42 + 4 * (C * x ^ 11 * Real.log x) ≤
+      20 * b / (3 * x ^ 10))
+  (h2k : 2 * k ≤ c) : 2 * p ≤ c ∧ 1 + ↑s * v + 2 * u * 2 ^ (-↑s) + α_p * Δ + 4 * b₂ ≤ ↑c / ↑p
+'GreenV11.B6.SmallPrime.smallPrime_budget_of_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.SmallPrime.largePrime_conditions_of_scales {p k c n_σ Δ : ℕ} {b w_σ : ℝ} (hk_pos : 0 < k) (hkp : k < p)
+  (hb_nn : 0 ≤ b) (hn_le : ↑n_σ ≤ 2 * b) (hc_ge : 60 * b / ↑k ≤ ↑c) (hc_Δ : Δ ≤ c) (hn_w : ↑n_σ ≤ w_σ + ↑Δ)
+  (hw_nn : 0 ≤ w_σ) : (n_σ - c) / p ≤ c ∧ ↑(n_σ - c) ≤ w_σ
+'GreenV11.B6.SmallPrime.largePrime_conditions_of_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.exists_four_squares_eq_neg_two_padicInt (p : ℕ) [Fact (Nat.Prime p)] : ∃ a, ∑ j, a j ^ 2 = -2
+'GreenV11.B6.Carry.exists_four_squares_eq_neg_two_padicInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.mv_inv_eq_of_mul_eq_one.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] {f g : MvPowerSeries Φ K}
+  (h : f * g = 1) : f⁻¹ = g
+'GreenV11.B6.Carry.mv_inv_eq_of_mul_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.inv_integral_of_const_eq_one_mv.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) {E : MvPowerSeries Φ K} (hE : GreenV11.B6.Carry.IsIntegralSeries v E)
+  (hE0 : MvPowerSeries.constantCoeff E = 1) : GreenV11.B6.Carry.IsIntegralSeries v E⁻¹
+'GreenV11.B6.Carry.inv_integral_of_const_eq_one_mv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.isIntegralSeries_prod.{u_1, u_2, u_3} {K : Type u_1} {Φ : Type u_2} {ι : Type u_3} [Field K]
+  (v : AddValuation K (WithTop ℚ)) (s : Finset ι) {f : ι → MvPowerSeries Φ K}
+  (hf : ∀ i ∈ s, GreenV11.B6.Carry.IsIntegralSeries v (f i)) : GreenV11.B6.Carry.IsIntegralSeries v (∏ i ∈ s, f i)
+'GreenV11.B6.Carry.isIntegralSeries_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.five_copy_theta_inversion.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommRing R] [CommRing A]
+  (expL : R → A) (hexp0 : expL 0 = 1) (hexp_add : ∀ (x y : R), expL (x + y) = expL x * expL y) {a : Fin 4 → R}
+  (ha : ∑ j, a j ^ 2 = -2) {θ θ_inv E_inv : A} {θ_copy E : Fin 4 → A} (hθ : θ = expL (-1)) (hθ_inv : θ_inv * θ = 1)
+  (hE : ∀ (j : Fin 4), E j = expL (a j ^ 2) * θ_copy j) (hE_inv : E_inv * ∏ j, E j = 1) :
+  θ_inv = E_inv * (θ * ∏ j, θ_copy j)
+'GreenV11.B6.Carry.five_copy_theta_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.five_copy_theta_product_inversion.{u_1, u_2} {ι : Type u_1} {A : Type u_2} [CommRing A] (s : Finset ι)
+  (c : ι → ℕ) (θ θ_inv E_inv : ι → A) (θ_copy : ι → Fin 4 → A)
+  (hinv : ∀ i ∈ s, θ_inv i = E_inv i * (θ i * ∏ j, θ_copy i j)) :
+  ∏ i ∈ s, θ_inv i ^ c i = (∏ i ∈ s, E_inv i ^ c i) * ((∏ i ∈ s, θ i ^ c i) * ∏ j, ∏ i ∈ s, θ_copy i j ^ c i)
+'GreenV11.B6.Carry.five_copy_theta_product_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.HasLargeSplit.mono.{u_1} {X : Type u_1} {N : (X →₀ ℕ) → ℝ} {k : ℕ} {D : X →₀ ℕ} {r r' : ℝ}
+  (h : GreenV11.B6.Carry.HasLargeSplit N k D r) (hle : r' ≤ r) : GreenV11.B6.Carry.HasLargeSplit N k D r'
+'GreenV11.B6.Carry.HasLargeSplit.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.HasLargeSplit.mul.{u_1} {X : Type u_1} {N : (X →₀ ℕ) → ℝ} {k k' : ℕ} {D D' : X →₀ ℕ} {r r' : ℝ}
+  (h : GreenV11.B6.Carry.HasLargeSplit N k D r) (h' : GreenV11.B6.Carry.HasLargeSplit N k' D' r') (hr : 0 ≤ r)
+  (hr' : 0 ≤ r') : GreenV11.B6.Carry.HasLargeSplit N (k + k') (D + D') (r * r')
+'GreenV11.B6.Carry.HasLargeSplit.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.IsCarriedBy.mul.{u_1, u_2} {K : Type u_1} {X : Type u_2} [CommRing K] {nrm : K → ℝ}
+  (hnrm_nn : ∀ (x : K), 0 ≤ nrm x) (hnrm_mul : ∀ (x y : K), nrm (x * y) ≤ nrm x * nrm y)
+  (hnrm_sum :
+    ∀ (s : Finset ((X →₀ ℕ) × (X →₀ ℕ))) (f : (X →₀ ℕ) × (X →₀ ℕ) → K),
+      s.Nonempty → ∃ i ∈ s, nrm (∑ j ∈ s, f j) ≤ nrm (f i))
+  {N : (X →₀ ℕ) → ℝ} {k k' : ℕ} {H H' : MvPowerSeries X K} (h : GreenV11.B6.Carry.IsCarriedBy nrm N k H)
+  (h' : GreenV11.B6.Carry.IsCarriedBy nrm N k' H') : GreenV11.B6.Carry.IsCarriedBy nrm N (k + k') (H * H')
+'GreenV11.B6.Carry.IsCarriedBy.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.five_copy_isCarriedBy.{u_1, u_2} {K : Type u_1} {X : Type u_2} [CommRing K] {nrm : K → ℝ}
+  (hnrm_nn : ∀ (x : K), 0 ≤ nrm x) (hnrm_mul : ∀ (x y : K), nrm (x * y) ≤ nrm x * nrm y)
+  (hnrm_sum :
+    ∀ (s : Finset ((X →₀ ℕ) × (X →₀ ℕ))) (f : (X →₀ ℕ) × (X →₀ ℕ) → K),
+      s.Nonempty → ∃ i ∈ s, nrm (∑ j ∈ s, f j) ≤ nrm (f i))
+  {N : (X →₀ ℕ) → ℝ} {θ_inv E_inv θ : MvPowerSeries X K} {θ_copy : Fin 4 → MvPowerSeries X K}
+  (hinv : θ_inv = E_inv * θ * θ_copy 0 * θ_copy 1 * θ_copy 2 * θ_copy 3)
+  (h0 : GreenV11.B6.Carry.IsCarriedBy nrm N 1 (E_inv * θ))
+  (hc : ∀ (j : Fin 4), GreenV11.B6.Carry.IsCarriedBy nrm N 1 (θ_copy j)) : GreenV11.B6.Carry.IsCarriedBy nrm N 5 θ_inv
+'GreenV11.B6.Carry.five_copy_isCarriedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.six_plus_six_split.{u_1} {X : Type u_1} {N : (X →₀ ℕ) → ℝ} {b a' : X →₀ ℕ} {r₁ r₂ : ℝ}
+  (h1 : GreenV11.B6.Carry.HasLargeSplit N 6 b r₁) (h2 : GreenV11.B6.Carry.HasLargeSplit N 6 a' r₂) (hr₁ : 0 ≤ r₁)
+  (hr₂ : 0 ≤ r₂) : GreenV11.B6.Carry.HasLargeSplit N 12 (b + a') (r₁ * r₂)
+'GreenV11.B6.Carry.six_plus_six_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.shiftEnergy_eq_norm_sq.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [CompleteSpace E] (U : E →ₗᵢ[ℂ] E) (f : E) :
+  inner ℂ f (2 • f - U f - (ContinuousLinearMap.adjoint U.toContinuousLinearMap) f) = ↑(‖f - U f‖ ^ 2)
+'GreenV11.B6.Carry.shiftEnergy_eq_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.transitionCount_eq_half_energy.{u_1} {G : Type u_1} [Group G] [Fintype G] (T : Finset G) (g : G) :
+  have f := fun σ => if σ ∈ T then 1 else 0;
+  ↑{σ ∈ T | g * σ ∉ T}.card = 1 / 2 * ∑ σ, (f σ - f (g * σ)) ^ 2
+'GreenV11.B6.Carry.transitionCount_eq_half_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.addChar_norm_eq_one.{u_1} {G : Type u_1} [CommGroup G] [Fintype G] (ϑ : AddChar (Additive G) ℂ)
+  (x : G) : ‖ϑ (Additive.ofMul x)‖ = 1
+'GreenV11.B6.Carry.addChar_norm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.arithmeticEnergy_spectral_diag.{u_1, u_2} {G : Type u_1} {ι : Type u_2} [CommGroup G] [Fintype G]
+  (T : Finset G) (S : Finset ι) (a : ι → ℝ) (g : ι → G) :
+  have lam := fun ϑ => 2 * ∑ i ∈ S, a i * (1 - (ϑ (Additive.ofMul (g i))).re);
+  ∑ i ∈ S, a i * ↑{σ ∈ T | g i * σ ∉ T}.card =
+      1 / (2 * ↑(Fintype.card G)) * ∑ ϑ, lam ϑ * ‖∑ σ ∈ T, star (ϑ (Additive.ofMul σ))‖ ^ 2 ∧
+    (∀ i ∈ S, 0 ≤ a i → ∀ (ϑ : AddChar (Additive G) ℂ), 0 ≤ 2 * a i * (1 - (ϑ (Additive.ofMul (g i))).re)) ∧ lam 0 = 0
+'GreenV11.B6.Carry.arithmeticEnergy_spectral_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B6.Carry.sieve_integral_eq_sum (c : ℕ → ℝ) {x : ℝ} (hx : 1 ≤ x) :
+  ∫ (t : ℝ) in 1..x, (∑ n ∈ Finset.Icc 1 ⌊t⌋₊, c n) / t ^ 2 = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, c n * (1 / ↑n - 1 / x)
+'GreenV11.B6.Carry.sieve_integral_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_GREEN11_B6_CONSTANTS=116 AXIOM_BAD=0 DEP_BAD=0
