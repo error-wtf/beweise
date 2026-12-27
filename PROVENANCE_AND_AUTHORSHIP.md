@@ -28,7 +28,7 @@ Im Einklang mit [AUTHORS.md](AUTHORS.md) und der unveränderten [Suite-AUTHORS.m
 
 ## 3. Provenienz-Galerie (ChatGPT-Gesprächsauszüge)
 
-Die drei bereitgestellten, byte-identisch deduplizierten Originalscreenshots sind unter [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) mit vollständigen SHA-256-Prüfsummen und transparentem Schwärzungs-/Datenschutzvermerk veröffentlicht (Dateien unter `docs/rh-green-v11-b10/provenance/screenshots/`).
+Die ersten drei bereitgestellten, byte-identisch deduplizierten Originalscreenshots sind unter [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) mit vollständigen SHA-256-Prüfsummen und transparentem Schwärzungs-/Datenschutzvermerk veröffentlicht (Dateien unter `docs/rh-green-v11-b10/provenance/screenshots/`).
 
 - **Beweisgrenze:** Die Screenshots dokumentieren eine interne Urheberschafts- und Methodendiskussion mit ChatGPT. Sie enthalten **keine** eingebetteten Server-Zeitstempel oder Kontokennungen und stellen für sich genommen **weder** einen Nachweis einer Übernahme durch Dritte **noch** einen zeitlichen Prioritätsbeweis vor dem 24.11.2026 dar.
 
@@ -40,3 +40,5 @@ Die drei bereitgestellten, byte-identisch deduplizierten Originalscreenshots sin
 - [EVIDENCE_SHA256SUMS](EVIDENCE_SHA256SUMS) — SHA-256-Prüfsummen der Provenienz-Nachweise
 - [CITATION.cff](CITATION.cff) — maschinenlesbare Zitierdaten
 - [Live-Portalseite (SSZ Research Portal)](https://error-wtf.github.io/ssz-research-portal/provenance.html) — *Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu*
+
+Der [Gesprächsrückblick, Auszüge 4–6](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md#gesprächsrückblick) führt geometrische Zeta-Arbeiten auf Februar 2025 und den Primzahlphasentorus auf den 04.10.2026 zurück. Die [Chronologie](OPENAI_MATH_COMPARISON.md#vorgeschichte-laut-gesprächsrückblick) trennt diese rückblickenden Angaben von der Lean-Formalisierung im Dezember 2026.

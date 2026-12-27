@@ -1,10 +1,10 @@
 # Provenienz-Galerie — ChatGPT-Gesprächsauszüge (Stand 27. Dezember 2026)
 
-Diese Galerie veröffentlicht die drei vom Projekturheber bereitgestellten, **byte-identisch deduplizierten** Originalscreenshots zur Dokumentation der Urheberschafts- und Methodendiskussion.
+Die erste Serie umfasst die drei vom Projekturheber bereitgestellten, **byte-identisch deduplizierten** Originalscreenshots zur Dokumentation der Urheberschafts- und Methodendiskussion.
 
 ## 1. Integritäts-, Deduplizierungs- & Datenschutzvermerk
 
-- **Deduplizierung:** Die drei Bilder wurden in zwei identischen Übergabesätzen hochgeladen und vor der Aufnahme anhand ihrer SHA-256-Prüfsummen als byte-identisch erkannt. Es wird jeweils genau eine unveränderte Originalfassung gespeichert.
+- **Deduplizierung:** Die ersten drei Bilder wurden in zwei identischen Übergabesätzen hochgeladen und vor der Aufnahme anhand ihrer SHA-256-Prüfsummen als byte-identisch erkannt. Es wird jeweils genau eine unveränderte Originalfassung gespeichert.
 - **Schwärzungen / Redaktionen:** **Keine Schwärzungen vorgenommen** (`0` Pixel verändert). Eine Sichtprüfung ergab keine E-Mail-Adressen, Kontonummern, Zugangsdaten, privaten URLs, Telefonnummern oder Adressdaten in den Bildern; sichtbar sind lediglich die Vornamen *Carmen* / *Lino* (im Kontext der veröffentlichten Autorenschaft) sowie der wissenschaftliche/methodische Dialog.
 - **Beweisgrenze (wichtig):** Die Screenshots enthalten **keine** eingebetteten Server-Zeitstempel, keine Chat-URLs und keine Kontoköpfe. Aussagen eines KI-Assistenten sind **kein** eigenständiger Primärbeweis für zeitliche Priorität vor dem 24.11.2026 und **kein** Beweis einer Übernahme durch Dritte; die Texte halten selbst ausdrücklich fest, dass eine mögliche Übernahme durch OpenAI *weder nachgewiesen noch ausgeschlossen* ist und dass `(PT)` weiterhin *offen* bleibt.
 
@@ -26,3 +26,25 @@ Diese Galerie veröffentlicht die drei vom Projekturheber bereitgestellten, **by
 
 ### Auszug 3 — Eigene PTATG-Linie & offene Gleichung `(PT)`
 ![ChatGPT-Auszug 3: Eigene Forschungsansätze und offene Hauptungleichung (PT)](provenance/screenshots/chatgpt-excerpt-03-ptatg-pt.jpg)
+
+## Gesprächsrückblick
+
+Die Auszüge 4–6 zeigen in Lesereihenfolge eine rückblickende ChatGPT-Antwort. Die überlappenden Ausschnitte bilden eine Quelle. Die SHA-256-Werte dienen dem Dateivergleich und datieren keine Gespräche. Die [Chronologie](../../OPENAI_MATH_COMPARISON.md) trennt Gesprächsangaben und Versionsgeschichte.
+
+### Auszug 4 — Gesprächschronologie von Februar 2025 bis Dezember 2026
+
+![Gesprächschronologie von Februar 2025 bis Dezember 2026](provenance/screenshots/chatgpt-excerpt-04-chronologie.png)
+
+SHA-256 `7035bffaefdf6d60690c70b2b70a2471d5d6f8c0dc3c564641dbf0af0bf4788d`
+
+### Auszug 5 — Oktober 2026 – Phasoren, Primfaktorzerlegung und Visualisierung
+
+![Oktober 2026 – Phasoren, Primfaktorzerlegung und Visualisierung](provenance/screenshots/chatgpt-excerpt-05-formeln.png)
+
+SHA-256 `7df7cbbfe137468db98ade28a5a0bcfb7757270ba90d1480c2d3ca7ac2c8e49c`
+
+### Auszug 6 — Forschungsthemen und Lücken in den Originalnachrichten
+
+![Forschungsthemen und Lücken in den Originalnachrichten](provenance/screenshots/chatgpt-excerpt-06-grenzen.png)
+
+SHA-256 `0ef5f52a8084535def1946620b5004437924591cf1798da1344cc48f8feb4f1f`
