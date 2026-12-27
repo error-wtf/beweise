@@ -1,5 +1,7 @@
 # beweise – Forschung von Carmen Casu und Lino Casu
 
+[PDF-Archiv · 76 Dokumente und 1.505 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
+
 [SSZ V28 · Kritische Ladung und minimierende Folgen](docs/ssz-v28/README.md) · [Online lesen](https://error-wtf.github.io/ssz-research-portal/ssz-v28.html)
 
 12 Lean-Sätze mit Nanoda-Prüfung. Unter jeder festen Energiegrenze unterhalb des Plateaus ist J gleichmäßig beschränkt. Die Schwellenformel setzt ein nach oben beschränktes Defizit voraus.
