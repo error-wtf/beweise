@@ -1,0 +1,204 @@
+GreenV11.B5.Packing.depthLossRoot_eq_prod (c n : ℕ) :
+  GreenV11.B5.Packing.depthLossRoot c n = ∏ j ∈ Finset.Icc 1 c, (n - c + j)
+'GreenV11.B5.Packing.depthLossRoot_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.Packing.depthLossRoot_pos (c n : ℕ) : 0 < GreenV11.B5.Packing.depthLossRoot c n
+'GreenV11.B5.Packing.depthLossRoot_pos' depends on axioms: [propext]
+GreenV11.B5.Packing.factorial_dvd_depthLossRoot (c n : ℕ) : c.factorial ∣ GreenV11.B5.Packing.depthLossRoot c n
+'GreenV11.B5.Packing.factorial_dvd_depthLossRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.Packing.factorial_dvd_mul_depthLossRoot (c n : ℕ) :
+  n.factorial ∣ (n - c).factorial * GreenV11.B5.Packing.depthLossRoot c n
+'GreenV11.B5.Packing.factorial_dvd_mul_depthLossRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.Packing.padicValNat_factorial_eq_div_add {p : ℕ} [Fact (Nat.Prime p)] (m : ℕ) :
+  padicValNat p m.factorial = m / p + padicValNat p (m / p).factorial
+'GreenV11.B5.Packing.padicValNat_factorial_eq_div_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.Packing.padicValNat_factorial_le_div_add_depthLoss {p : ℕ} [Fact (Nat.Prime p)] {c n : ℕ}
+  (hℓ : (n - c) / p ≤ c) :
+  padicValNat p n.factorial ≤ (n - c) / p + padicValNat p (GreenV11.B5.Packing.depthLossInt c n)
+'GreenV11.B5.Packing.padicValNat_factorial_le_div_add_depthLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GreenV11.B5.Packing.largePrime_isFrobPacking.{u_1} {Φ : Type u_1} [Fintype Φ] (p c : ℕ) (π_eq : Φ ≃ Φ) (n : Φ → ℕ)
+  (hℓ : ∀ (σ : Φ), (n σ - c) / p ≤ c) :
+  GreenV11.B5.Packing.IsFrobPacking p (fun x => ⇑π_eq) n (fun x => 1) (GreenV11.B5.Packing.largePrimeY p c π_eq n)
+'GreenV11.B5.Packing.largePrime_isFrobPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.Packing.largePrime_val_sub_y_le.{u_1} {Φ : Type u_1} {p c : ℕ} [Fact (Nat.Prime p)] (π_eq : Φ ≃ Φ)
+  {n : Φ → ℕ} {w : Φ → ℝ} (σ : Φ) (hℓ : (n σ - c) / p ≤ c) (hupper : ↑(n σ - c) ≤ w σ)
+  (hlower : w (π_eq σ) ≤ ↑(n (π_eq σ))) :
+  ↑(padicValNat p (n σ).factorial) - ↑(GreenV11.B5.Packing.largePrimeY p c π_eq n σ) ≤
+    max (w σ / ↑p - w (π_eq σ)) 0 + ↑(padicValNat p (GreenV11.B5.Packing.depthLossInt c (n σ)))
+'GreenV11.B5.Packing.largePrime_val_sub_y_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.Packing.largePrime_sum_le_inertBudget.{u_1} {Φ : Type u_1} [Fintype Φ] {p c : ℕ} [Fact (Nat.Prime p)]
+  (π_eq : Φ ≃ Φ) {n : Φ → ℕ} {w : Φ → ℝ} (hw : ∀ (σ : Φ), 0 < w σ) (hℓ : ∀ (σ : Φ), (n σ - c) / p ≤ c)
+  (hupper : ∀ (σ : Φ), ↑(n σ - c) ≤ w σ) (hlower : ∀ (σ : Φ), w (π_eq σ) ≤ ↑(n (π_eq σ))) :
+  ∑ σ, (↑(padicValNat p (n σ).factorial) - ↑(GreenV11.B5.Packing.largePrimeY p c π_eq n σ)) ≤
+    ∑ σ, ∑' (j : ℕ), max (w σ / ↑p ^ (2 * j + 1) - w ((π_eq ^ (2 * j + 1)) σ)) 0 +
+      ∑ σ, ↑(padicValNat p (GreenV11.B5.Packing.depthLossInt c (n σ)))
+'GreenV11.B5.Packing.largePrime_sum_le_inertBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.val_natCast_nonneg.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ)) (n : ℕ) : 0 ≤ v ↑n
+'GreenV11.B5.DiffOp.val_natCast_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.mv_inv_eq_of_mul_eq_one.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] {f g : MvPowerSeries Φ K}
+  (h : f * g = 1) : f⁻¹ = g
+'GreenV11.B5.DiffOp.mv_inv_eq_of_mul_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.val_sum_ge_of_forall_ge.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) (s : Finset ι) (f : ι → K) (B : WithTop ℚ) (h : ∀ r ∈ s, B ≤ v (f r)) :
+  B ≤ v (∑ r ∈ s, f r)
+'GreenV11.B5.DiffOp.val_sum_ge_of_forall_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.val_natCast_eq_padicValNat.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1) (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0) {n : ℕ}
+  (hn : n ≠ 0) : v ↑n = ↑↑(padicValNat p n)
+'GreenV11.B5.DiffOp.val_natCast_eq_padicValNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.isIntegralMV_one.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) : GreenV11.B5.DiffOp.IsIntegralMV v 1
+'GreenV11.B5.DiffOp.isIntegralMV_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.isIntegralMV_add.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] (v : AddValuation K (WithTop ℚ))
+  {F G : MvPowerSeries Φ K} (hF : GreenV11.B5.DiffOp.IsIntegralMV v F) (hG : GreenV11.B5.DiffOp.IsIntegralMV v G) :
+  GreenV11.B5.DiffOp.IsIntegralMV v (F + G)
+'GreenV11.B5.DiffOp.isIntegralMV_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.isIntegralMV_mul.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] (v : AddValuation K (WithTop ℚ))
+  {F G : MvPowerSeries Φ K} (hF : GreenV11.B5.DiffOp.IsIntegralMV v F) (hG : GreenV11.B5.DiffOp.IsIntegralMV v G) :
+  GreenV11.B5.DiffOp.IsIntegralMV v (F * G)
+'GreenV11.B5.DiffOp.isIntegralMV_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.isIntegralMV_smul.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] (v : AddValuation K (WithTop ℚ))
+  {c : K} (hc : 0 ≤ v c) {F : MvPowerSeries Φ K} (hF : GreenV11.B5.DiffOp.IsIntegralMV v F) :
+  GreenV11.B5.DiffOp.IsIntegralMV v (c • F)
+'GreenV11.B5.DiffOp.isIntegralMV_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.isIntegralMV_pderiv.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) (t : Φ) {F : MvPowerSeries Φ K} (hF : GreenV11.B5.DiffOp.IsIntegralMV v F) :
+  GreenV11.B5.DiffOp.IsIntegralMV v ((MvPowerSeries.pderiv t) F)
+'GreenV11.B5.DiffOp.isIntegralMV_pderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.map_subtype_liftToValRing.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) (F : MvPowerSeries Φ K) (hF : GreenV11.B5.DiffOp.IsIntegralMV v F) :
+  (MvPowerSeries.map (GreenV11.B5.DiffOp.valRing v).subtype) (GreenV11.B5.DiffOp.liftToValRing v F hF) = F
+'GreenV11.B5.DiffOp.map_subtype_liftToValRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.inv_integral_of_const_eq_one.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) {V : MvPowerSeries Φ K} (hV : GreenV11.B5.DiffOp.IsIntegralMV v V)
+  (hV0 : MvPowerSeries.constantCoeff V = 1) : GreenV11.B5.DiffOp.IsIntegralMV v V⁻¹
+'GreenV11.B5.DiffOp.inv_integral_of_const_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.pderiv_mul_eq_kappa_smul.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] {κ : K} (hκ : κ ≠ 0)
+  {Ψ F : MvPowerSeries Φ K} {L : Φ → MvPowerSeries Φ K}
+  (hF_deriv : ∀ (t : Φ), (MvPowerSeries.pderiv t) F = F * (κ • (MvPowerSeries.pderiv t) Ψ + L t)) (t : Φ)
+  (Q : MvPowerSeries Φ K) : (MvPowerSeries.pderiv t) (Q * F) = κ • (F * GreenV11.B5.DiffOp.logDerivOp κ Ψ L t Q)
+'GreenV11.B5.DiffOp.pderiv_mul_eq_kappa_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.logDerivOp_integral.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) {κ : K} (hκ_inv : 0 ≤ v κ⁻¹) {Ψ Q : MvPowerSeries Φ K} {L : Φ → MvPowerSeries Φ K}
+  (t : Φ) (hΨ : GreenV11.B5.DiffOp.IsIntegralMV v Ψ) (hL : GreenV11.B5.DiffOp.IsIntegralMV v (L t))
+  (hQ : GreenV11.B5.DiffOp.IsIntegralMV v Q) :
+  GreenV11.B5.DiffOp.IsIntegralMV v (GreenV11.B5.DiffOp.logDerivOp κ Ψ L t Q)
+'GreenV11.B5.DiffOp.logDerivOp_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.redMV_logDerivOp.{u_1, u_2, u_3} {K : Type u_1} {Φ : Type u_2} {R : Type u_3} [Field K] [CommRing R]
+  (v : AddValuation K (WithTop ℚ)) (red : ↥(GreenV11.B5.DiffOp.valRing v) →+* R) {κ : K} (hκ_inv_pos : 0 < v κ⁻¹)
+  (hred_kill : ∀ (x : ↥(GreenV11.B5.DiffOp.valRing v)), 0 < v ↑x → red x = 0) {Ψ Q : MvPowerSeries Φ K}
+  {L : Φ → MvPowerSeries Φ K} (t : Φ) (hΨ : GreenV11.B5.DiffOp.IsIntegralMV v Ψ)
+  (hL : GreenV11.B5.DiffOp.IsIntegralMV v (L t)) (hQ : GreenV11.B5.DiffOp.IsIntegralMV v Q) :
+  (MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v (GreenV11.B5.DiffOp.logDerivOp κ Ψ L t Q) ⋯) =
+    (MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v Q hQ) *
+      (MvPowerSeries.pderiv t) ((MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v Ψ hΨ))
+'GreenV11.B5.DiffOp.redMV_logDerivOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.pderiv_comm_mv.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [CommRing K] (s t : Φ)
+  (F : MvPowerSeries Φ K) :
+  (MvPowerSeries.pderiv s) ((MvPowerSeries.pderiv t) F) = (MvPowerSeries.pderiv t) ((MvPowerSeries.pderiv s) F)
+'GreenV11.B5.DiffOp.pderiv_comm_mv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.coeff_foldr_pderiv.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [CommRing K] (l : List Φ)
+  (F : MvPowerSeries Φ K) (β : Φ →₀ ℕ) :
+  (MvPowerSeries.coeff β) (List.foldr (fun t G => (MvPowerSeries.pderiv t) G) F l) =
+    (∏ t ∈ l.toFinset, ↑((β t + List.count t l).factorial / (β t).factorial)) *
+      (MvPowerSeries.coeff (β + ∑ t ∈ l.toFinset, fun₀ | t => List.count t l)) F
+'GreenV11.B5.DiffOp.coeff_foldr_pderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.coeff_iterDeriv.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] [CharZero K] (τ : Φ →₀ ℕ)
+  (F : MvPowerSeries Φ K) (β : Φ →₀ ℕ) :
+  (MvPowerSeries.coeff β) (GreenV11.B5.DiffOp.iterDeriv τ F) =
+    (∏ t ∈ τ.support, ↑(β t + τ t).factorial / ↑(β t).factorial) * (MvPowerSeries.coeff (β + τ)) F
+'GreenV11.B5.DiffOp.coeff_iterDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.exists_integral_Q_iterDeriv.{u_1, u_2, u_3} {K : Type u_1} {Φ : Type u_2} {R : Type u_3} [Field K]
+  [CommRing R] (v : AddValuation K (WithTop ℚ)) (red : ↥(GreenV11.B5.DiffOp.valRing v) →+* R) {κ : K} (hκ_ne : κ ≠ 0)
+  (hκ_inv_pos : 0 < v κ⁻¹) (hred_kill : ∀ (x : ↥(GreenV11.B5.DiffOp.valRing v)), 0 < v ↑x → red x = 0)
+  {Ψ F : MvPowerSeries Φ K} {L : Φ → MvPowerSeries Φ K} (hΨ : GreenV11.B5.DiffOp.IsIntegralMV v Ψ)
+  (hL : ∀ (t : Φ), GreenV11.B5.DiffOp.IsIntegralMV v (L t))
+  (hF_deriv : ∀ (t : Φ), (MvPowerSeries.pderiv t) F = F * (κ • (MvPowerSeries.pderiv t) Ψ + L t)) (τ : Φ →₀ ℕ) :
+  ∃ Q,
+    ∃ (hQ : GreenV11.B5.DiffOp.IsIntegralMV v Q),
+      GreenV11.B5.DiffOp.iterDeriv τ F = κ ^ Finsupp.degree τ • (F * Q) ∧
+        (MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v Q hQ) =
+          ∏ t ∈ τ.support,
+            (MvPowerSeries.pderiv t) ((MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v Ψ hΨ)) ^ τ t
+'GreenV11.B5.DiffOp.exists_integral_Q_iterDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.weightOf_add.{u_1} {Φ : Type u_1} (ω : Φ → ℕ) (γ₁ γ₂ : Φ →₀ ℕ) :
+  GreenV11.B5.DiffOp.weightOf ω (γ₁ + γ₂) = GreenV11.B5.DiffOp.weightOf ω γ₁ + GreenV11.B5.DiffOp.weightOf ω γ₂
+'GreenV11.B5.DiffOp.weightOf_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.weightOf_single.{u_1} {Φ : Type u_1} (ω : Φ → ℕ) (σ : Φ) (k : ℕ) :
+  (GreenV11.B5.DiffOp.weightOf ω fun₀ | σ => k) = ω σ * k
+'GreenV11.B5.DiffOp.weightOf_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.IsLowestTerm.one.{u_1, u_2} {Φ : Type u_1} {R : Type u_2} [CommRing R] [Nontrivial R] (ω : Φ → ℕ) :
+  GreenV11.B5.DiffOp.IsLowestTerm ω 1 0 1
+'GreenV11.B5.DiffOp.IsLowestTerm.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.IsLowestTerm.mul.{u_1, u_2} {Φ : Type u_1} {R : Type u_2} [CommRing R] [IsDomain R] {ω : Φ → ℕ}
+  {f g : MvPowerSeries Φ R} {α β : Φ →₀ ℕ} {c d : R} (hf : GreenV11.B5.DiffOp.IsLowestTerm ω f α c)
+  (hg : GreenV11.B5.DiffOp.IsLowestTerm ω g β d) : GreenV11.B5.DiffOp.IsLowestTerm ω (f * g) (α + β) (c * d)
+'GreenV11.B5.DiffOp.IsLowestTerm.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.IsLowestTerm.pow.{u_1, u_2} {Φ : Type u_1} {R : Type u_2} [CommRing R] [IsDomain R] {ω : Φ → ℕ}
+  {f : MvPowerSeries Φ R} {α : Φ →₀ ℕ} {c : R} (hf : GreenV11.B5.DiffOp.IsLowestTerm ω f α c) (m : ℕ) :
+  GreenV11.B5.DiffOp.IsLowestTerm ω (f ^ m) (m • α) (c ^ m)
+'GreenV11.B5.DiffOp.IsLowestTerm.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.IsLowestTerm.prod.{u_1, u_2, u_3} {Φ : Type u_1} {R : Type u_2} {ι : Type u_3} [CommRing R]
+  [IsDomain R] {ω : Φ → ℕ} (s : Finset ι) {f : ι → MvPowerSeries Φ R} {α : ι → Φ →₀ ℕ} {c : ι → R}
+  (hf : ∀ x ∈ s, GreenV11.B5.DiffOp.IsLowestTerm ω (f x) (α x) (c x)) :
+  GreenV11.B5.DiffOp.IsLowestTerm ω (∏ x ∈ s, f x) (∑ x ∈ s, α x) (∏ x ∈ s, c x)
+'GreenV11.B5.DiffOp.IsLowestTerm.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.isLowestTerm_pderiv_of_packing.{u_1, u_2} {Φ : Type u_1} {R : Type u_2} [Fintype Φ] [CommRing R]
+  {p : ℕ} (hp : 1 < p) {pr : ℕ → Φ → Φ} (hpr_inj : ∀ (e : ℕ), Function.Injective (pr e)) {n i y : Φ → ℕ}
+  (hpack : GreenV11.B5.Packing.IsFrobPacking p pr n i y) {I : ℕ} (hI : ∀ (σ : Φ), y σ ≠ 0 → i σ ≤ I)
+  {ψbar : MvPowerSeries Φ R}
+  (hsupp :
+    ∀ (t : Φ) (d : Φ →₀ ℕ),
+      (MvPowerSeries.coeff d) ((MvPowerSeries.pderiv t) ψbar) ≠ 0 ↔ ∃ e τ, Odd e ∧ pr e τ = t ∧ d = fun₀ | τ => p ^ e)
+  {σ : Φ} (hyσ : y σ ≠ 0) :
+  ∃ c,
+    GreenV11.B5.DiffOp.IsLowestTerm (fun τ => if y τ ≠ 0 then 1 else p ^ I) ((MvPowerSeries.pderiv (pr (i σ) σ)) ψbar)
+      (fun₀ | σ => p ^ i σ) c
+'GreenV11.B5.DiffOp.isLowestTerm_pderiv_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.val_coeff_Q_eq_zero_of_packing.{u_1, u_2, u_3} {K : Type u_1} {Φ : Type u_2} {R : Type u_3}
+  [Fintype Φ] [Field K] [CommRing R] [IsDomain R] (v : AddValuation K (WithTop ℚ))
+  (red : ↥(GreenV11.B5.DiffOp.valRing v) →+* R)
+  (hunit_iff : ∀ (x : ↥(GreenV11.B5.DiffOp.valRing v)), red x ≠ 0 → v ↑x = 0) {p : ℕ} (hp : 1 < p) {pr : ℕ → Φ → Φ}
+  (hpr_inj : ∀ (e : ℕ), Function.Injective (pr e)) {n i y : Φ → ℕ}
+  (hpack : GreenV11.B5.Packing.IsFrobPacking p pr n i y) {Ψ Q : MvPowerSeries Φ K}
+  (hΨ : GreenV11.B5.DiffOp.IsIntegralMV v Ψ) (hQ : GreenV11.B5.DiffOp.IsIntegralMV v Q)
+  (hsupp :
+    ∀ (t : Φ) (d : Φ →₀ ℕ),
+      (MvPowerSeries.coeff d)
+            ((MvPowerSeries.pderiv t) ((MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v Ψ hΨ))) ≠
+          0 ↔
+        ∃ e τ, Odd e ∧ pr e τ = t ∧ d = fun₀ | τ => p ^ e)
+  (τ : Φ →₀ ℕ) (hτ : τ = ∑ σ, fun₀ | pr (i σ) σ => y σ)
+  (hredQ :
+    (MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v Q hQ) =
+      ∏ t ∈ τ.support,
+        (MvPowerSeries.pderiv t) ((MvPowerSeries.map red) (GreenV11.B5.DiffOp.liftToValRing v Ψ hΨ)) ^ τ t) :
+  v ((MvPowerSeries.coeff (∑ σ, fun₀ | σ => p ^ i σ * y σ)) Q) = 0
+'GreenV11.B5.DiffOp.val_coeff_Q_eq_zero_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.exists_coeff_split_F.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] [CharZero K] {p : ℕ}
+  [Fact (Nat.Prime p)] (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1)
+  (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0) {κ : K} (hκ_ne : κ ≠ 0) (hκ : v κ = ↑(-1 + 1 / (↑p - 1)))
+  {F Q : MvPowerSeries Φ K} {α τ : Φ →₀ ℕ} (hF_inv : F⁻¹ * F = 1)
+  (hQ_eq : GreenV11.B5.DiffOp.iterDeriv τ F = κ ^ Finsupp.degree τ • (F * Q))
+  (hQ_unit : v ((MvPowerSeries.coeff α) Q) = 0) :
+  ∃ β γ,
+    β + γ = α ∧
+      v ((MvPowerSeries.coeff γ) F⁻¹) + v ((MvPowerSeries.coeff (β + τ)) F) ≤
+        ↑(-(1 - 1 / (↑p - 1)) * ↑(Finsupp.degree τ) - ∑ t ∈ τ.support, ↑(padicValNat p (τ t).factorial))
+'GreenV11.B5.DiffOp.exists_coeff_split_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreenV11.B5.DiffOp.exists_coeff_split_unscaled.{u_1, u_2} {K : Type u_1} {Φ : Type u_2} [Field K] [CharZero K] {p : ℕ}
+  [Fact (Nat.Prime p)] (v : AddValuation K (WithTop ℚ)) (hvp : v ↑p = ↑1)
+  (hvq : ∀ (q : ℕ), Nat.Prime q → q ≠ p → v ↑q = 0) {κ ϖ : K} {ρ_p : ℚ} (hκ_ne : κ ≠ 0)
+  (hκ : v κ = ↑(-1 + 1 / (↑p - 1))) (hϖ : v ϖ = ↑ρ_p) {Θ Q : MvPowerSeries Φ K} {α τ : Φ →₀ ℕ} (hΘ_inv : Θ⁻¹ * Θ = 1)
+  (hQ_eq :
+    GreenV11.B5.DiffOp.iterDeriv τ ((MvPowerSeries.rescale fun x => ϖ) Θ) =
+      κ ^ Finsupp.degree τ • ((MvPowerSeries.rescale fun x => ϖ) Θ * Q))
+  (hQ_unit : v ((MvPowerSeries.coeff α) Q) = 0) :
+  ∃ β γ,
+    β + γ = α ∧
+      v ((MvPowerSeries.coeff γ) Θ⁻¹) + v ((MvPowerSeries.coeff (β + τ)) Θ) ≤
+        ↑(-(1 - 1 / (↑p - 1)) * ↑(Finsupp.degree τ) - ρ_p * ↑(Finsupp.degree (α + τ)) -
+            ∑ t ∈ τ.support, ↑(padicValNat p (τ t).factorial))
+'GreenV11.B5.DiffOp.exists_coeff_split_unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_GREEN11_B5_CONSTANTS=87 AXIOM_BAD=0 DEP_BAD=0
