@@ -2,6 +2,8 @@
 
 [PDF-Archiv · 82 Dokumente und 1.514 Seiten](docs/pdf/README.md) · [Durchsuchbarer Katalog](https://error-wtf.github.io/ssz-research-portal/forschungsarchiv.html)
 
+[SSZ V35 · Eindeutigkeit der ISCO](docs/ssz-v35/README.md) · [SSZ V34 · Lichtbahn und Originalshooting](docs/ssz-v34/README.md)
+
 [SSZ V33 · Vakuumfluss und globale Schranke](docs/ssz-v33/README.md) · [Interaktive Rechnung](https://error-wtf.github.io/ssz-research-portal/weak-field.html#v33)
 
 [SSZ V32 · Metrik und Perihelfaktor](docs/ssz-v32/README.md) · [Metriken vergleichen](https://error-wtf.github.io/ssz-research-portal/weak-field.html#v32)
