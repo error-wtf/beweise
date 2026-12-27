@@ -39,3 +39,4 @@ Die drei bereitgestellten, byte-identisch deduplizierten Originalscreenshots sin
 - [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) — gleichungs- und zeitstempelbasierter Vergleich mit `openai/math`
 - [EVIDENCE_SHA256SUMS](EVIDENCE_SHA256SUMS) — SHA-256-Prüfsummen der Provenienz-Nachweise
 - [CITATION.cff](CITATION.cff) — maschinenlesbare Zitierdaten
+- [Live-Portalseite (SSZ Research Portal)](https://error-wtf.github.io/ssz-research-portal/provenance.html) — *Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu*

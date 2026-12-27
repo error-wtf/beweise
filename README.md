@@ -6,6 +6,17 @@ Wir veröffentlichen unsere eigenen Lean-Formalisierungen, Gegenbeispiele und Ar
 
 **Nachtrag vom 26.12.2026** · [Green-Bilanz und Gegenmodell](docs/rh-green-audit/README.md). Die Gleichheit der beiden positiven Energien liefert keinen Widerspruch. Der RH-Beweis bleibt offen.
 
+## Revision 11 (B1–B10), Provenienz & Live-Portal (Stand 27.12.2026)
+
+| Bereich | Stand | Einstieg |
+|---|---|---|
+| **Eigenständige Theoreme (V6–V9 + B1–B10)** | **792** öffentliche Mathlib-only Theoreme (ohne V5, ohne geparktes V10, ohne Hybrid) | [B10: `QuantitativePrimeTorus.lean`](docs/rh-green-v11-b10/README.md) · [B9: Lubin–Tate & PTATG-Fenster](docs/rh-green-v11-b9/README.md) |
+| **Gültiger formaler Hybridbeweis (separat)** | `HybridB4.hybrid_riemannHypothesis : RiemannHypothesis` (`55e7c15`, nutzt `grh-compact@72fead1`, Lean `v4.35.0`) | [HybridAdapter18480.lean](docs/rh-green-v11-b4/hybrid/HybridAdapter18480.lean) |
+| **Eigenständiger RH-Beweis** | **Streng offen** — im PTATG-Weg: `(PT)` am Ursprung `z = 1`; im CM-Theta-Weg: konkrete CM-Realisierung & Testform-Transfer | [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md) |
+| **Urheberschaft & Provenienz** | Carmen Casu & Lino Casu (menschliche Ideengeber); KI-Werkzeuge (ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex, Mistral Vibe) ohne Urheberschaftsanspruch | [AUTHORS.md](AUTHORS.md) · [CITATION.cff](CITATION.cff) · [PROVENANCE_AND_AUTHORSHIP.md](PROVENANCE_AND_AUTHORSHIP.md) |
+| **Chronologie, Vergleich & Galerie** | Commit-Chronologie seit 2025, sachlicher Vergleich mit `openai/math` (offene Provenienzfrage), 3 deduplizierte Originalscreenshots + SHA-256 | [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md) · [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) · [PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) · [EVIDENCE_SHA256SUMS](EVIDENCE_SHA256SUMS) |
+| **Live-Portal** | Öffentliche Unterseite *Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu* | [error-wtf.github.io/ssz-research-portal/provenance.html](https://error-wtf.github.io/ssz-research-portal/provenance.html) |
+
 ## Was wir selbst beigetragen haben
 
 | Eigener Beitrag | Was nachprüfbar ist |
