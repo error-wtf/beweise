@@ -1,52 +1,46 @@
-# Autorenschaft, Rollen und Datierung
+# Authorship, Roles, and Dating
 
-Dieses Archiv wird für Carmen Casu und Lino Casu zusammengestellt. Die beiden stehen im Copyright-Hinweis für ihre eigenen Anteile und die neue Sammlung. Bingsi (Hermes Agent; beim Aufbau dieses Stands gpt-6.2-sol) hat als KI-Assistenz inventarisiert, dokumentiert und Replays ausgeführt. Eine Assistenzrolle ist keine Zuschreibung fremder Mathematik und begründet hier keinen Copyright-Anspruch.
+This archive is compiled for Carmen Casu and Lino Casu. Both are named in the copyright notice for their own contributions and the new compilation. Bingsi (Hermes Agent; `gpt-6.2-sol` at the time this snapshot was built) assisted as an AI tool with inventorying, documenting, and running replays. An assistance role does not attribute third-party mathematics and establishes no copyright claim here.
 
-Die ursprüngliche RH-Suite nennt **Carmen Wrede und Lino Casu** als menschliche Projekturheber und Rechteinhaber sowie Bingsi AI als Forschungskollaboration. Ihre [ursprüngliche AUTHORS-Datei](quellen/riemann-suite/AUTHORS.md) und die Lizenzhinweise bleiben unverändert. Die Namensform im neuen Copyright-Hinweis ändert keine historische Quellenzeile.
+The original RH suite names **Carmen Wrede and Lino Casu** as the human project originators and rights holders, and Bingsi AI as a research collaboration. Its [original AUTHORS file](quellen/riemann-suite/AUTHORS.md) and license notices remain unchanged. The name form in the new copyright notice does not alter any historical source line.
 
-**Levent Alpöge** stellte am 20. November 2026 seine mit Claude entwickelte Formalisierung von RH und GRH für Dirichlet-L-Funktionen vor. **Luke Sernau** veröffentlichte am 25. November 2026 mit Kolleginnen und Kollegen von Anthropic und Claude die lesbare und die kompakte Überarbeitung; upstream lautet der Rechtehinweis „Copyright 2026 Anthropic, PBC“. Für die Mathlib-Übernahmen gelten die datei- und satzgenauen Angaben in den beiden `ATTRIBUTION.md`. Das Archiv beansprucht keine Urheberschaft an diesen Materialien.
+**Levent Alpöge** presented his formalization of RH and GRH for Dirichlet L-functions, developed with Claude, on November 20, 2026. **Luke Sernau** published the readable and compact revisions on November 25, 2026 together with colleagues at Anthropic and Claude; upstream, the rights notice reads `"Copyright 2026 Anthropic, PBC"`. For material taken from Mathlib, the file- and theorem-level attributions in both `ATTRIBUTION.md` files apply. This archive claims no authorship over these materials.
 
-## SSZ-bezogene Lean-Arbeiten (Angabe von Lino Casu, 10. Dezember 2026)
+## SSZ-Related Lean Work (Statement by Lino Casu, December 10, 2026)
 
-Lino Casu hat am 10. Dezember 2026 im Chat angegeben: **Die SSZ-bezogenen Lean-Arbeiten wurden alle von Lino Casu und
-Carmen Casu mit Hilfe von Hermes, ZCode und Codex erstellt.** Hermes, ZCode und Codex sind dabei KI-Assistenz; eine
-Assistenzrolle begründet keinen Urheberschaftsanspruch. Diese Angabe ist eine Erklärung des Nutzers und nicht das
-Ergebnis einer dateiweisen Herkunftsprüfung; wo eine Datei eine abweichende, belegte Herkunft hat, gilt die belegte
-Herkunft (siehe [Provenienztabelle](register/eigene-lean-dateien.json)).
+On December 10, 2026, Lino Casu stated in chat:
+> **"Die SSZ-bezogenen Lean-Arbeiten wurden alle von Lino Casu und Carmen Casu mit Hilfe von Hermes, ZCode und Codex erstellt."**
+> *(English: "All SSZ-related Lean work was created by Lino Casu and Carmen Casu with the help of Hermes, ZCode, and Codex.")*
 
-Zum Umfang: Von der Angabe erfasst sind nach Zuordnung von ZCode vom 10.12.2026 die SSZ-Bestände des Repos:
-`forschung/ssz/` (Gesamtmanuskript V1–V12, Carmen Core, Phasenmodelle V16–V24, Traversal-Uhr), `eigen/ssz/`,
-`eigen/ssz-verwandt/`, `forschung/mathverify-korrektur/` und die Vorlagen unter `quellen/ssz-vorlagen/`.
-Die RH-Bestände (`eigen/riemann/`, `forschung/riemann/`, `quellen/riemann-forschung/`, `quellen/riemann-suite/`)
-sind von dieser Angabe nicht erfasst; für sie gilt Absatz 2 oben.
+Here Hermes, ZCode, and Codex are AI assistance; an assistance role establishes no authorship claim. This statement is a declaration by the user and not the result of a file-by-file provenance audit; wherever a file has a different, documented origin, the documented origin applies (see [provenance table](register/eigene-lean-dateien.json)).
 
-## Nachtrag 19. Dezember 2026: Phasenmodell V25 und PTATG
+On scope: according to ZCode's classification of December 10, 2026, the statement covers the SSZ holdings of the repository:
+`forschung/ssz/` (complete manuscript V1–V12, Carmen Core, phase models V16–V24, traversal clock), `eigen/ssz/`,
+`eigen/ssz-verwandt/`, `forschung/mathverify-korrektur/`, and the templates under `quellen/ssz-vorlagen/`.
+The RH holdings (`eigen/riemann/`, `forschung/riemann/`, `quellen/riemann-forschung/`, `quellen/riemann-suite/`)
+are not covered by this statement; paragraph 2 above applies to them.
 
-Die Module unter `forschung/ssz/phasemodelle/v25/` (26 Dateien) und `forschung/riemann/ptatg/` (3 Dateien) sind am 18. bis
-19. Dezember 2026 neu entstanden: Aussagen und Beweise wurden im Cross-Agent-Audit formalisiert – Orchestrierung,
-Skelette und eigene Beweise durch ZCode, Beweisarbeit durch Unteragenten derselben Modellfamilie. Sie fallen nicht unter
-die Angabe vom 10. Dezember 2026 (sie entstand später); eine Angabe der menschlichen Urheber gerade zu diesen Dateien liegt
-nicht vor. Eine Assistenzrolle begründet keinen Urheberschaftsanspruch. Was den Beweisen vertraut, ist allein der
-Kernel-Check (Lean, leanchecker, Nanoda) im [strengen Replay](forschung/belege/quittung.json); siehe die Grenzen in der
-[V25-Übersicht](forschung/ssz/phasemodelle/v25/README.md) und in [riemann/ptatg](forschung/riemann/ptatg/README.md).
+## Addendum December 19, 2026: Phase Model V25 and PTATG
 
-Nachtrag 19.12.2026, Nachmittag: `SpiralScalingBounds.lean` (31 Aussagen) und `SpiralScalingBoundsErratum.lean` sind am 19.12.2026 bewiesen worden (ZCode: Orchestrierung und eigene Beweise; ein nicht kompilierender Agentenentwurf war Ausgangspunkt, ohne dass ein Schluss daraus unverändert blieb). Die Vorlage `quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingBounds.lean` ist das am 18.12.2026 eingefrorene Aussagenskelett.
+The modules under `forschung/ssz/phasemodelle/v25/` (26 files) and `forschung/riemann/ptatg/` (3 files) were newly created on December 18–19, 2026: statements and proofs were formalized in a cross-agent audit — orchestration, skeletons, and own proofs by ZCode, proof work by subagents of the same model family. They do not fall under the statement of December 10, 2026 (it was made earlier); no statement by the human originators specifically regarding these files exists. An assistance role establishes no authorship claim. What grounds trust in the proofs is solely the kernel check (Lean, leanchecker, Nanoda) in the [strict replay](forschung/belege/quittung.json); see the boundaries in the [V25 overview](forschung/ssz/phasemodelle/v25/README.md) and in [riemann/ptatg](forschung/riemann/ptatg/README.md).
 
-Nachtrag 19.12.2026, eigener konformer Lauf: `SegmentationReconstruction2.lean` (22 Zielaussagen), `CatMapErgodicity.lean` (10 Zielaussagen) und `CatMapDynamicsErgodicErratum.lean` sind am 19.12.2026 bewiesen beziehungsweise formal widerlegend geprüft worden (ZCode: Orchestrierung und eigene Beweise; die Typen und Axiombasen stehen in der neuen Quittung). Die Tordateien bleiben im Git-Verlauf.
+Addendum December 19, 2026, afternoon: `SpiralScalingBounds.lean` (31 statements) and `SpiralScalingBoundsErratum.lean` were proven on December 19, 2026 (ZCode: orchestration and own proofs; a non-compiling agent draft served as the starting point, with no conclusion from it remaining unchanged). The template `quellen/ssz-vorlagen/SSZ_V25/skelett/SpiralScalingBounds.lean` is the statement skeleton frozen on December 18, 2026.
 
-- Veröffentlichungsdatum: separate externe Quelle oder datierter Upstream-Commit.
-- Git-Autor und Git-Autorzeit: überlieferte Metadaten des Commit-Objekts, sofern der Blob exakt mit der aufgenommenen Datei übereinstimmt. Labels wie `root` oder `error-wtf` sind keine Personenidentifikation. Eine Dateipfadhistorie beweist nicht den Entstehungstag jedes Satzes.
-- Dateisystem-`mtime` und TAR-Zeitstempel: Indiz für den vorliegenden Stand, weder Schöpfungsdatum noch Veröffentlichungsdatum. Ohne belastbaren Einzelbeleg bleibt die individuelle Urheberschaft offen.
-- Wissenschaftliche Herkunft: Eine zitierte mathematische Idee, eine modernisierte Formalisierung, eine technische Git-Übernahme und eine unabhängige Prüfung sind unterschiedliche Beiträge.
+Addendum December 19, 2026, separate compliant run: `SegmentationReconstruction2.lean` (22 target statements), `CatMapErgodicity.lean` (10 target statements), and `CatMapDynamicsErgodicErratum.lean` were proven or formally checked for refutation on December 19, 2026 (ZCode: orchestration and own proofs; types and axiom bases are recorded in the new receipt). The gate files remain in the Git history.
 
-Die [Provenienztabelle](register/eigene-lean-dateien.json) ordnet Dateien anhand ihres SHA-256 und ihrer konkreten Herkunft zu. Originale Dateiköpfe haben Vorrang. [Quellenregister](docs/QUELLEN.md) und [Lizenzübersicht](docs/LIZENZEN.md) ergänzen die Zuordnung.
+- Publication date: separate external source or dated upstream commit.
+- Git author and Git author time: preserved metadata of the commit object, provided the blob matches the archived file exactly. Labels such as `root` or `error-wtf` do not identify a natural person. A file-path history does not prove the creation date of every theorem.
+- Filesystem `mtime` and TAR timestamps: indication of the snapshot at hand, neither creation date nor publication date. Without reliable individual evidence, individual authorship remains open.
+- Scientific origin: a cited mathematical idea, a modernized formalization, a technical Git import, and an independent verification are distinct contributions.
 
-## Nachtrag 27. Dezember 2026: Revision 11 (B1–B10) & menschliche Urheberschaft
+The [provenance table](register/eigene-lean-dateien.json) maps files by their SHA-256 and concrete origin. Original file headers take precedence. The [source register](docs/QUELLEN.md) and [license overview](docs/LIZENZEN.md) supplement this attribution.
 
-**Carmen Casu** und **Lino Casu** sind die dokumentierten menschlichen Ideengeber ihrer jeweiligen eigenen Forschungsansätze — insbesondere zu *Prime Torus Arithmetic Tensor Geometry (PTATG)*, Primzahlphasen und logarithmischen Primzahlfrequenzen, gerichteten und alternierenden Korrelationsstrukturen, signierten Primzahltensoren, Möbius-Inversion und exakter Producer-Reduktion, geometrischer Interpretation der kritischen Geraden, Fourier-/Mellin-/Landau-Beweisketten, Frobenius-Packungen und arithmetischen Höhen sowie den quantitativen Tensorenergien und höheren Momenten aus Revision 11 (B10).
+## Addendum December 27, 2026: Revision 11 (B1–B10) & Human Authorship
 
-- **KI-Assistenzrollen (begründen keinen Urheberschafts- oder Copyright-Anspruch):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex und Mistral Vibe (Forschungsassistenz, Ausarbeitung, Strukturierung, Programmierung, Formalisierung, Audit und Replay).
-  - *Hinweis zur GitHub-Contributors-Box:* GitHub wertet automatisch Commit-Autorenzeilen und `Co-Authored-By:`-Trailer aus. Deshalb erscheinen in der Historie u. a. `codex` (aus lokalen Git-Metadaten) und `mistral-vibe` (aus Trailern wie in `0bf3722`, `2dc7467`, `e033990`, `1de3149`). Dies begründet weder Repo-Zugriff noch Urheberschaft; Antigravity, ZCode, Hermes/Bingsi und ChatGPT wurden ebenfalls als Werkzeuge eingesetzt, ohne hierfür künstliche E-Mail-Trailer zu erfinden.
-- **Wahrung älterer Zuordnungen:** Alle oben stehenden historischen Absätze (einschließlich der Datei- und Satz-Zuordnungen vom 10. und 19. Dezember 2026 sowie der unveränderten [Suite-AUTHORS.md](quellen/riemann-suite/AUTHORS.md)) bleiben unangetastet erhalten.
-- **Externe Referenzen & Hybridabgrenzung:** Alpöge (20.11.2026), Sernau / Anthropic (`lsernau/grh-lean@72fead1`, 25.11.2026, „Copyright 2026 Anthropic, PBC“) sowie `openai/math` (ab 24.11.2026) sind strikt getrennt dokumentiert. Siehe [PROVENANCE_AND_AUTHORSHIP.md](PROVENANCE_AND_AUTHORSHIP.md), [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md), [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md) und [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md).
-- **Offener RH-Status:** Der Hybridbeweis (`55e7c15`, `HybridB4.hybrid_riemannHypothesis : RiemannHypothesis`) baut gültig auf `grh-compact@72fead1` auf. Ein eigenständiger RH-Beweis (sowohl `(PT)` am Ursprung `z = 1` im PTATG-Weg als auch die konkrete CM-Realisierung) bleibt weiterhin **streng offen**.
+**Carmen Casu** and **Lino Casu** are the documented human originators of ideas for their respective own research approaches — in particular on *Prime Torus Arithmetic Tensor Geometry (PTATG)*, prime phases and logarithmic prime frequencies, directed and alternating correlation structures, signed prime tensors, Möbius inversion and exact producer reduction, geometric interpretation of the critical line, Fourier/Mellin/Landau proof chains, Frobenius packings and arithmetic heights, and the quantitative tensor energies and higher moments from Revision 11 (B10).
+
+- **AI assistance roles (establish no authorship or copyright claim):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex, and Mistral Vibe (research assistance, drafting, structuring, programming, formalization, auditing, and replay).
+  - *Note on the GitHub Contributors box:* GitHub automatically parses commit author lines and `Co-Authored-By:` trailers. That is why entries such as `codex` (from local Git metadata) and `mistral-vibe` (from trailers such as in `0bf3722`, `2dc7467`, `e033990`, `1de3149`) appear in the history. This establishes neither repository access nor authorship; Antigravity, ZCode, Hermes/Bingsi, and ChatGPT were likewise used as tools without inventing artificial email trailers for them.
+- **Preservation of earlier attributions:** All historical paragraphs above (including the file and theorem attributions of December 10 and December 19, 2026, and the unchanged [Suite-AUTHORS.md](quellen/riemann-suite/AUTHORS.md)) remain untouched.
+- **External references & hybrid separation:** Alpöge (`2026-11-20`), Sernau / Anthropic (`lsernau/grh-lean@72fead1`, `2026-11-25`, `"Copyright 2026 Anthropic, PBC"`), and `openai/math` (from `2026-11-24`) are documented strictly separately. See [PROVENANCE_AND_AUTHORSHIP.md](PROVENANCE_AND_AUTHORSHIP.md), [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md), [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md), and [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md).
+- **Open RH status:** The hybrid proof (`55e7c15`, `HybridB4.hybrid_riemannHypothesis : RiemannHypothesis`) builds validly on `grh-compact@72fead1`. A standalone RH proof (both `(PT)` at the origin `z = 1` on the PTATG route and the concrete CM realization) remains **strictly open**.

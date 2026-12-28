@@ -1,45 +1,45 @@
-# Scientific Provenance, Authorship & Governance (Stand 28. Dezember 2026)
+# Scientific Provenance, Authorship & Governance (as of December 28, 2026)
 
-## 1. Menschliche Urheberschaft & KI-Assistenzrollen
+## 1. Human Authorship & AI Assistance Roles
 
-Im Einklang mit [AUTHORS.md](AUTHORS.md) und der unveränderten [Suite-AUTHORS.md](quellen/riemann-suite/AUTHORS.md):
+In accordance with [AUTHORS.md](AUTHORS.md) and the unchanged [Suite-AUTHORS.md](quellen/riemann-suite/AUTHORS.md):
 
-- **Menschliche Ideengeber:** **Carmen Casu** (in historischen Suite-Dateien auch *Carmen Wrede*) und **Lino Casu** für ihre jeweiligen dokumentierten Forschungsansätze, insbesondere:
+- **Human originators of ideas:** **Carmen Casu** (also *Carmen Wrede* in historical suite files) and **Lino Casu** for their respective documented research approaches, in particular:
   - *Prime Torus Arithmetic Tensor Geometry (PTATG)*
-  - Primzahlphasen und logarithmische Primzahlfrequenzen
-  - Gerichtete und alternierende Korrelationsstrukturen
-  - Signierte Primzahltensoren
-  - Möbius-Inversion und exakte Producer-Reduktion
-  - Geometrische Interpretation der kritischen Geraden
-  - Fourier-, Mellin- und Landau-Beweisketten
-  - Frobenius-Packungen und arithmetische Höhen (Revision 11, B1–B8)
-  - Quantitative Tensorenergien, höhere Momente, Borel–Cantelli-Konzentration und Ausnahme-Phasenkonstruktion (Revision 11, B10)
-- **KI-Assistenzrollen (begründen keinen eigenen Urheberschafts- oder Copyright-Anspruch):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex und Mistral Vibe (Forschungsassistenz, Ausarbeitung, Strukturierung, Programmierung, Formalisierung, Audit, Replay).
-  - *Hinweis zur GitHub-Contributors-Box:* Einträge wie `codex` und `mistral-vibe` entstehen ausschließlich durch automatische Auswertung von Commit-Autorenzeilen bzw. `Co-Authored-By:`-Trailern älterer Commits (z. B. `0bf3722`, `2dc7467`, `e033990`, `1de3149`) und begründen weder fremden Repo-Zugriff noch Urheberschaft. Alle hier genannten KI-Systeme — einschließlich Antigravity, ZCode, Hermes/Bingsi und ChatGPT — wurden ausschließlich als Werkzeuge genutzt; historische Commit-Metadaten werden nicht umgeschrieben und es werden keine fiktiven E-Mail-Trailer hinzugefügt.
-- **Dateigenaue Herkunft:** Wo eine Datei eine abweichende oder spezifischere, belegte Herkunft besitzt, hat die dateigenaue Angabe in [register/eigene-lean-dateien.json](register/eigene-lean-dateien.json) und in den historischen Nachträgen von [AUTHORS.md](AUTHORS.md) (10. und 19. Dezember 2026) Vorrang.
+  - Prime phases and logarithmic prime frequencies
+  - Directed and alternating correlation structures
+  - Signed prime tensors
+  - Möbius inversion and exact producer reduction
+  - Geometric interpretation of the critical line
+  - Fourier, Mellin, and Landau proof chains
+  - Frobenius packings and arithmetic heights (Revision 11, B1–B8)
+  - Quantitative tensor energies, higher moments, Borel–Cantelli concentration, and exceptional-phase construction (Revision 11, B10)
+- **AI assistance roles (establish no independent authorship or copyright claim):** ChatGPT, Antigravity, ZCode, Hermes/Bingsi, Codex, and Mistral Vibe (research assistance, drafting, structuring, programming, formalization, auditing, replay).
+  - *Note on the GitHub Contributors box:* Entries such as `codex` and `mistral-vibe` arise solely from automatic parsing of commit author lines or `Co-Authored-By:` trailers in older commits (e.g., `0bf3722`, `2dc7467`, `e033990`, `1de3149`) and establish neither third-party repository access nor authorship. All AI systems listed here — including Antigravity, ZCode, Hermes/Bingsi, and ChatGPT — were used solely as tools; historical commit metadata is not rewritten, and no fictitious email trailers are added.
+- **File-level provenance:** Wherever a file has a different or more specific documented origin, the file-level entry in [register/eigene-lean-dateien.json](register/eigene-lean-dateien.json) and the historical addenda in [AUTHORS.md](AUTHORS.md) (December 10 and December 19, 2026) take precedence.
 
-## 2. Externe Referenzen (strikt getrennt)
+## 2. External References (Strictly Separate)
 
-| Referenz | Datum | Rechte-/Quellhinweis | Rolle in diesem Archiv |
+| Reference | Date | Rights / Source Notice | Role in This Archive |
 | --- | --- | --- | --- |
-| Levent Alpöge (RH/GRH-Formalisierung mit Claude) | 20.11.2026 | `alpo.ge/remark.pdf` (upstream) | Externe Referenz; kein eigener Anspruch |
-| Luke Sernau / Anthropic (`lsernau/grh-lean@72fead1`) | 25.11.2026 | „Copyright 2026 Anthropic, PBC“ | Externe Referenz für Hybridabschluss `55e7c15` |
-| OpenAI (`openai/math`) | 24.11.–25.12.2026 | Öffentliche Preprints / Repo | Vergleichsgegenstand in [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) |
+| Levent Alpöge (RH/GRH formalization with Claude) | `2026-11-20` | `alpo.ge/remark.pdf` (upstream) | External reference; no own claim |
+| Luke Sernau / Anthropic (`lsernau/grh-lean@72fead1`) | `2026-11-25` | `"Copyright 2026 Anthropic, PBC"` | External reference for hybrid closure `55e7c15` |
+| OpenAI (`openai/math`) | `2026-11-24`–`2026-12-25` | Public preprints / repo | Subject of comparison in [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) |
 
-## 3. Provenienz-Galerie (sechs ChatGPT-Gesprächsauszüge)
+## 3. Provenance Gallery (Six ChatGPT Conversation Excerpts)
 
-Sechs deduplizierte ChatGPT-Gesprächsauszüge (Auszüge 1–3: Urheberschafts- und Methodendiskussion; Auszüge 4–6: rückblickende Chronologie `13.02.2025`–`19.12.2026` inkl. `04.10.2026`, `51` Tage vor `openai/math` am `24.11.2026` und `68` Tage vor `11.12.2026`) sind unter [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) mit vollständigen SHA-256-Prüfsummen und transparentem Schwärzungs-/Datenschutzvermerk veröffentlicht (Dateien unter `docs/rh-green-v11-b10/provenance/screenshots/`). Die erneut übergebenen PNG-Uploads zu Auszügen 4–6 sind zu den bereits abgelegten Repo-Dateien exakt pixel-identisch (`max_diff = 0`, `mean_diff = 0.0`).
+Six deduplicated ChatGPT conversation excerpts (Excerpts 1–3: authorship and methodology discussion; Excerpts 4–6: retrospective chronology `2025-02-13`–`2026-12-19` incl. `2026-10-04`, `51` days before `openai/math` on `2026-11-24` and `68` days before `2026-12-11`) are published in [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) with full SHA-256 checksums and a transparent redaction/privacy notice (files under `docs/rh-green-v11-b10/provenance/screenshots/`). The re-submitted PNG uploads for Excerpts 4–6 are exactly pixel-identical to the repository files already archived (`max_diff = 0`, `mean_diff = 0.0`).
 
-- **Beweisgrenze:** Die Screenshots enthalten **keine** eingebetteten Server-Zeitstempel oder Kontokennungen und stellen für sich genommen **weder** einen Nachweis einer Übernahme durch Dritte **noch** einen eigenständigen zeitlichen Prioritätsbeweis vor dem 24.11.2026 dar. Auszug 6 vermerkt selbst ausdrücklich: *„Der konkrete Übertragungsweg in OpenAIs Forschung: bislang nicht nachgewiesen“* und weist auf Lücken bei den abgerufenen Oktober-Originalnachrichten hin.
-- **Schutz privater Daten & Beweis-PDFs:** Die vollständigen Gesprächsausdrucke als PDF werden nur deshalb **nicht** öffentlich hochgeladen, weil sie auch private Daten enthalten. Ebenso werden weitere private Beweis-PDFs nicht veröffentlicht.
+- **Evidentiary boundary:** The screenshots contain **no** embedded server timestamps or account identifiers and by themselves constitute **neither** proof of appropriation by third parties **nor** standalone proof of temporal priority prior to `2026-11-24`. Excerpt 6 itself explicitly notes: *"Der konkrete Übertragungsweg in OpenAIs Forschung: bislang nicht nachgewiesen"* *(English: "The concrete transmission path into OpenAI's research: not yet proven")* and points to gaps in the retrieved October original messages.
+- **Protection of private data & proof PDFs:** The full conversation printouts as PDFs are withheld from public upload **only** because they also contain private data. Likewise, additional private proof PDFs are not published.
 
-## 4. Weiterführende Dokumente
+## 4. Further Documents
 
-- [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md) — überprüfbare Entwicklungs- und Commit-Chronologie seit 2025 (getrennt vom Gesprächsrückblick)
-- [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md) — klare Trennung eigener Resultate, externer Sätze, Hybridbeweis und offener Fragen
-- [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) — korrigierte Chronologie (`13.02.2025`–`28.12.2026`), 4-Punkte-Befund aus Auszug 6 und gleichungsbasierter Vergleich mit `openai/math`
-- [EVIDENCE_SHA256SUMS](EVIDENCE_SHA256SUMS) — SHA-256-Prüfsummen der Provenienz-Nachweise
-- [CITATION.cff](CITATION.cff) — maschinenlesbare Zitierdaten
-- [Live-Portalseite (SSZ Research Portal)](https://error-wtf.github.io/ssz-research-portal/provenance.html) — *Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu*
+- [RESEARCH_CHRONOLOGY.md](RESEARCH_CHRONOLOGY.md) — verifiable development and commit chronology since 2025 (separated from the conversation retrospective)
+- [PRIORITY_AND_ORIGINALITY.md](PRIORITY_AND_ORIGINALITY.md) — clear separation of own results, external theorems, hybrid proof, and open questions
+- [OPENAI_MATH_COMPARISON.md](OPENAI_MATH_COMPARISON.md) — corrected chronology (`2025-02-13`–`2026-12-28`), 4-point finding from Excerpt 6, and equation-level comparison with `openai/math`
+- [EVIDENCE_SHA256SUMS](EVIDENCE_SHA256SUMS) — SHA-256 checksums of the provenance evidence files
+- [CITATION.cff](CITATION.cff) — machine-readable citation metadata
+- [Live portal page (SSZ Research Portal)](https://error-wtf.github.io/ssz-research-portal/provenance.html) — *Scientific Provenance, Originality and Human Authorship — Carmen & Lino Casu*
 
-Der [Gesprächsrückblick, Auszüge 4–6](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md#gesprächsrückblick) führt geometrische Zeta-Arbeiten auf Februar 2025 (inkl. wörtlichem Zitat vom `19.02.2025`) und den Primzahlphasentorus auf den `04.10.2026` zurück (`51`/`68` Tage vor `openai/math` `24.11.`/`11.12.2026`). Die [Chronologie](OPENAI_MATH_COMPARISON.md#2-kombinierte-zeitstempel-übersicht-20252026) trennt diese rückblickenden Angaben strikt von der Lean-Formalisierung im Dezember 2026.
+The [conversation retrospective, Excerpts 4–6](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md#conversation-retrospective) traces geometric zeta work back to February 2025 (including the verbatim quote from `2025-02-19`) and the prime phase torus back to `2026-10-04` (`51`/`68` days before `openai/math` on `2026-11-24` / `2026-12-11`). The [chronology](OPENAI_MATH_COMPARISON.md#2-combined-timestamp-overview-20252026) strictly separates these retrospective entries from the Lean formalization in December 2026.
