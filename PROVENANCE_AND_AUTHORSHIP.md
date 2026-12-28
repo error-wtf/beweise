@@ -31,7 +31,7 @@ Im Einklang mit [AUTHORS.md](AUTHORS.md) und der unveränderten [Suite-AUTHORS.m
 Sechs deduplizierte ChatGPT-Gesprächsauszüge (Auszüge 1–3: Urheberschafts- und Methodendiskussion; Auszüge 4–6: rückblickende Chronologie `13.02.2025`–`19.12.2026` inkl. `04.10.2026`, `51` Tage vor `openai/math` am `24.11.2026` und `68` Tage vor `11.12.2026`) sind unter [docs/rh-green-v11-b10/PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md) mit vollständigen SHA-256-Prüfsummen und transparentem Schwärzungs-/Datenschutzvermerk veröffentlicht (Dateien unter `docs/rh-green-v11-b10/provenance/screenshots/`). Die erneut übergebenen PNG-Uploads zu Auszügen 4–6 sind zu den bereits abgelegten Repo-Dateien exakt pixel-identisch (`max_diff = 0`, `mean_diff = 0.0`).
 
 - **Beweisgrenze:** Die Screenshots enthalten **keine** eingebetteten Server-Zeitstempel oder Kontokennungen und stellen für sich genommen **weder** einen Nachweis einer Übernahme durch Dritte **noch** einen eigenständigen zeitlichen Prioritätsbeweis vor dem 24.11.2026 dar. Auszug 6 vermerkt selbst ausdrücklich: *„Der konkrete Übertragungsweg in OpenAIs Forschung: bislang nicht nachgewiesen“* und weist auf Lücken bei den abgerufenen Oktober-Originalnachrichten hin.
-- **Schutz privater Beweis-PDFs:** Weitere/private Beweis-PDFs und vollständige Gesprächsexporte werden bewusst **nicht** öffentlich hochgeladen.
+- **Schutz privater Daten & Beweis-PDFs:** Die vollständigen Gesprächsausdrucke als PDF werden nur deshalb **nicht** öffentlich hochgeladen, weil sie auch private Daten enthalten. Ebenso werden weitere private Beweis-PDFs nicht veröffentlicht.
 
 ## 4. Weiterführende Dokumente
 
