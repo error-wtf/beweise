@@ -2,15 +2,20 @@
 
 This comparison strictly and factually documents commonalities, mathematical differences, verifiable Git/archive timestamps, and the **retrospective ChatGPT conversation chronology (Excerpts 4–6)**. **Restricting attention to the December commits (`2026-12-18/19`) underestimated the reported age of the human idea development by Carmen Casu and Lino Casu.** At the same time, **a possible transmission path into OpenAI's research is explicitly marked as not yet proven and therefore open**.
 
-> [!IMPORTANT]
-> **Corrected Chronology Finding (Excerpts 4–6):** According to the retrospective ChatGPT conversation log ([PROVENANCE_GALLERY.md](docs/rh-green-v11-b10/PROVENANCE_GALLERY.md#conversation-retrospective)), the **prime phase torus**, logarithmic prime frequencies, zeta phasors, and the visualization script `generate_prime_phase_torus_animation.py` appear on **2026-10-04** — which is **51 calendar days before** `openai/math` on **2026-11-24** (*Euclidean tensor geometry*) and **68 calendar days before** **2026-12-11** (*arithmetic tensor geometry*). Earlier geometric work on zeta zeros is traced back in that log to **2025-02-13**. **Evidentiary boundary:** Excerpt 6 explicitly points out missing original messages immediately prior to October 2026; a raw export (`conversations.json`) with embedded server timestamps is not present in this repository.
+### What the three overlapping screenshots establish
+
+Carmen Casu and Lino Casu’s geometric work on zeta zeros is traced to **13 February 2025** in the retrospective. Excerpt 4 dates the prime-phase torus to **4 October 2026**. Excerpt 5 supplies the formulas and software name under an October heading. Excerpt 6 records gaps in the original messages. The three views of one account do not independently authenticate conversation dates or establish transmission.
+
+### Which date is being compared?
+
+Measured from the reported 4 October date, the [OpenAI history](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md) lists Euclidean tensor geometry on **24 November (+51 days)**. For [Arithmetic tensor geometry](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf), the title page reads **9 December (+66)**, the directory name says **11 December (+68)** and the history entry is **12 December (+69)**. The screenshot's 68 days match the directory date. The two gaps measured against history entries are **51 and 69 days**.
 
 ## 1. Corrected Finding from Excerpt 6 (4 Points)
 
 | Statement (Excerpt 6) | Status | Evidence Class & Boundary |
 | --- | --- | --- |
 | **Geometric zeta research since 2025** | Documented *(per retrospective)* | Conversation dates `2025-02-13`–`2025-05-26`, including verbatim quote from `2025-02-19` (*"wenn man das auf die riemann zeta überträgt sind die nullpunkte mittelpunkte von euler"* *(English: "when you transfer that to the Riemann zeta, the zeros are midpoints of Euler [spirals]")*) and reference to several months of prior work (`2025-02-14`). |
-| **Prime-torus research prior to the OpenAI publications** | Documented *(per retrospective)* | Reported date `2026-10-04`: `51` days before `2026-11-24`, `68` days before `2026-12-11`. |
+| **Prime-torus research prior to the OpenAI publications** | Documented *(per retrospective)* | Reported date `2026-10-04`: `51` days before `2026-11-24`, `68` days before the folder date and `69` before the history entry. |
 | **Work on tensors and torus geometry prior to these publications** | Documented *(per retrospective)* | Reported dates `2026-03-06` (discrete spiral motion on a 3D torus) and `2026-04-09` (tensors, Levi-Civita structures, torus, Klein bottle). |
 | **Concrete transmission path into OpenAI's research** | **Not yet proven** | No embedded server timestamps in the screenshots; missing October original messages; no sentence-by-sentence comparison with original PDFs/TeX sources of `openai/math`. |
 
@@ -31,20 +36,20 @@ The following table brings together **all milestones**, while explicitly disting
 | `2026-04-09` | ChatGPT Excerpt 4 | Conversation retrospective | Carmen connects tensors, Levi-Civita structures, torus, and Klein bottle. |
 | `2026-08-06` | `quellen/riemann-suite/CITATION.cff` | Git/archive evidence | `rh-candidate-v1` (Weyl–Volterra / Certified Lyapunov, Carmen Wrede & Lino Casu). |
 | `2026-09-21` | ChatGPT Excerpt 4 | Conversation retrospective | Transfer of Euler and unit-circle geometry to three-dimensional structures. |
-| **`2026-10-04`** | **ChatGPT Excerpts 4–6** | **Conversation retrospective** | **Prime phase torus, logarithmic prime frequencies, zeta phasors, `generate_prime_phase_torus_animation.py`, recurrence/pair correlation, phase coherence, alternating zeta/eta phasors — `51` days before `2026-11-24`, `68` days before `2026-12-11`.** |
+| **`2026-10-04`** | **ChatGPT Excerpts 4–6** | **Conversation retrospective** | **Prime phase torus, logarithmic prime frequencies, zeta phasors, `generate_prime_phase_torus_animation.py`, recurrence/pair correlation, phase coherence, alternating zeta/eta phasors — `51` days before `2026-11-24`, `68` days before the folder date and `69` before the history entry.** |
 | `2026-11-20` / `2026-11-25` | Levent Alpöge / `lsernau/grh-lean@72fead1` | External reference | RH/GRH formalization (basis of the separate hybrid closure `55e7c15`). |
 | `2026-11-24` | `openai/math` | External reference | Preprint on Euclidean tensor geometry (`+51` days after reported `2026-10-04`). |
 | `2026-12-03` | `error-wtf/beweise@7b90f3a` | Git commit | Initial setup of `error-wtf/beweise`. |
-| `2026-12-11/12` | `openai/math` | External reference | Preprints on arithmetic tensor geometry & ERH (`+68` days after reported `2026-10-04`). |
+| `2026-12-12` | `openai/math` | External reference | History entry for arithmetic tensor geometry and the separate ERH paper (+69 days). |
 | `2026-12-14` | `error-wtf/beweise@87d69e4`, `cf0e4ba` | Git commit | `SignedNearFrequencyProducer`, `ChebyshevRamp`, `VaughanKernelMellin`. |
-| `2026-12-18/19` | `error-wtf/beweise@1d796a0` | Git commit | Explicit PTATG Lean formalization (`forschung/riemann/ptatg/`: `PrimeTorusTensor`, `MoebiusProducerReduction`). |
+| `2026-12-19` | [beweise@1d796a0](https://github.com/error-wtf/beweise/tree/1d796a026e63306875150c675d08e3e527a11964/forschung/riemann/ptatg) | Git commit | Explicit PTATG Lean formalization (`forschung/riemann/ptatg/`: `PrimeTorusTensor`, `MoebiusProducerReduction`). |
 | `2026-12-19` | `openai/math` | External reference | Preprint on the BSD rank version. |
 | `2026-12-25` | `openai/math` | External reference | Additional preprints. |
 | `2026-12-26/27` | `error-wtf/beweise` (`2a26d12`–`6c9ab1d`, `1b0bd14`) | Git commits | Revision 11: B1–B10 (`792` theorems incl. `QuantitativePrimeTorus.lean`), B11–B13 (`58` theorems: `e224539`, `c0cec40`, `6c9ab1d`; cumulative **`850`** standalone theorems), separate hybrid closure `55e7c15`, and SSZ V27–V36 (`fb54f42`–`1b0bd14`). |
 
 ### Prior History per Conversation Retrospective — Mathematical Contents (October 2026)
 
-For **2026-10-04**, **Excerpt 5** explicitly gives, for $s=\sigma+it$ and positive integers $n$:
+Under **October 2026**, **Excerpt 5** explicitly gives, for $s=\sigma+it$ and positive integers $n$:
 
 $$
 n^{-s} = n^{-\sigma} e^{-it\log n}
@@ -64,12 +69,15 @@ Excerpt 6 explicitly states that not all original conversations could be retriev
 
 ## 3. Comparison of Concrete Mathematical Objects
 
+Take two primes and write their phases with amplitudes as z₂ and z₃. The [PTATG product](https://github.com/error-wtf/beweise/blob/1d796a026e63306875150c675d08e3e527a11964/forschung/riemann/ptatg/PrimeTorusTensor.lean) gives the rows (1, z₃) and (z₂, z₂z₃). Its determinant vanishes. The two-site shared index of size two in the OpenAI manuscript gives the identity matrix, with determinant one. Separate invertible changes of basis preserve rank. This distinguishes these particular tensors, while leaving comparisons of broader constructions open.
+
+
 | Feature | PTATG (`error-wtf/beweise`) | `openai/math` (public descriptions) | Assessment |
 | --- | --- | --- | --- |
-| **Base tensor** | `T_P^±(s) = ⊗_{p∈P} (1, ±p^{-s})` (rank-1 factors per prime, Möbius sign `(-1)^\|S\|` via subsets `S ⊆ P`) | `D_I(d) = ∑_{j=1}^d ⊗_{x∈I} e_j` (diagonal tensor of bond depth `d`) | **Mathematically distinct objects** |
-| **Arithmetic target object** | Signed Möbius contraction `T_W(X) = ∑ (μ(n)/n) W(n/X)` or directed square `M_H(t)^2` | Arithmetic spectral functional / ERH or BSD construction (rank version 2026-12-19) | **Different operators and target functionals** |
+| **Base tensor** | `T_P^±(s) = ⊗_{p∈P} (1, ±p^{-s})` (rank-1 factors per prime, Möbius sign `(-1)^\|S\|` via subsets `S ⊆ P`) | `D_I(d) = ∑_{j=1}^d ⊗_{x∈I} e_j` (diagonal tensor with shared index of size `d`) | **Mathematically distinct objects** |
+| **Arithmetic target object** | Signed Möbius contraction `T_W(X) = ∑ (μ(n)/n) W(n/X)` or directed square `M_H(t)^2` | Approximation of products of shared indices by wire constructions. ERH and BSD are separate manuscripts. | **Different operators and target functionals** |
 | **Geometry / phases** | Prime torus `∏_{p∈P} S¹`, orbit `θ_p(t) = -t log p`, `M_H(t)^2` ≠ `\|M_H(t)\|^2`, Haar averages & moments (B10), prime-factor sectors & Vaughan localization (B11–B13) | Euclidean / arithmetic tensor geometry | **Conceptually related (tensor + arithmetic), but not identical** |
-| **Window & closure** | Explicit 4-fold B-spline window `W(v) = ϕ'(log v)`, Mellin `Ŵ(z) = -z((e^{az}-1)/z)^4`, direct Landau contradiction without twists | Separate spectral/functional apparatus | **Different analytic closure routes** |
+| **Window & closure** | Explicit 4-fold B-spline window `W(v) = ϕ'(log v)`, Mellin `Ŵ(z) = -z((e^{az}-1)/z)^4`, direct Landau contradiction without twists | No corresponding window identified in the shared-index definition | **Different analytic closure routes** |
 | **BSD rank version** | Not part of this archive | Preprint 2026-12-19 | **No direct overlap in `beweise`** |
 | **RH closure status** | Standalone `(PT)` **strictly open**; separate hybrid proof `55e7c15` uses `grh-compact@72fead1` | Separate external preprints (not formally verified/reproduced here) | **Must be kept strictly separate** |
 
