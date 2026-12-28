@@ -20,9 +20,9 @@ Historical files and commit histories remain unchanged. Wherever a date is suppo
 | `2026-11-25` | External: Luke Sernau / Anthropic (`lsernau/grh-lean@72fead1`) | External reference | Readable and compact revisions (`grh` / `grh-compact`). |
 | `2026-12-03` | `beweise@7b90f3a` | Publication / archive | Initial setup of `error-wtf/beweise` with provenance and replay documentation. |
 | `2026-12-04` | `beweise@9226b77` – `fc0b435` | Formalization | Squarefree support, gcd decomposition, Vaughan identity, parity decomposition, Mellin synthesis. |
-| `2026-12-11/12` | External: `openai/math` | External reference | Arithmetic tensor geometry & ERH (diagonal tensor `D_I(d)`). |
+| `2026-12-12` | External: `openai/math` | External reference | Arithmetic tensor geometry & ERH (diagonal tensor `D_I(d)`). |
 | `2026-12-14` | `beweise@87d69e4`, `cf0e4ba`, `3d9c923` | Formalization | `SignedNearFrequencyProducer`, `ChebyshevRamp`, `MoebiusMangoldt`, `VaughanKernelMellin`. |
-| `2026-12-18/19` | `beweise@1d796a0` | Formalization | `forschung/riemann/ptatg/` (3 modules: `PrimeTorusTensor`, `MoebiusProducerReduction`, etc.) and SSZ phase model V25 (see 2026-12-19 addendum in `AUTHORS.md`). |
+| `2026-12-19` | `beweise@1d796a0` | Formalization | `forschung/riemann/ptatg/` (3 modules: `PrimeTorusTensor`, `MoebiusProducerReduction`, etc.) and SSZ phase model V25 (see 2026-12-19 addendum in `AUTHORS.md`). |
 | `2026-12-19` | External: `openai/math` | External reference | BSD rank version. |
 | `2026-12-21/22` | `beweise@6011c10` – `bda643b` | Formalization | `RH_A11`: `LandauLaplace`, `ElemMellinDirichlet`, `ZetaRealNonvanishing`, `A11DirectClosure`, `ElemFourierDecay`, `ElemFourierInversion`. |
 | `2026-12-25` | External: `openai/math` | External reference | Additional preprints. |
@@ -52,7 +52,7 @@ The [conversation retrospective (Excerpts 4–6)](docs/rh-green-v11-b10/PROVENAN
 - **`2025-10-14`:** Joint Riemann zeta project with prime sieve and zero computation.
 - **`2026-03-06` & `2026-04-09`:** Discrete spiral motion on a 3D torus; connection of tensors, Levi-Civita structures, torus, and Klein bottle.
 - **`2026-09-21`:** Euler and unit-circle geometry on 3D structures.
-- **`2026-10-04`:** Prime phase torus, logarithmic prime frequencies, zeta phasors, `generate_prime_phase_torus_animation.py`, `n^{-s} = n^{-σ} e^{-it log n}`, `log n = ∑_p v_p(n) log p`, recurrence/pair correlation, phase coherence, alternating zeta/eta phasors — **`51` calendar days before `openai/math` on `2026-11-24` and `68` calendar days before `2026-12-11`**.
+- **`2026-10-04`:** Prime phase torus, logarithmic prime frequencies, zeta phasors, `generate_prime_phase_torus_animation.py`, `n^{-s} = n^{-σ} e^{-it log n}`, `log n = ∑_p v_p(n) log p`, recurrence/pair correlation, phase coherence, alternating zeta/eta phasors — **`51` calendar days before `openai/math` on `2026-11-24` and `69` calendar days before the `2026-12-12` history entry (the screenshot uses the folder date, `2026-12-11`, a gap of 68 days)**.
 
 ## 3. Gap in Private Chat Logs & Evidence Protection
 
