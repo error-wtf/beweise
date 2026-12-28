@@ -35,24 +35,24 @@ class ReadmeNumbers(unittest.TestCase):
 
     def test_replay_zahlen(self):
         z=self.quittung['zahlen']
-        self.assertEqual(self.zahl(r'(\d+) geprüfte Lean-Module in (\d+) Gruppen'),(z['module'],z['gruppen']))
-        self.assertEqual(self.zahl(r'(\d+) diagnostizierte Theoreme, (?:alle |davon )(\d+)(?: öffentliche zusätzlich)? mit Nanoda'),(z['theoreme'],z['nanoda']))
+        self.assertEqual(self.zahl(r'(\d+) checked Lean modules in (\d+) groups'),(z['module'],z['gruppen']))
+        self.assertEqual(self.zahl(r'(\d+) diagnosed theorems, all (\d+) rechecked with Nanoda'),(z['theoreme'],z['nanoda']))
 
     def test_modulliste_und_rollen(self):
         status=Counter(r['status'] for r in self.quittung['module'])
-        self.assertEqual(self.zahl(r'führt (\d+) Modulzeilen in (\d+) Gruppen'),
+        self.assertEqual(self.zahl(r'tracks (\d+) module rows in (\d+) groups'),
                          (modulzeilen(self.liste),len(self.liste['gruppen'])))
-        self.assertEqual(self.zahl(r'(\d+) gezählte Module, (\d+) Abhängigkeiten, (\d+) bewusst rote Tore'),
+        self.assertEqual(self.zahl(r'(\d+) counted modules, (\d+) dependencies, (\d+) deliberately red gates'),
                          (status['STRENG_NANODA'],status['STRENG_DIAGNOSE'],status['OFFEN_ERWARTET_ROT']))
         # Seit dem 11.12.2026 ist keine Datei mehr ausgenommen: die 105 vom 10.12.2026 ausgeschlossenen stehen als Fassung,
         # Vorlage, Doppelgabe, Pruefaufbau oder Tor in der Liste (Lauf 12 hatte 10 Tore).
         z=self.quittung['zahlen']
-        self.assertIn('keine ausgenommene Datei mehr',self.text)
+        self.assertIn('zero excluded files remain', self.text)
         self.assertEqual(status['AUSGENOMMEN'],0)
         fassungen=sum(len(g.get('fassungen') or {}) for g in self.liste['gruppen'])
-        self.assertEqual(self.zahl(r'(\d+) streng geprüfte Fassungszeilen für (\d+) Dateien'),
+        self.assertEqual(self.zahl(r'(\d+) strictly checked version rows for (\d+) files'),
                          (status['STRENG_FASSUNG'],fassungen))
-        self.assertIn('selbst nicht kompiliert, per Hash an die geprüfte Fassung gebunden',self.text)   # Vorlagen bestehen selbst keinen Compile
+        self.assertIn('not compiled themselves, bound by hash to the checked version', self.text)
         # Die 79 Dateien der Fassungszeilen, gemessen an Quittung und Aussagen-Abgleich: reparierte Fassungen (Quelle unter
         # forschung/fassungen-korrigiert/), darunter solche mit geänderter Aussage oder Definitionsrumpf; unveränderte
         # Dateien unter Hilfsname oder eigenem Bauordner; Prüfskripte, die je Gegenstand eine Zeile haben.
@@ -63,13 +63,13 @@ class ReadmeNumbers(unittest.TestCase):
         unveraendert_pfade={r['pfad'] for r in zeilen if '@' not in r['id'] and r['pfad'] not in repariert}
         abgleich=json.loads((ROOT/'forschung/belege/aussagen-abgleich-20261210.json').read_text(encoding='utf-8'))['dateien']
         mit_abweichung={d['repo'] for d in abgleich if d['abweichungen']} & repariert
-        self.assertEqual(self.zahl(r'– (\d+) separat versionierte reparierte Fassungen \((\d+) davon mit dokumentierter Aussageänderung\), '
-                                   r'(\d+) unveränderte Dateien unter Hilfsname oder eigenem Bauordner, (\d+) Prüfskripte je gegen drei Fassungen –'),
+        self.assertEqual(self.zahl(r'— (\d+) separately versioned repaired versions \((\d+) of them with documented statement changes\), (\d+) unchanged files under an auxiliary name or separate build folder, (\d+) check scripts each against three versions —'),
+
                          (len(repariert),len(mit_abweichung),len(unveraendert),len(pruefstuecke)))
         self.assertEqual(len(repariert|unveraendert_pfade)+len(pruefstuecke),fassungen)   # 35 + 42 + 2 = 79 Dateien
         self.assertTrue(all(len(v['gegen'])==3 for g in self.liste['gruppen'] for v in (g.get('fassungen') or {}).values()
                             if isinstance(v,dict) and v.get('gegen')),'„je gegen drei Fassungen“ gilt nicht für jedes Prüfskript')
-        self.assertEqual(self.zahl(r'(\d+) Vorlagen \(Originale dokumentierter Korrekturen: '), (status['VORLAGE_GEPRUEFT'],))
+        self.assertEqual(self.zahl(r'(\d+) templates \(originals of documented corrections: '), (status['VORLAGE_GEPRUEFT'],))
         # Seit dem vierzehnten Lauf kommt ein Tor hinzu, das nie zu den 105 gehörte: der rote Stummel mit Doppelendung
         # `.red.lean` (eigen/ssz-verwandt/abschluss-und-kondition/4a046a89dadb). Er bleibt aus der Summe heraus und ist in
         # der README mit Namen genannt.
@@ -87,7 +87,7 @@ class ReadmeNumbers(unittest.TestCase):
         self.assertEqual(zusatz,['ClosureEvaluatorSoundness.red'])
         for name in zusatz:
             self.assertIn('`'+name+'`',self.text)
-        self.assertEqual(self.zahl(r'(\d+) bytegleiche Doppelgaben, (\d+) bestandener Axiom-Prüfaufbau – zusammen mit den (\d+) neuen bewusst roten Toren die (\d+) am 10\.12\.2026 ausgeschlossenen Dateien'),
+        self.assertEqual(self.zahl(r'(\d+) byte-identical duplicates, (\d+) passed axiom-check setup — together with the (\d+) new deliberately red gates comprising the (\d+) files excluded on `2026-12-10`'),
                          (status['IDENTISCH_STRENG'],status['KONTROLLE_BESTANDEN'],status['OFFEN_ERWARTET_ROT']-TORE_L12-len(zusatz),105))
         # 105 Dateien: die 79 der Fassungszeilen plus Vorlagen, Doppelgaben, Prüfaufbau und die drei neuen Tore.
         self.assertEqual(fassungen+status['VORLAGE_GEPRUEFT']+status['IDENTISCH_STRENG']+status['KONTROLLE_BESTANDEN']
